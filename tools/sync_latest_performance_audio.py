@@ -39,6 +39,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import ingest_song_cut_audio as ingest  # noqa: E402
 
+# Console code pages on Windows (cp936/gbk) cannot encode every song title we
+# report (for example "½如梦"), and an encode error on the final summary would
+# turn a fully applied replacement run into exit code 1. Report as UTF-8 and
+# fall back to replacement characters rather than failing the step.
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 STATE_REL = "data/xiaosonglu/_audio_performance_state.json"
 SEGMENTS_REL = "data/xiaosonglu/replay_song_segments.json"
 INDEX_REL = "data/xiaosonglu/audio_index.json"
