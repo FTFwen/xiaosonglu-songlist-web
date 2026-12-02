@@ -158,11 +158,11 @@
     "timedLineCount": 38
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-211-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 240.419,
+    "audioDurationSeconds": 240.42,
     "sourceFirstLine": {
       "t": 0.73,
       "text": "もう忘れてしまったかな"
@@ -178,6 +178,160 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-211",
+      "rowKey": "花に亡霊",
+      "audioSha256": "c61a71990cc76a18eb4f8f8ccab1f925b94722fcab78f655d0eed9279b29877e",
+      "sourceId": 1442466883,
+      "sourceSha256": "3a99ff7aee01598f6cae19339617cbcaadbd980798876701cd9aaddd2a201dfd",
+      "durationSeconds": 240.420227,
+      "humanVerified": false,
+      "evidenceSha256": "04296c6de608a290939b4ec13d8dd41a7611a8f8b10ba3817bced2e43ce2b703",
+      "sections": [
+        {
+          "sourceIndices": [
+            22,
+            23,
+            24,
+            25,
+            29,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 22,
+          "sourceTime": 120.1,
+          "sourceText": "言葉も全部忘れて",
+          "audioStart": 122.44,
+          "audioEnd": 125.06,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 122.59,
+          "sourceText": "君は笑ってる",
+          "audioStart": 125.26562259306804,
+          "audioEnd": 125.31562259306804,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 124.43,
+          "sourceText": "夏を待っている僕ら亡霊だ",
+          "audioStart": 127.35363286264443,
+          "audioEnd": 127.40363286264443,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 127.89,
+          "sourceText": "心をもっと教えて",
+          "audioStart": 131.28,
+          "audioEnd": 133.08,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 168.74,
+          "sourceText": "色褪せないように",
+          "audioStart": 171.66,
+          "audioEnd": 173.46,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 181.36,
+          "sourceText": "言葉をもっと教えて",
+          "audioStart": 183.56,
+          "audioEnd": 186.34,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 183.86,
+          "sourceText": "さよならだって教えて",
+          "audioStart": 186.34,
+          "audioEnd": 188.44,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 186.76,
+          "sourceText": "今も見るんだよ",
+          "audioStart": 189.06,
+          "audioEnd": 190.74,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 188.5,
+          "sourceText": "夏に咲いてる花に亡霊を",
+          "audioStart": 190.82,
+          "audioEnd": 194.5,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 194.83,
+          "sourceText": "時間じゃなくて心を",
+          "audioStart": 197.28,
+          "audioEnd": 200.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 197.43,
+          "sourceText": "浅い呼吸をする、汗を拭って夏めく",
+          "audioStart": 200.44,
+          "audioEnd": 205.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 207.81,
+          "sourceText": "夏の匂いがする",
+          "audioStart": 210.28,
+          "audioEnd": 213.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 227.12,
+          "sourceText": "もう忘れてしまったかな",
+          "audioStart": 229.7,
+          "audioEnd": 232.24,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

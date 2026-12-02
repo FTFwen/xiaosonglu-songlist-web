@@ -159,18 +159,18 @@
     "timedLineCount": 61
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-181-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 303.462,
+    "audioDurationSeconds": 303.461,
     "sourceFirstLine": {
       "t": 2.187,
       "text": "涙流すことすら無いまま"
     },
     "anchorCandidate": {
       "audioSeconds": 1.08,
-      "endSeconds": 2.0,
+      "endSeconds": 2,
       "similarity": 0.15384615384615385,
       "recognizedText": "いい?",
       "meanProbability": 0.209,
@@ -179,6 +179,394 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-181",
+      "rowKey": "たぶん",
+      "audioSha256": "3b2511c99a7b6736b4182976baba3e0326224e5b94d7e48f472843f02878ddb0",
+      "sourceId": 1500152660,
+      "sourceSha256": "da327d622a8b443b5bbffe6f81c2028f0a6750baffa8660c8a1e9da5ce3f503f",
+      "durationSeconds": 303.461224,
+      "humanVerified": false,
+      "evidenceSha256": "b6f4559efa9a38b85cfa32fb72a1c43aa13be4fca088149a16e0314bd59ad510",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "sourceIndices": [
+            37,
+            41,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            53,
+            55,
+            56,
+            57,
+            58,
+            62
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 2.187,
+          "sourceText": "涙流すことすら無いまま",
+          "audioStart": 51.02,
+          "audioEnd": 55.1,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 7.437,
+          "sourceText": "過ごした日々の痕一つも残さずに",
+          "audioStart": 55.1,
+          "audioEnd": 63.1,
+          "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 16.805,
+          "sourceText": "さよならだ",
+          "audioStart": 64.5,
+          "audioEnd": 66.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 23.438,
+          "sourceText": "一人で迎えた朝に",
+          "audioStart": 71.26,
+          "audioEnd": 74.14,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 31.594,
+          "sourceText": "目を閉じたまま考えてた",
+          "audioStart": 79.46,
+          "audioEnd": 80.68,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 34.36,
+          "sourceText": "悪いのは誰だ",
+          "audioStart": 82.25040588235294,
+          "audioEnd": 82.30040588235293,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 38.394,
+          "sourceText": "分かんないよ",
+          "audioStart": 86.32,
+          "audioEnd": 87.6,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 39.827,
+          "sourceText": "誰のせいでもない",
+          "audioStart": 87.6,
+          "audioEnd": 90.52,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 44.227,
+          "sourceText": "僕らは何回だってきっと",
+          "audioStart": 92.12,
+          "audioEnd": 95.08,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 47.21,
+          "sourceText": "そう何年だってきっと",
+          "audioStart": 95.08,
+          "audioEnd": 97.88,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 50.127,
+          "sourceText": "さよならと共に終わるだけなんだ",
+          "audioStart": 97.88,
+          "audioEnd": 103.1,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 55.427,
+          "sourceText": "仕方がないよきっと",
+          "audioStart": 103.1,
+          "audioEnd": 105.84,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 57.928,
+          "sourceText": "\"おかえり\"",
+          "audioStart": 105.8692231884058,
+          "audioEnd": 105.9192231884058,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 58.877,
+          "sourceText": "思わず零れた言葉は",
+          "audioStart": 106.92,
+          "audioEnd": 110.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 76.944,
+          "sourceText": "ふと想う誰かのこと",
+          "audioStart": 124.78,
+          "audioEnd": 127.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 79.61,
+          "sourceText": "⼆⼈で過ごした⽇々の",
+          "audioStart": 127.28,
+          "audioEnd": 130.14,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 82.26,
+          "sourceText": "当たり前がまだ残っている",
+          "audioStart": 130.04887576149162,
+          "audioEnd": 130.09887576149163,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 85.027,
+          "sourceText": "悪いのは君だ",
+          "audioStart": 132.94,
+          "audioEnd": 136.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 89.111,
+          "sourceText": "そうだっけ",
+          "audioStart": 136.6,
+          "audioEnd": 137.82999999999998,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 90.295,
+          "sourceText": "悪いのは僕だ",
+          "audioStart": 138.26,
+          "audioEnd": 140.5,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 127.382,
+          "sourceText": "仕方がないよきっと",
+          "audioStart": 175.12,
+          "audioEnd": 177.8,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 154.396,
+          "sourceText": "分かり合えないことなんてさ",
+          "audioStart": 201.78,
+          "audioEnd": 204.46,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 159.097,
+          "sourceText": "全てを許し合えるわけじゃないから",
+          "audioStart": 206.82,
+          "audioEnd": 212.46,
+          "similarity": 0.8484848484848485,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 164.663,
+          "sourceText": "ただ優しさの⽇々を",
+          "audioStart": 212.46,
+          "audioEnd": 214.32,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 167.047,
+          "sourceText": "⾟い⽇々と感じてしまったのなら",
+          "audioStart": 215.36,
+          "audioEnd": 218.76,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 171.031,
+          "sourceText": "戻れないから",
+          "audioStart": 218.76,
+          "audioEnd": 223.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 177.619,
+          "sourceText": "僕らは何回だってきっと",
+          "audioStart": 225.35999999999999,
+          "audioEnd": 228.26,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 180.32,
+          "sourceText": "僕らは何回だってきっと",
+          "audioStart": 228.26,
+          "audioEnd": 231.14,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 183.388,
+          "sourceText": "そう何年だってきっと",
+          "audioStart": 231.14,
+          "audioEnd": 233.82,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 185.903,
+          "sourceText": "さよならと共に終わるだけなんだ",
+          "audioStart": 233.82,
+          "audioEnd": 239.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 194.888,
+          "sourceText": "思わず零れた⾔葉は",
+          "audioStart": 243.66,
+          "audioEnd": 246.86,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 201.051,
+          "sourceText": "それでも何回だってきっと",
+          "audioStart": 248.64,
+          "audioEnd": 252.42,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 204.387,
+          "sourceText": "そう何年だってきっと",
+          "audioStart": 252.42,
+          "audioEnd": 255.24,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 207.152,
+          "sourceText": "始まりに戻ることが出来たなら",
+          "audioStart": 255.24,
+          "audioEnd": 259.1,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 212.668,
+          "sourceText": "なんて思ってしまうよ",
+          "audioStart": 260.72,
+          "audioEnd": 263.16,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 222.768,
+          "sourceText": "少し冷えた朝だ",
+          "audioStart": 270.8,
+          "audioEnd": 273.38,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

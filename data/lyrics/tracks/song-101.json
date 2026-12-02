@@ -162,7 +162,7 @@
     "timedLineCount": 18
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-101-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -219,6 +219,190 @@
     "timeline": {
       "scale": 1,
       "interceptSeconds": 0.453
+    },
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-101",
+      "rowKey": "想和你迎着台风去看海",
+      "audioSha256": "9bd41e2a8c179302aee34e9186a6184a934a7ec0d04fa8b5e8c8c0cafbd0c2ce",
+      "sourceId": 1979042819,
+      "sourceSha256": "56b1320ca94bbbcd83905618771527376ebb30e391b48c95b45d9a668f229dc6",
+      "durationSeconds": 102.037333,
+      "humanVerified": false,
+      "evidenceSha256": "0f056ded6425fc02cb43aac1789554b665e88dd89c2b6240755768587eaf0626",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 15.06,
+          "sourceText": "一个不小心，和你撞满怀",
+          "audioStart": 15.32,
+          "audioEnd": 19.8,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 19.073,
+          "sourceText": "刚想开口骂，心却跳起来",
+          "audioStart": 20.18,
+          "audioEnd": 23.32,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 22.951,
+          "sourceText": "我说命运呐，有时也不坏",
+          "audioStart": 23.56,
+          "audioEnd": 27.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 26.873,
+          "sourceText": "居然是我的菜",
+          "audioStart": 27.66,
+          "audioEnd": 31.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 30.615,
+          "sourceText": "六七八年来，单身的自在",
+          "audioStart": 31.04,
+          "audioEnd": 35.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 34.413,
+          "sourceText": "看来注定要，被你被你破坏",
+          "audioStart": 35.28,
+          "audioEnd": 39.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 38.368,
+          "sourceText": "谁叫你Sunshine，我也挺可爱",
+          "audioStart": 39.21679233544855,
+          "audioEnd": 39.26679233544855,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 42.45,
+          "sourceText": "那就听月老安排",
+          "audioStart": 43.28,
+          "audioEnd": 46.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 47.44,
+          "sourceText": "哎呀哎呀什么样的约会才能算足够的浪漫",
+          "audioStart": 47.940000000000005,
+          "audioEnd": 55.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 54.227,
+          "sourceText": "才能每一分钟都精彩",
+          "audioStart": 55.04,
+          "audioEnd": 58.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 58.12,
+          "sourceText": "想坐你的单车到最美的海去游泳",
+          "audioStart": 58.98,
+          "audioEnd": 63.38,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 62.603,
+          "sourceText": "最好突然下起大雨再刮一阵台风",
+          "audioStart": 63.38,
+          "audioEnd": 67.22,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 66.419,
+          "sourceText": "吹走度假的游客只剩下你",
+          "audioStart": 67.8,
+          "audioEnd": 70.56,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 69.597,
+          "sourceText": "保护我",
+          "audioStart": 70.57131209503238,
+          "audioEnd": 70.62131209503238,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 73.827,
+          "sourceText": "就算风大浪大靠着你就不会害怕",
+          "audioStart": 74.25999999999999,
+          "audioEnd": 78.84,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 81.913,
+          "sourceText": "我们顶着被风吹乱的头发",
+          "audioStart": 82.6,
+          "audioEnd": 85.96,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
     }
   }
 }

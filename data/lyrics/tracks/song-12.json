@@ -165,11 +165,11 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-12-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 189.939,
+    "audioDurationSeconds": 189.94,
     "sourceFirstLine": {
       "t": 0.59,
       "text": "紧闭的玻璃窗"
@@ -185,6 +185,330 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-12",
+      "rowKey": "花粉症",
+      "audioSha256": "9c673395e93b1e1d6f8f914e71fadaf55ed46f3a0c3d9d8b3cfff62b71eeede1",
+      "sourceId": 1833149333,
+      "sourceSha256": "b32343f7ca4f562b4324ece0ea6b09141073490d0f51fcfc01b7f5520b0e2916",
+      "durationSeconds": 189.939592,
+      "humanVerified": false,
+      "evidenceSha256": "0a7dec5be45a088f446b910d5a6cd0418e39ecae105588d4a3314db981f84a32",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            13,
+            14,
+            15,
+            17,
+            20,
+            21,
+            23,
+            25,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 0.59,
+          "sourceText": "紧闭的玻璃窗",
+          "audioStart": 5,
+          "audioEnd": 8.88,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 8.22,
+          "sourceText": "被季节遗忘的地方",
+          "audioStart": 9.66,
+          "audioEnd": 15.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 14.74,
+          "sourceText": "她静静眺望",
+          "audioStart": 17.38,
+          "audioEnd": 20.86,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 19.76,
+          "sourceText": "窗外万物生长",
+          "audioStart": 21.62,
+          "audioEnd": 24.48,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 25.76,
+          "sourceText": "花海间徜徉",
+          "audioStart": 27.35695198329854,
+          "audioEnd": 27.40695198329854,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 27.85,
+          "sourceText": "长发飞扬",
+          "audioStart": 29.355323590814198,
+          "audioEnd": 29.4053235908142,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 29.34,
+          "sourceText": "那是每个少女的梦想",
+          "audioStart": 30.78,
+          "audioEnd": 33.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 41.3,
+          "sourceText": "只是触不可及的天堂",
+          "audioStart": 42.8,
+          "audioEnd": 45.88,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 44.35,
+          "sourceText": "剧毒的芬芳",
+          "audioStart": 45.88,
+          "audioEnd": 47.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 45.93,
+          "sourceText": "要怎么抵挡",
+          "audioStart": 47.44,
+          "audioEnd": 48.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 74.19,
+          "sourceText": "花园正好春光",
+          "audioStart": 75.5,
+          "audioEnd": 80.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 91.66,
+          "sourceText": "不敢抬头去看",
+          "audioStart": 92.72,
+          "audioEnd": 98.9,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 97.86,
+          "sourceText": "眼睛在发痒",
+          "audioStart": 98.9,
+          "audioEnd": 101.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 101.51,
+          "sourceText": "那是对谁过敏的症状",
+          "audioStart": 102.74,
+          "audioEnd": 105.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 105.83,
+          "sourceText": "千花绽放四面八方",
+          "audioStart": 107.82,
+          "audioEnd": 111.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 113.33,
+          "sourceText": "明明一点都没有悲伤",
+          "audioStart": 114.86,
+          "audioEnd": 117.8,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 116.46,
+          "sourceText": "像大病一场",
+          "audioStart": 117.96205357142856,
+          "audioEnd": 118.01205357142855,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 117.81,
+          "sourceText": "来不及反抗",
+          "audioStart": 119.3,
+          "audioEnd": 120.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 119.4,
+          "sourceText": "就投降",
+          "audioStart": 120.79502890173411,
+          "audioEnd": 120.84502890173411,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 123,
+          "sourceText": "不愿敞开的心房",
+          "audioStart": 124.18,
+          "audioEnd": 126.46,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 125.99,
+          "sourceText": "禁止探望的病房",
+          "audioStart": 127.50222222222222,
+          "audioEnd": 127.55222222222221,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 128.58,
+          "sourceText": "拼凑虚伪的意象",
+          "audioStart": 130.38,
+          "audioEnd": 132.58,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 131.93,
+          "sourceText": "描绘冰冷的诗行",
+          "audioStart": 133.4,
+          "audioEnd": 135.58,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 148.71,
+          "sourceText": "春天太漫长",
+          "audioStart": 149.92,
+          "audioEnd": 152.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 152.13,
+          "sourceText": "太美丽的总是太虚妄",
+          "audioStart": 153.78,
+          "audioEnd": 156.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 155.19,
+          "sourceText": "吞吃胶囊",
+          "audioStart": 157.13822033898305,
+          "audioEnd": 157.18822033898306,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 156.85,
+          "sourceText": "延长冬眠自我流放",
+          "audioStart": 158.96,
+          "audioEnd": 162.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 161.16,
+          "sourceText": "也许吧",
+          "audioStart": 163.36222539229672,
+          "audioEnd": 163.41222539229673,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 162.74,
+          "sourceText": "下个季节",
+          "audioStart": 164.97603423680457,
+          "audioEnd": 165.02603423680458,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 163.86,
+          "sourceText": "会有人为自己打开窗",
+          "audioStart": 166.12,
+          "audioEnd": 168.48,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

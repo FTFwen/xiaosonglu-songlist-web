@@ -172,11 +172,11 @@
     "timedLineCount": 30
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-113-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 232.641,
+    "audioDurationSeconds": 232.64,
     "sourceFirstLine": {
       "t": 15.11,
       "text": "固执押韵的排比"
@@ -192,7 +192,101 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-113",
+      "rowKey": "虚拟",
+      "audioSha256": "01c537ef54b7ac63ff4c952c0d61e713eebab565d1309c321714cb03e0885081",
+      "sourceId": 421423808,
+      "sourceSha256": "cc6e4170f45339b4c9131abf0babc91ad46fe64849cf9c66becd41ba5a29a299",
+      "durationSeconds": 232.640227,
+      "humanVerified": false,
+      "evidenceSha256": "a1aad2666a08688136efe82c3fda8b2d2217262afb5f7cea4f2b8d862ad3011c",
+      "sections": [
+        {
+          "sourceIndices": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 18,
+          "sourceTime": 99.89,
+          "sourceText": "固执空洞的声音",
+          "audioStart": 100.7,
+          "audioEnd": 104.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 103.38,
+          "sourceText": "摇摇晃晃情绪却满溢",
+          "audioStart": 104.56,
+          "audioEnd": 109,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 110.43,
+          "sourceText": "你是我未曾拥有无法捕捉的亲昵",
+          "audioStart": 110.58,
+          "audioEnd": 114.64,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 114.18,
+          "sourceText": "我却有你的吻你的魂你的心",
+          "audioStart": 114.92,
+          "audioEnd": 118.58,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 117.94,
+          "sourceText": "载着我飞呀飞呀飞 越过了意义",
+          "audioStart": 119.14,
+          "audioEnd": 125.34,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 125.25,
+          "sourceText": "你是我朝夕相伴触手可及的虚拟",
+          "audioStart": 125.34,
+          "audioEnd": 129.6,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 128.74,
+          "sourceText": "陪着我像纸笔像自己像雨滴",
+          "audioStart": 129.6,
+          "audioEnd": 133.4,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "虚拟",
   "edition": "",

@@ -182,7 +182,7 @@
     "timedLineCount": 58
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-110-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -192,7 +192,7 @@
       "text": "妄想症系列"
     },
     "anchorCandidate": {
-      "audioSeconds": 34.0,
+      "audioSeconds": 34,
       "endSeconds": 34.88,
       "similarity": 0.2857142857142857,
       "recognizedText": "我想",
@@ -202,6 +202,244 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-110",
+      "rowKey": "四重罪孽",
+      "audioSha256": "4c2a8ccc2907107ef4b67241307f5945cb5f9369485b3349c9bb257ab9e09b57",
+      "sourceId": 407764392,
+      "sourceSha256": "77076790c2f85bea207c6a3610a1029b800f82f677017dfd6dd2fbcea4fd1055",
+      "durationSeconds": 229.692222,
+      "humanVerified": false,
+      "evidenceSha256": "2b55b34104cb95bdd55aac36e3d40c7f9161d21ba9e3f70b981bf4d88cc566e8",
+      "sections": [
+        {
+          "sourceIndices": [
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            40,
+            42,
+            44,
+            45,
+            46
+          ]
+        },
+        {
+          "sourceIndices": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 30,
+          "sourceTime": 112.03,
+          "sourceText": "她最近心有郁结 不再常常绽放笑脸",
+          "audioStart": 114.88,
+          "audioEnd": 118.62,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 116.03,
+          "sourceText": "我也有一天梦见 亲手将她撕裂",
+          "audioStart": 118.62,
+          "audioEnd": 122.62,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 120,
+          "sourceText": "即便 这个世界要毁灭",
+          "audioStart": 122.62,
+          "audioEnd": 125.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 123,
+          "sourceText": "我也会遵守诺言 挡在她身前",
+          "audioStart": 125.58,
+          "audioEnd": 130.6,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 128.08,
+          "sourceText": "自己举起了刀尖 这样一切就会终结",
+          "audioStart": 130.6,
+          "audioEnd": 134.6,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 132.08,
+          "sourceText": "无法将现实分辨 不如潇洒去也",
+          "audioStart": 134.6,
+          "audioEnd": 138.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 136.06,
+          "sourceText": "再见 脑海有身影浮现",
+          "audioStart": 139.36,
+          "audioEnd": 141.54,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 139.05,
+          "sourceText": "突然没有了勇气 刀掉在脚边",
+          "audioStart": 142,
+          "audioEnd": 146.28,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 147.88,
+          "sourceText": "哭着撒娇喊着绝望",
+          "audioStart": 150.3,
+          "audioEnd": 152.4,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 151.48,
+          "sourceText": "深陷在重重妄想的泥沼",
+          "audioStart": 154.68,
+          "audioEnd": 156.24,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 156,
+          "sourceText": "将所有梦想陪葬",
+          "audioStart": 158.56,
+          "audioEnd": 160.4,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 157.8,
+          "sourceText": "招来自作自受的时光",
+          "audioStart": 160.7,
+          "audioEnd": 162.12,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 159.5,
+          "sourceText": "现在向下穿越 向下穿越 主人还了我自由",
+          "audioStart": 162.12,
+          "audioEnd": 166.02,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 191.54,
+          "sourceText": "现在向下穿越 向下穿越 主人还了我自由",
+          "audioStart": 194.12,
+          "audioEnd": 198.04,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 195.48,
+          "sourceText": "各位观众朋友 观众朋友 有没有将我想念",
+          "audioStart": 198.04,
+          "audioEnd": 202.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 199.49,
+          "sourceText": "我不会再离开 因为有着 恐惧在她血里面",
+          "audioStart": 202.12,
+          "audioEnd": 206.08,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 203.48,
+          "sourceText": "我要继续加害 继续加害 妄想的女孩",
+          "audioStart": 206.08,
+          "audioEnd": 210.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 207.49,
+          "sourceText": "现在向下穿越 向下穿越 反思我犯的罪孽",
+          "audioStart": 210.12,
+          "audioEnd": 213.18,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 211.53,
+          "sourceText": "该要怎么祈求 怎么祈求 才能够被谁(将她)拯救",
+          "audioStart": 214.16,
+          "audioEnd": 218.08,
+          "similarity": 0.9444444444444444,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 215.61,
+          "sourceText": "我（她）是罪魁祸首 失去自由 最最该死的妖怪",
+          "audioStart": 218.1439405204461,
+          "audioEnd": 218.19394052044612,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 219.6,
+          "sourceText": "我（她）是无法停止 无法停止 妄想的女孩",
+          "audioStart": 222.04,
+          "audioEnd": 227.16,
+          "similarity": 0.967741935483871,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

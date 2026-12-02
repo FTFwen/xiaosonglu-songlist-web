@@ -139,19 +139,19 @@
     "timedLineCount": 55
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-229-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 211.394,
+    "audioDurationSeconds": 211.395,
     "sourceFirstLine": {
       "t": 6,
       "text": "绘:王刃、唯Tu（封面）"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 30.44,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "終",
       "meanProbability": 0.469,
       "tokenPrefixOnly": false
@@ -159,7 +159,101 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-229",
+      "rowKey": "为谁而为",
+      "audioSha256": "998f8ec0f914a1a432f3726a7b056ea602bb9ce3d575b304871dac45fada6f57",
+      "sourceId": 1335760301,
+      "sourceSha256": "ac4612dd385a97f9b5cbc0e1546418ae760ed8ce2debfd6f157fc1b316cd071b",
+      "durationSeconds": 211.395215,
+      "humanVerified": false,
+      "evidenceSha256": "70cd46b6c41c88c76807a394f548a61eea37a176d47fa495dd3b4bac7a4e828b",
+      "sections": [
+        {
+          "sourceIndices": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 50,
+          "sourceTime": 170.14,
+          "sourceText": "陪在我的身边",
+          "audioStart": 173,
+          "audioEnd": 176.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 188.65,
+          "sourceText": "倚在你熟睡着的窗台",
+          "audioStart": 191.8,
+          "audioEnd": 193.8,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 190.9,
+          "sourceText": "望着断线的风筝",
+          "audioStart": 193.8,
+          "audioEnd": 195.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 192.6,
+          "sourceText": "被找回后那孩子喜出望外",
+          "audioStart": 195.53903966597076,
+          "audioEnd": 195.58903966597077,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 195.69,
+          "sourceText": "被从深海唤醒的生活",
+          "audioStart": 198.7,
+          "audioEnd": 200.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 197.87,
+          "sourceText": "终于温暖了起来",
+          "audioStart": 200.84,
+          "audioEnd": 202.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 199.71,
+          "sourceText": "在万家灯火中又添上一盏",
+          "audioStart": 202.66,
+          "audioEnd": 207.26,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "为谁而为",
   "edition": "",

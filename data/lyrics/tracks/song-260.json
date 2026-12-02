@@ -160,11 +160,11 @@
     "timedLineCount": 18
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-260-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 245.312,
+    "audioDurationSeconds": 245.311,
     "sourceFirstLine": {
       "t": 48.2,
       "text": "在我的怀里 在你的眼里"
@@ -180,6 +180,120 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-260",
+      "rowKey": "贝加尔湖畔",
+      "audioSha256": "6dec1a7f759a7e911aaa3e1c16181d5a0394ae50e57da8bb2517b2319c9adcff",
+      "sourceId": 109998,
+      "sourceSha256": "be2f28a1f4e189c5a429e11270d9768f0608fafe2838c6202235075690a2aacd",
+      "durationSeconds": 245.311333,
+      "humanVerified": false,
+      "evidenceSha256": "45ee528873fb4f3282c50a12ea3cc2890a23bc93f9150434dc50c4f48d1490c9",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 48.2,
+          "sourceText": "在我的怀里 在你的眼里",
+          "audioStart": 49.519999999999996,
+          "audioEnd": 57.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 56.18,
+          "sourceText": "那里春风沉醉 那里绿草如茵",
+          "audioStart": 57.74,
+          "audioEnd": 62.94,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 64.03,
+          "sourceText": "月光把爱恋 洒满了湖面",
+          "audioStart": 65.76,
+          "audioEnd": 73.78,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 72.03,
+          "sourceText": "两个人的篝火 照亮整个夜晚",
+          "audioStart": 73.78,
+          "audioEnd": 79.96,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 86.09,
+          "sourceText": "那变换的脚步 让我们难牵手",
+          "audioStart": 87.52,
+          "audioEnd": 95.7,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 93.9,
+          "sourceText": "这一生一世 有多少你我",
+          "audioStart": 95.7,
+          "audioEnd": 103.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 102.03,
+          "sourceText": "被吞没在月光如水的夜里",
+          "audioStart": 103.46,
+          "audioEnd": 115.22,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 113.8,
+          "sourceText": "多想某一天 往日又重现",
+          "audioStart": 115.71,
+          "audioEnd": 123.52,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 121.9,
+          "sourceText": "我们流连忘返 在贝加尔湖畔",
+          "audioStart": 123.52,
+          "audioEnd": 127.62,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

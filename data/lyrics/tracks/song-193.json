@@ -159,7 +159,7 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-193-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,6 +179,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-193",
+      "rowKey": "又三郎",
+      "audioSha256": "ebf5d8faf2c3b1bcc0ffbdfd13f20733b81f6053251d79fb4802b9a2f5e59b78",
+      "sourceId": 1850977722,
+      "sourceSha256": "4b4bf572af5031c4af0570e982b8655cd09989135a0a79e574564a33236be499",
+      "durationSeconds": 228.902222,
+      "humanVerified": false,
+      "evidenceSha256": "0f64a68a94cd3e2f184338b2723676f8834c2aa2a6a009e5fb8447ac77c5dd4f",
+      "sections": [
+        {
+          "sourceIndices": [
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 22,
+          "sourceTime": 123.886,
+          "sourceText": "それじゃもっと酷い雨を",
+          "audioStart": 124.72,
+          "audioEnd": 126.18,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 126.332,
+          "sourceText": "この気分も飛ばす風を",
+          "audioStart": 127.20976108456495,
+          "audioEnd": 127.25976108456494,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 132.885,
+          "sourceText": "吹けば青嵐",
+          "audioStart": 133.88,
+          "audioEnd": 137.05,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 136.996,
+          "sourceText": "何もかも捨ててしまえ",
+          "audioStart": 137.66,
+          "audioEnd": 141.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 141.694,
+          "sourceText": "今に僕らこのままじゃ",
+          "audioStart": 142.44,
+          "audioEnd": 147.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 146.523,
+          "sourceText": "誰かも忘れてしまう",
+          "audioStart": 147.32,
+          "audioEnd": 152.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 151.226,
+          "sourceText": "青い胡桃も吹き飛ばせ",
+          "audioStart": 152.26,
+          "audioEnd": 156.72,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 160.713,
+          "sourceText": "もっと大きく　酷く大きく",
+          "audioStart": 161.8,
+          "audioEnd": 166.62,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 165.546,
+          "sourceText": "この街を壊す風を",
+          "audioStart": 167.06324978392394,
+          "audioEnd": 167.11324978392395,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 171.126,
+          "sourceText": "吹けよ青嵐",
+          "audioStart": 173.14,
+          "audioEnd": 176.06,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 175.255,
+          "sourceText": "何もかも捨ててしまえ",
+          "audioStart": 176.38,
+          "audioEnd": 180.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 179.953,
+          "sourceText": "悲しみも夢も全て飛ばしてゆけ、又三郎",
+          "audioStart": 180.82,
+          "audioEnd": 187.64,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 190.502,
+          "sourceText": "行けば永い道",
+          "audioStart": 191.62,
+          "audioEnd": 195.26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 194.366,
+          "sourceText": "言葉が貴方の風だ",
+          "audioStart": 195.3554538078127,
+          "audioEnd": 195.4054538078127,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 199.129,
+          "sourceText": "誰も何も言えぬほど",
+          "audioStart": 199.96,
+          "audioEnd": 204.88,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 203.895,
+          "sourceText": "僕らを呑み込んでゆけ",
+          "audioStart": 204.88,
+          "audioEnd": 210.42,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -160,7 +160,7 @@
     "timedLineCount": 31
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-272-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -180,6 +180,210 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-272",
+      "rowKey": "春夏秋冬",
+      "audioSha256": "60dc0a6b1ae70ef17c6e835db88ddeb69f7111786067c9bed8c1233c5de75b3c",
+      "sourceId": 1342571623,
+      "sourceSha256": "c19f3f2ffea3dee7b1784666991c43aba6ee8b48fcef2a7502e3cc756fb45aa4",
+      "durationSeconds": 181.525333,
+      "humanVerified": false,
+      "evidenceSha256": "776c59f220d7d8e71591aa62ec7682f8d718d2b5b9fbf6867c547056c6465e69",
+      "sections": [
+        {
+          "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 56.6,
+          "sourceText": "春去春又归来",
+          "audioStart": 57.68,
+          "audioEnd": 59.2,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 58.2,
+          "sourceText": "无奈人心 却似覆水 一去就走远",
+          "audioStart": 59.2,
+          "audioEnd": 62.7,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 61.8,
+          "sourceText": "如果你想要春天 我就是桃花舞翩翩",
+          "audioStart": 62.7,
+          "audioEnd": 65.88,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 65.55,
+          "sourceText": "如果你想要夏天 我就是半支莲",
+          "audioStart": 66.5,
+          "audioEnd": 69.44,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 69.35,
+          "sourceText": "可是季节转变 人转眼",
+          "audioStart": 70.28,
+          "audioEnd": 73.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 72.16,
+          "sourceText": "最伤心是我为你而变 你说我善变",
+          "audioStart": 73.16,
+          "audioEnd": 77.92,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 77.36,
+          "sourceText": "如果你想要秋天 我就是红叶满人间",
+          "audioStart": 77.92,
+          "audioEnd": 81.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 80.86,
+          "sourceText": "如果你想要冬天 我就是寒江雪",
+          "audioStart": 81.72,
+          "audioEnd": 85.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 84.61,
+          "sourceText": "可是季节转变 人转眼",
+          "audioStart": 85.36,
+          "audioEnd": 88.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 87.51,
+          "sourceText": "最伤心是我因爱未眠 你说我肤浅",
+          "audioStart": 88.42,
+          "audioEnd": 92.02,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 120.88,
+          "sourceText": "如果你想要春天 就去看桃花舞翩翩",
+          "audioStart": 121.61999999999999,
+          "audioEnd": 124.88,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 124.68,
+          "sourceText": "如果你想要夏天 请摘下半支莲",
+          "audioStart": 125.58,
+          "audioEnd": 128.52,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 128.48,
+          "sourceText": "就算季节转变 人转眼",
+          "audioStart": 128.98,
+          "audioEnd": 132.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 131.33,
+          "sourceText": "我不会为你再作改变 爱本来善变",
+          "audioStart": 132.14,
+          "audioEnd": 136.96,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 136.23,
+          "sourceText": "如果你想要秋天 就去看红叶满人间",
+          "audioStart": 136.96,
+          "audioEnd": 140.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 139.83,
+          "sourceText": "如果你想要冬天 请独钓寒江雪",
+          "audioStart": 140.76,
+          "audioEnd": 143.24,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 143.73,
+          "sourceText": "无论季节转变 人转眼",
+          "audioStart": 144.44,
+          "audioEnd": 147.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 152.33,
+          "sourceText": "可爱让我凝练",
+          "audioStart": 153,
+          "audioEnd": 155.52,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -161,7 +161,7 @@
     "timedLineCount": 58
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-227-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -181,6 +181,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-227",
+      "rowKey": "しかばねの踊り",
+      "audioSha256": "56d530739388aadf4b9a32b81f6ecdd10ede11cf7d107ddd86de8eacf4ce4e35",
+      "sourceId": 29185031,
+      "sourceSha256": "b5981eebf13388f39b9e51da58418fd1177fa6fa5aee616afb33c84743c9944a",
+      "durationSeconds": 455.436213,
+      "humanVerified": false,
+      "evidenceSha256": "3ad0fa156c6bffb057b8ab3eeb82c14bea592f7d926a642a31a5aa6e5fdf3820",
+      "sections": [
+        {
+          "sourceIndices": [
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 32,
+          "sourceTime": 112.5,
+          "sourceText": "それだけで",
+          "audioStart": 115.82,
+          "audioEnd": 117.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 113.8,
+          "sourceText": "キライな自分に刑事罰",
+          "audioStart": 117.66,
+          "audioEnd": 120.34,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 117.262,
+          "sourceText": "ぐるぐる思考の解放",
+          "audioStart": 120.34,
+          "audioEnd": 123.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 120.381,
+          "sourceText": "まずは一歩一歩一歩",
+          "audioStart": 123.32,
+          "audioEnd": 125.84,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 123.35,
+          "sourceText": "その調子 おいで",
+          "audioStart": 126.54,
+          "audioEnd": 134.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

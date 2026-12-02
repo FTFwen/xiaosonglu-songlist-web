@@ -140,7 +140,7 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-164-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -160,7 +160,161 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-164",
+      "rowKey": "生死一舞的爱语",
+      "audioSha256": "c655bdf1311553504db05243fcc06c827e3bc8ae8dfe679a6941b2728fc83ce3",
+      "sourceId": 478391482,
+      "sourceSha256": "ba208ba5eef743b5589641496c61124302a36630863f7cc6d0390334d13de37c",
+      "durationSeconds": 218.368333,
+      "humanVerified": false,
+      "evidenceSha256": "7519b44de265c095a76d3bd6290d709012a9e585e40df62fd6212f9dcec24811",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            19,
+            20,
+            21,
+            22
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 33.27,
+          "sourceText": "日夜交替 大风吹起",
+          "audioStart": 30,
+          "audioEnd": 37.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 41.64,
+          "sourceText": "我一生所有旦夕",
+          "audioStart": 38.35,
+          "audioEnd": 40.98,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 45.85,
+          "sourceText": "都觊觎她的美丽",
+          "audioStart": 42.68,
+          "audioEnd": 46.96,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 58.65,
+          "sourceText": "我是龙舌兰的花朵",
+          "audioStart": 55.400000000000006,
+          "audioEnd": 59.74,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 63.14,
+          "sourceText": "愿为你生死一舞",
+          "audioStart": 60.5,
+          "audioEnd": 62.9,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 67.4,
+          "sourceText": "祈求着能得你轻抚",
+          "audioStart": 64.08,
+          "audioEnd": 68.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 75.53,
+          "sourceText": "时光挟着崇拜回溯",
+          "audioStart": 72.89077294685991,
+          "audioEnd": 72.94077294685991,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 79.82,
+          "sourceText": "第一眼就怦然心动",
+          "audioStart": 77.54,
+          "audioEnd": 80.84,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 84.15,
+          "sourceText": "还管它什么对错",
+          "audioStart": 80.84,
+          "audioEnd": 87.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 117.91,
+          "sourceText": "你所爱的 一定是我",
+          "audioStart": 114.72,
+          "audioEnd": 122.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 126.48,
+          "sourceText": "我是龙舌兰的花朵",
+          "audioStart": 123.16,
+          "audioEnd": 127.68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 130.84,
+          "sourceText": "酿着爱情的毒果",
+          "audioStart": 127.68,
+          "audioEnd": 131.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 135.06,
+          "sourceText": "这一杯叫做脆弱",
+          "audioStart": 131.98,
+          "audioEnd": 140.34,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "生死一舞的爱语",
   "edition": "",

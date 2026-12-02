@@ -158,11 +158,11 @@
     "timedLineCount": 49
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-174-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 266.286,
+    "audioDurationSeconds": 266.287,
     "sourceFirstLine": {
       "t": 16.29,
       "text": "回忆像个说书的人"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 27.96,
       "endSeconds": 28.04,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.005,
       "tokenPrefixOnly": false
@@ -178,6 +178,384 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-174",
+      "rowKey": "小小",
+      "audioSha256": "9f975bfa15ae9e93899a9defdef8ad25d23d01c145aa829abadd915b39e8a9fd",
+      "sourceId": 287231,
+      "sourceSha256": "0b758e9583bc122dfcc4466c6e4839b50b948f817a70baa13b75606d76f1435c",
+      "durationSeconds": 266.287211,
+      "humanVerified": false,
+      "evidenceSha256": "efc6eda8213ecdec47c8023a95d15c2b8d4f0bc4f30458044432f1b8cd0a584c",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24
+          ]
+        },
+        {
+          "sourceIndices": [
+            33,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 16.29,
+          "sourceText": "回忆像个说书的人",
+          "audioStart": 19.740000000000002,
+          "audioEnd": 23.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 20.16,
+          "sourceText": "用充满乡音的口吻",
+          "audioStart": 23.660000000000004,
+          "audioEnd": 27.58,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 24.28,
+          "sourceText": "跳过水坑 绕过小村",
+          "audioStart": 27.58,
+          "audioEnd": 31.68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 28.22,
+          "sourceText": "等相遇的缘分",
+          "audioStart": 31.68,
+          "audioEnd": 35.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 32.28,
+          "sourceText": "你用泥巴捏一座城",
+          "audioStart": 35.7,
+          "audioEnd": 39.66,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 36.09,
+          "sourceText": "说将来要娶我进门",
+          "audioStart": 39.66,
+          "audioEnd": 43.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 48.22,
+          "sourceText": "小小的誓言还不稳",
+          "audioStart": 51.46,
+          "audioEnd": 54.36,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 52.16,
+          "sourceText": "小小的泪水还在撑",
+          "audioStart": 55.48,
+          "audioEnd": 58.38,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 55.78,
+          "sourceText": "稚嫩的唇",
+          "audioStart": 58.955200000000005,
+          "audioEnd": 59.0052,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 59.44,
+          "sourceText": "在说离分",
+          "audioStart": 62.4688,
+          "audioEnd": 62.5188,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 63.41,
+          "sourceText": "我的心里从此住了一个人",
+          "audioStart": 66.28,
+          "audioEnd": 71.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 67.85,
+          "sourceText": "曾经模样小小的我们",
+          "audioStart": 71.38,
+          "audioEnd": 75.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 71.91,
+          "sourceText": "那年你搬小小的板凳",
+          "audioStart": 75.3,
+          "audioEnd": 78.02,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 75.91,
+          "sourceText": "为戏入迷我也一路跟",
+          "audioStart": 79.32,
+          "audioEnd": 82.2,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 79.72,
+          "sourceText": "我在找那个故事里的人",
+          "audioStart": 82.82,
+          "audioEnd": 87.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 83.85,
+          "sourceText": "你是不能缺少的部分",
+          "audioStart": 87.14,
+          "audioEnd": 91.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 87.85,
+          "sourceText": "你在树下小小的打盹",
+          "audioStart": 91.26,
+          "audioEnd": 94.04,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 91.91,
+          "sourceText": "小小的我傻傻等",
+          "audioStart": 95.24,
+          "audioEnd": 97.66,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 166.18,
+          "sourceText": "小小的感动雨纷纷",
+          "audioStart": 169.62,
+          "audioEnd": 173.58,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 181.34,
+          "sourceText": "我的心里从此住了一个人",
+          "audioStart": 184.42,
+          "audioEnd": 189.36,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 185.85,
+          "sourceText": "曾经模样小小的我们",
+          "audioStart": 189.36,
+          "audioEnd": 193.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 189.91,
+          "sourceText": "那年你搬小小的板凳",
+          "audioStart": 193.26,
+          "audioEnd": 196,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 193.91,
+          "sourceText": "为戏入迷我也一路跟",
+          "audioStart": 198.18,
+          "audioEnd": 200.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 197.72,
+          "sourceText": "我在找那个故事里的人",
+          "audioStart": 200.96,
+          "audioEnd": 205.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 201.91,
+          "sourceText": "你是不能缺少的部分",
+          "audioStart": 205.22,
+          "audioEnd": 209.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 205.85,
+          "sourceText": "你在树下小小的打盹",
+          "audioStart": 209.28,
+          "audioEnd": 211.98,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 209.78,
+          "sourceText": "小小的我傻傻等",
+          "audioStart": 213.28,
+          "audioEnd": 215.56,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 217.28,
+          "sourceText": "我的心里从此住了一个人",
+          "audioStart": 220.56,
+          "audioEnd": 225.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 221.85,
+          "sourceText": "曾经模样小小的我们",
+          "audioStart": 225.32,
+          "audioEnd": 229.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 225.78,
+          "sourceText": "当初学人说爱念剧本",
+          "audioStart": 229.24,
+          "audioEnd": 233.2,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 229.85,
+          "sourceText": "缺牙的你发音却不准",
+          "audioStart": 234.5,
+          "audioEnd": 237.02,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 233.59,
+          "sourceText": "我在找那个故事里的人",
+          "audioStart": 237.02,
+          "audioEnd": 241.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 237.85,
+          "sourceText": "你是不能缺少的部分",
+          "audioStart": 241.18,
+          "audioEnd": 245.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 241.91,
+          "sourceText": "小小的手牵小小的人",
+          "audioStart": 245.2,
+          "audioEnd": 249.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 245.85,
+          "sourceText": "守着小小的永恒",
+          "audioStart": 249.2,
+          "audioEnd": 253.56,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

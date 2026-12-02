@@ -163,11 +163,11 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-123-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 248.747,
+    "audioDurationSeconds": 250.301,
     "sourceFirstLine": {
       "t": 9.85,
       "text": "是故意的吗"
@@ -175,7 +175,7 @@
     "anchorCandidate": {
       "audioSeconds": 23.86,
       "endSeconds": 24.38,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.005,
       "tokenPrefixOnly": false
@@ -183,6 +183,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-123",
+      "rowKey": "别找我麻烦",
+      "audioSha256": "6a58c17598671b84b547e9b58584c3e02875b4489cd3355627ad4e8397a76bc0",
+      "sourceId": 208889,
+      "sourceSha256": "20cd0c52a0b07671ec7c94aa5ad7729a2ab5cee5dff2b9857bf9d2811bddfb2f",
+      "durationSeconds": 250.301333,
+      "humanVerified": false,
+      "evidenceSha256": "b93575c2b4bb3966d2833acfc71b19b115503959707526fa514124c23717cb3b",
+      "sections": [
+        {
+          "sourceIndices": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 36,
+          "sourceTime": 175.83,
+          "sourceText": "求你帮个忙",
+          "audioStart": 176.86,
+          "audioEnd": 179.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 178.48,
+          "sourceText": "乌云乌云别找我麻烦",
+          "audioStart": 179.44,
+          "audioEnd": 184.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 183.83,
+          "sourceText": "乌云乌云快走开",
+          "audioStart": 185.62,
+          "audioEnd": 187.48,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 186.48,
+          "sourceText": "你可知道我不常带把伞 带把伞啊",
+          "audioStart": 187.48,
+          "audioEnd": 194.36,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 194.43,
+          "sourceText": "乌云乌云快走开",
+          "audioStart": 195.26,
+          "audioEnd": 198.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 197.23,
+          "sourceText": "感觉你在挑战我的乐观 的乐观",
+          "audioStart": 198.18,
+          "audioEnd": 204.86,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

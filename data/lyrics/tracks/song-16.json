@@ -142,7 +142,7 @@
     "timedLineCount": 47
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-16-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -154,7 +154,7 @@
     "anchorCandidate": {
       "audioSeconds": 18.16,
       "endSeconds": 18.64,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.025,
       "tokenPrefixOnly": false
@@ -162,7 +162,251 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-16",
+      "rowKey": "青柠",
+      "audioSha256": "8e7a326eb86030de12d6e6501b06bd319d0ef1f4c7f93845e6a97d0b965fb442",
+      "sourceId": 504624714,
+      "sourceSha256": "537fd7f473384aebc6f6de34cf50ecbef38c91b6ff7117d5b11f012eb70fc4b1",
+      "durationSeconds": 196.629333,
+      "humanVerified": false,
+      "evidenceSha256": "2961ea416ad2564d7af3380b046941590dd9c109a0d2b8df340e723d56ffb3da",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            5,
+            6,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 10.99,
+          "sourceText": "夏天白昼明治的红豆",
+          "audioStart": 10.48,
+          "audioEnd": 14.8,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 19.79,
+          "sourceText": "有风经过海面上踟蹰",
+          "audioStart": 18.56,
+          "audioEnd": 22.94,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 24.13,
+          "sourceText": "倏尔带走你梦里的忐忑",
+          "audioStart": 24.76,
+          "audioEnd": 26.7,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 32.94,
+          "sourceText": "身旁青色的柠檬微荡",
+          "audioStart": 32.66,
+          "audioEnd": 34.76,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 36.99,
+          "sourceText": "我明了害羞地彷徨",
+          "audioStart": 36.48,
+          "audioEnd": 39.26,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 41.82,
+          "sourceText": "到达直通你心门的方向",
+          "audioStart": 41.48,
+          "audioEnd": 45.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 46.14,
+          "sourceText": "可嗅到仲夏柠叶香",
+          "audioStart": 45.83424688561722,
+          "audioEnd": 45.884246885617216,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 48.95,
+          "sourceText": "你莞尔的笑",
+          "audioStart": 48.66652321630804,
+          "audioEnd": 48.71652321630804,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 50.65,
+          "sourceText": "身旁青色的柠檬微荡",
+          "audioStart": 50.38,
+          "audioEnd": 52.54,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 54.81,
+          "sourceText": "我明了害羞地彷徨",
+          "audioStart": 54.46,
+          "audioEnd": 56.84,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 59.68,
+          "sourceText": "到达直通你心门的方向",
+          "audioStart": 60.72,
+          "audioEnd": 63.72,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 95.58,
+          "sourceText": "冰镇可乐甜甜的芒果",
+          "audioStart": 94.52,
+          "audioEnd": 99.44,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 99.77,
+          "sourceText": "一口拥抱全世界降落",
+          "audioStart": 99.44,
+          "audioEnd": 102.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 104.34,
+          "sourceText": "有种诱惑起个名字叫菠萝",
+          "audioStart": 103.99433142857143,
+          "audioEnd": 104.04433142857143,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 108.52,
+          "sourceText": "看看你梦里有没有七彩虹",
+          "audioStart": 108.16,
+          "audioEnd": 111.94,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 117.28,
+          "sourceText": "身旁青色的柠檬微荡",
+          "audioStart": 117.1,
+          "audioEnd": 119.22,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 121.44,
+          "sourceText": "我明了害羞地彷徨",
+          "audioStart": 121.21325842696629,
+          "audioEnd": 121.26325842696629,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 123.87,
+          "sourceText": "仿若青柠的悠扬",
+          "audioStart": 123.61595505617977,
+          "audioEnd": 123.66595505617977,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 126.18,
+          "sourceText": "到达直通你心门的方向",
+          "audioStart": 125.9,
+          "audioEnd": 129.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 130.59,
+          "sourceText": "可嗅到仲夏柠叶香",
+          "audioStart": 130.35464566929133,
+          "audioEnd": 130.40464566929134,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 133.37,
+          "sourceText": "你莞尔的笑",
+          "audioStart": 133.1627896512936,
+          "audioEnd": 133.2127896512936,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 135.07,
+          "sourceText": "身旁青色的柠檬微荡",
+          "audioStart": 134.88,
+          "audioEnd": 136.98,
+          "similarity": 0.875,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "青柠",
   "edition": "",

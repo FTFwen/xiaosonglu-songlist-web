@@ -167,7 +167,7 @@
     "timedLineCount": 30
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-192-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -187,6 +187,220 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-192",
+      "rowKey": "天ノ弱",
+      "audioSha256": "56bd33db61903a7ee365ccf892b3e3c21128ebf0266b6ab6f99756503488a91f",
+      "sourceId": 4885597,
+      "sourceSha256": "edc5b9a265aa45c13837cb2a4e77b022f3cf4529fbf4ac8fee90018e877f30db",
+      "durationSeconds": 271.557211,
+      "humanVerified": false,
+      "evidenceSha256": "f250e9f2d72803c2bb992110d4683113c3602eda4c7cbd77bc027913da20e3de",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            20,
+            21,
+            22,
+            23,
+            26,
+            27,
+            28,
+            29,
+            31
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 1.46,
+          "sourceText": "僕がずっと前から思ってる事を話そうか",
+          "audioStart": 14.94,
+          "audioEnd": 21.52,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 6.5,
+          "sourceText": "友達に戻れたらこれ以上はもう望まないさ",
+          "audioStart": 21.52,
+          "audioEnd": 28.48,
+          "similarity": 0.8648648648648649,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 11.29,
+          "sourceText": "君がそれでいいなら僕だってそれで構わないさ",
+          "audioStart": 28.48,
+          "audioEnd": 35.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 49.57,
+          "sourceText": "别に君のことなんて考えてなんかいないさ",
+          "audioStart": 70.66,
+          "audioEnd": 77.22,
+          "similarity": 0.8947368421052632,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 54.34,
+          "sourceText": "いやでもちょっと本当は考えてたかもなんて",
+          "audioStart": 77.22,
+          "audioEnd": 84.18,
+          "similarity": 0.7317073170731707,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 59.13,
+          "sourceText": "メリーゴーランドみたいに回る",
+          "audioStart": 84.18,
+          "audioEnd": 88.92,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 62.23,
+          "sourceText": "僕の頭ん中はもうグルグルさ",
+          "audioStart": 88.92,
+          "audioEnd": 94.86,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 66.8,
+          "sourceText": "この両手から零れそうなほど",
+          "audioStart": 94.86,
+          "audioEnd": 101.78,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 71.3,
+          "sourceText": "君に貰った愛はどこに捨てよう",
+          "audioStart": 101.78,
+          "audioEnd": 108.96,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 75.89,
+          "sourceText": "限りのある消耗品なんて僕は",
+          "audioStart": 108.96,
+          "audioEnd": 119.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 104.74,
+          "sourceText": "僕にはまだわからず捨てる宛てもないんだ",
+          "audioStart": 151.16,
+          "audioEnd": 163.92000000000002,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 114.36,
+          "sourceText": "言葉の裏の裏が見えるまで待つからさ",
+          "audioStart": 164.62,
+          "audioEnd": 171.76,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 119.24,
+          "sourceText": "待つくらいならいいじゃないか",
+          "audioStart": 171.76,
+          "audioEnd": 178.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 123.21,
+          "sourceText": "進む君と止まった僕の",
+          "audioStart": 178.32,
+          "audioEnd": 183.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 140.29,
+          "sourceText": "天性ノ弱虫さ",
+          "audioStart": 203.18,
+          "audioEnd": 205.82,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 142.93,
+          "sourceText": "この両手から零れそうなほど",
+          "audioStart": 205.82,
+          "audioEnd": 211.84,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 147.33,
+          "sourceText": "君に渡す愛を誰に譲ろう",
+          "audioStart": 212.96,
+          "audioEnd": 219.96,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 152.32,
+          "sourceText": "そんなんどこにも宛てがあるわけないだろ",
+          "audioStart": 219.96,
+          "audioEnd": 229.47,
+          "similarity": 0.7027027027027027,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 165.8,
+          "sourceText": "もういいかい",
+          "audioStart": 239.96,
+          "audioEnd": 246.26,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

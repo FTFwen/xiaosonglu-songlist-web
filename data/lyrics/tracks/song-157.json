@@ -170,11 +170,11 @@
     "timedLineCount": 64
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-157-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 293.918,
+    "audioDurationSeconds": 293.919,
     "sourceFirstLine": {
       "t": 60.77,
       "text": "踟躇而过路边街头"
@@ -182,7 +182,7 @@
     "anchorCandidate": {
       "audioSeconds": 2.5,
       "endSeconds": 3.7,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.053,
       "tokenPrefixOnly": false
@@ -190,6 +190,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-157",
+      "rowKey": "中华铄金娘",
+      "audioSha256": "384bfce6d87d78175178c09f13ee5e70d8c8618911e313bbed5601567bf611b0",
+      "sourceId": 420401134,
+      "sourceSha256": "5eaea4e9f729d9a1bf4d26c07d2a0c3b60ab52427d569993676494b6cd6194d8",
+      "durationSeconds": 293.918753,
+      "humanVerified": false,
+      "evidenceSha256": "b7fec30a15cd25dd73bcb9a20a76f5a9c89b3fe4fbc502907847dda6c6120aec",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            11
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 60.77,
+          "sourceText": "踟躇而过路边街头",
+          "audioStart": 60.84,
+          "audioEnd": 62.58,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 62.7,
+          "sourceText": "学着别人一样饮酒",
+          "audioStart": 62.58,
+          "audioEnd": 65.06,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 64.93,
+          "sourceText": "谁的掌心中",
+          "audioStart": 65.06,
+          "audioEnd": 67.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 67.42,
+          "sourceText": "半寸剑刃渴望咽喉",
+          "audioStart": 67.73219512195122,
+          "audioEnd": 67.78219512195122,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 69.85,
+          "sourceText": "隐入不知名的层楼",
+          "audioStart": 70.34,
+          "audioEnd": 72.18,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 85.95,
+          "sourceText": "究竟深埋多少阴谋",
+          "audioStart": 86.98,
+          "audioEnd": 89.52,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

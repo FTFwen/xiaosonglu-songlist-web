@@ -183,8 +183,333 @@
     "timedLineCount": 77
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 261.163,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-257",
+      "rowKey": "交织together",
+      "audioSha256": "05297c2e81aa184af3fa6999c3814c04d3c15d6614f4d26c1241ce134b819b78",
+      "sourceId": 1838286288,
+      "sourceSha256": "3f2d42deb7720133ca822ceaada0538fb8536da7c71a5ff0a1d8912b19dc8a4b",
+      "durationSeconds": 261.163333,
+      "humanVerified": false,
+      "evidenceSha256": "560e91c699ecea1ab9b5cc745d770cdaf415ac626c0c6ff6d5236dedf89e8347",
+      "sections": [
+        {
+          "sourceIndices": [
+            20,
+            24,
+            26,
+            27,
+            29,
+            30,
+            32,
+            35,
+            36,
+            40,
+            41,
+            42,
+            43,
+            46,
+            47,
+            48,
+            49,
+            50,
+            53,
+            56,
+            61,
+            65,
+            67,
+            71,
+            74,
+            77,
+            78,
+            79,
+            80,
+            81
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 20,
+          "sourceTime": 27.635,
+          "sourceText": "把快乐聚拢成一点",
+          "audioStart": 28.5,
+          "audioEnd": 30.98,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 51.023,
+          "sourceText": "张开接住滴落的雨点",
+          "audioStart": 51.2,
+          "audioEnd": 55.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 56.022,
+          "sourceText": "匆忙地穿梭在人群间和你",
+          "audioStart": 55.02,
+          "audioEnd": 58.56,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 59.27,
+          "sourceText": "擦肩而过踪影就不见",
+          "audioStart": 58.56,
+          "audioEnd": 61.36,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 62.28,
+          "sourceText": "一段熟悉节拍 一句惯用对白",
+          "audioStart": 61.36,
+          "audioEnd": 65,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 65.277,
+          "sourceText": "是否在我身边早已不再孤单",
+          "audioStart": 65,
+          "audioEnd": 68.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 69.272,
+          "sourceText": "我们从未相见 我们各自徘徊",
+          "audioStart": 68.7,
+          "audioEnd": 72.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 75.28,
+          "sourceText": "满天交错光线搭建舞台",
+          "audioStart": 76.48,
+          "audioEnd": 79.64,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 80.953,
+          "sourceText": "每一次跳跃都闪烁变幻",
+          "audioStart": 79.64,
+          "audioEnd": 82.74,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 90.21,
+          "sourceText": "每一次对望都相隔遥远",
+          "audioStart": 90.36,
+          "audioEnd": 94.06,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 93.458,
+          "sourceText": "每一个动作都和你重叠",
+          "audioStart": 94.06,
+          "audioEnd": 96.92,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 96.953,
+          "sourceText": "指尖伸出轻敲下播放键",
+          "audioStart": 97.72,
+          "audioEnd": 100.88,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 100.461,
+          "sourceText": "世界另一端的邀约",
+          "audioStart": 101.18,
+          "audioEnd": 103.32,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 121.843,
+          "sourceText": "看你的舞蹈反复推敲 琢磨",
+          "audioStart": 120.74000000000001,
+          "audioEnd": 123.2,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 125.35,
+          "sourceText": "不知何时能体会领要",
+          "audioStart": 123.9,
+          "audioEnd": 125.92,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 128.101,
+          "sourceText": "【舞雪】",
+          "audioStart": 126.60469676729896,
+          "audioEnd": 126.65469676729896,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 129.093,
+          "sourceText": "学你的姿态反复对照 不知",
+          "audioStart": 127.58,
+          "audioEnd": 131.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 131.348,
+          "sourceText": "不觉就已成长了不少",
+          "audioStart": 131.22,
+          "audioEnd": 134.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 140.853,
+          "sourceText": "在拍落了尘土后对各自微笑",
+          "audioStart": 139.44,
+          "audioEnd": 141.32,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 146.848,
+          "sourceText": "能让你 知道",
+          "audioStart": 146.56,
+          "audioEnd": 150.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 178.213,
+          "sourceText": "跟唱你的歌缭绕在耳边",
+          "audioStart": 181.1,
+          "audioEnd": 185.06,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 192.207,
+          "sourceText": "抓拍最灿烂的笑脸",
+          "audioStart": 192.48,
+          "audioEnd": 195.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 197.707,
+          "sourceText": "满天交错光线撞击地面",
+          "audioStart": 196.6,
+          "audioEnd": 199.48,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 71,
+          "sourceTime": 209.463,
+          "sourceText": "把快乐聚拢成一点",
+          "audioStart": 206.68,
+          "audioEnd": 210.28,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 74,
+          "sourceTime": 216.951,
+          "sourceText": "每一次跳跃都闪烁变幻",
+          "audioStart": 214.14,
+          "audioEnd": 217.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 77,
+          "sourceTime": 221.955,
+          "sourceText": "交织我们的经纬线",
+          "audioStart": 221.22,
+          "audioEnd": 222.9,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 78,
+          "sourceTime": 224.705,
+          "sourceText": "【合】每一次对望都相隔遥远",
+          "audioStart": 224.64,
+          "audioEnd": 228.6,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 79,
+          "sourceTime": 228.211,
+          "sourceText": "每一个动作都和你重叠",
+          "audioStart": 228.6,
+          "audioEnd": 232.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 80,
+          "sourceTime": 232.207,
+          "sourceText": "指尖伸出轻敲下播放键",
+          "audioStart": 232.26,
+          "audioEnd": 235.4,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 81,
+          "sourceTime": 235.714,
+          "sourceText": "世界另一端的邀约",
+          "audioStart": 235.68,
+          "audioEnd": 237.84,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

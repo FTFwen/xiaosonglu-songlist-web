@@ -133,7 +133,7 @@
     "timedLineCount": 67
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-177-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -145,7 +145,7 @@
     "anchorCandidate": {
       "audioSeconds": 28.04,
       "endSeconds": 29.1,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《大",
       "meanProbability": 0.006,
       "tokenPrefixOnly": false
@@ -153,7 +153,285 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-177",
+      "rowKey": "情歌",
+      "audioSha256": "fbc5facce7037e9cc3cff83c07318e89adb39795baa9b2b47333b4c556dd87d3",
+      "sourceId": 254059,
+      "sourceSha256": "0bd9721080435651ca51590a277db40e277e919aa49981b76bc1bbeb2005af0d",
+      "durationSeconds": 262.80322,
+      "humanVerified": false,
+      "evidenceSha256": "313b04bf7a59e482b86fa211fe7db4f70d41a6c5bc57bb13bc2b9d63b9acb8e8",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            56,
+            57,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            69
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 28.62,
+          "sourceText": "泪一滴滴 被反锁",
+          "audioStart": 30,
+          "audioEnd": 33.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 32.4,
+          "sourceText": "情书再不朽",
+          "audioStart": 33.9,
+          "audioEnd": 36.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 35.4,
+          "sourceText": "也磨成沙漏",
+          "audioStart": 36.95954198473282,
+          "audioEnd": 37.00954198473282,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 38.95,
+          "sourceText": "青春的上游",
+          "audioStart": 40.58,
+          "audioEnd": 43.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 42.15,
+          "sourceText": "白云飞走",
+          "audioStart": 43.833831775700936,
+          "audioEnd": 43.88383177570093,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 44.3,
+          "sourceText": "苍狗与海鸥",
+          "audioStart": 46.02,
+          "audioEnd": 48.04,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.45,
+          "sourceText": "闪过的念头",
+          "audioStart": 48.04,
+          "audioEnd": 51.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 53.17,
+          "sourceText": "命运好幽默",
+          "audioStart": 54.42,
+          "audioEnd": 57.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 55.89,
+          "sourceText": "让爱的人 都沉默",
+          "audioStart": 57.4,
+          "audioEnd": 61.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 59.76,
+          "sourceText": "一整个宇宙",
+          "audioStart": 61.82,
+          "audioEnd": 64.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 62.72,
+          "sourceText": "换一颗红豆",
+          "audioStart": 64.28,
+          "audioEnd": 67.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 66.51,
+          "sourceText": "回忆如困兽",
+          "audioStart": 67.98,
+          "audioEnd": 71.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 69.58,
+          "sourceText": "寂寞太久",
+          "audioStart": 71.1514876033058,
+          "audioEnd": 71.2014876033058,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 71.35,
+          "sourceText": "而渐渐温柔",
+          "audioStart": 72.98,
+          "audioEnd": 75.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 73.72,
+          "sourceText": "放开了拳头",
+          "audioStart": 75.48,
+          "audioEnd": 78.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 77.24,
+          "sourceText": "反而更自由",
+          "audioStart": 78.8,
+          "audioEnd": 81.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 200.71,
+          "sourceText": "我这一首情歌",
+          "audioStart": 201.29,
+          "audioEnd": 204.91,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 204.03,
+          "sourceText": "轻轻的 轻轻哼着",
+          "audioStart": 204.91,
+          "audioEnd": 207.97,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 217.78,
+          "sourceText": "清唱你的情歌",
+          "audioStart": 219.25,
+          "audioEnd": 222.05,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 221.15,
+          "sourceText": "舍不得 短短副歌",
+          "audioStart": 222.05,
+          "audioEnd": 225.03,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 224.09,
+          "sourceText": "心还热着",
+          "audioStart": 225.2170981210856,
+          "audioEnd": 225.2670981210856,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 225.94,
+          "sourceText": "也该告一段落",
+          "audioStart": 227.21,
+          "audioEnd": 229.79,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 229.27,
+          "sourceText": "还好我有",
+          "audioStart": 230.04944540727902,
+          "audioEnd": 230.09944540727903,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 231.71,
+          "sourceText": "我下一首情歌",
+          "audioStart": 232.13,
+          "audioEnd": 235.75,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 239.89,
+          "sourceText": "永远 天长地久",
+          "audioStart": 240.41,
+          "audioEnd": 246.15,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "情歌",
   "edition": "",

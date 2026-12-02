@@ -1,6 +1,9 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [string]$Root = '',
+    # Daily scheduled runs align genuinely new songs by default. Explicitly pass
+    # -LiveLyricAlignment:$false for an audiovisual/catalog-only maintenance run.
+    [switch]$LiveLyricAlignment = $true,
     [string]$HttpsProxy = '',
     [string]$ClashController = '',
     [string]$ClashProxyGroup = '',
@@ -52,6 +55,7 @@ if (-not [string]::IsNullOrWhiteSpace($ClashController)) { $parameters.ClashCont
 if (-not [string]::IsNullOrWhiteSpace($ClashProxyGroup)) { $parameters.ClashProxyGroup = $ClashProxyGroup }
 if (-not [string]::IsNullOrWhiteSpace($ClashProxyChoice)) { $parameters.ClashProxyChoice = $ClashProxyChoice }
 if ($DownloadSongCutAudio) { $parameters.DownloadSongCutAudio = $true }
+$parameters.LiveLyricAlignment = [bool]$LiveLyricAlignment
 if (-not [string]::IsNullOrWhiteSpace($CuratedSongBatch)) { $parameters.CuratedSongBatch = $CuratedSongBatch }
 if (-not [string]::IsNullOrWhiteSpace($SongCutSourceDir)) { $parameters.SongCutSourceDir = $SongCutSourceDir }
 if (-not [string]::IsNullOrWhiteSpace($BilibiliCookieFile)) { $parameters.BilibiliCookieFile = $BilibiliCookieFile }

@@ -162,7 +162,7 @@
     "timedLineCount": 27
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-224-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -182,6 +182,174 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-224",
+      "rowKey": "桜の季節",
+      "audioSha256": "737a16514d6b158279f15f5d740aba3078ba4b096c6355ae400ecbdb41acd715",
+      "sourceId": 469073350,
+      "sourceSha256": "49383f35682e0075459e37a5740186c1385cc8d85027ce2d5670cc7dc21043a8",
+      "durationSeconds": 270.629229,
+      "humanVerified": false,
+      "evidenceSha256": "a2197f320c26e61d4ddfeab8aea243a42d71ca88a9a2f14c00af310bb4a7a7f3",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            7,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "sourceIndices": [
+            16,
+            17,
+            19,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 32,
+          "sourceText": "桜咲く頃に僕はここに戻ると誓った",
+          "audioStart": 33.6,
+          "audioEnd": 38.04,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 38.84,
+          "sourceText": "君と見上げた空をいつまでも覚えてるよ",
+          "audioStart": 38.04,
+          "audioEnd": 45,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 46.15,
+          "sourceText": "「あんなに綺麗な花はないよ」とはしゃいでいた横顔",
+          "audioStart": 45.52,
+          "audioEnd": 50.48,
+          "similarity": 0.7027027027027027,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 75.71,
+          "sourceText": "誰もが二人を忘れてしまっていても",
+          "audioStart": 82.68,
+          "audioEnd": 88.4,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 101.61,
+          "sourceText": "あの人のいない道を",
+          "audioStart": 100.7,
+          "audioEnd": 104.4,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 119.93,
+          "sourceText": "独りという長い旅に僕はもう疲れ果てて",
+          "audioStart": 121.02,
+          "audioEnd": 126.72,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 127.34,
+          "sourceText": "君の遺した記憶　春は遥か遠くの場所",
+          "audioStart": 126.72,
+          "audioEnd": 136.2,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 178.91,
+          "sourceText": "二度と還らない君を忘れずに生きて行くよ",
+          "audioStart": 178.46,
+          "audioEnd": 192.22,
+          "similarity": 0.8648648648648649,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 195.1,
+          "sourceText": "さくら　さくら　あと少しだけ",
+          "audioStart": 195.6,
+          "audioEnd": 198.74,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 203.08,
+          "sourceText": "さくら　さくら　届けておくれ",
+          "audioStart": 202.3,
+          "audioEnd": 206.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 217.88,
+          "sourceText": "さくら　さくら　咲かせておくれ",
+          "audioStart": 216.9,
+          "audioEnd": 220.9,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 221.62,
+          "sourceText": "あの人のいない道を",
+          "audioStart": 220.9,
+          "audioEnd": 224.52,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 225.4,
+          "sourceText": "さくら　さくら　君の言葉を",
+          "audioStart": 224.52,
+          "audioEnd": 228.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 229,
+          "sourceText": "僕は今ここで思い出す",
+          "audioStart": 228.32,
+          "audioEnd": 231.92,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

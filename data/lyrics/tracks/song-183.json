@@ -158,7 +158,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "timing_drift_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-183-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -202,7 +202,7 @@
         "candidate": {
           "audioSeconds": 216.99,
           "endSeconds": 223.55,
-          "similarity": 1.0,
+          "similarity": 1,
           "recognizedText": "もっともっともっともっと",
           "meanProbability": 0.917,
           "tokenPrefixOnly": false
@@ -211,6 +211,160 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-183",
+      "rowKey": "言って。",
+      "audioSha256": "245a35c58ee6ea44c05378c8348d4956b46bce572817186cb12d670ef5b91340",
+      "sourceId": 487527980,
+      "sourceSha256": "35189b9cc12747e918ec36dfc6671190957c74cbad506946801fc35801fb4dc0",
+      "durationSeconds": 237.888231,
+      "humanVerified": false,
+      "evidenceSha256": "ad4031f2fe869e08cbec70f4485564b08d6ac788ff9a34724caf1ec4556d5590",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            9,
+            11,
+            12,
+            13,
+            15,
+            17,
+            18,
+            19,
+            20,
+            26,
+            27,
+            28
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 44.69,
+          "sourceText": "盲目的に盲動的に妄想的に生きて",
+          "audioStart": 45.02,
+          "audioEnd": 48.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 60.71,
+          "sourceText": "きっと、人生最後の日を前に思うのだろう",
+          "audioStart": 58.7,
+          "audioEnd": 64.18,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 70.59,
+          "sourceText": "あぁ、いつか人生最後の日、君がいないことを",
+          "audioStart": 69.21000000000001,
+          "audioEnd": 75.12,
+          "similarity": 0.8648648648648649,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 76.72,
+          "sourceText": "もっと、もっと、もっと",
+          "audioStart": 75.12,
+          "audioEnd": 78.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 82.02,
+          "sourceText": "もっと、ちゃんと言って",
+          "audioStart": 79.8,
+          "audioEnd": 83.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 117.06,
+          "sourceText": "夜の雲が高いのってどうすれば君もわかるんだろう",
+          "audioStart": 115.22,
+          "audioEnd": 125.6,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 149.06,
+          "sourceText": "あのね、私実はわかってるの",
+          "audioStart": 146.98000000000002,
+          "audioEnd": 153.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 155.73,
+          "sourceText": "もう君が逝ったこと",
+          "audioStart": 153.82,
+          "audioEnd": 156.66,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 159.7,
+          "sourceText": "あのね、わからず屋って言うんだろうね 忘れたいんだけど",
+          "audioStart": 159.14,
+          "audioEnd": 166.82,
+          "similarity": 0.8163265306122449,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 170.76,
+          "sourceText": "もっとちゃんと言ってよ",
+          "audioStart": 168.77999999999997,
+          "audioEnd": 171.04,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 191.28,
+          "sourceText": "君が言って",
+          "audioStart": 189.08,
+          "audioEnd": 190.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 195.24,
+          "sourceText": "そして人生最後の日、君が見えるのなら",
+          "audioStart": 193.58,
+          "audioEnd": 198.64,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 200.7,
+          "sourceText": "きっと、人生最後の日も愛をうたうのだろう",
+          "audioStart": 198.64,
+          "audioEnd": 203.6,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

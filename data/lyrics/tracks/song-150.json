@@ -135,11 +135,11 @@
     "timedLineCount": 58
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-150-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 292.075,
+    "audioDurationSeconds": 292.074,
     "sourceFirstLine": {
       "t": 32.02,
       "text": "晚风吹动着竹林"
@@ -155,7 +155,431 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-150",
+      "rowKey": "樱花草",
+      "audioSha256": "90feeeda187c046f95d3ee0510e7c28883b0cf3ff08eeaa856cd245e53c4021f",
+      "sourceId": 376971,
+      "sourceSha256": "9b0c33ffd362c3ae7efea3d6b7c8f03ead29705aec78a2bb2aa3bbc2cac6d662",
+      "durationSeconds": 292.074333,
+      "humanVerified": false,
+      "evidenceSha256": "7137833d1338f161689e358125c4ebb28cb79544a062d476f336cfb397578f4b",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 32.02,
+          "sourceText": "晚风吹动着竹林",
+          "audioStart": 26.26,
+          "audioEnd": 29.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 35.18,
+          "sourceText": "月光拉长了身影",
+          "audioStart": 29.62,
+          "audioEnd": 33.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 38.38,
+          "sourceText": "萤火虫 一闪闪",
+          "audioStart": 33.04,
+          "audioEnd": 36.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 41.99,
+          "sourceText": "满山飞舞的钱币",
+          "audioStart": 36.50692073170732,
+          "audioEnd": 36.556920731707315,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 44.94,
+          "sourceText": "天上银河在发光",
+          "audioStart": 39.34,
+          "audioEnd": 42.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 48.16,
+          "sourceText": "地上风铃来歌唱",
+          "audioStart": 42.68,
+          "audioEnd": 45.94,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.42,
+          "sourceText": "织女星 在远方",
+          "audioStart": 45.8876496350365,
+          "audioEnd": 45.9376496350365,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 55.01,
+          "sourceText": "古老浪漫的神话",
+          "audioStart": 49.42,
+          "audioEnd": 52.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 58.27,
+          "sourceText": "流水 走过",
+          "audioStart": 52.72984709480123,
+          "audioEnd": 52.77984709480123,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 61.55,
+          "sourceText": "就像四季的变换",
+          "audioStart": 56.06,
+          "audioEnd": 57.92,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 64.69,
+          "sourceText": "幸福 在蔓延",
+          "audioStart": 59.26,
+          "audioEnd": 62.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 68.02,
+          "sourceText": "爱你永恒不孤单",
+          "audioStart": 62.56,
+          "audioEnd": 65.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 70.83,
+          "sourceText": "恋人手中樱花草",
+          "audioStart": 65.44,
+          "audioEnd": 68.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 74.07,
+          "sourceText": "春在漫步的微笑",
+          "audioStart": 68.66006153846153,
+          "audioEnd": 68.71006153846153,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 77.33,
+          "sourceText": "种下了 一朵朵",
+          "audioStart": 71.9,
+          "audioEnd": 75.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 80.54,
+          "sourceText": "青春璀璨的年少",
+          "audioStart": 75.18,
+          "audioEnd": 78.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 83.86,
+          "sourceText": "恋人怀中樱花草",
+          "audioStart": 78.14,
+          "audioEnd": 81.52,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 87.04,
+          "sourceText": "听见胸膛心在跳",
+          "audioStart": 81.52,
+          "audioEnd": 84.78,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 90.27,
+          "sourceText": "偷偷的 在思念",
+          "audioStart": 84.78,
+          "audioEnd": 87.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 93.52,
+          "sourceText": "那是我们相爱的 记号",
+          "audioStart": 87.96,
+          "audioEnd": 93.82,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 122.77,
+          "sourceText": "远方钟声再响起",
+          "audioStart": 117.44,
+          "audioEnd": 120.56,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 126,
+          "sourceText": "蛙鸣唱起了摇篮曲",
+          "audioStart": 121.42,
+          "audioEnd": 123.39999999999999,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 129.24,
+          "sourceText": "白沙滩 月弯弯",
+          "audioStart": 123.8,
+          "audioEnd": 127.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 132.83,
+          "sourceText": "爱你香甜的梦里",
+          "audioStart": 127.38,
+          "audioEnd": 130.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 135.74,
+          "sourceText": "天上银河在发光",
+          "audioStart": 130.3,
+          "audioEnd": 133.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 138.98,
+          "sourceText": "地上风铃来歌唱",
+          "audioStart": 133.46,
+          "audioEnd": 136.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 142.2,
+          "sourceText": "织女星 在远方",
+          "audioStart": 136.75071742313324,
+          "audioEnd": 136.80071742313325,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 145.81,
+          "sourceText": "许下爱恋的愿望",
+          "audioStart": 140.44,
+          "audioEnd": 143.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 149.08,
+          "sourceText": "流水 走过",
+          "audioStart": 143.65969230769232,
+          "audioEnd": 143.70969230769234,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 152.31,
+          "sourceText": "就像四季的变换",
+          "audioStart": 146.84,
+          "audioEnd": 149.14,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 155.53,
+          "sourceText": "幸福 在蔓延",
+          "audioStart": 150.08,
+          "audioEnd": 153.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 158.78,
+          "sourceText": "爱你永恒不孤单",
+          "audioStart": 153.34,
+          "audioEnd": 156.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 161.65,
+          "sourceText": "恋人手中樱花草",
+          "audioStart": 156.26,
+          "audioEnd": 159.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 164.87,
+          "sourceText": "春在漫步的微笑",
+          "audioStart": 159.44516228748068,
+          "audioEnd": 159.4951622874807,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 168.12,
+          "sourceText": "种下了 一朵朵",
+          "audioStart": 162.66,
+          "audioEnd": 165.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 171.36,
+          "sourceText": "青春璀璨的年少",
+          "audioStart": 165.8,
+          "audioEnd": 169.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 174.63,
+          "sourceText": "恋人怀中樱花草",
+          "audioStart": 170.14,
+          "audioEnd": 172.36,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 177.83,
+          "sourceText": "听见胸膛心在跳",
+          "audioStart": 172.36,
+          "audioEnd": 175.62,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 181.05,
+          "sourceText": "偷偷的 在思念",
+          "audioStart": 175.62,
+          "audioEnd": 178.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 184.35,
+          "sourceText": "那是我们相爱的 味道",
+          "audioStart": 178.82,
+          "audioEnd": 184.7,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "樱花草",
   "edition": "",

@@ -134,11 +134,11 @@
     "timedLineCount": 50
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-23-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 225.856,
+    "audioDurationSeconds": 225.852,
     "sourceFirstLine": {
       "t": 11.609,
       "text": "ねぇ、どっかに置いてきたような"
@@ -187,7 +187,421 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-23",
+      "rowKey": "踊り子",
+      "audioSha256": "1584838a7da128fedbda1273be4a5066b4f18d048e7632904d090f8ab8264ac3",
+      "sourceId": 1888864514,
+      "sourceSha256": "58d49843bd20727065b12231378e91c968bd7c863902ca76ed933f2b8f87d85d",
+      "durationSeconds": 225.852479,
+      "humanVerified": false,
+      "evidenceSha256": "6458affe3c1abbcde093d6a42151eb35d8c21d2ad19e11521f4b1bb6c1576b66",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            16,
+            17,
+            18,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 11.609,
+          "sourceText": "ねぇ、どっかに置いてきたような",
+          "audioStart": 11.979999999999999,
+          "audioEnd": 18.02,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 17.54,
+          "sourceText": "事が一つ二つ浮いているけど",
+          "audioStart": 18.68,
+          "audioEnd": 23.68,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 23.982,
+          "sourceText": "ねぇ、ちゃんと拾っておこう",
+          "audioStart": 23.68,
+          "audioEnd": 30.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.586,
+          "sourceText": "はじけて忘れてしまう前に",
+          "audioStart": 30.84,
+          "audioEnd": 33.74,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 35.937,
+          "sourceText": "回り出した　あの子と僕の未来が",
+          "audioStart": 36.9,
+          "audioEnd": 43.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 42.65,
+          "sourceText": "止まりどっかで　またやり直せたら",
+          "audioStart": 43.16,
+          "audioEnd": 49.199999999999996,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.634,
+          "sourceText": "回り出した　あの子と僕が被害者",
+          "audioStart": 49.2,
+          "audioEnd": 55.32,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 54.709,
+          "sourceText": "づらでどっかを　また練り歩けたらな",
+          "audioStart": 55.7,
+          "audioEnd": 61.14,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 61.146,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 62.62,
+          "audioEnd": 65.28,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 66.967,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 66.88,
+          "audioEnd": 70.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 69.971,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 70.66,
+          "audioEnd": 73.42,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 78.82,
+          "sourceText": "夢の中に置いてきたけどね",
+          "audioStart": 79.18,
+          "audioEnd": 85.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 84.908,
+          "sourceText": "ねぇ、どうして私が好きなの",
+          "audioStart": 85.22,
+          "audioEnd": 91.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 90.847,
+          "sourceText": "一度しか会ったことがないのにね",
+          "audioStart": 91.34,
+          "audioEnd": 97.08000000000001,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 103.076,
+          "sourceText": "言葉を二人に課して",
+          "audioStart": 103.72,
+          "audioEnd": 105.35,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 105.11,
+          "sourceText": "誓いをたてんだ",
+          "audioStart": 105.5,
+          "audioEnd": 107.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 106.692,
+          "sourceText": "忘れない愛を歌うようにね",
+          "audioStart": 107.08,
+          "audioEnd": 110.44,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 109.826,
+          "sourceText": "回り出した　あの子と僕の未来が",
+          "audioStart": 110.44,
+          "audioEnd": 116.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 116.095,
+          "sourceText": "止まりどっかで　またやり直せたら",
+          "audioStart": 116.52,
+          "audioEnd": 122.68,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 122.115,
+          "sourceText": "回り出した　あの子と僕が被害者",
+          "audioStart": 122.68,
+          "audioEnd": 128.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 128.148,
+          "sourceText": "づらでどっかを　また練り歩けたらな",
+          "audioStart": 129.96,
+          "audioEnd": 134.51,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 134.415,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 136.04,
+          "audioEnd": 138.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 137.369,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 140.26,
+          "audioEnd": 144.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 143.428,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 147.12,
+          "audioEnd": 150.16,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 146.671,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 150.16,
+          "audioEnd": 153.24,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 149.612,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 153.3,
+          "audioEnd": 156.32,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 155.65,
+          "sourceText": "とぅるるる　とぅるるる　とぅるる",
+          "audioStart": 157.86,
+          "audioEnd": 160.74,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 161.648,
+          "sourceText": "回り出した　あの子と僕の未来が",
+          "audioStart": 163.72,
+          "audioEnd": 168.52,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 167.879,
+          "sourceText": "止まりどっかで　またやり直せたら",
+          "audioStart": 168.52,
+          "audioEnd": 174.62,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 174.184,
+          "sourceText": "回り出した　あの子と僕が被害者",
+          "audioStart": 174.62,
+          "audioEnd": 180.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 180.112,
+          "sourceText": "づらでどっかを　また練り歩けたらな",
+          "audioStart": 181.08,
+          "audioEnd": 186.84,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 186.497,
+          "sourceText": "時代に乗って僕たちは",
+          "audioStart": 188.04,
+          "audioEnd": 189.8,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 189.237,
+          "sourceText": "変わらず愛に生きるだろう",
+          "audioStart": 189.8,
+          "audioEnd": 192.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 192.346,
+          "sourceText": "僕らが散って残るのは",
+          "audioStart": 193.15470384425015,
+          "audioEnd": 193.20470384425016,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 195.298,
+          "sourceText": "変わらぬ愛の歌なんだろうな",
+          "audioStart": 196.34,
+          "audioEnd": 199.22,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 198.414,
+          "sourceText": "時代に乗って僕たちは",
+          "audioStart": 200.24,
+          "audioEnd": 201.88,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 201.534,
+          "sourceText": "変わらず愛に生きるだろう",
+          "audioStart": 202.52,
+          "audioEnd": 205.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 204.469,
+          "sourceText": "僕らが散って残るのは",
+          "audioStart": 205.46736310025273,
+          "audioEnd": 205.51736310025274,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 207.469,
+          "sourceText": "変わらぬ愛の歌なんだろうな",
+          "audioStart": 208.48,
+          "audioEnd": 211.28,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "踊り子",
   "edition": "",

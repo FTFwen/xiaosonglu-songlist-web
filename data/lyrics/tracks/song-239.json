@@ -171,7 +171,7 @@
     "timedLineCount": 43
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-239-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -183,7 +183,7 @@
     "anchorCandidate": {
       "audioSeconds": 16.06,
       "endSeconds": 17.46,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "走",
       "meanProbability": 0.113,
       "tokenPrefixOnly": false
@@ -191,6 +191,110 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-239",
+      "rowKey": "千年食谱颂",
+      "audioSha256": "f21e043c65ddf704775b548e1e6502461bcba005e1d720299aaa523884e9d8f2",
+      "sourceId": 359939,
+      "sourceSha256": "5f73957b37b6ef42d9e1ec7e0aef66bb61811d70aff89873e86062266bdf6a75",
+      "durationSeconds": 325.172222,
+      "humanVerified": false,
+      "evidenceSha256": "9f6b03b2f47e9a8532636c783c7c3ede1b496b42e35f1d8e785f67736b4398e3",
+      "sections": [
+        {
+          "sourceIndices": [
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            28,
+            30
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 18,
+          "sourceTime": 127.95,
+          "sourceText": "总是想太多还不如什么都别想",
+          "audioStart": 124.02,
+          "audioEnd": 128.24,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 134.38,
+          "sourceText": "简单的吃一顿 再一餐 吃的那双眼都发亮",
+          "audioStart": 129.1,
+          "audioEnd": 136.48,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 142.05,
+          "sourceText": "然后做运动 消耗掉 多余的脂肪",
+          "audioStart": 136.48,
+          "audioEnd": 143.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 152.65,
+          "sourceText": "炸油糕酱排骨 黄金扬州炒饭",
+          "audioStart": 147.32,
+          "audioEnd": 150.9,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 156.08,
+          "sourceText": "你不吃是不吃 你不吃也得吃",
+          "audioStart": 150.9,
+          "audioEnd": 154.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 159.69,
+          "sourceText": "就放弃抵抗吧 一起吃",
+          "audioStart": 154.38,
+          "audioEnd": 158.3,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 191.89,
+          "sourceText": "四喜丸子 鸭血粉丝汤",
+          "audioStart": 186,
+          "audioEnd": 190.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 201.51,
+          "sourceText": "配上番茄炒蛋",
+          "audioStart": 195.82,
+          "audioEnd": 199.4,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

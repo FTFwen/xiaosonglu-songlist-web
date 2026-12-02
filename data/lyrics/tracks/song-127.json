@@ -141,11 +141,11 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-127-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 224.107,
+    "audioDurationSeconds": 224.106,
     "sourceFirstLine": {
       "t": 1.103,
       "text": "十一点钟 皓月升空 夜色垂落"
@@ -153,7 +153,7 @@
     "anchorCandidate": {
       "audioSeconds": 5.42,
       "endSeconds": 6.06,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.021,
       "tokenPrefixOnly": false
@@ -161,7 +161,161 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-127",
+      "rowKey": "她追逐着月光的尽头",
+      "audioSha256": "91d505caf3ef070f3bcc04ace61405a09bbc2a9cb1548816bb11bc349552d40c",
+      "sourceId": 1468436144,
+      "sourceSha256": "3fc41dd4297ca7c150a949417bbf0fe628635e7569834b7086100c3ee8b5705b",
+      "durationSeconds": 224.106333,
+      "humanVerified": false,
+      "evidenceSha256": "2ca22b335e605c55e3a7bbbe7826fadadb3ecc0c5730907622822c6d76608a0e",
+      "sections": [
+        {
+          "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 11,
+          "sourceTime": 54.86,
+          "sourceText": "只能在夜晚哼着歌来缓解疼痛",
+          "audioStart": 57.82,
+          "audioEnd": 62.7,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 60.164,
+          "sourceText": "就这样 入睡吧 明天不会有一些改变吗",
+          "audioStart": 62.7,
+          "audioEnd": 71.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 68.623,
+          "sourceText": "在每一个夜晚 月光也会洒落 让我们彼此紧靠",
+          "audioStart": 71.86,
+          "audioEnd": 76.16,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 74.268,
+          "sourceText": "即使如同曾说出的那样 成为了自嘲",
+          "audioStart": 77.96,
+          "audioEnd": 82.72,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 79.806,
+          "sourceText": "我们都在不断地寻找活着的意义 安慰自己吗",
+          "audioStart": 82.72,
+          "audioEnd": 87.9,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 85.534,
+          "sourceText": "窗外的夏蝉打破了梦境 默默流泪吧",
+          "audioStart": 89.1,
+          "audioEnd": 97.46,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 102.83,
+          "sourceText": "天际线上 即将破晓 星星落下",
+          "audioStart": 105.72,
+          "audioEnd": 110.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 108.142,
+          "sourceText": "昨晚没有睡好 两眼惺忪 看闹钟没响",
+          "audioStart": 111.44,
+          "audioEnd": 115.42,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 113.887,
+          "sourceText": "又是一个不错的理由对吧 转身睡了吧",
+          "audioStart": 117.63,
+          "audioEnd": 122.72,
+          "similarity": 0.967741935483871,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 122.626,
+          "sourceText": "可是最后还得做吧",
+          "audioStart": 125.94,
+          "audioEnd": 127.16,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 125.093,
+          "sourceText": "我的人生 就和现在一样",
+          "audioStart": 128.34,
+          "audioEnd": 133.47,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 130.784,
+          "sourceText": "毫无出息的沉沦了吧",
+          "audioStart": 134.04,
+          "audioEnd": 139.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 136.317,
+          "sourceText": "最可怕的不是 随着大潮一起",
+          "audioStart": 139.46,
+          "audioEnd": 142.16,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "她追逐着月光的尽头",
   "edition": "",

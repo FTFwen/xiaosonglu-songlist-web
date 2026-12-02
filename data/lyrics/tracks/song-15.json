@@ -159,11 +159,11 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-15-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 260.249,
+    "audioDurationSeconds": 260.25,
     "sourceFirstLine": {
       "t": 12.78,
       "text": "我听见雨滴落在青青草地"
@@ -179,6 +179,200 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-15",
+      "rowKey": "小幸运",
+      "audioSha256": "4b5c62923acb0852507a03090084e2459fd32407a3345d21f40fa3aaf4c12a03",
+      "sourceId": 3343236872,
+      "sourceSha256": "1b7f4c3920904d165ed6067f52c3a583f926160bc0e792b7b6bc2154db9b1de7",
+      "durationSeconds": 260.249751,
+      "humanVerified": false,
+      "evidenceSha256": "10dcfa77f9bec390687275c425ff9aeff03dc5c3c430ad9ce1c78c09f44cd370",
+      "sections": [
+        {
+          "sourceIndices": [
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 18,
+          "sourceTime": 112.91,
+          "sourceText": "可我已失去为你泪流满面的权利",
+          "audioStart": 113.41,
+          "audioEnd": 119.11,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 119.01,
+          "sourceText": "但愿在我看不到的天际",
+          "audioStart": 119.11,
+          "audioEnd": 123.37,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 123.6,
+          "sourceText": "你张开了双翼",
+          "audioStart": 123.37,
+          "audioEnd": 126.59,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 126.61,
+          "sourceText": "遇见你的注定 她会有多幸运",
+          "audioStart": 126.85,
+          "audioEnd": 134.67,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 152.44,
+          "sourceText": "拥有着后知后觉的美丽",
+          "audioStart": 151.81,
+          "audioEnd": 157.41,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 158.56,
+          "sourceText": "来不及感谢是你给我勇气",
+          "audioStart": 158.43,
+          "audioEnd": 163.13,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 162.99,
+          "sourceText": "让我能做回我自己",
+          "audioStart": 163.13,
+          "audioEnd": 167.41,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 192.71,
+          "sourceText": "原来你是我最想留住的幸运",
+          "audioStart": 192.65,
+          "audioEnd": 197.05,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 197.98,
+          "sourceText": "原来我们和爱情曾经靠得那么近",
+          "audioStart": 198.01,
+          "audioEnd": 204.07,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 204.07,
+          "sourceText": "那为我对抗世界的决定",
+          "audioStart": 204.07,
+          "audioEnd": 208.65,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 208.66,
+          "sourceText": "那陪我淋的雨",
+          "audioStart": 208.65,
+          "audioEnd": 211.67,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 211.63,
+          "sourceText": "一幕幕都是你 一尘不染的真心",
+          "audioStart": 211.67,
+          "audioEnd": 219.03,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 218.86,
+          "sourceText": "与你相遇 好幸运",
+          "audioStart": 219.03,
+          "audioEnd": 222.33,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 222.3,
+          "sourceText": "可我已失去为你泪流满面的权利",
+          "audioStart": 222.81,
+          "audioEnd": 228.47,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 228.39,
+          "sourceText": "但愿在我看不到的天际",
+          "audioStart": 228.47,
+          "audioEnd": 232.73,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 232.95,
+          "sourceText": "你张开了双翼",
+          "audioStart": 232.73,
+          "audioEnd": 235.91,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 235.95,
+          "sourceText": "遇见你的注定",
+          "audioStart": 236.27,
+          "audioEnd": 239.97,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

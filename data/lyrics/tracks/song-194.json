@@ -164,11 +164,11 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-194-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 257.707,
+    "audioDurationSeconds": 257.706,
     "sourceFirstLine": {
       "t": 29.31,
       "text": "生活の偽造 いつも通り 通り過ぎて"
@@ -184,6 +184,330 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-194",
+      "rowKey": "秒针を噛む",
+      "audioSha256": "36ca4bbbd65f7c0bd68bcced535a26a81ff1564b11d9b56a2e07c4eca6c1160a",
+      "sourceId": 1325357378,
+      "sourceSha256": "a330399a50f76063f02b4935ef32082fe9e2855256d2184eae81855f06844707",
+      "durationSeconds": 257.706333,
+      "humanVerified": false,
+      "evidenceSha256": "bed9c712e3506811aa17b51f0e7f3b38d166adeffe87629e890591d38fb4d81d",
+      "sections": [
+        {
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.46,
+          "sourceText": "何が何でも 面と向かって「さよなら」",
+          "audioStart": 52.78,
+          "audioEnd": 57.26,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 55.77,
+          "sourceText": "する資格もないまま 僕は",
+          "audioStart": 58.4,
+          "audioEnd": 60.94,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 59.38,
+          "sourceText": "灰に潜り 秒針を噛み",
+          "audioStart": 62.18,
+          "audioEnd": 64.38,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 66.74,
+          "sourceText": "でも壊れない 止まってくれない",
+          "audioStart": 68.58,
+          "audioEnd": 71.7,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 70.27,
+          "sourceText": "「本当」を知らないまま 進むのさ",
+          "audioStart": 72.3,
+          "audioEnd": 74.86,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 74.9,
+          "sourceText": "このまま奪って 隠して 忘れたい",
+          "audioStart": 76.14,
+          "audioEnd": 80.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 79.59,
+          "sourceText": "分かり合う○ 1つもなくても",
+          "audioStart": 81.09204104903078,
+          "audioEnd": 81.14204104903078,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 83.67,
+          "sourceText": "会って「ごめん。」って返さないでね",
+          "audioStart": 85.4,
+          "audioEnd": 88.86,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 87.49,
+          "sourceText": "形のない言葉は いらないから",
+          "audioStart": 89.54,
+          "audioEnd": 95.28,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 116.69,
+          "sourceText": "君に守られた",
+          "audioStart": 118.2,
+          "audioEnd": 120.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 120.69,
+          "sourceText": "目も口も 意味がないほどに",
+          "audioStart": 121.72,
+          "audioEnd": 125.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 124.38,
+          "sourceText": "塞ぎ込んで 動けない僕を",
+          "audioStart": 126.7,
+          "audioEnd": 129.54,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 131.46,
+          "sourceText": "どこ見ても どこに居ても 開かない",
+          "audioStart": 132.98,
+          "audioEnd": 136.5,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 135.24,
+          "sourceText": "肺に潜り 秒針を噛み",
+          "audioStart": 136.8456754306437,
+          "audioEnd": 136.8956754306437,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 138.63,
+          "sourceText": "白昼夢の中で ガンガン砕いた",
+          "audioStart": 140.3125113327289,
+          "audioEnd": 140.3625113327289,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 142.49,
+          "sourceText": "でも壊れない 止まってくれない",
+          "audioStart": 144.26,
+          "audioEnd": 147.34,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 146.07,
+          "sourceText": "演じ続けるのなら",
+          "audioStart": 147.34,
+          "audioEnd": 150,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 148.8,
+          "sourceText": "このまま奪って 隠して 忘れたい",
+          "audioStart": 150,
+          "audioEnd": 154.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 153.52,
+          "sourceText": "分かり合う○ 1つもなくても",
+          "audioStart": 155.0180482204363,
+          "audioEnd": 155.0680482204363,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 157.51,
+          "sourceText": "会って「ごめん。」って返さないでね",
+          "audioStart": 159.26,
+          "audioEnd": 162.74,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 161.38,
+          "sourceText": "形のない言葉は いらないから",
+          "audioStart": 162.74,
+          "audioEnd": 168.04,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 181.54,
+          "sourceText": "本当は わかってるんだ",
+          "audioStart": 182.98,
+          "audioEnd": 184.8,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 183.48,
+          "sourceText": "見放されても 信じてしまうよ",
+          "audioStart": 184.8,
+          "audioEnd": 188.98,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 204.36,
+          "sourceText": "このまま 奪って 隠して 忘れたい",
+          "audioStart": 205.32000000000002,
+          "audioEnd": 210.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 211.58,
+          "sourceText": "このまま 奪って 隠して 忘れたい",
+          "audioStart": 212.70000000000002,
+          "audioEnd": 217.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 219.1,
+          "sourceText": "このまま 奪って 隠して 話したい",
+          "audioStart": 220.07999999999998,
+          "audioEnd": 225.02,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 223.63,
+          "sourceText": "分かり合う○ 1つもなくても",
+          "audioStart": 225.02,
+          "audioEnd": 229.06,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 227.64,
+          "sourceText": "会って「ごめん。」って返さないでね",
+          "audioStart": 229.42,
+          "audioEnd": 232.86,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 231.54,
+          "sourceText": "「疑うだけの 僕をどうして？」",
+          "audioStart": 232.86,
+          "audioEnd": 236.44,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 235.28,
+          "sourceText": "救いきれない 嘘はいらないから",
+          "audioStart": 237.84,
+          "audioEnd": 242.52,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -152,7 +152,7 @@
     "timedLineCount": 13
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1115-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -164,7 +164,7 @@
     "anchorCandidate": {
       "audioSeconds": 4.44,
       "endSeconds": 5.84,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": " 1",
       "meanProbability": 0.078,
       "tokenPrefixOnly": false
@@ -172,6 +172,160 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "jw",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1115",
+      "rowKey": "小松绿-マリーの架空世界",
+      "audioSha256": "7f8f5c4ec906da79882fdba5f4732b60f109c15bd8d4e4f784b459b6359881f8",
+      "sourceId": 26440341,
+      "sourceSha256": "1ceb94bc316ddbd294c696797534e52388b505703904bcdfd065fe0c99dcd9b5",
+      "durationSeconds": 179.52,
+      "humanVerified": false,
+      "evidenceSha256": "b5ce32b7b185366c338269a2ae1759cd9421c12b78af4fb24ed58eaae5344688",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 43.36,
+          "sourceText": "同じ声 同じ風景に",
+          "audioStart": 46.14,
+          "audioEnd": 50.44,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 50.65,
+          "sourceText": "気付けずに 心は弾むのでしょう",
+          "audioStart": 50.68,
+          "audioEnd": 57.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 57.66,
+          "sourceText": "また次の同じ未来を",
+          "audioStart": 57.12,
+          "audioEnd": 62.68,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 63.45,
+          "sourceText": "新しく思えてしまうのでしょう",
+          "audioStart": 64.12,
+          "audioEnd": 70.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 71.11,
+          "sourceText": "「どうしたの? わからないよ」",
+          "audioStart": 70.48,
+          "audioEnd": 76.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 76.66,
+          "sourceText": "君の目は固く閉じて",
+          "audioStart": 77.02,
+          "audioEnd": 81.12,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 82.44,
+          "sourceText": "夕焼けの色 伝う涙は",
+          "audioStart": 81.12,
+          "audioEnd": 89.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 88.65,
+          "sourceText": "切に願う 心を赤く染める",
+          "audioStart": 89.78,
+          "audioEnd": 96.12,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 96.69,
+          "sourceText": "「あのね、また明日も次の日も",
+          "audioStart": 97.08,
+          "audioEnd": 102.88,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 103.51,
+          "sourceText": "君と居られたなら、嬉し過ぎて」",
+          "audioStart": 103.4,
+          "audioEnd": 109.94,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 109.97,
+          "sourceText": "きっと私は、ただ繰り返す",
+          "audioStart": 109.94,
+          "audioEnd": 116.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 116.14,
+          "sourceText": "君と明日の空を眺める為",
+          "audioStart": 116.22,
+          "audioEnd": 121.92,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 122.42,
+          "sourceText": "いつか望ていた世界に出逢う為",
+          "audioStart": 122.6,
+          "audioEnd": 128.04,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

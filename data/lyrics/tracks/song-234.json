@@ -160,7 +160,7 @@
     "timedLineCount": 44
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-234-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -180,6 +180,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-234",
+      "rowKey": "我可能放了假寒假",
+      "audioSha256": "0342249516ad8e9e5b8cb45bef64b825a64fd19be1ddb5abd8cbef1023b80d7d",
+      "sourceId": 454051043,
+      "sourceSha256": "b97381a45ec37b7dfa1cdcf2ff09b0a14d0a895a0a20b1860266c4e0022a6b2c",
+      "durationSeconds": 156.015215,
+      "humanVerified": false,
+      "evidenceSha256": "a44e6849c78aabfab94f764e4a09b51d6635571b0f07f043688c51967b3a953c",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            10,
+            11,
+            13,
+            14
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.24,
+          "sourceText": "自由自在全无拘束呀",
+          "audioStart": 30,
+          "audioEnd": 33.72,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 36.22,
+          "sourceText": "LOL也跨入黄金段呀",
+          "audioStart": 39.16,
+          "audioEnd": 42.6,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 40.97,
+          "sourceText": "游戏还没有玩个遍啊",
+          "audioStart": 42.6,
+          "audioEnd": 45.16,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 46.14,
+          "sourceText": "假期怎么就要快没有了呐",
+          "audioStart": 48.4,
+          "audioEnd": 51.08,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 51.54,
+          "sourceText": "我可能放了假寒假",
+          "audioStart": 53.3,
+          "audioEnd": 57.08,
+          "similarity": 0.875,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

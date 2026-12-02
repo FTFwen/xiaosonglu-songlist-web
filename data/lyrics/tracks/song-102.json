@@ -161,7 +161,7 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-102-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -171,7 +171,7 @@
       "text": "是否每一位你身边的女子"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 1.18,
       "similarity": 0.14285714285714285,
       "recognizedText": "等一下",
@@ -181,6 +181,160 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-102",
+      "rowKey": "你究竟有几个好妹妹",
+      "audioSha256": "9f976cf4ef5be916473c2d9dec00435e1aaadb619c0989cbf788686c8bfb1d54",
+      "sourceId": 276724,
+      "sourceSha256": "c9211a390b2ca36320e22256aec4989b55c9e679c7f18139d982782711058b22",
+      "durationSeconds": 343.678549,
+      "humanVerified": false,
+      "evidenceSha256": "cd8006738e1f314efd865fe8747ecef0e439aaa8f68459f0d4c1e931990230df",
+      "sections": [
+        {
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 58.86,
+          "sourceText": "最后都是你伤心的妹妹",
+          "audioStart": 88.26,
+          "audioEnd": 94.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 65.3,
+          "sourceText": "她的心醉 我的心醉",
+          "audioStart": 94.74,
+          "audioEnd": 99.88,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 71.69,
+          "sourceText": "是否都是你呀你亏欠的陶醉",
+          "audioStart": 101.16,
+          "audioEnd": 107.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 78.23,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 107.5,
+          "audioEnd": 114.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 84.74,
+          "sourceText": "为何每个妹妹都那么憔悴",
+          "audioStart": 114.1,
+          "audioEnd": 120.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 91.22,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 120.42,
+          "audioEnd": 126.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 96.84,
+          "sourceText": "Ah 为何每个妹妹都嫁给眼泪",
+          "audioStart": 127.38,
+          "audioEnd": 133.38,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 104.14,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 133.38,
+          "audioEnd": 139.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 110.63,
+          "sourceText": "为何每个妹妹都那么憔悴",
+          "audioStart": 139.86,
+          "audioEnd": 146.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 117.12,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 146.36,
+          "audioEnd": 152.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 122.79,
+          "sourceText": "Ah我的哥哥 你心里头爱的是谁",
+          "audioStart": 153.46,
+          "audioEnd": 159.56,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 130.05,
+          "sourceText": "猜不透 摸不着 唉",
+          "audioStart": 159.56,
+          "audioEnd": 162.76,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 134.13,
+          "sourceText": "我也只是妹妹",
+          "audioStart": 163.04,
+          "audioEnd": 168.24,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

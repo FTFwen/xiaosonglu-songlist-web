@@ -165,7 +165,7 @@
     "timedLineCount": 107
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-235-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -185,6 +185,290 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-235",
+      "rowKey": "干物女",
+      "audioSha256": "c30bff5691630cb237119c9a527444cd85aa763d28a9c928f2f8e9dd4b4693fc",
+      "sourceId": 2136620964,
+      "sourceSha256": "362f27eeca72925430025e78e9a20d80eb215dd4e036224e4662582a17b1ab1e",
+      "durationSeconds": 213.809229,
+      "humanVerified": false,
+      "evidenceSha256": "78c38aa92bc9f509b6bfa9ee4b7ca2d738fac3c83ef60ffc052490952cf96bf5",
+      "sections": [
+        {
+          "sourceIndices": [
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            55,
+            58,
+            59,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            75
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 42,
+          "sourceTime": 87.109,
+          "sourceText": "这是最后一通",
+          "audioStart": 64.58,
+          "audioEnd": 66.06,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 91.498,
+          "sourceText": "结果根本停不下来",
+          "audioStart": 68.50670685279188,
+          "audioEnd": 68.55670685279188,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 93.413,
+          "sourceText": "陌生的街边",
+          "audioStart": 70.22,
+          "audioEnd": 71.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 94.841,
+          "sourceText": "挂着陌生的风铃",
+          "audioStart": 71.8,
+          "audioEnd": 73.44,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 97.21,
+          "sourceText": "陌生的侧脸",
+          "audioStart": 73.44,
+          "audioEnd": 74.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 98.603,
+          "sourceText": "勾勒出一种熟悉",
+          "audioStart": 74.88,
+          "audioEnd": 76.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 100.937,
+          "sourceText": "一样的夜",
+          "audioStart": 76.94994883456509,
+          "audioEnd": 76.99994883456509,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 102.121,
+          "sourceText": "一样的人追风捕影",
+          "audioStart": 78,
+          "audioEnd": 79.32,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 104.733,
+          "sourceText": "历经什么",
+          "audioStart": 80.33134735645254,
+          "audioEnd": 80.38134735645254,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 105.639,
+          "sourceText": "才不会渴望灯红酒绿",
+          "audioStart": 81.14,
+          "audioEnd": 83.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 108.739,
+          "sourceText": "曾经的灯塔上面",
+          "audioStart": 83.58,
+          "audioEnd": 86.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 111.734,
+          "sourceText": "他为她放的烟火",
+          "audioStart": 86.82,
+          "audioEnd": 88.3,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 116.227,
+          "sourceText": "风吹散过往云烟",
+          "audioStart": 90.56,
+          "audioEnd": 93.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 124.133,
+          "sourceText": "雨点听着 喂喂声",
+          "audioStart": 97.74,
+          "audioEnd": 99.8,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 126.502,
+          "sourceText": "它们滴答滴答化在",
+          "audioStart": 99.8,
+          "audioEnd": 101.94,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 134.234,
+          "sourceText": "想说的太多都变成了",
+          "audioStart": 106.68,
+          "audioEnd": 108.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 136.463,
+          "sourceText": "喂喂喂",
+          "audioStart": 109.02227390180877,
+          "audioEnd": 109.07227390180877,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 137.717,
+          "sourceText": "记起一段你总哼的调调",
+          "audioStart": 110.34,
+          "audioEnd": 112.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 140.469,
+          "sourceText": "那年这大街上阳光普照",
+          "audioStart": 112.64370385950151,
+          "audioEnd": 112.69370385950151,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 144.091,
+          "sourceText": "我想打了这通",
+          "audioStart": 115.6756861920286,
+          "audioEnd": 115.7256861920286,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 147.226,
+          "sourceText": "这是最后一通",
+          "audioStart": 118.3,
+          "audioEnd": 119.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 148.967,
+          "sourceText": "结果根本停不下来",
+          "audioStart": 119.94,
+          "audioEnd": 122.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 71,
+          "sourceTime": 153.565,
+          "sourceText": "这条路 清晰地",
+          "audioStart": 124.08,
+          "audioEnd": 126.78,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 72,
+          "sourceTime": 156.978,
+          "sourceText": "痛清晰地自己走",
+          "audioStart": 127.5,
+          "audioEnd": 130.38,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 73,
+          "sourceTime": 160.74,
+          "sourceText": "我 哭着哭着就变成笑着",
+          "audioStart": 130.38,
+          "audioEnd": 134.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 75,
+          "sourceTime": 170.492,
+          "sourceText": "任花自飘零水自流",
+          "audioStart": 140.12,
+          "audioEnd": 142.26,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

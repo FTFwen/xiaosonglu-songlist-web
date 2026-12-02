@@ -177,7 +177,7 @@
     "timedLineCount": 91
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-267-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -189,7 +189,7 @@
     "anchorCandidate": {
       "audioSeconds": 25.16,
       "endSeconds": 26.28,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.008,
       "tokenPrefixOnly": false
@@ -197,6 +197,170 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-267",
+      "rowKey": "达拉崩吧",
+      "audioSha256": "31689acc95aaf0bd561144d80d04bbd8beaaccdb7d67a9ab073238e69bc4c75a",
+      "sourceId": 521493845,
+      "sourceSha256": "bfa4cd699e0be8a012417c30d47dc88cfb7231735c8fdc9996cf191b0a602eb2",
+      "durationSeconds": 210.261333,
+      "humanVerified": false,
+      "evidenceSha256": "8e5775341690d11a3a082e5cb6df4d844d1fa56fc7d779937a3428fd98549788",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 12.11,
+          "sourceText": "巨龙突然出现",
+          "audioStart": 15.02,
+          "audioEnd": 17.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 14.18,
+          "sourceText": "带来灾难",
+          "audioStart": 17.366,
+          "audioEnd": 17.416,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.41,
+          "sourceText": "带走了公主又消失不见",
+          "audioStart": 18.76,
+          "audioEnd": 20.94,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 18,
+          "sourceText": "王国十分危险",
+          "audioStart": 21.8,
+          "audioEnd": 22.98,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 20.08,
+          "sourceText": "世间谁最勇敢",
+          "audioStart": 23.35,
+          "audioEnd": 25.04,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 22.11,
+          "sourceText": "一位勇者赶来",
+          "audioStart": 25.195104364326376,
+          "audioEnd": 25.245104364326377,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 24.11,
+          "sourceText": "大声喊",
+          "audioStart": 27.012941176470587,
+          "audioEnd": 27.062941176470588,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 25.35,
+          "sourceText": "我要带上最好的剑",
+          "audioStart": 28.14,
+          "audioEnd": 31.04,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 28.17,
+          "sourceText": "翻过最高的山",
+          "audioStart": 31.04,
+          "audioEnd": 32.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 30.12,
+          "sourceText": "闯进最深的森林",
+          "audioStart": 32.96,
+          "audioEnd": 34.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 32.03,
+          "sourceText": "把公主带回到面前",
+          "audioStart": 34.82,
+          "audioEnd": 37.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 36.11,
+          "sourceText": "忙问他的姓名",
+          "audioStart": 39.06,
+          "audioEnd": 41.04,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 38.11,
+          "sourceText": "年轻人想了想",
+          "audioStart": 41.41789473684211,
+          "audioEnd": 41.467894736842105,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 39.91,
+          "sourceText": "他说陛下我叫",
+          "audioStart": 43.54,
+          "audioEnd": 44.86,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

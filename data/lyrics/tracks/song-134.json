@@ -161,11 +161,11 @@
     "timedLineCount": 45
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-134-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 385.323,
+    "audioDurationSeconds": 386.67,
     "sourceFirstLine": {
       "t": 16.656,
       "text": "たとえばきみはさ"
@@ -181,6 +181,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-134",
+      "rowKey": "浴槽とネオンテトラ",
+      "audioSha256": "0cf75f1d7ccea7b3d2280009eca12112ac5981eb8682a65a5b286f93e9c68bca",
+      "sourceId": 2139032030,
+      "sourceSha256": "0ad100210f437bc7afd7d1ea9d7b139987fa6b966fa0c675502b96dedeb44aa7",
+      "durationSeconds": 386.669667,
+      "humanVerified": false,
+      "evidenceSha256": "aeb34479b806593fae9b8a5566f140518b076c93e31a9244769926aff43cd485",
+      "sections": [
+        {
+          "sourceIndices": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 25,
+          "sourceTime": 118.019,
+          "sourceText": "惹かれてるだけかも",
+          "audioStart": 240.28,
+          "audioEnd": 242.34,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 136.34,
+          "sourceText": "吐き出してよ",
+          "audioStart": 257.6,
+          "audioEnd": 259.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 137.994,
+          "sourceText": "吐き出してよダーリン",
+          "audioStart": 259.6,
+          "audioEnd": 262.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 140.472,
+          "sourceText": "ダーリン　溜飲と矛盾と蹂躙と",
+          "audioStart": 262.30458989767743,
+          "audioEnd": 262.35458989767744,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 144.151,
+          "sourceText": "出してよ　連れ出してよダーリン",
+          "audioStart": 266.32,
+          "audioEnd": 269.52,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

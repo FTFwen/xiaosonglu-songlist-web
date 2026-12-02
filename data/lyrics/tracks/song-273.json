@@ -160,11 +160,11 @@
     "timedLineCount": 55
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-273-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 231.936,
+    "audioDurationSeconds": 231.935,
     "sourceFirstLine": {
       "t": 14.613,
       "text": "八月的风在低吟"
@@ -180,6 +180,164 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-273",
+      "rowKey": "夏之回忆",
+      "audioSha256": "bffbfed5004edca62c51a34c89f6d021ff0e4d99ee630959c5ef4853bb42de51",
+      "sourceId": 1406257924,
+      "sourceSha256": "8dfdfd2f645c9e1ef00cc7c1e5a72ca873a1a06fa5e4612ff0cefe51c743fe57",
+      "durationSeconds": 231.935333,
+      "humanVerified": false,
+      "evidenceSha256": "f5121023a74118e92b4476af87ec9023a0f176a36e430741656bbe9f20dd9801",
+      "sections": [
+        {
+          "sourceIndices": [
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "sourceIndices": [
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 19,
+          "sourceTime": 64.497,
+          "sourceText": "而我却只在意",
+          "audioStart": 65.02,
+          "audioEnd": 67.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 67.43,
+          "sourceText": "北方闪烁的星",
+          "audioStart": 68.02,
+          "audioEnd": 70.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 70.197,
+          "sourceText": "那是厚重的云",
+          "audioStart": 70.74375785881085,
+          "audioEnd": 70.79375785881085,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 72.997,
+          "sourceText": "遮不掉的光明",
+          "audioStart": 73.5,
+          "audioEnd": 76.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 75.796,
+          "sourceText": "藏着我的秘密",
+          "audioStart": 76.38,
+          "audioEnd": 78.6,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 171.86,
+          "sourceText": "伸出手了却",
+          "audioStart": 172.14,
+          "audioEnd": 173.34,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 173.229,
+          "sourceText": "抓不住一切",
+          "audioStart": 174.16,
+          "audioEnd": 175.24,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 177.446,
+          "sourceText": "记忆总是在猛然间涌入脑海里",
+          "audioStart": 178,
+          "audioEnd": 183.74,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 183.112,
+          "sourceText": "明明我告诉自己必须忘记",
+          "audioStart": 183.74,
+          "audioEnd": 188.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 188.461,
+          "sourceText": "可每当夜色将苍穹占据",
+          "audioStart": 189.06742057488654,
+          "audioEnd": 189.11742057488655,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 191.044,
+          "sourceText": "总是忍不住的看向天际",
+          "audioStart": 191.64,
+          "audioEnd": 194.98,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 194.363,
+          "sourceText": "或许内心的声音",
+          "audioStart": 194.98,
+          "audioEnd": 197.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 197.262,
+          "sourceText": "就是你给的回应",
+          "audioStart": 197.86,
+          "audioEnd": 203.6,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -137,7 +137,7 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-13-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -157,7 +157,111 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-13",
+      "rowKey": "棠梨煎雪",
+      "audioSha256": "02f43776bd067290d7d67f2c979298ca12bcf0dd801e3f4764bd7c5bbd8d116c",
+      "sourceId": 28188427,
+      "sourceSha256": "819fac95ac66993c03ec4bc408180eaa4cb41efacac661731a0c89d9f668f369",
+      "durationSeconds": 242.304333,
+      "humanVerified": false,
+      "evidenceSha256": "5c2e5593178481a3d5def5ea35dcfaffb50f4b14f2c3a151c7bb5d7baabd903e",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            20,
+            25,
+            27
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 78.87,
+          "sourceText": "烛火惺忪却可与她漫聊彻夜",
+          "audioStart": 79.06,
+          "audioEnd": 84.42,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 84.07,
+          "sourceText": "早春暮春 酒暖花深",
+          "audioStart": 84.42,
+          "audioEnd": 89.68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 89.43,
+          "sourceText": "便好似一生心事只得一人来解",
+          "audioStart": 89.68,
+          "audioEnd": 93.94,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 94.81,
+          "sourceText": "岁岁花藻檐下共将棠梨煎雪",
+          "audioStart": 95.86983700862896,
+          "audioEnd": 95.91983700862896,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 99.86,
+          "sourceText": "自总角至你我某日辗转天边",
+          "audioStart": 101.68,
+          "audioEnd": 105.44,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 144.7,
+          "sourceText": "今朝飘落胭脂梨叶",
+          "audioStart": 144.98,
+          "audioEnd": 150.28,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 168.47,
+          "sourceText": "烛火惺忪却可与她漫聊彻夜",
+          "audioStart": 168.78,
+          "audioEnd": 174.04,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 178.92,
+          "sourceText": "便好似一生心事只得一人来解",
+          "audioStart": 179.38,
+          "audioEnd": 183.56,
+          "similarity": 0.88,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "棠梨煎雪",
   "edition": "",

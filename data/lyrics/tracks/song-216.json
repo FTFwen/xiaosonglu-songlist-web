@@ -165,7 +165,7 @@
     "timedLineCount": 70
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-216-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -177,7 +177,7 @@
     "anchorCandidate": {
       "audioSeconds": 5.76,
       "endSeconds": 7.16,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "あ",
       "meanProbability": 0.043,
       "tokenPrefixOnly": false
@@ -185,6 +185,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-216",
+      "rowKey": "愛して愛して愛して",
+      "audioSha256": "427f0a8d8daf2cc41e5c02da13bca34d6827564be1a4481a9dbf19992035250b",
+      "sourceId": 29185030,
+      "sourceSha256": "e7f9e3b53c37187bc65cac9c54791a75b2bf221776cd829a5f69659501c55b26",
+      "durationSeconds": 249.800227,
+      "humanVerified": false,
+      "evidenceSha256": "50a71c6ec3217c7cabb63728cd673c90bda1d0023799dc5de75426d244d90997",
+      "sections": [
+        {
+          "sourceIndices": [
+            26,
+            31,
+            32,
+            34,
+            36,
+            40,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 26,
+          "sourceTime": 80.06,
+          "sourceText": "解いて解いて",
+          "audioStart": 80.94,
+          "audioEnd": 82.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 125.47,
+          "sourceText": "苦しくなる足りなくなる",
+          "audioStart": 126.08,
+          "audioEnd": 129.42,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 128.39,
+          "sourceText": "人が 人が 足りない",
+          "audioStart": 129.42,
+          "audioEnd": 132.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 134.95,
+          "sourceText": "キレイないい子でしょう",
+          "audioStart": 135.08,
+          "audioEnd": 138.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 137.99,
+          "sourceText": "あの子よりもどの子よりも",
+          "audioStart": 138.56,
+          "audioEnd": 142.02,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 150.63,
+          "sourceText": "嘘みたいでしょ あなたが好きなの",
+          "audioStart": 151.36,
+          "audioEnd": 157.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 156.53,
+          "sourceText": "汚いあなたが",
+          "audioStart": 158.52,
+          "audioEnd": 160.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

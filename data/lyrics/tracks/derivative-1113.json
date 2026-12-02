@@ -147,7 +147,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1113-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -157,9 +157,9 @@
       "text": "歌を歌うのは寂しいから"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 6.86,
-      "similarity": 1.0,
+      "similarity": 1,
       "recognizedText": "歌を歌うのは寂しいから",
       "meanProbability": 0.681,
       "tokenPrefixOnly": false
@@ -175,12 +175,12 @@
         "candidate": {
           "audioSeconds": 153.36,
           "endSeconds": 153.36,
-          "similarity": 0.0,
+          "similarity": 0,
           "recognizedText": "で",
-          "meanProbability": 0.0,
+          "meanProbability": 0,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": -6.0
+        "residualSeconds": -6
       },
       {
         "sourceLine": {
@@ -200,6 +200,214 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1113",
+      "rowKey": "小松绿-天狼星的心脏",
+      "audioSha256": "b986e4c72837388150ad14a35e5e58ba3c58009c476e2ab4c879cafa6152f809",
+      "sourceId": 1907751320,
+      "sourceSha256": "2b23c029a8efe489254cbddb25f96424b384157b4aa1ac1478b6ac8779d5b9ba",
+      "durationSeconds": 291.824762,
+      "humanVerified": false,
+      "evidenceSha256": "dc00b215d33c616d66f61feaf285a38ea8e49e9be7f970e8338de8368f4d024c",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18
+          ]
+        },
+        {
+          "sourceIndices": [
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.7,
+          "sourceText": "歌を歌うのは寂しいから",
+          "audioStart": 0,
+          "audioEnd": 7.100000000000001,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 7.43,
+          "sourceText": "目を閉じるのは聞きたいから",
+          "audioStart": 7.56,
+          "audioEnd": 14.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 14.06,
+          "sourceText": "風を読むのはあなたを",
+          "audioStart": 14.28,
+          "audioEnd": 20.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 20.62,
+          "sourceText": "少しでも近くに感じたいから",
+          "audioStart": 20.98,
+          "audioEnd": 28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.44,
+          "sourceText": "明かりになったあなたへ",
+          "audioStart": 28,
+          "audioEnd": 35.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 41.59,
+          "sourceText": "明かりになったあなたの",
+          "audioStart": 41.84,
+          "audioEnd": 48.239999999999995,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.42,
+          "sourceText": "心臓は点滅するかしら",
+          "audioStart": 48.86,
+          "audioEnd": 56.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 57.95,
+          "sourceText": "歌を歌うのは哀しいから",
+          "audioStart": 58,
+          "audioEnd": 64.88,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 64.84,
+          "sourceText": "目を閉じるのは泣きたいから",
+          "audioStart": 64.88,
+          "audioEnd": 71.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 71.4,
+          "sourceText": "風を読むのはあなたに",
+          "audioStart": 71.52,
+          "audioEnd": 78.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 77.95,
+          "sourceText": "少しでも早く会いたいから",
+          "audioStart": 78.26,
+          "audioEnd": 85.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 85.81,
+          "sourceText": "明かりになったあなたへ",
+          "audioStart": 85.84,
+          "audioEnd": 92.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 98.84,
+          "sourceText": "明かりになったあなたの",
+          "audioStart": 99.04,
+          "audioEnd": 106.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 105.65,
+          "sourceText": "心臓は凍らずいるかしら",
+          "audioStart": 106.06,
+          "audioEnd": 113.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 169.19,
+          "sourceText": "明かりになったあなたへ",
+          "audioStart": 167.68,
+          "audioEnd": 176.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 175.73,
+          "sourceText": "宇宙で会えるまで待っていて",
+          "audioStart": 177.52,
+          "audioEnd": 182.78,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 182.37,
+          "sourceText": "明かりになったあなたの",
+          "audioStart": 182.78,
+          "audioEnd": 188.95999999999998,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 189.15,
+          "sourceText": "心臓は赤く光るかしら",
+          "audioStart": 189.52,
+          "audioEnd": 196.66,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

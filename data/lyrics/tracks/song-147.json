@@ -134,11 +134,11 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-147-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 167.323,
+    "audioDurationSeconds": 167.322,
     "sourceFirstLine": {
       "t": 1.75,
       "text": "配唱制作人 : 闫骁男@骁Studio"
@@ -154,7 +154,201 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-147",
+      "rowKey": "小雨",
+      "audioSha256": "2f7fe46c79c9da9c58c9043c1ab5eee6c110b4390e7b72a43459c6aadcf03be5",
+      "sourceId": 1997435585,
+      "sourceSha256": "3045f101e6f140d0a9e0b3f8427a742c6cc447082a07676def13999bc927419f",
+      "durationSeconds": 167.322222,
+      "humanVerified": false,
+      "evidenceSha256": "40dca320d2dc8686702cbb3541f92c6ab764fce9d5c0e1e77e16cc2af19f96c4",
+      "sections": [
+        {
+          "sourceIndices": [
+            29,
+            30,
+            31,
+            32,
+            34,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 29,
+          "sourceTime": 55.03,
+          "sourceText": "浸泡时间里 寂寞侵袭",
+          "audioStart": 58.28,
+          "audioEnd": 60.56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 58.94,
+          "sourceText": "发不出声音 吞入海底",
+          "audioStart": 62.18999999999999,
+          "audioEnd": 62.23999999999999,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 62.63,
+          "sourceText": "所有的思念 变成眼睛 滴滴答滴滴的雨下起 如你哭泣",
+          "audioStart": 65.88,
+          "audioEnd": 73.32,
+          "similarity": 0.8837209302325582,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 70.3,
+          "sourceText": "嘲弄我压抑都动了心",
+          "audioStart": 73.58,
+          "audioEnd": 77.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 77.56,
+          "sourceText": "浇打我身体 烙上红印",
+          "audioStart": 81.32,
+          "audioEnd": 83.86,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 105.42,
+          "sourceText": "而你微笑沉默如谜 这一刻最难译",
+          "audioStart": 108.94,
+          "audioEnd": 112.32,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 109.91,
+          "sourceText": "一点一滴淅淅沥沥一句又一句",
+          "audioStart": 112.72,
+          "audioEnd": 116.4,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 113.07,
+          "sourceText": "年轮刻下的伏笔 是我们的秘密",
+          "audioStart": 117.06,
+          "audioEnd": 120.5,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 117.16,
+          "sourceText": "一曲一曲断断续续是什么结局",
+          "audioStart": 120.5,
+          "audioEnd": 123.84,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 120.45,
+          "sourceText": "等待传来的回音 留在梦里",
+          "audioStart": 123.84,
+          "audioEnd": 127.1,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 124.1,
+          "sourceText": "忽而雷声隐隐 如你哭泣",
+          "audioStart": 127.35664411366712,
+          "audioEnd": 127.40664411366711,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 127.84,
+          "sourceText": "浸泡时间里 寂寞侵袭",
+          "audioStart": 130.96,
+          "audioEnd": 133.12,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 131.59,
+          "sourceText": "发不出声音 吞入海底",
+          "audioStart": 134.66039682539682,
+          "audioEnd": 134.71039682539683,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 135.4,
+          "sourceText": "所有的思念 变成眼睛 滴滴答滴滴的雨下起 如你哭泣",
+          "audioStart": 138.42,
+          "audioEnd": 145.9,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 142.74,
+          "sourceText": "嘲弄我压抑都动了心",
+          "audioStart": 146.26963029756539,
+          "audioEnd": 146.3196302975654,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 146.49,
+          "sourceText": "呼啸而来 滚烫的雨滴",
+          "audioStart": 150.28,
+          "audioEnd": 153.32,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 150.12,
+          "sourceText": "浇打我身体 烙上红印",
+          "audioStart": 153.86,
+          "audioEnd": 156.44,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "小雨",
   "edition": "",

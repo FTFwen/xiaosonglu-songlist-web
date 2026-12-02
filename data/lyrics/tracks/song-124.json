@@ -134,11 +134,11 @@
     "timedLineCount": 53
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-124-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 295.467,
+    "audioDurationSeconds": 297.269,
     "sourceFirstLine": {
       "t": 0.36,
       "text": "不敢回看"
@@ -154,7 +154,261 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-124",
+      "rowKey": "小半",
+      "audioSha256": "d9bb7dfddaf1012fda0509723bdc501fd49efd2def3ac086c8abd2c10969826d",
+      "sourceId": 421423806,
+      "sourceSha256": "cb2337cd234315c9d2b97501a76bd6683b9c3f69a3b1b419407e41552e2a818c",
+      "durationSeconds": 297.268667,
+      "humanVerified": false,
+      "evidenceSha256": "a3f748be1734490eaabee4da775ca9f97f254881a0d05a047b4738be18223322",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 23.62,
+          "sourceText": "在原地打转的小丑伤心不断",
+          "audioStart": 27.7,
+          "audioEnd": 32.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 28,
+          "sourceText": "空空留遗憾 多难堪又为难",
+          "audioStart": 32.24,
+          "audioEnd": 38.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 34.26,
+          "sourceText": "释然 慵懒 尽欢 时间风干后你与我再无关",
+          "audioStart": 38.24,
+          "audioEnd": 46.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 42.81,
+          "sourceText": "没答案 怎么办 看不惯自我欺瞒",
+          "audioStart": 46.96,
+          "audioEnd": 54.9,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 51.33,
+          "sourceText": "纵容着 喜欢的 讨厌的 宠溺的 厌倦的",
+          "audioStart": 54.9,
+          "audioEnd": 60.72,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 56.49,
+          "sourceText": "一个个慢慢黯淡",
+          "audioStart": 60.72,
+          "audioEnd": 63.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 59.75,
+          "sourceText": "纵容着 任性的 随意的 放肆的 轻易的",
+          "audioStart": 63.8,
+          "audioEnd": 69.34,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 65.13,
+          "sourceText": "将所有欢脱倾翻",
+          "audioStart": 69.34,
+          "audioEnd": 71.2,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 68.53,
+          "sourceText": "不应该 太心软 不大胆 太死板 不果断",
+          "audioStart": 72.54,
+          "audioEnd": 77.42,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 73.96,
+          "sourceText": "玩弄着肆无忌惮",
+          "audioStart": 78.52,
+          "audioEnd": 81.28,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 77.19,
+          "sourceText": "不应该 舍弃了 死心了 放手了 断念了",
+          "audioStart": 81.28,
+          "audioEnd": 86.92,
+          "similarity": 0.7586206896551724,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 82.64,
+          "sourceText": "无可奈何不耐烦",
+          "audioStart": 87.24,
+          "audioEnd": 88.74,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 93.67,
+          "sourceText": "我的心借了你的光是明是暗",
+          "audioStart": 97.48,
+          "audioEnd": 101.22,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 102.12,
+          "sourceText": "自嘲成习惯 多敏感又难缠",
+          "audioStart": 106.34,
+          "audioEnd": 110.6,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 108.7,
+          "sourceText": "低头呢喃",
+          "audioStart": 112.8378433598184,
+          "audioEnd": 112.88784335981839,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 110.93,
+          "sourceText": "对你的偏爱太过于明目张胆",
+          "audioStart": 115.04,
+          "audioEnd": 119.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 115.24,
+          "sourceText": "在原地打转的小丑伤心不断",
+          "audioStart": 119.37474167623421,
+          "audioEnd": 119.4247416762342,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 119.64,
+          "sourceText": "空空留遗憾 多难堪又为难",
+          "audioStart": 123.8,
+          "audioEnd": 129.92,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 134.65,
+          "sourceText": "没答案 怎么办 看不惯自我欺瞒",
+          "audioStart": 138.66,
+          "audioEnd": 142.16,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 165.57,
+          "sourceText": "玩弄着肆无忌惮",
+          "audioStart": 169.76,
+          "audioEnd": 172.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 168.81,
+          "sourceText": "不应该 舍弃了 死心了 放手了 断念了",
+          "audioStart": 173.07570093457946,
+          "audioEnd": 173.12570093457947,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 174.13,
+          "sourceText": "无可奈何不耐烦",
+          "audioStart": 178.52,
+          "audioEnd": 180.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 195.15,
+          "sourceText": "任由着 你躲闪 我追赶 你走散 我呼喊",
+          "audioStart": 199.98,
+          "audioEnd": 204.6,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "小半",
   "edition": "",

@@ -163,11 +163,11 @@
     "timedLineCount": 53
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-106-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 216.712,
+    "audioDurationSeconds": 216.729,
     "sourceFirstLine": {
       "t": 2.532,
       "text": "◎原唱：星尘 & 海伊"
@@ -175,7 +175,7 @@
     "anchorCandidate": {
       "audioSeconds": 23.1,
       "endSeconds": 23.42,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.004,
       "tokenPrefixOnly": false
@@ -183,6 +183,150 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-106",
+      "rowKey": "Talking to the Rain",
+      "audioSha256": "e5766b63b7e333d5f372f20d7fcc50671bc31e80a0dc91cc410730f26e968967",
+      "sourceId": 1921953354,
+      "sourceSha256": "3c94e46f59580467cb49ad6e1572f4f8c9649a7a5ddd8574d8a9f9bbaf3fbf08",
+      "durationSeconds": 216.728526,
+      "humanVerified": false,
+      "evidenceSha256": "a97df6925684ed0bbf55aa0df8e4b9b52a595b20a4f7b511e74f4d33f2d4fb80",
+      "sections": [
+        {
+          "sourceIndices": [
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            36,
+            38,
+            43,
+            44,
+            45,
+            46
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 29,
+          "sourceTime": 117.791,
+          "sourceText": "to the rain",
+          "audioStart": 119.18,
+          "audioEnd": 121,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 119.684,
+          "sourceText": "Talking to the rain",
+          "audioStart": 121,
+          "audioEnd": 123.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 123.524,
+          "sourceText": "Talking to the rain",
+          "audioStart": 124.79971647292317,
+          "audioEnd": 124.84971647292316,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 126.738,
+          "sourceText": "to the rain",
+          "audioStart": 127.98,
+          "audioEnd": 129.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 129.392,
+          "sourceText": "满天星光闪烁",
+          "audioStart": 131.38,
+          "audioEnd": 134.22,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 132.864,
+          "sourceText": "海底天上月落",
+          "audioStart": 134.22,
+          "audioEnd": 136.48,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 135.252,
+          "sourceText": "邀揽下九天星河",
+          "audioStart": 137.56,
+          "audioEnd": 139.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 142.992,
+          "sourceText": "听见心跳的哆哆嗦嗦",
+          "audioStart": 144.38,
+          "audioEnd": 148.78,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 156.688,
+          "sourceText": "你是人间的琳琅 零碎潋滟曙光",
+          "audioStart": 157.96,
+          "audioEnd": 162.38,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 160.682,
+          "sourceText": "你是海潮在心里起落时的回响",
+          "audioStart": 162.38,
+          "audioEnd": 167.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 165.592,
+          "sourceText": "【合】",
+          "audioStart": 168.04155829802912,
+          "audioEnd": 168.09155829802913,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 166.111,
+          "sourceText": "我野蛮生长 横冲直撞 没成为月亮",
+          "audioStart": 168.64,
+          "audioEnd": 171.96,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

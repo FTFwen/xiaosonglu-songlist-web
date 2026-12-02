@@ -152,11 +152,11 @@
     "timedLineCount": 73
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1110-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 198.034,
+    "audioDurationSeconds": 197.738,
     "sourceFirstLine": {
       "t": 1.51,
       "text": "「从前，有一个失去了记忆的小女孩」"
@@ -172,6 +172,134 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1110",
+      "rowKey": "小松绿-梦境与魔女",
+      "audioSha256": "d0a5868fbab755249bdceedd08e683fc2dc3331e8401baa05660d53a11bd48d4",
+      "sourceId": 452093215,
+      "sourceSha256": "3cdd5ecf8f0dc5b27f5ca63bcb41a97ee08efd2b5a73cc6d5283318861ef6a70",
+      "durationSeconds": 197.73775,
+      "humanVerified": false,
+      "evidenceSha256": "a0d7e411454603d65157f444777ff6750c829ce9b39dfd095fa1d8725bfb80eb",
+      "sections": [
+        {
+          "sourceIndices": [
+            28,
+            29,
+            30,
+            33
+          ]
+        },
+        {
+          "sourceIndices": [
+            44,
+            45,
+            46,
+            50,
+            52,
+            58
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 28,
+          "sourceTime": 77.38,
+          "sourceText": "世界正在倾倒",
+          "audioStart": 61.38,
+          "audioEnd": 64.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 80.55,
+          "sourceText": "看这燃烧的人间多可笑",
+          "audioStart": 64.32,
+          "audioEnd": 66.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 82.83,
+          "sourceText": "只会在最后的一刻哀嚎",
+          "audioStart": 67.3,
+          "audioEnd": 68.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 90.71,
+          "sourceText": "在烈火中拥抱缠绕",
+          "audioStart": 74.98,
+          "audioEnd": 77.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 125.04,
+          "sourceText": "是谁又在竭力地炫耀",
+          "audioStart": 109.18,
+          "audioEnd": 112.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 128.48,
+          "sourceText": "看燃烧的人间多可笑",
+          "audioStart": 112.64,
+          "audioEnd": 114.54,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 130.7,
+          "sourceText": "只会在最后的一刻哀嚎",
+          "audioStart": 114.94,
+          "audioEnd": 116.78,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 141.23,
+          "sourceText": "淹没这无聊世界 挑起暗涌",
+          "audioStart": 125.36,
+          "audioEnd": 128.96,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 146.72,
+          "sourceText": "在烈火中拥抱缠绕",
+          "audioStart": 130.98,
+          "audioEnd": 133.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 178.85,
+          "sourceText": "是谁在我耳边宣告",
+          "audioStart": 163,
+          "audioEnd": 165.4,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

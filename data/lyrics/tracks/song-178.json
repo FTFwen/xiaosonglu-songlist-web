@@ -161,7 +161,7 @@
     "timedLineCount": 64
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-178-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -171,9 +171,9 @@
       "text": "终于明白你已变成回忆"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.3,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "朋友",
       "meanProbability": 0.553,
       "tokenPrefixOnly": false
@@ -181,6 +181,244 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-178",
+      "rowKey": "Melody（半首）",
+      "audioSha256": "a07f84592d657b1f29a32600ef54001e193dc0b8cc028631dbdc4302caab6f25",
+      "sourceId": 150520,
+      "sourceSha256": "92e68e7192b0b96a152ea9ec23f98f3fd891a8b06c004310050e0dbe76fe5e8b",
+      "durationSeconds": 195.767211,
+      "humanVerified": false,
+      "evidenceSha256": "dae7892d47c4b2e1b178315c3e50fd9d3ec0a3325d30e3aac0e6c18ad070c030",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "sourceIndices": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            33,
+            34,
+            35,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.74,
+          "sourceText": "谱了一段旋律没有句点",
+          "audioStart": 34.96,
+          "audioEnd": 37.54,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 32.42,
+          "sourceText": "也无法再继续",
+          "audioStart": 37.54,
+          "audioEnd": 40.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 37.52,
+          "sourceText": "像埋伏在街头的某种气息",
+          "audioStart": 42.84,
+          "audioEnd": 45.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 41.87,
+          "sourceText": "无意间经过把往日笑与泪勾起",
+          "audioStart": 46.7,
+          "audioEnd": 51.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 46.3,
+          "sourceText": "忽然心痛的无法再压抑",
+          "audioStart": 52.5,
+          "audioEnd": 55.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 50.17,
+          "sourceText": "原来从未忘记",
+          "audioStart": 55.04,
+          "audioEnd": 58.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 86.79,
+          "sourceText": "失去你我才知道要珍惜",
+          "audioStart": 91.78,
+          "audioEnd": 97.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 109.66,
+          "sourceText": "当时无法为你写的那首歌",
+          "audioStart": 115.1,
+          "audioEnd": 118.72,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 113.91,
+          "sourceText": "却是我永远的遗憾",
+          "audioStart": 118.72,
+          "audioEnd": 121.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 116.66,
+          "sourceText": "当爱逝去",
+          "audioStart": 121.6087614678899,
+          "audioEnd": 121.6587614678899,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 118.27,
+          "sourceText": "如果所有的错重来一次",
+          "audioStart": 123.3,
+          "audioEnd": 127,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 122.06,
+          "sourceText": "能否改变结局",
+          "audioStart": 127,
+          "audioEnd": 131.86,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 127.05,
+          "sourceText": "终于落下休止符的那首歌",
+          "audioStart": 131.86,
+          "audioEnd": 135.3,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 131.41,
+          "sourceText": "我听着每一个音符流过的回忆",
+          "audioStart": 136.12,
+          "audioEnd": 140.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 135.75,
+          "sourceText": "为什么在那么多年以后",
+          "audioStart": 140.78,
+          "audioEnd": 144,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 146.4,
+          "sourceText": "Melody",
+          "audioStart": 149.06,
+          "audioEnd": 154.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 150.12,
+          "sourceText": "脑海中的旋律如此熟悉",
+          "audioStart": 154.64,
+          "audioEnd": 159.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 158.81,
+          "sourceText": "在我心里只能轻轻叹息",
+          "audioStart": 163.6,
+          "audioEnd": 168.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 163.5,
+          "sourceText": "Melody",
+          "audioStart": 168.52,
+          "audioEnd": 172.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 167.43,
+          "sourceText": "无数动人音符在我生命",
+          "audioStart": 172.1,
+          "audioEnd": 177.32,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 176.22,
+          "sourceText": "失去你我才知道要珍惜",
+          "audioStart": 181.22,
+          "audioEnd": 187.38,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

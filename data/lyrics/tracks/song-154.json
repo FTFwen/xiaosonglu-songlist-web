@@ -158,11 +158,11 @@
     "timedLineCount": 63
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-154-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 192.935,
+    "audioDurationSeconds": 192.934,
     "sourceFirstLine": {
       "t": 6.95,
       "text": "我们在羊水中漫步"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 27.98,
       "endSeconds": 29.38,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "詞",
       "meanProbability": 0.475,
       "tokenPrefixOnly": false
@@ -178,6 +178,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-154",
+      "rowKey": "奶水",
+      "audioSha256": "eca933b5c4eda082f72adb4bc1f8a4913093123863b931ce8e48c135fcfc516b",
+      "sourceId": 554245892,
+      "sourceSha256": "24ab18f5d9fa85c2014610857a48319d0c7c1952f4edf400b6ae63f8d826bfdb",
+      "durationSeconds": 192.934218,
+      "humanVerified": false,
+      "evidenceSha256": "574b39084761a16d43c0bee5c0dff773696709e4b228c2d0bf2cd8da56ea2559",
+      "sections": [
+        {
+          "sourceIndices": [
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 28,
+          "sourceTime": 81.93,
+          "sourceText": "我们是碎片",
+          "audioStart": 84.44,
+          "audioEnd": 86.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 87.45,
+          "sourceText": "爱太多太多",
+          "audioStart": 89.78,
+          "audioEnd": 91.98,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 88.91,
+          "sourceText": "剩下的太多",
+          "audioStart": 92.22,
+          "audioEnd": 93.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 90.22,
+          "sourceText": "给我们太多",
+          "audioStart": 93.54,
+          "audioEnd": 95.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 92.69,
+          "sourceText": "瓶子是爱的容器",
+          "audioStart": 95.62,
+          "audioEnd": 100.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 99.99,
+          "sourceText": "我们在羊水中狂舞",
+          "audioStart": 104.49999999999999,
+          "audioEnd": 107.64,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 107.58,
+          "sourceText": "脑海中栽满的花",
+          "audioStart": 110.52,
+          "audioEnd": 113.86,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

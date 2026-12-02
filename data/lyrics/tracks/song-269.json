@@ -170,11 +170,11 @@
     "timedLineCount": 76
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-269-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 267.115,
+    "audioDurationSeconds": 267.114,
     "sourceFirstLine": {
       "t": 26.7,
       "text": "花只开花园里"
@@ -190,6 +190,120 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-269",
+      "rowKey": "花园舞曲",
+      "audioSha256": "b07fe063ab2f119e8ffb61fa8c271de20cf22e2c4249409a10bf4c4f5b0f10e5",
+      "sourceId": 1409942674,
+      "sourceSha256": "8a38c35799dec4a2bc8aa8db112938e521d057aeb65611ce37b10f91cbfb7c44",
+      "durationSeconds": 267.114333,
+      "humanVerified": false,
+      "evidenceSha256": "72232470c322fa8174d737ee07ff677633438d7ada79597a825224169ee025d9",
+      "sections": [
+        {
+          "sourceIndices": [
+            54,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            67,
+            68
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 54,
+          "sourceTime": 189.14,
+          "sourceText": "放肆都被允许",
+          "audioStart": 189.32,
+          "audioEnd": 191.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 192.69,
+          "sourceText": "此番甜言蜜语",
+          "audioStart": 192.84,
+          "audioEnd": 194.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 194.54,
+          "sourceText": "是命运在编剧",
+          "audioStart": 194.72016304347827,
+          "audioEnd": 194.77016304347828,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 196.37,
+          "sourceText": "并非我的演技",
+          "audioStart": 196.58,
+          "audioEnd": 197.86,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 199.8,
+          "sourceText": "向耳边轻轻靠近",
+          "audioStart": 200.64,
+          "audioEnd": 202.56,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 202.34,
+          "sourceText": "不经意",
+          "audioStart": 202.70087855297157,
+          "audioEnd": 202.75087855297159,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 203.67,
+          "sourceText": "听到了我爱你",
+          "audioStart": 203.78,
+          "audioEnd": 206.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 235.99,
+          "sourceText": "静静的看着你",
+          "audioStart": 237.04,
+          "audioEnd": 238.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 237.84,
+          "sourceText": "花瓣在你嘴里",
+          "audioStart": 238.16,
+          "audioEnd": 239.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

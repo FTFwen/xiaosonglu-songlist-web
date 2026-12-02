@@ -162,7 +162,7 @@
     "timedLineCount": 25
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-170-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -182,6 +182,160 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-170",
+      "rowKey": "月光食堂",
+      "audioSha256": "ebb7b090d44940c6b3edadeba4cb66c4ba35fb11090631ee9d61aebdb9b1febd",
+      "sourceId": 31546854,
+      "sourceSha256": "d18f2b7346172c737ac881ddcd2bec74b877617a2741d21389d73331f07071d0",
+      "durationSeconds": 284.932222,
+      "humanVerified": false,
+      "evidenceSha256": "0f6b740b0608c3e95916476dddd6c5a7aeab6fa0ad33ce4628ff015ef20a76c6",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            18,
+            19,
+            23,
+            25,
+            26
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 87.07,
+          "sourceText": "はぐれた気持ちとこの体は",
+          "audioStart": 85.89999999999999,
+          "audioEnd": 92.94,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 93.44,
+          "sourceText": "またここで待ち合わせてさ",
+          "audioStart": 92.94,
+          "audioEnd": 98.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 99.33,
+          "sourceText": "移ろう季节を一人眺め",
+          "audioStart": 98.84934318555008,
+          "audioEnd": 98.89934318555008,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 105.62,
+          "sourceText": "ただ待てばいいんだ",
+          "audioStart": 105.16,
+          "audioEnd": 111.26,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 117.78,
+          "sourceText": "新しい朝を迎える",
+          "audioStart": 117.12,
+          "audioEnd": 123.1,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 123.61,
+          "sourceText": "その次ここに座る谁かと",
+          "audioStart": 123.1,
+          "audioEnd": 129.58,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 129.75,
+          "sourceText": "また出会える日まで",
+          "audioStart": 129.58,
+          "audioEnd": 135.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 160.31,
+          "sourceText": "君が触れた白と银の爪先",
+          "audioStart": 160.32,
+          "audioEnd": 168.28,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 196.97,
+          "sourceText": "缓やかにさめた夜に一人",
+          "audioStart": 197,
+          "audioEnd": 202.72,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 203.1,
+          "sourceText": "さびしく笑えれば",
+          "audioStart": 203.82,
+          "audioEnd": 209.1,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 227.38,
+          "sourceText": "はがれ落ちてゆく",
+          "audioStart": 225.86,
+          "audioEnd": 232.48,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 269.91,
+          "sourceText": "なぞれば 消えた",
+          "audioStart": 271.42,
+          "audioEnd": 275.96,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 276.04,
+          "sourceText": "染み込むように 消えた",
+          "audioStart": 275.96,
+          "audioEnd": 282.82,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

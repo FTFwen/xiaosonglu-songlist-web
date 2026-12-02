@@ -146,11 +146,11 @@
     "timedLineCount": 45
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1101-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 233.274,
+    "audioDurationSeconds": 232.93,
     "sourceFirstLine": {
       "t": 17.61,
       "text": "你的晚安 是下意识的恻隐"
@@ -166,6 +166,300 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1101",
+      "rowKey": "小松绿-云烟成雨",
+      "audioSha256": "a57ebeff7a64addfa3502fd3f08ab12e3bfc8d4192f9db6b4e7109bd4250cec2",
+      "sourceId": 513360721,
+      "sourceSha256": "d0bfa443b7c308a866723ab70043ec9602da5f2f279ba7f2f2982cef668ca8ec",
+      "durationSeconds": 232.9295,
+      "humanVerified": false,
+      "evidenceSha256": "2d33a468d1d4f57daa2c5cb00cde67fade0ed34202368739a9791fff89b05052",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            21,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            34,
+            36,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 17.61,
+          "sourceText": "你的晚安 是下意识的恻隐",
+          "audioStart": 15.22,
+          "audioEnd": 22.26,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 30.19,
+          "sourceText": "那封手写信 留在行李箱底",
+          "audioStart": 28.34,
+          "audioEnd": 32.76,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 36.28,
+          "sourceText": "来不及 赋予它旅途的意义",
+          "audioStart": 34.74,
+          "audioEnd": 41.809999999999995,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 43.25,
+          "sourceText": "若一切 都已云烟成雨",
+          "audioStart": 42.3,
+          "audioEnd": 47.53,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.89,
+          "sourceText": "我能否 变成淤泥",
+          "audioStart": 47.88,
+          "audioEnd": 50.14,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 55.05,
+          "sourceText": "若生命 如过场电影",
+          "audioStart": 55.68,
+          "audioEnd": 59.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 60.929,
+          "sourceText": "Oh 让我再一次 甜梦里惊醒",
+          "audioStart": 60.58,
+          "audioEnd": 67.34,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 73.269,
+          "sourceText": "我多想再见你",
+          "audioStart": 71.41999999999999,
+          "audioEnd": 74.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 74.888,
+          "sourceText": "哪怕匆匆一眼就别离",
+          "audioStart": 74.36,
+          "audioEnd": 76.7,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 79.159,
+          "sourceText": "路灯下昏黄的剪影",
+          "audioStart": 78.24,
+          "audioEnd": 81.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 85.349,
+          "sourceText": "我多想再见你",
+          "audioStart": 83.75,
+          "audioEnd": 86.81,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 87.409,
+          "sourceText": "至少玩笑话还能说起",
+          "audioStart": 86.81,
+          "audioEnd": 89.31,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 94.769,
+          "sourceText": "渐行渐远去的我们",
+          "audioStart": 95.07,
+          "audioEnd": 97.75,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 124.959,
+          "sourceText": "若生命 如过场电影",
+          "audioStart": 123.75,
+          "audioEnd": 129.45,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 139.089,
+          "sourceText": "我多想再见你",
+          "audioStart": 137.55,
+          "audioEnd": 140.51,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 141.039,
+          "sourceText": "哪怕匆匆一眼就别离",
+          "audioStart": 140.51,
+          "audioEnd": 142.97,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 145.429,
+          "sourceText": "路灯下昏黄的剪影",
+          "audioStart": 144.97,
+          "audioEnd": 147.01,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 148.169,
+          "sourceText": "越走越漫长的林径",
+          "audioStart": 147.91,
+          "audioEnd": 149.37,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 151.539,
+          "sourceText": "我多想再见你",
+          "audioStart": 150.63,
+          "audioEnd": 153.19,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 153.81,
+          "sourceText": "至少玩笑话还能说起",
+          "audioStart": 153.19,
+          "audioEnd": 156.99,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 160.799,
+          "sourceText": "渐行渐远去的我们",
+          "audioStart": 160.31,
+          "audioEnd": 162.73,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 171.889,
+          "sourceText": "想念是你的声音",
+          "audioStart": 171.15,
+          "audioEnd": 172.89,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 193.079,
+          "sourceText": "我多想再见你",
+          "audioStart": 191.95999999999998,
+          "audioEnd": 194.23,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 194.769,
+          "sourceText": "哪怕匆匆一眼就别离",
+          "audioStart": 194.23,
+          "audioEnd": 198.23,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 198.899,
+          "sourceText": "路灯下昏黄的剪影",
+          "audioStart": 198.23,
+          "audioEnd": 201.31,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 201.929,
+          "sourceText": "越走越漫长的林径",
+          "audioStart": 201.31,
+          "audioEnd": 204.21,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 205.379,
+          "sourceText": "我多想再见你",
+          "audioStart": 204.21,
+          "audioEnd": 206.85,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

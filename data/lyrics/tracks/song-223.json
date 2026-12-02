@@ -137,7 +137,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-223-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -157,7 +157,291 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-223",
+      "rowKey": "からくりピエロ",
+      "audioSha256": "809f8dd3d237ad521557dc00f9fbe92cb0a3c7d411d07ca3d548c4093440ce43",
+      "sourceId": 22821014,
+      "sourceSha256": "4666c20e939dd461da45e31d6b9d541f1893584eb23d3997b15a417e376e24e9",
+      "durationSeconds": 256.32,
+      "humanVerified": false,
+      "evidenceSha256": "f53f7ed85a21288b838fccc32b1fb39a705247406917e291e63e840b5c9a3b4e",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 29.15,
+          "sourceText": "待ち合わせは2時間前で",
+          "audioStart": 30,
+          "audioEnd": 32.66,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 39.01,
+          "sourceText": "街ゆく人 流れる雲",
+          "audioStart": 39.94,
+          "audioEnd": 43.36,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 47.72,
+          "sourceText": "それは簡単で とても困難で",
+          "audioStart": 47.52,
+          "audioEnd": 52.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 52.17,
+          "sourceText": "認めることで前に進めるのに",
+          "audioStart": 52.28,
+          "audioEnd": 57.02,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 56.94,
+          "sourceText": "信じられなくて 信じたくなくて",
+          "audioStart": 57.02,
+          "audioEnd": 61.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 61.56,
+          "sourceText": "君の中できっと僕は道化師なんでしょ",
+          "audioStart": 61.78,
+          "audioEnd": 66.36500000000001,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 76.16,
+          "sourceText": "そう これが悲しい僕の末路だ",
+          "audioStart": 76.12,
+          "audioEnd": 79.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 80.88,
+          "sourceText": "君に辿り着けないままで",
+          "audioStart": 81.24,
+          "audioEnd": 85.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 104.93,
+          "sourceText": "僕を乗せて地球は回る",
+          "audioStart": 105.48,
+          "audioEnd": 109.54,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 109.59,
+          "sourceText": "何も知らない顔して回る",
+          "audioStart": 109.54,
+          "audioEnd": 113.68,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 114.29,
+          "sourceText": "1秒だけ呼吸を止めて",
+          "audioStart": 115,
+          "audioEnd": 118.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 118.99,
+          "sourceText": "何も言えず立ちすくむ僕",
+          "audioStart": 118.88,
+          "audioEnd": 122.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 123.01,
+          "sourceText": "それは偶然で そして運命で",
+          "audioStart": 122.78,
+          "audioEnd": 127.54,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 127.5,
+          "sourceText": "知らないほうが良いと知ってたのに",
+          "audioStart": 127.54,
+          "audioEnd": 132.32,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 132.2,
+          "sourceText": "触れてしまったの 君の温もりに",
+          "audioStart": 132.6,
+          "audioEnd": 135.28,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 139.38,
+          "sourceText": "僕が壊れてしまうから",
+          "audioStart": 139.34,
+          "audioEnd": 142.86,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 170.29,
+          "sourceText": "息が 息が 息が止まるの",
+          "audioStart": 171.1,
+          "audioEnd": 175.62,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 174.98,
+          "sourceText": "息が 息が 息が止まるの",
+          "audioStart": 175.62,
+          "audioEnd": 179.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 179.76,
+          "sourceText": "変わって 変わって 変わってゆくのが",
+          "audioStart": 180.34,
+          "audioEnd": 184.61,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 184.39,
+          "sourceText": "怖い 怖いだけなの",
+          "audioStart": 186.3,
+          "audioEnd": 189.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 189.04,
+          "sourceText": "もうやめた ここで君を待つのは",
+          "audioStart": 189.02,
+          "audioEnd": 193.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 194.1,
+          "sourceText": "僕が壊れてしまうだけだ",
+          "audioStart": 193.96,
+          "audioEnd": 198.72,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 198.51,
+          "sourceText": "回って 回って 回り疲れて",
+          "audioStart": 199.24,
+          "audioEnd": 203.34,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 203.2,
+          "sourceText": "息が 息が止まるの",
+          "audioStart": 204.04,
+          "audioEnd": 207.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 207.88,
+          "sourceText": "そう 僕は君が望むピエロだ",
+          "audioStart": 207.82,
+          "audioEnd": 211.98,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 212.89,
+          "sourceText": "君が思うままに 操ってよ",
+          "audioStart": 212.94,
+          "audioEnd": 217.48,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "からくりピエロ",
   "edition": "",

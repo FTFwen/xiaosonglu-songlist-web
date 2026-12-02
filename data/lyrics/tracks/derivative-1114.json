@@ -146,7 +146,7 @@
     "timedLineCount": 43
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1114-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -166,6 +166,130 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1114",
+      "rowKey": "小松绿-茉莉雨",
+      "audioSha256": "905eb3aabe7b97f97e8c09a0c9a6eb6ffb443853b1405bfb820f8fd32edd84a8",
+      "sourceId": 1366053680,
+      "sourceSha256": "da80f11e3ea17a9256f452864f8d238b9a4c0143560b589fbd4401a41ebbefff",
+      "durationSeconds": 82.965964,
+      "humanVerified": false,
+      "evidenceSha256": "8379f8a3c5411917a5db2687c98659bdd8e036391aec519688d7709b7b00514c",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 32.63,
+          "sourceText": "宣白落笔全是你",
+          "audioStart": 17.32,
+          "audioEnd": 20.82,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 36.65,
+          "sourceText": "文细腻 字飘逸 人 无语",
+          "audioStart": 22.3,
+          "audioEnd": 25.580000000000002,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.64,
+          "sourceText": "孤窗外 疑是你",
+          "audioStart": 32.56,
+          "audioEnd": 35.84,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 54,
+          "sourceText": "故事远去几华里",
+          "audioStart": 37.8,
+          "audioEnd": 42,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 58.02,
+          "sourceText": "等结局我犹豫 轻叹气",
+          "audioStart": 42,
+          "audioEnd": 45,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 63.29,
+          "sourceText": "琴声里愁几许关于你",
+          "audioStart": 47.85790954773869,
+          "audioEnd": 47.90790954773869,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 67.97,
+          "sourceText": "轻弹一首别离 还在爱你",
+          "audioStart": 53.06,
+          "audioEnd": 57.5,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 73.41,
+          "sourceText": "缘分竟然默许你离去",
+          "audioStart": 58.44915887850467,
+          "audioEnd": 58.499158878504666,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 78.67,
+          "sourceText": "轻弹一首别离 名为茉莉 雨",
+          "audioStart": 63.66,
+          "audioEnd": 67.5,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 84.02,
+          "sourceText": "园中花瓣落地 了断了过去",
+          "audioStart": 69,
+          "audioEnd": 73.42,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

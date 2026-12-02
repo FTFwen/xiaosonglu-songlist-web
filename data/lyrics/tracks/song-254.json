@@ -133,7 +133,7 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-254-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -153,7 +153,361 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-254",
+      "rowKey": "あの夢をなぞって",
+      "audioSha256": "56556b50e63f4ab627b5ed5d90d75e27d7bb4e776903938631f298138cd13cdd",
+      "sourceId": 1417236632,
+      "sourceSha256": "b7b935a774211a63c0fd55beb60ab9c9a9142aafe557ca81b1e31408d4508d27",
+      "durationSeconds": 241.664333,
+      "humanVerified": false,
+      "evidenceSha256": "9813170f6d67913d8fac9a0cb699eaa81446a422ffa200c588414a68b1a988d4",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            26,
+            27,
+            28,
+            29,
+            30,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 1.097,
+          "sourceText": "夜の空を飾る綺麗な花",
+          "audioStart": 2.5,
+          "audioEnd": 5.34,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 5.73,
+          "sourceText": "町の声をぎゅっと光が包み込む",
+          "audioStart": 6.14,
+          "audioEnd": 11.42,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 11.757,
+          "sourceText": "音の無い二人だけの世界で聞こえた言葉は",
+          "audioStart": 11.42,
+          "audioEnd": 18.48,
+          "similarity": 0.7222222222222222,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 35.76,
+          "sourceText": "夢の中で見えた未来のこと",
+          "audioStart": 35.28,
+          "audioEnd": 39.94,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 40.361,
+          "sourceText": "夏の夜、君と、並ぶ影が二つ",
+          "audioStart": 40.56,
+          "audioEnd": 46.16,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 46.393,
+          "sourceText": "最後の花火が空に昇って消えたら",
+          "audioStart": 46.16,
+          "audioEnd": 52.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 52.71,
+          "sourceText": "それを合図に",
+          "audioStart": 52.6,
+          "audioEnd": 55.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 56.181,
+          "sourceText": "いつも通りの朝に",
+          "audioStart": 55.8,
+          "audioEnd": 58.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 59.031,
+          "sourceText": "いつも通りの君の姿",
+          "audioStart": 58.76,
+          "audioEnd": 61.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 61.655,
+          "sourceText": "思わず目を逸らしてしまったのは",
+          "audioStart": 61.36,
+          "audioEnd": 65.66,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 67.176,
+          "sourceText": "どうやったって忘れられない君の言葉",
+          "audioStart": 67.06,
+          "audioEnd": 73.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 73.653,
+          "sourceText": "今もずっと響いてるから",
+          "audioStart": 73.44,
+          "audioEnd": 77.3,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 78.455,
+          "sourceText": "夜を抜けて夢の先へ",
+          "audioStart": 78.8,
+          "audioEnd": 84.64,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 84.618,
+          "sourceText": "辿り着きたい未来へ",
+          "audioStart": 84.64,
+          "audioEnd": 89.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 89.053,
+          "sourceText": "本当に？あの夢に、本当に？って今も",
+          "audioStart": 89.04,
+          "audioEnd": 93.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 93.849,
+          "sourceText": "不安になってしまうけどきっと",
+          "audioStart": 93.6,
+          "audioEnd": 99.64,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 100.666,
+          "sourceText": "今を抜けて明日の先へ",
+          "audioStart": 99.64,
+          "audioEnd": 105.31,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 135.876,
+          "sourceText": "誰も知らない",
+          "audioStart": 135.49,
+          "audioEnd": 138.65,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 139.125,
+          "sourceText": "二人だけの夜",
+          "audioStart": 138.85,
+          "audioEnd": 141.17,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 141.636,
+          "sourceText": "待ち焦がれていた景色と重なる",
+          "audioStart": 142.45,
+          "audioEnd": 146.61,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 147.029,
+          "sourceText": "夏の空に未来と今繋がる様に開く花火",
+          "audioStart": 147.38779685264663,
+          "audioEnd": 147.43779685264664,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 152.121,
+          "sourceText": "君とここでほらあの夢をなぞる",
+          "audioStart": 152.05,
+          "audioEnd": 157.17,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 188.677,
+          "sourceText": "辿り着いた未来で",
+          "audioStart": 188.49,
+          "audioEnd": 192.95,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 193.141,
+          "sourceText": "大丈夫想いはきっと大丈夫伝わる",
+          "audioStart": 192.95,
+          "audioEnd": 197.65,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 197.813,
+          "sourceText": "あの日見た夢の先へ",
+          "audioStart": 197.65,
+          "audioEnd": 203.73,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 204.1,
+          "sourceText": "今を抜けて明日の先で",
+          "audioStart": 204.83,
+          "audioEnd": 209.91,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 210.163,
+          "sourceText": "また出会えた君へ",
+          "audioStart": 209.91,
+          "audioEnd": 214.19,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 214.466,
+          "sourceText": "もうちょっと",
+          "audioStart": 214.19,
+          "audioEnd": 215.23,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 215.494,
+          "sourceText": "どうか終わらないで",
+          "audioStart": 215.23849693251532,
+          "audioEnd": 215.28849693251533,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 217.074,
+          "sourceText": "もうちょっと",
+          "audioStart": 216.85,
+          "audioEnd": 217.79,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 218.156,
+          "sourceText": "ほら最後の花火が",
+          "audioStart": 217.79,
+          "audioEnd": 219.45,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 220.779,
+          "sourceText": "今二人を包む",
+          "audioStart": 220.63,
+          "audioEnd": 222.87,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 223.167,
+          "sourceText": "音の無い世界に響いた",
+          "audioStart": 222.87,
+          "audioEnd": 226.27,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "あの夢をなぞって",
   "edition": "",

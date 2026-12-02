@@ -138,17 +138,17 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-217-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 267.285,
+    "audioDurationSeconds": 267.284,
     "sourceFirstLine": {
       "t": 28.35,
       "text": "いつも僕の子供が"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 32.82,
       "similarity": 0.8,
       "recognizedText": "いつか僕の子供",
@@ -191,7 +191,301 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-217",
+      "rowKey": "愛言葉",
+      "audioSha256": "f5b512afc6af59db9986298ef960c7fcb55cc9e90ec25dfb7092ec4448e50398",
+      "sourceId": 28152549,
+      "sourceSha256": "8940f6b6555b73e8c70c973ac478934d32bef5bfeabf7776950fae8ef3890692",
+      "durationSeconds": 267.284218,
+      "humanVerified": false,
+      "evidenceSha256": "a7fcfd80c6ba19d89a0e8a3c66574feaade6aa42802cd41fddea275d68d476ff",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 35.31,
+          "sourceText": "聴いてくれたあなた方に",
+          "audioStart": 38.8,
+          "audioEnd": 40.54,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 42.17,
+          "sourceText": "このご恩を一生で忘れないうちに",
+          "audioStart": 45.88,
+          "audioEnd": 48.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 49.25,
+          "sourceText": "歌にしてみました",
+          "audioStart": 51.34,
+          "audioEnd": 52.64,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.25,
+          "sourceText": "愛言葉は”愛が10＝ありがとう",
+          "audioStart": 53.04,
+          "audioEnd": 55.52,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 55.89,
+          "sourceText": "僕とか君とか",
+          "audioStart": 57.48,
+          "audioEnd": 60.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 59.39,
+          "sourceText": "恋とか愛とか",
+          "audioStart": 61.46,
+          "audioEnd": 64.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 62.87,
+          "sourceText": "好きとか嫌いとか",
+          "audioStart": 64.5,
+          "audioEnd": 68.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 66.41,
+          "sourceText": "また歌うね",
+          "audioStart": 68.04,
+          "audioEnd": 70.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 69.43,
+          "sourceText": "今君が好きで",
+          "audioStart": 70.92,
+          "audioEnd": 74.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 72.99,
+          "sourceText": "てか君が好きで",
+          "audioStart": 76.02,
+          "audioEnd": 77.92,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 76.41,
+          "sourceText": "むしろ君が好きで",
+          "audioStart": 78.28,
+          "audioEnd": 81.4,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 79.81,
+          "sourceText": "こんなバカな僕を",
+          "audioStart": 81.4,
+          "audioEnd": 85.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 84.36,
+          "sourceText": "君は好きで",
+          "audioStart": 85.58,
+          "audioEnd": 88.7,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 86.99,
+          "sourceText": "愛してくれて",
+          "audioStart": 89.14,
+          "audioEnd": 91.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 90.4,
+          "sourceText": "こんな歌聴いて泣いてくれて",
+          "audioStart": 92.18,
+          "audioEnd": 98.22,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 96.68,
+          "sourceText": "ありがとう。",
+          "audioStart": 100.4,
+          "audioEnd": 101.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 135.29,
+          "sourceText": "これからもどうかよろしくね",
+          "audioStart": 137,
+          "audioEnd": 140.8,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 139.96,
+          "sourceText": "僕とか君とか",
+          "audioStart": 141.68,
+          "audioEnd": 145.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 143.48,
+          "sourceText": "恋とか愛とか",
+          "audioStart": 145.06,
+          "audioEnd": 148.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 146.93,
+          "sourceText": "好きとか嫌いとか",
+          "audioStart": 148.6,
+          "audioEnd": 152.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 150.46,
+          "sourceText": "まだ足りない？（笑）",
+          "audioStart": 152.06,
+          "audioEnd": 154.94,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 154.48,
+          "sourceText": "「昨日何食べた？」",
+          "audioStart": 157.06,
+          "audioEnd": 159.18,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 157.7,
+          "sourceText": "「何してた？」",
+          "audioStart": 160.20605427974948,
+          "audioEnd": 160.2560542797495,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 159.27,
+          "sourceText": "「何回僕のこと思い出した？」",
+          "audioStart": 161.74,
+          "audioEnd": 164.44,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 185.98,
+          "sourceText": "「ナニしてた。」…バカ",
+          "audioStart": 188.48,
+          "audioEnd": 190.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 189.45,
+          "sourceText": "「キミのことなんか",
+          "audioStart": 191.78,
+          "audioEnd": 193.81,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 192.46,
+          "sourceText": "忘れちゃったよ。」…バカ",
+          "audioStart": 194.58,
+          "audioEnd": 198.07999999999998,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "愛言葉",
   "edition": "",

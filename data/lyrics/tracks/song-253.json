@@ -160,11 +160,11 @@
     "timedLineCount": 47
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-253-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 211.209,
+    "audioDurationSeconds": 211.208,
     "sourceFirstLine": {
       "t": 19.75,
       "text": "Find a way to leave here without any noise"
@@ -180,6 +180,130 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "en",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-253",
+      "rowKey": "south wind",
+      "audioSha256": "8bb68dea9b3eefd0d132acd2547dcc67edc01138534f8a637339f81f1563d439",
+      "sourceId": 1961354219,
+      "sourceSha256": "f176f7a5b646604bb68b82dc97e09f17fdb53b6c32d28a4f8f54c350e9dc295d",
+      "durationSeconds": 211.208231,
+      "humanVerified": false,
+      "evidenceSha256": "e51b865edb06b070240d7fda5236e34bfde151bad809d7c768d153caf643de40",
+      "sections": [
+        {
+          "sourceIndices": [
+            23,
+            25,
+            26,
+            27,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 23,
+          "sourceTime": 109.46,
+          "sourceText": "In the blink of an eye?",
+          "audioStart": 111.62,
+          "audioEnd": 114.62,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 114.58,
+          "sourceText": "In spite of everything",
+          "audioStart": 116.8,
+          "audioEnd": 119.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 117.15,
+          "sourceText": "No one can listen, no one can understand",
+          "audioStart": 119.52,
+          "audioEnd": 124.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 122.02,
+          "sourceText": "Dreaming dreaming",
+          "audioStart": 125.8,
+          "audioEnd": 127.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 146.48,
+          "sourceText": "We are more than before",
+          "audioStart": 168.66,
+          "audioEnd": 171.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 148.99,
+          "sourceText": "Lighting up our way",
+          "audioStart": 171.18,
+          "audioEnd": 173.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 151.44,
+          "sourceText": "Here we are together",
+          "audioStart": 173.62,
+          "audioEnd": 176.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 154.05,
+          "sourceText": "Step by step Little by little",
+          "audioStart": 176.23669230769232,
+          "audioEnd": 176.28669230769233,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 159.24,
+          "sourceText": "Feeling, Feeling",
+          "audioStart": 181.44,
+          "audioEnd": 183.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 161.74,
+          "sourceText": "Where we should go",
+          "audioStart": 183.76,
+          "audioEnd": 187.6,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

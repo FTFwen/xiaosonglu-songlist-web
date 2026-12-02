@@ -166,7 +166,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-219-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -186,6 +186,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-219",
+      "rowKey": "独りんぼエンヴィー",
+      "audioSha256": "65f06525d662d7ab7c12bc0ef23ee96ab4973a8fc68071f6e51e683dd4931004",
+      "sourceId": 27515069,
+      "sourceSha256": "39394466d2700f9f474457dc36b4773c00cfede87600dec14a023564cb331af3",
+      "durationSeconds": 203.871224,
+      "humanVerified": false,
+      "evidenceSha256": "8565fc10c1f766afbf4dd19985e168e4b5d3f7bc4ccbbbf38013566f1531ffb1",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            21,
+            23,
+            26,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 57.75,
+          "sourceText": "嫌んよ　嫌んよ　そっぽ向いて",
+          "audioStart": 61.76,
+          "audioEnd": 64.52,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 60.99,
+          "sourceText": "今日も私は　悪い子　要らん子",
+          "audioStart": 64.52,
+          "audioEnd": 69.92,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 77.96,
+          "sourceText": "覚(さ)めて見るドス黒い両手",
+          "audioStart": 81.28,
+          "audioEnd": 85.24,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 81.75,
+          "sourceText": "私だけ　劈(つんざ)く",
+          "audioStart": 85.24,
+          "audioEnd": 88.2,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 84.65,
+          "sourceText": "楽しそうな歌声ね",
+          "audioStart": 88.2,
+          "audioEnd": 90.7,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 88.54,
+          "sourceText": "さあ　今夜今夜　あの場所へ",
+          "audioStart": 91.74,
+          "audioEnd": 95.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 99.14,
+          "sourceText": "楽しく踊る気ままな知らぬ子",
+          "audioStart": 102.78,
+          "audioEnd": 108.06,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 137.73,
+          "sourceText": "ひろくん　はるちゃん　みつけた",
+          "audioStart": 141.94,
+          "audioEnd": 144.88,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 150.09,
+          "sourceText": "さあ　あんよ　あんよ　こっちおいで",
+          "audioStart": 153.4,
+          "audioEnd": 157.64,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 157.67,
+          "sourceText": "震える一歩　踏み出して",
+          "audioStart": 161.18,
+          "audioEnd": 164.48,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 160.9,
+          "sourceText": "独りにばいばい",
+          "audioStart": 165.5,
+          "audioEnd": 167.86,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 164.62,
+          "sourceText": "ねぇ　愛よ　愛よ　こっちおいで",
+          "audioStart": 167.86,
+          "audioEnd": 172.12,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 168.7,
+          "sourceText": "手を開いて　触れる　あっちっち",
+          "audioStart": 172.0788776448942,
+          "audioEnd": 172.1288776448942,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 172.19,
+          "sourceText": "良いの？良いの？目を明けた",
+          "audioStart": 175.68767249310025,
+          "audioEnd": 175.73767249310026,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 175.49,
+          "sourceText": "今日も明日も",
+          "audioStart": 179.1,
+          "audioEnd": 183.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 179.74,
+          "sourceText": "みんなと遊ぼう",
+          "audioStart": 183.24,
+          "audioEnd": 188.66,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

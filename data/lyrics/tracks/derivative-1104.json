@@ -149,11 +149,11 @@
     "timedLineCount": 76
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1104-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 65.646,
+    "audioDurationSeconds": 65.553,
     "sourceFirstLine": {
       "t": 0.966,
       "text": "嗚呼いつもの様に"
@@ -169,6 +169,240 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1104",
+      "rowKey": "小松绿-群青",
+      "audioSha256": "4a57d94b4ea65d04a7134c4bfcf7825811e81234f25c7bcf47a1d36a4e07fc06",
+      "sourceId": 1472480890,
+      "sourceSha256": "31c18fc4f9607403a1e61a4b059dd425b89b3de86cb632d70cb48ad7c8e64c41",
+      "durationSeconds": 65.55275,
+      "humanVerified": false,
+      "evidenceSha256": "e36b4a709c40d858dea5e1504b57d775c3b1b5b6f76cf67d67ebe7c11534b1f0",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.966,
+          "sourceText": "嗚呼いつもの様に",
+          "audioStart": 0.72,
+          "audioEnd": 2.42,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 3.516,
+          "sourceText": "過ぎる日々にあくびが出る",
+          "audioStart": 2.9,
+          "audioEnd": 6.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 7.049,
+          "sourceText": "さんざめく夜越え今日も",
+          "audioStart": 6.28,
+          "audioEnd": 10.34,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 11.066,
+          "sourceText": "渋谷の街に朝が降る",
+          "audioStart": 10.34,
+          "audioEnd": 13.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 14.949,
+          "sourceText": "どこか虚しいような",
+          "audioStart": 14.046948975011222,
+          "audioEnd": 14.096948975011223,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 17.749,
+          "sourceText": "そんな気持ち",
+          "audioStart": 16.72,
+          "audioEnd": 18.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 19.632,
+          "sourceText": "つまらないな",
+          "audioStart": 18.68,
+          "audioEnd": 19.86,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 21.282,
+          "sourceText": "でもそれでいい",
+          "audioStart": 20.28,
+          "audioEnd": 22.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 23.066,
+          "sourceText": "そんなもんさ",
+          "audioStart": 22.16,
+          "audioEnd": 23.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 24.882,
+          "sourceText": "これでいい",
+          "audioStart": 23.94,
+          "audioEnd": 25.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 25.865,
+          "sourceText": "知らず知らず隠してた",
+          "audioStart": 25.42,
+          "audioEnd": 27.52,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 28.599,
+          "sourceText": "本当の声を響かせてよほら",
+          "audioStart": 27.64,
+          "audioEnd": 32.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 33.032,
+          "sourceText": "見ないフリしていても",
+          "audioStart": 32.38,
+          "audioEnd": 34.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 35.699,
+          "sourceText": "確かにそこにある",
+          "audioStart": 34.86,
+          "audioEnd": 37.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 40.174,
+          "sourceText": "感じたままに描く",
+          "audioStart": 39.72,
+          "audioEnd": 42.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 43.024,
+          "sourceText": "自分で選んだその色で",
+          "audioStart": 42.1,
+          "audioEnd": 45.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 46.63,
+          "sourceText": "眠い空気纏う朝に",
+          "audioStart": 45.708044217687075,
+          "audioEnd": 45.75804421768707,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 50.08,
+          "sourceText": "訪れた青い世界",
+          "audioStart": 49.16,
+          "audioEnd": 52.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 53.747,
+          "sourceText": "好きなものを好きだと言う",
+          "audioStart": 52.62,
+          "audioEnd": 56.2,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 57.314,
+          "sourceText": "怖くて仕方ないけど",
+          "audioStart": 56.2,
+          "audioEnd": 59.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 60.445,
+          "sourceText": "本当の自分",
+          "audioStart": 59.48,
+          "audioEnd": 61.96,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

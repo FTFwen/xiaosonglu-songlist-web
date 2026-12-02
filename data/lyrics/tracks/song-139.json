@@ -140,9 +140,278 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 298.795,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-139",
+      "rowKey": "如果有来生",
+      "audioSha256": "40585b7bbf68bd402e38879aac171ee34be7b4c8c31b9053227aa1b29c34df5e",
+      "sourceId": 293948,
+      "sourceSha256": "1f490dfeac47478c1ad7cddb4f0b6ce5cbb265b845800d7f4db3d42961ed91f0",
+      "durationSeconds": 298.795333,
+      "humanVerified": false,
+      "evidenceSha256": "63555f0d50bc3f687a0cd8d207bc0cafc98a20d802fbc9e533e1d6b2ad9bcacb",
+      "sections": [
+        {
+          "sourceIndices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        },
+        {
+          "sourceIndices": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 52.45,
+          "sourceText": "你穿着 透明的衣服",
+          "audioStart": 51.74,
+          "audioEnd": 55.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 55.72,
+          "sourceText": "给我 一个人唱歌",
+          "audioStart": 55.7,
+          "audioEnd": 58.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 58.74,
+          "sourceText": "全都是 我喜欢的歌",
+          "audioStart": 58.72,
+          "audioEnd": 63.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 64.05,
+          "sourceText": "我们去大草原的湖边",
+          "audioStart": 63.52,
+          "audioEnd": 67.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 67.87,
+          "sourceText": "等候鸟飞回来",
+          "audioStart": 67.78,
+          "audioEnd": 70.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 70.56,
+          "sourceText": "等我们都长大了就生一个娃娃",
+          "audioStart": 70.78,
+          "audioEnd": 76.22,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 76.09,
+          "sourceText": "他会自己长大远去我们也各自远去",
+          "audioStart": 76.8,
+          "audioEnd": 82.36,
+          "similarity": 0.9655172413793104,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 82.02,
+          "sourceText": "我给你写信 你不会回信",
+          "audioStart": 82.36,
+          "audioEnd": 86.08,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 136.62,
+          "sourceText": "你从一座叫“我”的小镇经过",
+          "audioStart": 135.82,
+          "audioEnd": 142.1,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 142.59,
+          "sourceText": "刚好屋顶的雪化成雨飘落",
+          "audioStart": 142.78,
+          "audioEnd": 148.28,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 148.13,
+          "sourceText": "你穿着 透明的衣服",
+          "audioStart": 148.28,
+          "audioEnd": 151.74,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 151.33,
+          "sourceText": "给我 一个人唱歌",
+          "audioStart": 151.74,
+          "audioEnd": 154.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 154.55,
+          "sourceText": "全都是 我喜欢的歌",
+          "audioStart": 154.76,
+          "audioEnd": 158.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 159.77,
+          "sourceText": "我们去大草原的湖边",
+          "audioStart": 159.88,
+          "audioEnd": 163.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 163.29,
+          "sourceText": "等候鸟飞回来",
+          "audioStart": 163.76,
+          "audioEnd": 166.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 166.14,
+          "sourceText": "等我们都长大了就生一个娃娃",
+          "audioStart": 166.72,
+          "audioEnd": 172.22,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 171.9,
+          "sourceText": "他会自己长大远去我们也各自远去",
+          "audioStart": 172.8,
+          "audioEnd": 178.32,
+          "similarity": 0.9655172413793104,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 177.96,
+          "sourceText": "我给你写信 你不会回信",
+          "audioStart": 178.32,
+          "audioEnd": 182.08,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 182.7,
+          "sourceText": "说好了吧",
+          "audioStart": 182.88444444444443,
+          "audioEnd": 182.93444444444444,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 187.68,
+          "sourceText": "去大草原的湖边",
+          "audioStart": 187.68,
+          "audioEnd": 190.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 190.26,
+          "sourceText": "等候鸟飞回来",
+          "audioStart": 190.78,
+          "audioEnd": 193.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 193.32,
+          "sourceText": "等我们都长大了就生一个娃娃",
+          "audioStart": 193.54,
+          "audioEnd": 199.28,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 198.71,
+          "sourceText": "他会自己长大远去我们也各自远去",
+          "audioStart": 199.86,
+          "audioEnd": 205.28,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 204.58,
+          "sourceText": "我给你写信 你不用回信",
+          "audioStart": 205.28,
+          "audioEnd": 210.14,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "如果有来生",
   "edition": "",

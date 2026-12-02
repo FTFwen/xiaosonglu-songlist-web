@@ -159,11 +159,11 @@
     "timedLineCount": 28
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-184-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 59.815,
+    "audioDurationSeconds": 59.814,
     "sourceFirstLine": {
       "t": 2.082,
       "text": "私の心　がらんどう"
@@ -179,6 +179,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-184",
+      "rowKey": "啄木鳥（半首）",
+      "audioSha256": "bfbb60262c190528374ede7bd0b7687a4d7a35a8ed033939c6451d7b6430c39e",
+      "sourceId": 3355479295,
+      "sourceSha256": "a61bc0984510bd68d7ac6b1d8f4f4f208a056378c0ec756df9bb93d91d2bb54f",
+      "durationSeconds": 59.814218,
+      "humanVerified": false,
+      "evidenceSha256": "d65fef39ec620042c8e67ed1617ca2f3e5d2edf7513527557989c653747efbb3",
+      "sections": [
+        {
+          "sourceIndices": [
+            23,
+            24,
+            25,
+            27,
+            29
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 23,
+          "sourceTime": 124.895,
+          "sourceText": "私は覚えていたのに",
+          "audioStart": 11.12,
+          "audioEnd": 16.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 130.327,
+          "sourceText": "雲が立つ　その行方も",
+          "audioStart": 16.16,
+          "audioEnd": 21.06,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 138.53,
+          "sourceText": "全て覚えているのに",
+          "audioStart": 24.78,
+          "audioEnd": 29.62,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 152.422,
+          "sourceText": "一つのものも言わずに",
+          "audioStart": 40.76,
+          "audioEnd": 44.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 166.714,
+          "sourceText": "お前は知ろうとするのか",
+          "audioStart": 52.56,
+          "audioEnd": 58.64,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

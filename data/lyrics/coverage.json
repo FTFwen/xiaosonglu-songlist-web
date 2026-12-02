@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T02:15:29.317Z",
+  "generatedAt": "2026-12-02T09:49:50.776Z",
   "expected": 430,
   "processed": 430,
   "matchCounts": {
@@ -11,11 +11,12 @@
     "version_review_required": 17
   },
   "alignmentCounts": {
-    "anchor_not_found": 345,
+    "anchor_not_found": 243,
     "asr_consistent_draft": 1,
-    "pending_asr": 19,
-    "spotcheck_review_required": 38,
-    "timing_drift_review_required": 3,
+    "asr_local_section_candidate": 121,
+    "pending_asr": 13,
+    "spotcheck_review_required": 26,
+    "timing_drift_review_required": 2,
     "unavailable": 7,
     "version_review_required": 17
   },

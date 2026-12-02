@@ -8,7 +8,7 @@ import { validateRepository } from './validate_lyrics.mjs';
 
 const scripts=path.dirname(fileURLToPath(import.meta.url));
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
-function runScript(name,cwd) {
+export function runScript(name,cwd) {
   const child=spawnSync(process.execPath,[path.join(scripts,name)],{cwd,encoding:'utf8',timeout:180000});
   if(child.error||child.status!==0)throw Error(name+': '+(child.error?.message||child.stderr||child.stdout));
 }

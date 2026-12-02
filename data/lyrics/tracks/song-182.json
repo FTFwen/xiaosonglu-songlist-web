@@ -133,7 +133,7 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-182-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -153,7 +153,71 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-182",
+      "rowKey": "老人と海",
+      "audioSha256": "2184a412bca0d69114adf2f68a89ca1ceabf1ac8c00cf2a2d1736e8670e11116",
+      "sourceId": 1870469768,
+      "sourceSha256": "f5e4027b52cc01a86828aa8c9eb22efb8bb9bfe11854932a4d90a9571c09d89b",
+      "durationSeconds": 155.157333,
+      "humanVerified": false,
+      "evidenceSha256": "59b868fea28e5dd316c033f9db67dae76343b73b0d13127dc6bf2387c5710889",
+      "sections": [
+        {
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 50.608,
+          "sourceText": "まだ遠くへ 雲も越えてまだ向こうへ",
+          "audioStart": 120.64,
+          "audioEnd": 128.02,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 58.225,
+          "sourceText": "風に乗って",
+          "audioStart": 128.02,
+          "audioEnd": 129.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 59.805,
+          "sourceText": "僕の想像力という重力の向こうへ",
+          "audioStart": 129.96,
+          "audioEnd": 135.6,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 65.603,
+          "sourceText": "まだ遠くへ まだ遠くへ",
+          "audioStart": 135.6,
+          "audioEnd": 139.32,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "老人と海",
   "edition": "",

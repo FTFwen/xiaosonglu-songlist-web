@@ -135,7 +135,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-137-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -155,7 +155,151 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-137",
+      "rowKey": "花の塔",
+      "audioSha256": "adf5c41747c3ebca0926a7e3bbab19c86cc4cbd527b8c62d409c04c1e305bd19",
+      "sourceId": 1956534872,
+      "sourceSha256": "27789f6923c9480b793f60494c44f07e7e4f104806f57481271134e9a97f7b6e",
+      "durationSeconds": 206.421333,
+      "humanVerified": false,
+      "evidenceSha256": "2c37abb65ba93913a9d90bea108d04484dde915be1c6c0c01e2a612eac076ba7",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            18
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 13.996,
+          "sourceText": "君が持ってきた漫画",
+          "audioStart": 14.060000000000002,
+          "audioEnd": 16.24,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 16.13,
+          "sourceText": "くれた知らない名前のお花",
+          "audioStart": 17.56,
+          "audioEnd": 20.46,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 19.79,
+          "sourceText": "今日はまだ来ないかな？",
+          "audioStart": 20.46,
+          "audioEnd": 22.880000000000003,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 22.169,
+          "sourceText": "初めての感情知ってしまった",
+          "audioStart": 23.14,
+          "audioEnd": 26.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 25.896,
+          "sourceText": "窓に飾った絵画をなぞってひとりで宇宙を旅して",
+          "audioStart": 26.88101880709296,
+          "audioEnd": 26.93101880709296,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 31.474,
+          "sourceText": "それだけでいいはずだったのに",
+          "audioStart": 32.48,
+          "audioEnd": 37.68,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 37.781,
+          "sourceText": "君の手を握ってしまったら",
+          "audioStart": 38.66,
+          "audioEnd": 44.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 43.093,
+          "sourceText": "孤独を知らないこの街には",
+          "audioStart": 44.36,
+          "audioEnd": 49.34,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.493,
+          "sourceText": "もう二度と帰ってくることはできないのでしょう",
+          "audioStart": 50.78,
+          "audioEnd": 61.04,
+          "similarity": 0.7727272727272727,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 60.165,
+          "sourceText": "君が手を差し伸べた　光で影が生まれる",
+          "audioStart": 61.04,
+          "audioEnd": 72.52,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 77.177,
+          "sourceText": "連れて行って見たことない星まで",
+          "audioStart": 80.58,
+          "audioEnd": 86.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 102.708,
+          "sourceText": "僕は君に笑って欲しいんだ",
+          "audioStart": 103.64,
+          "audioEnd": 107.2,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "花の塔",
   "edition": "",

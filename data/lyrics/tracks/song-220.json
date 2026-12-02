@@ -166,7 +166,7 @@
     "timedLineCount": 43
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-220-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,7 +178,7 @@
     "anchorCandidate": {
       "audioSeconds": 1.72,
       "endSeconds": 2.3,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "さ",
       "meanProbability": 0.012,
       "tokenPrefixOnly": false
@@ -186,6 +186,320 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-220",
+      "rowKey": "恋愛裁判",
+      "audioSha256": "9226b343126dcf0cb5f7130f70491d84a8d51f95b92ed3e124a70ef8d2042a61",
+      "sourceId": 28953243,
+      "sourceSha256": "b4e8e3c47b54162ecec56c2bcc97a2ddd96a24576ec8c927994f29f069855b82",
+      "durationSeconds": 225.44322,
+      "humanVerified": false,
+      "evidenceSha256": "ad291aeeeb0aa102d5ced409251324e9fca6610ca2043efbd9fffddd5529ce1a",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            7,
+            8,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            21,
+            22,
+            23,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 22.6,
+          "sourceText": "Oh! No! No! No!",
+          "audioStart": 24.18,
+          "audioEnd": 25.32,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 24.1,
+          "sourceText": "ちょっと魔がさしたんだ",
+          "audioStart": 25.32,
+          "audioEnd": 27.42,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 26.18,
+          "sourceText": "そう、僕は君だけが全てさ",
+          "audioStart": 27.42,
+          "audioEnd": 31.14,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 36.95,
+          "sourceText": "Oh! Jesus!",
+          "audioStart": 37.6,
+          "audioEnd": 39.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 38.48,
+          "sourceText": "そんな眼で見ないで",
+          "audioStart": 39.58,
+          "audioEnd": 41.89,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 47.84,
+          "sourceText": "一度だけ見逃して",
+          "audioStart": 49.06,
+          "audioEnd": 51.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 51.08,
+          "sourceText": "計画的な犯行のこのアリバイ工作も",
+          "audioStart": 52.247291866028704,
+          "audioEnd": 52.2972918660287,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 58.29,
+          "sourceText": "君だけは騙せない",
+          "audioStart": 59.34,
+          "audioEnd": 62.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 61.92,
+          "sourceText": "小手先の手品じゃ No! No! No!",
+          "audioStart": 62.97539375928678,
+          "audioEnd": 63.02539375928678,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 65.02,
+          "sourceText": "まさに恋愛裁判",
+          "audioStart": 66.08,
+          "audioEnd": 68.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 67.24,
+          "sourceText": "君は僕にどれくらいの罪を問う？",
+          "audioStart": 68.6,
+          "audioEnd": 72.96,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 72.78,
+          "sourceText": "最終弁論　涙の後に君から告げられた",
+          "audioStart": 74.2,
+          "audioEnd": 80,
+          "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 94.33,
+          "sourceText": "Oh! No! No! No!",
+          "audioStart": 95.22,
+          "audioEnd": 97,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 97.86,
+          "sourceText": "そう、君にフラれるくらいなら",
+          "audioStart": 99.08,
+          "audioEnd": 102.44,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 101.44,
+          "sourceText": "ねえ、いっそ君の手で僕を",
+          "audioStart": 102.65027173913043,
+          "audioEnd": 102.70027173913043,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 105.22,
+          "sourceText": "暗闇に突き落としてよ",
+          "audioStart": 106.42,
+          "audioEnd": 109.64,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 112.13,
+          "sourceText": "もう、僕は取り繕わないよ",
+          "audioStart": 113.56,
+          "audioEnd": 117.06,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 115.77,
+          "sourceText": "ねえ、 ずっと君の監獄に",
+          "audioStart": 117.06,
+          "audioEnd": 119.4,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 119.51,
+          "sourceText": "閉じ込めてもいいから",
+          "audioStart": 120.84,
+          "audioEnd": 123.06,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 129.91,
+          "sourceText": "君はもう戻らない",
+          "audioStart": 130.78,
+          "audioEnd": 134.48,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 133.41,
+          "sourceText": "口先の弁護じゃもう許されない",
+          "audioStart": 136.36,
+          "audioEnd": 139.96,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 166.87,
+          "sourceText": "どこが完全犯罪？",
+          "audioStart": 167.82000000000002,
+          "audioEnd": 169.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 169.4,
+          "sourceText": "君も僕も同じだけの悲しみを",
+          "audioStart": 170.62,
+          "audioEnd": 175.2,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 174.65,
+          "sourceText": "愛した人　愛された人",
+          "audioStart": 175.76,
+          "audioEnd": 179.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 178.29,
+          "sourceText": "互いを裁き合う 宿命 (さだめ)だから",
+          "audioStart": 179.50129870129868,
+          "audioEnd": 179.5512987012987,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 183.77,
+          "sourceText": "有罪判決",
+          "audioStart": 185.13380333951764,
+          "audioEnd": 185.18380333951765,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 185.43,
+          "sourceText": "君は僕にどれくらいの罪を問う？",
+          "audioStart": 186.84,
+          "audioEnd": 190.68,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 199.74,
+          "sourceText": "君が僕に教えてくれた真実",
+          "audioStart": 201.32,
+          "audioEnd": 206.12,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 205.19,
+          "sourceText": "偽りの涙の後で",
+          "audioStart": 206.12,
+          "audioEnd": 209.82,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

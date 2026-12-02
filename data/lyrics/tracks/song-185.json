@@ -158,7 +158,7 @@
     "timedLineCount": 45
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-185-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,170 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-185",
+      "rowKey": "云烟成雨",
+      "audioSha256": "8e2c3b7c9c1753bad126df86c0043252fbaa70d444b556d18e25b3669a23e8d0",
+      "sourceId": 513360721,
+      "sourceSha256": "d0bfa443b7c308a866723ab70043ec9602da5f2f279ba7f2f2982cef668ca8ec",
+      "durationSeconds": 232.409229,
+      "humanVerified": false,
+      "evidenceSha256": "fcb3dfaa169419bae7dfed28c31cda4d6de0346584497100a6195ae7fdb90a31",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 30.19,
+          "sourceText": "那封手写信 留在行李箱底",
+          "audioStart": 31.02,
+          "audioEnd": 34.38,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 36.28,
+          "sourceText": "来不及 赋予它旅途的意义",
+          "audioStart": 36.4,
+          "audioEnd": 43.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 43.25,
+          "sourceText": "若一切 都已云烟成雨",
+          "audioStart": 43.86,
+          "audioEnd": 48.8,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.89,
+          "sourceText": "我能否 变成淤泥",
+          "audioStart": 49.66,
+          "audioEnd": 51.82,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 51.89,
+          "sourceText": "再一次 沾染你",
+          "audioStart": 52.9,
+          "audioEnd": 56.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 60.929,
+          "sourceText": "Oh 让我再一次 甜梦里惊醒",
+          "audioStart": 62.16,
+          "audioEnd": 68.22,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 73.269,
+          "sourceText": "我多想再见你",
+          "audioStart": 73.30000000000001,
+          "audioEnd": 75.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 74.888,
+          "sourceText": "哪怕匆匆一眼就别离",
+          "audioStart": 75.88,
+          "audioEnd": 79.8,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 79.159,
+          "sourceText": "路灯下昏黄的剪影",
+          "audioStart": 80.34,
+          "audioEnd": 82.9,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 82.159,
+          "sourceText": "越走越漫长的林径",
+          "audioStart": 82.9,
+          "audioEnd": 85.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 85.349,
+          "sourceText": "我多想再见你",
+          "audioStart": 85.94,
+          "audioEnd": 88.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 87.409,
+          "sourceText": "至少玩笑话还能说起",
+          "audioStart": 88.52,
+          "audioEnd": 92.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 91.629,
+          "sourceText": "街巷初次落叶的秋分",
+          "audioStart": 92.82,
+          "audioEnd": 95.6,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 94.769,
+          "sourceText": "渐行渐远去的我们",
+          "audioStart": 95.6,
+          "audioEnd": 99.6,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

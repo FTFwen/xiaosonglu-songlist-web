@@ -160,19 +160,19 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-140-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 224.189,
+    "audioDurationSeconds": 224.188,
     "sourceFirstLine": {
       "t": 19.28,
       "text": "翻唱/后期：花千树"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 30.2,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "如",
       "meanProbability": 0.105,
       "tokenPrefixOnly": false
@@ -180,6 +180,204 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-140",
+      "rowKey": "泸沽寻梦",
+      "audioSha256": "c09694dacb9d427a1f13fb9226a3a34a98b81d2431352ec9bc0bf8a1c32632f1",
+      "sourceId": 1306166816,
+      "sourceSha256": "8cf060a3078a8632802a34f03d8401b655e0752d8b7abc79f7a5be59370d04a7",
+      "durationSeconds": 224.188231,
+      "humanVerified": false,
+      "evidenceSha256": "5eff4de4cea56d1b7001c5ce76f3245743da1048fde0ef8dc33304ece6649602",
+      "sections": [
+        {
+          "sourceIndices": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            39,
+            40
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 51.93,
+          "sourceText": "听不真切 此刻你是因谁而歌",
+          "audioStart": 51.46,
+          "audioEnd": 56.46,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 56.76,
+          "sourceText": "行囊不多 只为解惑",
+          "audioStart": 56.553130193905815,
+          "audioEnd": 56.60313019390581,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 59.51,
+          "sourceText": "船家停泊靠岸那一刻",
+          "audioStart": 59.452945521698986,
+          "audioEnd": 59.50294552169898,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 62.76,
+          "sourceText": "仿佛前世江湖我来过",
+          "audioStart": 62.88,
+          "audioEnd": 66.46,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 66.81,
+          "sourceText": "白裙红衣的姑娘桥上婀娜",
+          "audioStart": 66.46,
+          "audioEnd": 71.28,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 77.51,
+          "sourceText": "日出而作 岁月如梭",
+          "audioStart": 77.9,
+          "audioEnd": 82.44,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 82.73,
+          "sourceText": "那传说本不属于我",
+          "audioStart": 82.44,
+          "audioEnd": 88.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 144.87,
+          "sourceText": "循着幻梦却等它陨落",
+          "audioStart": 145.3,
+          "audioEnd": 147.84,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 147.93,
+          "sourceText": "其实若寻不到又如何",
+          "audioStart": 147.84,
+          "audioEnd": 151.4,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 152.1,
+          "sourceText": "我再次围着篝火曼舞欢歌",
+          "audioStart": 151.95042857142857,
+          "audioEnd": 152.00042857142859,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 157.73,
+          "sourceText": "呐喊所有想说不能说",
+          "audioStart": 157.5,
+          "audioEnd": 162.5,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 162.8,
+          "sourceText": "临别时刻 蓦然回首",
+          "audioStart": 162.94,
+          "audioEnd": 167.78,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 168.08,
+          "sourceText": "忽而相遇惊心动魄",
+          "audioStart": 168.34,
+          "audioEnd": 177.14,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 184.06,
+          "sourceText": "世上原有许多因果",
+          "audioStart": 183.36,
+          "audioEnd": 189.08,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 189.49,
+          "sourceText": "都来不及一一道破",
+          "audioStart": 189.08,
+          "audioEnd": 193.88,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 205.38,
+          "sourceText": "邂逅过的 梦醒之余",
+          "audioStart": 205.1,
+          "audioEnd": 209.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 210.51,
+          "sourceText": "却忘了该如何洒脱",
+          "audioStart": 210.42,
+          "audioEnd": 214.82,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

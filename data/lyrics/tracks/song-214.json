@@ -163,7 +163,7 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-214-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -209,6 +209,204 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-214",
+      "rowKey": "打上花火",
+      "audioSha256": "ab45bf06f9b89d419305fdec06842518afbf16f10117af9c6e717e60691072bd",
+      "sourceId": 496869422,
+      "sourceSha256": "fe88f176fe972792db8bd8fe220f67909768a142343e00aa6e2734bb94c328e5",
+      "durationSeconds": 273.717211,
+      "humanVerified": false,
+      "evidenceSha256": "cd93fbe3c4e12959090668b3e9fe1644d684768ddd19c94b93f250f0a283b8b7",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            9,
+            11,
+            12,
+            13,
+            16
+          ]
+        },
+        {
+          "sourceIndices": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 19.64,
+          "sourceText": "あの日見渡した渚を",
+          "audioStart": 19.14,
+          "audioEnd": 22.5,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 24.5,
+          "sourceText": "今も思い出すんだ",
+          "audioStart": 24.84,
+          "audioEnd": 28.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 42.86,
+          "sourceText": "足元をよぎり何かを攫う",
+          "audioStart": 43.42,
+          "audioEnd": 47,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 53,
+          "sourceText": "日暮れだけが通り過ぎて行く",
+          "audioStart": 53.76,
+          "audioEnd": 57.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 59.33,
+          "sourceText": "パッと光って咲いた",
+          "audioStart": 59.04,
+          "audioEnd": 62.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 62.3,
+          "sourceText": "花火を見ていた",
+          "audioStart": 62.04,
+          "audioEnd": 64.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 74.5,
+          "sourceText": "この夜が 続いて欲しかった",
+          "audioStart": 74.6,
+          "audioEnd": 77.78,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 173.18,
+          "sourceText": "もう少しだけ",
+          "audioStart": 172.82,
+          "audioEnd": 174.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 174.48,
+          "sourceText": "このままで",
+          "audioStart": 174.36,
+          "audioEnd": 175.6,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 187.18,
+          "sourceText": "あの日見渡した渚を",
+          "audioStart": 186.66000000000003,
+          "audioEnd": 190.06,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 191.99,
+          "sourceText": "今も思い出すんだ",
+          "audioStart": 192.22,
+          "audioEnd": 195.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 197.4,
+          "sourceText": "砂の上に刻んだ言葉",
+          "audioStart": 196.82,
+          "audioEnd": 201.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 207.15,
+          "sourceText": "パッと光って咲いた",
+          "audioStart": 206.76,
+          "audioEnd": 209.54,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 209.43,
+          "sourceText": "花火を見ていた",
+          "audioStart": 209.54,
+          "audioEnd": 211.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 212.27,
+          "sourceText": "きっとまだ 終わらない夏が",
+          "audioStart": 211.94,
+          "audioEnd": 215.96,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 217.3,
+          "sourceText": "曖昧な心を 解かして繋いだ",
+          "audioStart": 217.02,
+          "audioEnd": 222.06,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 221.94,
+          "sourceText": "この夜が 続いて欲しかった",
+          "audioStart": 223.94,
+          "audioEnd": 226.66,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

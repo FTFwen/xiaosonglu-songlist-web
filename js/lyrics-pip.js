@@ -2,6 +2,11 @@
 (function (host) {
   'use strict';
   const instances = new WeakMap();
+  const LOCAL_ALGORITHM_VERSION = 2;
+  const FUZZY_ALGORITHM_VERSION = 3;
+  // Keep in sync with the raw bytes of scripts/align_live_lyrics_fuzzy.py.
+  const FUZZY_GENERATOR_SHA256 = '2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff';
+  const LOCAL_GENERATOR_SHA256 = 'fff290a95d0a509e03d04e76fd625cbd17213443e7a0e7770a9b61355fdde000';
   const NS = 'http://www.w3.org/2000/svg';
   const paths = {
     previous: 'M6 5v14M19 5 8 12l11 7Z',
@@ -22,7 +27,8 @@
     const cssURL = new URL('css/lyrics-pip.css?v=3', base).href;
     const sharedURL = new URL('/api/lyrics/offset', base);
     let canonical = null, sharedBase = null, sharedState = '', uploading = false, sharedLoading = false;
-    let timeline = null, sharedReadEmpty = false;
+    let timeline = null, sharedReadEmpty = false, localAlignment = null, localRendered = false;
+    let sourceLines = [];
     let adjustmentRevision = 0, sharedRequest = 0;
     let pip = null, opening = false, generation = 0, controller = null;
     let timer = null, raf = null, ui = null, identity = null, track = null;
@@ -155,10 +161,100 @@
       if (nodes[active]) nodes[active].classList.remove('is-active');
       active = -1; updateStatus(); sync();
     }
+    function validLocalAlignment(value, identity, candidates, sourceSha256, matchStatus) {
+      const live = value?.liveSectionAlignment;
+      const fuzzy = live?.alignmentAlgorithmVersion === FUZZY_ALGORITHM_VERSION;
+      if (value?.status !== 'asr_local_section_candidate' || !live || typeof live !== 'object' || Array.isArray(live) ||
+          live.schemaVersion !== 1 || typeof live.method !== 'string' || !live.method.trim() || live.model !== 'whisper-medium' ||
+          live.key !== identity.key || live.rowKey !== identity.rowKey || live.audioSha256 !== identity.audioSha256 ||
+          live.sourceId !== identity.sourceId || live.humanVerified !== false ||
+          (fuzzy ? live.alignmentGeneratorSha256 !== FUZZY_GENERATOR_SHA256 :
+            live.alignmentAlgorithmVersion !== LOCAL_ALGORITHM_VERSION || live.alignmentGeneratorSha256 !== LOCAL_GENERATOR_SHA256) ||
+          typeof live.evidenceSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(live.evidenceSha256) ||
+          !Number.isFinite(value.audioDurationSeconds) || value.audioDurationSeconds <= 0 ||
+          !Array.isArray(live.lines) || live.lines.length < 2) return null;
+      if (fuzzy && (!['matched', 'candidate_review_required'].includes(matchStatus) || value.humanVerified !== false ||
+          !sourceSha256 || live.sourceSha256 !== sourceSha256 || !Number.isFinite(live.durationSeconds) ||
+          live.durationSeconds <= 0 || Math.abs(live.durationSeconds - value.audioDurationSeconds) > .1)) return null;
+      const fields = ['sourceIndex','sourceTime','sourceText','audioStart','audioEnd',
+        ...(fuzzy ? ['similarity','kind'] : ['tokenProbabilityMedian'])];
+      const bySource = new Map(candidates.map(line => [line.sourceIndex, line])), distinctText = new Set();
+      for (let index = 0; index < live.lines.length; index++) {
+        const line = live.lines[index];
+        if (!line || typeof line !== 'object' || Array.isArray(line) || Object.keys(line).length !== fields.length ||
+            !fields.every(field => Object.hasOwn(line, field)) || !Number.isInteger(line.sourceIndex) || line.sourceIndex < 0 ||
+            !Number.isFinite(line.sourceTime) || line.sourceTime < 0 || typeof line.sourceText !== 'string' || !line.sourceText.trim() ||
+            !Number.isFinite(line.audioStart) || line.audioStart < 0 || !Number.isFinite(line.audioEnd) || line.audioEnd <= line.audioStart ||
+            line.audioEnd > value.audioDurationSeconds) return null;
+        if (fuzzy) {
+          if (line.audioEnd > live.durationSeconds || line.audioEnd - line.audioStart > 20 ||
+              (line.kind === 'observed' ? !Number.isFinite(line.similarity) || line.similarity < .65 || line.similarity > 1
+                : line.kind !== 'interpolated' || line.similarity !== null)) return null;
+        } else if (!Number.isFinite(line.tokenProbabilityMedian) || line.tokenProbabilityMedian < .1 || line.tokenProbabilityMedian > 1) return null;
+        const sourceLine = bySource.get(line.sourceIndex);
+        if (!sourceLine || sourceLine.t !== line.sourceTime || sourceLine.text !== line.sourceText ||
+            (index > 0 && (line.sourceIndex <= live.lines[index - 1].sourceIndex || line.audioStart <= live.lines[index - 1].audioStart))) return null;
+        distinctText.add(line.sourceText);
+      }
+      if (distinctText.size < 2 || !Array.isArray(live.sections) || !live.sections.length) return null;
+      const mapped = [];
+      for (const section of live.sections) {
+        if (!section || typeof section !== 'object' || Array.isArray(section) || Object.keys(section).length !== 1 ||
+            !Array.isArray(section.sourceIndices) || !section.sourceIndices.length ||
+            section.sourceIndices.some(index => !Number.isInteger(index) || index < 0)) return null;
+        for (const sourceIndex of section.sourceIndices) mapped.push(sourceIndex);
+      }
+      if (mapped.length !== live.lines.length || mapped.some((sourceIndex, index) => sourceIndex !== live.lines[index].sourceIndex)) return null;
+      if (fuzzy) {
+        let offset = 0;
+        for (const { sourceIndices } of live.sections) {
+          const section = live.lines.slice(offset, offset + sourceIndices.length);
+          const observed = section.filter(line => line.kind === 'observed');
+          if (new Set(observed.map(line => line.sourceText)).size < 4) return null;
+          for (let i = 0; i < section.length; i++) {
+            if (section[i].kind !== 'interpolated') continue;
+            const left = section[i - 1];
+            let next = i + 1;
+            while (section[next]?.kind === 'interpolated') next++;
+            const right = section[next];
+            if (left?.kind !== 'observed' || right?.kind !== 'observed' || next - i > 2 ||
+                right.sourceIndex - left.sourceIndex !== next - i + 1) return null;
+            const sourceGap = right.sourceTime - left.sourceTime;
+            const ratio = (right.audioStart - left.audioStart) / sourceGap;
+            if (!(sourceGap > 0 && sourceGap <= 14 && ratio >= .80 && ratio <= 1.24) ||
+                Math.min(left.similarity, right.similarity) < .77) return null;
+            for (; i < next; i++) {
+              const line = section[i], expected = left.audioStart + (line.sourceTime - left.sourceTime) * ratio;
+              if (Math.abs(expected - line.audioStart) > .001 || line.audioStart < left.audioEnd - .1 ||
+                  line.audioStart >= right.audioStart - .25 || Math.abs(line.audioEnd - line.audioStart - .05) > .001) return null;
+            }
+            i--;
+          }
+          offset += sourceIndices.length;
+        }
+      }
+      return live;
+    }
+    function localActive() {
+      // An explicit, version-checked null is required. A failed/unknown GET never opts into local data.
+      return sharedReadEmpty && sharedBase === null && localAlignment !== null;
+    }
+    function renderTimingLines(force = false) {
+      const useLocal = localActive();
+      if (!force && useLocal === localRendered) return;
+      localRendered = useLocal;
+      lines = useLocal ? localAlignment.lines.map(line => ({ ...line, displayText: line.sourceText.trim() })) : sourceLines;
+      active = -1; nodes = [];
+      if (loadState === 'ready') {
+        ui.list.replaceChildren();
+        nodes = lines.map(line => el('p', 'lp-line', line.displayText, ui.list));
+      }
+    }
     function affineTimeline() {
-      return sharedReadEmpty && sharedBase === null ? timeline : null;
+      return sharedReadEmpty && sharedBase === null && !localAlignment ? timeline : null;
     }
     function offsetSeconds() {
+      if (localActive()) return adjustment;
       const affine = affineTimeline();
       if (affine) {
         // Flat offset giving the same lyric time at this playback position.
@@ -194,39 +290,42 @@
       try {
         const record = await sharedJSON('GET', controller.signal);
         if (!current(token) || request !== sharedRequest) return;
-        if (!timeline && (revision !== adjustmentRevision || adjustmentRevision > 0)) {
+        if (!timeline && !localAlignment && (revision !== adjustmentRevision || adjustmentRevision > 0)) {
           sharedState = '保留当前本地调整 · 重新打开时读取共享偏移';
         } else {
-          // Affine tracks use the resolved base and keep local tweaks as a delta.
+          // Affine/local tracks use the resolved base and keep local tweaks as a delta.
           sharedReadEmpty = record === null;
           sharedBase = record ? record.offsetSeconds : null;
           sharedState = record ? '已应用共享偏移 · ' + new Date(record.updatedAt).toLocaleString('zh-CN')
+            : localAlignment ? '暂无适用共享偏移 · 已应用局部逐行时间（机器草稿）'
             : timeline ? '暂无适用共享偏移 · 已应用时间轴校正' : '暂无适用共享偏移 · 调好后可上传';
-          if (record || timeline) recenter();
+          if (record || timeline || localAlignment) { renderTimingLines(); recenter(); }
         }
       } catch (error) {
         if (!current(token) || request !== sharedRequest || error.name === 'AbortError') return;
-        sharedState = '共享偏移读取失败 · 仍可本地调整';
+        sharedReadEmpty = false;
+        sharedState = '共享偏移读取失败 · 已回退完整歌词与原偏移';
+        if (localAlignment || timeline) { renderTimingLines(); recenter(); }
       } finally {
         if (current(token) && request === sharedRequest) { sharedLoading = false; updateStatus(); }
       }
     }
     async function uploadOffset() {
       if (!canonical || uploading || loadState !== 'ready') return;
-      const token = generation, total = Math.round(offsetSeconds() * 1000) / 1000;
+      const token = generation, total = Math.round(offsetSeconds() * 1000) / 1000, localUpload = localActive();
       if (!Number.isFinite(total) || Math.abs(total) > 600) { notify('偏移需要在 −600 到 +600 秒之间'); return; }
       const sentAdjustment = adjustment;
       const body = { ...canonical, offsetSeconds: total };
       ++sharedRequest; sharedLoading = false; uploading = true;
-      sharedState = '正在上传偏移…'; updateStatus();
+      sharedState = localUpload ? '正在上传当前全局偏移 · 不覆盖局部时间线…' : '正在上传偏移…'; updateStatus();
       try {
         const record = await sharedJSON('PUT', controller.signal, body);
         if (!current(token)) return;
         if (!record || record.offsetSeconds !== total) throw new Error('保存结果不一致');
         sharedBase = record.offsetSeconds;
         adjustment = Math.round((adjustment - sentAdjustment) * 1000) / 1000;
-        sharedState = '上传成功 · 所有用户将读取此偏移';
-        recenter();
+        sharedState = localUpload ? '上传成功 · 只上传当前全局偏移，不覆盖局部时间线' : '上传成功 · 所有用户将读取此偏移';
+        renderTimingLines(); recenter();
       } catch (error) {
         if (!current(token) || error.name === 'AbortError') return;
         sharedState = '上传失败 · 本地调整已保留，请重试';
@@ -241,14 +340,15 @@
       ui.timing.hidden = loadState !== 'ready';
       ui.minus.hidden = ui.plus.hidden = ui.offset.hidden = loadState !== 'ready';
       updateTiming();
-      ui.upload.title = affineTimeline() ? '上传当前播放位置的等效固定偏移' : '上传偏移';
+      ui.upload.title = localActive() ? '只上传当前全局偏移，不覆盖局部时间线'
+        : affineTimeline() ? '上传当前播放位置的等效固定偏移' : '上传偏移';
       ui.upload.textContent = uploading ? '上传中…' : '上传偏移';
       ui.sharedStatus.textContent = sharedState;
       ui.sharedRetry.hidden = loadState !== 'ready' || sharedLoading || uploading || !sharedState.includes('读取失败');
     }
     function updateTiming() {
       const total = offsetSeconds();
-      const label = '偏移 ' + total.toFixed(1) + ' 秒';
+      const label = (localActive() ? '局部微调 ' : '偏移 ') + total.toFixed(1) + ' 秒';
       if (ui.offset.textContent !== label) ui.offset.textContent = label;
       ui.upload.disabled = loadState !== 'ready' || uploading || !canonical || !Number.isFinite(total) || Math.abs(total) > 600;
     }
@@ -257,6 +357,19 @@
       const response = await host.fetch(url, { signal, cache: 'no-cache', credentials: 'same-origin', redirect: 'error' });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       return response.json();
+    }
+    async function fuzzySource(url, signal) {
+      const response = await host.fetch(url, { signal, cache: 'no-cache', credentials: 'same-origin', redirect: 'error' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      if (typeof response.arrayBuffer !== 'function') return { source: await response.json(), sha256: null };
+      const bytes = await response.arrayBuffer();
+      const source = JSON.parse(new TextDecoder().decode(bytes));
+      let sha256 = null;
+      try {
+        const hash = await host.crypto.subtle.digest('SHA-256', bytes);
+        sha256 = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2, '0')).join('');
+      } catch (_) { /* Basic source timing remains usable without Web Crypto. */ }
+      return { source, sha256 };
     }
     async function verifyAudio(record, selected, signal) {
       if (!record.audio || !/^[a-f0-9]{64}$/i.test(record.audio.sha256 || '')) throw new Error('音频版本信息不完整');
@@ -283,8 +396,8 @@
       if (controller) controller.abort();
       controller = new AbortController();
       const signal = controller.signal;
-      lines = []; nodes = []; active = -1; adjustment = 0; alignment = null;
-      timeline = null; sharedReadEmpty = false;
+      lines = []; sourceLines = []; nodes = []; active = -1; adjustment = 0; alignment = null;
+      timeline = null; sharedReadEmpty = false; localAlignment = null; localRendered = false;
       canonical = null; sharedBase = null; sharedState = ''; uploading = false; sharedLoading = false;
       adjustmentRevision = 0; ++sharedRequest;
       loadState = selected ? '正在核验歌词与音频版本…' : '未选歌';
@@ -308,13 +421,22 @@
         const sourceId = match.sourceId;
         if (!Number.isSafeInteger(sourceId) || sourceId <= 0 || match.sourcePath !== 'sources/' + sourceId + '.json' || match.selected?.id !== sourceId) throw new Error('歌词来源信息不一致');
         // Construct from the validated numeric id; never fetch an arbitrary sourcePath.
-        const source = await json(new URL('data/lyrics/sources/' + sourceId + '.json', base), signal);
+        const sourceURL = new URL('data/lyrics/sources/' + sourceId + '.json', base);
+        const isFuzzy = record.alignment?.liveSectionAlignment?.alignmentAlgorithmVersion === FUZZY_ALGORITHM_VERSION;
+        const { source, sha256: sourceSha256 } = isFuzzy ? await fuzzySource(sourceURL, signal)
+          : { source: await json(sourceURL, signal), sha256: null };
         if (!current(token)) return;
         if (source.id !== sourceId || source.track?.id !== sourceId || source.platform !== 'netease' || !Array.isArray(source.lines)) throw new Error('歌词源身份不匹配');
-        lines = source.lines.filter(line => line && Number.isFinite(line.t) && line.t >= 0 && typeof line.text === 'string')
-          .map(line => ({ t: line.t, text: line.text.trim() }))
-          .filter(line => line.text && !credit.test(line.text)).sort((a, b) => a.t - b.t);
+        sourceLines = source.lines.map((line, sourceIndex) => ({ sourceIndex, t: line?.t, text: line?.text,
+          displayText: typeof line?.text === 'string' ? line.text.trim() : '' }))
+          .filter(line => Number.isFinite(line.t) && line.t >= 0 && typeof line.text === 'string' && line.displayText && !credit.test(line.displayText))
+          .sort((a, b) => a.t - b.t);
+        lines = sourceLines;
+        canonical = { key, rowKey: record.rowKey, audioSha256: record.audio.sha256.toLowerCase(), sourceId };
         alignment = record.alignment || {};
+        // A malformed candidate is only an unusable enhancement, never a song-level load failure.
+        try { localAlignment = validLocalAlignment(alignment, canonical, sourceLines, sourceSha256, match.status); }
+        catch (_) { localAlignment = null; }
         const proposed = alignment.timeline;
         if (proposed && typeof proposed === 'object' && !Array.isArray(proposed) &&
           Number.isFinite(proposed.scale) && proposed.scale >= 0.97 && proposed.scale <= 1.03 &&
@@ -323,10 +445,8 @@
         }
         if (!lines.length) { loadState = '暂无可展示歌词'; message('这首歌还没有可展示的歌词'); }
         else {
-          loadState = 'ready'; ui.list.replaceChildren(); ui.viewport.scrollTop = 0;
-          nodes = lines.map(line => el('p', 'lp-line', line.text, ui.list));
+          loadState = 'ready'; renderTimingLines(true); ui.viewport.scrollTop = 0;
         }
-        canonical = { key, rowKey: record.rowKey, audioSha256: record.audio.sha256.toLowerCase(), sourceId };
         updateStatus(); sync();
         if (loadState === 'ready') void readShared(token);
       } catch (error) {
@@ -354,13 +474,17 @@
       ui.volumeValue.textContent = audio.muted ? '静音' : volume + '%';
       for (const name of ['previous', 'toggle', 'next', 'favorite']) ui[name].disabled = !track || typeof options[name] !== 'function';
       if (loadState !== 'ready') return;
-      const affine = affineTimeline();
-      if (affine) updateTiming();
+      const local = localActive(), affine = affineTimeline();
+      if (local || affine) updateTiming();
       const scale = affine?.scale ?? 1;
-      const delay = affine ? affine.interceptSeconds + adjustment : offsetSeconds();
+      const delay = local ? adjustment : affine ? affine.interceptSeconds + adjustment : offsetSeconds();
       const time = audio.currentTime;
       let lo = 0, hi = lines.length;
-      while (lo < hi) { const mid = (lo + hi) >>> 1; if (lines[mid].t * scale + delay <= time) lo = mid + 1; else hi = mid; }
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        const start = (local ? lines[mid].audioStart : lines[mid].t * scale) + delay;
+        if (start <= time) lo = mid + 1; else hi = mid;
+      }
       const index = lo - 1;
       if (index === active) return;
       if (nodes[active]) nodes[active].classList.remove('is-active');
@@ -400,7 +524,7 @@
       if (raf !== null && pip) pip.cancelAnimationFrame(raf); raf = null;
       while (removers.length) removers.pop()();
       pip = null; ui = null; identity = null; track = null;
-      lines = []; nodes = []; pressed(false);
+      lines = []; sourceLines = []; localAlignment = null; nodes = []; pressed(false);
     }
     function close() {
       const windowToClose = pip;

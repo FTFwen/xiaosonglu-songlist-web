@@ -171,11 +171,11 @@
     "timedLineCount": 29
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-245-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 191.867,
+    "audioDurationSeconds": 191.866,
     "sourceFirstLine": {
       "t": 29.43,
       "text": "ロンリーガールはいつまでも 届かない夢見て"
@@ -191,6 +191,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-245",
+      "rowKey": "ローリンガール",
+      "audioSha256": "1be6735f7874abf25927525210ccbcf8d25b5e909b369d5048802063650f719d",
+      "sourceId": 22699098,
+      "sourceSha256": "4ce0fe5c1bd719bddf59734a93c5e269541675c15b00171409494383cd83ff7f",
+      "durationSeconds": 191.866213,
+      "humanVerified": false,
+      "evidenceSha256": "a459497f09f46f973b49d73f398fb2f64dbac9582becfa57b78b61e3531c5383",
+      "sections": [
+        {
+          "sourceIndices": [
+            16,
+            17,
+            20,
+            21,
+            25,
+            26,
+            31
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 16,
+          "sourceTime": 118.03,
+          "sourceText": "重なる声と声を混ぜあわせて、混ぜあわせて。",
+          "audioStart": 117.14,
+          "audioEnd": 125.24,
+          "similarity": 0.8108108108108109,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 127.969,
+          "sourceText": "「問題ない。」と呟いた言葉は失われた。",
+          "audioStart": 126.56,
+          "audioEnd": 135.24,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 147.589,
+          "sourceText": "もう一回、もう一回。",
+          "audioStart": 144.94,
+          "audioEnd": 147.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 149.819,
+          "sourceText": "私をどうか転がしてと",
+          "audioStart": 147.46,
+          "audioEnd": 149.3,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 158.459,
+          "sourceText": "「もう少し、もうすぐ何か見えるだろうと。息を止めるの、今。」",
+          "audioStart": 156.24,
+          "audioEnd": 164.6,
+          "similarity": 0.8163265306122449,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 167.259,
+          "sourceText": "もう一回、もう一回。",
+          "audioStart": 164.6,
+          "audioEnd": 167.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 182.099,
+          "sourceText": "息を止めるの、今。",
+          "audioStart": 180.20000000000002,
+          "audioEnd": 184.22,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

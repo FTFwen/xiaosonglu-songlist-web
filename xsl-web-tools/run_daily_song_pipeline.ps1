@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [switch]$Deploy,
+    [switch]$LiveLyricAlignment,
     [switch]$AllowOAuth,
     [switch]$IngestSongCutAudio,
     [switch]$DownloadSongCutAudio,
@@ -34,6 +35,11 @@ $ErrorActionPreference = 'Stop'
 # default expression, so the root has to be resolved here in the script body.
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 $rootPath = (Resolve-Path $Root).Path
+# apply_live_lyrics_alignment.mjs deliberately uses the fixed public origin.
+# Checking a different VerifyBaseUrl would not prove the deployed identity it sees.
+if ($LiveLyricAlignment -and $VerifyBaseUrl.TrimEnd('/') -ine 'https://viridis.love') {
+    throw 'LiveLyricAlignment currently requires VerifyBaseUrl=https://viridis.love because the protected apply helper checks that fixed public origin.'
+}
 $node = (Get-Command node -ErrorAction Stop).Source
 $python = (Get-Command python -ErrorAction Stop).Source
 $git = (Get-Command git -ErrorAction Stop).Source
@@ -63,6 +69,134 @@ try {
 function Assert-ExitCode {
     param([int]$Code, [int[]]$Allowed, [string]$Step)
     if ($Allowed -notcontains $Code) { throw "$Step failed with exit code $Code" }
+}
+
+function Invoke-DailyDeployment {
+    param([hashtable]$Parameters, [string]$DeployScriptPath)
+    $deployText = (& $DeployScriptPath @Parameters | Out-String).Trim()
+    # deploy_web.ps1 runs in-process. Its JSON verdict, rather than the exit code
+    # of an incidental final mirror curl, is authoritative; operational failures throw.
+    try {
+        $deployResult = $deployText | ConvertFrom-Json
+    } catch {
+        if ($LASTEXITCODE -ne 0) { throw "Deployment preflight/operation failed with exit code $LASTEXITCODE. $($_.Exception.Message)" }
+        throw
+    }
+    if (-not $deployResult.ok) { throw "Pages deployment reported failure with status '$($deployResult.status)'." }
+    $LASTEXITCODE = 0
+    return $deployResult
+}
+
+function Invoke-NewSongLiveAlignmentCommand {
+    param([string]$Node, [string]$RootPath, [string]$ScriptPath, [string[]]$CommandArguments)
+    $previousConsoleEncoding = [Console]::OutputEncoding
+    Push-Location $RootPath
+    try {
+        [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+        # Keep native stderr on its own stream. In particular, do not use 2>&1:
+        # Windows PowerShell 5.1 can turn harmless stderr into a terminating error.
+        $resultText = (& $Node $ScriptPath @CommandArguments | Out-String).Trim()
+        $resultExit = $LASTEXITCODE
+    } finally {
+        [Console]::OutputEncoding = $previousConsoleEncoding
+        Pop-Location
+    }
+    if ($resultExit -ne 0) { throw "New-song live alignment helper failed with exit code $resultExit." }
+    try {
+        $result = $resultText | ConvertFrom-Json
+    } catch {
+        throw "New-song live alignment helper returned invalid JSON: $($_.Exception.Message)"
+    }
+    if (-not $result.ok) { throw "New-song live alignment helper reported status '$($result.status)'." }
+    return $result
+}
+
+function Invoke-NewSongLiveAlignmentStage {
+    param(
+        [bool]$DeployRequested,
+        [bool]$PendingReview,
+        [string]$Node,
+        [string]$RootPath,
+        [hashtable]$DeployParameters,
+        [string]$DeployScriptPath,
+        [string]$AlignmentScriptPath = 'scripts/new_song_live_alignment.mjs'
+    )
+    $stats = [ordered]@{
+        requested = $true
+        status = 'pending'
+        keys = @()
+        newSongCount = 0
+        candidatesReadyCount = 0
+        reviewRequiredCount = 0
+        appliedCount = 0
+        localChanges = $false
+        changedFiles = @()
+        firstDeploymentStatus = $null
+        secondDeploymentRequired = $false
+        secondDeploymentAttempted = $false
+        secondDeploymentStatus = $null
+        pythonInvokedForAlignment = $false
+        whisperModelLoaded = $false
+    }
+    # Without a real deploy, or while review is pending, retain the existing
+    # preflight-only behavior and never discover/apply live lyric candidates.
+    if (-not $DeployRequested -or $PendingReview) {
+        $deployResult = Invoke-DailyDeployment -Parameters $DeployParameters -DeployScriptPath $DeployScriptPath
+        $stats.status = if ($PendingReview) { 'skipped-pending-review' } else { 'skipped-no-deploy' }
+        $stats.firstDeploymentStatus = [string]$deployResult.status
+        return [pscustomobject]@{ deployResult = $deployResult; liveLyricAlignment = [pscustomobject]$stats }
+    }
+
+    # Discovery is read-only and happens before the first deploy. ASR/apply happens
+    # only after that deploy has made the new canonical track publicly available.
+    $discovery = Invoke-NewSongLiveAlignmentCommand -Node $Node -RootPath $RootPath -ScriptPath $AlignmentScriptPath -CommandArguments @('discover')
+    $keys = @($discovery.keys | Where-Object { $null -ne $_ })
+    foreach ($key in $keys) {
+        if ([string]$key -notmatch '^song-[1-9]\d{0,14}$') { throw "Live alignment discovery returned an unsafe key '$key'." }
+    }
+    $stats.keys = $keys
+    $stats.newSongCount = $keys.Count
+    $firstDeploy = Invoke-DailyDeployment -Parameters $DeployParameters -DeployScriptPath $DeployScriptPath
+    $deployResult = $firstDeploy
+    $stats.firstDeploymentStatus = [string]$firstDeploy.status
+    if ($keys.Count -eq 0) {
+        # The ordinary first deployment still happened; no ASR Python or model was invoked.
+        $stats.status = 'no-new-songs'
+        return [pscustomobject]@{ deployResult = $deployResult; liveLyricAlignment = [pscustomobject]$stats }
+    }
+    if (@('deployed', 'verified-no-content-change') -notcontains [string]$firstDeploy.status) {
+        throw "Live lyric alignment cannot run because first deployment status is '$($firstDeploy.status)'."
+    }
+
+    $keyArgument = '--keys=' + ($keys -join ',')
+    $run = Invoke-NewSongLiveAlignmentCommand -Node $Node -RootPath $RootPath -ScriptPath $AlignmentScriptPath -CommandArguments @('run', $keyArgument)
+    if ($null -eq $run.localChanges -or $null -eq $run.secondDeploymentRequired -or
+        [bool]$run.secondDeploymentRequired -ne [bool]$run.localChanges) {
+        throw 'Live alignment helper returned inconsistent localChanges/secondDeploymentRequired values.'
+    }
+    $stats.status = [string]$run.status
+    $stats.candidatesReadyCount = [int]$run.candidatesReadyCount
+    $stats.reviewRequiredCount = [int]$run.reviewRequiredCount
+    $stats.appliedCount = [int]$run.appliedCount
+    $stats.localChanges = [bool]$run.localChanges
+    $stats.changedFiles = @($run.changedFiles | Where-Object { $null -ne $_ })
+    $stats.secondDeploymentRequired = [bool]$run.secondDeploymentRequired
+    $stats.pythonInvokedForAlignment = [bool]$run.pythonInvokedForAlignment
+    $stats.whisperModelLoaded = [bool]$run.whisperModelLoaded
+    if (-not $run.secondDeploymentRequired) {
+        return [pscustomobject]@{ deployResult = $deployResult; liveLyricAlignment = [pscustomobject]$stats }
+    }
+
+    $stats.secondDeploymentAttempted = $true
+    try {
+        $deployResult = Invoke-DailyDeployment -Parameters $DeployParameters -DeployScriptPath $DeployScriptPath
+    } catch {
+        $stats.secondDeploymentStatus = 'failed'
+        throw "Second deployment after live lyric alignment failed: $($_.Exception.Message)"
+    }
+    $stats.secondDeploymentStatus = [string]$deployResult.status
+    $stats.status = 'aligned-deployed'
+    return [pscustomobject]@{ deployResult = $deployResult; liveLyricAlignment = [pscustomobject]$stats }
 }
 
 function ConvertTo-NormalizedSongName {
@@ -694,11 +828,15 @@ try {
         $env:PYTHONDONTWRITEBYTECODE = '1'
         & $python '-m' 'unittest' 'discover' '-s' 'tools/tests' '-p' 'test_*.py' '-v'
         Assert-ExitCode $LASTEXITCODE @(0) 'audio pipeline Python tests'
+        & $python '-m' 'unittest' 'discover' '-s' 'scripts/tests' '-p' 'test_live_lyrics*.py' '-v'
+        Assert-ExitCode $LASTEXITCODE @(0) 'live lyric Python tests'
     } finally {
         if ($null -eq $savedDontWriteBytecode) { Remove-Item Env:PYTHONDONTWRITEBYTECODE -ErrorAction SilentlyContinue } else { $env:PYTHONDONTWRITEBYTECODE = $savedDontWriteBytecode }
     }
     & (Join-Path $PSScriptRoot 'tests\test_deploy_verification_helpers.ps1') | Out-Host
     Assert-ExitCode $LASTEXITCODE @(0) 'deployment verification helper tests'
+    & (Join-Path $PSScriptRoot 'tests\test_new_song_live_alignment_pipeline.ps1') | Out-Host
+    Assert-ExitCode $LASTEXITCODE @(0) 'new-song live alignment pipeline mock tests'
 
     & (Join-Path $PSScriptRoot 'sync_workspace_data.ps1') -Apply | Out-Host
     Assert-ExitCode $LASTEXITCODE @(0) 'workspace data sync'
@@ -732,19 +870,26 @@ try {
     # A hashtable is required for named-parameter splatting. An array containing
     # '-Root', value pairs is treated positionally by Windows PowerShell and can
     # accidentally bind '-Root' to DeployAttempts.
-    $deployText = (& (Join-Path $PSScriptRoot 'deploy_web.ps1') @deployParameters | Out-String).Trim()
-    # deploy_web.ps1 runs in-process here, so $LASTEXITCODE still carries the exit
-    # code of the last native command it ran. The ECS mirror refresh ends on curl
-    # and can exit 28 on a slow link even after the upload and gate succeeded, so
-    # judge the run by deploy_web.ps1's own JSON verdict (it throws on failure).
-    try {
-        $deployResult = $deployText | ConvertFrom-Json
-    } catch {
-        Assert-ExitCode $LASTEXITCODE @(0) 'deployment preflight/operation'
-        throw
+    $deployScriptPath = Join-Path $PSScriptRoot 'deploy_web.ps1'
+    $liveLyricAlignmentResult = [pscustomobject][ordered]@{
+        requested = $false
+        status = 'disabled'
+        newSongCount = 0
+        secondDeploymentAttempted = $false
     }
-    if (-not $deployResult.ok) { throw "Pages deployment reported failure with status '$($deployResult.status)'." }
-    $LASTEXITCODE = 0
+    if ($LiveLyricAlignment) {
+        $liveStage = Invoke-NewSongLiveAlignmentStage `
+            -DeployRequested ([bool]$Deploy) `
+            -PendingReview ([bool]$pendingReview) `
+            -Node $node `
+            -RootPath $rootPath `
+            -DeployParameters $deployParameters `
+            -DeployScriptPath $deployScriptPath
+        $deployResult = $liveStage.deployResult
+        $liveLyricAlignmentResult = $liveStage.liveLyricAlignment
+    } else {
+        $deployResult = Invoke-DailyDeployment -Parameters $deployParameters -DeployScriptPath $deployScriptPath
+    }
 
     $endingStatus = @(& $git status --short)
     Assert-ExitCode $LASTEXITCODE @(0) 'final git status'
@@ -769,6 +914,7 @@ try {
         deployRequested = [bool]$Deploy
         allowOAuthRequested = [bool]$AllowOAuth
         deployStatus = $deployResult.status
+        liveLyricAlignment = $liveLyricAlignmentResult
         trackedVideoCountBefore = $trackedVideos.Count
         trackedVideoCountAfter = $trackedVideosAfter.Count
         startingWorkingTreeChangeCount = $startingStatus.Count

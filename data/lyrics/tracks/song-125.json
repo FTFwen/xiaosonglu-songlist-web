@@ -164,19 +164,19 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-125-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 269.653,
+    "audioDurationSeconds": 269.788,
     "sourceFirstLine": {
       "t": 10.975,
       "text": "脂粉鼓乐灯箱 上演着"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.08,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "感",
       "meanProbability": 0.232,
       "tokenPrefixOnly": false
@@ -184,6 +184,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-125",
+      "rowKey": "小丑的品格",
+      "audioSha256": "fc6eeb614ac0a77949f81bf0b312d3f081ceec5fa8729261e2fc859f417d17ed",
+      "sourceId": 1382765906,
+      "sourceSha256": "0e1c53aca5907d65f33f092c6846fc8e786e9fb20fc84a1a58197b9a01d60b28",
+      "durationSeconds": 269.788333,
+      "humanVerified": false,
+      "evidenceSha256": "9432c21290509ed82c93dc51061d38f424a085546f2d418087cd6898322c333a",
+      "sections": [
+        {
+          "sourceIndices": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 40,
+          "sourceTime": 165.479,
+          "sourceText": "我整夜倒挂在铁锁上暗自愤愤",
+          "audioStart": 167.34,
+          "audioEnd": 170.64,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 170.229,
+          "sourceText": "落座黑暗中的目光咄咄逼人",
+          "audioStart": 172.26,
+          "audioEnd": 174.62,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 174.223,
+          "sourceText": "有意无意取笑般的眼神",
+          "audioStart": 176.38,
+          "audioEnd": 180.38,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 178.229,
+          "sourceText": "谁看透了我的心一点一点破碎",
+          "audioStart": 180.38,
+          "audioEnd": 184.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 182.222,
+          "sourceText": "谁又能够来拯救我这样的人生",
+          "audioStart": 184.42,
+          "audioEnd": 188.76,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 186.969,
+          "sourceText": "无人的街沿",
+          "audioStart": 188.76,
+          "audioEnd": 191.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 193.228,
+          "sourceText": "汽笛声 遥远地带走了归家的游人",
+          "audioStart": 197.04,
+          "audioEnd": 201.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 199.973,
+          "sourceText": "遗忘了我们…",
+          "audioStart": 202.24,
+          "audioEnd": 206.04,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 206.475,
+          "sourceText": "站在舞台旋转 在灯光中沉沦",
+          "audioStart": 208.1,
+          "audioEnd": 212.34,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 214.474,
+          "sourceText": "以诙谐的语言 嘲弄着我的可悲",
+          "audioStart": 217.12,
+          "audioEnd": 219.6,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 218.226,
+          "sourceText": "油彩覆盖我泪湿的笑纹",
+          "audioStart": 220.96,
+          "audioEnd": 223.12,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 222.473,
+          "sourceText": "将浓妆艳抹灿艳假装做告慰",
+          "audioStart": 224.7582137663597,
+          "audioEnd": 224.8082137663597,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 226.478,
+          "sourceText": "在霓虹光点间流连的愚昧",
+          "audioStart": 228.34,
+          "audioEnd": 231.56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 230.472,
+          "sourceText": "只是身在其中 早已无所谓",
+          "audioStart": 232.68,
+          "audioEnd": 236.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 234.477,
+          "sourceText": "在这夜晚灯火下迷离沉醉",
+          "audioStart": 236.4,
+          "audioEnd": 240.26,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 238.472,
+          "sourceText": "来往穿梭无情的路人",
+          "audioStart": 240.96,
+          "audioEnd": 244.38,
+          "similarity": 0.875,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

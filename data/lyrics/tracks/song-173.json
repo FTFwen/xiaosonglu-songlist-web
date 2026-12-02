@@ -159,11 +159,11 @@
     "timedLineCount": 67
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-173-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 241.387,
+    "audioDurationSeconds": 241.386,
     "sourceFirstLine": {
       "t": 0.3,
       "text": "原唱：温岚"
@@ -171,7 +171,7 @@
     "anchorCandidate": {
       "audioSeconds": 17.3,
       "endSeconds": 17.94,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "詞",
       "meanProbability": 0.494,
       "tokenPrefixOnly": false
@@ -179,6 +179,384 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-173",
+      "rowKey": "夏天的风",
+      "audioSha256": "89f3e2ca87af718253cfb35f705e640158594936777f2eebb35b2cf481774a81",
+      "sourceId": 1436709403,
+      "sourceSha256": "235c00f4f68bd0f5479b45f7be81c21ff0992e89219120d9cfc511563968c2bc",
+      "durationSeconds": 241.386333,
+      "humanVerified": false,
+      "evidenceSha256": "55f86dd0bd5598e214bd714a7d949e5dc2217d00100adbca5b3d451bbd0d372e",
+      "sections": [
+        {
+          "sourceIndices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        },
+        {
+          "sourceIndices": [
+            56,
+            57,
+            58,
+            59
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 39.25,
+          "sourceText": "七月的风懒懒的",
+          "audioStart": 17.620000000000005,
+          "audioEnd": 22.34,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 43.39,
+          "sourceText": "连云都变热热的",
+          "audioStart": 22.34,
+          "audioEnd": 26.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 47.22,
+          "sourceText": "不久后天闷闷的",
+          "audioStart": 26.48,
+          "audioEnd": 29.58,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 50.11,
+          "sourceText": "一阵云后雨下过",
+          "audioStart": 30.98,
+          "audioEnd": 33.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 56.74,
+          "sourceText": "气温 爬升到无法再忍受",
+          "audioStart": 39.78,
+          "audioEnd": 43.22,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 63.247,
+          "sourceText": "索性闭上了双眼",
+          "audioStart": 44,
+          "audioEnd": 46.34,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 65.879,
+          "sourceText": "让想象任意改变",
+          "audioStart": 46.52,
+          "audioEnd": 51.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 70.79,
+          "sourceText": "场景 两个人一起散着步",
+          "audioStart": 51.26,
+          "audioEnd": 55.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 75.278,
+          "sourceText": "我的脸也轻轻贴着你胸口",
+          "audioStart": 55.88,
+          "audioEnd": 60.48,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 79.4,
+          "sourceText": "听到心跳",
+          "audioStart": 60.56216421452302,
+          "audioEnd": 60.61216421452302,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 81.599,
+          "sourceText": "在乎我 和天气一样温度",
+          "audioStart": 63.06,
+          "audioEnd": 68.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 87.409,
+          "sourceText": "夏天的风 我永远记得",
+          "audioStart": 68.48,
+          "audioEnd": 73.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 91.4,
+          "sourceText": "清清楚楚的说你爱我",
+          "audioStart": 73.02,
+          "audioEnd": 77.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 95.438,
+          "sourceText": "我看见你酷酷的笑容",
+          "audioStart": 77.24,
+          "audioEnd": 81.38,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 99.37,
+          "sourceText": "也有腼腆的时候",
+          "audioStart": 81.38,
+          "audioEnd": 84.7,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 120.858,
+          "sourceText": "温柔懒懒的海风",
+          "audioStart": 112.34,
+          "audioEnd": 114.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 122.73,
+          "sourceText": "吹到高高的山峰",
+          "audioStart": 114.42,
+          "audioEnd": 116.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 124.558,
+          "sourceText": "温的风 山的风",
+          "audioStart": 116.94,
+          "audioEnd": 118.62,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 126.528,
+          "sourceText": "吹成了山风",
+          "audioStart": 118.62,
+          "audioEnd": 120.14,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 128.488,
+          "sourceText": "温柔懒懒的海风",
+          "audioStart": 120.78,
+          "audioEnd": 122.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 130.478,
+          "sourceText": "吹到高高的山峰",
+          "audioStart": 122.86,
+          "audioEnd": 124.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 132.457,
+          "sourceText": "温的风 山的风",
+          "audioStart": 125.4,
+          "audioEnd": 127.08,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 134.926,
+          "sourceText": "吹成了山风",
+          "audioStart": 127.08,
+          "audioEnd": 128.52,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 150.859,
+          "sourceText": "场景 两个人一起散着步",
+          "audioStart": 136.12,
+          "audioEnd": 140.24,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 155.597,
+          "sourceText": "我的脸也轻轻贴着你胸口",
+          "audioStart": 140.24,
+          "audioEnd": 144.72,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 159.776,
+          "sourceText": "听到心跳 Wo",
+          "audioStart": 144.72,
+          "audioEnd": 146.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 162.146,
+          "sourceText": "在乎我 和天气一样温度",
+          "audioStart": 147.22,
+          "audioEnd": 153,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 167.698,
+          "sourceText": "夏天的风 我永远记得",
+          "audioStart": 153,
+          "audioEnd": 157.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 171.616,
+          "sourceText": "清清楚楚的说你爱我",
+          "audioStart": 157.22,
+          "audioEnd": 161.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 175.668,
+          "sourceText": "我看见你酷酷的笑容",
+          "audioStart": 161.48,
+          "audioEnd": 165.56,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 179.377,
+          "sourceText": "也有腼腆的时候",
+          "audioStart": 165.56,
+          "audioEnd": 169,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 183.322,
+          "sourceText": "夏天的风 正暖暖吹过",
+          "audioStart": 203.44,
+          "audioEnd": 207.8,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 187.373,
+          "sourceText": "穿过头发穿过耳朵",
+          "audioStart": 207.8,
+          "audioEnd": 212,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 191.443,
+          "sourceText": "你和我的夏天",
+          "audioStart": 212,
+          "audioEnd": 214.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 194.032,
+          "sourceText": "风轻轻说着",
+          "audioStart": 214.96,
+          "audioEnd": 219.7,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

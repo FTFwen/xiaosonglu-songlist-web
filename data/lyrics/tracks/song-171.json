@@ -166,19 +166,19 @@
     "timedLineCount": 61
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-171-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 199.297,
+    "audioDurationSeconds": 199.296,
     "sourceFirstLine": {
       "t": 0.3,
       "text": "编调混：JUSF周存"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.48,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "應該",
       "meanProbability": 0.215,
       "tokenPrefixOnly": false
@@ -186,6 +186,254 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-171",
+      "rowKey": "大小姐和大少爷的反派生涯",
+      "audioSha256": "0b569b715783e922b078ba555fd13eee439d7d4658bf692a1bafac39aee8f43d",
+      "sourceId": 510213198,
+      "sourceSha256": "f2e14a0bf6eeb2b42b83ee3958fde04dfa8bcd1297771e419deb569ea89b3813",
+      "durationSeconds": 199.296213,
+      "humanVerified": false,
+      "evidenceSha256": "3e2ecefc5b49cd554b3311182e196f74c5a62fe6ad6c9a8d04a82691825f1f6c",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "sourceIndices": [
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            35,
+            36,
+            37,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 15,
+          "sourceText": "大小姐今天换了一副新墨镜",
+          "audioStart": 44.76,
+          "audioEnd": 48.48,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 19,
+          "sourceText": "西装穿得笔挺",
+          "audioStart": 48.48,
+          "audioEnd": 50.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 21,
+          "sourceText": "嘴角正勾起",
+          "audioStart": 50.44,
+          "audioEnd": 52.08,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 23,
+          "sourceText": "摸不透的心情",
+          "audioStart": 52.58,
+          "audioEnd": 53.98,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 25,
+          "sourceText": "时晴时有雨",
+          "audioStart": 54.62,
+          "audioEnd": 54.669999999999995,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 26,
+          "sourceText": "看不透的眼睛",
+          "audioStart": 55.64,
+          "audioEnd": 57.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 57,
+          "sourceText": "最好别听任何借口",
+          "audioStart": 87.48,
+          "audioEnd": 89.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 61.9,
+          "sourceText": "恐惧的猎物想逃走",
+          "audioStart": 91.04,
+          "audioEnd": 93.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 64,
+          "sourceText": "却撞上我染血枪口",
+          "audioStart": 93.04,
+          "audioEnd": 95.5,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 80,
+          "sourceText": "大小姐今天收到一封匿名邮件",
+          "audioStart": 109.8,
+          "audioEnd": 112.42,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 84,
+          "sourceText": "大少爷今天接到一通深夜来电",
+          "audioStart": 112.42,
+          "audioEnd": 116.02,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 87,
+          "sourceText": "你们中的一人失了家族信念",
+          "audioStart": 116.02,
+          "audioEnd": 119.6,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 90,
+          "sourceText": "出卖自我底线",
+          "audioStart": 119.6,
+          "audioEnd": 123.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 94,
+          "sourceText": "-你是卧底？",
+          "audioStart": 124.352,
+          "audioEnd": 124.402,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 94.5,
+          "sourceText": "-你信？",
+          "audioStart": 124.946,
+          "audioEnd": 124.996,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 95,
+          "sourceText": "此刻 请将一切抛诸脑后",
+          "audioStart": 125.54,
+          "audioEnd": 127.54,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 99,
+          "sourceText": "规矩你明白否",
+          "audioStart": 128.08,
+          "audioEnd": 129.06,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 100,
+          "sourceText": "若无一人主动坦陈",
+          "audioStart": 129.06,
+          "audioEnd": 130.44,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 103,
+          "sourceText": "话事人将不分缘由",
+          "audioStart": 133.18,
+          "audioEnd": 134.6,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 105,
+          "sourceText": "抹杀你我所有",
+          "audioStart": 134.6,
+          "audioEnd": 136.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 107,
+          "sourceText": "是黑是白又有何用",
+          "audioStart": 136.1,
+          "audioEnd": 138.16,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 111,
+          "sourceText": "你留在此处",
+          "audioStart": 141.57999999999998,
+          "audioEnd": 143.2,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

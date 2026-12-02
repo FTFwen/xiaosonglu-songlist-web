@@ -161,19 +161,19 @@
     "timedLineCount": 45
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-155-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 207.61,
+    "audioDurationSeconds": 207.609,
     "sourceFirstLine": {
       "t": 4.86,
       "text": "洛天依"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.2,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "哎",
       "meanProbability": 0.285,
       "tokenPrefixOnly": false
@@ -181,6 +181,300 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-155",
+      "rowKey": "兔子先生",
+      "audioSha256": "898d7f62c90a196667e38157b0813e51d053d7ee451c612117e60d016fba73d1",
+      "sourceId": 568041120,
+      "sourceSha256": "b5935a4a1b2f0bb38708a781b72e2024c9fb0f2042505b804609e9352c638b4d",
+      "durationSeconds": 207.609229,
+      "humanVerified": false,
+      "evidenceSha256": "354d49754375012390241e181ad87f8e9df4c6984c0f66003d272abd6d463423",
+      "sections": [
+        {
+          "sourceIndices": [
+            17,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            46,
+            47
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 17,
+          "sourceTime": 52.83,
+          "sourceText": "兔子公公兔子婆婆",
+          "audioStart": 55.32,
+          "audioEnd": 58.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 61.44,
+          "sourceText": "小孩小孩轻声说",
+          "audioStart": 63.64,
+          "audioEnd": 66.7,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 64.43,
+          "sourceText": "啊兔子先生请你快回家",
+          "audioStart": 66.7,
+          "audioEnd": 70.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 68.45,
+          "sourceText": "最爱你的爸爸妈妈",
+          "audioStart": 70.7,
+          "audioEnd": 75.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 72.82,
+          "sourceText": "在那远空盼望你啊",
+          "audioStart": 75.14,
+          "audioEnd": 78.22,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 76.92,
+          "sourceText": "兔子先生笑着说",
+          "audioStart": 79.26,
+          "audioEnd": 81.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 80.06,
+          "sourceText": "啊小孩小孩我也会想家",
+          "audioStart": 81.96,
+          "audioEnd": 86.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 83.9,
+          "sourceText": "但渺小的我",
+          "audioStart": 86.3,
+          "audioEnd": 88.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 86.02,
+          "sourceText": "流浪的步伐",
+          "audioStart": 88.4,
+          "audioEnd": 90.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 88.04,
+          "sourceText": "还没法停下",
+          "audioStart": 90.14,
+          "audioEnd": 93.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 123.37,
+          "sourceText": "小孩小孩哭着说",
+          "audioStart": 125.67999999999999,
+          "audioEnd": 128.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 126.39,
+          "sourceText": "啊兔子先生我不要回家",
+          "audioStart": 128.58,
+          "audioEnd": 132.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 130.29,
+          "sourceText": "家里有个唠叨妈妈",
+          "audioStart": 132.66,
+          "audioEnd": 137.08,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 134.86,
+          "sourceText": "时常挨骂屁股开花",
+          "audioStart": 137.08,
+          "audioEnd": 140.92,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 138.88,
+          "sourceText": "兔子先生笑着说",
+          "audioStart": 140.92,
+          "audioEnd": 144.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 141.84,
+          "sourceText": "啊小孩小孩请你快回家",
+          "audioStart": 144.06,
+          "audioEnd": 148.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 145.94,
+          "sourceText": "有人会牵挂",
+          "audioStart": 148.22,
+          "audioEnd": 150.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 147.91,
+          "sourceText": "让人羡慕啊",
+          "audioStart": 150.24,
+          "audioEnd": 152.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 149.78,
+          "sourceText": "别惹我哭啦",
+          "audioStart": 152.4,
+          "audioEnd": 155.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 154.3,
+          "sourceText": "兔子先生说",
+          "audioStart": 156.48,
+          "audioEnd": 158.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 156.39,
+          "sourceText": "兔子先生说",
+          "audioStart": 158.58,
+          "audioEnd": 160.27,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 158.4,
+          "sourceText": "小孩小孩快回家",
+          "audioStart": 160.5,
+          "audioEnd": 163.13,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 162.2,
+          "sourceText": "就算快长大",
+          "audioStart": 163.66,
+          "audioEnd": 166.32,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 164.05,
+          "sourceText": "就算去天涯",
+          "audioStart": 166.32,
+          "audioEnd": 168.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 166.1,
+          "sourceText": "家是永远的牵挂",
+          "audioStart": 168.32,
+          "audioEnd": 172.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 170.23,
+          "sourceText": "兔子先生轻声说",
+          "audioStart": 172.68,
+          "audioEnd": 175.02,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 172.97,
+          "sourceText": "啊小孩小孩请你快回家",
+          "audioStart": 175.02,
+          "audioEnd": 179.24,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

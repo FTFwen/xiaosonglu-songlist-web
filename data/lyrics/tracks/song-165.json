@@ -162,7 +162,7 @@
     "timedLineCount": 53
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-165-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -173,7 +173,7 @@
     },
     "anchorCandidate": {
       "audioSeconds": 1.12,
-      "endSeconds": 4.0,
+      "endSeconds": 4,
       "similarity": 0.3076923076923077,
       "recognizedText": "《風頭過遠》 朝鮮天天天的夏日天",
       "meanProbability": 0.464,
@@ -182,6 +182,318 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-165",
+      "rowKey": "凉雨",
+      "audioSha256": "1ab5f8d539169e041d651d68d978eb0806a6b8d0bea7fa5cd14047f115dad524",
+      "sourceId": 477137425,
+      "sourceSha256": "331642d9a58bfd8e77ee599f81fb5b27d7b2b7f08541eaf404394ed1d4d87c42",
+      "durationSeconds": 215.876213,
+      "humanVerified": false,
+      "evidenceSha256": "c7747dcd776c9b5db931cf91fc3bf14d46b9bc49df4f135f08eb473b3a991871",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "sourceIndices": [
+            21,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ]
+        },
+        {
+          "sourceIndices": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0,
+          "sourceText": "风透过人潮渐渐停歇的下雨天",
+          "audioStart": 1.2999999999999996,
+          "audioEnd": 4.2,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 2.84,
+          "sourceText": "将平凡的故事翻到末页",
+          "audioStart": 4.2,
+          "audioEnd": 6.44,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 5.39,
+          "sourceText": "并未留下浓重的墨点",
+          "audioStart": 6.641589648798522,
+          "audioEnd": 6.691589648798522,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 8.25,
+          "sourceText": "在字里行间流连",
+          "audioStart": 9.38,
+          "audioEnd": 11.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 10.44,
+          "sourceText": "最接近夜的灰褪去的那抹苍蓝",
+          "audioStart": 11.555341365461848,
+          "audioEnd": 11.605341365461848,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 13.01,
+          "sourceText": "凝结成悲欢震颤伞面",
+          "audioStart": 14.108139223560912,
+          "audioEnd": 14.158139223560912,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 15.72,
+          "sourceText": "究竟要千百次多强烈",
+          "audioStart": 16.8,
+          "audioEnd": 19.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 61.28,
+          "sourceText": "一如从前而截然相反",
+          "audioStart": 62.66,
+          "audioEnd": 65.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 68.69,
+          "sourceText": "孤独的今天仍让人如此疲惫怠倦",
+          "audioStart": 70.1,
+          "audioEnd": 73.6,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 73.61,
+          "sourceText": "令这街道默然",
+          "audioStart": 75.26,
+          "audioEnd": 79.7,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 78.68,
+          "sourceText": "城市从不缺机械冰冷之物陪伴",
+          "audioStart": 80.14,
+          "audioEnd": 80.19,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 81.24,
+          "sourceText": "如0与1交织的贪婪",
+          "audioStart": 82.6040631163708,
+          "audioEnd": 82.65406311637079,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 83.75,
+          "sourceText": "慢慢将这颗心染黑了",
+          "audioStart": 85.02,
+          "audioEnd": 87.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 86.39,
+          "sourceText": "又让我如此迷恋",
+          "audioStart": 87.78,
+          "audioEnd": 89.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 91.31,
+          "sourceText": "麻木如我也感到赧然",
+          "audioStart": 93.3,
+          "audioEnd": 95.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 93.84,
+          "sourceText": "不得不随波逐流的今天",
+          "audioStart": 95.16,
+          "audioEnd": 97.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 96.44,
+          "sourceText": "渐渐对自我生厌",
+          "audioStart": 97.73340153452685,
+          "audioEnd": 97.78340153452685,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 99.55,
+          "sourceText": "街灯将 这城市渲染如昼",
+          "audioStart": 100.81158567774936,
+          "audioEnd": 100.86158567774936,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 101.66,
+          "sourceText": "但再相似的光明也没有理由",
+          "audioStart": 102.9,
+          "audioEnd": 106.4,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 105.1,
+          "sourceText": "取代任何丑陋",
+          "audioStart": 106.72,
+          "audioEnd": 107.88,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 106.58,
+          "sourceText": "却有些许温度的残留",
+          "audioStart": 107.88,
+          "audioEnd": 112.22,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 111.26,
+          "sourceText": "泪痕的蜿蜒 枯竭的语言",
+          "audioStart": 113.52,
+          "audioEnd": 115.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 159.76,
+          "sourceText": "即使离别 千万次泫然",
+          "audioStart": 161.22,
+          "audioEnd": 163.56,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 162.16,
+          "sourceText": "我仍不甘匍匐于此",
+          "audioStart": 163.84173913043477,
+          "audioEnd": 163.8917391304348,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 164.88,
+          "sourceText": "越过黑夜后渐变的蓝",
+          "audioStart": 166.81304347826085,
+          "audioEnd": 166.86304347826086,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 167.12,
+          "sourceText": "你脉搏中的熟悉温度",
+          "audioStart": 169.26,
+          "audioEnd": 171.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 169.85,
+          "sourceText": "终与我重逢",
+          "audioStart": 172.24,
+          "audioEnd": 173.48,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 172.12,
+          "sourceText": "在凉雨停歇的那天",
+          "audioStart": 174.46,
+          "audioEnd": 178.36,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

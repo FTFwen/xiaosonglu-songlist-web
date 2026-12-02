@@ -163,7 +163,7 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-258-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -183,6 +183,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-258",
+      "rowKey": "丑马",
+      "audioSha256": "06a64da85d4501fcebf346d19e9ea75ee202ef36fec2614db3369b6535bc77c5",
+      "sourceId": 1837575277,
+      "sourceSha256": "7869b2808443af60c28b063bd7c84d3462846eab18262debd58924bcd519fe38",
+      "durationSeconds": 229.141333,
+      "humanVerified": false,
+      "evidenceSha256": "33596ece0622483fb5b2fb04de23b762f812ac8ac7cb76e7f3d83fbde0cfb54e",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 22.941,
+          "sourceText": "习惯了 无声的嫌弃",
+          "audioStart": 26.64,
+          "audioEnd": 29.94,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 29.192,
+          "sourceText": "我却偏偏对你移不开眼睛",
+          "audioStart": 33,
+          "audioEnd": 37.68,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 34.188,
+          "sourceText": "曾妄想在夜深人静拿电锯偷走你",
+          "audioStart": 38.45,
+          "audioEnd": 42.1,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 38.192,
+          "sourceText": "因为当 正对阳光",
+          "audioStart": 42.1,
+          "audioEnd": 44.48,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 40.692,
+          "sourceText": "只有你 和我的影子会合二为一",
+          "audioStart": 44.48,
+          "audioEnd": 51.66,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 48.442,
+          "sourceText": "转吧转吧 丑陋的马啊",
+          "audioStart": 51.66,
+          "audioEnd": 54.22,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

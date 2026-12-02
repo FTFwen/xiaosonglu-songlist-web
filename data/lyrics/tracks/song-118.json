@@ -159,11 +159,11 @@
     "timedLineCount": 31
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-118-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 271.047,
+    "audioDurationSeconds": 271.046,
     "sourceFirstLine": {
       "t": 21.569,
       "text": "失手扑空蓝色的蜻蛉"
@@ -171,7 +171,7 @@
     "anchorCandidate": {
       "audioSeconds": 28.66,
       "endSeconds": 28.86,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.002,
       "tokenPrefixOnly": false
@@ -179,6 +179,110 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-118",
+      "rowKey": "夏日已所剩无几",
+      "audioSha256": "d8679b890995f0b60b55224cb366d3b9142b053eb86ca296784808002a693c3c",
+      "sourceId": 1483145968,
+      "sourceSha256": "a1c848e3400f1bbffe093243e3f229cfa1d30163d5910d41d08ca146c9133c29",
+      "durationSeconds": 271.046236,
+      "humanVerified": false,
+      "evidenceSha256": "39a0bc6a40ebc78fc6adadd1e155530ecb2236ae4f4f72a693e6c14ab2751547",
+      "sections": [
+        {
+          "sourceIndices": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 23,
+          "sourceTime": 189.134,
+          "sourceText": "而故事从未延续",
+          "audioStart": 189.96,
+          "audioEnd": 192.8,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 198.929,
+          "sourceText": "偏偏是最焦躁的季节",
+          "audioStart": 199.89873608140994,
+          "audioEnd": 199.94873608140995,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 202.695,
+          "sourceText": "而我却无心再继续",
+          "audioStart": 203.72,
+          "audioEnd": 212.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 211.737,
+          "sourceText": "描摹着已走远的背影",
+          "audioStart": 212.58,
+          "audioEnd": 221.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 222.783,
+          "sourceText": "偏偏是含混不清的话语",
+          "audioStart": 223.54000000000002,
+          "audioEnd": 227.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 229.56,
+          "sourceText": "转瞬即逝的片刻迟疑",
+          "audioStart": 230.62,
+          "audioEnd": 235.2,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 234.078,
+          "sourceText": "时间已过了太久",
+          "audioStart": 235.2,
+          "audioEnd": 238.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 237.091,
+          "sourceText": "等待也毫无意义",
+          "audioStart": 238.3,
+          "audioEnd": 241.18,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

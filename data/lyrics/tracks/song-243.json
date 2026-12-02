@@ -162,11 +162,11 @@
     "timedLineCount": 64
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-243-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 178.097,
+    "audioDurationSeconds": 178.096,
     "sourceFirstLine": {
       "t": 18.73,
       "text": "手中雕刻生花"
@@ -182,6 +182,70 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-243",
+      "rowKey": "红昭愿",
+      "audioSha256": "d0f56297b3e75bbb9b308bb30778c900ed864ae7b8544127b314417c1ebd9174",
+      "sourceId": 452986458,
+      "sourceSha256": "aa05ee7f1dd30f74ce1c304cf5d5e5e39662d363c30de555d7fdd3859758ebd6",
+      "durationSeconds": 178.096213,
+      "humanVerified": false,
+      "evidenceSha256": "d49d0597c3c36a8035d0bde85dfb7c5089523d594eae600cf0f4fe73e75b1035",
+      "sections": [
+        {
+          "sourceIndices": [
+            20,
+            21,
+            26,
+            27
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 20,
+          "sourceTime": 72.799,
+          "sourceText": "可曾添些荒唐",
+          "audioStart": 76.04,
+          "audioEnd": 77.68,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 74.62,
+          "sourceText": "才记得你的模样",
+          "audioStart": 77.68,
+          "audioEnd": 79.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 82.98,
+          "sourceText": "你还在我的心上",
+          "audioStart": 86.04,
+          "audioEnd": 88.14999999999999,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 102.06,
+          "sourceText": "手中雕刻生花",
+          "audioStart": 104.74000000000001,
+          "audioEnd": 106.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

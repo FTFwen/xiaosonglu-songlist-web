@@ -158,7 +158,7 @@
     "timedLineCount": 51
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-221-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,164 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-221",
+      "rowKey": "歌鳥風月",
+      "audioSha256": "a9bb1409c8fe10b5b61ac553200212cfaf20a049b247cfea715d0de11c74f898",
+      "sourceId": 476081907,
+      "sourceSha256": "6ccfe71c288c7901098768133905bfc45c21153fdd392bfe32d2d27c7d8eb31b",
+      "durationSeconds": 528.997211,
+      "humanVerified": false,
+      "evidenceSha256": "11b1ef25a3d2c68f32bd7c767aa171378b77654537a4323d541bed629660b15c",
+      "sections": [
+        {
+          "sourceIndices": [
+            14,
+            15,
+            16,
+            20,
+            22,
+            26,
+            27
+          ]
+        },
+        {
+          "sourceIndices": [
+            35,
+            36,
+            37,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 75,
+          "sourceText": "幾千も探してた",
+          "audioStart": 15.06,
+          "audioEnd": 21,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 81,
+          "sourceText": "薄紅色に咲く花を",
+          "audioStart": 22.7,
+          "audioEnd": 27.54,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 87,
+          "sourceText": "名前もない秘密の森を",
+          "audioStart": 27.54,
+          "audioEnd": 33.46,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 106.5,
+          "sourceText": "鳥に 風に 月に",
+          "audioStart": 46.76,
+          "audioEnd": 52.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 114,
+          "sourceText": "そっと手繰り寄せるための",
+          "audioStart": 54.06,
+          "audioEnd": 60.57,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 150,
+          "sourceText": "散りゆく花の様に",
+          "audioStart": 90.42,
+          "audioEnd": 94.72,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 156,
+          "sourceText": "こぼれる光を",
+          "audioStart": 97.42,
+          "audioEnd": 101.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 205,
+          "sourceText": "通り抜ける寂しさよ",
+          "audioStart": 145.74,
+          "audioEnd": 151.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 211.5,
+          "sourceText": "鳴けないのなら",
+          "audioStart": 152.58,
+          "audioEnd": 154.36,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 214,
+          "sourceText": "歌を止まり木とし",
+          "audioStart": 154.36,
+          "audioEnd": 157.42,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 224,
+          "sourceText": "重ねた声を",
+          "audioStart": 164.4,
+          "audioEnd": 166.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 226.8,
+          "sourceText": "そっと風にのせる",
+          "audioStart": 166.98,
+          "audioEnd": 171.52,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 231,
+          "sourceText": "遠き冬の君に",
+          "audioStart": 172.24,
+          "audioEnd": 177.62,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

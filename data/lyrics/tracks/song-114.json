@@ -135,11 +135,11 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-114-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 200.192,
+    "audioDurationSeconds": 200.191,
     "sourceFirstLine": {
       "t": 0.481,
       "text": "君をきっと嫌いになれっこない"
@@ -155,7 +155,251 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-114",
+      "rowKey": "初恋日記",
+      "audioSha256": "ce86ed4fd539d0b43a08052780da607f46362a060b7ce1f3687a826de8b90eeb",
+      "sourceId": 1997514875,
+      "sourceSha256": "c29eace6639ca5a14af466452e7add7cbc3d5533bedbd5a735093f7d06b764a2",
+      "durationSeconds": 200.191333,
+      "humanVerified": false,
+      "evidenceSha256": "1b59b53629812c3fe629c99ccfa22266cdcf933ab26d5c049498bf6150768e73",
+      "sections": [
+        {
+          "sourceIndices": [
+            10,
+            11,
+            12,
+            15,
+            16,
+            19,
+            20,
+            21,
+            24,
+            25,
+            27,
+            31,
+            32,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41,
+            42,
+            45,
+            46
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 27.846,
+          "sourceText": "今は何をしてるのかな？",
+          "audioStart": 37.52,
+          "audioEnd": 41.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 31.313,
+          "sourceText": "どんなことを考えてる？",
+          "audioStart": 41.32,
+          "audioEnd": 45.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 35.024,
+          "sourceText": "だめだ、こんな（ひとりに）",
+          "audioStart": 45.02,
+          "audioEnd": 48.95,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 44.87,
+          "sourceText": "もう私、今まで何をして",
+          "audioStart": 55.1,
+          "audioEnd": 58.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 48.848,
+          "sourceText": "生きてきたのかさえ分からない",
+          "audioStart": 58.52,
+          "audioEnd": 64.42,
+          "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 57.608,
+          "sourceText": "手を握って",
+          "audioStart": 67.48,
+          "audioEnd": 69.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 59.203,
+          "sourceText": "私をどうぞ作り変えてよね",
+          "audioStart": 69.06,
+          "audioEnd": 73.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 63.724,
+          "sourceText": "君の好きなように",
+          "audioStart": 73.32,
+          "audioEnd": 78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 72.757,
+          "sourceText": "このまま永劫抱きしめていて",
+          "audioStart": 82.76,
+          "audioEnd": 87,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 77.296,
+          "sourceText": "優しくいたいんだ",
+          "audioStart": 87,
+          "audioEnd": 91.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 96.696,
+          "sourceText": "自分のこと無頓着で",
+          "audioStart": 105.92,
+          "audioEnd": 109.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 110.259,
+          "sourceText": "宝物がキラッて増えていく",
+          "audioStart": 121.96,
+          "audioEnd": 123.62,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 113.701,
+          "sourceText": "はあ言葉ってお薬みたいだ",
+          "audioStart": 124.12,
+          "audioEnd": 127.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 124.351,
+          "sourceText": "「初恋って叶わないよ」",
+          "audioStart": 134,
+          "audioEnd": 137.44,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 127.8,
+          "sourceText": "叶えちゃった私どうなんの？",
+          "audioStart": 137.86,
+          "audioEnd": 140.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 131.262,
+          "sourceText": "永遠切ないの？",
+          "audioStart": 140.84,
+          "audioEnd": 146.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 141.365,
+          "sourceText": "それでも、ダーリン（あいうぉんちゅー）",
+          "audioStart": 151.0778656243086,
+          "audioEnd": 151.1278656243086,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 144.821,
+          "sourceText": "嫌だよ、ダーリン",
+          "audioStart": 154.58,
+          "audioEnd": 156.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 148.284,
+          "sourceText": "私ね、全然何も感じないの",
+          "audioStart": 158.2,
+          "audioEnd": 162.29999999999998,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 152.779,
+          "sourceText": "君のいない常時",
+          "audioStart": 162.66,
+          "audioEnd": 165.18,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 159.732,
+          "sourceText": "絶対次はない！って言えるよ？",
+          "audioStart": 170.82,
+          "audioEnd": 173.02,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 162.183,
+          "sourceText": "そうそう、君もそうなんだね",
+          "audioStart": 173.02,
+          "audioEnd": 175.4,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "初恋日記",
   "edition": "",

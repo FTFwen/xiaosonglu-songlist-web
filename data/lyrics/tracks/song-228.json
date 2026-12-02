@@ -165,7 +165,7 @@
     "timedLineCount": 48
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-228-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -185,6 +185,320 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-228",
+      "rowKey": "月灯りと氷晶核",
+      "audioSha256": "2e84b49cef6b052401ba283244dff0c9d29bee9ead4f8f0c02051ca82f980c8a",
+      "sourceId": 1375960068,
+      "sourceSha256": "f2387b8358d9157873f9e05d918c73c1f997ce88488e1115140d6b1857a3a787",
+      "durationSeconds": 327.471224,
+      "humanVerified": false,
+      "evidenceSha256": "878586945d5a2249b6e61b5fba7f1ee3dba980f8eee465bf9232820a98935088",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            19,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            34,
+            36,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 30.548000000000002,
+          "sourceText": "何から出来ているのでしょう",
+          "audioStart": 34,
+          "audioEnd": 39.08,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 36.828,
+          "sourceText": "時に私は感じるのです",
+          "audioStart": 39.08,
+          "audioEnd": 45.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 42.566,
+          "sourceText": "それは雪の一片なのだと",
+          "audioStart": 45.04,
+          "audioEnd": 51.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.589,
+          "sourceText": "あなたと過ごした時間だけを",
+          "audioStart": 51.32,
+          "audioEnd": 56.28,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 54.606,
+          "sourceText": "中心に出来た結晶",
+          "audioStart": 57.04114956313175,
+          "audioEnd": 57.09114956313175,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 60.263,
+          "sourceText": "さよならしたあなたとの結晶は",
+          "audioStart": 62.42,
+          "audioEnd": 68.98,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 68.66,
+          "sourceText": "誰かの温もりで",
+          "audioStart": 71.46,
+          "audioEnd": 75.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 72.313,
+          "sourceText": "融けてくれますか",
+          "audioStart": 76.22,
+          "audioEnd": 79.78,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 84.286,
+          "sourceText": "ずっと降る雪が",
+          "audioStart": 87.04,
+          "audioEnd": 91.22,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 88.459,
+          "sourceText": "心の中 染めていくの",
+          "audioStart": 91.22,
+          "audioEnd": 98.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 103.516,
+          "sourceText": "空に消える",
+          "audioStart": 106.02,
+          "audioEnd": 111.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 132.711,
+          "sourceText": "“誰もその裏側を見られない”",
+          "audioStart": 135.72,
+          "audioEnd": 141.06,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 138.513,
+          "sourceText": "そう言われているのです",
+          "audioStart": 141.06,
+          "audioEnd": 147.04,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 144.774,
+          "sourceText": "そして私は感じるのです",
+          "audioStart": 147.04,
+          "audioEnd": 153.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 150.567,
+          "sourceText": "笑うあなたも 見られぬ様にと",
+          "audioStart": 153.3,
+          "audioEnd": 159.56,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 156.689,
+          "sourceText": "心の裏で涙こぼして",
+          "audioStart": 159.56,
+          "audioEnd": 164.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 162.396,
+          "sourceText": "光 遠ざけてたでしょう",
+          "audioStart": 164.58,
+          "audioEnd": 170.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 168.272,
+          "sourceText": "ふと見上げた夜空に佇む月",
+          "audioStart": 172.32,
+          "audioEnd": 176.58,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 176.549,
+          "sourceText": "路地の裏にさえ",
+          "audioStart": 180.22,
+          "audioEnd": 183.1,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 204.121,
+          "sourceText": "私の頬でそっと",
+          "audioStart": 206.56,
+          "audioEnd": 212.28,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 216.676,
+          "sourceText": "もしもこの空を飛べたなら",
+          "audioStart": 218.46,
+          "audioEnd": 225.84,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 233.753,
+          "sourceText": "あなたの優しさで",
+          "audioStart": 236.42,
+          "audioEnd": 240.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 238.462,
+          "sourceText": "融かして そして",
+          "audioStart": 241.72,
+          "audioEnd": 243.36,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 240.611,
+          "sourceText": "戻れないようにして",
+          "audioStart": 243.36,
+          "audioEnd": 249.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 249.727,
+          "sourceText": "ずっと降る雪が",
+          "audioStart": 251.4,
+          "audioEnd": 256.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 253.477,
+          "sourceText": "心の中 染めていくの",
+          "audioStart": 256.26,
+          "audioEnd": 263.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 261.29,
+          "sourceText": "ずっと降る雪が",
+          "audioStart": 263.7,
+          "audioEnd": 268.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 265.429,
+          "sourceText": "心の中 染めていくの",
+          "audioStart": 268.22,
+          "audioEnd": 275.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 280.413,
+          "sourceText": "空に消える",
+          "audioStart": 283.08,
+          "audioEnd": 287.26,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

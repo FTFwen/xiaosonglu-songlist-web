@@ -163,19 +163,19 @@
     "timedLineCount": 55
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-122-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 228.523,
+    "audioDurationSeconds": 231.19,
     "sourceFirstLine": {
       "t": 4,
       "text": "和声编写 : 胡皓 汪苏泷"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 30.24,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "冬",
       "meanProbability": 0.725,
       "tokenPrefixOnly": false
@@ -183,6 +183,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-122",
+      "rowKey": "有点甜",
+      "audioSha256": "f182f0428c6fce80981532a2c95f5aa0faa052b0a48e8dad79dcb96dbf7be8d1",
+      "sourceId": 165340,
+      "sourceSha256": "88e416ba90b708978b3d6060e6df13fdc41d11737c8ca7e41b92b2b4f62bf071",
+      "durationSeconds": 231.190333,
+      "humanVerified": false,
+      "evidenceSha256": "2f2070aa70f25a4de6abd2466cd94a32266e7d7ecde6c264b2e2fc59da6c8861",
+      "sections": [
+        {
+          "sourceIndices": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 32,
+          "sourceTime": 100.26,
+          "sourceText": "这心愿 不会变 爱情有点甜",
+          "audioStart": 101.39,
+          "audioEnd": 109.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 109.099,
+          "sourceText": "汪：已经约定过",
+          "audioStart": 110.31283312987135,
+          "audioEnd": 110.36283312987135,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 110.909,
+          "sourceText": "一起过下个周末",
+          "audioStart": 112.14,
+          "audioEnd": 114.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 113.73,
+          "sourceText": "你的小小情绪对我来说",
+          "audioStart": 114.9,
+          "audioEnd": 118.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 117.4,
+          "sourceText": "Miko：我也不知为何",
+          "audioStart": 118.48494322600716,
+          "audioEnd": 118.53494322600716,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 120.159,
+          "sourceText": "伤口还没愈合",
+          "audioStart": 121.18,
+          "audioEnd": 124.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 122.718,
+          "sourceText": "你就这样闯进我的心窝",
+          "audioStart": 124.04,
+          "audioEnd": 128.12,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

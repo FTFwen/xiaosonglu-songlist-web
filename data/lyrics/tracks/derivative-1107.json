@@ -156,11 +156,11 @@
     }
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1107-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 284.761,
+    "audioDurationSeconds": 284.34,
     "sourceFirstLine": {
       "t": 1.7530000000000001,
       "text": "为世界终结前最后的画面"
@@ -209,6 +209,330 @@
       }
     ],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1107",
+      "rowKey": "小松绿-世末积雨云",
+      "audioSha256": "c44ecef8ded1f54dfdb133dc66667ab07d5e0c9bcdf7089c165ebbf49c710ea1",
+      "sourceId": 34834947,
+      "sourceSha256": "85fcdd79fb7b9d92f2fc56b02372f26b11c3371d013e8176f98c848dcc4283f2",
+      "durationSeconds": 284.33975,
+      "humanVerified": false,
+      "evidenceSha256": "ee87db6d234ec86c60593134904c2a12f63a458a0302d0a92b3e91949f79d43c",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            17,
+            19,
+            20,
+            23,
+            27,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 1.7530000000000001,
+          "sourceText": "为世界终结前最后的画面",
+          "audioStart": 0,
+          "audioEnd": 3.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 4.953,
+          "sourceText": "配上的将会是怎样的旁白",
+          "audioStart": 4.32,
+          "audioEnd": 7.24,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 8.132,
+          "sourceText": "生命情节究竟要如何更改",
+          "audioStart": 7.24,
+          "audioEnd": 10.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 11.559,
+          "sourceText": "才不至于再让人觉得倦怠",
+          "audioStart": 10.58,
+          "audioEnd": 12.92,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 14.784,
+          "sourceText": "类似的晴天或这样的雨天",
+          "audioStart": 14.28,
+          "audioEnd": 17.24,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 18.162,
+          "sourceText": "能否驱散记忆里一点阴霾",
+          "audioStart": 17.48,
+          "audioEnd": 20.5,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 21.455,
+          "sourceText": "下一个路口信号灯的转变",
+          "audioStart": 20.5,
+          "audioEnd": 23.78,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 24.798000000000002,
+          "sourceText": "视野里又会苍白多少色彩",
+          "audioStart": 24.5,
+          "audioEnd": 27.1,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 41.397,
+          "sourceText": "广场整点报时的机械回音",
+          "audioStart": 39.96,
+          "audioEnd": 43.38,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 44.845,
+          "sourceText": "渗透进0 与1 包裹的人海",
+          "audioStart": 43.7,
+          "audioEnd": 46.98,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 48.066,
+          "sourceText": "行走于大都市中的骨骸",
+          "audioStart": 47.58,
+          "audioEnd": 49.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 51.308,
+          "sourceText": "在无理的世界被抹消存在",
+          "audioStart": 50.34,
+          "audioEnd": 53.58,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 54.665,
+          "sourceText": "谁人仍在阴雨霉湿的街角",
+          "audioStart": 53.58,
+          "audioEnd": 56.92,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 61.241,
+          "sourceText": "被问起时总是会微微一笑",
+          "audioStart": 61.68,
+          "audioEnd": 63.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 69.429,
+          "sourceText": "凝望着 积雨云 消失的日子",
+          "audioStart": 68.08,
+          "audioEnd": 74.7,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 75.876,
+          "sourceText": "眼眶里 溢出的 温度似曾相识",
+          "audioStart": 74.7,
+          "audioEnd": 82.68,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 87.826,
+          "sourceText": "将这一切湮灭的将是谁的愿望",
+          "audioStart": 86.94,
+          "audioEnd": 90.22,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 99.147,
+          "sourceText": "令人窒息的日子里",
+          "audioStart": 98.42,
+          "audioEnd": 100.2,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 124.082,
+          "sourceText": "将世界终结前最后的空白",
+          "audioStart": 123.7,
+          "audioEnd": 126.44,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 127.48,
+          "sourceText": "深深刻印进死水般的心海",
+          "audioStart": 126.44,
+          "audioEnd": 129.74,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 130.854,
+          "sourceText": "即使到了要说再见的日子",
+          "audioStart": 129.74,
+          "audioEnd": 133.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 134.03,
+          "sourceText": "回想这一切仍是如此悲哀",
+          "audioStart": 133.14,
+          "audioEnd": 136.32,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 137.495,
+          "sourceText": "那样的虚度或这样的盲目",
+          "audioStart": 136.32,
+          "audioEnd": 139.06,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 140.673,
+          "sourceText": "如何才不会忘却梦的温度",
+          "audioStart": 139.72,
+          "audioEnd": 143,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 144.039,
+          "sourceText": "所有人都在渐渐变得麻木",
+          "audioStart": 143,
+          "audioEnd": 144.98,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 147.318,
+          "sourceText": "愤怒 唾弃着本就从不存在的祝福",
+          "audioStart": 146.72,
+          "audioEnd": 150.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 151.946,
+          "sourceText": "记录着 积雨云 凝结的日子",
+          "audioStart": 150.84,
+          "audioEnd": 156.2,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 158.499,
+          "sourceText": "胸腔里 轰鸣的 声音似曾相识",
+          "audioStart": 159.64,
+          "audioEnd": 165.52,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 168.7,
+          "sourceText": "泪水构筑的理想乡",
+          "audioStart": 167.64,
+          "audioEnd": 169.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 170.4,
+          "sourceText": "将这一切湮灭的将是你的愿望",
+          "audioStart": 169.7,
+          "audioEnd": 173.02,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

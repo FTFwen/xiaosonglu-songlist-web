@@ -138,17 +138,17 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-213-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 295.211,
+    "audioDurationSeconds": 295.21,
     "sourceFirstLine": {
       "t": 0.58,
       "text": "晴れた雲を見ていた"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 6.14,
       "similarity": 0.5555555555555556,
       "recognizedText": "晴れたくのりでいた",
@@ -158,7 +158,285 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-213",
+      "rowKey": "花と水飴、最終電車",
+      "audioSha256": "420683a0298319ebec277b7316db2b796bfe40e4857b793899a135e61b0ba08c",
+      "sourceId": 33367346,
+      "sourceSha256": "5a2a335ea0c075a89450d80e9ed147a6d059895ac88d16b5b900a23ae5d9d668",
+      "durationSeconds": 295.210333,
+      "humanVerified": false,
+      "evidenceSha256": "06d10cd82638613c567c8e0140f432f74795463729f27fe99e435a93788bbf76",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            22,
+            23,
+            24,
+            25,
+            29,
+            30,
+            31,
+            32,
+            33,
+            35
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 0.58,
+          "sourceText": "晴れた雲を見ていた",
+          "audioStart": 0,
+          "audioEnd": 6.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 5.87,
+          "sourceText": "昨日夜空に重ねた青を",
+          "audioStart": 6.98,
+          "audioEnd": 13,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 12.63,
+          "sourceText": "浅く影に隠れた",
+          "audioStart": 13.52,
+          "audioEnd": 18.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 17.85,
+          "sourceText": "君の描いた空が消えない",
+          "audioStart": 18.8,
+          "audioEnd": 24.62,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 29.18,
+          "sourceText": "忘れたら 君はいなくなるから",
+          "audioStart": 30,
+          "audioEnd": 36.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 36.24,
+          "sourceText": "揺らいだ昨日を思い出せ",
+          "audioStart": 36.92,
+          "audioEnd": 41.94,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 41.14,
+          "sourceText": "あの夏にいつか届いたのなら",
+          "audioStart": 41.94,
+          "audioEnd": 48.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 48.25,
+          "sourceText": "昨日に遠い 遠い花束",
+          "audioStart": 48.96,
+          "audioEnd": 54.38,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 77.19,
+          "sourceText": "落ちた花を見ていた",
+          "audioStart": 77.84,
+          "audioEnd": 83.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 82.41,
+          "sourceText": "駅の傍 クチナシの咲く",
+          "audioStart": 83.1297161936561,
+          "audioEnd": 83.17971619365609,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 89.17,
+          "sourceText": "海の底を歩いた",
+          "audioStart": 89.98,
+          "audioEnd": 95.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 94.36,
+          "sourceText": "木漏れ日だけの浮かぶどこかで",
+          "audioStart": 95.68,
+          "audioEnd": 101.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 105.62,
+          "sourceText": "夏の瀬に光る淡い火を見た",
+          "audioStart": 105.78,
+          "audioEnd": 113.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 117.6,
+          "sourceText": "あの夏に君が笑っているだけ",
+          "audioStart": 118.26,
+          "audioEnd": 125.32,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 127.41,
+          "sourceText": "笑っているだけ",
+          "audioStart": 127.63999999999999,
+          "audioEnd": 131.2,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 203.22,
+          "sourceText": "忘れたら君を思い出すから",
+          "audioStart": 204.88,
+          "audioEnd": 210.30999999999997,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 210.26,
+          "sourceText": "揺らいで青い青い空",
+          "audioStart": 210.84,
+          "audioEnd": 215.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 215.12,
+          "sourceText": "あの夏にいつか届いたのなら",
+          "audioStart": 215.68,
+          "audioEnd": 222.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 222.22,
+          "sourceText": "昨日に淡い花束を",
+          "audioStart": 222.88,
+          "audioEnd": 228.06,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 253.67,
+          "sourceText": "結局君を忘れないまま",
+          "audioStart": 254.86,
+          "audioEnd": 257.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 256.85,
+          "sourceText": "少しずつ大人になっていく",
+          "audioStart": 257.82,
+          "audioEnd": 260.72,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 260,
+          "sourceText": "夏が終わるみたいに",
+          "audioStart": 260.72,
+          "audioEnd": 263.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 262.39,
+          "sourceText": "一枚の花の絵を描いた",
+          "audioStart": 263.42,
+          "audioEnd": 266.2,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 265.39,
+          "sourceText": "そんなこの話の続きは",
+          "audioStart": 266.2,
+          "audioEnd": 268.72,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 279.43,
+          "sourceText": "僕だけしか知らない",
+          "audioStart": 280.2,
+          "audioEnd": 282.96,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "花と水飴、最終電車",
   "edition": "",

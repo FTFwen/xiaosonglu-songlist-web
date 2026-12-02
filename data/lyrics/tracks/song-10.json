@@ -164,11 +164,11 @@
     "timedLineCount": 40
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-10-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 251.588,
+    "audioDurationSeconds": 251.589,
     "sourceFirstLine": {
       "t": 21.199,
       "text": "一天一天贴近你的心 你开心 我关心"
@@ -221,6 +221,350 @@
     "timeline": {
       "scale": 0.989001,
       "interceptSeconds": -0.405832
+    },
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-10",
+      "rowKey": "心愿便利贴",
+      "audioSha256": "41d5ec7d9bff80ec6bd9c3a328424dd2c3e827c90ec021f4605eaf7751dfe814",
+      "sourceId": 4873340,
+      "sourceSha256": "74e32402b2db61f5b00e170d28fb2ace7d356eb2049dd145d11e34eef49ac15c",
+      "durationSeconds": 251.588707,
+      "humanVerified": false,
+      "evidenceSha256": "6592c1ab0776665fa0226c85e5e04bb27f8d7831567bdb5b9f4c240c50978171",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 30.789,
+          "sourceText": "一点一滴我都能感应 你是我 最美的相信",
+          "audioStart": 29.84,
+          "audioEnd": 37.38,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.417,
+          "sourceText": "等不到 双子座 流星雨 洒满天际",
+          "audioStart": 39.3,
+          "audioEnd": 44.36,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 49.688,
+          "sourceText": "最灿烂 不一定 要许多 钻石黄金",
+          "audioStart": 49.14,
+          "audioEnd": 54.32,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 53.887,
+          "sourceText": "看你眼睛 有幸福的倒影",
+          "audioStart": 54.32,
+          "audioEnd": 59.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 58.585,
+          "sourceText": "把你的讨厌 宅急便 送到天边",
+          "audioStart": 59.24,
+          "audioEnd": 64.34,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 63.887,
+          "sourceText": "平凡的傻事 用了心 变成经典",
+          "audioStart": 64.34,
+          "audioEnd": 68.52,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 68.608,
+          "sourceText": "存满满的心愿 便利贴 贴成无限",
+          "audioStart": 69.36,
+          "audioEnd": 73.56,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 73.847,
+          "sourceText": "就是我们 最富有的宣言",
+          "audioStart": 74.66,
+          "audioEnd": 79.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 78.909,
+          "sourceText": "把你的喜欢 每一天 复习两遍",
+          "audioStart": 79.38,
+          "audioEnd": 84.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 85.298,
+          "sourceText": "惊喜的预言 我的天 通通应验",
+          "audioStart": 85.1,
+          "audioEnd": 89.36,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 90.138,
+          "sourceText": "你和我的心愿 便利贴 贴心里面",
+          "audioStart": 89.36,
+          "audioEnd": 94.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 95.326,
+          "sourceText": "收集感动 给以後怀念",
+          "audioStart": 95.08,
+          "audioEnd": 99.24,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 110.388,
+          "sourceText": "等不到 双子座 流星雨 洒满天际",
+          "audioStart": 108.96000000000001,
+          "audioEnd": 114.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 120.599,
+          "sourceText": "最灿烂 不一定 要许多 钻石黄金",
+          "audioStart": 119.16,
+          "audioEnd": 124.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 125.298,
+          "sourceText": "看你眼睛 有幸福的倒影",
+          "audioStart": 124.28,
+          "audioEnd": 129.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 130.098,
+          "sourceText": "把你的讨厌 宅急便 送到天边",
+          "audioStart": 129.22,
+          "audioEnd": 134.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 136.49,
+          "sourceText": "平凡的傻事 用了心 变成经典",
+          "audioStart": 134.32,
+          "audioEnd": 138.52,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 140.318,
+          "sourceText": "存满满的心愿 便利贴 贴成无限",
+          "audioStart": 139.32,
+          "audioEnd": 144.32,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 146.098,
+          "sourceText": "就是我们 最富有的宣言",
+          "audioStart": 145,
+          "audioEnd": 149.26,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 151.277,
+          "sourceText": "把你的喜欢 每一天 复习两遍",
+          "audioStart": 149.26,
+          "audioEnd": 154.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 156.088,
+          "sourceText": "惊喜的预言 我的天 通通应验",
+          "audioStart": 155.1,
+          "audioEnd": 159.32,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 160.948,
+          "sourceText": "你和我的心愿 便利贴 贴心里面",
+          "audioStart": 159.32,
+          "audioEnd": 164.38,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 166.389,
+          "sourceText": "收集感动 给以後怀念",
+          "audioStart": 164.38,
+          "audioEnd": 169.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 197.299,
+          "sourceText": "平凡的傻事 用了心 变成经典",
+          "audioStart": 194.26,
+          "audioEnd": 198.48,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 206.589,
+          "sourceText": "就是我们 最富有的宣言",
+          "audioStart": 204.34,
+          "audioEnd": 209.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 211.678,
+          "sourceText": "把你的喜欢 每一天 复习两遍",
+          "audioStart": 209.28,
+          "audioEnd": 214.36,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 216.668,
+          "sourceText": "惊喜的预言 都为你 提早应验",
+          "audioStart": 215.12,
+          "audioEnd": 219.32,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 222.138,
+          "sourceText": "你和我的心愿 便利贴 贴心里面",
+          "audioStart": 219.32,
+          "audioEnd": 224.2,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 226.889,
+          "sourceText": "收集感动 给以後怀念",
+          "audioStart": 225.06,
+          "audioEnd": 229.14,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 233.599,
+          "sourceText": "一天一天贴近你的心",
+          "audioStart": 229.89999999999998,
+          "audioEnd": 235.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 238.189,
+          "sourceText": "一点一滴我都能感应",
+          "audioStart": 235.1,
+          "audioEnd": 240.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 243.128,
+          "sourceText": "你是最美的相信",
+          "audioStart": 240.46,
+          "audioEnd": 244.64,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
     }
   }
 }

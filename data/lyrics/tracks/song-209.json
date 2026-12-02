@@ -158,7 +158,7 @@
     "timedLineCount": 43
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-209-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -211,6 +211,340 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-209",
+      "rowKey": "Lemon",
+      "audioSha256": "46e1bb97a662217ae28e1b90d7f265295acad26e92bc96e4ef028a69766aa85c",
+      "sourceId": 536622304,
+      "sourceSha256": "f31f7d501d6b6f7d3c755020ddb3a23b3b80ffe94df1efb04a4fc3c9c98bcc1a",
+      "durationSeconds": 249.080204,
+      "humanVerified": false,
+      "evidenceSha256": "b2154d1091d6cb5ec6090a2099796338a40cac929775b1778365ffb72a733de5",
+      "sections": [
+        {
+          "sourceIndices": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            43,
+            44
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 53.75,
+          "sourceText": "ありはしないとわかっている",
+          "audioStart": 54.37,
+          "audioEnd": 59.11,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 58.66,
+          "sourceText": "あの日の悲しみさえ",
+          "audioStart": 59.11,
+          "audioEnd": 62.03,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 61.41,
+          "sourceText": "あの日の苦しみさえ",
+          "audioStart": 62.03,
+          "audioEnd": 64.77,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 64.15,
+          "sourceText": "そのすべてを愛してた あなたとともに",
+          "audioStart": 64.77,
+          "audioEnd": 70.27,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 69.8,
+          "sourceText": "胸に残り離れない",
+          "audioStart": 70.27,
+          "audioEnd": 73.09,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 72.73,
+          "sourceText": "苦いレモンの匂い",
+          "audioStart": 73.35,
+          "audioEnd": 75.23,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 75.73,
+          "sourceText": "雨が降り止むまでは帰れない",
+          "audioStart": 76.17,
+          "audioEnd": 81.29,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 81.24,
+          "sourceText": "今でもあなたはわたしの光",
+          "audioStart": 81.29,
+          "audioEnd": 87.31,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 97.6,
+          "sourceText": "暗闇であなたの背をなぞった",
+          "audioStart": 98.11,
+          "audioEnd": 103.61,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 102.98,
+          "sourceText": "その輪郭を鮮明に覚えている",
+          "audioStart": 103.61,
+          "audioEnd": 109.19,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 108.8,
+          "sourceText": "受け止めきれないものと出会うたび",
+          "audioStart": 109.19,
+          "audioEnd": 114.71,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 114.4,
+          "sourceText": "溢れてやまないのは涙だけ",
+          "audioStart": 115.35,
+          "audioEnd": 120.11,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 119.99,
+          "sourceText": "何をしていたの",
+          "audioStart": 120.11,
+          "audioEnd": 123.39,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 122.76,
+          "sourceText": "何を見ていたの",
+          "audioStart": 123.59,
+          "audioEnd": 126.07,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 125.58,
+          "sourceText": "わたしの知らない横顔で",
+          "audioStart": 127.07,
+          "audioEnd": 130.93,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 130.39,
+          "sourceText": "どこかであなたが今",
+          "audioStart": 130.93,
+          "audioEnd": 133.71,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 133.38,
+          "sourceText": "わたしと同じ様な",
+          "audioStart": 133.95226618705038,
+          "audioEnd": 134.0022661870504,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 135.95,
+          "sourceText": "涙にくれ 淋しさの中にいるなら",
+          "audioStart": 136.55,
+          "audioEnd": 141.75,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 141.47,
+          "sourceText": "わたしのことなどどうか 忘れてください",
+          "audioStart": 141.87866551126518,
+          "audioEnd": 141.9286655112652,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 147.49,
+          "sourceText": "そんなことを心から願うほどに",
+          "audioStart": 147.69,
+          "audioEnd": 153.43,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 152.91,
+          "sourceText": "今でもあなたはわたしの光",
+          "audioStart": 153.43,
+          "audioEnd": 158.09,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 161.6,
+          "sourceText": "自分が思うより 恋をしていたあなたに",
+          "audioStart": 161.47,
+          "audioEnd": 172.39,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 172.41,
+          "sourceText": "あれから思うように 息ができない",
+          "audioStart": 173.11,
+          "audioEnd": 183.41,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 183.36,
+          "sourceText": "あんなに側にいたのにまるで嘘みたい",
+          "audioStart": 184.03,
+          "audioEnd": 194.41,
+          "similarity": 0.9032258064516129,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 194.14,
+          "sourceText": "とても忘れられないそれだけが確か",
+          "audioStart": 194.41,
+          "audioEnd": 203.35,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 210.43,
+          "sourceText": "あの日の悲しみさえ",
+          "audioStart": 210.55,
+          "audioEnd": 213.77,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 213.2,
+          "sourceText": "あの日の苦しみさえ",
+          "audioStart": 213.77,
+          "audioEnd": 216.47,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 215.91,
+          "sourceText": "その全てを愛してたあなたと共に",
+          "audioStart": 216.47,
+          "audioEnd": 220.65,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 221.32,
+          "sourceText": "胸に残り離れない",
+          "audioStart": 221.95,
+          "audioEnd": 224.81,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 227.73,
+          "sourceText": "雨が降り止むまでは帰れない",
+          "audioStart": 227.85,
+          "audioEnd": 233.01,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 232.84,
+          "sourceText": "切り分けた果実の片方の様に",
+          "audioStart": 233.01,
+          "audioEnd": 236.17,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

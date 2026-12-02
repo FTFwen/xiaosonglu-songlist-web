@@ -134,7 +134,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-175-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -144,8 +144,8 @@
       "text": "昨日の夜から君がいなくなって"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
-      "endSeconds": 34.0,
+      "audioSeconds": 30,
+      "endSeconds": 34,
       "similarity": 0.6666666666666666,
       "recognizedText": "君がいないなくなって",
       "meanProbability": 0.503,
@@ -154,7 +154,81 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-175",
+      "rowKey": "たばこ",
+      "audioSha256": "2c61b58f20cd2749e5a5ba20443733ac26bc74a799e73e67633a47297ff23f5d",
+      "sourceId": 1303296958,
+      "sourceSha256": "9ae86a4dfd903a0c53240ef92c62a0ef4e5b3bb7fd9b7bc8df0178e59404d44b",
+      "durationSeconds": 359.027211,
+      "humanVerified": false,
+      "evidenceSha256": "5eb797d4b33e0c9e076950e0a765e324f05fcf57ed75a53d828eaf9f75038785",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 79.9,
+          "sourceText": "5分早めた家の時計もう意味ないな",
+          "audioStart": 80.58000000000001,
+          "audioEnd": 93.04,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 92.94,
+          "sourceText": "タバコの嫌いな僕を気遣って",
+          "audioStart": 94.18,
+          "audioEnd": 100.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 128.43,
+          "sourceText": "その言葉が君には重かったの？",
+          "audioStart": 129.56,
+          "audioEnd": 136.8,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 136,
+          "sourceText": "『もっとちゃんと僕をみててよ、もっとちゃんと』って",
+          "audioStart": 137.34,
+          "audioEnd": 142.8,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 141.64,
+          "sourceText": "言わなければ君はここにいたかな",
+          "audioStart": 142.8,
+          "audioEnd": 152.12,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "たばこ",
   "edition": "",

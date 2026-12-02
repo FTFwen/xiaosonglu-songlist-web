@@ -163,18 +163,18 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-232-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 205.706,
+    "audioDurationSeconds": 205.705,
     "sourceFirstLine": {
       "t": 18.48,
       "text": "偶然间说起的那一段眷恋"
     },
     "anchorCandidate": {
       "audioSeconds": 34.08,
-      "endSeconds": 35.0,
+      "endSeconds": 35,
       "similarity": 0.42857142857142855,
       "recognizedText": "那一段",
       "meanProbability": 0.961,
@@ -183,6 +183,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-232",
+      "rowKey": "∞ TIMEs",
+      "audioSha256": "83d0647ab3b99db1e700a39b96fd84a002f826af3677ad47d6cc406f6bee5e3a",
+      "sourceId": 1986743401,
+      "sourceSha256": "55712eb7e6c22cc1031866ebae56f9a50508dbe04c135e030a6f43830a87d2c5",
+      "durationSeconds": 205.705215,
+      "humanVerified": false,
+      "evidenceSha256": "548008d78d52784d33c139269a0185be92320d0e7e380313f8dd599022e53aab",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 18.48,
+          "sourceText": "偶然间说起的那一段眷恋",
+          "audioStart": 33.36,
+          "audioEnd": 36.22,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 23.01,
+          "sourceText": "氤氲在了四月的天",
+          "audioStart": 37.68,
+          "audioEnd": 39.4,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 25.02,
+          "sourceText": "风和雨都很清闲",
+          "audioStart": 39.4,
+          "audioEnd": 41.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 27.54,
+          "sourceText": "你带我走过的街边",
+          "audioStart": 41.86,
+          "audioEnd": 43.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 29.61,
+          "sourceText": "你与我漫步的长野",
+          "audioStart": 43.94,
+          "audioEnd": 46.06,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 31.98,
+          "sourceText": "你扬起脸",
+          "audioStart": 46.470289855072465,
+          "audioEnd": 46.52028985507246,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 33.75,
+          "sourceText": "笑容如此明艳",
+          "audioStart": 48.36,
+          "audioEnd": 50.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 36.39,
+          "sourceText": "偏 把最不舍忘却",
+          "audioStart": 50.92,
+          "audioEnd": 54.72,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 40.38,
+          "sourceText": "不觉间 我们走散在这漫长雨夜",
+          "audioStart": 56.48,
+          "audioEnd": 61.24,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 46.98,
+          "sourceText": "那些未出口的万语千言",
+          "audioStart": 61.24,
+          "audioEnd": 66.22,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 52.11,
+          "sourceText": "让岁月搁浅",
+          "audioStart": 66.22,
+          "audioEnd": 68.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 54.72,
+          "sourceText": "多少次不经意回头你清澈的眼",
+          "audioStart": 68.98,
+          "audioEnd": 72.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 58.77,
+          "sourceText": "多少次写满一页青涩眷恋",
+          "audioStart": 72.96,
+          "audioEnd": 74.56,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 61.62,
+          "sourceText": "多少缱绻以吻封缄",
+          "audioStart": 75.85776536312848,
+          "audioEnd": 75.90776536312848,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 64.14,
+          "sourceText": "多少次学着向前却害怕着明天",
+          "audioStart": 78.42,
+          "audioEnd": 82.2,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 67.92,
+          "sourceText": "我许愿在未来的某天",
+          "audioStart": 82.48,
+          "audioEnd": 84.74,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

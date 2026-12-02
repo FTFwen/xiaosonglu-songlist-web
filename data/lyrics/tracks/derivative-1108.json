@@ -147,11 +147,11 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1108-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 323.709,
+    "audioDurationSeconds": 323.23,
     "sourceFirstLine": {
       "t": 2.32,
       "text": "失落沙洲"
@@ -159,7 +159,7 @@
     "anchorCandidate": {
       "audioSeconds": 7.68,
       "endSeconds": 9.08,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "詞",
       "meanProbability": 0.497,
       "tokenPrefixOnly": false
@@ -167,6 +167,360 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1108",
+      "rowKey": "小松绿-失落沙洲",
+      "audioSha256": "8c1ca0c5f93469685df35ee7bda1f8921ea5c50ab7c5939c37e13ee6f5fdc02d",
+      "sourceId": 306662,
+      "sourceSha256": "7f966cf961d93f729a7dd3937f42051ef320990636c920eefae1ec17da2db631",
+      "durationSeconds": 323.23,
+      "humanVerified": false,
+      "evidenceSha256": "3102e70ef41b4d75d8f7079183d628423a64fcd3343523667be98cc7fac420b3",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            36,
+            37,
+            38,
+            39,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 22.24,
+          "sourceText": "又来到这个港口",
+          "audioStart": 23.26,
+          "audioEnd": 29.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.26,
+          "sourceText": "没有原因的拘留",
+          "audioStart": 31.02,
+          "audioEnd": 34.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 32.98,
+          "sourceText": "我的心乘着斑驳的轻舟",
+          "audioStart": 34.92,
+          "audioEnd": 41.38,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 39.76,
+          "sourceText": "寻找失落的沙洲",
+          "audioStart": 41.38,
+          "audioEnd": 47.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.2,
+          "sourceText": "随时间的海浪漂流",
+          "audioStart": 47.58,
+          "audioEnd": 53.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 52.07,
+          "sourceText": "我用力张开双手",
+          "audioStart": 53.8,
+          "audioEnd": 58.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 57.17,
+          "sourceText": "拥抱那么多起起落落",
+          "audioStart": 58.78,
+          "audioEnd": 65.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 63.72,
+          "sourceText": "想念的 还是你望着我的眼波",
+          "audioStart": 66.08,
+          "audioEnd": 73.1,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 75.87,
+          "sourceText": "我不是一定要你回来",
+          "audioStart": 77.58,
+          "audioEnd": 82.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 81.89,
+          "sourceText": "只是当又一个人看海",
+          "audioStart": 83.58,
+          "audioEnd": 88.58,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 87.33,
+          "sourceText": "回头才发现你不在",
+          "audioStart": 89.1,
+          "audioEnd": 94.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 92.29,
+          "sourceText": "留下我迂回的徘徊",
+          "audioStart": 94.14,
+          "audioEnd": 101.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 99.87,
+          "sourceText": "我不是一定要你回来",
+          "audioStart": 101.24,
+          "audioEnd": 105.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 105.79,
+          "sourceText": "只是当又把回忆翻开",
+          "audioStart": 107.58,
+          "audioEnd": 113.1,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 111.51,
+          "sourceText": "除了你之外的空白",
+          "audioStart": 113.1,
+          "audioEnd": 117.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 115.62,
+          "sourceText": "还有谁能来教我爱",
+          "audioStart": 117.38,
+          "audioEnd": 122.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 154.07,
+          "sourceText": "又回到这个尽头",
+          "audioStart": 144.08,
+          "audioEnd": 149.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 160.22,
+          "sourceText": "我也想再往前走",
+          "audioStart": 150.08,
+          "audioEnd": 154.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 165.05,
+          "sourceText": "只是越看见海阔天空",
+          "audioStart": 154.82,
+          "audioEnd": 161.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 171.72,
+          "sourceText": "越遗憾 没有你分享我的感动",
+          "audioStart": 162.08,
+          "audioEnd": 170.96,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 183.87,
+          "sourceText": "我不是一定要你回来",
+          "audioStart": 173.64,
+          "audioEnd": 178.4,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 189.81,
+          "sourceText": "只是当又一个人看海",
+          "audioStart": 179.6,
+          "audioEnd": 184.98,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 195.37,
+          "sourceText": "回头才发现你不在",
+          "audioStart": 184.98,
+          "audioEnd": 189.64,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 200.27,
+          "sourceText": "留下我迂回的徘徊",
+          "audioStart": 190.16,
+          "audioEnd": 197.62,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 207.81,
+          "sourceText": "我不是一定要你回来",
+          "audioStart": 197.62,
+          "audioEnd": 202.6,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 213.79,
+          "sourceText": "只是当又把回忆翻开",
+          "audioStart": 203.45999999999998,
+          "audioEnd": 209.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 219.41,
+          "sourceText": "除了你之外的空白",
+          "audioStart": 209.16,
+          "audioEnd": 213.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 223.64,
+          "sourceText": "还有谁能来教我爱",
+          "audioStart": 213.4,
+          "audioEnd": 215.48,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 243.45,
+          "sourceText": "疲惫的身影不是我",
+          "audioStart": 249,
+          "audioEnd": 253.16,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 248.25,
+          "sourceText": "不是你想看见的我",
+          "audioStart": 253.16,
+          "audioEnd": 260.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 255.83,
+          "sourceText": "我不是一定要你回来",
+          "audioStart": 260.28,
+          "audioEnd": 266.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 261.73,
+          "sourceText": "只是当独自走入人海",
+          "audioStart": 267.82,
+          "audioEnd": 273.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 283.8,
+          "sourceText": "还有谁能来教我爱",
+          "audioStart": 295.96,
+          "audioEnd": 308.38,
+          "similarity": 0.875,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

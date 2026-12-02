@@ -160,7 +160,7 @@
     "timedLineCount": 62
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-116-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -180,6 +180,248 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-116",
+      "rowKey": "下个夏天的烟火",
+      "audioSha256": "7222c957d7fcca77b586d3eca8ca76d71fba1f1bf28b0fb66c545336d7eaee04",
+      "sourceId": 2075632186,
+      "sourceSha256": "c45be0e49f7eb7d68a5504234258b81d26fbdabcea2fac8a7934e627c8069d60",
+      "durationSeconds": 222.029229,
+      "humanVerified": false,
+      "evidenceSha256": "c7defe7e61e6ecff2f5d67dd9566a839aa5a03624afbd15e3c99d0cf7899e581",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "sourceIndices": [
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        },
+        {
+          "sourceIndices": [
+            51,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 5.22,
+          "sourceText": "十字路口 等待电车",
+          "audioStart": 4.52,
+          "audioEnd": 7.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 7.09,
+          "sourceText": "错过的  仍想  紧握",
+          "audioStart": 7.64,
+          "audioEnd": 13,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 13.44,
+          "sourceText": "任时光  闪烁",
+          "audioStart": 13.82,
+          "audioEnd": 17.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 16.55,
+          "sourceText": "心跳却没有静默",
+          "audioStart": 17.2,
+          "audioEnd": 20.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 19.92,
+          "sourceText": "你的笑  温柔",
+          "audioStart": 20.38,
+          "audioEnd": 23.299999999999997,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 78.14,
+          "sourceText": "即使重伤  浪漫 不会消亡",
+          "audioStart": 78.72,
+          "audioEnd": 81.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 81.34,
+          "sourceText": "我的爱意  横跨 海角天涯",
+          "audioStart": 81.86,
+          "audioEnd": 85.12,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 84.44,
+          "sourceText": "星辰 与月 在梦境里震荡",
+          "audioStart": 85.12,
+          "audioEnd": 88.1,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 87.52,
+          "sourceText": "被 你呼唤  我就 抵达身旁",
+          "audioStart": 88.1,
+          "audioEnd": 92.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 91.99,
+          "sourceText": "一如最初的 模样",
+          "audioStart": 92.5,
+          "audioEnd": 96.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 178.07,
+          "sourceText": "紧张得闭上眼 一同  当年",
+          "audioStart": 178.68,
+          "audioEnd": 183.72,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 184.5,
+          "sourceText": "烟花 的 瞬间",
+          "audioStart": 186.06,
+          "audioEnd": 187.56,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 187.1,
+          "sourceText": "我不再像 少年那般轻狂",
+          "audioStart": 187.56,
+          "audioEnd": 190.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 190.14,
+          "sourceText": "你的温柔 不再为我流淌",
+          "audioStart": 190.68,
+          "audioEnd": 193.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 193.35,
+          "sourceText": "我依旧会 为你的笑融化",
+          "audioStart": 193.84,
+          "audioEnd": 196.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 196.27,
+          "sourceText": "只因是你 梦境才会被具象",
+          "audioStart": 196.92,
+          "audioEnd": 199.84,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 199.72,
+          "sourceText": "即使重伤  浪漫 不会消亡",
+          "audioStart": 200.36,
+          "audioEnd": 203.5,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 202.95,
+          "sourceText": "我的爱意  横跨 海角天涯",
+          "audioStart": 203.5,
+          "audioEnd": 206.7,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 206.04,
+          "sourceText": "星辰 与月 在梦境里 震荡",
+          "audioStart": 206.7,
+          "audioEnd": 209.5,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 209.01,
+          "sourceText": "被你呼唤  我就 抵达身旁",
+          "audioStart": 210.02,
+          "audioEnd": 214.06,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 213.55,
+          "sourceText": "一如最初的 模样",
+          "audioStart": 214.6,
+          "audioEnd": 218.28,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

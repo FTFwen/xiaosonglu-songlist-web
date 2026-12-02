@@ -159,7 +159,7 @@
     "timedLineCount": 48
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-268-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,6 +179,160 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-268",
+      "rowKey": "冬日",
+      "audioSha256": "8f61ef68ef2bd0581f6443888f8e43cdcc649b5911c6764670c7d41e952f26b2",
+      "sourceId": 2009355588,
+      "sourceSha256": "f85933a045c90883af11be0506b18d451f65bd97f8b1e81b650289ca49b86d8d",
+      "durationSeconds": 326.357333,
+      "humanVerified": false,
+      "evidenceSha256": "cea3e0989940ad5c2772df158904bbcfdfe37126a4ed19e4677316373324e0e5",
+      "sections": [
+        {
+          "sourceIndices": [
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 39,
+          "sourceTime": 171.15,
+          "sourceText": "迎接从来未曾见过的全新",
+          "audioStart": 266.68,
+          "audioEnd": 270.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 175.11,
+          "sourceText": "生命里第一场冬季",
+          "audioStart": 270.64,
+          "audioEnd": 273.44,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 180,
+          "sourceText": "如花般绽放在眼底",
+          "audioStart": 275.6852380952381,
+          "audioEnd": 275.7352380952381,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 180.87,
+          "sourceText": "雪花融化手里",
+          "audioStart": 276.58285714285716,
+          "audioEnd": 276.6328571428572,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 182.67,
+          "sourceText": "目光倒映着你",
+          "audioStart": 278.44,
+          "audioEnd": 279.78,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 184.29,
+          "sourceText": "你笑如冬日里唤醒万物的黎明",
+          "audioStart": 280.1810909090909,
+          "audioEnd": 280.23109090909094,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 187.62,
+          "sourceText": "太遥远的美丽",
+          "audioStart": 283.76,
+          "audioEnd": 284.74,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 189.21,
+          "sourceText": "哪里比得上你",
+          "audioStart": 284.74,
+          "audioEnd": 286.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 190.86,
+          "sourceText": "和我在一起看雪景",
+          "audioStart": 286.34,
+          "audioEnd": 289.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 194.1,
+          "sourceText": "看这千层的冰",
+          "audioStart": 289.62,
+          "audioEnd": 289.67,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 195.72,
+          "sourceText": "将时光都封印",
+          "audioStart": 291.26,
+          "audioEnd": 292.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 201.54,
+          "sourceText": "冬日最平凡的雪景",
+          "audioStart": 297.68,
+          "audioEnd": 300.72,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 208.11,
+          "sourceText": "此刻最伟大的奇迹",
+          "audioStart": 303.48,
+          "audioEnd": 308.28,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -1,19 +1,148 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { currentAlignmentFingerprint, FUZZY_ALIGNMENT_ALGORITHM_VERSION, LIVE_ALIGNMENT_ALGORITHM_VERSION } from './live_lyrics_fingerprint.mjs';
 import { fileURLToPath } from 'node:url';
 
 export const MATCH_STATUSES = new Set(['unsearched','not_found','fetch_error','instrumental','no_timed_lyrics','version_review_required','matched','candidate_review_required']);
-export const ALIGN_STATUSES = new Set(['not_started','unavailable','pending_asr','version_review_required','anchor_not_found','asr_anchor_candidate','large_offset_review_required','asr_consistent_draft','timing_drift_review_required','spotcheck_review_required','alignment_error']);
+export const ALIGN_STATUSES = new Set(['not_started','unavailable','pending_asr','version_review_required','anchor_not_found','asr_anchor_candidate','large_offset_review_required','asr_consistent_draft','timing_drift_review_required','spotcheck_review_required','asr_local_section_candidate','alignment_error']);
 const finite = x => typeof x === 'number' && Number.isFinite(x);
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const lineValid = x => x && finite(x.t) && x.t >= 0 && typeof x.text === 'string' && x.text.trim().length > 0;
 const sameLine = (a,b) => a && b && a.t === b.t && a.text === b.text;
 const hitValid = x => x && finite(x.audioSeconds) && x.audioSeconds >= 0 && finite(x.endSeconds) && x.endSeconds >= x.audioSeconds && finite(x.similarity) && x.similarity >= 0 && x.similarity <= 1 && finite(x.meanProbability) && x.meanProbability >= 0 && x.meanProbability <= 1 && typeof x.recognizedText === 'string' && x.recognizedText.trim().length > 0;
 const goodHit = x => hitValid(x) && x.similarity >= .72 && x.meanProbability >= .35;
+const localLineFields = ['sourceIndex','sourceTime','sourceText','audioStart','audioEnd','tokenProbabilityMedian'];
+const fuzzyLineFields = ['sourceIndex','sourceTime','sourceText','audioStart','audioEnd','similarity','kind'];
+const objectValid = x => x && typeof x === 'object' && !Array.isArray(x);
+
+function validateLocalSectionAlignment(record, source, sourceBytes, alignment, root) {
+  const issues = [], add = (code, message) => issues.push({code,severity:'error',message});
+  const live = alignment.liveSectionAlignment;
+  if (alignment.status !== 'asr_local_section_candidate') add('local_status','liveSectionAlignment requires asr_local_section_candidate status');
+  if (!objectValid(live)) {
+    add('local_schema','asr_local_section_candidate requires a liveSectionAlignment object');
+    return issues;
+  }
+  if (live.schemaVersion !== 1 || typeof live.method !== 'string' || !live.method.trim() || live.model !== 'whisper-medium') {
+    add('local_schema','Local alignment requires schemaVersion=1, a method and whisper-medium');
+  }
+  const version = live.alignmentAlgorithmVersion;
+  const fuzzy = version === FUZZY_ALIGNMENT_ALGORITHM_VERSION;
+  if ((!fuzzy && version !== LIVE_ALIGNMENT_ALGORITHM_VERSION) || live.alignmentGeneratorSha256 !== currentAlignmentFingerprint(root, version)) {
+    add('local_generator','Local alignment was produced by a missing or stale algorithm version/fingerprint');
+  }
+  if (fuzzy) {
+    if (!Buffer.isBuffer(sourceBytes) || live.sourceSha256 !== sha(sourceBytes)) add('local_source_sha256','Local alignment does not identify the current source bytes');
+    if (!['matched','candidate_review_required'].includes(record.match?.status)) add('local_match','Local alignment requires an eligible selected match');
+    if (!finite(live.durationSeconds) || live.durationSeconds <= 0 || !finite(alignment.audioDurationSeconds) || Math.abs(live.durationSeconds - alignment.audioDurationSeconds) > .1) {
+      add('local_audio_duration','V3 candidate duration differs from the recorded audio duration');
+    }
+  }
+  if (live.humanVerified !== false) add('verification_claim','Local ASR alignment must explicitly remain humanVerified=false');
+  if (live.key !== record.key || typeof live.rowKey !== 'string' || !live.rowKey || live.rowKey !== record.rowKey ||
+      live.audioSha256 !== record.audio?.sha256 || live.sourceId !== record.match?.sourceId) {
+    add('local_identity','Local alignment identity differs from record key/rowKey/audio/source');
+  }
+  if (typeof live.evidenceSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(live.evidenceSha256)) {
+    add('local_evidence','Local alignment evidenceSha256 must be 64 lowercase hex characters');
+  }
+  if (!finite(alignment.audioDurationSeconds) || alignment.audioDurationSeconds <= 0) {
+    add('local_audio_duration','Local alignment requires a positive finite audioDurationSeconds');
+  }
+  if (!Array.isArray(source?.lines)) add('local_source','Local alignment requires selected source.lines');
+  const sourceLines = Array.isArray(source?.lines) ? source.lines : [];
+  const lines = Array.isArray(live.lines) ? live.lines : [];
+  if (!Array.isArray(live.lines) || lines.length < 2) add('local_lines','Local alignment requires at least two accepted lines');
+  const distinctText = new Set();
+  const fields = fuzzy ? fuzzyLineFields : localLineFields;
+  for (let i=0; i<lines.length; i++) {
+    const line = lines[i];
+    if (!objectValid(line) || Object.keys(line).length !== fields.length || !fields.every(key => Object.hasOwn(line,key))) {
+      add('local_line_schema','Local lines must contain exactly the accepted timing fields for their algorithm version');
+      continue;
+    }
+    if (!Number.isInteger(line.sourceIndex) || line.sourceIndex < 0 || !finite(line.sourceTime) || line.sourceTime < 0 ||
+        typeof line.sourceText !== 'string' || !line.sourceText.trim() || !finite(line.audioStart) || line.audioStart < 0 ||
+        !finite(line.audioEnd) || line.audioEnd <= line.audioStart) {
+      add('local_line_schema','Invalid local source/time fields');
+      continue;
+    }
+    distinctText.add(line.sourceText);
+    if (fuzzy) {
+      if (line.kind === 'observed' ? !finite(line.similarity) || line.similarity < .65 || line.similarity > 1
+        : line.kind !== 'interpolated' || line.similarity !== null) {
+        add('local_confidence','Invalid V3 line kind or similarity');
+      }
+      if (line.audioEnd - line.audioStart > 20 || line.audioEnd > live.durationSeconds) {
+        add('local_audio_bounds','V3 line has implausible timing or exceeds the candidate duration');
+      }
+    } else if (!finite(line.tokenProbabilityMedian) || line.tokenProbabilityMedian < .1 || line.tokenProbabilityMedian > 1) {
+      add('local_confidence','Local tokenProbabilityMedian must be in [0.1, 1]');
+    }
+    if (finite(alignment.audioDurationSeconds) && line.audioEnd > alignment.audioDurationSeconds) {
+      add('local_audio_bounds','Local line extends beyond the recorded audio duration');
+    }
+    const sourceLine = sourceLines[line.sourceIndex];
+    if (!lineValid(sourceLine) || sourceLine.t !== line.sourceTime || sourceLine.text !== line.sourceText) {
+      add('local_source_line','Local line does not exactly match its original source.lines entry');
+    }
+    if (i > 0) {
+      const previous = lines[i-1];
+      if (!Number.isInteger(previous?.sourceIndex) || line.sourceIndex <= previous.sourceIndex ||
+          !finite(previous?.audioStart) || line.audioStart <= previous.audioStart) {
+        add('local_order','Local lines must strictly increase by both sourceIndex and audioStart');
+      }
+    }
+  }
+  if (distinctText.size < 2) add('local_lines','Local alignment requires at least two distinct sourceText values');
+  let lineOffset = 0;
+  const mapped = [];
+  if (!Array.isArray(live.sections) || live.sections.length === 0) add('local_sections','Local alignment requires non-empty sections');
+  else for (const section of live.sections) {
+    if (!objectValid(section) || Object.keys(section).length !== 1 || !Array.isArray(section.sourceIndices) ||
+        section.sourceIndices.length === 0 || section.sourceIndices.some(index => !Number.isInteger(index) || index < 0)) {
+      add('local_section_schema','Each local section must contain only a non-empty sourceIndices array');
+      continue;
+    }
+    if (fuzzy) {
+      const sectionLines = lines.slice(lineOffset, lineOffset + section.sourceIndices.length);
+      const observed = sectionLines.filter(line => line?.kind === 'observed');
+      if (new Set(observed.map(line => line.sourceText)).size < 4) add('local_section_support','V3 sections require four distinct observed lines');
+      for (let index=0; index<sectionLines.length; index++) {
+        if (sectionLines[index]?.kind !== 'interpolated') continue;
+        const left = sectionLines[index-1];
+        let rightIndex=index+1;
+        while (sectionLines[rightIndex]?.kind === 'interpolated') rightIndex++;
+        const right = sectionLines[rightIndex];
+        const sourceGap = right?.sourceTime - left?.sourceTime;
+        const audioGap = right?.audioStart - left?.audioStart;
+        const ratio = audioGap / sourceGap;
+        if (left?.kind !== 'observed' || right?.kind !== 'observed' || rightIndex-index > 2 ||
+            right.sourceIndex-left.sourceIndex !== rightIndex-index+1 || !(sourceGap > 0 && sourceGap <= 14) ||
+            !(ratio >= .80 && ratio <= 1.24) || Math.min(left.similarity,right.similarity) < .77) {
+          add('local_interpolation','V3 interpolation requires two nearby observed anchors');
+        } else for (const line of sectionLines.slice(index,rightIndex)) {
+          const estimated = left.audioStart + (line.sourceTime-left.sourceTime)*ratio;
+          if (Math.abs(line.audioStart-estimated) > .001 || line.audioStart < left.audioEnd-.1 ||
+              line.audioStart >= right.audioStart-.25 || Math.abs(line.audioEnd-line.audioStart-.05) > .001) {
+            add('local_interpolation','V3 line differs from bounded source-time interpolation');
+          }
+        }
+        index=rightIndex-1;
+      }
+    }
+    lineOffset += section.sourceIndices.length;
+    for (const sourceIndex of section.sourceIndices) mapped.push(sourceIndex);
+  }
+  if (mapped.length !== lines.length || mapped.some((sourceIndex,index) => sourceIndex !== lines[index]?.sourceIndex)) {
+    add('local_sections','Local sections must map every accepted line exactly once and in order');
+  }
+  return issues;
+}
 
 // Pure validation; read-only callers supply current catalog/audio and source snapshots.
-export function validateTrack(record, { expected, source, audioBytes } = {}) {
+export function validateTrack(record, { expected, source, sourceBytes, audioBytes, root } = {}) {
   const issues = [];
   const add = (code, message, severity='error') => issues.push({code,severity,message});
   if (!record || typeof record !== 'object') return [{code:'track_schema',severity:'error',message:'Track must be an object'}];
@@ -76,6 +205,9 @@ export function validateTrack(record, { expected, source, audioBytes } = {}) {
     }
     if (!a.method || !a.caveat) add('draft_provenance','ASR draft needs method and non-verification caveat');
   }
+  if (a.status === 'asr_local_section_candidate' || Object.hasOwn(a,'liveSectionAlignment')) {
+    issues.push(...validateLocalSectionAlignment(record,source,sourceBytes,a,root));
+  }
   return issues;
 }
 
@@ -111,10 +243,13 @@ export function validateRepository(root, { hashAudio=true } = {}) {
       records.set(key,r);
       if (!exp) issue(key,'unexpected_track','Track is outside current scope'); else report.present++;
       if (r.key !== key) issue(key,'filename_identity','Filename differs from track key');
-      let source, audioBytes;
+      let source, sourceBytes, audioBytes;
       if (Number.isInteger(r.match?.sourceId)) {
         const sourceFile=path.join(dir,'sources',`${r.match.sourceId}.json`);
-        if (fs.existsSync(sourceFile)) source=readJson(sourceFile);
+        if (fs.existsSync(sourceFile)) {
+          sourceBytes=fs.readFileSync(sourceFile);
+          source=JSON.parse(sourceBytes.toString('utf8'));
+        }
       }
       const url=r.audio?.url;
       if (url) {
@@ -123,7 +258,7 @@ export function validateRepository(root, { hashAudio=true } = {}) {
         else if (!fs.existsSync(local)) issue(key,'missing_audio','Referenced local audio is absent');
         else if (hashAudio) audioBytes=fs.readFileSync(local);
       }
-      for (const x of validateTrack(r,{expected:exp,source,audioBytes})) report.issues.push({key,...x});
+      for (const x of validateTrack(r,{expected:exp,source,sourceBytes,audioBytes})) report.issues.push({key,...x});
       const evidencePaths=[r.alignment?.evidencePath,...(r.alignment?.checks||[]).map(x=>x.evidencePath)].filter(Boolean);
       for (const relative of evidencePaths) {
         if (typeof relative !== 'string' || !/^evidence\/[a-zA-Z0-9_-]+\.json$/.test(relative)) { issue(key,'evidence_path','Unexpected ASR evidence path'); continue; }

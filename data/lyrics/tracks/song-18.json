@@ -158,11 +158,11 @@
     "timedLineCount": 13
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-18-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 104.35,
+    "audioDurationSeconds": 104.351,
     "sourceFirstLine": {
       "t": 10.92,
       "text": "黑黑的天空低垂"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 28.68,
       "endSeconds": 28.76,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "白",
       "meanProbability": 0.098,
       "tokenPrefixOnly": false
@@ -178,6 +178,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-18",
+      "rowKey": "虫儿飞",
+      "audioSha256": "ba59281faf209a2a2798830cfe2323730c0c38e702e09c147f460717758e41c8",
+      "sourceId": 192994,
+      "sourceSha256": "240df0838649adf47dc87e0e7196e66dfdc4eea72080e943d0c411c64030db60",
+      "durationSeconds": 104.35068,
+      "humanVerified": false,
+      "evidenceSha256": "9a0a72a550babc50b9edfaca1c4bd47913179bf6daf3179e735a9f81706174df",
+      "sections": [
+        {
+          "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 11,
+          "sourceTime": 51.55,
+          "sourceText": "虫儿飞花儿睡",
+          "audioStart": 57.42,
+          "audioEnd": 62.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 56.74,
+          "sourceText": "一双又一对才美",
+          "audioStart": 62.72,
+          "audioEnd": 67.26,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 61.67,
+          "sourceText": "不怕天黑只怕心碎",
+          "audioStart": 67.26,
+          "audioEnd": 72.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 66.61,
+          "sourceText": "不管累不累",
+          "audioStart": 72.58,
+          "audioEnd": 74.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 68.94,
+          "sourceText": "也不管东南西北",
+          "audioStart": 74.86,
+          "audioEnd": 78.96,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

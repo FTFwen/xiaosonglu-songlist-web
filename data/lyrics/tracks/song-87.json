@@ -142,11 +142,11 @@
     }
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-87-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 273.415,
+    "audioDurationSeconds": 273.42,
     "sourceFirstLine": {
       "t": 2.306,
       "text": "沈丁花（ダフニー）"
@@ -175,7 +175,7 @@
           "meanProbability": 0.546,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": 0.0
+        "residualSeconds": 0
       },
       {
         "sourceLine": {
@@ -191,11 +191,205 @@
           "meanProbability": 0.208,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": -6.0
+        "residualSeconds": -6
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-87",
+      "rowKey": "flos",
+      "audioSha256": "25c48adec33de02e0c378195e85dee306fc6a30397ca7a4474e1d1979097f206",
+      "sourceId": 1906952532,
+      "sourceSha256": "b9ad2db2a809ab8821dc5231f52785d29a34802db71c56b0058e5ea49bb5f8f6",
+      "durationSeconds": 273.419955,
+      "humanVerified": false,
+      "evidenceSha256": "c3a91dc3d9ef444becd074aab85e2868b5e1c0c056b7efdf27b6bcac6d16885b",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            13,
+            14,
+            15,
+            16,
+            19,
+            26,
+            28,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 4.699,
+          "sourceText": "菖蒲（アイリス）",
+          "audioStart": 4.78,
+          "audioEnd": 5.5,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 5.462,
+          "sourceText": "犬槐（マーキア）",
+          "audioStart": 5.84,
+          "audioEnd": 6.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 27.913,
+          "sourceText": "僕の願いよ 未来よ",
+          "audioStart": 27.66,
+          "audioEnd": 31.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 31.377,
+          "sourceText": "絶え間無い後悔よ",
+          "audioStart": 31.82,
+          "audioEnd": 34.54,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 34.878,
+          "sourceText": "体感八度五分の夢は",
+          "audioStart": 36.1,
+          "audioEnd": 39.1,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 39.122,
+          "sourceText": "軈て散ってしまった",
+          "audioStart": 40.58,
+          "audioEnd": 44.22,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 60.555,
+          "sourceText": "君の想いは 憂いは",
+          "audioStart": 60.58,
+          "audioEnd": 63.4,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 87.459,
+          "sourceText": "錆びた空を彩る",
+          "audioStart": 87.46,
+          "audioEnd": 91.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 96.169,
+          "sourceText": "飾った花は直ぐに枯れてく",
+          "audioStart": 95.8,
+          "audioEnd": 99.94,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 99.912,
+          "sourceText": "愚鈍な僕は夢から覚めて",
+          "audioStart": 101.02,
+          "audioEnd": 103.92,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 104.163,
+          "sourceText": "縋った意味も無いな",
+          "audioStart": 105,
+          "audioEnd": 106.58,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 124.164,
+          "sourceText": "君が僕にくれた声も色も",
+          "audioStart": 123.97999999999999,
+          "audioEnd": 129.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 129.617,
+          "sourceText": "揺るぎ無い愛情も",
+          "audioStart": 129.48,
+          "audioEnd": 132.52,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 132.624,
+          "sourceText": "二人きりの空に光った星も",
+          "audioStart": 133.38,
+          "audioEnd": 137.56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 137.859,
+          "sourceText": "疾うに散ってしまった",
+          "audioStart": 138.18,
+          "audioEnd": 140.46,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 165.064,
+          "sourceText": "利口な君は夢を見た儘",
+          "audioStart": 165.86,
+          "audioEnd": 168.2,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 169.064,
+          "sourceText": "悟った振りで水を注いだ",
+          "audioStart": 169.12,
+          "audioEnd": 173.02,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "flos",
   "edition": "",

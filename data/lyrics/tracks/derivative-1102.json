@@ -148,17 +148,17 @@
     "timedLineCount": 38
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1102-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 202.188,
+    "audioDurationSeconds": 201.89,
     "sourceFirstLine": {
       "t": 1.7,
       "text": "例えば君の顔に昔よりシワが増えても"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 4.14,
       "similarity": 0.64,
       "recognizedText": "例えば君の顔に昔",
@@ -168,6 +168,350 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "derivative-1102",
+      "rowKey": "小松绿-单相思",
+      "audioSha256": "f645a1e4bb90cecb267ad4eb36d76a126bdab7532697cb0c1041f59f9ce508fd",
+      "sourceId": 431259256,
+      "sourceSha256": "a4869043d21150504c4b1c13ef75da230e61416c00860e96feb916ba0dc9dc32",
+      "durationSeconds": 201.890333,
+      "humanVerified": false,
+      "evidenceSha256": "f28611cf28b8c6a1fb0c5016092a22a6fc3fcc7fc54e0fbc34589cbe2204f715",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            38
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 1.7,
+          "sourceText": "例えば君の顔に昔よりシワが増えても",
+          "audioStart": 0,
+          "audioEnd": 7.88,
+          "similarity": 0.7027027027027027,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 8.7,
+          "sourceText": "それでもいいんだ",
+          "audioStart": 7.88,
+          "audioEnd": 10.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 10.7,
+          "sourceText": "僕がギターを思うように弾けなくなっても",
+          "audioStart": 10.06,
+          "audioEnd": 14.98,
+          "similarity": 0.8648648648648649,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 15.7,
+          "sourceText": "心の歌は君で溢れているよ",
+          "audioStart": 14.98,
+          "audioEnd": 19.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 19.7,
+          "sourceText": "高い声も出せずに思い通り歌えない",
+          "audioStart": 19.58,
+          "audioEnd": 24.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 25.25,
+          "sourceText": "それでもうなずきながら一緒に歌ってくれるかな",
+          "audioStart": 24.66,
+          "audioEnd": 29.38,
+          "similarity": 0.9047619047619048,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 30.25,
+          "sourceText": "割れんばかりの拍手も 響き渡る歓声もいらない",
+          "audioStart": 30.16,
+          "audioEnd": 34.74,
+          "similarity": 0.8947368421052632,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 35.25,
+          "sourceText": "君だけ 分かってよ 分かってよ",
+          "audioStart": 34.74,
+          "audioEnd": 39.74,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 40.25,
+          "sourceText": "Darling 夢が叶ったの",
+          "audioStart": 39.66,
+          "audioEnd": 39.709999999999994,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 45.25,
+          "sourceText": "お似合いの言葉が見つからないよ",
+          "audioStart": 44.58,
+          "audioEnd": 49.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 57.7,
+          "sourceText": "たった一度の たった一人の",
+          "audioStart": 57.2,
+          "audioEnd": 62.08,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 62.25,
+          "sourceText": "生まれてきた幸せ味わってるんだよ",
+          "audioStart": 62.08,
+          "audioEnd": 67.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 67.7,
+          "sourceText": "今日がメインディッシュで",
+          "audioStart": 67.04,
+          "audioEnd": 69.14,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 69.7,
+          "sourceText": "終わりの日には甘酸っぱいデザートを食べるの",
+          "audioStart": 69.14,
+          "audioEnd": 73.08,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 73.7,
+          "sourceText": "山も谷も全部フルコースで",
+          "audioStart": 74.08,
+          "audioEnd": 76.48,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 77.25,
+          "sourceText": "気が利くような言葉はいらない",
+          "audioStart": 76.48,
+          "audioEnd": 79.2,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 80.25,
+          "sourceText": "素晴らしい特別もいらない",
+          "audioStart": 79.2,
+          "audioEnd": 81.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 82.7,
+          "sourceText": "ただずっと ずっと側に置いていてよ",
+          "audioStart": 81.88,
+          "audioEnd": 86.68,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 87.569,
+          "sourceText": "僕の想いは歳をとると増えてくばっかだ 好きだよ",
+          "audioStart": 86.68,
+          "audioEnd": 92.74,
+          "similarity": 0.9545454545454546,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 93.25,
+          "sourceText": "分かってよ 分かってよ",
+          "audioStart": 92.99,
+          "audioEnd": 96.34,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 96.7,
+          "sourceText": "ねえ、Darling 夢が叶ったの",
+          "audioStart": 96.34,
+          "audioEnd": 99.36,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 101.7,
+          "sourceText": "お似合いの言葉が見つからないよ",
+          "audioStart": 101.54,
+          "audioEnd": 106.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 107.25,
+          "sourceText": "Darling 夢が叶ったの",
+          "audioStart": 106.8791,
+          "audioEnd": 106.92909999999999,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 111.7,
+          "sourceText": "愛が溢れていく",
+          "audioStart": 111.16,
+          "audioEnd": 116.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 139.25,
+          "sourceText": "君が僕を忘れてしまっても ちょっと辛いけど…",
+          "audioStart": 138.44000000000003,
+          "audioEnd": 145.86,
+          "similarity": 0.95,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 146.699,
+          "sourceText": "それでもいいから",
+          "audioStart": 145.86,
+          "audioEnd": 148.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 149.25,
+          "sourceText": "僕より先に どこか遠くに",
+          "audioStart": 149.9,
+          "audioEnd": 153.54,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 154.03,
+          "sourceText": "旅立つことは 絶対 許さないから",
+          "audioStart": 153.54,
+          "audioEnd": 158.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 158.699,
+          "sourceText": "生まれ変わったとしても 出会い方が最悪でも",
+          "audioStart": 158.14,
+          "audioEnd": 163.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 164.25,
+          "sourceText": "また僕は君に恋するんだよ",
+          "audioStart": 163.38,
+          "audioEnd": 168.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 169.25,
+          "sourceText": "僕の心は君にいつも片想い 好きだよ",
+          "audioStart": 168.42,
+          "audioEnd": 174.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 186.25,
+          "sourceText": "お似合いの言葉が見つからないよ",
+          "audioStart": 185.74,
+          "audioEnd": 190.78,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

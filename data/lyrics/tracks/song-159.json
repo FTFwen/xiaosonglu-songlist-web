@@ -162,7 +162,7 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-159-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -173,7 +173,7 @@
     },
     "anchorCandidate": {
       "audioSeconds": 23.96,
-      "endSeconds": 24.0,
+      "endSeconds": 24,
       "similarity": 0.18181818181818182,
       "recognizedText": "看",
       "meanProbability": 0.045,
@@ -182,6 +182,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-159",
+      "rowKey": "中华缘木娘",
+      "audioSha256": "33a5fba40e6bbbf89ee4849e7dad75c511a778474f42280ff5efecde27e2f8ea",
+      "sourceId": 409302032,
+      "sourceSha256": "a627b91da58c660c82e11261b906b3ba1b5af60db9ffddfb9d0c97d622f3c7ac",
+      "durationSeconds": 260.017211,
+      "humanVerified": false,
+      "evidenceSha256": "866d141e60be49dd048275f02ee0eeb9132d63d3e37162efdea003615c83be8d",
+      "sections": [
+        {
+          "sourceIndices": [
+            32,
+            35,
+            36,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 32,
+          "sourceTime": 191.77,
+          "sourceText": "唯有你的归期你的冷暖",
+          "audioStart": 193.95,
+          "audioEnd": 197.4,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 203.16,
+          "sourceText": "守住与你随身的旧衣冠",
+          "audioStart": 205.04,
+          "audioEnd": 207.62,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 206.35,
+          "sourceText": "看着藤蔓屋檐水落石穿",
+          "audioStart": 208.34,
+          "audioEnd": 211.7,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 212.78,
+          "sourceText": "花开花落花开了又一遍",
+          "audioStart": 214.76,
+          "audioEnd": 217.76,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 216.09,
+          "sourceText": "年年岁岁盼过了又一年",
+          "audioStart": 218.08012232415902,
+          "audioEnd": 218.13012232415903,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 219.32,
+          "sourceText": "就算沧海桑田碧落黄泉",
+          "audioStart": 221.32,
+          "audioEnd": 224.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 222.96,
+          "sourceText": "守望着永远",
+          "audioStart": 225.4,
+          "audioEnd": 228.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

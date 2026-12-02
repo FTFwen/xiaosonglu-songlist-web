@@ -159,7 +159,7 @@
     "timedLineCount": 28
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-212-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,6 +179,150 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-212",
+      "rowKey": "啄木鳥",
+      "audioSha256": "3a605e305a2d6e7dd57e189ae9059c0f24d6f011a433fcc546509af04e160ff5",
+      "sourceId": 3355479295,
+      "sourceSha256": "a61bc0984510bd68d7ac6b1d8f4f4f208a056378c0ec756df9bb93d91d2bb54f",
+      "durationSeconds": 165.999229,
+      "humanVerified": false,
+      "evidenceSha256": "2a46d77d454ad5e5381ddb63f66dba10b777b3a79702657a669c101db0484acd",
+      "sections": [
+        {
+          "sourceIndices": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            29
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 17,
+          "sourceTime": 89.392,
+          "sourceText": "まるできつつきのよう",
+          "audioStart": 78.08,
+          "audioEnd": 81.76,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 92.657,
+          "sourceText": "白い砂漠　私の",
+          "audioStart": 81.76,
+          "audioEnd": 84.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 96.166,
+          "sourceText": "新しい紙を買わないと",
+          "audioStart": 85.322592,
+          "audioEnd": 85.372592,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 99.532,
+          "sourceText": "筆を進めるがらんどう",
+          "audioStart": 88.74,
+          "audioEnd": 91.74,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 102.958,
+          "sourceText": "響く一握の音色",
+          "audioStart": 91.74,
+          "audioEnd": 94.88,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 116.582,
+          "sourceText": "砂も焼く　焼く日照りを",
+          "audioStart": 105.52,
+          "audioEnd": 110.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 124.895,
+          "sourceText": "私は覚えていたのに",
+          "audioStart": 113.72,
+          "audioEnd": 119.5,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 130.327,
+          "sourceText": "雲が立つ　その行方も",
+          "audioStart": 119.5,
+          "audioEnd": 127.5,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 138.53,
+          "sourceText": "全て覚えているのに",
+          "audioStart": 127.5,
+          "audioEnd": 133.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 144.081,
+          "sourceText": "茜差す　差す日照りに",
+          "audioStart": 133.5336956521739,
+          "audioEnd": 133.5836956521739,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 152.422,
+          "sourceText": "一つのものも言わずに",
+          "audioStart": 142.6,
+          "audioEnd": 147.44,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 166.714,
+          "sourceText": "お前は知ろうとするのか",
+          "audioStart": 155.72,
+          "audioEnd": 162.08,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

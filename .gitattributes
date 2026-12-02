@@ -1,0 +1,5 @@
+data/lyrics/sources/*.json text eol=lf
+scripts/align_live_lyrics_fuzzy.py -text
+scripts/align_live_lyrics_sections.py -text
+scripts/live_lyrics_segments.py -text
+scripts/transcribe_live_lyrics.py -text
