@@ -43,9 +43,11 @@ function shortDiagnostic(result) {
 }
 
 function runChecked(runner, command, args, { root, label, allowed = [0] } = {}) {
+  const pythonDeps = path.join(root, '.tmp', 'lyrics-python-deps');
+  const pythonPath = [pythonDeps, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter);
   const result = runner(command, args, {
     cwd: root,
-    env: { ...process.env, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' }
+    env: { ...process.env, PYTHONPATH: pythonPath, PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' }
   });
   if (result?.error) throw Error(`${label || command} could not start: ${result.error.message}`);
   const code = Number.isInteger(result?.status) ? result.status : 1;
@@ -91,7 +93,7 @@ export function discoverNewSongKeys({ root = ROOT, runner = defaultRunner } = {}
       root, label: `HEAD existence check for ${key}`, allowed: [0, 1, 128]
     });
     if (head.status === 0) continue;
-    if (head.status === 128 && !/does not exist in ['"]?HEAD/i.test(head.stderr)) {
+    if (head.status === 128 && !/(?:does not exist|exists on disk, but not) in ['"]?HEAD/i.test(head.stderr)) {
       throw Error(`HEAD existence check for ${key} failed: ${shortDiagnostic(head)}`);
     }
     const absolute = path.join(root, 'data', 'lyrics', 'tracks', `${key}.json`);
@@ -101,6 +103,11 @@ export function discoverNewSongKeys({ root = ROOT, runner = defaultRunner } = {}
     if (track.key !== key) throw Error(`New track key does not match its path: ${relative}`);
     if (track.derivative === true) continue;
     if (track.derivative !== false) throw Error(`New normal track must explicitly set derivative=false: ${relative}`);
+    if (track.schemaVersion === 1 && (
+      track.alignment?.humanVerified !== false ||
+      !['matched', 'candidate_review_required'].includes(track.match?.status) ||
+      !track.audio?.sha256
+    )) continue;
     keys.push(key);
   }
   return keys;

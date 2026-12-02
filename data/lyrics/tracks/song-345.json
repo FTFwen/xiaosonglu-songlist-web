@@ -162,7 +162,7 @@
     "timedLineCount": 50
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-345-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -172,9 +172,9 @@
       "text": "嘿朋友"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.32,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "沒",
       "meanProbability": 0.127,
       "tokenPrefixOnly": false
@@ -182,6 +182,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-345",
+      "rowKey": "一人行者",
+      "audioSha256": "7adfbd03ded63f41596776f1091832fe7823ea10377863d59a66be03eb5120a9",
+      "sourceId": 526116050,
+      "sourceSha256": "8fa20b2078043bf21727253e2bb0c82eedf2fd5a5030aabb366d6276e4b6dd1c",
+      "durationSeconds": 301.888,
+      "humanVerified": false,
+      "evidenceSha256": "b64e3c3f40c073f4ebe58875bcc25c19db795f7293fd6108f707d99e23358085",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            11,
+            12
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.56,
+          "sourceText": "来陪我唱唱歌",
+          "audioStart": 30.76,
+          "audioEnd": 33.94,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 33.84,
+          "sourceText": "说说话",
+          "audioStart": 33.88590604026846,
+          "audioEnd": 33.935906040268456,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 36.52,
+          "sourceText": "像孤单的旅行家",
+          "audioStart": 36.44,
+          "audioEnd": 40.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.53,
+          "sourceText": "这人生一路风沙",
+          "audioStart": 40.6,
+          "audioEnd": 44.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 52.88,
+          "sourceText": "原谅我总是分不清坚强和倔强",
+          "audioStart": 52.8,
+          "audioEnd": 58.98,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 59.13,
+          "sourceText": "原谅我总是看着没有尽头的远方",
+          "audioStart": 58.98,
+          "audioEnd": 64.04,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

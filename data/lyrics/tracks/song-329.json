@@ -158,11 +158,11 @@
     "timedLineCount": 29
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-329-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 202.027,
+    "audioDurationSeconds": 202.026,
     "sourceFirstLine": {
       "t": 27.749,
       "text": "猪！你的鼻子有两个孔"
@@ -178,6 +178,140 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-329",
+      "rowKey": "猪之歌",
+      "audioSha256": "21ab6b14062efa824dd5e49cd179d15e891d4bf52c8d3c46d4f53c6b2aa85f8b",
+      "sourceId": 308780,
+      "sourceSha256": "db46856a5ee0a817ffee98b94a9b9bd47a03535aeed2a496be3eb8ce764d315a",
+      "durationSeconds": 202.026333,
+      "humanVerified": false,
+      "evidenceSha256": "5a3d9f94226ff0a124d26f1f40d8a614ef71d4e3260b54d7d5c8ba1be488ff4a",
+      "sections": [
+        {
+          "sourceIndices": [
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 60.789,
+          "sourceText": "猪头猪脑猪身猪尾（yi）巴",
+          "audioStart": 61.6,
+          "audioEnd": 65.06,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 63.888,
+          "sourceText": "从来不挑食的乖娃娃",
+          "audioStart": 65.06,
+          "audioEnd": 69.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 67.599,
+          "sourceText": "每天睡到日晒三竿后",
+          "audioStart": 69.04,
+          "audioEnd": 70.74,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 95.969,
+          "sourceText": "猪！你的肚子是那么鼓",
+          "audioStart": 98.12,
+          "audioEnd": 100,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 100.087,
+          "sourceText": "一看就知道受不了生活的苦",
+          "audioStart": 100.64,
+          "audioEnd": 104.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 103.587,
+          "sourceText": "猪！你的皮肤是那么白",
+          "audioStart": 105.18,
+          "audioEnd": 107.52,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 106.969,
+          "sourceText": "上辈子一定投在了富贵人家 哦~~~",
+          "audioStart": 108.48,
+          "audioEnd": 112.86,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 114.699,
+          "sourceText": "传说你的祖先有把钉耙",
+          "audioStart": 114.38,
+          "audioEnd": 116.84,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 117.878,
+          "sourceText": "算命先生说他命中犯桃花",
+          "audioStart": 118.02,
+          "audioEnd": 121.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 121.788,
+          "sourceText": "见到漂亮姑娘就嘻嘻哈哈",
+          "audioStart": 121.88,
+          "audioEnd": 124.96,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 124.868,
+          "sourceText": "不会脸红 不会害怕 哦~~~",
+          "audioStart": 124.96,
+          "audioEnd": 130.94,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

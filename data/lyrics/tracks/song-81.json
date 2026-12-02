@@ -170,7 +170,7 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-81-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -190,6 +190,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-81",
+      "rowKey": "私のSymphony",
+      "audioSha256": "2f4b5315d95c84c56184a2cdecf7a88952096c5aa23f266ef5341887a0396709",
+      "sourceId": 2103448203,
+      "sourceSha256": "2e1af101e62fc3c58bef463b6eafb548d060cab5ab860a393ae149c7ce4d3dc6",
+      "durationSeconds": 234.637596,
+      "humanVerified": false,
+      "evidenceSha256": "2eeaa0c7beeb03e01d2594cf3cac4d226994b44cc0fe6ff3672d504441cb0c7b",
+      "sections": [
+        {
+          "sourceIndices": [
+            14,
+            15,
+            19,
+            21,
+            22,
+            26
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 42.44,
+          "sourceText": "思うかたちと違っても",
+          "audioStart": 43.68,
+          "audioEnd": 47.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 45.7,
+          "sourceText": "そっと両手を伸ばしたんだ",
+          "audioStart": 48.52,
+          "audioEnd": 50.5,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 58.19,
+          "sourceText": "なにをやれるの？",
+          "audioStart": 59.68,
+          "audioEnd": 60.96,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 63.94,
+          "sourceText": "ちっぽけな昨日までの私じゃない",
+          "audioStart": 64.76,
+          "audioEnd": 69.46,
+          "similarity": 0.6875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 68.28,
+          "sourceText": "奏で始めたんだ夢を",
+          "audioStart": 70.34,
+          "audioEnd": 72.82,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 82.02,
+          "sourceText": "踏みだせばほら叶うんだ",
+          "audioStart": 83.38,
+          "audioEnd": 86.54,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

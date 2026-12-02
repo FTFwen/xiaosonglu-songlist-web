@@ -159,7 +159,7 @@
     "timedLineCount": 40
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-385-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,6 +179,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-385",
+      "rowKey": "ヒッチコック",
+      "audioSha256": "bb2feabf501a9a95688d6b5819d13a1e71b8c8f122ef0414512f3100e699e9c8",
+      "sourceId": 557581315,
+      "sourceSha256": "03d09a44219641cc4339bdf36d6289371c0460b286b5368da12259cfac50f580",
+      "durationSeconds": 216.298667,
+      "humanVerified": false,
+      "evidenceSha256": "b57ccc42744154df47f599536ae6991789fdde9ea42a3e22510762dcb333c20f",
+      "sections": [
+        {
+          "sourceIndices": [
+            9,
+            10,
+            15,
+            16,
+            21,
+            22
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 36,
+          "sourceText": "「先生、人生相談です。",
+          "audioStart": 32.4,
+          "audioEnd": 34.76,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 39,
+          "sourceText": "この先どうなら楽ですか。",
+          "audioStart": 34.76,
+          "audioEnd": 37.52,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 71,
+          "sourceText": "「胸が痛んでも嘘がつけるのは何でなんでしょうか。",
+          "audioStart": 66.47999999999999,
+          "audioEnd": 71.1,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 77,
+          "sourceText": "悪い人ばかりが得をしてるのは何でなんでしょうか。",
+          "audioStart": 72.04,
+          "audioEnd": 76.97999999999999,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 107,
+          "sourceText": "「先生、どうでもいいんですよ。",
+          "audioStart": 102.48,
+          "audioEnd": 105.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 110,
+          "sourceText": "生きてるだけで痛いんですよ。",
+          "audioStart": 105.36,
+          "audioEnd": 108.22,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

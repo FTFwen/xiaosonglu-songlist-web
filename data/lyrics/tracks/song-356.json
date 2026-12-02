@@ -162,7 +162,7 @@
     "timedLineCount": 48
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-356-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -182,6 +182,170 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-356",
+      "rowKey": "泛泛人类不会祈祷",
+      "audioSha256": "f8b653cb5aa20bdd77527fe8914a07a4cf9ebe87ba3e1b22eda00476438f5fa6",
+      "sourceId": 2085763107,
+      "sourceSha256": "dbaf5ca30b75dc0a23a72474d05e085b52b7d605fcf30b9b7da3be29d9e298bd",
+      "durationSeconds": 256.405333,
+      "humanVerified": false,
+      "evidenceSha256": "f04500c3f91230670bed3be996ee983aac481bcde7dc7545598187f8ec40b05f",
+      "sections": [
+        {
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            16,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 59.04,
+          "sourceText": "再或者认识一下也 没关系",
+          "audioStart": 59.54,
+          "audioEnd": 62.54,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 62.67,
+          "sourceText": "别躲藏别慌张",
+          "audioStart": 62.54,
+          "audioEnd": 64.4,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 64.92,
+          "sourceText": "雨水打湿了 你的鼻子",
+          "audioStart": 64.66,
+          "audioEnd": 68.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 68.91,
+          "sourceText": "三二一 手心对手心",
+          "audioStart": 68.7,
+          "audioEnd": 72.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 72.54,
+          "sourceText": "在你眉间画个圈",
+          "audioStart": 72.36,
+          "audioEnd": 75.06,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 77.46,
+          "sourceText": "在夏末到来之前",
+          "audioStart": 77.28,
+          "audioEnd": 80.1,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 85.68,
+          "sourceText": "没晾干的思绪",
+          "audioStart": 85.44,
+          "audioEnd": 86.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 87.09,
+          "sourceText": "关机的烦恼",
+          "audioStart": 87.16,
+          "audioEnd": 89.02,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 89.1,
+          "sourceText": "夏日的冰棒",
+          "audioStart": 89.02721311475409,
+          "audioEnd": 89.07721311475409,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 91.2,
+          "sourceText": "甜的正好",
+          "audioStart": 90.97803278688525,
+          "audioEnd": 91.02803278688525,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 96.24,
+          "sourceText": "把你揪出集装箱",
+          "audioStart": 95.66,
+          "audioEnd": 98.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 98.34,
+          "sourceText": "没人知道的地方",
+          "audioStart": 98.16,
+          "audioEnd": 100.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 100.38,
+          "sourceText": "我却用不着思考",
+          "audioStart": 100.12,
+          "audioEnd": 103.36,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 105.36,
+          "sourceText": "好多话没和你讲",
+          "audioStart": 105.16,
+          "audioEnd": 108.38,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

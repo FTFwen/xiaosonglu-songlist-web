@@ -159,11 +159,11 @@
     "timedLineCount": 28
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-294-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 189.931,
+    "audioDurationSeconds": 189.93,
     "sourceFirstLine": {
       "t": 15.82,
       "text": "盼我疯魔还盼我孑孓不独活"
@@ -179,6 +179,220 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-294",
+      "rowKey": "易燃易爆炸",
+      "audioSha256": "a5eb2c3eaf6d181ab88ab869fb9266eb4023d9dc18becb99e54ab8f4b2b5b030",
+      "sourceId": 30431376,
+      "sourceSha256": "e81518a6533f80f4506a68fc6fa8d11246b69f7cd41e754328809203a808585d",
+      "durationSeconds": 189.930333,
+      "humanVerified": false,
+      "evidenceSha256": "4c6852fb636374a5d86ccb82d86cb99f79e369caa106e1fb7e39a04973c3905e",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 28.45,
+          "sourceText": "戏我哭笑无主还戏我心如枯木",
+          "audioStart": 31.46,
+          "audioEnd": 34.64,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 32.44,
+          "sourceText": "赐我梦境还赐我很快就清醒",
+          "audioStart": 35.44,
+          "audioEnd": 39.4,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.83,
+          "sourceText": "爱我纯粹还爱我赤裸不靡颓",
+          "audioStart": 43.54,
+          "audioEnd": 47.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 44.96,
+          "sourceText": "看我自弹自唱还看我痛心断肠",
+          "audioStart": 47.72,
+          "audioEnd": 52.1,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 53.32,
+          "sourceText": "看我痴狂还看我风趣又端庄",
+          "audioStart": 56.02,
+          "audioEnd": 59.78,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 57.5,
+          "sourceText": "要我美艳还要我杀人不眨眼",
+          "audioStart": 60.72,
+          "audioEnd": 63.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 61.57,
+          "sourceText": "祝我从此幸福还祝我枯萎不渡",
+          "audioStart": 64.5,
+          "audioEnd": 68.42,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 65.86,
+          "sourceText": "为我撩人还为我双眸失神",
+          "audioStart": 68.6,
+          "audioEnd": 72.18,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 69.88,
+          "sourceText": "图我情真还图我眼波销魂",
+          "audioStart": 72.77142162818954,
+          "audioEnd": 72.82142162818954,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 74.09,
+          "sourceText": "与我私奔还与我做不贰臣",
+          "audioStart": 77.14,
+          "audioEnd": 79.96,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 78.18,
+          "sourceText": "夸我含苞待放还夸我欲盖弥彰",
+          "audioStart": 81.24,
+          "audioEnd": 85.66,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 99.14,
+          "sourceText": "赐我梦境还赐我很快就清醒",
+          "audioStart": 102.36,
+          "audioEnd": 106.14,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 103.33,
+          "sourceText": "与我沉睡还与我蹉跎无慈悲",
+          "audioStart": 106.14,
+          "audioEnd": 109.5,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 107.5,
+          "sourceText": "爱我纯粹还爱我赤裸不靡颓",
+          "audioStart": 110.36,
+          "audioEnd": 114.08,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 111.63,
+          "sourceText": "看我自弹自唱还看我痛心断肠",
+          "audioStart": 114.46,
+          "audioEnd": 118.16,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 116.01,
+          "sourceText": "为我撩人还为我双眸失神",
+          "audioStart": 118.76,
+          "audioEnd": 122.26,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 120.09,
+          "sourceText": "图我情真还图我眼波销魂",
+          "audioStart": 123.32,
+          "audioEnd": 127.18,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 124.21,
+          "sourceText": "与我私奔还与我做不贰臣",
+          "audioStart": 127.46,
+          "audioEnd": 131.2,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 128.29,
+          "sourceText": "夸我含苞待放还夸我欲盖弥彰",
+          "audioStart": 131.52,
+          "audioEnd": 135.94,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

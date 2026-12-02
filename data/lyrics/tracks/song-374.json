@@ -158,11 +158,11 @@
     "timedLineCount": 53
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-374-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 221.419,
+    "audioDurationSeconds": 221.418,
     "sourceFirstLine": {
       "t": 19.02,
       "text": "迷雾偷走了颜色"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 26.84,
       "endSeconds": 27.08,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.007,
       "tokenPrefixOnly": false
@@ -178,6 +178,220 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-374",
+      "rowKey": "伪善者",
+      "audioSha256": "b7215dd97448e06670840734a11f1b2ae2ab6007863660bb7dc145a6615a54a3",
+      "sourceId": 1929356674,
+      "sourceSha256": "e79a9a94b59b87039eee0016f11cefcaecefad6818625e835eeb51c982f81fd2",
+      "durationSeconds": 221.418333,
+      "humanVerified": false,
+      "evidenceSha256": "bbadcba10f02998e47d6c6c0d5716083b0cf8a7aaf88982d41e8383c80c25c24",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            26,
+            28,
+            34
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 19.02,
+          "sourceText": "迷雾偷走了颜色",
+          "audioStart": 18.900000000000002,
+          "audioEnd": 21.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 20.84,
+          "sourceText": "想扮演格外深刻",
+          "audioStart": 21.08,
+          "audioEnd": 23.04,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 22.8,
+          "sourceText": "寥寥几个人懂得",
+          "audioStart": 23.58,
+          "audioEnd": 26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 26.68,
+          "sourceText": "眼看着就要一个人做选择割舍",
+          "audioStart": 26,
+          "audioEnd": 34.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 33.43,
+          "sourceText": "假意它动了声色",
+          "audioStart": 34.12,
+          "audioEnd": 36.3,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 38.02,
+          "sourceText": "无辜者掩饰什么",
+          "audioStart": 38.3,
+          "audioEnd": 40.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 64.8,
+          "sourceText": "我自己晓得",
+          "audioStart": 64.6,
+          "audioEnd": 66.64,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 66.31,
+          "sourceText": "像一只飞蛾扑火",
+          "audioStart": 66.64,
+          "audioEnd": 68.06,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 68.33,
+          "sourceText": "煽情是搅和绊——着",
+          "audioStart": 68.56802698145025,
+          "audioEnd": 68.61802698145024,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 72.24,
+          "sourceText": "我清醒时刻平息着",
+          "audioStart": 72.3,
+          "audioEnd": 75.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 75.04,
+          "sourceText": "撕裂的躯壳悬着",
+          "audioStart": 75.21531151003168,
+          "audioEnd": 75.26531151003168,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 79.9,
+          "sourceText": "聚散在拉扯",
+          "audioStart": 80.27545934530096,
+          "audioEnd": 80.32545934530096,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 81.71,
+          "sourceText": "散一个 成全自我",
+          "audioStart": 82.16,
+          "audioEnd": 83.78,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 87.45,
+          "sourceText": "我眼神焦灼赞颂你",
+          "audioStart": 87.6,
+          "audioEnd": 90.46,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 90.1,
+          "sourceText": "熟悉的罪恶性格",
+          "audioStart": 90.46,
+          "audioEnd": 93.24,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 111.01,
+          "sourceText": "假意它动了声色",
+          "audioStart": 110.66,
+          "audioEnd": 112.5,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 114.27,
+          "sourceText": "无辜者掩饰什么",
+          "audioStart": 114.36,
+          "audioEnd": 116.36,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 125.71,
+          "sourceText": "他情绪渐渐失控",
+          "audioStart": 126.12,
+          "audioEnd": 127.72,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 148.5,
+          "sourceText": "我清醒时刻平息着",
+          "audioStart": 148.56,
+          "audioEnd": 151.42,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

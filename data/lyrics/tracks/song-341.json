@@ -169,7 +169,7 @@
     "timedLineCount": 32
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-341-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -189,6 +189,130 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-341",
+      "rowKey": "ぼくのかみさま",
+      "audioSha256": "39b87b3fa021d5a99ad3a5da7a38758d53f2cb48b3d082be8e15b63696f4b542",
+      "sourceId": 2652699636,
+      "sourceSha256": "5720923d70d5949d807b054beee120471d7e3153bbef09dd115684adfd2df5c4",
+      "durationSeconds": 167.210667,
+      "humanVerified": false,
+      "evidenceSha256": "01f480dac1a3c6a8c125aee5dba9d5fdeb7753508254128c1c1c664309a7359a",
+      "sections": [
+        {
+          "sourceIndices": [
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            34
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 23,
+          "sourceTime": 95.482,
+          "sourceText": "行かなくちゃ、僕のかみさま",
+          "audioStart": 92.88,
+          "audioEnd": 95.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 98.997,
+          "sourceText": "かみさまが大好きでした",
+          "audioStart": 96.79730411115887,
+          "audioEnd": 96.84730411115886,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 102.463,
+          "sourceText": "ぼくはもっと話がしたい、だから",
+          "audioStart": 100.66,
+          "audioEnd": 104.44,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 122.958,
+          "sourceText": "さよならだ、僕のかみさま",
+          "audioStart": 120.30000000000001,
+          "audioEnd": 123.24,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 126.465,
+          "sourceText": "かみさまが大好きでした",
+          "audioStart": 125.5,
+          "audioEnd": 127.39999999999999,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 129.786,
+          "sourceText": "貴方にはもっと見せたかったけど",
+          "audioStart": 128.2954828109201,
+          "audioEnd": 128.34548281092012,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 134.377,
+          "sourceText": "仕方がないね",
+          "audioStart": 132.16,
+          "audioEnd": 133.88,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 136.5,
+          "sourceText": "行かなくちゃ、僕のかみさま",
+          "audioStart": 134.94,
+          "audioEnd": 136.96,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 140.175,
+          "sourceText": "わかってる、帰りは一人",
+          "audioStart": 137.92,
+          "audioEnd": 141.4,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 148.684,
+          "sourceText": "僕はまた会いにいく",
+          "audioStart": 146.18,
+          "audioEnd": 150.46,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

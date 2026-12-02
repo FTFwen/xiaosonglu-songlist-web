@@ -135,9 +135,394 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 215.381,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-67",
+      "rowKey": "蝴蝶",
+      "audioSha256": "3887e0dd9f004d9ba1083676046c5c1c1ec9b991bb5cf1ebce66a26ee0e92862",
+      "sourceId": 2750754678,
+      "sourceSha256": "b5bf9d4b2ab844b9da47850e112d08a8e55763adb9176fabda10153cf0c23414",
+      "durationSeconds": 215.381333,
+      "humanVerified": false,
+      "evidenceSha256": "226ba7aff8217eff5e16ec7db998010b92483f89c5297f250f04628de02383aa",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 14.31,
+          "sourceText": "你说你来到这世界的那天",
+          "audioStart": 11.56,
+          "audioEnd": 14.8,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 17.19,
+          "sourceText": "它说欢迎光临人生游乐园",
+          "audioStart": 15.16,
+          "audioEnd": 18,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 20.1,
+          "sourceText": "啊",
+          "audioStart": 18.021843971631206,
+          "audioEnd": 18.071843971631207,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 25.65,
+          "sourceText": "小时候的自己许很多心愿",
+          "audioStart": 23.48,
+          "audioEnd": 26.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 28.62,
+          "sourceText": "田野是那么远鲜花也烂漫",
+          "audioStart": 26.74,
+          "audioEnd": 28.44,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 36.78,
+          "sourceText": "后来你发现世界它是场考验",
+          "audioStart": 34.41,
+          "audioEnd": 36.8,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 40.2,
+          "sourceText": "被看见需要入场券",
+          "audioStart": 37.74,
+          "audioEnd": 39.64,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 42.96,
+          "sourceText": "你打算用什么去交换",
+          "audioStart": 40.6,
+          "audioEnd": 45.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.3,
+          "sourceText": "要多么好看还要有多么勇敢",
+          "audioStart": 45.12,
+          "audioEnd": 49.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 51.66,
+          "sourceText": "你躲在小小的屋檐",
+          "audioStart": 49.16,
+          "audioEnd": 51.76,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 54.36,
+          "sourceText": "等一个放晴的某一天",
+          "audioStart": 51.98,
+          "audioEnd": 56.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 59.31,
+          "sourceText": "走吧就算我们无法让大雨停下",
+          "audioStart": 56.86,
+          "audioEnd": 62.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 64.71,
+          "sourceText": "还有我陪你在雨里放肆奔跑啊",
+          "audioStart": 62.32,
+          "audioEnd": 67.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 70.86,
+          "sourceText": "地球上天空下我们做一对傻瓜",
+          "audioStart": 68.42,
+          "audioEnd": 74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 76.5,
+          "sourceText": "你我生来时就注定天真而伟大",
+          "audioStart": 74,
+          "audioEnd": 79.38,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 82.2,
+          "sourceText": "还有一束日光正在为你送达",
+          "audioStart": 79.38,
+          "audioEnd": 84.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 109.65,
+          "sourceText": "那一只蝴蝶拼了命破茧",
+          "audioStart": 106.88,
+          "audioEnd": 110.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 112.89,
+          "sourceText": "却没有漂亮的鳞片",
+          "audioStart": 110.52,
+          "audioEnd": 112.96,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 115.8,
+          "sourceText": "它依然飞过了田野",
+          "audioStart": 113.48,
+          "audioEnd": 115.8,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 121.17,
+          "sourceText": "多少次折断碎成了多少片",
+          "audioStart": 118.76,
+          "audioEnd": 121.98,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 124.32,
+          "sourceText": "总有人爱你不圆满",
+          "audioStart": 121.98,
+          "audioEnd": 124.3,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 127.23,
+          "sourceText": "我看见你有多少灿烂",
+          "audioStart": 124.88,
+          "audioEnd": 129.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 132.21,
+          "sourceText": "走吧就算我们无法让大雨停下",
+          "audioStart": 130.4,
+          "audioEnd": 135.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 137.58,
+          "sourceText": "还有我陪你在雨里放肆奔跑啊",
+          "audioStart": 135.18,
+          "audioEnd": 140.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 143.7,
+          "sourceText": "地球上天空下我们做一对傻瓜",
+          "audioStart": 141.3,
+          "audioEnd": 146.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 149.4,
+          "sourceText": "你我生来时就注定天真而伟大",
+          "audioStart": 147.6,
+          "audioEnd": 152.48,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 155.01,
+          "sourceText": "你啊就算永远无法被世界回答",
+          "audioStart": 154.34,
+          "audioEnd": 158.1,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 160.38,
+          "sourceText": "没关系还有名为自己的魔法",
+          "audioStart": 158.1,
+          "audioEnd": 163.1,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 167.31,
+          "sourceText": "你啊就算下一秒全世界都崩塌",
+          "audioStart": 164.92000000000002,
+          "audioEnd": 170.18,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 172.62,
+          "sourceText": "还有我在你身边说我爱你啊",
+          "audioStart": 170.18,
+          "audioEnd": 174.28,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 178.71,
+          "sourceText": "做尘埃做晚霞我们总会再见的吧",
+          "audioStart": 178.14,
+          "audioEnd": 181.98,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 184.38,
+          "sourceText": "下次见面时我们会手捧鲜花",
+          "audioStart": 181.98,
+          "audioEnd": 186.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 192.87,
+          "sourceText": "你说你来到这世界的那天",
+          "audioStart": 191.38,
+          "audioEnd": 193.44,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 195.72,
+          "sourceText": "神给了每个人快乐入场券",
+          "audioStart": 193.82,
+          "audioEnd": 196.82,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 204.33,
+          "sourceText": "它想让你吹吹风去看看蓝天",
+          "audioStart": 202.32,
+          "audioEnd": 204.88,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 207.18,
+          "sourceText": "也温柔地接住破碎的雨点",
+          "audioStart": 204.88,
+          "audioEnd": 207.74,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "蝴蝶",
   "edition": "",

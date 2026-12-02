@@ -160,7 +160,7 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-338-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -170,8 +170,8 @@
       "text": "当重逢你清澈眼睛"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
-      "endSeconds": 30.0,
+      "audioSeconds": 30,
+      "endSeconds": 30,
       "similarity": 0.2222222222222222,
       "recognizedText": "你",
       "meanProbability": 0.025,
@@ -180,6 +180,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-338",
+      "rowKey": "光与影的对白",
+      "audioSha256": "e478a10095ab9c79ca9430143d05c4fcc8d99fefe70103b86d4c9c3dce605184",
+      "sourceId": 1963053471,
+      "sourceSha256": "50f1544d798a2f5adb83ffd54f52bec66511c2cb2a9e94218adca8d4dba779c0",
+      "durationSeconds": 245.312,
+      "humanVerified": false,
+      "evidenceSha256": "b19bfc61077eac1192bf42d3d4bb3c90cfd8ca5680a057d460f20e2a8f1b6a39",
+      "sections": [
+        {
+          "sourceIndices": [
+            41,
+            42,
+            43,
+            44,
+            46
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 41,
+          "sourceTime": 171.05,
+          "sourceText": "妄想着永不分离的梦",
+          "audioStart": 170.74,
+          "audioEnd": 175.76,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 178.05,
+          "sourceText": "幸福从非泡影",
+          "audioStart": 176.92000000000002,
+          "audioEnd": 178.8,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 180.43,
+          "sourceText": "以笑容证明",
+          "audioStart": 179.66,
+          "audioEnd": 182.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 183.5,
+          "sourceText": "交汇的光与影",
+          "audioStart": 182.82,
+          "audioEnd": 185.22,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 189.51,
+          "sourceText": "为了你唱下去",
+          "audioStart": 188.46,
+          "audioEnd": 190.62,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

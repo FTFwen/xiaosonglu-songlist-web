@@ -136,7 +136,7 @@
     "timedLineCount": 56
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-38-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -148,7 +148,7 @@
     "anchorCandidate": {
       "audioSeconds": 26.32,
       "endSeconds": 26.48,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.01,
       "tokenPrefixOnly": false
@@ -156,7 +156,231 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-38",
+      "rowKey": "苍蝇",
+      "audioSha256": "86bf4d083c4e2908abf2f79b1fa1d4bca2bd30bfddc0e16eef60ce77bc01af6a",
+      "sourceId": 3392513819,
+      "sourceSha256": "6236d619b056f8989100a6aa789248865a4273d5cbcf0c409ef7202c7d51ae58",
+      "durationSeconds": 208.832333,
+      "humanVerified": false,
+      "evidenceSha256": "172c5067bfb9740bc1a094dfe6dde0e5cf31d308e8f16abde399aa2182e1030c",
+      "sections": [
+        {
+          "sourceIndices": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            46,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 33,
+          "sourceTime": 115.83,
+          "sourceText": "灵魂到天堂或地狱",
+          "audioStart": 117.2,
+          "audioEnd": 120.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 118.68,
+          "sourceText": "但我哪儿也不去",
+          "audioStart": 120.02,
+          "audioEnd": 122.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 120.84,
+          "sourceText": "我留在这里唱唱歌",
+          "audioStart": 122.14,
+          "audioEnd": 125.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 123.75,
+          "sourceText": "我是轮回 翻飞我的翻飞",
+          "audioStart": 125.08,
+          "audioEnd": 127.08,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 126.27,
+          "sourceText": "偷窥所有长夜 的喜悲",
+          "audioStart": 127.63520958083832,
+          "audioEnd": 127.68520958083832,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 128.76,
+          "sourceText": "你是人类 以为你的以为",
+          "audioStart": 130.16,
+          "audioEnd": 132.12,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 131.31,
+          "sourceText": "你猜你的上帝 更爱谁",
+          "audioStart": 132.6848520710059,
+          "audioEnd": 132.73485207100592,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 133.83,
+          "sourceText": "我是苍蝇 是黑色的标点",
+          "audioStart": 135.18,
+          "audioEnd": 137.8,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 136.35,
+          "sourceText": "整理这世界的前后的章节",
+          "audioStart": 137.8,
+          "audioEnd": 140.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 138.9,
+          "sourceText": "啦啦啦啦啦在王冠的下面",
+          "audioStart": 140.32,
+          "audioEnd": 142.78,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 141.39,
+          "sourceText": "看英雄熄灭",
+          "audioStart": 142.78,
+          "audioEnd": 145.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 168.12,
+          "sourceText": "是翻飞的 黑色的世界的 标点",
+          "audioStart": 169.52,
+          "audioEnd": 172.76,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 171.36,
+          "sourceText": "你是自称人类的谁",
+          "audioStart": 172.76,
+          "audioEnd": 175.4,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 176.76,
+          "sourceText": "搓搓我的前爪 自己拿",
+          "audioStart": 178.6,
+          "audioEnd": 180.64,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 179.25,
+          "sourceText": "我是命运 落在你的下巴",
+          "audioStart": 180.64,
+          "audioEnd": 183.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 181.8,
+          "sourceText": "给你一个嘴巴 自己打",
+          "audioStart": 183.22,
+          "audioEnd": 185.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 184.35,
+          "sourceText": "我是苍蝇 是卑劣的优雅",
+          "audioStart": 185.7902380952381,
+          "audioEnd": 185.8402380952381,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 186.84,
+          "sourceText": "收集这世界的背后的残渣",
+          "audioStart": 188.3,
+          "audioEnd": 190.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 189.45,
+          "sourceText": "啦啦啦啦啦以肮脏的名义",
+          "audioStart": 190.82,
+          "audioEnd": 193.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 191.91,
+          "sourceText": "把世界净化",
+          "audioStart": 193.38,
+          "audioEnd": 196.32,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "苍蝇",
   "edition": "",

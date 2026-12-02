@@ -158,7 +158,7 @@
     "timedLineCount": 24
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-336-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -168,7 +168,7 @@
       "text": "我是天生反骨的鸵鸟"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 3.76,
       "similarity": 0.6666666666666666,
       "recognizedText": "我是天生翻顾的脱鸟",
@@ -178,6 +178,220 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-336",
+      "rowKey": "天生反骨的鸵鸟",
+      "audioSha256": "6ec1950b17bee04f606ae2738ee7bddf09675919f2d04f240aef5995f94bdd0f",
+      "sourceId": 2010607045,
+      "sourceSha256": "7fe4aa1ae07791dbe2e8382dce41d1538c2e8e9384783307095906dca8e30316",
+      "durationSeconds": 182.037333,
+      "humanVerified": false,
+      "evidenceSha256": "861bbdd74e2c4f0eddf5166a7dd2f1ec242d97152f3a4b7c736de7e03eec34e5",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.17,
+          "sourceText": "我是天生反骨的鸵鸟",
+          "audioStart": 0,
+          "audioEnd": 3.96,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 3.154,
+          "sourceText": "不是束手待宰的羊羔",
+          "audioStart": 3.96,
+          "audioEnd": 7.32,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 6.51,
+          "sourceText": "冷枪暗刀",
+          "audioStart": 7.344080669384253,
+          "audioEnd": 7.394080669384253,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 7.8149999999999995,
+          "sourceText": "请放马过来赐教",
+          "audioStart": 8.66,
+          "audioEnd": 10.46,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 13.596,
+          "sourceText": "我是天生反骨的鸵鸟",
+          "audioStart": 14.2,
+          "audioEnd": 17.22,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 16.576999999999998,
+          "sourceText": "把小小宇宙充满燃料",
+          "audioStart": 17.22,
+          "audioEnd": 20.58,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 20.088,
+          "sourceText": "跟上我的速度",
+          "audioStart": 20.58,
+          "audioEnd": 22.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 21.792,
+          "sourceText": "烦恼全甩掉",
+          "audioStart": 22.3,
+          "audioEnd": 23.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 23.198,
+          "sourceText": "别给我高帽",
+          "audioStart": 23.74,
+          "audioEnd": 24.84,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 24.66,
+          "sourceText": "所有的梦想都在熊熊燃烧",
+          "audioStart": 25.1,
+          "audioEnd": 28.54,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 30.954,
+          "sourceText": "命运，发出召唤的信号",
+          "audioStart": 31.319999999999993,
+          "audioEnd": 34.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 34.089,
+          "sourceText": "拼命，去挣脱寂寞的铐",
+          "audioStart": 34.68,
+          "audioEnd": 37.4,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 37.187,
+          "sourceText": "我没有名号",
+          "audioStart": 38.06,
+          "audioEnd": 39.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 38.855,
+          "sourceText": "别称我为菜鸟",
+          "audioStart": 39.54,
+          "audioEnd": 40.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 44.008,
+          "sourceText": "蓝天，飞沙走石在呼啸",
+          "audioStart": 45.28,
+          "audioEnd": 47.9,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 47.475,
+          "sourceText": "怎么玩，不需要谁来赐教",
+          "audioStart": 47.9,
+          "audioEnd": 51.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 50.416,
+          "sourceText": "烦恼全甩掉",
+          "audioStart": 51.25069154228855,
+          "audioEnd": 51.30069154228855,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 51.495,
+          "sourceText": "每一刻都闪耀",
+          "audioStart": 52.48,
+          "audioEnd": 54.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 53.412,
+          "sourceText": "极限的奔跑",
+          "audioStart": 54.24,
+          "audioEnd": 55.52,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

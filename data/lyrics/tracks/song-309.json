@@ -158,7 +158,7 @@
     "timedLineCount": 47
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-309-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -168,9 +168,9 @@
       "text": "和声编写 : 鱼椒盐"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.08,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.334,
       "tokenPrefixOnly": false
@@ -178,6 +178,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-309",
+      "rowKey": "路过人间",
+      "audioSha256": "b25cffe0616ed3475a301a7ebd993f55363a0e4fd9e7fe9fa302d6337666fd76",
+      "sourceId": 1888915574,
+      "sourceSha256": "2ab45e9bc6fcfde274b77191ea62a89b7deb1c554c4da235893c4a9b31d3d56a",
+      "durationSeconds": 249.493333,
+      "humanVerified": false,
+      "evidenceSha256": "36a3c0051840f7b0e6a8aee962210fe20af819be07c80a54bc5acafbf2c9e304",
+      "sections": [
+        {
+          "sourceIndices": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 41,
+          "sourceTime": 213.9,
+          "sourceText": "人对爱和永远 应该有幻觉",
+          "audioStart": 184.14,
+          "audioEnd": 188.78,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 218.28,
+          "sourceText": "路过人间 也才几十年",
+          "audioStart": 188.78,
+          "audioEnd": 192.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 221.97,
+          "sourceText": "却为了爱 勇于蹉跎岁月",
+          "audioStart": 192.52,
+          "audioEnd": 199.6,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 229.35,
+          "sourceText": "相遇离别 贪嗔爱痴怨",
+          "audioStart": 199.85333333333335,
+          "audioEnd": 199.90333333333336,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 233.04,
+          "sourceText": "路过人间 就忙着这些",
+          "audioStart": 203.52,
+          "audioEnd": 207.1,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 236.64,
+          "sourceText": "谁有意见 莫非是心里面",
+          "audioStart": 208.28,
+          "audioEnd": 210.98,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

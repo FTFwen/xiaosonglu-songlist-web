@@ -159,11 +159,11 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-74-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 263.337,
+    "audioDurationSeconds": 263.338,
     "sourceFirstLine": {
       "t": 16.285,
       "text": "可愛くね▽とびきりの愛よ届け!"
@@ -179,6 +179,234 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-74",
+      "rowKey": "私、アイドル宣言",
+      "audioSha256": "fe01759312a44de180e25ca59d2b721e23fb08a46c8b5e857c1fe1cb8862a086",
+      "sourceId": 541511317,
+      "sourceSha256": "40a63e0376d8ff973ede1c15b1d784d06eebf5d13034ba854e198e76b4c1e842",
+      "durationSeconds": 263.337596,
+      "humanVerified": false,
+      "evidenceSha256": "29e831fb0acbf9e29188945f49151fedd1de34df70cbdcc480284d29e892cf6e",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            8,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            30,
+            32,
+            33,
+            34,
+            41,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 16.285,
+          "sourceText": "可愛くね▽とびきりの愛よ届け!",
+          "audioStart": 16.619999999999997,
+          "audioEnd": 20.02,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.845,
+          "sourceText": "宜しければ名前だけでも覚えてって下さいm(_ _)m(ハイ!)",
+          "audioStart": 20.48,
+          "audioEnd": 25.88,
+          "similarity": 0.7804878048780488,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 58.612,
+          "sourceText": "本気出さなきゃ響かないんだ",
+          "audioStart": 57.44,
+          "audioEnd": 63.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 63.829,
+          "sourceText": "ファンの心を掴みたいんだ",
+          "audioStart": 63.2,
+          "audioEnd": 68.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 74.987,
+          "sourceText": "可愛くね▽とびきりの愛よ届け!",
+          "audioStart": 74.64,
+          "audioEnd": 78.82,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 79.462,
+          "sourceText": "宜しければ名前だけでも覚えてって下さいm(_ _)m(ハイ!)",
+          "audioStart": 79.22,
+          "audioEnd": 84.64,
+          "similarity": 0.6829268292682927,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 85.658,
+          "sourceText": "あざとくね▽とびきりのスマイルで!",
+          "audioStart": 84.64,
+          "audioEnd": 89.44,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 90.095,
+          "sourceText": "宜しければ\"推し\"にしちゃってくれませんか?|д゜)",
+          "audioStart": 89.86,
+          "audioEnd": 94.12,
+          "similarity": 0.8648648648648649,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 95.229,
+          "sourceText": "なんてねっ!笑",
+          "audioStart": 94.56715083798883,
+          "audioEnd": 94.61715083798883,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 96.181,
+          "sourceText": "ちょっぴりマジなの期待していいですか?(ハイ!)",
+          "audioStart": 95.44,
+          "audioEnd": 100.86,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 111.75,
+          "sourceText": "人生変えるそんな一日",
+          "audioStart": 110.32,
+          "audioEnd": 116.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 117.136,
+          "sourceText": "憧れ夢見たステージ",
+          "audioStart": 116.36,
+          "audioEnd": 121.42,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 122.23,
+          "sourceText": "オシャレ?流行り?追いつけなくて",
+          "audioStart": 121.42,
+          "audioEnd": 127.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 169.768,
+          "sourceText": "なんてねっ!笑",
+          "audioStart": 168.78,
+          "audioEnd": 170.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 176.62,
+          "sourceText": "今もステージは胸がギュッと熱くなる",
+          "audioStart": 175.48,
+          "audioEnd": 185.54,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 186.464,
+          "sourceText": "揺れる景色焼き付けて歌う声に愛を込める",
+          "audioStart": 185.54,
+          "audioEnd": 195.14,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 207.607,
+          "sourceText": "響く歓声気持ち高鳴る",
+          "audioStart": 206.68000000000004,
+          "audioEnd": 212.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 239.363,
+          "sourceText": "宜しければ\"推し\"にしちゃってくれませんか?|д゜)",
+          "audioStart": 239.22,
+          "audioEnd": 243.46,
+          "similarity": 0.7027027027027027,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 244.48,
+          "sourceText": "なんてねっ!笑",
+          "audioStart": 243.46,
+          "audioEnd": 244.92,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 245.576,
+          "sourceText": "ちょっぴりマジなの期待していいですか?(ハイ!)",
+          "audioStart": 244.92,
+          "audioEnd": 250.52,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

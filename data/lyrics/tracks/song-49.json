@@ -158,11 +158,11 @@
     "timedLineCount": 62
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-49-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 311.449,
+    "audioDurationSeconds": 311.45,
     "sourceFirstLine": {
       "t": 3.4,
       "text": "光の矢 胸を射す"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 4.06,
       "endSeconds": 5.46,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "お",
       "meanProbability": 0.001,
       "tokenPrefixOnly": false
@@ -178,6 +178,294 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-49",
+      "rowKey": "世界は恋に落ちている",
+      "audioSha256": "5969631361c206e3cb3809900b0d9c4259516e5eb5f6e40a0c1d2bb9a5b7b8c7",
+      "sourceId": 28891491,
+      "sourceSha256": "0e5668135f6e89c6774adf7dae7f1c010e33f34fc4bf01f7572a44dda66582cf",
+      "durationSeconds": 311.449864,
+      "humanVerified": false,
+      "evidenceSha256": "45857c38f073da5ac9e4a8d5624cbc4c371a48781dc4e07d2e2ac5c99cf9e3b6",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            10,
+            17,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 0.36,
+          "sourceText": "世界は恋に落ちている",
+          "audioStart": 4.48,
+          "audioEnd": 6.78,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 3.4,
+          "sourceText": "光の矢 胸を射す",
+          "audioStart": 6.78,
+          "audioEnd": 10.42,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 7.21,
+          "sourceText": "君をわかりたいんだよ",
+          "audioStart": 10.42,
+          "audioEnd": 13.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 10.46,
+          "sourceText": "「ねえ、教えて」",
+          "audioStart": 13.82,
+          "audioEnd": 18,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.53,
+          "sourceText": "すれ違う言葉にちょっとだけの後悔",
+          "audioStart": 33.58,
+          "audioEnd": 35.78,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 44.72,
+          "sourceText": "確かめたいんだ",
+          "audioStart": 47.4,
+          "audioEnd": 54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 76.97,
+          "sourceText": "「ねえ、聞かせて」",
+          "audioStart": 82.34,
+          "audioEnd": 84.18,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 88.63,
+          "sourceText": "忘れない忘れられない",
+          "audioStart": 91.5,
+          "audioEnd": 95,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 136.41,
+          "sourceText": "あの子にアドバイスまでしちゃって",
+          "audioStart": 139.54,
+          "audioEnd": 143.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 140.15,
+          "sourceText": "胸が痛いや…",
+          "audioStart": 143.38,
+          "audioEnd": 148.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 145.7,
+          "sourceText": "世界は恋に落ちている",
+          "audioStart": 148.52,
+          "audioEnd": 152.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 149.4,
+          "sourceText": "光の矢 胸を射す",
+          "audioStart": 152.66,
+          "audioEnd": 156.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 153.15,
+          "sourceText": "気付いたこの想いは",
+          "audioStart": 156.28,
+          "audioEnd": 159.68,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 156.59,
+          "sourceText": "「もう、遅いの」",
+          "audioStart": 159.68,
+          "audioEnd": 163.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 160.49,
+          "sourceText": "あの子の方がかわいいの",
+          "audioStart": 163.74,
+          "audioEnd": 167.34,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 164.22,
+          "sourceText": "知ってるよだけど",
+          "audioStart": 167.34,
+          "audioEnd": 169.74,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 167.95,
+          "sourceText": "「うまくいかないで」なんてね…",
+          "audioStart": 170.58,
+          "audioEnd": 174.56,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 171.65,
+          "sourceText": "逃げ出したくせに",
+          "audioStart": 175.34,
+          "audioEnd": 177.20000000000002,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 187.03,
+          "sourceText": "好きだから",
+          "audioStart": 189.34,
+          "audioEnd": 190.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 188.24,
+          "sourceText": "春に咲いた花が恋をした",
+          "audioStart": 191.34,
+          "audioEnd": 198.56,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 195.51,
+          "sourceText": "花は必死に上を向いて笑った",
+          "audioStart": 198.56,
+          "audioEnd": 205.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 202.93,
+          "sourceText": "青い夏の蕾も恋をした",
+          "audioStart": 205.84,
+          "audioEnd": 213.18,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 210.09,
+          "sourceText": "咲かない花と火薬の匂い",
+          "audioStart": 213.18,
+          "audioEnd": 219.86,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 236.13,
+          "sourceText": "大事なこと話せたら",
+          "audioStart": 239.04,
+          "audioEnd": 243.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 239.84,
+          "sourceText": "今日もリスタート",
+          "audioStart": 243.1,
+          "audioEnd": 248.48,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 247.33,
+          "sourceText": "鈍感な君だから",
+          "audioStart": 251.78,
+          "audioEnd": 253.64,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

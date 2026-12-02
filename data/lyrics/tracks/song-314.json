@@ -159,7 +159,7 @@
     "timedLineCount": 63
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-314-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -171,7 +171,7 @@
     "anchorCandidate": {
       "audioSeconds": 22.56,
       "endSeconds": 23.96,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.007,
       "tokenPrefixOnly": false
@@ -179,6 +179,150 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-314",
+      "rowKey": "如愿",
+      "audioSha256": "c1b0f023005338777b29cb0dc82ab3f1f91060ce0fcf38f0466e5d97c32bcdd1",
+      "sourceId": 1888381008,
+      "sourceSha256": "d8df74518d0e6fd582eb265710a120aa8c34d0bb9343e25293da2db74faf6bc5",
+      "durationSeconds": 296.84449,
+      "humanVerified": false,
+      "evidenceSha256": "90dd9262fea4e75cd6e593f66b99d837c271d2051dc28a0755a46b8519009853",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 31.52,
+          "sourceText": "你是 遥遥的路",
+          "audioStart": 30,
+          "audioEnd": 33.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 35.09,
+          "sourceText": "山野大雾里的灯",
+          "audioStart": 33.3,
+          "audioEnd": 38.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 39.59,
+          "sourceText": "我是孩童啊 走在你的眼眸",
+          "audioStart": 38.02,
+          "audioEnd": 44.24,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.11,
+          "sourceText": "你是 明月清风",
+          "audioStart": 44.24,
+          "audioEnd": 47.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.62,
+          "sourceText": "我是你照拂的梦",
+          "audioStart": 47.7,
+          "audioEnd": 52.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 54.48,
+          "sourceText": "见与不见都一生 与你相拥",
+          "audioStart": 52.68,
+          "audioEnd": 58.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 60.46,
+          "sourceText": "而我将 爱你所爱的人间",
+          "audioStart": 58.32,
+          "audioEnd": 62.68,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 64.38,
+          "sourceText": "愿你所愿的笑颜",
+          "audioStart": 62.68,
+          "audioEnd": 66.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 67.8,
+          "sourceText": "你的手我蹒跚在牵",
+          "audioStart": 66.15014662756597,
+          "audioEnd": 66.20014662756597,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 71.2,
+          "sourceText": "请带我去明天",
+          "audioStart": 69.6,
+          "audioEnd": 72.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 74.32,
+          "sourceText": "如果说 你曾苦过我的甜",
+          "audioStart": 72.94,
+          "audioEnd": 76.18,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 78.68,
+          "sourceText": "我愿活成你的愿",
+          "audioStart": 77.14,
+          "audioEnd": 80.9,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

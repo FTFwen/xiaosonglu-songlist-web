@@ -160,11 +160,11 @@
     "timedLineCount": 40
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-375-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 206.571,
+    "audioDurationSeconds": 206.57,
     "sourceFirstLine": {
       "t": 19.505,
       "text": "按下“发送”键前的两分钟"
@@ -188,12 +188,12 @@
         "candidate": {
           "audioSeconds": 95.744,
           "endSeconds": 96.744,
-          "similarity": 0.0,
+          "similarity": 0,
           "recognizedText": "應該",
           "meanProbability": 0.823,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": -6.0
+        "residualSeconds": -6
       },
       {
         "sourceLine": {
@@ -213,6 +213,330 @@
       }
     ],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-375",
+      "rowKey": "辞职信",
+      "audioSha256": "cb3ab9500c250b25d3de4701d36b89cf648d33628e16ed404825ab873ce82f1d",
+      "sourceId": 3378909144,
+      "sourceSha256": "5043f505b20061aab506431ea74235aefb2ad1343196c95569a378363319f1da",
+      "durationSeconds": 206.570333,
+      "humanVerified": false,
+      "evidenceSha256": "4688f5c1c7a7c619da33f48dd333e6c11054044a7fc1b39f9f402976c1b47979",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            21,
+            22,
+            25,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 19.505,
+          "sourceText": "按下“发送”键前的两分钟",
+          "audioStart": 19.02,
+          "audioEnd": 23.02,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 23.381,
+          "sourceText": "眼前的未来也并没有想通",
+          "audioStart": 23.02,
+          "audioEnd": 26.04,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 27.553,
+          "sourceText": "冷凝水在杯壁画出了迷宫",
+          "audioStart": 27.38,
+          "audioEnd": 31.38,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 36.888,
+          "sourceText": "饮料 第三杯 还是 这一种",
+          "audioStart": 36.88,
+          "audioEnd": 40.68,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 40.472,
+          "sourceText": "店长的笑话 诶依然很普通",
+          "audioStart": 41.28,
+          "audioEnd": 44.88,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 44.7,
+          "sourceText": "曾幻想 有天在这 老态龙钟",
+          "audioStart": 45.15232021709634,
+          "audioEnd": 45.202320217096336,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 49.316,
+          "sourceText": "一句“欢迎下次再来”眼眶却微红",
+          "audioStart": 49.38,
+          "audioEnd": 54.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 54.148,
+          "sourceText": "推开门 摆摆左手 转身右走",
+          "audioStart": 54.02,
+          "audioEnd": 58.32,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 58.201,
+          "sourceText": "别转头 撞进万万 人潮之后",
+          "audioStart": 58.64,
+          "audioEnd": 62.84,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 62.632,
+          "sourceText": "哦也许吧 人总有逃不掉的痛",
+          "audioStart": 63.346201709401704,
+          "audioEnd": 63.3962017094017,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 66.976,
+          "sourceText": "哦也许吧 下个街口 也没自由",
+          "audioStart": 67.96,
+          "audioEnd": 71.48,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 75.816,
+          "sourceText": "流不流 明天以后 不再逗留",
+          "audioStart": 76.32,
+          "audioEnd": 79.34,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 80.225,
+          "sourceText": "哦也许吧 有种荒谬 才是出口",
+          "audioStart": 81,
+          "audioEnd": 84.66,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 84.408,
+          "sourceText": "那天晚上做了个我",
+          "audioStart": 84.91773658536586,
+          "audioEnd": 84.96773658536586,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 87.4,
+          "sourceText": "从前不敢做的梦",
+          "audioStart": 87.72,
+          "audioEnd": 89.95,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 101.649,
+          "sourceText": "书签停在 “追寻内心声音” 那课",
+          "audioStart": 102.46,
+          "audioEnd": 105.74000000000001,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 106.013,
+          "sourceText": "也许是冥冥之中一种巧合",
+          "audioStart": 106.08,
+          "audioEnd": 109.88,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 119.105,
+          "sourceText": "颜色微艳的口红",
+          "audioStart": 119.66,
+          "audioEnd": 122.08,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 128.305,
+          "sourceText": "推开门 摆摆左手 转身右走",
+          "audioStart": 127.85999999999999,
+          "audioEnd": 132.58,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 132.488,
+          "sourceText": "别转头 撞进万万 人潮之后",
+          "audioStart": 132.58,
+          "audioEnd": 136.94,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 136.921,
+          "sourceText": "哦也许吧 人总有逃不掉的痛",
+          "audioStart": 136.94,
+          "audioEnd": 141.18,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 141.183,
+          "sourceText": "哦也许吧 下个街口 也没自由",
+          "audioStart": 141.18,
+          "audioEnd": 145.64,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 145.846,
+          "sourceText": "风不风 昨日种种 甩甩袖口",
+          "audioStart": 146.15515612397743,
+          "audioEnd": 146.20515612397745,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 149.862,
+          "sourceText": "流不流 明天以后 不再逗留",
+          "audioStart": 150.44,
+          "audioEnd": 154.42,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 154.311,
+          "sourceText": "哦也许吧 有种荒谬 才是出口",
+          "audioStart": 154.42,
+          "audioEnd": 158.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 158.566,
+          "sourceText": "那天晚上做了个我",
+          "audioStart": 158.88,
+          "audioEnd": 161.82,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 161.582,
+          "sourceText": "从前不敢做的梦",
+          "audioStart": 161.82,
+          "audioEnd": 164.02,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 167.694,
+          "sourceText": "随意放的歌刚好唱到了天真",
+          "audioStart": 169.2,
+          "audioEnd": 171.7,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 171.592,
+          "sourceText": "此刻是逃避还是新人生",
+          "audioStart": 171.7,
+          "audioEnd": 176,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 175.792,
+          "sourceText": "可惜我搭乘的飞机",
+          "audioStart": 176,
+          "audioEnd": 178.76,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -159,11 +159,11 @@
     "timedLineCount": 86
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-334-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 249.6,
+    "audioDurationSeconds": 249.599,
     "sourceFirstLine": {
       "t": 0.953,
       "text": "今天"
@@ -171,7 +171,7 @@
     "anchorCandidate": {
       "audioSeconds": 20.68,
       "endSeconds": 21.02,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.004,
       "tokenPrefixOnly": false
@@ -179,6 +179,234 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-334",
+      "rowKey": "TIAN TIAN",
+      "audioSha256": "d8d05a6e8f5bcd3419ae8e34326a2f890fe100691bf9bc1a3306932fdae5d15e",
+      "sourceId": 2707332868,
+      "sourceSha256": "ed6d038dd1fdd0cc5fbe1cdd96284b51ae7864e51cad01de58e88a09d925f828",
+      "durationSeconds": 249.599333,
+      "humanVerified": false,
+      "evidenceSha256": "b8bfe263fefb14ef81aba8f7ea94912f09bfe28035cbf91ad46482bccc1d82cb",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            11,
+            12,
+            13,
+            14,
+            18,
+            19,
+            20,
+            22,
+            26,
+            27
+          ]
+        },
+        {
+          "sourceIndices": [
+            49,
+            53,
+            54,
+            56,
+            58,
+            60,
+            63,
+            64,
+            66
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 5.105,
+          "sourceText": "不需要永远",
+          "audioStart": 7.28,
+          "audioEnd": 10.260000000000002,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 13.051,
+          "sourceText": "好心情无限",
+          "audioStart": 15.4,
+          "audioEnd": 18.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 17.183,
+          "sourceText": "Lala lalu lula",
+          "audioStart": 19.586659161272163,
+          "audioEnd": 19.636659161272163,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 21.714,
+          "sourceText": "Tututu…",
+          "audioStart": 24.177596397410635,
+          "audioEnd": 24.227596397410636,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 23.71,
+          "sourceText": "“喂，奶奶你好吗？”",
+          "audioStart": 26.2,
+          "audioEnd": 27.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 33.634,
+          "sourceText": "I used to think it's not worth it",
+          "audioStart": 36.17,
+          "audioEnd": 40.07,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 41.794,
+          "sourceText": "That I just have to endure it",
+          "audioStart": 43.879999999999995,
+          "audioEnd": 48.01,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 49.579,
+          "sourceText": "Watch me take my steps",
+          "audioStart": 51.46,
+          "audioEnd": 53.665,
+          "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 53.242,
+          "sourceText": "My journey may be short and sweet",
+          "audioStart": 53.98,
+          "audioEnd": 58.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 63.041,
+          "sourceText": "(No detours, no detours)",
+          "audioStart": 65,
+          "audioEnd": 67.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 65.417,
+          "sourceText": "Let us not forget",
+          "audioStart": 67.66,
+          "audioEnd": 70.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 117.062,
+          "sourceText": "不需要永远",
+          "audioStart": 119.32,
+          "audioEnd": 122.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 125.051,
+          "sourceText": "好心情无限",
+          "audioStart": 127.4,
+          "audioEnd": 130.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 129.723,
+          "sourceText": "I won't pretend that I don't care",
+          "audioStart": 130.86,
+          "audioEnd": 136.2,
+          "similarity": 0.9795918367346939,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 137.896,
+          "sourceText": "Take in the weight each moment bears",
+          "audioStart": 140.48,
+          "audioEnd": 144.18,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 145.849,
+          "sourceText": "Fresh air so crisp, water so clear",
+          "audioStart": 148.02,
+          "audioEnd": 152.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 153.783,
+          "sourceText": "Caterpillars dream; butterflies fear",
+          "audioStart": 156.02,
+          "audioEnd": 159.91,
+          "similarity": 0.6792452830188679,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 168.29,
+          "sourceText": "If we are always running, we can't behold the sceneries",
+          "audioStart": 170.94,
+          "audioEnd": 177.48,
+          "similarity": 0.7894736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 176.053,
+          "sourceText": "Hoping that through my finder",
+          "audioStart": 178.38,
+          "audioEnd": 182.42,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 184.156,
+          "sourceText": "The well inside my heart is overflowed with love",
+          "audioStart": 186.3,
+          "audioEnd": 191.72,
+          "similarity": 0.6756756756756757,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

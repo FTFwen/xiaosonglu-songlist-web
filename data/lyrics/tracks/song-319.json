@@ -162,11 +162,11 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-319-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 257.28,
+    "audioDurationSeconds": 257.279,
     "sourceFirstLine": {
       "t": 2.37,
       "text": "录音室：张新航工作室"
@@ -174,7 +174,7 @@
     "anchorCandidate": {
       "audioSeconds": 3.88,
       "endSeconds": 4.88,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "梁",
       "meanProbability": 0.491,
       "tokenPrefixOnly": false
@@ -182,6 +182,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-319",
+      "rowKey": "泡沫",
+      "audioSha256": "7438246d350ad3f4ee79e39ffb82c9da2cdfb462cfa3da4ddfe6f6d525dd8d9d",
+      "sourceId": 2071698173,
+      "sourceSha256": "7ecf4923c858bcaadbaa64763b413b111826108a3aee46538a6ac99a063bac93",
+      "durationSeconds": 257.279333,
+      "humanVerified": false,
+      "evidenceSha256": "c53d5da707e6367e24aae328534c98e4543434ce5c8e60591e9d5e7cca942989",
+      "sections": [
+        {
+          "sourceIndices": [
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 33,
+          "sourceTime": 215.97,
+          "sourceText": "才如此难过",
+          "audioStart": 218.76,
+          "audioEnd": 225.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 223.77,
+          "sourceText": "在雨下的泡沫一触就破",
+          "audioStart": 226.78,
+          "audioEnd": 233.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 230.7,
+          "sourceText": "当初炽热的心早已沉没",
+          "audioStart": 233.66,
+          "audioEnd": 239.58,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 237.69,
+          "sourceText": "说什么你爱我如果骗我",
+          "audioStart": 240.66,
+          "audioEnd": 247.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 244.86,
+          "sourceText": "我宁愿你沉默",
+          "audioStart": 247.3,
+          "audioEnd": 252.16,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

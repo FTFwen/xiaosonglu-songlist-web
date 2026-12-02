@@ -160,11 +160,11 @@
     "timedLineCount": 93
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-90-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 229.204,
+    "audioDurationSeconds": 229.205,
     "sourceFirstLine": {
       "t": 3.8,
       "text": "曲绘：白鄔東"
@@ -172,7 +172,7 @@
     "anchorCandidate": {
       "audioSeconds": 3.74,
       "endSeconds": 4.22,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "七",
       "meanProbability": 0.464,
       "tokenPrefixOnly": false
@@ -180,6 +180,180 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-90",
+      "rowKey": "栖凰",
+      "audioSha256": "ab7e271727a53b3aed3b4772d34480a5c102863ad7d4a7782f365b1cd2d3fbf7",
+      "sourceId": 1319596898,
+      "sourceSha256": "f97cb3e0891951c26edd18c022235c8e3722260e6c3b92bab0890d259849199c",
+      "durationSeconds": 229.204626,
+      "humanVerified": false,
+      "evidenceSha256": "62b82c3259f9a3e279b5676a60865ccb8592a0a394a94e0305355ea50ae9107a",
+      "sections": [
+        {
+          "sourceIndices": [
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            48,
+            49,
+            53,
+            54
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 36,
+          "sourceTime": 76.54,
+          "sourceText": "不如两相忘",
+          "audioStart": 95.88,
+          "audioEnd": 98.36,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 79.07,
+          "sourceText": "非黄泉路上",
+          "audioStart": 98.84,
+          "audioEnd": 100.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 80.57,
+          "sourceText": "此生王不见王",
+          "audioStart": 100.23226519337017,
+          "audioEnd": 100.28226519337016,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 88.12,
+          "sourceText": "一夜长安冷雨",
+          "audioStart": 107.24,
+          "audioEnd": 109.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 89.59,
+          "sourceText": "几声马蹄彷徨",
+          "audioStart": 109.04,
+          "audioEnd": 110.48,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 91.17,
+          "sourceText": "烽火长燃撞破天光",
+          "audioStart": 110.68846666666667,
+          "audioEnd": 110.73846666666667,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 94.1,
+          "sourceText": "只拂一拂袖",
+          "audioStart": 113.74543333333332,
+          "audioEnd": 113.79543333333332,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 95.59,
+          "sourceText": "挥别了当年模样",
+          "audioStart": 115.3,
+          "audioEnd": 119.26,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 100.13,
+          "sourceText": "千里江山入眼",
+          "audioStart": 119.26,
+          "audioEnd": 120.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 101.59,
+          "sourceText": "谁不志在四方",
+          "audioStart": 120.9,
+          "audioEnd": 122.54,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 103.16,
+          "sourceText": "行到水穷不曾回望",
+          "audioStart": 122.84,
+          "audioEnd": 125.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 107.57,
+          "sourceText": "也能断情长",
+          "audioStart": 127.04,
+          "audioEnd": 128.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 109,
+          "sourceText": "前尘往事何必思量",
+          "audioStart": 128.44,
+          "audioEnd": 131.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 114.9,
+          "sourceText": "转眼又成几家沙场",
+          "audioStart": 134.36,
+          "audioEnd": 137.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 118.1,
+          "sourceText": "夜半听楼角",
+          "audioStart": 137.38,
+          "audioEnd": 138.88,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -134,7 +134,7 @@
     "timedLineCount": 47
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-298-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -154,7 +154,361 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-298",
+      "rowKey": "ドライフラワー",
+      "audioSha256": "3ab0401cdfa44af6f819ae0643badb3537b8bfbdddf178801864dad1cc5fb160",
+      "sourceId": 1485033549,
+      "sourceSha256": "741bc93da8fa7eec2484b14abc1d73c0efbec6a666807a58491fd264b76b71b2",
+      "durationSeconds": 316.736333,
+      "humanVerified": false,
+      "evidenceSha256": "07ce148b710ad9fe79b2681e935447e7905700f041b3df534dae7a84b2e37eab",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 26.39,
+          "sourceText": "ずっと話そうと思ってた",
+          "audioStart": 58.24,
+          "audioEnd": 61.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 29.62,
+          "sourceText": "きっと私たち合わないね",
+          "audioStart": 61.64,
+          "audioEnd": 64.76,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 32.72,
+          "sourceText": "二人きりしかいない部屋でさ",
+          "audioStart": 64.76,
+          "audioEnd": 68.1,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 35.83,
+          "sourceText": "貴方ばかり話していたよね",
+          "audioStart": 68.62,
+          "audioEnd": 71.12,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 39.17,
+          "sourceText": "もしいつか何処かで会えたら",
+          "audioStart": 71.12,
+          "audioEnd": 77.56,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 45.27,
+          "sourceText": "今日の事を笑ってくれるかな",
+          "audioStart": 77.56,
+          "audioEnd": 83.31,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 51.72,
+          "sourceText": "理由もちゃんと話せないけれど",
+          "audioStart": 83.8,
+          "audioEnd": 90.58,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.75,
+          "sourceText": "声も顔も不器用なとこも",
+          "audioStart": 96.9,
+          "audioEnd": 103.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 71.27,
+          "sourceText": "全部全部　嫌いじゃないの",
+          "audioStart": 103.6,
+          "audioEnd": 110.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 81.84,
+          "sourceText": "君との日々もきっときっときっときっと",
+          "audioStart": 113.8,
+          "audioEnd": 121.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 108.47,
+          "sourceText": "多分、君じゃなくてよかった",
+          "audioStart": 140.14000000000001,
+          "audioEnd": 143.34,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 111.42,
+          "sourceText": "もう泣かされることもないし",
+          "audioStart": 143.34,
+          "audioEnd": 146.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 114.51,
+          "sourceText": "「私ばかり」なんて言葉も",
+          "audioStart": 146.72,
+          "audioEnd": 149.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 117.5,
+          "sourceText": "なくなった",
+          "audioStart": 149.74,
+          "audioEnd": 151.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 120.65,
+          "sourceText": "あんなに悲しい別れでも",
+          "audioStart": 152.8393569131833,
+          "audioEnd": 152.88935691318332,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 123.72,
+          "sourceText": "時間がたてば忘れてく",
+          "audioStart": 155.86,
+          "audioEnd": 158.88,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 126.83,
+          "sourceText": "新しい人と並ぶ君は",
+          "audioStart": 158.95684989429176,
+          "audioEnd": 159.00684989429178,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 129.96,
+          "sourceText": "ちゃんとうまくやれているのかな",
+          "audioStart": 162.07361522198732,
+          "audioEnd": 162.12361522198734,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 133.18,
+          "sourceText": "もう顔も見たくないからさ",
+          "audioStart": 165.28,
+          "audioEnd": 171.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 139.39,
+          "sourceText": "変に連絡してこないでほしい",
+          "audioStart": 171.5,
+          "audioEnd": 177.86,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 158.94,
+          "sourceText": "声も顔も不器用なとこも",
+          "audioStart": 190.98,
+          "audioEnd": 197.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 165.27,
+          "sourceText": "多分今も　嫌いじゃないの",
+          "audioStart": 197.62,
+          "audioEnd": 204.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 171.82,
+          "sourceText": "ドライフラワーみたく",
+          "audioStart": 204.06,
+          "audioEnd": 207.52,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 175.98,
+          "sourceText": "時間が経てば",
+          "audioStart": 207.84,
+          "audioEnd": 209.72,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 178.33,
+          "sourceText": "きっときっときっときっと色褪せる",
+          "audioStart": 210.5,
+          "audioEnd": 221.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 202.05,
+          "sourceText": "きっと私もどうかしてる",
+          "audioStart": 234.16,
+          "audioEnd": 237.23,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 205.23,
+          "sourceText": "暗闇に色彩が浮かぶ",
+          "audioStart": 237.88,
+          "audioEnd": 241.48,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 218.2,
+          "sourceText": "好きという気持ち",
+          "audioStart": 250.5,
+          "audioEnd": 252.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 223.61,
+          "sourceText": "声も顔も不器用なとこも",
+          "audioStart": 254.42,
+          "audioEnd": 262.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 230.05,
+          "sourceText": "全部全部　大嫌いだよ",
+          "audioStart": 262.48,
+          "audioEnd": 268.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 236.56,
+          "sourceText": "まだ枯れない花を",
+          "audioStart": 268.9,
+          "audioEnd": 272.94,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 240.72,
+          "sourceText": "君に添えてさ",
+          "audioStart": 272.9781845688351,
+          "audioEnd": 273.0281845688351,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 243.17,
+          "sourceText": "ずっとずっとずっとずっと",
+          "audioStart": 275.38,
+          "audioEnd": 280.34,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "ドライフラワー",
   "edition": "",

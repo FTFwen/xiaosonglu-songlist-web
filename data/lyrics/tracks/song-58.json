@@ -158,7 +158,7 @@
     "timedLineCount": 25
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-58-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,140 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-58",
+      "rowKey": "風になる",
+      "audioSha256": "91f460e56d8253374cfcb363d2e8bbd71867cf9803c88ec9b7557e6257109566",
+      "sourceId": 643034,
+      "sourceSha256": "6099d4dc5f33e6b2c3d62802ef57430658bd5c4cd9ce18bf9490ee5526e8a233",
+      "durationSeconds": 275.946485,
+      "humanVerified": false,
+      "evidenceSha256": "23e8795afb6c21fc23f8012a9258855afc00c3417dc90c66d4ce91e3249e0ce5",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10,
+            11,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 17.83,
+          "sourceText": "忘れていた目を閉（と）じて 取り戻（もど）せ恋（こい）のうた",
+          "audioStart": 17.84,
+          "audioEnd": 26.9,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 24.99,
+          "sourceText": "青空に隠（かく）れている 手を伸（の）ばしてもう一度",
+          "audioStart": 28.06,
+          "audioEnd": 35.2,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 32.26,
+          "sourceText": "忘れないですぐそばに 僕がいるいつの日も",
+          "audioStart": 35.2,
+          "audioEnd": 42.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 46.9,
+          "sourceText": "たった一つの心 悲（かな）しみに暮（く）れないで",
+          "audioStart": 49.66,
+          "audioEnd": 56.48,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 54.3,
+          "sourceText": "君のためいきなんて 春風（はるかぜ）に変（か）えてやる",
+          "audioStart": 56.48,
+          "audioEnd": 63.78,
+          "similarity": 0.7894736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 69.49,
+          "sourceText": "君と失（な）くした想い出乗せて行くよ",
+          "audioStart": 71.2,
+          "audioEnd": 78.1,
+          "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 76.43,
+          "sourceText": "ラララララ 口ずさむ くちびるを染（そ）めて行く",
+          "audioStart": 78.1,
+          "audioEnd": 85.34,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 84.26,
+          "sourceText": "君と見つけたしあわせ花のように",
+          "audioStart": 85.34,
+          "audioEnd": 92.9,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 107.68,
+          "sourceText": "忘れないよすぐそばに 君がいるいつの日も",
+          "audioStart": 108.24,
+          "audioEnd": 115.16,
+          "similarity": 0.7894736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 115.02,
+          "sourceText": "星空に輝（かがや）いてる 涙（なみだ）揺（ゆ）れる明日も",
+          "audioStart": 115.16,
+          "audioEnd": 122.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 122.34,
+          "sourceText": "たった一つの言葉 この胸に抱（だ）きしめて",
+          "audioStart": 122.56,
+          "audioEnd": 129.42,
+          "similarity": 0.9714285714285714,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

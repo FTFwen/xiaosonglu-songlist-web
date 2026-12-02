@@ -161,7 +161,7 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-46-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -173,7 +173,7 @@
     "anchorCandidate": {
       "audioSeconds": 22.3,
       "endSeconds": 23.26,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.302,
       "tokenPrefixOnly": false
@@ -181,6 +181,144 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-46",
+      "rowKey": "山遥路远",
+      "audioSha256": "d64a84733af021c1bca8481a72545627e55385541726e028e0d545b84b864ab6",
+      "sourceId": 2040826236,
+      "sourceSha256": "1b3c1e66dc150c94c3ca056028a928fa58351471c0540371bc544f821c03dbca",
+      "durationSeconds": 262.528,
+      "humanVerified": false,
+      "evidenceSha256": "782db637266f832f6364402bb153c1083fbbc4c9c84fecad530eea80e68bcbfc",
+      "sections": [
+        {
+          "sourceIndices": [
+            1,
+            6,
+            7,
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "sourceIndices": [
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 1,
+          "sourceTime": 23.133,
+          "sourceText": "我借你梦想的时间",
+          "audioStart": 22.86,
+          "audioEnd": 27.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 58.103,
+          "sourceText": "你走吧 趁着落日长天",
+          "audioStart": 57.77999999999999,
+          "audioEnd": 64.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 64.65,
+          "sourceText": "你走吧 此去山遥路远",
+          "audioStart": 64.26,
+          "audioEnd": 69.94,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 80.948,
+          "sourceText": "你走吧 趁着天色未暗",
+          "audioStart": 80.12,
+          "audioEnd": 86.36,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 86.982,
+          "sourceText": "你走吧 深知道阻且难",
+          "audioStart": 86.36,
+          "audioEnd": 91.98,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 92.479,
+          "sourceText": "我献上明月一盏 照满河山",
+          "audioStart": 93.6,
+          "audioEnd": 101.32,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 159.056,
+          "sourceText": "你走吧 明知道阻且难",
+          "audioStart": 158.28,
+          "audioEnd": 163.42,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 164.367,
+          "sourceText": "去看你向往的花田",
+          "audioStart": 163.94,
+          "audioEnd": 168.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 169.014,
+          "sourceText": "恰有佳人相伴",
+          "audioStart": 169.26,
+          "audioEnd": 174.12,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 197.117,
+          "sourceText": "你走吧 趁着落日长天",
+          "audioStart": 196.72,
+          "audioEnd": 202.6,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 203.193,
+          "sourceText": "你走吧 此去山遥路远",
+          "audioStart": 202.6,
+          "audioEnd": 208.42,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

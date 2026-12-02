@@ -158,7 +158,7 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-322-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,210 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-322",
+      "rowKey": "海底",
+      "audioSha256": "e06f0add1c10087ae7ec63d4f37477d4e5193c1fd66c911bc864e29dfb870773",
+      "sourceId": 1430583016,
+      "sourceSha256": "a0f82f528bb28b185f4c4f4443065a63ec344d6b716003adc9aaba1300f5e63d",
+      "durationSeconds": 256.341333,
+      "humanVerified": false,
+      "evidenceSha256": "c3e1f79ea568b342ea863321f3fe4f5430a0857d7446de5ee1834819da7410ef",
+      "sections": [
+        {
+          "sourceIndices": [
+            30,
+            31,
+            32,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 30,
+          "sourceTime": 170.149,
+          "sourceText": "灵魂没入寂静",
+          "audioStart": 171.68,
+          "audioEnd": 174.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 172.902,
+          "sourceText": "无人将你吵醒",
+          "audioStart": 175.3,
+          "audioEnd": 179.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 179.083,
+          "sourceText": "你喜欢海风咸咸的气息",
+          "audioStart": 180.22,
+          "audioEnd": 183.62,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 184.256,
+          "sourceText": "你说人们的骨灰应该撒进海里",
+          "audioStart": 185.92,
+          "audioEnd": 189.48,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 187.777,
+          "sourceText": "你问我死后会去哪里",
+          "audioStart": 189.48,
+          "audioEnd": 192.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 190.83,
+          "sourceText": "有没有人爱你",
+          "audioStart": 192.5,
+          "audioEnd": 194.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 193.08,
+          "sourceText": "世界已然将你抛弃",
+          "audioStart": 194.8,
+          "audioEnd": 198.68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 197.05,
+          "sourceText": "总爱对凉薄的人扯着笑脸",
+          "audioStart": 199.05565345080765,
+          "audioEnd": 199.10565345080767,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 201.252,
+          "sourceText": "岸上人们脸上都挂着无关",
+          "audioStart": 203.56,
+          "audioEnd": 207.52,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 205.746,
+          "sourceText": "人间毫无留恋",
+          "audioStart": 207.52,
+          "audioEnd": 210.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 208.514,
+          "sourceText": "一切散为烟",
+          "audioStart": 210.12,
+          "audioEnd": 215.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 214.241,
+          "sourceText": "来不及来不及",
+          "audioStart": 215.78,
+          "audioEnd": 220.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 223.078,
+          "sourceText": "来不及来不及",
+          "audioStart": 224.8,
+          "audioEnd": 229.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 227.684,
+          "sourceText": "你颤抖的手臂",
+          "audioStart": 229.08,
+          "audioEnd": 233.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 231.923,
+          "sourceText": "来不及来不及",
+          "audioStart": 233.7,
+          "audioEnd": 238.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 236.428,
+          "sourceText": "无人将你打捞起",
+          "audioStart": 239.26,
+          "audioEnd": 242.5,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 240.828,
+          "sourceText": "来不及来不及",
+          "audioStart": 242.5,
+          "audioEnd": 246.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 245.127,
+          "sourceText": "你明明讨厌窒息",
+          "audioStart": 246.98,
+          "audioEnd": 249.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

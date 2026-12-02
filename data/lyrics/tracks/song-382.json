@@ -159,7 +159,7 @@
     "timedLineCount": 48
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-382-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,6 +179,244 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-382",
+      "rowKey": "一片柳叶响山坳",
+      "audioSha256": "bce41ceac0bfab417e0e6323a2daaa325b18e067e8f80cbe6be844090d060490",
+      "sourceId": 1804555737,
+      "sourceSha256": "8d8c10f183b546772674ec76525a9ad1a41137268f649b23679368f45faff2d7",
+      "durationSeconds": 325.312333,
+      "humanVerified": false,
+      "evidenceSha256": "5aa8fb561b4e109895d6271f01a5977c246536d839a71745c056e6ddc069c7aa",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "sourceIndices": [
+            27,
+            28,
+            31,
+            34,
+            39,
+            40,
+            41,
+            42,
+            43,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 31.16,
+          "sourceText": "一枝柳叶戴耳上随风摇晃",
+          "audioStart": 31.52,
+          "audioEnd": 35.48,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 35.12,
+          "sourceText": "山中小儿问阿公和阿嬷",
+          "audioStart": 35.48,
+          "audioEnd": 38.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 37.98,
+          "sourceText": "那个粉面少女 她生在谁人家",
+          "audioStart": 38.7,
+          "audioEnd": 42.3,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 41.85,
+          "sourceText": "那是白鹭溪谷千百年的供养",
+          "audioStart": 42.60089820359282,
+          "audioEnd": 42.65089820359282,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 44.85,
+          "sourceText": "垂老的柳树生长出来的新芽",
+          "audioStart": 45.6248502994012,
+          "audioEnd": 45.6748502994012,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48,
+          "sourceText": "一天天长大 一天天地长大",
+          "audioStart": 48.8,
+          "audioEnd": 51.6,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 50.95,
+          "sourceText": "长成如此不施粉黛姣好的模样",
+          "audioStart": 51.6,
+          "audioEnd": 55.22,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 54.68,
+          "sourceText": "只要她刮风下雨时唱一曲晴天好",
+          "audioStart": 55.22,
+          "audioEnd": 58.64,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 138.61,
+          "sourceText": "最爱把大话宣告",
+          "audioStart": 223,
+          "audioEnd": 225.28,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 141.62,
+          "sourceText": "要知道山中神明宠爱她无可救药",
+          "audioStart": 225.28,
+          "audioEnd": 229.12,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 152.17,
+          "sourceText": "她会守在水边微笑",
+          "audioStart": 236.36,
+          "audioEnd": 238.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 164.5,
+          "sourceText": "柳叶摇 柳叶摇 柳叶儿垂树梢",
+          "audioStart": 248.32,
+          "audioEnd": 251.6,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 183.55,
+          "sourceText": "守护每一个愿望",
+          "audioStart": 267.26,
+          "audioEnd": 269.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 197.7,
+          "sourceText": "只要她刮风下雨时唱一曲晴天好",
+          "audioStart": 282.58,
+          "audioEnd": 285.26,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 201.59,
+          "sourceText": "羞得乌云都奔逃",
+          "audioStart": 285.52,
+          "audioEnd": 288.18,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 204.6,
+          "sourceText": "只要她眼泪婆娑着哼一曲甘露谣",
+          "audioStart": 288.7086350148368,
+          "audioEnd": 288.7586350148368,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 208.33,
+          "sourceText": "潺潺的泉水就来到",
+          "audioStart": 292.66,
+          "audioEnd": 294.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 215.15,
+          "sourceText": "她会守在水边微笑",
+          "audioStart": 299.8,
+          "audioEnd": 301.12,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 217.43,
+          "sourceText": "在山中轻拂面庞微笑",
+          "audioStart": 301.12,
+          "audioEnd": 304.78,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 221.17,
+          "sourceText": "在春风吹过的花丛中微笑",
+          "audioStart": 305.07750354609925,
+          "audioEnd": 305.12750354609926,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 224.48,
+          "sourceText": "在日落之后摘下柳叶儿微笑",
+          "audioStart": 308.58,
+          "audioEnd": 311.7,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

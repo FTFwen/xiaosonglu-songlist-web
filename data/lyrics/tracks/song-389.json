@@ -162,7 +162,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-389-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -174,7 +174,7 @@
     "anchorCandidate": {
       "audioSeconds": 2.06,
       "endSeconds": 3.42,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我觉得",
       "meanProbability": 0.872,
       "tokenPrefixOnly": false
@@ -182,6 +182,200 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-389",
+      "rowKey": "套马杆",
+      "audioSha256": "a331da4b8ed1e3b2353e8ef140b929107cfaac0c8dc0223f072edb2cd8eb9998",
+      "sourceId": 3349052584,
+      "sourceSha256": "9f3367c560ee4d31fc23b6e56edd219e947e317514867fa12e1e110a27515a71",
+      "durationSeconds": 146.474667,
+      "humanVerified": false,
+      "evidenceSha256": "6ca969f11a4d9dc7067a735c4ba8a9da103414e3ac8a43ee44dbfae8463e827f",
+      "sections": [
+        {
+          "sourceIndices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 19.92,
+          "sourceText": "绵延向远方",
+          "audioStart": 42.46,
+          "audioEnd": 45.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 22.41,
+          "sourceText": "给我一只雄鹰",
+          "audioStart": 45.22,
+          "audioEnd": 46.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 24.66,
+          "sourceText": "一个威武的汉子",
+          "audioStart": 47.9,
+          "audioEnd": 50.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 27.12,
+          "sourceText": "给我一个套马杆",
+          "audioStart": 50.68,
+          "audioEnd": 53.84,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 29.97,
+          "sourceText": "攥在他手上",
+          "audioStart": 54.24,
+          "audioEnd": 56.34,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 32.55,
+          "sourceText": "给我一片白云",
+          "audioStart": 56.34,
+          "audioEnd": 58.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 34.35,
+          "sourceText": "一朵洁白的想象",
+          "audioStart": 58.98,
+          "audioEnd": 60.82,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 37.44,
+          "sourceText": "给我一阵清风",
+          "audioStart": 62.36,
+          "audioEnd": 65.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 39.81,
+          "sourceText": "吹开百花香",
+          "audioStart": 65.32,
+          "audioEnd": 67.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 42.36,
+          "sourceText": "给我一次邂逅",
+          "audioStart": 67.76,
+          "audioEnd": 70.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 47.13,
+          "sourceText": "给我一个眼神",
+          "audioStart": 73.42,
+          "audioEnd": 76.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 57.45,
+          "sourceText": "飞驰的骏马像疾风一样",
+          "audioStart": 87.5,
+          "audioEnd": 90.94,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 62.37,
+          "sourceText": "一望无际的原野随你去流浪",
+          "audioStart": 90.94,
+          "audioEnd": 96.36,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 67.17,
+          "sourceText": "你的心海和大地一样宽广",
+          "audioStart": 96.36,
+          "audioEnd": 102.46,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 72.39,
+          "sourceText": "套马的汉子你在我心上",
+          "audioStart": 103.32,
+          "audioEnd": 108.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 77.4,
+          "sourceText": "我愿融化在你宽阔的胸膛",
+          "audioStart": 108.06,
+          "audioEnd": 113.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 87.21,
+          "sourceText": "所有的日子像你一样晴朗",
+          "audioStart": 119.26,
+          "audioEnd": 124.36,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

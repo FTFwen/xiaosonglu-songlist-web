@@ -158,7 +158,7 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-88-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,140 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-88",
+      "rowKey": "纸星瓶",
+      "audioSha256": "850febf8e7128c84e19dcd8b7ff11d3cf195ec91ec2e44e2d9256cf799ecf6c7",
+      "sourceId": 2091419020,
+      "sourceSha256": "30d6232ffec18ca304b6f32b5805abeb2e038df8cd350c027ebb139533d67ee0",
+      "durationSeconds": 132.145011,
+      "humanVerified": false,
+      "evidenceSha256": "422d6ce12ccbdcff8defdadcf0b9f56eadcb3d241004d0e78f09069698f60f45",
+      "sections": [
+        {
+          "sourceIndices": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 40,
+          "sourceTime": 133.14,
+          "sourceText": "皆为你去绽放",
+          "audioStart": 52.96,
+          "audioEnd": 57.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 137.79,
+          "sourceText": "夜空盛开的时光",
+          "audioStart": 57.48,
+          "audioEnd": 62.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 142.5,
+          "sourceText": "哽咽无法遗忘",
+          "audioStart": 63,
+          "audioEnd": 65.06,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 145.38,
+          "sourceText": "朝花与夕阳",
+          "audioStart": 65.06,
+          "audioEnd": 67.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 147.51,
+          "sourceText": "璀璨掩过星芒",
+          "audioStart": 67.26,
+          "audioEnd": 71.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 152.94,
+          "sourceText": "爱于滚烫中生长",
+          "audioStart": 72.88,
+          "audioEnd": 76.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 156.72,
+          "sourceText": "却被烛火凝霜",
+          "audioStart": 76.80622222222222,
+          "audioEnd": 76.85622222222221,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 163.47,
+          "sourceText": "该如何融消",
+          "audioStart": 83.81733333333332,
+          "audioEnd": 83.86733333333332,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 165.09,
+          "sourceText": "碎梦散落远航",
+          "audioStart": 85.5,
+          "audioEnd": 91.16,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 171.51,
+          "sourceText": "朦胧睡眼中祈祷",
+          "audioStart": 91.50143250688706,
+          "audioEnd": 91.55143250688705,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 175.98,
+          "sourceText": "故事安静收场",
+          "audioStart": 95.68,
+          "audioEnd": 98.8,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

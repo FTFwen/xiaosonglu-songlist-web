@@ -163,11 +163,11 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-362-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 254.976,
+    "audioDurationSeconds": 254.975,
     "sourceFirstLine": {
       "t": 19,
       "text": "等待"
@@ -183,6 +183,270 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-362",
+      "rowKey": "普通朋友",
+      "audioSha256": "ca0069b8c448832de48677894925719f266e62e71271b1e2f18477327de4c5d0",
+      "sourceId": 150623,
+      "sourceSha256": "c8fe18c9f5c074a765787899219f7268bd821b9613454f0822651adba14b96bb",
+      "durationSeconds": 254.975333,
+      "humanVerified": false,
+      "evidenceSha256": "a9482f525d3b92a10265cada6ab26fc1924229e78ccd9f7c3b901c03f341c794",
+      "sections": [
+        {
+          "sourceIndices": [
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            28,
+            31,
+            32,
+            33,
+            37,
+            38,
+            39,
+            40,
+            41,
+            44,
+            46,
+            47,
+            49,
+            50
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 16,
+          "sourceTime": 73.998,
+          "sourceText": "我无法只是普通朋友",
+          "audioStart": 68.96000000000001,
+          "audioEnd": 73.96000000000001,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 78.998,
+          "sourceText": "感情已那么深",
+          "audioStart": 74.72,
+          "audioEnd": 77.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 80.998,
+          "sourceText": "叫我怎么能放手",
+          "audioStart": 77.8,
+          "audioEnd": 79.72,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 88.998,
+          "sourceText": "I only wanna be your friend",
+          "audioStart": 85.8,
+          "audioEnd": 90.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 94,
+          "sourceText": "做个朋友",
+          "audioStart": 90.51011816033449,
+          "audioEnd": 90.56011816033448,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 97,
+          "sourceText": "我在",
+          "audioStart": 93.33505908016724,
+          "audioEnd": 93.38505908016724,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 100,
+          "sourceText": "你心中只是just a friend",
+          "audioStart": 96.16,
+          "audioEnd": 101.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 105,
+          "sourceText": "不是情人",
+          "audioStart": 101.435,
+          "audioEnd": 101.485,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 108,
+          "sourceText": "我感激你对我这样的坦白",
+          "audioStart": 104.6,
+          "audioEnd": 110.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 113,
+          "sourceText": "但我给你的爱暂时收不回来",
+          "audioStart": 110.42,
+          "audioEnd": 115.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 122.998,
+          "sourceText": "不能只是be your friend",
+          "audioStart": 118.92,
+          "audioEnd": 122.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 138,
+          "sourceText": "你早就想要说明白",
+          "audioStart": 134.6,
+          "audioEnd": 138.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 143,
+          "sourceText": "我觉得自己好失败",
+          "audioStart": 140.6,
+          "audioEnd": 144.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 149,
+          "sourceText": "从天堂掉落到深渊",
+          "audioStart": 145.6,
+          "audioEnd": 149.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 167,
+          "sourceText": "我无法只是普通朋友",
+          "audioStart": 164.8,
+          "audioEnd": 170.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 173,
+          "sourceText": "感情已那么深",
+          "audioStart": 170.16,
+          "audioEnd": 172.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 175,
+          "sourceText": "叫我怎么能放手",
+          "audioStart": 172.8,
+          "audioEnd": 177.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 181,
+          "sourceText": "但你说 I",
+          "audioStart": 178.13333333333335,
+          "audioEnd": 178.18333333333337,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 184,
+          "sourceText": "I only wanna be your friend",
+          "audioStart": 180.8,
+          "audioEnd": 185.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 195,
+          "sourceText": "你心中只是just a friend",
+          "audioStart": 191.87,
+          "audioEnd": 196.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 203,
+          "sourceText": "我感激你对我这样的坦白",
+          "audioStart": 200.12,
+          "audioEnd": 205.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 208,
+          "sourceText": "但我给你的爱暂时收不回来",
+          "audioStart": 205.76,
+          "audioEnd": 211.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 216,
+          "sourceText": "我不能只是be your friend",
+          "audioStart": 214.14,
+          "audioEnd": 220.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 227,
+          "sourceText": "I just can't be your friend",
+          "audioStart": 228.72,
+          "audioEnd": 231.8,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

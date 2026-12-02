@@ -169,7 +169,7 @@
     "timedLineCount": 52
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-291-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,9 +179,9 @@
       "text": "调教：瑞安Ryan"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.24,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "好",
       "meanProbability": 0.184,
       "tokenPrefixOnly": false
@@ -189,6 +189,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-291",
+      "rowKey": "惊鹊",
+      "audioSha256": "6bbd293e548068485f7a801696c9a8e77373268a5c83296afd81eb294353a207",
+      "sourceId": 1840749937,
+      "sourceSha256": "e27f5c3f1c6d20f70bfadfeea8e162f1b5db8443d67b9935e462d85cb7e35635",
+      "durationSeconds": 217.387333,
+      "humanVerified": false,
+      "evidenceSha256": "e0f427a8d4b7a7f69a438a1f421e052fbe40bf54220848229d68810a965c6914",
+      "sections": [
+        {
+          "sourceIndices": [
+            49,
+            51,
+            52,
+            56,
+            57,
+            58
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 49,
+          "sourceTime": 167.107,
+          "sourceText": "在梦中故事里可曾相见",
+          "audioStart": 170.58,
+          "audioEnd": 175.34,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 172.1,
+          "sourceText": "日高处群鹰流连，云舒云卷，天地初开篇",
+          "audioStart": 175.34,
+          "audioEnd": 180.1,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 177.348,
+          "sourceText": "江山分合又离间，终究归少年",
+          "audioStart": 181.2,
+          "audioEnd": 186.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 188.609,
+          "sourceText": "却向何处找寻我的人间",
+          "audioStart": 191.8,
+          "audioEnd": 197.66,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 194.599,
+          "sourceText": "【海伊】",
+          "audioStart": 198.4715314450312,
+          "audioEnd": 198.5215314450312,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 194.858,
+          "sourceText": "不知不觉，何处找寻我的人间",
+          "audioStart": 198.76,
+          "audioEnd": 212.88,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

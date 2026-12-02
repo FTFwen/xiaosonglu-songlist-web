@@ -159,7 +159,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-325-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -169,7 +169,7 @@
       "text": "消える飛行機雲  僕たちは見送った"
     },
     "anchorCandidate": {
-      "audioSeconds": 22.0,
+      "audioSeconds": 22,
       "endSeconds": 23.28,
       "similarity": 0.42105263157894735,
       "recognizedText": "僕たちは",
@@ -179,6 +179,260 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-325",
+      "rowKey": "鳥の詩",
+      "audioSha256": "70d03e3b1d97e1148e9f28fbf09440e915966989ebe17caf55adb948c624a7ef",
+      "sourceId": 28151022,
+      "sourceSha256": "b21350bbfa22881b8f91604179d493436a85b0019593ef85a55240cecc966323",
+      "durationSeconds": 364.181333,
+      "humanVerified": false,
+      "evidenceSha256": "115ab1ae9ecc3deb8b4135ab01940197d5cc9fc06231c2eca3400de2b52f2d60",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            16,
+            17,
+            18,
+            19,
+            20,
+            23,
+            24,
+            26,
+            27,
+            32,
+            33,
+            35,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 23.96,
+          "sourceText": "眩しくて逃げた  いつだって弱くて",
+          "audioStart": 26.34,
+          "audioEnd": 33.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 30.92,
+          "sourceText": "あの日から変わらず",
+          "audioStart": 33.26,
+          "audioEnd": 37.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 35.56,
+          "sourceText": "いつまでも変わらずに  いられなかったこと",
+          "audioStart": 37.74,
+          "audioEnd": 43.56,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43.34,
+          "sourceText": "悔しくて指を離す",
+          "audioStart": 46.12,
+          "audioEnd": 55.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 61.33,
+          "sourceText": "いつかは風を切って知る",
+          "audioStart": 63.24,
+          "audioEnd": 67.34,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 69.13,
+          "sourceText": "届かない場所がまだ遠くにある",
+          "audioStart": 71.42,
+          "audioEnd": 79.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 77.04,
+          "sourceText": "願いだけ秘めて見つめてる",
+          "audioStart": 79.32,
+          "audioEnd": 86.06,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 83.77,
+          "sourceText": "子供たちは夏の線路歩く",
+          "audioStart": 86.06,
+          "audioEnd": 90.72,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 107.73,
+          "sourceText": "両手には飛び立つ希望を",
+          "audioStart": 110.4,
+          "audioEnd": 117.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 114.61,
+          "sourceText": "消える飛行機雲  追いかけて追いかけて",
+          "audioStart": 117.42,
+          "audioEnd": 123.66,
+          "similarity": 0.9696969696969697,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 122.24,
+          "sourceText": "この丘を越えた",
+          "audioStart": 125.28,
+          "audioEnd": 128.36,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 125.98,
+          "sourceText": "あの日から変わらず  いつまでも",
+          "audioStart": 128.36,
+          "audioEnd": 133.72,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 131.35,
+          "sourceText": "真っ直ぐに  僕たちはあるように",
+          "audioStart": 133.72,
+          "audioEnd": 139.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 175.29,
+          "sourceText": "いつまでも同じ夢見る",
+          "audioStart": 177.7,
+          "audioEnd": 184.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 183.22,
+          "sourceText": "届かない場所をずっと見つめてる",
+          "audioStart": 184.32,
+          "audioEnd": 191.26,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 197.71,
+          "sourceText": "振り返る  焼けた線路",
+          "audioStart": 199.56,
+          "audioEnd": 205.5,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 204.78,
+          "sourceText": "覆う入道雲  形を変えても",
+          "audioStart": 209.88,
+          "audioEnd": 216.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 245.41,
+          "sourceText": "真っ直ぐに  眼差しはあるように",
+          "audioStart": 247.8,
+          "audioEnd": 253.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 252,
+          "sourceText": "汗が滲んでも  手を離さないよ ずっと",
+          "audioStart": 256.16,
+          "audioEnd": 267.56,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 271.68,
+          "sourceText": "眩しくて逃げた  いつだって弱くて",
+          "audioStart": 273.66,
+          "audioEnd": 280.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 278.53,
+          "sourceText": "あの日から変わらず",
+          "audioStart": 280.94,
+          "audioEnd": 285.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 283.24,
+          "sourceText": "いつまでも変わらずに  いられなかったこと",
+          "audioStart": 285.48,
+          "audioEnd": 293.06,
+          "similarity": 0.972972972972973,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 291.07,
+          "sourceText": "悔しくて指を離す",
+          "audioStart": 293.06,
+          "audioEnd": 298.42,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

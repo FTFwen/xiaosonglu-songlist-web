@@ -158,11 +158,11 @@
     "timedLineCount": 70
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-396-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 284.096,
+    "audioDurationSeconds": 284.095,
     "sourceFirstLine": {
       "t": 4,
       "text": "原唱 : 田井中彩智"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 26.08,
       "endSeconds": 26.92,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《大",
       "meanProbability": 0.017,
       "tokenPrefixOnly": false
@@ -178,6 +178,150 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-396",
+      "rowKey": "我的一个道姑朋友",
+      "audioSha256": "42f8ea9df47c7261ca90578064091fd69c0a959f4325dddd9c9af5ab1889cb23",
+      "sourceId": 1367452194,
+      "sourceSha256": "a026729ca84c01b452fe3dbeef0635518b6fa8e5188414c8e1421a5c87c6e6d7",
+      "durationSeconds": 284.095333,
+      "humanVerified": false,
+      "evidenceSha256": "25b2917b2fff810612f6e1455b217bece2e8a9f3ca636250337d4f3f97e99f25",
+      "sections": [
+        {
+          "sourceIndices": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 32,
+          "sourceTime": 141.839,
+          "sourceText": "借你怀抱留一抹唇红",
+          "audioStart": 142.28,
+          "audioEnd": 145.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 144.979,
+          "sourceText": "再将旧事轻歌慢诵",
+          "audioStart": 145.38616379310346,
+          "audioEnd": 145.43616379310347,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 147.339,
+          "sourceText": "任旁人惊动",
+          "audioStart": 147.7207327586207,
+          "audioEnd": 147.7707327586207,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 151.119,
+          "sourceText": "可我只能假笑扮从容",
+          "audioStart": 151.46,
+          "audioEnd": 154.72,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 154.199,
+          "sourceText": "侧耳听那些情深意重",
+          "audioStart": 154.63577741407528,
+          "audioEnd": 154.6857774140753,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 157.229,
+          "sourceText": "不去看你熟悉脸孔",
+          "audioStart": 157.76,
+          "audioEnd": 159.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 159.628,
+          "sourceText": "只默默饮酒 多无动于衷",
+          "audioStart": 159.96,
+          "audioEnd": 167.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 197.288,
+          "sourceText": "何苦惹我错付了情衷",
+          "audioStart": 197.76,
+          "audioEnd": 200.34,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 200.408,
+          "sourceText": "难道看我失魂落魄",
+          "audioStart": 200.88,
+          "audioEnd": 203.14,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 202.679,
+          "sourceText": "你竟然心动",
+          "audioStart": 203.14,
+          "audioEnd": 206.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 206.538,
+          "sourceText": "所幸经年漂浮红尘中",
+          "audioStart": 207.48,
+          "audioEnd": 210.12,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 209.508,
+          "sourceText": "这颗心已是千疮百孔",
+          "audioStart": 210.12,
+          "audioEnd": 213.16,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

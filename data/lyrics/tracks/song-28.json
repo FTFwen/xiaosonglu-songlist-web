@@ -166,7 +166,7 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-28-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -186,6 +186,300 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-28",
+      "rowKey": "月が綺麗ね",
+      "audioSha256": "cd283abd4d71769abb86b2de6d7c32207c6a936af0526e4cebd58121aa8dd403",
+      "sourceId": 3341026792,
+      "sourceSha256": "6e547e75aa72a585a102b7141bd85b9228baf5ae34295c509fd7fa0cb1233b58",
+      "durationSeconds": 150.378667,
+      "humanVerified": false,
+      "evidenceSha256": "d2b8a73a631f77d9cbda2940df7af085bb851de7c970f0932858029ce939b59e",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            23,
+            24,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            39,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 12.95,
+          "sourceText": "センチメンタル　嫌になる",
+          "audioStart": 13.659999999999998,
+          "audioEnd": 16.48,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.52,
+          "sourceText": "悲しみの君の言葉遊び",
+          "audioStart": 17.38,
+          "audioEnd": 19.9,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 19.07,
+          "sourceText": "君の口から出る感情の裏返しが全部私",
+          "audioStart": 19.9,
+          "audioEnd": 24.74,
+          "similarity": 0.7878787878787878,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 24.98,
+          "sourceText": "花占いでもやってみようかな",
+          "audioStart": 25.84959798994975,
+          "audioEnd": 25.89959798994975,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 27.96,
+          "sourceText": "好き？嫌い？好き？嫌い？",
+          "audioStart": 28.84956448911223,
+          "audioEnd": 28.89956448911223,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 31.01,
+          "sourceText": "君占いなら私はずっと",
+          "audioStart": 31.92,
+          "audioEnd": 34.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 33.76,
+          "sourceText": "嫌い、嫌い、でも、、、、、好き♡",
+          "audioStart": 34.7,
+          "audioEnd": 37.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 37.03,
+          "sourceText": "月が綺麗ねと言われたい！",
+          "audioStart": 37.78,
+          "audioEnd": 40.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 39.45,
+          "sourceText": "君の目の先 ずっと私でいたい",
+          "audioStart": 40.26,
+          "audioEnd": 43.74,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43.02,
+          "sourceText": "月が綺麗ねは私じゃないから",
+          "audioStart": 43.74,
+          "audioEnd": 47.42,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 46.78,
+          "sourceText": "なら今夜だけ",
+          "audioStart": 47.537725752508365,
+          "audioEnd": 47.58772575250836,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 49,
+          "sourceText": "月が綺麗ねと言われたい！",
+          "audioStart": 49.78,
+          "audioEnd": 52.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 51.36,
+          "sourceText": "私の隣 そっと囁かれたい",
+          "audioStart": 52.32,
+          "audioEnd": 55.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 54.89,
+          "sourceText": "月が綺麗ねが私じゃないから",
+          "audioStart": 55.54,
+          "audioEnd": 59.54,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 61.13,
+          "sourceText": "ロマンティックな夢を見る",
+          "audioStart": 61.88,
+          "audioEnd": 64.46,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 63.55,
+          "sourceText": "君なりの最の愛の形？",
+          "audioStart": 64.46,
+          "audioEnd": 67.7,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 67.04,
+          "sourceText": "同じ色 交わらない",
+          "audioStart": 67.7,
+          "audioEnd": 70.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 73.05,
+          "sourceText": "「月の夜に咲く一輪の花みたいね」",
+          "audioStart": 73.8,
+          "audioEnd": 77.56,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 79.02,
+          "sourceText": "君を見て書いた句は",
+          "audioStart": 79.67999999999999,
+          "audioEnd": 81.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 97.05,
+          "sourceText": "月が綺麗ねと言われたい！",
+          "audioStart": 109.54,
+          "audioEnd": 112.05000000000001,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 103.04,
+          "sourceText": "月が綺麗ねが私じゃないから",
+          "audioStart": 115.62,
+          "audioEnd": 119.54,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 106.91,
+          "sourceText": "なら今夜だけ",
+          "audioStart": 119.60131979695431,
+          "audioEnd": 119.65131979695431,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 108.95,
+          "sourceText": "月が綺麗ねと言われたい！",
+          "audioStart": 121.7,
+          "audioEnd": 124.06,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 111.45,
+          "sourceText": "私の隣 そっと囁かれたい",
+          "audioStart": 124.54,
+          "audioEnd": 127.4,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 114.79,
+          "sourceText": "月が綺麗ねが私じゃないから",
+          "audioStart": 127.76,
+          "audioEnd": 131.58,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 120.93,
+          "sourceText": "月が綺麗ねと言われたい！",
+          "audioStart": 134.5,
+          "audioEnd": 136.06,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 127.06,
+          "sourceText": "月が綺麗ねが私じゃないから",
+          "audioStart": 140.54,
+          "audioEnd": 143.54,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

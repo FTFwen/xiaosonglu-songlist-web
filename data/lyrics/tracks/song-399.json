@@ -159,7 +159,7 @@
     "timedLineCount": 56
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-399-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -171,7 +171,7 @@
     "anchorCandidate": {
       "audioSeconds": 49.94,
       "endSeconds": 50.44,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.002,
       "tokenPrefixOnly": false
@@ -179,6 +179,320 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-399",
+      "rowKey": "倾尽天下",
+      "audioSha256": "945a1606a9a9dc1f1290c2a9eeae8ea77ed51f5fcaed33aa68d6f2aab3de20f0",
+      "sourceId": 27571867,
+      "sourceSha256": "5b7d4c54eee11ad2794df2653c208798e22d303a8affc7c9282b73f9954672cc",
+      "durationSeconds": 261.184333,
+      "humanVerified": false,
+      "evidenceSha256": "50b337f179f82776b436d1702014146cd550e1cb4fa9a40740677640eca0f08b",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            22,
+            26,
+            28,
+            29,
+            30,
+            31,
+            33,
+            37,
+            38,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            57
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 49.44,
+          "sourceText": "谁知再见已是 生死无话",
+          "audioStart": 50,
+          "audioEnd": 54.52,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 60.46,
+          "sourceText": "还能不动声色饮茶",
+          "audioStart": 61.14,
+          "audioEnd": 63.06,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 63.92,
+          "sourceText": "踏碎这一场 盛世烟花",
+          "audioStart": 65.48,
+          "audioEnd": 67.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 67.2,
+          "sourceText": "血染江山的画",
+          "audioStart": 67.78,
+          "audioEnd": 69.14,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 69.56,
+          "sourceText": "怎敌你眉间 一点朱砂",
+          "audioStart": 70.22,
+          "audioEnd": 72.42,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 74.13,
+          "sourceText": "覆了天下也罢",
+          "audioStart": 75.52,
+          "audioEnd": 77.52,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 76.83,
+          "sourceText": "始终不过 一场繁华",
+          "audioStart": 77.52,
+          "audioEnd": 82.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 81.63,
+          "sourceText": "碧血染就桃花",
+          "audioStart": 82.21868073878628,
+          "audioEnd": 82.26868073878627,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 84.41,
+          "sourceText": "只想再见 你泪如雨下",
+          "audioStart": 84.94,
+          "audioEnd": 90.02,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 101.58,
+          "sourceText": "最是无瑕 风流不假",
+          "audioStart": 102.08,
+          "audioEnd": 104.86,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 114.28,
+          "sourceText": "兀自不肯相对照蜡",
+          "audioStart": 115.28,
+          "audioEnd": 116.32,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 118.96,
+          "sourceText": "到头来算的那一卦",
+          "audioStart": 119.64,
+          "audioEnd": 122.74,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 122.46,
+          "sourceText": "终是为你 覆了天下",
+          "audioStart": 123.46,
+          "audioEnd": 125.74,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 125.7,
+          "sourceText": "明月照亮天涯",
+          "audioStart": 126.22,
+          "audioEnd": 128.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 128.1,
+          "sourceText": "最后谁又 得到了蒹葭",
+          "audioStart": 128.72,
+          "audioEnd": 131.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 135.56,
+          "sourceText": "怀抱中那 寂静的喧哗",
+          "audioStart": 136,
+          "audioEnd": 140.78,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 150.07,
+          "sourceText": "看一夜 流星飒沓",
+          "audioStart": 150.74,
+          "audioEnd": 152.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 184.13,
+          "sourceText": "回到那一刹那",
+          "audioStart": 184.6,
+          "audioEnd": 187.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 208.69,
+          "sourceText": "并肩看 天地浩大",
+          "audioStart": 209.48,
+          "audioEnd": 213.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 213.45,
+          "sourceText": "回到那一刹那",
+          "audioStart": 213.74,
+          "audioEnd": 216.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 215.81,
+          "sourceText": "岁月无声也让人害怕",
+          "audioStart": 217.16,
+          "audioEnd": 220.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 220.76,
+          "sourceText": "枯藤长出枝桠",
+          "audioStart": 221.80926108374382,
+          "audioEnd": 221.85926108374383,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 223.2,
+          "sourceText": "原来时光已翩然轻擦",
+          "audioStart": 224.10101806239734,
+          "audioEnd": 224.15101806239736,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 227.99,
+          "sourceText": "梦中楼上月下",
+          "audioStart": 228.6,
+          "audioEnd": 230.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 230.43,
+          "sourceText": "站着眉目依旧的你啊",
+          "audioStart": 231.06243105209396,
+          "audioEnd": 231.11243105209397,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 235.8,
+          "sourceText": "拂去衣上雪花",
+          "audioStart": 236.481797752809,
+          "audioEnd": 236.531797752809,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 237.78,
+          "sourceText": "并肩看 天地浩大",
+          "audioStart": 238.48,
+          "audioEnd": 242.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 242.82,
+          "sourceText": "梦中楼上月下",
+          "audioStart": 242.74,
+          "audioEnd": 245.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 252.49,
+          "sourceText": "并肩看 天地浩大",
+          "audioStart": 253.78,
+          "audioEnd": 257.22,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

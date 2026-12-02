@@ -135,11 +135,11 @@
     "timedLineCount": 29
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-94-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 226.371,
+    "audioDurationSeconds": 226.372,
     "sourceFirstLine": {
       "t": 19.938,
       "text": "空の青さに目を奪われて"
@@ -168,7 +168,7 @@
           "meanProbability": 0.64,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": 1.0
+        "residualSeconds": 1
       },
       {
         "sourceLine": {
@@ -188,7 +188,301 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-94",
+      "rowKey": "夏霞",
+      "audioSha256": "fb7ac1dd68dc3a5b28a9cc42dbf47221ce9f6c0bf59b60c3bbdd406b282ed508",
+      "sourceId": 1867150097,
+      "sourceSha256": "96b6c698ca531478ed46b077072797ebe835cd14e8c7e59138a73dfbfbae64df",
+      "durationSeconds": 226.371769,
+      "humanVerified": false,
+      "evidenceSha256": "9628b82d41b2f6b1a4faac0afd0b0558a97ca1e295fa85f44f798e40596bed75",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            29,
+            30
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 19.938,
+          "sourceText": "空の青さに目を奪われて",
+          "audioStart": 19.68,
+          "audioEnd": 28.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 29.446,
+          "sourceText": "足元の花に気付けないまま",
+          "audioStart": 29.48,
+          "audioEnd": 38.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 40.396,
+          "sourceText": "懐かしい風が頬を掠めて",
+          "audioStart": 39.36,
+          "audioEnd": 47.72,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 48.398,
+          "sourceText": "君の香りを今も想ってる",
+          "audioStart": 47.72,
+          "audioEnd": 56.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 57.409,
+          "sourceText": "ねぇ 今更になって思い出す",
+          "audioStart": 57.76,
+          "audioEnd": 63.46,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 62.891,
+          "sourceText": "色のない世界残る香りに",
+          "audioStart": 63.46,
+          "audioEnd": 68.2,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 67.403,
+          "sourceText": "後悔ばかりが募ってゆく",
+          "audioStart": 68.2,
+          "audioEnd": 73.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 76.146,
+          "sourceText": "忘れられないと泣くくらいなら",
+          "audioStart": 76.48,
+          "audioEnd": 81.16,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 80.906,
+          "sourceText": "ただ僕らを包めよ夏霞",
+          "audioStart": 81.36,
+          "audioEnd": 86.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 85.649,
+          "sourceText": "さよならが痛いのは",
+          "audioStart": 86.08,
+          "audioEnd": 89.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 88.905,
+          "sourceText": "苦しいほど知ってるのに",
+          "audioStart": 89.26,
+          "audioEnd": 94.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 95.14,
+          "sourceText": "あの儚く散る花火の下で",
+          "audioStart": 95.54,
+          "audioEnd": 100.48,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 99.906,
+          "sourceText": "馬鹿みたいに永遠を誓った",
+          "audioStart": 100.48,
+          "audioEnd": 105.46,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 104.65,
+          "sourceText": "今更、思い出すなよ",
+          "audioStart": 105.46,
+          "audioEnd": 113.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 131.086,
+          "sourceText": "あの夜君が僕に零した",
+          "audioStart": 129.18,
+          "audioEnd": 138.82,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 138.589,
+          "sourceText": "痛みの意味も今なら分かる",
+          "audioStart": 138.82,
+          "audioEnd": 146.84,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 149.201,
+          "sourceText": "気がするんだ",
+          "audioStart": 146.84,
+          "audioEnd": 149.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 156.946,
+          "sourceText": "きっと今なら",
+          "audioStart": 157.34,
+          "audioEnd": 160.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 159.45,
+          "sourceText": "きっと今なら",
+          "audioStart": 160.06,
+          "audioEnd": 162.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 161.705,
+          "sourceText": "僕らは そう願った",
+          "audioStart": 162.32,
+          "audioEnd": 166.31,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 166.449,
+          "sourceText": "思い出せないと泣くくらいなら",
+          "audioStart": 167.16,
+          "audioEnd": 171.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 173.625,
+          "sourceText": "ただ僕らを包めよ夏霞",
+          "audioStart": 174.33447998305445,
+          "audioEnd": 174.38447998305446,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 175.891,
+          "sourceText": "さよならが痛いのは知っていた",
+          "audioStart": 176.6,
+          "audioEnd": 181.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 185.382,
+          "sourceText": "あの儚く散る花火の下で",
+          "audioStart": 185.76,
+          "audioEnd": 189.38,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 190.126,
+          "sourceText": "馬鹿みたいに永遠を誓った",
+          "audioStart": 190.72,
+          "audioEnd": 195.76,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 210.09,
+          "sourceText": "愛おしい 愛おしい日々",
+          "audioStart": 210.94,
+          "audioEnd": 217.88,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 219.087,
+          "sourceText": "また僕ら色付く日々に",
+          "audioStart": 219.34,
+          "audioEnd": 225.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "夏霞",
   "edition": "",

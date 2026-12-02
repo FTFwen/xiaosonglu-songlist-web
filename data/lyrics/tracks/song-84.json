@@ -162,11 +162,11 @@
     "timedLineCount": 63
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-84-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 286.999,
+    "audioDurationSeconds": 286.998,
     "sourceFirstLine": {
       "t": 0.33,
       "text": "二人セゾン二人セゾン"
@@ -182,6 +182,324 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-84",
+      "rowKey": "二人セゾン",
+      "audioSha256": "142302705807ffe6c4c9432c5aafb7352bcf1540aa8d393a431771c6eedef6d9",
+      "sourceId": 443882735,
+      "sourceSha256": "437ba266c64dc0e78b4a29e00ceef9aa98497a4448e2240ea7912f041d91804f",
+      "durationSeconds": 286.998435,
+      "humanVerified": false,
+      "evidenceSha256": "0536f2b27c35ec03142c795d394910c7a67754e618ccd39546c26a69d99ffb0d",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            21,
+            25,
+            27,
+            29
+          ]
+        },
+        {
+          "sourceIndices": [
+            39,
+            42,
+            44,
+            49,
+            53,
+            55,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.33,
+          "sourceText": "二人セゾン二人セゾン",
+          "audioStart": 3.1,
+          "audioEnd": 6.4,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 3.7199999999999998,
+          "sourceText": "春夏で恋をして",
+          "audioStart": 6.8,
+          "audioEnd": 9.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 7.45,
+          "sourceText": "二人セゾン二人セゾン",
+          "audioStart": 10.52,
+          "audioEnd": 13.74,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 11.06,
+          "sourceText": "秋冬で去ってゆく",
+          "audioStart": 14.08,
+          "audioEnd": 18.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 16.09,
+          "sourceText": "一緒に過ごした季節よ",
+          "audioStart": 18.42,
+          "audioEnd": 24.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 41.91,
+          "sourceText": "名前があるなんて忘れてた",
+          "audioStart": 44.74,
+          "audioEnd": 47.76,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 45.18,
+          "sourceText": "気付かれず踏まれても",
+          "audioStart": 47.76,
+          "audioEnd": 52.98,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 50.31,
+          "sourceText": "悲鳴をあげない存在",
+          "audioStart": 53.54,
+          "audioEnd": 55.72,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 53.06,
+          "sourceText": "誰かと話すのが面倒で",
+          "audioStart": 55.72,
+          "audioEnd": 57.7,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 56.69,
+          "sourceText": "目を伏せて聞こえないふりしてた",
+          "audioStart": 59.46,
+          "audioEnd": 62.84,
+          "similarity": 0.7096774193548387,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 60.3,
+          "sourceText": "君は突然僕のイヤホン外した",
+          "audioStart": 62.84,
+          "audioEnd": 67.54,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 67.54,
+          "sourceText": "What did you say now",
+          "audioStart": 69.92,
+          "audioEnd": 72.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 80.23,
+          "sourceText": "愛を拒否しないで",
+          "audioStart": 82.62,
+          "audioEnd": 85.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 94.19,
+          "sourceText": "日常を輝かせる",
+          "audioStart": 96.84,
+          "audioEnd": 100.85999999999999,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 105.37,
+          "sourceText": "生きるとは変わること",
+          "audioStart": 107.86,
+          "audioEnd": 114.8,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 121.5,
+          "sourceText": "街を吹き抜ける風の中",
+          "audioStart": 123.86,
+          "audioEnd": 126.86,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 159.66,
+          "sourceText": "そのどれが欠けたって",
+          "audioStart": 162.34,
+          "audioEnd": 166,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 169.87,
+          "sourceText": "春夏で恋をして",
+          "audioStart": 172.54,
+          "audioEnd": 176.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 177.27,
+          "sourceText": "秋冬で去ってゆく",
+          "audioStart": 181.74,
+          "audioEnd": 183.84,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 204.47,
+          "sourceText": "想像しなきゃ夢は見られない",
+          "audioStart": 208.66,
+          "audioEnd": 213.64,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 219.83,
+          "sourceText": "君に教えられた",
+          "audioStart": 222.6,
+          "audioEnd": 225.78,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 228.97,
+          "sourceText": "僕の前に現れて",
+          "audioStart": 231.62,
+          "audioEnd": 235.16,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 236.32,
+          "sourceText": "日常を輝かせる",
+          "audioStart": 239.3,
+          "audioEnd": 242.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 240.25,
+          "sourceText": "二人セゾン二人セゾン",
+          "audioStart": 242.7,
+          "audioEnd": 246.38,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 243.68,
+          "sourceText": "春夏で恋をして",
+          "audioStart": 246.66,
+          "audioEnd": 249.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 247.53,
+          "sourceText": "二人セゾン二人セゾン",
+          "audioStart": 249.92,
+          "audioEnd": 253.72,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 251.1,
+          "sourceText": "秋冬で去ってゆく",
+          "audioStart": 254.06,
+          "audioEnd": 257.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 255.56,
+          "sourceText": "初めて感じたときめき",
+          "audioStart": 257.98,
+          "audioEnd": 263.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 262.22,
+          "sourceText": "思い出はカレンダー",
+          "audioStart": 264.64,
+          "audioEnd": 269.76,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

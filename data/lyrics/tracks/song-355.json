@@ -163,11 +163,11 @@
     "timedLineCount": 29
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-355-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 237.675,
+    "audioDurationSeconds": 237.674,
     "sourceFirstLine": {
       "t": 27.94,
       "text": "雨のあとの道には"
@@ -183,6 +183,260 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-355",
+      "rowKey": "EMOTION",
+      "audioSha256": "720e146a70c4fc2b26f7e45dda9ce874c15c5663b9cd707a81cf0de891383027",
+      "sourceId": 1960852862,
+      "sourceSha256": "bfbd7a2b416e8281cbdc2bebbd16753f0a67478e2883ff071acffac8dff37bc9",
+      "durationSeconds": 237.674333,
+      "humanVerified": false,
+      "evidenceSha256": "71745ae9eedf4f8552756b88fb3b315d617c07969835b0a98535a193abbb7d8f",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 31.93,
+          "sourceText": "いろんな色が集まる",
+          "audioStart": 33.04,
+          "audioEnd": 38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 38.73,
+          "sourceText": "自分は今の自分だけ本当に変われない？",
+          "audioStart": 38.92,
+          "audioEnd": 49,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 49.24,
+          "sourceText": "踏み出せないハッキリしない",
+          "audioStart": 49,
+          "audioEnd": 52.1,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 51.77,
+          "sourceText": "気持ちのままでいれば",
+          "audioStart": 52.1,
+          "audioEnd": 55.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 54.59,
+          "sourceText": "大好きなことに嘘つくかな",
+          "audioStart": 55.3,
+          "audioEnd": 59.91,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 73.51,
+          "sourceText": "ちょっと背伸びして臆病もバイバイする",
+          "audioStart": 73.42,
+          "audioEnd": 78.6,
+          "similarity": 0.7894736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 78.3,
+          "sourceText": "解き放って　ここで",
+          "audioStart": 78.6,
+          "audioEnd": 79.7,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 81.1,
+          "sourceText": "あなたに届け EMOTION",
+          "audioStart": 81.5,
+          "audioEnd": 88.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 96.08,
+          "sourceText": "雨のあとの土には",
+          "audioStart": 96.54,
+          "audioEnd": 100.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 100.61,
+          "sourceText": "いろんな花　咲き誇る",
+          "audioStart": 100.76,
+          "audioEnd": 106.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 107.41,
+          "sourceText": "自分は今の自分より　もっと輝きたい",
+          "audioStart": 107.56,
+          "audioEnd": 117.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 117.75,
+          "sourceText": "できない理由を探すなら",
+          "audioStart": 117.9,
+          "audioEnd": 120.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 120.47,
+          "sourceText": "はじめてみればいいよ",
+          "audioStart": 121.3,
+          "audioEnd": 123.88,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 123.36,
+          "sourceText": "大好きなことは大好きなんだ",
+          "audioStart": 124.08,
+          "audioEnd": 129.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 130.33,
+          "sourceText": "素直でもっといたい　心を隠したり",
+          "audioStart": 131.8,
+          "audioEnd": 135.8,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 135.91,
+          "sourceText": "あの日の私はまだ弱くて簡単に泣いたけど",
+          "audioStart": 136.2,
+          "audioEnd": 141.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 141.93,
+          "sourceText": "ちょっと背伸びして臆病もバイバイする",
+          "audioStart": 142.3,
+          "audioEnd": 147.32,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 147.11,
+          "sourceText": "解き放って　ここで",
+          "audioStart": 147.47350062735256,
+          "audioEnd": 147.52350062735258,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 149.9,
+          "sourceText": "あなたに届け EMOTION",
+          "audioStart": 150.26,
+          "audioEnd": 155.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 155.96,
+          "sourceText": "どんな嵐の中でもこの声を届けよう",
+          "audioStart": 155.8,
+          "audioEnd": 164.64,
+          "similarity": 0.9032258064516129,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 189.65,
+          "sourceText": "ちょっと背伸びして臆病もバイバイする",
+          "audioStart": 189.88,
+          "audioEnd": 194.94,
+          "similarity": 0.7894736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 194.8,
+          "sourceText": "解き放って　ここで",
+          "audioStart": 194.87580838323353,
+          "audioEnd": 194.92580838323354,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 198,
+          "sourceText": "あなたに届け　あなたに届け！ EMOTION",
+          "audioStart": 197.98,
+          "audioEnd": 206.82,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

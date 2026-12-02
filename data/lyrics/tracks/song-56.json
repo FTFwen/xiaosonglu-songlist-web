@@ -161,7 +161,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-56-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -172,8 +172,8 @@
     },
     "anchorCandidate": {
       "audioSeconds": 4.08,
-      "endSeconds": 5.0,
-      "similarity": 0.0,
+      "endSeconds": 5,
+      "similarity": 0,
       "recognizedText": "さ",
       "meanProbability": 0.002,
       "tokenPrefixOnly": false
@@ -181,6 +181,170 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-56",
+      "rowKey": "都落ち",
+      "audioSha256": "982c59ee630c2e33d7f540e9191875122f96bde5879c1fb969f45fce480e595d",
+      "sourceId": 2036445126,
+      "sourceSha256": "2f10f5696767731acf7ae062cf949064633889f207679dd9e07ba7538267f6f4",
+      "durationSeconds": 254.514422,
+      "humanVerified": false,
+      "evidenceSha256": "66b79d28d28a383c77875c7c101146ba4e0b3e33a3b256784aad7d05811e228c",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            8,
+            9,
+            10,
+            15,
+            16,
+            18,
+            19,
+            20,
+            22,
+            27,
+            28,
+            29,
+            30
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 5.188,
+          "sourceText": "さざなみ寄るは海",
+          "audioStart": 8.48,
+          "audioEnd": 10.5,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 37.894,
+          "sourceText": "明日には往くんだぜ",
+          "audioStart": 41.38,
+          "audioEnd": 44.050000000000004,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 41.847,
+          "sourceText": "海猫が鳴いたね",
+          "audioStart": 46.68,
+          "audioEnd": 48.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 45.808,
+          "sourceText": "鳥でも泣くんだね",
+          "audioStart": 50.04,
+          "audioEnd": 52.13,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 75.833,
+          "sourceText": "貴方は水際一人手を振るだけ",
+          "audioStart": 81.41,
+          "audioEnd": 84.73,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 81.738,
+          "sourceText": "今、思い出に僕は都落ち",
+          "audioStart": 84.73,
+          "audioEnd": 89.05,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 105.874,
+          "sourceText": "舟はもう発つんだぜ",
+          "audioStart": 109.61,
+          "audioEnd": 111.69,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 109.766,
+          "sourceText": "海猫が鳴いたね",
+          "audioStart": 114.41,
+          "audioEnd": 116.89,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 113.914,
+          "sourceText": "貴方も泣くんだね",
+          "audioStart": 118.75,
+          "audioEnd": 120.25,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 125.859,
+          "sourceText": "飛ぶ鳥は遠くへ明日から向こうまで",
+          "audioStart": 129.05,
+          "audioEnd": 136.67,
+          "similarity": 0.8387096774193549,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 162.69,
+          "sourceText": "都離れて舟進む",
+          "audioStart": 165.57,
+          "audioEnd": 169.51,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 166.755,
+          "sourceText": "水は流れて時もまた",
+          "audioStart": 170.09,
+          "audioEnd": 173.95,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 170.804,
+          "sourceText": "僕は貴方の思い出に",
+          "audioStart": 173.95,
+          "audioEnd": 177.67000000000002,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 174.778,
+          "sourceText": "ただの記憶に",
+          "audioStart": 178.71,
+          "audioEnd": 180.87,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

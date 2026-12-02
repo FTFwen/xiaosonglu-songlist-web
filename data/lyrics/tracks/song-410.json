@@ -192,8 +192,263 @@
     "timedLineCount": 43
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 241.279,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-410",
+      "rowKey": "海芋恋",
+      "audioSha256": "b4a8c46108eb76d171cd35d739f32f51708fa0d5f9bfcf9493b6be85c626517b",
+      "sourceId": 168039,
+      "sourceSha256": "ccde2217520f0f4fe26efd3067c88a28fed463611679a09ab2c864e9dc2b8f84",
+      "durationSeconds": 241.279333,
+      "humanVerified": false,
+      "evidenceSha256": "3629d5abeca9ea72f46800de237a600c78edbed3a9b9f786347ef9f2c91a4f1b",
+      "sections": [
+        {
+          "sourceIndices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 58.17,
+          "sourceText": "气质非凡好活力 喔",
+          "audioStart": 58.38,
+          "audioEnd": 61.16,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 63.5,
+          "sourceText": "好活力",
+          "audioStart": 63.28313852813853,
+          "audioEnd": 63.33313852813853,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 67.41,
+          "sourceText": "轻轻柔柔的想念",
+          "audioStart": 66.88,
+          "audioEnd": 70,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 70.34,
+          "sourceText": "在单恋的季节",
+          "audioStart": 69.91376053962901,
+          "audioEnd": 69.963760539629,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 73.34,
+          "sourceText": "还记得湖畔曾与你相遇 喔",
+          "audioStart": 73.02,
+          "audioEnd": 77.6,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 79.49,
+          "sourceText": "甜甜蜜蜜的暧昧",
+          "audioStart": 79.36,
+          "audioEnd": 82.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 82.47,
+          "sourceText": "在热恋的季节",
+          "audioStart": 82.24,
+          "audioEnd": 84.56,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 85.56,
+          "sourceText": "还记得你的笑容无比的甜",
+          "audioStart": 85.24,
+          "audioEnd": 87.58,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 106.08,
+          "sourceText": "也溢出了俏皮的气息",
+          "audioStart": 105.88,
+          "audioEnd": 109.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 109.86,
+          "sourceText": "在暑气充斥的季节里",
+          "audioStart": 110.42,
+          "audioEnd": 112.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 113.02,
+          "sourceText": "你晶莹剔透的带着凉意",
+          "audioStart": 113.05501597444089,
+          "audioEnd": 113.10501597444089,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 116.12,
+          "sourceText": "你在天南星",
+          "audioStart": 115.64,
+          "audioEnd": 118.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 128.21,
+          "sourceText": "轻轻柔柔的想念",
+          "audioStart": 127.68,
+          "audioEnd": 130.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 131.07,
+          "sourceText": "在单恋的季节",
+          "audioStart": 130.69511864406778,
+          "audioEnd": 130.7451186440678,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 134.11,
+          "sourceText": "还记得湖畔曾与你相遇 喔",
+          "audioStart": 133.9,
+          "audioEnd": 138.08,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 140.2,
+          "sourceText": "甜甜蜜蜜的暧昧",
+          "audioStart": 139.98,
+          "audioEnd": 142.26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 143.19,
+          "sourceText": "在热恋的季节",
+          "audioStart": 143.06,
+          "audioEnd": 145.28,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 146.31,
+          "sourceText": "还记得你的笑容无比的甜",
+          "audioStart": 145.28,
+          "audioEnd": 151.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 152.51,
+          "sourceText": "你 迷人的魔力",
+          "audioStart": 153.42000000000002,
+          "audioEnd": 157.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 191.96,
+          "sourceText": "缓缓慢慢的夏天",
+          "audioStart": 192.52,
+          "audioEnd": 194.74,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 194.93,
+          "sourceText": "在热恋的季节",
+          "audioStart": 194.74,
+          "audioEnd": 196.94,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 197.94,
+          "sourceText": "我坐在湖边开始轻描淡写",
+          "audioStart": 196.94,
+          "audioEnd": 202.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 204.13,
+          "sourceText": "我坐在湖边开始轻描淡写",
+          "audioStart": 203.26,
+          "audioEnd": 209.44,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

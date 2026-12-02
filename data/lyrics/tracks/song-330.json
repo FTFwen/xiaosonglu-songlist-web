@@ -166,7 +166,7 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-330-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -186,6 +186,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-330",
+      "rowKey": "束花线",
+      "audioSha256": "1e9278c6faaec83d1c2559f59020940e340b13a9b50734740fbffa68a5e16652",
+      "sourceId": 3418660048,
+      "sourceSha256": "7185fc35da82b744fbfee0e9953f25926089f9609802ab3deb586f5316eebdd4",
+      "durationSeconds": 227.904333,
+      "humanVerified": false,
+      "evidenceSha256": "97ea6e817ea84e22d20a1f71eb5e20dbc2d87ffa9212de01f40e5468c2ebe920",
+      "sections": [
+        {
+          "sourceIndices": [
+            23,
+            24,
+            26,
+            28,
+            33,
+            34
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 23,
+          "sourceTime": 105.943,
+          "sourceText": "似有似无 怯怯相触",
+          "audioStart": 104.82,
+          "audioEnd": 107.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 109.934,
+          "sourceText": "想要紧握住 却揉碎风中",
+          "audioStart": 108.7,
+          "audioEnd": 113.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 118.086,
+          "sourceText": "束花线 向深空蔓延",
+          "audioStart": 117.38,
+          "audioEnd": 120.58,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 125.15,
+          "sourceText": "看荧光明灭 听声浪腾翻",
+          "audioStart": 124.32,
+          "audioEnd": 127.52,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 143.981,
+          "sourceText": "才让我冰凉颊边",
+          "audioStart": 143.18,
+          "audioEnd": 146.66,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 147.768,
+          "sourceText": "划过温热泪线",
+          "audioStart": 147.08,
+          "audioEnd": 149.52,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -166,7 +166,7 @@
     "timedLineCount": 27
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-301-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,7 +178,7 @@
     "anchorCandidate": {
       "audioSeconds": 26.06,
       "endSeconds": 26.18,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "要",
       "meanProbability": 0.202,
       "tokenPrefixOnly": false
@@ -186,6 +186,120 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-301",
+      "rowKey": "秘宝",
+      "audioSha256": "4ec6ae2f804d86c28aa0e311c6ac8566ac67846d166105d4fbefe3bc9b8c319e",
+      "sourceId": 1366000915,
+      "sourceSha256": "79c3b2bf6deaf8a3bc7fbf295e8d351125aeeb6ddd2e37a8d25156bdae84de7e",
+      "durationSeconds": 200.469333,
+      "humanVerified": false,
+      "evidenceSha256": "0247efa6ada75c21afc1eac01ad9c840c4885482cb23d7c2110f907f6625af89",
+      "sections": [
+        {
+          "sourceIndices": [
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            28
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 19,
+          "sourceTime": 116.94,
+          "sourceText": "枯黄的叶 也跳起舞蹈",
+          "audioStart": 120.36,
+          "audioEnd": 124.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 121.1,
+          "sourceText": "这故事 我又读懂多少",
+          "audioStart": 124.48,
+          "audioEnd": 128.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 125.43,
+          "sourceText": "那是在天的一方 海的一角",
+          "audioStart": 128.62,
+          "audioEnd": 133.8,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 130.49,
+          "sourceText": "人鱼之泪 破碎后的秘宝",
+          "audioStart": 133.77045215562566,
+          "audioEnd": 133.82045215562567,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 134.94,
+          "sourceText": "触碰不了 是谁凭空虚造",
+          "audioStart": 138.3,
+          "audioEnd": 141.5,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 139.47,
+          "sourceText": "却刻上永恒符号",
+          "audioStart": 142.8,
+          "audioEnd": 147.48,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 157.11,
+          "sourceText": "那是在天的一方 海的一角",
+          "audioStart": 159.78,
+          "audioEnd": 165.34,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 162.02,
+          "sourceText": "挚爱之吻 不被容许燃烧",
+          "audioStart": 166.24,
+          "audioEnd": 169.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 170.96,
+          "sourceText": "不需要有谁知晓",
+          "audioStart": 174.32,
+          "audioEnd": 178.78,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

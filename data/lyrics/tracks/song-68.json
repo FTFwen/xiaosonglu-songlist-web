@@ -133,7 +133,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "timing_drift_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-68-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -166,7 +166,7 @@
           "meanProbability": 0.358,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": -6.0
+        "residualSeconds": -6
       },
       {
         "sourceLine": {
@@ -186,7 +186,171 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-68",
+      "rowKey": "シリウスの心臓",
+      "audioSha256": "fa121436747929e3994c78891c7157c07a6219f733ea8653d87beceed869217a",
+      "sourceId": 1907751320,
+      "sourceSha256": "2b23c029a8efe489254cbddb25f96424b384157b4aa1ac1478b6ac8779d5b9ba",
+      "durationSeconds": 298.453333,
+      "humanVerified": false,
+      "evidenceSha256": "50f5d7b0c4fb4c837c206bffe94f2b1e718df6c75da6d4bf21c5f015eb3d263b",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.7,
+          "sourceText": "歌を歌うのは寂しいから",
+          "audioStart": 5.02,
+          "audioEnd": 11.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 7.43,
+          "sourceText": "目を閉じるのは聞きたいから",
+          "audioStart": 11.56,
+          "audioEnd": 18.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 14.06,
+          "sourceText": "風を読むのはあなたを",
+          "audioStart": 18.24,
+          "audioEnd": 24.560000000000002,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 20.62,
+          "sourceText": "少しでも近くに感じたいから",
+          "audioStart": 24.56,
+          "audioEnd": 32.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.44,
+          "sourceText": "明かりになったあなたへ",
+          "audioStart": 32.62,
+          "audioEnd": 39.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 41.59,
+          "sourceText": "明かりになったあなたの",
+          "audioStart": 45.82,
+          "audioEnd": 51.48,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.42,
+          "sourceText": "心臓は点滅するかしら",
+          "audioStart": 52.76,
+          "audioEnd": 59.76,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 57.95,
+          "sourceText": "歌を歌うのは哀しいから",
+          "audioStart": 61.88,
+          "audioEnd": 68.9,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 64.84,
+          "sourceText": "目を閉じるのは泣きたいから",
+          "audioStart": 68.9,
+          "audioEnd": 75.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 71.4,
+          "sourceText": "風を読むのはあなたに",
+          "audioStart": 75.5,
+          "audioEnd": 81.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 77.95,
+          "sourceText": "少しでも早く会いたいから",
+          "audioStart": 82.9,
+          "audioEnd": 89.25999999999999,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 85.81,
+          "sourceText": "明かりになったあなたへ",
+          "audioStart": 89.88,
+          "audioEnd": 96.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 92.35,
+          "sourceText": "宇宙に届くまで待っていて",
+          "audioStart": 97.16,
+          "audioEnd": 102.98,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 98.84,
+          "sourceText": "明かりになったあなたの",
+          "audioStart": 102.98,
+          "audioEnd": 110.06,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "シリウスの心臓",
   "edition": "",

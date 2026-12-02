@@ -158,11 +158,11 @@
     "timedLineCount": 60
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-91-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 295.451,
+    "audioDurationSeconds": 295.45,
     "sourceFirstLine": {
       "t": 8.76,
       "text": "曲绘：企鹅子"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 25.24,
       "endSeconds": 26.4,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.035,
       "tokenPrefixOnly": false
@@ -178,6 +178,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-91",
+      "rowKey": "多情岸",
+      "audioSha256": "e6960af7ad1b8ebae3210cfb165a7d590a4b59bef4c538dbb6fafc9a0faa3334",
+      "sourceId": 863034934,
+      "sourceSha256": "c8a834d599502353ed3b609c87552d8b269505ae5bd6076cb815ce29221af1f5",
+      "durationSeconds": 295.450249,
+      "humanVerified": false,
+      "evidenceSha256": "4a173362d4ad8032060bb5013efa17c02963c7034c483cb1b361bf696cb0f8c7",
+      "sections": [
+        {
+          "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 11,
+          "sourceTime": 56.54,
+          "sourceText": "忽我身着哪个千年前",
+          "audioStart": 57.84,
+          "audioEnd": 60.04,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 59.01,
+          "sourceText": "落魄王侯的衣冠，",
+          "audioStart": 60.04,
+          "audioEnd": 62.12,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 61.81,
+          "sourceText": "放逐到，这片蘅皋之岸。",
+          "audioStart": 62.68,
+          "audioEnd": 66.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 66.81,
+          "sourceText": "那些去国怀乡的伤感",
+          "audioStart": 66.94,
+          "audioEnd": 70.42,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 69.25,
+          "sourceText": "早已与我无关，",
+          "audioStart": 70.42,
+          "audioEnd": 72.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 71.91,
+          "sourceText": "日月只为有情人流转。",
+          "audioStart": 72.88,
+          "audioEnd": 75.76,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

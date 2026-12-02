@@ -136,7 +136,7 @@
     "timedLineCount": 60
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-86-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -180,16 +180,348 @@
         "candidate": {
           "audioSeconds": 247.06,
           "endSeconds": 247.52,
-          "similarity": 0.0,
+          "similarity": 0,
           "recognizedText": "你",
           "meanProbability": 0.037,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": -6.0
+        "residualSeconds": -6
       }
     ],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-86",
+      "rowKey": "I LOVE U",
+      "audioSha256": "264436f98d123f57ac174b6abb02368fd368aba3797abe8152c9227bfcd11219",
+      "sourceId": 28830337,
+      "sourceSha256": "3310e06760edf832322c2ba39f581436a3eda7367ebbfe383f6b99c1c638e88b",
+      "durationSeconds": 292.013764,
+      "humanVerified": false,
+      "evidenceSha256": "c9aad900ffcc8425017d26525139e263b1f031adc75d3d3a1a2db4e96ded3525",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        {
+          "sourceIndices": [
+            26,
+            27,
+            28,
+            29,
+            30
+          ]
+        },
+        {
+          "sourceIndices": [
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 0.67,
+          "sourceText": "如果你可以肯定 我的一片心意",
+          "audioStart": 17.18,
+          "audioEnd": 21.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 4.59,
+          "sourceText": "如果你可以回应 我的一个问题",
+          "audioStart": 21.26,
+          "audioEnd": 24.92,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 8.43,
+          "sourceText": "如果你能够愿意 请坐下来聆听",
+          "audioStart": 24.92,
+          "audioEnd": 28.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 12.22,
+          "sourceText": "这一份在我心底 最深处的秘密",
+          "audioStart": 28.96,
+          "audioEnd": 34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 32.57,
+          "sourceText": "午后的阳光 照在你的眉梢",
+          "audioStart": 48.660000000000004,
+          "audioEnd": 52.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 36.17,
+          "sourceText": "晴朗得就像 你单纯的微笑",
+          "audioStart": 53.92,
+          "audioEnd": 56.72,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 93.66,
+          "sourceText": "如果你能够辨认 我的一个眼神",
+          "audioStart": 110.24,
+          "audioEnd": 114.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 97.45,
+          "sourceText": "如果你能够确认 我的一个疑问",
+          "audioStart": 114.16,
+          "audioEnd": 118.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 101.37,
+          "sourceText": "如果你能够让我 相信梦想成真",
+          "audioStart": 118.02,
+          "audioEnd": 121.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 105.21,
+          "sourceText": "如果你能够默认 去承认 我这个",
+          "audioStart": 121.92,
+          "audioEnd": 125.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 109.11,
+          "sourceText": "偷偷喜欢你的人",
+          "audioStart": 125.84,
+          "audioEnd": 129.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 152.43,
+          "sourceText": "为何做不到 心贴心的拥抱",
+          "audioStart": 168.9,
+          "audioEnd": 173.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 156.77,
+          "sourceText": "你的温柔 我小心翼翼收好",
+          "audioStart": 173.32,
+          "audioEnd": 177.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 160.5,
+          "sourceText": "但我的心情 你是否可以收到",
+          "audioStart": 177.4,
+          "audioEnd": 181,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 164.25,
+          "sourceText": "如果有一天 你听见我的心跳",
+          "audioStart": 181,
+          "audioEnd": 184.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 168.08,
+          "sourceText": "希望你也能够知道",
+          "audioStart": 184.84,
+          "audioEnd": 187.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 171.06,
+          "sourceText": "如果你可以肯定 我的一片心意",
+          "audioStart": 187.52,
+          "audioEnd": 191.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 174.93,
+          "sourceText": "如果你可以回应 我的一个问题",
+          "audioStart": 191.56,
+          "audioEnd": 195.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 178.78,
+          "sourceText": "如果你愿意相信 我们这份默契",
+          "audioStart": 195.34,
+          "audioEnd": 199.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 182.6,
+          "sourceText": "就让我们用生命 许下这个约定",
+          "audioStart": 199.3,
+          "audioEnd": 203.2,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 186.5,
+          "sourceText": "如果你能够辨认 我的一个眼神",
+          "audioStart": 203.2,
+          "audioEnd": 207.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 190.39,
+          "sourceText": "如果你能够确认 我的一个疑问",
+          "audioStart": 207.04,
+          "audioEnd": 210.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 194.26,
+          "sourceText": "如果你能够让我 相信梦想成真",
+          "audioStart": 210.96,
+          "audioEnd": 214.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 198.14,
+          "sourceText": "如果你能够默认 去承认 我这个",
+          "audioStart": 214.82,
+          "audioEnd": 218.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 202,
+          "sourceText": "默默喜欢你的人",
+          "audioStart": 218.78,
+          "audioEnd": 221.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 234.89,
+          "sourceText": "希望你可以回应 我的那条讯息",
+          "audioStart": 251.6,
+          "audioEnd": 255.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 238.75,
+          "sourceText": "希望你可以肯定 我告白的勇气",
+          "audioStart": 255.48,
+          "audioEnd": 259.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 242.57,
+          "sourceText": "期待着你会愿意 走出朋友关系",
+          "audioStart": 260.12,
+          "audioEnd": 263.2,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 246.42,
+          "sourceText": "期待着你能决定 这一分 这一秒",
+          "audioStart": 264,
+          "audioEnd": 267.1,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 249.41,
+          "sourceText": "这一刻走到一起",
+          "audioStart": 267.1,
+          "audioEnd": 269.74,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "I LOVE U",
   "edition": "",

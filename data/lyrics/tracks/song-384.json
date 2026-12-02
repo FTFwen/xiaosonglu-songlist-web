@@ -165,7 +165,7 @@
     "timedLineCount": 56
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-384-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -185,6 +185,340 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-384",
+      "rowKey": "ツギハギスタッカート",
+      "audioSha256": "77bee02fedcad57eff27892a41bce16aabd38fadbf8a62e6b3b9664dbda82950",
+      "sourceId": 30148963,
+      "sourceSha256": "5b9acf3d2d0cfecf26405196faaef6e5e1ca42529180b1e23284bc0126c02484",
+      "durationSeconds": 250.304333,
+      "humanVerified": false,
+      "evidenceSha256": "44ef2f7405439949cd9e0ac445fd986fab5c60b825ae3a89ba633ddcddbeea3b",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 7.26,
+          "sourceText": "そろそろ終わりにしよう",
+          "audioStart": 9.14,
+          "audioEnd": 12.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 10.7,
+          "sourceText": "この糸 ちぎるの",
+          "audioStart": 13.16,
+          "audioEnd": 15.54,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 13.69,
+          "sourceText": "色とりどり 散らばるでしょ",
+          "audioStart": 15.54,
+          "audioEnd": 18.490000000000002,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 16.75,
+          "sourceText": "ねえ ほら あの時の言葉",
+          "audioStart": 18.64,
+          "audioEnd": 23.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 24.46,
+          "sourceText": "この糸 ちぎるだけ",
+          "audioStart": 26.36,
+          "audioEnd": 29.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 27.36,
+          "sourceText": "不揃いだね 笑えるでしょ",
+          "audioStart": 30.76,
+          "audioEnd": 32.605,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 44.53,
+          "sourceText": "解(ほつ)れた糸が 囁く",
+          "audioStart": 46.7,
+          "audioEnd": 50.84,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 50.47,
+          "sourceText": "君よ いっそいっそ 居なくなれ",
+          "audioStart": 51.78,
+          "audioEnd": 56,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 53.87,
+          "sourceText": "変わらない このままなら",
+          "audioStart": 56,
+          "audioEnd": 58.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 57.11,
+          "sourceText": "たぶん きっときっと なんてことない",
+          "audioStart": 58.98,
+          "audioEnd": 62.78,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 60.79,
+          "sourceText": "少し軽くなるだけ",
+          "audioStart": 62.78,
+          "audioEnd": 65.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 64.08,
+          "sourceText": "ねえ いっかいっか 捨てちゃえば",
+          "audioStart": 65.96,
+          "audioEnd": 69.64,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 67.64,
+          "sourceText": "気づかない そのままなら",
+          "audioStart": 69.64,
+          "audioEnd": 72.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 70.82,
+          "sourceText": "だけど ずっとずっと 好きかもな",
+          "audioStart": 72.84,
+          "audioEnd": 75.92,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 74.45,
+          "sourceText": "少しだけ 痛いかな...",
+          "audioStart": 76.66,
+          "audioEnd": 78.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 80.77,
+          "sourceText": "気づけば気にしてる画面も",
+          "audioStart": 82.38,
+          "audioEnd": 85.88,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 84.88,
+          "sourceText": "そろそろ 見飽きた",
+          "audioStart": 87.04,
+          "audioEnd": 89.62,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 87.75,
+          "sourceText": "アレ抜き コレ抜き それじゃ",
+          "audioStart": 89.78,
+          "audioEnd": 93.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 91.26,
+          "sourceText": "つまんないんでしょ 退屈でしょ",
+          "audioStart": 93.42,
+          "audioEnd": 96.7,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 97.97,
+          "sourceText": "swipe tap swipe tap A.R→T",
+          "audioStart": 100.14,
+          "audioEnd": 102.52,
+          "similarity": 0.7647058823529411,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 101.29,
+          "sourceText": "flick tap flick tap 開いて叩いて",
+          "audioStart": 103.94,
+          "audioEnd": 107.08,
+          "similarity": 0.65,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 106.85,
+          "sourceText": "…もう嫌だな",
+          "audioStart": 109.22,
+          "audioEnd": 110.6,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 108.3,
+          "sourceText": "ズルズル 糸が呟く",
+          "audioStart": 110.6,
+          "audioEnd": 112.64,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 112.25,
+          "sourceText": "君よ いっそいっそ 居なくなれ",
+          "audioStart": 115.1,
+          "audioEnd": 119.08,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 116.56,
+          "sourceText": "変わらない このままだよ",
+          "audioStart": 119.08,
+          "audioEnd": 122.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 119.73,
+          "sourceText": "だから きっときっと なんてことない",
+          "audioStart": 122.12,
+          "audioEnd": 125.86,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 123.44,
+          "sourceText": "少し寂しくなるだけ",
+          "audioStart": 125.86,
+          "audioEnd": 128.18,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 126.82,
+          "sourceText": "もう いっかいっか 捨てちゃえば",
+          "audioStart": 129.08,
+          "audioEnd": 132.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 130.51,
+          "sourceText": "気づかない そのままだし",
+          "audioStart": 132.78,
+          "audioEnd": 135.94,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 133.58,
+          "sourceText": "たぶん ずっとずっと 好きだけど",
+          "audioStart": 136.5,
+          "audioEnd": 139.62,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 137.31,
+          "sourceText": "少しだけ 痛いけど...",
+          "audioStart": 139.62,
+          "audioEnd": 143.16,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

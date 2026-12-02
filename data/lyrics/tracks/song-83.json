@@ -167,11 +167,11 @@
     "timedLineCount": 80
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-83-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 255.025,
+    "audioDurationSeconds": 255.024,
     "sourceFirstLine": {
       "t": 0.273,
       "text": "無敵の笑顔で荒らすメディア"
@@ -187,6 +187,340 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-83",
+      "rowKey": "アイドル",
+      "audioSha256": "90153558364d7f2cf1cfdae5fbc153f8f5c329b744f7a275a96e08c30b180825",
+      "sourceId": 2034742057,
+      "sourceSha256": "2fec136c6ff6d7268bb0dc8310b40caf5329a69c2dd5f99976f4abcc301f0c24",
+      "durationSeconds": 255.024399,
+      "humanVerified": false,
+      "evidenceSha256": "c25949bdfc4caffc0ddea03fa521a34c4f21a78b086cf85a636d381e84709bf3",
+      "sections": [
+        {
+          "sourceIndices": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 27,
+          "sourceTime": 46.002,
+          "sourceText": "嘘か本当か知り得ない",
+          "audioStart": 88.48,
+          "audioEnd": 91.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 48.891,
+          "sourceText": "そんな言葉にまた一人堕ちる",
+          "audioStart": 91.4,
+          "audioEnd": 95.16,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 52.592,
+          "sourceText": "また好きにさせる",
+          "audioStart": 95.16,
+          "audioEnd": 97.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 54.689,
+          "sourceText": "誰もが目を奪われていく",
+          "audioStart": 97.18,
+          "audioEnd": 100.02,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 57.492,
+          "sourceText": "君は完璧で究極のアイドル",
+          "audioStart": 100.02,
+          "audioEnd": 103.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 67.118,
+          "sourceText": "その笑顔で愛してるで",
+          "audioStart": 109.24,
+          "audioEnd": 112.04,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 69.838,
+          "sourceText": "誰も彼も虜にしていく",
+          "audioStart": 112.34,
+          "audioEnd": 115.14,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 72.946,
+          "sourceText": "その瞳がその言葉が",
+          "audioStart": 115.14,
+          "audioEnd": 117.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 75.256,
+          "sourceText": "嘘でもそれは完全なアイ",
+          "audioStart": 117.86,
+          "audioEnd": 119.98,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 78.411,
+          "sourceText": "はいはいあの子は特別です",
+          "audioStart": 120.48,
+          "audioEnd": 123.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 84.021,
+          "sourceText": "お星様の引き立て役Bです",
+          "audioStart": 126.46,
+          "audioEnd": 129.54,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 95.139,
+          "sourceText": "完璧じゃない君じゃ許せない",
+          "audioStart": 138.22,
+          "audioEnd": 139.8,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 97.236,
+          "sourceText": "自分を許せない",
+          "audioStart": 139.8,
+          "audioEnd": 140.88,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 98.364,
+          "sourceText": "誰よりも強い君以外は認めない",
+          "audioStart": 140.8662083780881,
+          "audioEnd": 140.9162083780881,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 100.96,
+          "sourceText": "誰もが信じ崇めてる",
+          "audioStart": 143.32,
+          "audioEnd": 146.32,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 103.823,
+          "sourceText": "まさに最強で無敵のアイドル",
+          "audioStart": 146.32,
+          "audioEnd": 149.6,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 107.02,
+          "sourceText": "弱点なんて見当たらない",
+          "audioStart": 150.4,
+          "audioEnd": 152.04,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 112.623,
+          "sourceText": "弱いとこなんて見せちゃダメダメ",
+          "audioStart": 155.16,
+          "audioEnd": 158.26,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 115.745,
+          "sourceText": "知りたくないとこは見せずに",
+          "audioStart": 158.96,
+          "audioEnd": 161.38,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 118.626,
+          "sourceText": "唯一無二じゃなくちゃイヤイヤ",
+          "audioStart": 161.38,
+          "audioEnd": 164.06,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 121.476,
+          "sourceText": "それこそ本物のアイ",
+          "audioStart": 164.06,
+          "audioEnd": 166.28,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 124.736,
+          "sourceText": "得意の笑顔で沸かすメディア",
+          "audioStart": 168.02,
+          "audioEnd": 170.52,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 128.046,
+          "sourceText": "隠しきるこの秘密だけは",
+          "audioStart": 170.52,
+          "audioEnd": 173.28,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 130.88,
+          "sourceText": "愛してるって嘘で積むキャリア",
+          "audioStart": 173.28,
+          "audioEnd": 176.88,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 134.387,
+          "sourceText": "これこそ私なりの愛だ",
+          "audioStart": 176.88,
+          "audioEnd": 180.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 137.684,
+          "sourceText": "流れる汗も綺麗なアクア",
+          "audioStart": 180.20243741143128,
+          "audioEnd": 180.2524374114313,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 140.738,
+          "sourceText": "ルビーを隠したこの瞼",
+          "audioStart": 183.28,
+          "audioEnd": 185.04,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 143.651,
+          "sourceText": "歌い踊り舞う私はマリア",
+          "audioStart": 186.16878761822872,
+          "audioEnd": 186.21878761822873,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 147.153,
+          "sourceText": "そう嘘はとびきりの愛だ",
+          "audioStart": 189.64167956434505,
+          "audioEnd": 189.69167956434507,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 151.205,
+          "sourceText": "誰かに愛されたことも",
+          "audioStart": 193.66,
+          "audioEnd": 196.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 154.319,
+          "sourceText": "誰かのこと愛したこともない",
+          "audioStart": 196.82,
+          "audioEnd": 199.88,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

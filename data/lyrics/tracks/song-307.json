@@ -161,11 +161,11 @@
     "timedLineCount": 55
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-307-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 284.843,
+    "audioDurationSeconds": 284.842,
     "sourceFirstLine": {
       "t": 2.854,
       "text": "如果说有一天再相见"
@@ -173,7 +173,7 @@
     "anchorCandidate": {
       "audioSeconds": 17.9,
       "endSeconds": 18.38,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.03,
       "tokenPrefixOnly": false
@@ -181,6 +181,234 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-307",
+      "rowKey": "梦语",
+      "audioSha256": "00d4b1fa188c253350d770a04cfddc17b6f0e7ba7ea1e05cd9d57b8a39cc0f4a",
+      "sourceId": 33190543,
+      "sourceSha256": "02f88e75b93e4f0c12f5d1c590aab9a649a991c5e917faeb81b70fc1cdf45c8a",
+      "durationSeconds": 284.842333,
+      "humanVerified": false,
+      "evidenceSha256": "7f12afd30b5a63312e9f8629aedb33cf38bd53811604baf7aa56b18848739e16",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            13
+          ]
+        },
+        {
+          "sourceIndices": [
+            22,
+            27,
+            31,
+            32,
+            33,
+            34,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            51,
+            55
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 53.909,
+          "sourceText": "即使幻化成泡沫",
+          "audioStart": 55.64,
+          "audioEnd": 58.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 57.043,
+          "sourceText": "怀抱着透明的梦",
+          "audioStart": 58.82,
+          "audioEnd": 62.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 60.284,
+          "sourceText": "直到染上落寞的颜色",
+          "audioStart": 62.1,
+          "audioEnd": 67.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 66.604,
+          "sourceText": "对偌大宇宙来说",
+          "audioStart": 68.12,
+          "audioEnd": 71.5,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 72.876,
+          "sourceText": "是一个梦还是一个错",
+          "audioStart": 74.72,
+          "audioEnd": 79.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 106.855,
+          "sourceText": "依然回不到的世界",
+          "audioStart": 108.74,
+          "audioEnd": 113.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 120.993,
+          "sourceText": "千千万万遍",
+          "audioStart": 123.6,
+          "audioEnd": 126.12,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 132.185,
+          "sourceText": "匆匆就算被遗忘别怕来我身旁",
+          "audioStart": 133.98,
+          "audioEnd": 143.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 167.701,
+          "sourceText": "对偌大宇宙来说",
+          "audioStart": 169.34,
+          "audioEnd": 172.34,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 170.799,
+          "sourceText": "我们是那么脆弱",
+          "audioStart": 172.34,
+          "audioEnd": 175.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 173.965,
+          "sourceText": "只好紧紧握住这双手",
+          "audioStart": 175.76,
+          "audioEnd": 180.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 195.345,
+          "sourceText": "曾经和你约定过的地方",
+          "audioStart": 197.14,
+          "audioEnd": 201.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 199.917,
+          "sourceText": "变成梦里最美的光",
+          "audioStart": 201.8,
+          "audioEnd": 206.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 204.95,
+          "sourceText": "如果说有一天再相见",
+          "audioStart": 206.48,
+          "audioEnd": 211.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 209.47,
+          "sourceText": "将这份无用思念",
+          "audioStart": 211.34,
+          "audioEnd": 214.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 212.558,
+          "sourceText": "与你再讲一遍",
+          "audioStart": 214.52,
+          "audioEnd": 218.92,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 217.474,
+          "sourceText": "那我再看一眼",
+          "audioStart": 218.92,
+          "audioEnd": 222.4,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 220.517,
+          "sourceText": "在你眼中流转的世界",
+          "audioStart": 222.4,
+          "audioEnd": 226.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 259.07,
+          "sourceText": "从今以后想说的故事",
+          "audioStart": 261.02,
+          "audioEnd": 264.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 271.837,
+          "sourceText": "未来还远想说的永远",
+          "audioStart": 274.44,
+          "audioEnd": 277.08,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -160,17 +160,17 @@
     "timedLineCount": 44
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-295-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 255.531,
+    "audioDurationSeconds": 255.53,
     "sourceFirstLine": {
       "t": 20.312,
       "text": "我看过沙漠下暴雨"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 31.3,
       "similarity": 0.4,
       "recognizedText": "看過",
@@ -180,6 +180,360 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-295",
+      "rowKey": "奇妙能力歌",
+      "audioSha256": "3365f04049a77d6c9d403f4ae1d81bde9e6d6511574956a52b69ce1c039ce1cf",
+      "sourceId": 30431366,
+      "sourceSha256": "3ef42190b090525dc0da96f01d3651312e1beecf8245c5f6a4c17a3ae0be22da",
+      "durationSeconds": 255.530333,
+      "humanVerified": false,
+      "evidenceSha256": "ad6b5083567eb8b24351d668975d1208b6bb2cf99c771236ea259d09df0687a6",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            36,
+            37,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.312,
+          "sourceText": "我看过沙漠下暴雨",
+          "audioStart": 21.08,
+          "audioEnd": 26.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 24.862,
+          "sourceText": "看过大海亲吻鲨鱼",
+          "audioStart": 26.04,
+          "audioEnd": 28.56,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 29.113,
+          "sourceText": "看过黄昏追逐黎明",
+          "audioStart": 30.36,
+          "audioEnd": 34.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.664,
+          "sourceText": "我知道美丽会老去",
+          "audioStart": 39.04,
+          "audioEnd": 43.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 41.765,
+          "sourceText": "生命之外还有生命",
+          "audioStart": 43.68,
+          "audioEnd": 47.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 46.266,
+          "sourceText": "我知道风里有诗句",
+          "audioStart": 47.78,
+          "audioEnd": 51.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 55.169,
+          "sourceText": "我听过荒芜变成热闹",
+          "audioStart": 56.58,
+          "audioEnd": 61.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 59.519,
+          "sourceText": "听过尘埃掩埋城堡",
+          "audioStart": 61.16,
+          "audioEnd": 65.44,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 63.869,
+          "sourceText": "听过天空拒绝飞鸟",
+          "audioStart": 65.44,
+          "audioEnd": 68.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 72.621,
+          "sourceText": "我明白眼前都是气泡",
+          "audioStart": 74.06,
+          "audioEnd": 76.5,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 76.721,
+          "sourceText": "安静的才是苦口良药",
+          "audioStart": 78.24,
+          "audioEnd": 80.92,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 81.272,
+          "sourceText": "明白什么才让我骄傲",
+          "audioStart": 82.96,
+          "audioEnd": 86.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 90.273,
+          "sourceText": "我拒绝更好更圆的月亮",
+          "audioStart": 91.26,
+          "audioEnd": 96.08,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 94.573,
+          "sourceText": "拒绝未知的疯狂",
+          "audioStart": 96.08,
+          "audioEnd": 100.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 98.923,
+          "sourceText": "拒绝声色的张扬",
+          "audioStart": 100.38,
+          "audioEnd": 103.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 107.574,
+          "sourceText": "我变成荒凉的景象",
+          "audioStart": 108.5,
+          "audioEnd": 113.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 111.976,
+          "sourceText": "变成无所谓的模样",
+          "audioStart": 113.52,
+          "audioEnd": 117.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 115.777,
+          "sourceText": "变成透明的高墙",
+          "audioStart": 117.72,
+          "audioEnd": 121.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 119.528,
+          "sourceText": "没能变成你",
+          "audioStart": 121.32,
+          "audioEnd": 124.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 159.996,
+          "sourceText": "我听过空境的回音",
+          "audioStart": 161.14000000000001,
+          "audioEnd": 164.56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 164.496,
+          "sourceText": "雨水浇绿孤山岭",
+          "audioStart": 165.86114285714285,
+          "audioEnd": 165.91114285714286,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 168.746,
+          "sourceText": "听过被诅咒的秘密",
+          "audioStart": 170.32,
+          "audioEnd": 173.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 172.49,
+          "sourceText": "没听过你",
+          "audioStart": 174.0407997193967,
+          "audioEnd": 174.0907997193967,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 177.299,
+          "sourceText": "我抓住散落的欲望",
+          "audioStart": 178.82,
+          "audioEnd": 183.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 185.949,
+          "sourceText": "我抓住时间的假象",
+          "audioStart": 187.42,
+          "audioEnd": 191.1,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 199.187,
+          "sourceText": "包容不老的生命",
+          "audioStart": 200.8,
+          "audioEnd": 205.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 203.489,
+          "sourceText": "包容世界的迟疑",
+          "audioStart": 205.12,
+          "audioEnd": 208.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 216.64,
+          "sourceText": "忘了眼泪不过失效药",
+          "audioStart": 218.08,
+          "audioEnd": 220.14,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 220.99,
+          "sourceText": "忘了百年无声口号",
+          "audioStart": 222.42,
+          "audioEnd": 226,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 224.49,
+          "sourceText": "没能忘记你",
+          "audioStart": 226,
+          "audioEnd": 229.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 229.791,
+          "sourceText": "我想要更好更圆的月亮",
+          "audioStart": 230.96,
+          "audioEnd": 235.72,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 233.742,
+          "sourceText": "想要未知的疯狂",
+          "audioStart": 235.72,
+          "audioEnd": 239.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 238.592,
+          "sourceText": "想要声色的张扬",
+          "audioStart": 239.8,
+          "audioEnd": 243.62,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

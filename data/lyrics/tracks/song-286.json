@@ -160,11 +160,11 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-286-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 1024.302,
+    "audioDurationSeconds": 1024.304,
     "sourceFirstLine": {
       "t": 20.58,
       "text": "さよならが喉の奥につっかえてしまって"
@@ -213,6 +213,334 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-286",
+      "rowKey": "ハッピーエンド",
+      "audioSha256": "8723b7c8a37cfd81f201e2d89cf4372a31b408226ff7bcb8b18a96ab0f71c35f",
+      "sourceId": 441116300,
+      "sourceSha256": "702cd7198d1226ff8dc5c39e6fd27e0a6a66a713d988e904892e79a3ea9f688b",
+      "durationSeconds": 1024.303855,
+      "humanVerified": false,
+      "evidenceSha256": "1cecfc962a2ab5b34ab93ffca638bf88b47f48ebd7216837f5f2621184b5fc43",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        },
+        {
+          "sourceIndices": [
+            31,
+            33,
+            34,
+            35,
+            36,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 26.98,
+          "sourceText": "咳をするみたいにありがとうって言ったの",
+          "audioStart": 356.6,
+          "audioEnd": 361.96,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 33.03,
+          "sourceText": "次の言葉はどこかとポケットを探しても",
+          "audioStart": 362.9,
+          "audioEnd": 368.46,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 39.49,
+          "sourceText": "見つかるのはあなたを好きな私だけ",
+          "audioStart": 368.46,
+          "audioEnd": 374.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 45.67,
+          "sourceText": "平気よ大丈夫だよ優しくなれたと思って",
+          "audioStart": 374.4,
+          "audioEnd": 380.14,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 52.35,
+          "sourceText": "願いに変わって最後は嘘になって",
+          "audioStart": 382.12,
+          "audioEnd": 386.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 57.39,
+          "sourceText": "青いまま枯れてゆく",
+          "audioStart": 386.88,
+          "audioEnd": 389.5,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 60.39,
+          "sourceText": "あなたを好きなままで消えてゆく",
+          "audioStart": 389.5,
+          "audioEnd": 394.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 65.48,
+          "sourceText": "私みたいと手に取って",
+          "audioStart": 394.44,
+          "audioEnd": 399.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 75.99,
+          "sourceText": "大丈夫 大丈夫",
+          "audioStart": 405.16,
+          "audioEnd": 411.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 82.22,
+          "sourceText": "今すぐに抱きしめて",
+          "audioStart": 411.04,
+          "audioEnd": 414.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 85.31,
+          "sourceText": "私がいれば何もいらないと",
+          "audioStart": 414.26,
+          "audioEnd": 418.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 114.54,
+          "sourceText": "一人にしないよってあれ実は嬉しかったよ",
+          "audioStart": 443.18,
+          "audioEnd": 448.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 120.51,
+          "sourceText": "あなたが勇気を出して初めて電話をくれた",
+          "audioStart": 448.98,
+          "audioEnd": 455.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 126.76,
+          "sourceText": "あの夜の私と何が違うんだろう",
+          "audioStart": 455.66,
+          "audioEnd": 461.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 133.02,
+          "sourceText": "どれだけ離れていてもどんなに会えなくても",
+          "audioStart": 461.76,
+          "audioEnd": 468.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 139.58,
+          "sourceText": "気持ちが変わらないからここにいるのに",
+          "audioStart": 468.76,
+          "audioEnd": 473.7,
+          "similarity": 0.7647058823529411,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 144.63,
+          "sourceText": "青いまま枯れてゆく",
+          "audioStart": 474.14,
+          "audioEnd": 476.72,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 147.68,
+          "sourceText": "あなたを好きなままで消えてゆく",
+          "audioStart": 476.72,
+          "audioEnd": 481.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 152.7,
+          "sourceText": "私をずっと覚えていて",
+          "audioStart": 481.74,
+          "audioEnd": 486.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 157.65,
+          "sourceText": "なんてね 嘘だよ 元気でいてね",
+          "audioStart": 486.46,
+          "audioEnd": 495.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 209.95,
+          "sourceText": "別に君のままでいいのになんて",
+          "audioStart": 918.92,
+          "audioEnd": 922.72,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 220.33,
+          "sourceText": "見える全部聴こえる全て",
+          "audioStart": 927.59,
+          "audioEnd": 931.02,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 223.4,
+          "sourceText": "色付けたくせに",
+          "audioStart": 931.02,
+          "audioEnd": 933.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 225.86,
+          "sourceText": "青いまま枯れてゆく",
+          "audioStart": 933.28,
+          "audioEnd": 936.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 228.7,
+          "sourceText": "あなたを好きなままで消えてゆく",
+          "audioStart": 936.32,
+          "audioEnd": 941.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 244.36,
+          "sourceText": "大丈夫 大丈夫",
+          "audioStart": 951.98,
+          "audioEnd": 958.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 250.62,
+          "sourceText": "今すぐに抱きしめて",
+          "audioStart": 958.02,
+          "audioEnd": 961.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 253.58,
+          "sourceText": "私がいれば何もいらないと",
+          "audioStart": 961.16,
+          "audioEnd": 966.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 258.79,
+          "sourceText": "そう言ってもう離さないで",
+          "audioStart": 966.34,
+          "audioEnd": 971.38,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 263.89,
+          "sourceText": "なんてね 嘘だよ さよなら",
+          "audioStart": 971.38,
+          "audioEnd": 980.88,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

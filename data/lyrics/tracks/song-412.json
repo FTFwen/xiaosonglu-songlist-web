@@ -160,8 +160,347 @@
     "timedLineCount": 44
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 256.085,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-412",
+      "rowKey": "我只在乎你",
+      "audioSha256": "c4fc51d1ed0615ab913275df49f99f71f57f717ca1a79aafd4ca0b52dd910b39",
+      "sourceId": 1888076998,
+      "sourceSha256": "489dcd152db745630d28a69c8beefa9f7e1f298fd776349f7cfc2930073c54c6",
+      "durationSeconds": 256.085333,
+      "humanVerified": false,
+      "evidenceSha256": "451b941e766a2c37c21cf5fcb3ab105b9845f89adde40b67cb27a9faa4741d93",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 26.894,
+          "sourceText": "如果没有遇见你",
+          "audioStart": 30.36,
+          "audioEnd": 33.48,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.387,
+          "sourceText": "我将会是在哪里",
+          "audioStart": 33.48,
+          "audioEnd": 37.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 33.893,
+          "sourceText": "日子过得怎么样",
+          "audioStart": 37.02,
+          "audioEnd": 39.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.142,
+          "sourceText": "人生是否要珍惜",
+          "audioStart": 40.64,
+          "audioEnd": 43.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.638,
+          "sourceText": "也许认识某一人",
+          "audioStart": 43.64,
+          "audioEnd": 46.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 44.144,
+          "sourceText": "过着平凡的日子",
+          "audioStart": 47.54,
+          "audioEnd": 50.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 47.638,
+          "sourceText": "不知道会不会",
+          "audioStart": 50.54,
+          "audioEnd": 53.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 50.891,
+          "sourceText": "也有爱情甜如蜜",
+          "audioStart": 54.36,
+          "audioEnd": 57.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 54.896,
+          "sourceText": "任时光匆匆流去",
+          "audioStart": 57.74,
+          "audioEnd": 61.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 57.646,
+          "sourceText": "我只在乎你",
+          "audioStart": 61.04,
+          "audioEnd": 65.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 62.396,
+          "sourceText": "心甘情愿感染你的气息",
+          "audioStart": 65.64,
+          "audioEnd": 72.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 69.139,
+          "sourceText": "人生几何能够得到知己",
+          "audioStart": 72.38,
+          "audioEnd": 79.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 76.141,
+          "sourceText": "失去生命的力量也不可惜",
+          "audioStart": 79.26,
+          "audioEnd": 85.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 82.642,
+          "sourceText": "所以我求求你",
+          "audioStart": 85.08,
+          "audioEnd": 89.54,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 86.647,
+          "sourceText": "别让我离开你",
+          "audioStart": 89.74,
+          "audioEnd": 93.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 91.084,
+          "sourceText": "除了你 我不能感到",
+          "audioStart": 93.8,
+          "audioEnd": 97.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 93.834,
+          "sourceText": "一丝丝情意",
+          "audioStart": 97.06,
+          "audioEnd": 100.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 165.329,
+          "sourceText": "失去生命的力量也不可惜",
+          "audioStart": 168.2,
+          "audioEnd": 174.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 171.829,
+          "sourceText": "所以我求求你",
+          "audioStart": 174.4,
+          "audioEnd": 178.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 175.835,
+          "sourceText": "别让我离开你",
+          "audioStart": 178.48,
+          "audioEnd": 182.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 180.278,
+          "sourceText": "除了你 我不能感到",
+          "audioStart": 182.82,
+          "audioEnd": 186.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 182.786,
+          "sourceText": "一丝丝情意",
+          "audioStart": 186.04,
+          "audioEnd": 189.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 193.719,
+          "sourceText": "任时光匆匆流去",
+          "audioStart": 196.88,
+          "audioEnd": 199.54,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 196.473,
+          "sourceText": "我只在乎你",
+          "audioStart": 199.54,
+          "audioEnd": 204.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 200.977,
+          "sourceText": "心甘情愿感染你的气息",
+          "audioStart": 204.22,
+          "audioEnd": 209.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 208.22,
+          "sourceText": "人生几何能够得到知己",
+          "audioStart": 210.86,
+          "audioEnd": 217.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 215.22,
+          "sourceText": "失去生命的力量也不可惜",
+          "audioStart": 217.68,
+          "audioEnd": 224.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 221.672,
+          "sourceText": "所以我求求你",
+          "audioStart": 224.02,
+          "audioEnd": 228.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 225.179,
+          "sourceText": "别让我离开你",
+          "audioStart": 228.08,
+          "audioEnd": 232.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 229.426,
+          "sourceText": "除了你 我不能感到",
+          "audioStart": 232.4,
+          "audioEnd": 235.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 232.423,
+          "sourceText": "一丝丝情意",
+          "audioStart": 235.66,
+          "audioEnd": 239.38,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

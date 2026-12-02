@@ -164,7 +164,7 @@
     "timedLineCount": 45
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-302-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -176,7 +176,7 @@
     "anchorCandidate": {
       "audioSeconds": 34.9,
       "endSeconds": 37.6,
-      "similarity": 1.0,
+      "similarity": 1,
       "recognizedText": "我从这首歌出发",
       "meanProbability": 0.783,
       "tokenPrefixOnly": false
@@ -217,6 +217,260 @@
       }
     ],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-302",
+      "rowKey": "流年如歌",
+      "audioSha256": "7383d302f7db4321047a5a5cdafe61049f48e7557b463814f5e680a8a4718989",
+      "sourceId": 1831474126,
+      "sourceSha256": "d07814526a980528e8d8c64e623fd2c80ad58d94430985f0acb1c333c80409d8",
+      "durationSeconds": 287.317333,
+      "humanVerified": false,
+      "evidenceSha256": "7ed3c073d1dfc17ada554bf6bf14c76bbabe9dd3f07ca8e037858dd602be169d",
+      "sections": [
+        {
+          "sourceIndices": [
+            15,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 95.303,
+          "sourceText": "黑夜中 点燃前路的守望",
+          "audioStart": 96.1,
+          "audioEnd": 104.66,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 112.05,
+          "sourceText": "今朝独留我伴闲暇",
+          "audioStart": 112.52,
+          "audioEnd": 114.32,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 114.549,
+          "sourceText": "难遗忘曾经的情话",
+          "audioStart": 116.4,
+          "audioEnd": 118.02,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 117.299,
+          "sourceText": "人去楼空已看罢",
+          "audioStart": 118.02,
+          "audioEnd": 120.16,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 120.05,
+          "sourceText": "白云苍狗付予潇洒",
+          "audioStart": 120.76,
+          "audioEnd": 125.7,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 125.299,
+          "sourceText": "穿过了大漠黄沙",
+          "audioStart": 125.7,
+          "audioEnd": 128.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 128.05,
+          "sourceText": "飞越了森林海峡",
+          "audioStart": 128.68,
+          "audioEnd": 131.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 130.548,
+          "sourceText": "流年似水蜿蜒到天涯",
+          "audioStart": 131.36,
+          "audioEnd": 136.26,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 136.05,
+          "sourceText": "经历过四海为家",
+          "audioStart": 136.26,
+          "audioEnd": 138.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 138.799,
+          "sourceText": "一路上风吹雨打",
+          "audioStart": 139.34,
+          "audioEnd": 142.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 141.3,
+          "sourceText": "春夏秋冬转眼便是刹那",
+          "audioStart": 142.48,
+          "audioEnd": 146.58,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 146.047,
+          "sourceText": "你是铺满大地染尽层林金色的斜阳",
+          "audioStart": 146.58,
+          "audioEnd": 151.92,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 151.298,
+          "sourceText": "照亮我的心房收获秋天无边的麦浪",
+          "audioStart": 151.92,
+          "audioEnd": 157.36,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 156.547,
+          "sourceText": "你是花朵素裹银妆降临后让世界晶莹透亮",
+          "audioStart": 157.36,
+          "audioEnd": 163.34,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 185.546,
+          "sourceText": "风浪中 最安心的避风港",
+          "audioStart": 186.72,
+          "audioEnd": 197.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 213.793,
+          "sourceText": "生命中 年华晃晃遗憾长",
+          "audioStart": 214.38,
+          "audioEnd": 220.98,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 220.293,
+          "sourceText": "摇走了风霜摇不回当年模样",
+          "audioStart": 221.36,
+          "audioEnd": 227.02,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 226.542,
+          "sourceText": "那是我死心塌地的倔强",
+          "audioStart": 227.02,
+          "audioEnd": 231.96,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 231.292,
+          "sourceText": "最疯狂 的信仰",
+          "audioStart": 231.96,
+          "audioEnd": 236.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 236.542,
+          "sourceText": "哪怕风浪再晃夜再长",
+          "audioStart": 236.9,
+          "audioEnd": 242.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 241.791,
+          "sourceText": "微弱的光芒 也为我指引方向",
+          "audioStart": 242.28,
+          "audioEnd": 248.4,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 247.792,
+          "sourceText": "回想最初对答案的渴望",
+          "audioStart": 248.4,
+          "audioEnd": 253.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 252.792,
+          "sourceText": "历尽沧桑 早已紧握在手掌",
+          "audioStart": 253.44,
+          "audioEnd": 262.96,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

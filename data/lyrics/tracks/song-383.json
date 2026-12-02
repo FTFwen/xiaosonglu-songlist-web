@@ -166,7 +166,7 @@
     "timedLineCount": 64
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-383-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -186,6 +186,458 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-383",
+      "rowKey": "咸咸的",
+      "audioSha256": "1aa953194609efe0c1bee06659dcae0fbf3a417e6d2a1591a0cd9684f87d77b3",
+      "sourceId": 484708741,
+      "sourceSha256": "9eff8aa753c1dc724c1f3a9116a0845dd27f532bb820b66a006b9f75ee576982",
+      "durationSeconds": 239.595333,
+      "humanVerified": false,
+      "evidenceSha256": "5072b7e0b02669815659e258f0c91c85d447fd838696ae3ad052408baecfda2d",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29
+          ]
+        },
+        {
+          "sourceIndices": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        },
+        {
+          "sourceIndices": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 36.52,
+          "sourceText": "将双手连成线",
+          "audioStart": 30,
+          "audioEnd": 32.28,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.39,
+          "sourceText": "在沙滩许的约",
+          "audioStart": 32.93354243542436,
+          "audioEnd": 32.983542435424354,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 41.94,
+          "sourceText": "重逢的季节",
+          "audioStart": 35.54,
+          "audioEnd": 37.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 44.45,
+          "sourceText": "还是熟悉的地点",
+          "audioStart": 38.18,
+          "audioEnd": 40.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 47.02,
+          "sourceText": "海螺里面的誓言",
+          "audioStart": 40.54,
+          "audioEnd": 43.18,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 49.71,
+          "sourceText": "还能否听得见",
+          "audioStart": 43.54,
+          "audioEnd": 45.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 52.48,
+          "sourceText": "用五彩的画笔诉说心愿",
+          "audioStart": 46.17426497277677,
+          "audioEnd": 46.224264972776766,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 55.22,
+          "sourceText": "悠扬的旋律传到天边",
+          "audioStart": 48.78,
+          "audioEnd": 51.04,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 57.66,
+          "sourceText": "留下岁月点点",
+          "audioStart": 51.04,
+          "audioEnd": 56.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 62.82,
+          "sourceText": "用华丽的诗句写下思念",
+          "audioStart": 56.24990328820116,
+          "audioEnd": 56.29990328820116,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 65.62,
+          "sourceText": "温柔的节拍点缀晴天",
+          "audioStart": 59.07698259187621,
+          "audioEnd": 59.12698259187621,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 68,
+          "sourceText": "想和你到永远",
+          "audioStart": 61.48,
+          "audioEnd": 65.98,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 72.61,
+          "sourceText": "想把你 手牵",
+          "audioStart": 65.98,
+          "audioEnd": 68.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 74.78,
+          "sourceText": "漫步在海边",
+          "audioStart": 68.56,
+          "audioEnd": 69.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 76.15,
+          "sourceText": "看浪花一片",
+          "audioStart": 69.64,
+          "audioEnd": 71.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 78.09,
+          "sourceText": "让晚霞",
+          "audioStart": 71.52939130434783,
+          "audioEnd": 71.57939130434782,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 79.35,
+          "sourceText": "衬托你可爱的笑颜",
+          "audioStart": 72.75652173913043,
+          "audioEnd": 72.80652173913043,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 83.05,
+          "sourceText": "想和你 相约",
+          "audioStart": 76.36,
+          "audioEnd": 78.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 85.29,
+          "sourceText": "就算我们都",
+          "audioStart": 78.7,
+          "audioEnd": 80.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 86.63,
+          "sourceText": "头发白一片",
+          "audioStart": 80.17370288248337,
+          "audioEnd": 80.22370288248337,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 88.56,
+          "sourceText": "听海风",
+          "audioStart": 82.29627494456763,
+          "audioEnd": 82.34627494456763,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 89.8,
+          "sourceText": "奏起回忆的老唱片",
+          "audioStart": 83.66,
+          "audioEnd": 85.92,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 117.5,
+          "sourceText": "还是熟悉的地点",
+          "audioStart": 111.12,
+          "audioEnd": 113.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 120.13,
+          "sourceText": "最美丽的剧情",
+          "audioStart": 113.52,
+          "audioEnd": 116.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 122.78,
+          "sourceText": "不过和你相见",
+          "audioStart": 116.3,
+          "audioEnd": 118.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 152.41,
+          "sourceText": "衬托你可爱的笑颜",
+          "audioStart": 146.22,
+          "audioEnd": 149.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 156.06,
+          "sourceText": "想和你 相约",
+          "audioStart": 149.42,
+          "audioEnd": 151.78,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 158.3,
+          "sourceText": "就算我们都",
+          "audioStart": 151.78,
+          "audioEnd": 153.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 159.66,
+          "sourceText": "头发白一片",
+          "audioStart": 153.21686956521737,
+          "audioEnd": 153.26686956521738,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 161.54,
+          "sourceText": "听海风",
+          "audioStart": 155.2031304347826,
+          "audioEnd": 155.2531304347826,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 162.9,
+          "sourceText": "奏起回忆的老唱片",
+          "audioStart": 156.64,
+          "audioEnd": 159.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 195.56,
+          "sourceText": "做相同改变",
+          "audioStart": 189.04,
+          "audioEnd": 192.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 199.14,
+          "sourceText": "想把你 手牵",
+          "audioStart": 192.5,
+          "audioEnd": 194.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 201.39,
+          "sourceText": "漫步在海边",
+          "audioStart": 194.7877094972067,
+          "audioEnd": 194.8377094972067,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 202.72,
+          "sourceText": "看浪花一片",
+          "audioStart": 196.14,
+          "audioEnd": 198.04,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 204.62,
+          "sourceText": "让晚霞",
+          "audioStart": 198.09360501567397,
+          "audioEnd": 198.14360501567398,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 205.91,
+          "sourceText": "衬托你可爱的笑颜",
+          "audioStart": 199.42,
+          "audioEnd": 202.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 209.48,
+          "sourceText": "想和你 相约",
+          "audioStart": 202.94,
+          "audioEnd": 205.26,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 211.85,
+          "sourceText": "就算我们都",
+          "audioStart": 205.26,
+          "audioEnd": 206.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 213.16,
+          "sourceText": "头发白一片",
+          "audioStart": 206.58746666666667,
+          "audioEnd": 206.63746666666668,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 215.07,
+          "sourceText": "那句话",
+          "audioStart": 208.52293333333333,
+          "audioEnd": 208.57293333333334,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 216.35,
+          "sourceText": "就让它停留心里面",
+          "audioStart": 209.82,
+          "audioEnd": 212.96,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

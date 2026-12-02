@@ -163,17 +163,17 @@
     "timedLineCount": 49
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-55-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 332.974,
+    "audioDurationSeconds": 332.975,
     "sourceFirstLine": {
       "t": 1.02,
       "text": "思い出していたのは"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 4.34,
       "similarity": 0.875,
       "recognizedText": "思い出してのは",
@@ -196,7 +196,7 @@
           "meanProbability": 0.899,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": 4.0
+        "residualSeconds": 4
       },
       {
         "sourceLine": {
@@ -216,6 +216,344 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-55",
+      "rowKey": "アヤノの幸福理論",
+      "audioSha256": "6c14d68d2d0868aef46608072d13ab8f7e24db14dd02b9b6b5dc9629659bafc7",
+      "sourceId": 26440340,
+      "sourceSha256": "d4b7fa9de458ed6d1b19e0f525e43eebffcd15a23415691c0223f55521cff4eb",
+      "durationSeconds": 332.974807,
+      "humanVerified": false,
+      "evidenceSha256": "19b43398cc76e9c0e227131510c9072a1f77de44cfcca90002065ead8715db30",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "sourceIndices": [
+            25,
+            26,
+            27,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 1.02,
+          "sourceText": "思い出していたのは",
+          "audioStart": 0,
+          "audioEnd": 5.06,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 7.04,
+          "sourceText": "また、家族の事",
+          "audioStart": 6.077212249208024,
+          "audioEnd": 6.127212249208024,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 10.49,
+          "sourceText": "アヤノはお姉ちゃんだから",
+          "audioStart": 9.56,
+          "audioEnd": 14.82,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.24,
+          "sourceText": "皆の事、よろしくね",
+          "audioStart": 16.14,
+          "audioEnd": 18.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 59.2,
+          "sourceText": "大人に隠していた 過去がある",
+          "audioStart": 58.62,
+          "audioEnd": 63.18,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 64.88,
+          "sourceText": "怯えた顔で 僕は化物だから",
+          "audioStart": 65.04,
+          "audioEnd": 69.74,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 70.34,
+          "sourceText": "私は告げる そんなことはないよって",
+          "audioStart": 69.74,
+          "audioEnd": 75.12,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 75.98,
+          "sourceText": "真っ赤な色は主人公の色だから",
+          "audioStart": 75.7,
+          "audioEnd": 80.92,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 81.66,
+          "sourceText": "怯えていなくても、良いんだよ",
+          "audioStart": 80.92,
+          "audioEnd": 85.54,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 137.76,
+          "sourceText": "どれだけ 悲しくても",
+          "audioStart": 137.38,
+          "audioEnd": 141.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 142.3,
+          "sourceText": "このことは秘密だよ",
+          "audioStart": 141.9,
+          "audioEnd": 146.82,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 147.26,
+          "sourceText": "楽しくて陽が沈んだ",
+          "audioStart": 146.82,
+          "audioEnd": 153.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 183.52,
+          "sourceText": "狂い出していた 気付いたら もう",
+          "audioStart": 182.8,
+          "audioEnd": 189.4,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 189.73,
+          "sourceText": "誰にも 言えなくて",
+          "audioStart": 189.4,
+          "audioEnd": 195.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 195.65,
+          "sourceText": "嫌だ、嫌だよ。壊れるのは",
+          "audioStart": 195.78,
+          "audioEnd": 199.64,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 200.07,
+          "sourceText": "幸せの終わる世界が来る",
+          "audioStart": 199.64,
+          "audioEnd": 205.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 205.72,
+          "sourceText": "茜色、お願い。これ以上",
+          "audioStart": 205.67590192644482,
+          "audioEnd": 205.72590192644483,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 211.49,
+          "sourceText": "誰かの未来を壊さないで",
+          "audioStart": 211.84,
+          "audioEnd": 217.32,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 217.67,
+          "sourceText": "泣きながらまた、考える",
+          "audioStart": 217.72,
+          "audioEnd": 222.02,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 222.47,
+          "sourceText": "笑顔に隠したまま",
+          "audioStart": 222.02,
+          "audioEnd": 224.92000000000002,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 228.15,
+          "sourceText": "赤目色、それが私なら",
+          "audioStart": 228.84,
+          "audioEnd": 233.12,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 233.62,
+          "sourceText": "誰かの未来を救えるかな",
+          "audioStart": 233.12,
+          "audioEnd": 238.98000000000002,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 239.9,
+          "sourceText": "不器用で、情けない",
+          "audioStart": 240.18640429338103,
+          "audioEnd": 240.23640429338104,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 244.8,
+          "sourceText": "独りぼっちの作戦だ",
+          "audioStart": 245.7,
+          "audioEnd": 249.74,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 268.57,
+          "sourceText": "私が消えた あの日の秘密組織は",
+          "audioStart": 267.88,
+          "audioEnd": 272.3,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 274.09,
+          "sourceText": "ちゃんと笑って 暮らせているのかな",
+          "audioStart": 273.76,
+          "audioEnd": 279.12,
+          "similarity": 0.8387096774193549,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 279.73,
+          "sourceText": "きっと、私は 怒られちゃうなぁ",
+          "audioStart": 279.12,
+          "audioEnd": 283.58,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 283.87,
+          "sourceText": "だけど、ちゃんとお姉ちゃんになれたかな",
+          "audioStart": 283.58,
+          "audioEnd": 289.04,
+          "similarity": 0.9714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 289.86,
+          "sourceText": "思い出してみよう あの好きだった言葉",
+          "audioStart": 289.04,
+          "audioEnd": 298.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 299.24,
+          "sourceText": "幸せってなんだか不思議",
+          "audioStart": 298.88,
+          "audioEnd": 303.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 304.16,
+          "sourceText": "明日のこと、好きになれる",
+          "audioStart": 303.72,
+          "audioEnd": 309.92,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

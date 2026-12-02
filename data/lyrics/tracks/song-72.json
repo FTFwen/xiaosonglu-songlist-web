@@ -159,7 +159,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-72-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -169,7 +169,7 @@
       "text": "走り出した! 思いは強くするよ"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 4.4,
       "similarity": 0.7619047619047619,
       "recognizedText": "走り出した 思いは",
@@ -212,6 +212,234 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-72",
+      "rowKey": "CHASE!",
+      "audioSha256": "7bec97dcd834babc31ffd8523284aa6b565b173332c19a58667b72879b8bd750",
+      "sourceId": 1327263606,
+      "sourceSha256": "fbe8701ef251e3beb050ecd7202becc9bf3bd5f82a8a67ff55f72bd6977fb30b",
+      "durationSeconds": 252.517483,
+      "humanVerified": false,
+      "evidenceSha256": "adbe48fd1744fa23117d4dba9a279091b44d630fd5ce77fb4b039d76ce22c98a",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "sourceIndices": [
+            35,
+            36,
+            37,
+            38
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.71,
+          "sourceText": "走り出した! 思いは強くするよ",
+          "audioStart": 0,
+          "audioEnd": 7.04,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 6.32,
+          "sourceText": "悩んだら 君の手を握ろう",
+          "audioStart": 7.4,
+          "audioEnd": 11.92,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 26.18,
+          "sourceText": "大事な気持ちまるで裏切るように過ごした",
+          "audioStart": 27.8,
+          "audioEnd": 34.58,
+          "similarity": 0.8108108108108109,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 34.17,
+          "sourceText": "昨日にはもうバイバイして",
+          "audioStart": 35.02,
+          "audioEnd": 37.86,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.44,
+          "sourceText": "繰り返した リスクと後悔",
+          "audioStart": 37.86,
+          "audioEnd": 40.02,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.17,
+          "sourceText": "言い訳ばかり探して決めつけた",
+          "audioStart": 40.74260869565217,
+          "audioEnd": 40.79260869565217,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 45.49,
+          "sourceText": "振り回すのはやめて",
+          "audioStart": 46.36,
+          "audioEnd": 48.48,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.81,
+          "sourceText": "足を踏み出す 最初はこわいかも",
+          "audioStart": 49.22,
+          "audioEnd": 53.22,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 54.11,
+          "sourceText": "でも「進みたい」その心があれば!",
+          "audioStart": 54.56,
+          "audioEnd": 60.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 59.93,
+          "sourceText": "走り出した! 思いは強くするよ",
+          "audioStart": 60.42,
+          "audioEnd": 64.58,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 107.94,
+          "sourceText": "まだ届かないけど感じるから",
+          "audioStart": 108.44,
+          "audioEnd": 113.76,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 121.88,
+          "sourceText": "「笑顔が見たい」そう、みんながいれば!",
+          "audioStart": 122.42,
+          "audioEnd": 128.18,
+          "similarity": 0.9032258064516129,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 127.81,
+          "sourceText": "弾み出した! 思いは嘘じゃないよ",
+          "audioStart": 129.2,
+          "audioEnd": 134.14,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 133.48,
+          "sourceText": "涙から生まれる希望も",
+          "audioStart": 134.14,
+          "audioEnd": 138.82,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 139.1,
+          "sourceText": "目には見えない力で繋がる",
+          "audioStart": 140.4,
+          "audioEnd": 145.34,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 144.76,
+          "sourceText": "夢はいつか ほら輝きだすんだ!",
+          "audioStart": 145.34,
+          "audioEnd": 150.84,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 210.86,
+          "sourceText": "弾み出した! 思いは嘘じゃないよ",
+          "audioStart": 212.48,
+          "audioEnd": 217.42,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 216.8,
+          "sourceText": "涙から生まれる希望も",
+          "audioStart": 217.42,
+          "audioEnd": 222.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 222.42,
+          "sourceText": "目には見えない力で繋がる",
+          "audioStart": 224.72,
+          "audioEnd": 228.64,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 228.01,
+          "sourceText": "夢はいつか ほら輝きだすんだ!",
+          "audioStart": 228.64,
+          "audioEnd": 234.12,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

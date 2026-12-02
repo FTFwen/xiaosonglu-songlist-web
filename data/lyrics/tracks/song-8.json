@@ -158,18 +158,18 @@
     "timedLineCount": 64
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-8-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 225.187,
+    "audioDurationSeconds": 225.188,
     "sourceFirstLine": {
       "t": 2.81,
       "text": "我不停走在一条不回头的路"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
-      "endSeconds": 1.0,
+      "audioSeconds": 0,
+      "endSeconds": 1,
       "similarity": 0.23529411764705882,
       "recognizedText": "我要听一下",
       "meanProbability": 0.923,
@@ -178,6 +178,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-8",
+      "rowKey": "绝不认输",
+      "audioSha256": "65113a179ce71cf29fe2e00041ab0141dfe2e2398499479cd3cfd3408e8c2a1d",
+      "sourceId": 163180,
+      "sourceSha256": "5691a7de3f24ea2072a82e6f1579bbace4aab743ebf733621ed24b943e684674",
+      "durationSeconds": 225.187551,
+      "humanVerified": false,
+      "evidenceSha256": "e8f781cc1fdbddc67b2f86cc37817092b4a504eb8f3bb509f5989781399aaedd",
+      "sections": [
+        {
+          "sourceIndices": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 35,
+          "sourceTime": 105.82,
+          "sourceText": "这就是我无法忘记的日日夜夜",
+          "audioStart": 126.08,
+          "audioEnd": 128.58,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 108.52,
+          "sourceText": "当有很多人说我的舞曲很酷",
+          "audioStart": 128.58,
+          "audioEnd": 130.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 110.93,
+          "sourceText": "当有很多同行开始把我嫉妒",
+          "audioStart": 130.9,
+          "audioEnd": 133.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 113.26,
+          "sourceText": "没错 现实如此残酷",
+          "audioStart": 133.34,
+          "audioEnd": 135.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 115.42,
+          "sourceText": "这就是我一个不屈不挠的小人物",
+          "audioStart": 135.14,
+          "audioEnd": 138.18,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 118.17,
+          "sourceText": "当我变卖所有家当来到北京",
+          "audioStart": 138.18,
+          "audioEnd": 140.54,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 120.52,
+          "sourceText": "当我听到很多DJ说我神经",
+          "audioStart": 140.54,
+          "audioEnd": 142.92,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

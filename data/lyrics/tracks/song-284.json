@@ -159,7 +159,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-284-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,6 +179,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-284",
+      "rowKey": "小螺号",
+      "audioSha256": "83c4a8ff37a7837ab3082acfb539dfac6206d36a8d621061e02eafe8bbeded3d",
+      "sourceId": 2106816012,
+      "sourceSha256": "54c688a91c31ccf75f4526eedd0302bdcf4f545fc8c80688753926d5187e8883",
+      "durationSeconds": 75.008333,
+      "humanVerified": false,
+      "evidenceSha256": "340f5d9730bb0c4eb15f0a21fb66993a6d1318efb1221300c69d5659352619d3",
+      "sections": [
+        {
+          "sourceIndices": [
+            13,
+            18,
+            23,
+            24,
+            25,
+            26,
+            27
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 26.81,
+          "sourceText": "茫茫的海滩",
+          "audioStart": 25.78,
+          "audioEnd": 29.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 43.63,
+          "sourceText": "海鸥听了展翅飞",
+          "audioStart": 42.94,
+          "audioEnd": 44.78,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 55.6,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 54.58,
+          "audioEnd": 57,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 58,
+          "sourceText": "阿爸听了快快回喽",
+          "audioStart": 57.030420168067224,
+          "audioEnd": 57.08042016806722,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 60.36,
+          "sourceText": "茫茫的海滩",
+          "audioStart": 59.44,
+          "audioEnd": 63.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 64.03,
+          "sourceText": "蓝蓝的海水",
+          "audioStart": 63.02,
+          "audioEnd": 66.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 67.7,
+          "sourceText": "吹起了螺号",
+          "audioStart": 66.48,
+          "audioEnd": 70.04,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

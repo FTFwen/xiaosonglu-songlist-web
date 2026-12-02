@@ -159,7 +159,7 @@
     "timedLineCount": 68
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-388-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -171,7 +171,7 @@
     "anchorCandidate": {
       "audioSeconds": 1.94,
       "endSeconds": 2.58,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.833,
       "tokenPrefixOnly": false
@@ -179,6 +179,370 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-388",
+      "rowKey": "没那么简单",
+      "audioSha256": "0f127b37b9b1021957fe9066b0b96c15f6bad7fc9f4e475d045a913db7e4811a",
+      "sourceId": 239188,
+      "sourceSha256": "4a1a682b18cd1c5de744a736fbbd20a17e01a9af6905a912aeaf81966688146c",
+      "durationSeconds": 293.674667,
+      "humanVerified": false,
+      "evidenceSha256": "0e74b9ad002ad6c44d3246f84fae2fb9171da49e70727d7b2835dedebfd52694",
+      "sections": [
+        {
+          "sourceIndices": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            32,
+            33,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 21,
+          "sourceTime": 102.599,
+          "sourceText": "舒服窝在沙发里",
+          "audioStart": 99.3,
+          "audioEnd": 102.62,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 105.359,
+          "sourceText": "相爱没有那么容易",
+          "audioStart": 102.62,
+          "audioEnd": 105.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 108.879,
+          "sourceText": "每个人有他的脾气",
+          "audioStart": 105.96,
+          "audioEnd": 109.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 112.45,
+          "sourceText": "过了爱做梦的年纪",
+          "audioStart": 109.78,
+          "audioEnd": 113.3,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 116.299,
+          "sourceText": "轰轰烈烈不如平静",
+          "audioStart": 113.3,
+          "audioEnd": 116.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 119.629,
+          "sourceText": "幸福没有那么容易",
+          "audioStart": 116.84,
+          "audioEnd": 120.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 123.3,
+          "sourceText": "才会特别让人着迷",
+          "audioStart": 120.28,
+          "audioEnd": 123.98,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 126.7,
+          "sourceText": "什么都不懂的年纪",
+          "audioStart": 123.98,
+          "audioEnd": 127.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 130.4,
+          "sourceText": "曾经最掏心",
+          "audioStart": 127.68,
+          "audioEnd": 129.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 132.33,
+          "sourceText": "所以最开心 曾经",
+          "audioStart": 129.66,
+          "audioEnd": 136.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 147.1,
+          "sourceText": "就能去爱 别的全不看",
+          "audioStart": 144.4,
+          "audioEnd": 149.62,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 152.27,
+          "sourceText": "变得实际 也许好也许坏各一半",
+          "audioStart": 149.62,
+          "audioEnd": 156.18,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 188.51,
+          "sourceText": "不想拥有太多情绪",
+          "audioStart": 184.62,
+          "audioEnd": 188.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 191.79,
+          "sourceText": "一杯红酒配电影",
+          "audioStart": 188.44,
+          "audioEnd": 191.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 195.74,
+          "sourceText": "在周末晚上 关上了手机",
+          "audioStart": 191.98,
+          "audioEnd": 195.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 202.6,
+          "sourceText": "相爱没有那么容易",
+          "audioStart": 198.88,
+          "audioEnd": 202.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 205.84,
+          "sourceText": "每个人有他的脾气",
+          "audioStart": 202.26,
+          "audioEnd": 206.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 209.42,
+          "sourceText": "过了爱做梦的年纪",
+          "audioStart": 206.02,
+          "audioEnd": 209.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 212.97,
+          "sourceText": "轰轰烈烈不如平静",
+          "audioStart": 209.54,
+          "audioEnd": 213.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 216.42,
+          "sourceText": "幸福没有那么容易",
+          "audioStart": 213.06,
+          "audioEnd": 216.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 220.02,
+          "sourceText": "才会特别让人着迷",
+          "audioStart": 217.26,
+          "audioEnd": 220.24,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 223.57,
+          "sourceText": "什么都不懂的年纪",
+          "audioStart": 220.24,
+          "audioEnd": 224.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 229.9,
+          "sourceText": "所以最开心 曾经",
+          "audioStart": 225.88,
+          "audioEnd": 233.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 238,
+          "sourceText": "相爱没有那么容易",
+          "audioStart": 234.42,
+          "audioEnd": 238,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 241.43,
+          "sourceText": "每个人有他的脾气",
+          "audioStart": 238,
+          "audioEnd": 241.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 244.97,
+          "sourceText": "过了爱做梦的年纪",
+          "audioStart": 241.62,
+          "audioEnd": 245.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 248.61,
+          "sourceText": "轰轰烈烈不如平静",
+          "audioStart": 245.42,
+          "audioEnd": 248.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 252.07,
+          "sourceText": "幸福没有那么容易",
+          "audioStart": 248.72,
+          "audioEnd": 252.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 255.57,
+          "sourceText": "才会特别让人着迷",
+          "audioStart": 252.12,
+          "audioEnd": 255.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 259.15,
+          "sourceText": "什么都不懂的年纪",
+          "audioStart": 255.88,
+          "audioEnd": 259.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 263.61,
+          "sourceText": "曾经最掏心",
+          "audioStart": 259.72,
+          "audioEnd": 261.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 265.39,
+          "sourceText": "所以最开心 曾经",
+          "audioStart": 261.58,
+          "audioEnd": 267.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 274.34,
+          "sourceText": "想念最伤心",
+          "audioStart": 269.71999999999997,
+          "audioEnd": 272.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 276.45,
+          "sourceText": "但却最动心 的记忆",
+          "audioStart": 273.08,
+          "audioEnd": 283.52,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -173,7 +173,7 @@
     "timedLineCount": 27
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-347-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -193,6 +193,110 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-347",
+      "rowKey": "月夜見海月",
+      "audioSha256": "5e8eff92114158cf1e1fc96d47c1813cd19b41f814a01a4d1d2dc446a2f89de4",
+      "sourceId": 2621677275,
+      "sourceSha256": "f4814ad442afb3bc32af79163a28fd3cd5671277d12d17004c35f6f88d896204",
+      "durationSeconds": 233.109333,
+      "humanVerified": false,
+      "evidenceSha256": "60aaa2fac242655d547566a4bec0e4cc86272978395ddf836e25b0059950441b",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 27.729,
+          "sourceText": "私にはないものを 欲しがるのは駄目でしょうか",
+          "audioStart": 30.159999999999997,
+          "audioEnd": 35.5,
+          "similarity": 0.7894736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 34.485,
+          "sourceText": "カラフルに彩った 鱗は花弁(はなびら)のドレス",
+          "audioStart": 36.088392466053435,
+          "audioEnd": 36.13839246605343,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 41.427,
+          "sourceText": "似合うわけないくせに 夢見るのは変でしょうか",
+          "audioStart": 42.18,
+          "audioEnd": 49.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 48.106,
+          "sourceText": "どうして この身体はいつも透明だ",
+          "audioStart": 49.04,
+          "audioEnd": 55.86,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 54.991,
+          "sourceText": "下手なりに泳ごうか 願うだけじゃ",
+          "audioStart": 56.38,
+          "audioEnd": 60.98,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 60.804,
+          "sourceText": "海の月にはなれない",
+          "audioStart": 62.08,
+          "audioEnd": 65.04,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 64.463,
+          "sourceText": "ただ 流れてゆく毎日に サヨナラをしよう",
+          "audioStart": 65.04,
+          "audioEnd": 71.84,
+          "similarity": 0.9444444444444444,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 71.108,
+          "sourceText": "大丈夫 誰より知っている 涙の味なら",
+          "audioStart": 72.76,
+          "audioEnd": 78.7,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

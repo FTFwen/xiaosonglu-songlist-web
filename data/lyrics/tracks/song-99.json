@@ -134,7 +134,7 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-99-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -146,7 +146,7 @@
     "anchorCandidate": {
       "audioSeconds": 2.98,
       "endSeconds": 3.44,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "先",
       "meanProbability": 0.718,
       "tokenPrefixOnly": false
@@ -154,7 +154,495 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-99",
+      "rowKey": "绿色",
+      "audioSha256": "d264ad8acdc65eec567632a39444a4134351f1cd97b32d903da2bcc6bdb86fd7",
+      "sourceId": 1345848098,
+      "sourceSha256": "e56e361909ab49adefaa581bd3e00500c123828aff510958212bdf6a0d6394c4",
+      "durationSeconds": 279.150295,
+      "humanVerified": false,
+      "evidenceSha256": "62a575e6c62045170fb63024d45977b9773295f1b9420b3e04fdcef3b6130744",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        },
+        {
+          "sourceIndices": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 25.85,
+          "sourceText": "说不痛苦那是假的",
+          "audioStart": 34.74,
+          "audioEnd": 38.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.32,
+          "sourceText": "毕竟我的心也是肉做的",
+          "audioStart": 38.74,
+          "audioEnd": 43.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 33.7,
+          "sourceText": "你离开时我心里的彩虹",
+          "audioStart": 43.12,
+          "audioEnd": 46.8,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 37.6,
+          "sourceText": "就变成灰色",
+          "audioStart": 46.8,
+          "audioEnd": 50.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 41.57,
+          "sourceText": "说不心酸那是假的",
+          "audioStart": 50.48,
+          "audioEnd": 54.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 45.02,
+          "sourceText": "如果我真的没那么爱过",
+          "audioStart": 54.5,
+          "audioEnd": 58.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 48.94,
+          "sourceText": "爱着一个没有灵魂的人",
+          "audioStart": 58.3,
+          "audioEnd": 61.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 52.43,
+          "sourceText": "世界都是黑色",
+          "audioStart": 61.74,
+          "audioEnd": 65.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 56.67,
+          "sourceText": "若不是你突然闯进 我生活",
+          "audioStart": 65.66,
+          "audioEnd": 69.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 60.52,
+          "sourceText": "我怎会把死守的寂寞 放任了",
+          "audioStart": 69.88,
+          "audioEnd": 73.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.459,
+          "sourceText": "爱我的话你都说",
+          "audioStart": 73.92,
+          "audioEnd": 75.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 66.459,
+          "sourceText": "爱我的事你不做",
+          "audioStart": 75.86,
+          "audioEnd": 77.88,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 68.469,
+          "sourceText": "我却把甜言蜜语当做你爱我的躯壳",
+          "audioStart": 77.88,
+          "audioEnd": 81.34,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 72.89,
+          "sourceText": "你的悲伤难过我不参破",
+          "audioStart": 82.26,
+          "audioEnd": 84.74,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 76.31,
+          "sourceText": "我也会把曾经的且过 当施舍",
+          "audioStart": 85.84728260869566,
+          "audioEnd": 85.89728260869566,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 80.25,
+          "sourceText": "不去计较你太多",
+          "audioStart": 89.98,
+          "audioEnd": 91.68,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 82.25,
+          "sourceText": "从此你在我心里",
+          "audioStart": 91.68,
+          "audioEnd": 93.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 104.48,
+          "sourceText": "说很快活那是假的",
+          "audioStart": 113.58,
+          "audioEnd": 117.2,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 107.989,
+          "sourceText": "你的名字依然那么深刻",
+          "audioStart": 117.2,
+          "audioEnd": 121.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 111.94,
+          "sourceText": "每个字都刺穿我的心脏",
+          "audioStart": 121.38,
+          "audioEnd": 125.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 115.739,
+          "sourceText": "那鲜明的痛是红色",
+          "audioStart": 125.04,
+          "audioEnd": 128.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 119.569,
+          "sourceText": "若不是你突然闯进 我生活",
+          "audioStart": 128.96,
+          "audioEnd": 132.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 123.51,
+          "sourceText": "我怎会把死守的寂寞 放任了",
+          "audioStart": 132.84,
+          "audioEnd": 136.76,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 127.4,
+          "sourceText": "爱我的话你都说",
+          "audioStart": 136.76,
+          "audioEnd": 138.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 129.439,
+          "sourceText": "爱我的事你不做",
+          "audioStart": 138.74,
+          "audioEnd": 140.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 131.4,
+          "sourceText": "我却把甜言蜜语当做你爱我的躯壳",
+          "audioStart": 140.78,
+          "audioEnd": 145.12,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 135.77,
+          "sourceText": "你的悲伤难过我不参破",
+          "audioStart": 145.12,
+          "audioEnd": 148.6,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 139.199,
+          "sourceText": "我也会把曾经的且过 当施舍",
+          "audioStart": 148.60066032695804,
+          "audioEnd": 148.65066032695805,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 143.21,
+          "sourceText": "不去计较你太多",
+          "audioStart": 152.6720888983866,
+          "audioEnd": 152.7220888983866,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 145.129,
+          "sourceText": "从此你在我心里",
+          "audioStart": 154.62,
+          "audioEnd": 156.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 213.979,
+          "sourceText": "若不是你突然闯进 我生活",
+          "audioStart": 223.4,
+          "audioEnd": 227.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 217.879,
+          "sourceText": "我怎会把死守的寂寞 放任了",
+          "audioStart": 227.26,
+          "audioEnd": 231.32,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 221.789,
+          "sourceText": "爱我的话你都说",
+          "audioStart": 231.32,
+          "audioEnd": 233.14,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 223.83,
+          "sourceText": "爱我的事你不做",
+          "audioStart": 233.14,
+          "audioEnd": 235.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 225.8,
+          "sourceText": "我却把甜言蜜语当做你爱我的躯壳",
+          "audioStart": 235.18,
+          "audioEnd": 239.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 230.33,
+          "sourceText": "若不是你突然闯进 我生活",
+          "audioStart": 239.64,
+          "audioEnd": 242.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 233.66,
+          "sourceText": "我怎会把死守的寂寞 放任了",
+          "audioStart": 242.86,
+          "audioEnd": 246.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 237.569,
+          "sourceText": "爱我的话你都说",
+          "audioStart": 246.94,
+          "audioEnd": 248.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 239.58,
+          "sourceText": "爱我的事你不做",
+          "audioStart": 248.9,
+          "audioEnd": 250.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 241.599,
+          "sourceText": "我却把甜言蜜语当做你爱我的躯壳",
+          "audioStart": 250.94,
+          "audioEnd": 255.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 245.99,
+          "sourceText": "你的悲伤难过我不参破",
+          "audioStart": 255.3,
+          "audioEnd": 258.08,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 249.43,
+          "sourceText": "我也会把曾经的且过 当施舍",
+          "audioStart": 258.9648457670879,
+          "audioEnd": 259.01484576708793,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 253.349,
+          "sourceText": "若不是你突然闯进 我生活",
+          "audioStart": 263.14,
+          "audioEnd": 266.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 257.319,
+          "sourceText": "我怎会把死守的寂寞 放任了",
+          "audioStart": 267.1555159235669,
+          "audioEnd": 267.2055159235669,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 261.199,
+          "sourceText": "爱我的话你都说",
+          "audioStart": 271.08,
+          "audioEnd": 272.66,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 263.23,
+          "sourceText": "爱我的事你不做",
+          "audioStart": 272.66,
+          "audioEnd": 274.72,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "绿色",
   "edition": "",

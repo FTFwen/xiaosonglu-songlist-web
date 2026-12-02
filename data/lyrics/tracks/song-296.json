@@ -158,11 +158,11 @@
     "timedLineCount": 68
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-296-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 237.547,
+    "audioDurationSeconds": 237.546,
     "sourceFirstLine": {
       "t": 13.725999999999999,
       "text": "窗外雨都停了"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 24.66,
       "endSeconds": 25.8,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.007,
       "tokenPrefixOnly": false
@@ -178,6 +178,244 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-296",
+      "rowKey": "走马",
+      "audioSha256": "1cc2a35f0be04c21374845d81279defe3dbff03e2395854ff05bde31a12f1848",
+      "sourceId": 30431367,
+      "sourceSha256": "1b88b9380f3ddc9a595cc9c0e976446b55bd6ae9a4082baeffdd65741fe3bd6d",
+      "durationSeconds": 237.546333,
+      "humanVerified": false,
+      "evidenceSha256": "efe9b632247bcb199c57821e656163fdae55f9aeeaec4a571b1f97dd4b5ec8d4",
+      "sections": [
+        {
+          "sourceIndices": [
+            29,
+            30,
+            31,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            45,
+            46
+          ]
+        },
+        {
+          "sourceIndices": [
+            61,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 29,
+          "sourceTime": 82.256,
+          "sourceText": "过了很久终于我愿抬头看",
+          "audioStart": 83.28,
+          "audioEnd": 87.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 85.406,
+          "sourceText": "你就在对岸等我勇敢",
+          "audioStart": 87.28,
+          "audioEnd": 90.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 88.256,
+          "sourceText": "你还是我的我的我的",
+          "audioStart": 90.2,
+          "audioEnd": 93.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 112.816,
+          "sourceText": "空荡荡的自我",
+          "audioStart": 114.72,
+          "audioEnd": 116.18,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 114.365,
+          "sourceText": "莫名地焦灼",
+          "audioStart": 116.76,
+          "audioEnd": 118.14,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 116.266,
+          "sourceText": "世界孤立我",
+          "audioStart": 118.14,
+          "audioEnd": 119.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 117.567,
+          "sourceText": "任它奚落",
+          "audioStart": 119.52127542226818,
+          "audioEnd": 119.57127542226817,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 119.167,
+          "sourceText": "我只保持我的沉默",
+          "audioStart": 121.22,
+          "audioEnd": 123.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 121.267,
+          "sourceText": "明白什么才是好的坏的",
+          "audioStart": 123.14,
+          "audioEnd": 126.88,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 126.171,
+          "sourceText": "散了太多无关的",
+          "audioStart": 128.02,
+          "audioEnd": 130.98,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 129.221,
+          "sourceText": "散了后我醒了醒了醒了",
+          "audioStart": 130.98,
+          "audioEnd": 134.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 136.828,
+          "sourceText": "过了很久终于我愿抬头看",
+          "audioStart": 138.76,
+          "audioEnd": 141.92,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 140.278,
+          "sourceText": "你就在对岸走得好慢",
+          "audioStart": 142.4,
+          "audioEnd": 144.82,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 208.856,
+          "sourceText": "空荡荡的自我",
+          "audioStart": 210.7,
+          "audioEnd": 212.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 211.91,
+          "sourceText": "世界孤立我",
+          "audioStart": 214.1,
+          "audioEnd": 215.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 213.61,
+          "sourceText": "任它奚落",
+          "audioStart": 215.70012303906492,
+          "audioEnd": 215.75012303906493,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 215.161,
+          "sourceText": "我只保持我的沉默",
+          "audioStart": 217.16,
+          "audioEnd": 219.2,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 217.417,
+          "sourceText": "明白什么才是好的坏的",
+          "audioStart": 219.2,
+          "audioEnd": 222.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 220.817,
+          "sourceText": "都散了",
+          "audioStart": 222.97209202322082,
+          "audioEnd": 223.02209202322084,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 222.068,
+          "sourceText": "散了太多无关的",
+          "audioStart": 224.36,
+          "audioEnd": 227,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 225.268,
+          "sourceText": "散了后我醒了醒了醒了",
+          "audioStart": 227,
+          "audioEnd": 233.56,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

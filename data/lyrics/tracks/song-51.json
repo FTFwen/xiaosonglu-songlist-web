@@ -136,7 +136,7 @@
     "timedLineCount": 29
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-51-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -146,9 +146,9 @@
       "text": "期待してすぐに諦めて"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 34.82,
-      "similarity": 1.0,
+      "similarity": 1,
       "recognizedText": "期待してすぐに諦めて",
       "meanProbability": 0.788,
       "tokenPrefixOnly": false
@@ -189,7 +189,171 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-51",
+      "rowKey": "君色に染まる",
+      "audioSha256": "a2d91d54d658d6fd4272433f2af613b00a12e1a155c96caded6ae11da55ce895",
+      "sourceId": 39443782,
+      "sourceSha256": "88f974c8d16427a1d63610c5e473e15a27a61a5f7744302018c24e4778f18d04",
+      "durationSeconds": 192.981429,
+      "humanVerified": false,
+      "evidenceSha256": "ec81006a6facddddd0972b68ea67055b7171de4e2e8522e8a66d35e346cdd71a",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 31.27,
+          "sourceText": "期待してすぐに諦めて",
+          "audioStart": 30.4,
+          "audioEnd": 35.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 35.98,
+          "sourceText": "曖昧な答えに流されては",
+          "audioStart": 35.18,
+          "audioEnd": 40.24,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 41.18,
+          "sourceText": "自分だけ置いて行かれるような",
+          "audioStart": 40.7,
+          "audioEnd": 45.44,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 45.88,
+          "sourceText": "そんなイメージが胸をつつく夜だ",
+          "audioStart": 45.44,
+          "audioEnd": 50.26,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 50.84,
+          "sourceText": "覚えてるような 覚えていないような",
+          "audioStart": 50.26,
+          "audioEnd": 55.26,
+          "similarity": 0.9032258064516129,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 55.82,
+          "sourceText": "憧れと記憶を彷徨うよ",
+          "audioStart": 55.204823410696264,
+          "audioEnd": 55.25482341069626,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 60.75,
+          "sourceText": "僕は君のために 君は僕のために",
+          "audioStart": 60.1,
+          "audioEnd": 65.48,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 65.83,
+          "sourceText": "生まれたならちょっと嬉しいね",
+          "audioStart": 65.48,
+          "audioEnd": 70.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 71.34,
+          "sourceText": "気付いたら君色に染まってるような",
+          "audioStart": 70.6,
+          "audioEnd": 75.82,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 80.88,
+          "sourceText": "ずっとわからないフリを続けてきたんだ",
+          "audioStart": 80.36,
+          "audioEnd": 86.84,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 87.41,
+          "sourceText": "この時が来るまで",
+          "audioStart": 86.84,
+          "audioEnd": 90.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 91.27,
+          "sourceText": "もしかして、君と釣り合ってないかな",
+          "audioStart": 90.4,
+          "audioEnd": 94.99000000000001,
+          "similarity": 0.967741935483871,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 96.25,
+          "sourceText": "そんな不安もたまに過るけれど",
+          "audioStart": 95.64,
+          "audioEnd": 100.44,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 100.88,
+          "sourceText": "いつも困らせてばかりでごめんね",
+          "audioStart": 100.44,
+          "audioEnd": 105.7,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "君色に染まる",
   "edition": "",

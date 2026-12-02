@@ -166,11 +166,11 @@
     "timedLineCount": 71
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-299-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 206.955,
+    "audioDurationSeconds": 206.954,
     "sourceFirstLine": {
       "t": 21.27,
       "text": "寒食过 云雨消"
@@ -178,7 +178,7 @@
     "anchorCandidate": {
       "audioSeconds": 25.46,
       "endSeconds": 25.72,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.002,
       "tokenPrefixOnly": false
@@ -186,6 +186,204 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-299",
+      "rowKey": "采茶纪",
+      "audioSha256": "864cf8ff968fc45de0d8fb22846c4833dc113934388ef7df813b3ae33ae2f344",
+      "sourceId": 2115066180,
+      "sourceSha256": "b5bfde85bd7f1aee019e4c8c04b3e83f0915ab2d50b611272a24d6b519596429",
+      "durationSeconds": 206.954333,
+      "humanVerified": false,
+      "evidenceSha256": "fbdbecab009c23e76fe1dd619c69ed2ecdbf39cfa18ec5a7287f57baa6ac68d3",
+      "sections": [
+        {
+          "sourceIndices": [
+            15,
+            16,
+            20,
+            25,
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "sourceIndices": [
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            48,
+            50
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 43.59,
+          "sourceText": "不准扯我小夹袄",
+          "audioStart": 44.58,
+          "audioEnd": 45.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 44.97,
+          "sourceText": "否则把你送给村头小母猫",
+          "audioStart": 45.92,
+          "audioEnd": 47.92,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 53.31,
+          "sourceText": "大事不太妙",
+          "audioStart": 54.26,
+          "audioEnd": 55.26,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 61.26,
+          "sourceText": "我怎能为藤条折腰",
+          "audioStart": 62.26,
+          "audioEnd": 65.46,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 67.65,
+          "sourceText": "农人多辛劳",
+          "audioStart": 68.88,
+          "audioEnd": 70.8,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 69.9,
+          "sourceText": "年年又岁岁复年年",
+          "audioStart": 70.8,
+          "audioEnd": 72.64,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 71.61,
+          "sourceText": "官茶重赋税高",
+          "audioStart": 72.7978217821782,
+          "audioEnd": 72.8478217821782,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 72.93,
+          "sourceText": "终究在所难逃",
+          "audioStart": 74.34,
+          "audioEnd": 75.6,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 113.28,
+          "sourceText": "只等客人到",
+          "audioStart": 114.5,
+          "audioEnd": 115.26,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 114.3,
+          "sourceText": "捧一摞碗 小心翼翼不乱摇",
+          "audioStart": 115.5123595505618,
+          "audioEnd": 115.5623595505618,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 117.03,
+          "sourceText": "茶小二 屋外叫",
+          "audioStart": 118.22191011235955,
+          "audioEnd": 118.27191011235955,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 118.62,
+          "sourceText": "出来招呼好",
+          "audioStart": 119.8,
+          "audioEnd": 120.3,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 119.67,
+          "sourceText": "老妇枯槁 单影无靠 进来歇歇脚",
+          "audioStart": 120.84606741573033,
+          "audioEnd": 120.89606741573033,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 122.31,
+          "sourceText": "俊小哥 去赶考",
+          "audioStart": 123.47617977528091,
+          "audioEnd": 123.52617977528091,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 123.96,
+          "sourceText": "多送你一勺",
+          "audioStart": 125.12,
+          "audioEnd": 125.74,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 128.91,
+          "sourceText": "恶霸又来路边闹",
+          "audioStart": 130.28,
+          "audioEnd": 131.26,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 133.32,
+          "sourceText": "这次先说好",
+          "audioStart": 134.24,
+          "audioEnd": 135.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -156,10 +156,12 @@ test('V3 raw source verification and shared zero preserve safe timing fallbacks'
   const staleData = sample();
   staleData.source.changedMetadata = true;
   const stalePip = await harness(t,{data:staleData}).open();
+  for (let attempt=0; lyricTexts(stalePip).length!==6 && attempt<10; attempt++) await new Promise(r => setTimeout(r, 5));
   assert.equal(lyricTexts(stalePip).length,6);
 
   const sharedPip = await harness(t,{data:sample(), fetch: url =>
     url.pathname==='/api/lyrics/offset'?sharedResponse(sharedRecord(0)):undefined}).open();
+  for (let attempt=0; lyricTexts(sharedPip).length!==6 && attempt<10; attempt++) await new Promise(r => setTimeout(r, 5));
   assert.equal(lyricTexts(sharedPip).length,6);
 });
 

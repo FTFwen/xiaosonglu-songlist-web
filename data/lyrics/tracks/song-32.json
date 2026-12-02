@@ -135,7 +135,7 @@
     "timedLineCount": 31
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-32-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -147,7 +147,7 @@
     "anchorCandidate": {
       "audioSeconds": 26.94,
       "endSeconds": 29.74,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "【音",
       "meanProbability": 0.014,
       "tokenPrefixOnly": false
@@ -155,7 +155,171 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-32",
+      "rowKey": "食虫植物",
+      "audioSha256": "a15cb9a1e43f9c9e7a543ffe115fc7de0fe091e03b47e797b3d6fe668a9007e3",
+      "sourceId": 1867921493,
+      "sourceSha256": "fb64fc89b7ad016fd0d6c4e161c7261de4acf19b1e4a1df79d4457a29f48ed19",
+      "durationSeconds": 161.237333,
+      "humanVerified": false,
+      "evidenceSha256": "20207ebe033cee2f85163dda30c7b0659679eb838d20010a3aa8c8f133a6a282",
+      "sections": [
+        {
+          "sourceIndices": [
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 16,
+          "sourceTime": 55.21,
+          "sourceText": "愛されたい、愛されたい",
+          "audioStart": 57.76,
+          "audioEnd": 61.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 70.943,
+          "sourceText": "吐かなくちゃ もう吐かなくちゃ",
+          "audioStart": 71.98,
+          "audioEnd": 75.34,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 74.873,
+          "sourceText": "さめざめ泣いても終電だ",
+          "audioStart": 75.9,
+          "audioEnd": 79,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 78.546,
+          "sourceText": "可愛くない、可愛くない",
+          "audioStart": 79.39072791891537,
+          "audioEnd": 79.44072791891537,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 82.47,
+          "sourceText": "可愛くないから、消えたい？",
+          "audioStart": 83.12,
+          "audioEnd": 86.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 86.38,
+          "sourceText": "現在開発中の",
+          "audioStart": 87.86,
+          "audioEnd": 91.52,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 94.198,
+          "sourceText": "「あたしのすべてが",
+          "audioStart": 94.2,
+          "audioEnd": 98.56,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 98.167,
+          "sourceText": "あの子ならいいのに」",
+          "audioStart": 99.46,
+          "audioEnd": 101.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 102.119,
+          "sourceText": "満たされない、満たされない",
+          "audioStart": 104.7,
+          "audioEnd": 108.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 106.265,
+          "sourceText": "満たされない、のは、フィーリング、",
+          "audioStart": 109.10774379839874,
+          "audioEnd": 109.15774379839874,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 109.738,
+          "sourceText": "理解されない、理解されたい",
+          "audioStart": 112.8,
+          "audioEnd": 116.02,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 133.366,
+          "sourceText": "満たされたい、満たされたい",
+          "audioStart": 136.26,
+          "audioEnd": 139.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 137.035,
+          "sourceText": "満たされない、から、嫌い",
+          "audioStart": 139.86916885849553,
+          "audioEnd": 139.91916885849554,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 140.97,
+          "sourceText": "愛されたい、愛されたい",
+          "audioStart": 143.74,
+          "audioEnd": 147.28,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "食虫植物",
   "edition": "",

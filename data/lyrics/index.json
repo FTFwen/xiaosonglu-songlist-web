@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T09:49:50.776Z",
+  "generatedAt": "2026-12-02T11:10:58.547Z",
   "expected": 430,
   "processed": 430,
   "matchCounts": {
@@ -11,12 +11,12 @@
     "version_review_required": 17
   },
   "alignmentCounts": {
-    "anchor_not_found": 243,
+    "anchor_not_found": 142,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 121,
-    "pending_asr": 13,
-    "spotcheck_review_required": 26,
-    "timing_drift_review_required": 2,
+    "asr_local_section_candidate": 248,
+    "pending_asr": 5,
+    "spotcheck_review_required": 9,
+    "timing_drift_review_required": 1,
     "unavailable": 7,
     "version_review_required": 17
   },
@@ -2142,7 +2142,7 @@
       "songName": "渊（Deep Down）",
       "path": "tracks/song-275.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1966832918,
       "audioSha256": "13fdd8139890f44e9bf9e31420968624de0d39daf44e9dad74bb9019b33b220e"
     },
@@ -2152,7 +2152,7 @@
       "songName": "恋爱告急",
       "path": "tracks/song-276.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1401226842,
       "audioSha256": "e305d1984d912c31c76124a9809109f188773c777701d5c06c51dcd3444da01d"
     },
@@ -2192,7 +2192,7 @@
       "songName": "月が綺麗ね",
       "path": "tracks/song-28.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3341026792,
       "audioSha256": "cd283abd4d71769abb86b2de6d7c32207c6a936af0526e4cebd58121aa8dd403"
     },
@@ -2242,7 +2242,7 @@
       "songName": "小螺号",
       "path": "tracks/song-284.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2106816012,
       "audioSha256": "83c4a8ff37a7837ab3082acfb539dfac6206d36a8d621061e02eafe8bbeded3d"
     },
@@ -2252,7 +2252,7 @@
       "songName": "农夫渔夫",
       "path": "tracks/song-285.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 350760,
       "audioSha256": "a28fd1cacf4ac7b2a63d2f7ae0d7a9c817d782f7e436b7a566ca76ae131fd8f3"
     },
@@ -2262,7 +2262,7 @@
       "songName": "ハッピーエンド",
       "path": "tracks/song-286.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 441116300,
       "audioSha256": "8723b7c8a37cfd81f201e2d89cf4372a31b408226ff7bcb8b18a96ab0f71c35f"
     },
@@ -2282,7 +2282,7 @@
       "songName": "月が綺麗ねと言われたい!（第一遍）",
       "path": "tracks/song-288.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3341026792,
       "audioSha256": "961cf7cc3a6a69e581f1421c0e6a0e7ed75d372086b54d0e4c5cb7e8976315d9"
     },
@@ -2292,7 +2292,7 @@
       "songName": "月が綺麗ねと言われたい!（第二遍）",
       "path": "tracks/song-289.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3341026792,
       "audioSha256": "0f5dae8586739cc6d456e9df797d08265336c7982e8185fd6f4661b2d7e4912e"
     },
@@ -2302,7 +2302,7 @@
       "songName": "偏食",
       "path": "tracks/song-29.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1841222221,
       "audioSha256": "c685b04d2680f99e7a84cf4bd94a16cb639a167b422db06018fe112f01e8a040"
     },
@@ -2322,7 +2322,7 @@
       "songName": "惊鹊",
       "path": "tracks/song-291.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1840749937,
       "audioSha256": "6bbd293e548068485f7a801696c9a8e77373268a5c83296afd81eb294353a207"
     },
@@ -2342,7 +2342,7 @@
       "songName": "梦境与魔女",
       "path": "tracks/song-293.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 452093215,
       "audioSha256": "7991c67cd8ecc440b021b05f82c655595496d206a6f2d91bfbe646d0b028b590"
     },
@@ -2352,7 +2352,7 @@
       "songName": "易燃易爆炸",
       "path": "tracks/song-294.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 30431376,
       "audioSha256": "a5eb2c3eaf6d181ab88ab869fb9266eb4023d9dc18becb99e54ab8f4b2b5b030"
     },
@@ -2362,7 +2362,7 @@
       "songName": "奇妙能力歌",
       "path": "tracks/song-295.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 30431366,
       "audioSha256": "3365f04049a77d6c9d403f4ae1d81bde9e6d6511574956a52b69ce1c039ce1cf"
     },
@@ -2372,7 +2372,7 @@
       "songName": "走马",
       "path": "tracks/song-296.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 30431367,
       "audioSha256": "1cc2a35f0be04c21374845d81279defe3dbff03e2395854ff05bde31a12f1848"
     },
@@ -2382,7 +2382,7 @@
       "songName": "余命3日少女",
       "path": "tracks/song-297.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3339196338,
       "audioSha256": "a77a872b39a55a767d61aa0afd550067ec476bce1aec1373813e4acad39277f0"
     },
@@ -2392,7 +2392,7 @@
       "songName": "ドライフラワー",
       "path": "tracks/song-298.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1485033549,
       "audioSha256": "3ab0401cdfa44af6f819ae0643badb3537b8bfbdddf178801864dad1cc5fb160"
     },
@@ -2402,7 +2402,7 @@
       "songName": "采茶纪",
       "path": "tracks/song-299.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2115066180,
       "audioSha256": "864cf8ff968fc45de0d8fb22846c4833dc113934388ef7df813b3ae33ae2f344"
     },
@@ -2422,7 +2422,7 @@
       "songName": "春日影",
       "path": "tracks/song-30.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2149887904,
       "audioSha256": "0448782a544bcbd9127f08d8912630bb6d18222e545537dedd507867e8ab6ea1"
     },
@@ -2442,7 +2442,7 @@
       "songName": "秘宝",
       "path": "tracks/song-301.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1366000915,
       "audioSha256": "4ec6ae2f804d86c28aa0e311c6ac8566ac67846d166105d4fbefe3bc9b8c319e"
     },
@@ -2452,7 +2452,7 @@
       "songName": "流年如歌",
       "path": "tracks/song-302.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1831474126,
       "audioSha256": "7383d302f7db4321047a5a5cdafe61049f48e7557b463814f5e680a8a4718989"
     },
@@ -2472,7 +2472,7 @@
       "songName": "星愿",
       "path": "tracks/song-304.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 497769792,
       "audioSha256": "08ea3864bd14add5bbab81d407eab45f72746a54ae2ad007a0512ca4d3d51217"
     },
@@ -2482,7 +2482,7 @@
       "songName": "绮云泽",
       "path": "tracks/song-305.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1923262125,
       "audioSha256": "7e14bec18d89af8feed47bb76c3b00bf1dc58342bc3bd4c47d75e026fdf6a0be"
     },
@@ -2492,7 +2492,7 @@
       "songName": "永不失联的爱",
       "path": "tracks/song-306.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 523250334,
       "audioSha256": "ffd47cfb26ee34e8f65a5334edb57fc428e86fd1c9109cd7fc5458a9c499ae67"
     },
@@ -2502,7 +2502,7 @@
       "songName": "梦语",
       "path": "tracks/song-307.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 33190543,
       "audioSha256": "00d4b1fa188c253350d770a04cfddc17b6f0e7ba7ea1e05cd9d57b8a39cc0f4a"
     },
@@ -2522,7 +2522,7 @@
       "songName": "路过人间",
       "path": "tracks/song-309.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1888915574,
       "audioSha256": "b25cffe0616ed3475a301a7ebd993f55363a0e4fd9e7fe9fa302d6337666fd76"
     },
@@ -2542,7 +2542,7 @@
       "songName": "冻夏",
       "path": "tracks/song-310.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1877233190,
       "audioSha256": "73280dcc415bd54437a017d5c982b5d3024b72c77be5b3b407ef8b5ac917fff6"
     },
@@ -2552,7 +2552,7 @@
       "songName": "フォニイ",
       "path": "tracks/song-311.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1900172235,
       "audioSha256": "1eacff282ea197e073d55b6dc89334ae12e06a8a9e4bf1e5ceb9a471d44bf952"
     },
@@ -2562,7 +2562,7 @@
       "songName": "なでなで",
       "path": "tracks/song-312.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1912898097,
       "audioSha256": "6fed59e137e54fdddd9638fa164a1e0f91a2f800ba3c9346fda34f82b41b323b"
     },
@@ -2572,7 +2572,7 @@
       "songName": "笑忘书",
       "path": "tracks/song-313.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 299601,
       "audioSha256": "47f10701527933fcbd35d9dc86d0d193ced3f7677362b88554a39fa4f6eaf950"
     },
@@ -2582,7 +2582,7 @@
       "songName": "如愿",
       "path": "tracks/song-314.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1888381008,
       "audioSha256": "c1b0f023005338777b29cb0dc82ab3f1f91060ce0fcf38f0466e5d97c32bcdd1"
     },
@@ -2592,7 +2592,7 @@
       "songName": "回る空うさぎ",
       "path": "tracks/song-315.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 458231455,
       "audioSha256": "df2e509be126d0eca1de7b207c50b3d7277906e83f0dc8116467750cdd2f7481"
     },
@@ -2602,7 +2602,7 @@
       "songName": "心拍数♯0822",
       "path": "tracks/song-316.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 22677419,
       "audioSha256": "16d85e39d3793f721e9888a1290e4fa7377bfe85c5578d5adf220f2c576e3287"
     },
@@ -2622,7 +2622,7 @@
       "songName": "传奇",
       "path": "tracks/song-318.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 298838,
       "audioSha256": "b827359c68307817dc3619e4ffedbc6bd9f6587b35bf37fbe87bcb6f46631b86"
     },
@@ -2632,7 +2632,7 @@
       "songName": "泡沫",
       "path": "tracks/song-319.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2071698173,
       "audioSha256": "7438246d350ad3f4ee79e39ffb82c9da2cdfb462cfa3da4ddfe6f6d525dd8d9d"
     },
@@ -2642,7 +2642,7 @@
       "songName": "食虫植物",
       "path": "tracks/song-32.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1867921493,
       "audioSha256": "a15cb9a1e43f9c9e7a543ffe115fc7de0fe091e03b47e797b3d6fe668a9007e3"
     },
@@ -2672,7 +2672,7 @@
       "songName": "海底",
       "path": "tracks/song-322.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1430583016,
       "audioSha256": "e06f0add1c10087ae7ec63d4f37477d4e5193c1fd66c911bc864e29dfb870773"
     },
@@ -2682,7 +2682,7 @@
       "songName": "红豆",
       "path": "tracks/song-323.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 299936,
       "audioSha256": "16d532fc76bebea27b3caab177d2071b7dabb24b37cbac42fcdd0991c0dfe36f"
     },
@@ -2702,7 +2702,7 @@
       "songName": "鳥の詩",
       "path": "tracks/song-325.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 28151022,
       "audioSha256": "70d03e3b1d97e1148e9f28fbf09440e915966989ebe17caf55adb948c624a7ef"
     },
@@ -2712,7 +2712,7 @@
       "songName": "扉をあけて",
       "path": "tracks/song-326.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 555959,
       "audioSha256": "1bbbb19114aff83df3a9d11f9d9334b43e063d9a45601faff0afd2621eefa4e8"
     },
@@ -2742,7 +2742,7 @@
       "songName": "猪之歌",
       "path": "tracks/song-329.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 308780,
       "audioSha256": "21ab6b14062efa824dd5e49cd179d15e891d4bf52c8d3c46d4f53c6b2aa85f8b"
     },
@@ -2762,7 +2762,7 @@
       "songName": "束花线",
       "path": "tracks/song-330.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3418660048,
       "audioSha256": "1e9278c6faaec83d1c2559f59020940e340b13a9b50734740fbffa68a5e16652"
     },
@@ -2772,7 +2772,7 @@
       "songName": "数鸭子",
       "path": "tracks/song-331.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2081793137,
       "audioSha256": "ca8b1e86302e55f1c48ed5284bad21e9a5874dd78aa5d8a41820b2f2f3d920bf"
     },
@@ -2802,7 +2802,7 @@
       "songName": "TIAN TIAN",
       "path": "tracks/song-334.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2707332868,
       "audioSha256": "d8d05a6e8f5bcd3419ae8e34326a2f890fe100691bf9bc1a3306932fdae5d15e"
     },
@@ -2822,7 +2822,7 @@
       "songName": "天生反骨的鸵鸟",
       "path": "tracks/song-336.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2010607045,
       "audioSha256": "6ec1950b17bee04f606ae2738ee7bddf09675919f2d04f240aef5995f94bdd0f"
     },
@@ -2832,7 +2832,7 @@
       "songName": "入秋的第一场雨真让人矫情",
       "path": "tracks/song-337.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1909424935,
       "audioSha256": "3451ef1b073f078ae744dc6666349df8f57bd98b34a7d0108a608dda85885fd5"
     },
@@ -2842,7 +2842,7 @@
       "songName": "光与影的对白",
       "path": "tracks/song-338.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1963053471,
       "audioSha256": "e478a10095ab9c79ca9430143d05c4fcc8d99fefe70103b86d4c9c3dce605184"
     },
@@ -2852,7 +2852,7 @@
       "songName": "星降る海",
       "path": "tracks/song-339.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3340112782,
       "audioSha256": "edc4e13dfeb34b7d560d6185a85f7050fb3156f73d4a5f093a0e7ba6d8de001a"
     },
@@ -2872,7 +2872,7 @@
       "songName": "地球最後の告白を",
       "path": "tracks/song-340.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 26212270,
       "audioSha256": "be2d302df528c69bb3ac86f8c2a0a10e9d31ddeff4c7ada9a4a90a6e6500a498"
     },
@@ -2882,7 +2882,7 @@
       "songName": "ぼくのかみさま",
       "path": "tracks/song-341.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2652699636,
       "audioSha256": "39b87b3fa021d5a99ad3a5da7a38758d53f2cb48b3d082be8e15b63696f4b542"
     },
@@ -2892,7 +2892,7 @@
       "songName": "オノマトペ",
       "path": "tracks/song-342.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1838030532,
       "audioSha256": "e5538db14b24ef7ad4a13ff941f33e53f49d308418de0b9fca9b90c15f6bdc9c"
     },
@@ -2922,7 +2922,7 @@
       "songName": "一人行者",
       "path": "tracks/song-345.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 526116050,
       "audioSha256": "7adfbd03ded63f41596776f1091832fe7823ea10377863d59a66be03eb5120a9"
     },
@@ -2932,7 +2932,7 @@
       "songName": "哀温ノ詩",
       "path": "tracks/song-346.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1834949969,
       "audioSha256": "727b7e964c817635a2e9d32f0ddf4e845c15120f1a13da5fefce812e85900b59"
     },
@@ -2942,7 +2942,7 @@
       "songName": "月夜見海月",
       "path": "tracks/song-347.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2621677275,
       "audioSha256": "5e8eff92114158cf1e1fc96d47c1813cd19b41f814a01a4d1d2dc446a2f89de4"
     },
@@ -2982,7 +2982,7 @@
       "songName": "群青",
       "path": "tracks/song-350.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1472480890,
       "audioSha256": "598fe7412dcde1d200c6c9a18042d637ac31227c2c80bf9f5875b306a39003cc"
     },
@@ -2992,7 +2992,7 @@
       "songName": "祝福",
       "path": "tracks/song-351.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1983292457,
       "audioSha256": "ac17c955841dec0de522664af161754e21f103ca340857c309bbfb17be44bce9"
     },
@@ -3012,7 +3012,7 @@
       "songName": "一梦千宵",
       "path": "tracks/song-353.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1913873767,
       "audioSha256": "ca400566d35d613170ead81ce424e28ae246d147be264e4fb715cc58b743cf24"
     },
@@ -3022,7 +3022,7 @@
       "songName": "メルト",
       "path": "tracks/song-354.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 825736,
       "audioSha256": "0fd231ce319193f706e09fc1077be864dbd4e8f76f2aecf98aadb4528a891f9c"
     },
@@ -3032,7 +3032,7 @@
       "songName": "EMOTION",
       "path": "tracks/song-355.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1960852862,
       "audioSha256": "720e146a70c4fc2b26f7e45dda9ce874c15c5663b9cd707a81cf0de891383027"
     },
@@ -3042,7 +3042,7 @@
       "songName": "泛泛人类不会祈祷",
       "path": "tracks/song-356.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2085763107,
       "audioSha256": "f8b653cb5aa20bdd77527fe8914a07a4cf9ebe87ba3e1b22eda00476438f5fa6"
     },
@@ -3062,7 +3062,7 @@
       "songName": "不可思議のカルテ",
       "path": "tracks/song-358.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1313052943,
       "audioSha256": "2aa78023aca6c3873c49eccefda5613171a95275ded05455e98d3928f782caeb"
     },
@@ -3072,7 +3072,7 @@
       "songName": "ちっちゃな私",
       "path": "tracks/song-359.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2084302199,
       "audioSha256": "24a1f96734be23d6a0fb9dc332bafed7fbfff20c88d4b748c3810f81c0f7517f"
     },
@@ -3092,7 +3092,7 @@
       "songName": "また あした",
       "path": "tracks/song-360.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 28138666,
       "audioSha256": "4996377cfd97f80ab4b03c5a64dce658a097cc2472ef07d1f2818bc4bab9956b"
     },
@@ -3102,7 +3102,7 @@
       "songName": "东京不太热",
       "path": "tracks/song-361.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1478965386,
       "audioSha256": "812c8f8f1121d6ecf2f0c2f4807b6606427012306b0c0c620491702282368a5a"
     },
@@ -3112,7 +3112,7 @@
       "songName": "普通朋友",
       "path": "tracks/song-362.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 150623,
       "audioSha256": "ca0069b8c448832de48677894925719f266e62e71271b1e2f18477327de4c5d0"
     },
@@ -3142,7 +3142,7 @@
       "songName": "得了吧张小姐",
       "path": "tracks/song-365.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1329820228,
       "audioSha256": "1094507ed4cd9c7f36d94d9d5400046c8375ddca79a5e4ecb6ccf6926f3d0afb"
     },
@@ -3152,7 +3152,7 @@
       "songName": "宝贝",
       "path": "tracks/song-366.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1883959452,
       "audioSha256": "4b44bccf3f103d9c40a254fa74b0d0014c017930ed4dee01ebbd67b0c348c2b3"
     },
@@ -3162,7 +3162,7 @@
       "songName": "CLEAR",
       "path": "tracks/song-367.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 534066224,
       "audioSha256": "fa547a4bd0573a2b726eff6121f6a49a0f42bb9a734bd2855b8856b2cc16c680"
     },
@@ -3172,7 +3172,7 @@
       "songName": "Catch You Catch Me",
       "path": "tracks/song-368.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 28762528,
       "audioSha256": "0619731527a77686c6db7f929800d1e54ea5287f2601a2ad6364e0736ad95695"
     },
@@ -3202,7 +3202,7 @@
       "songName": "海海海",
       "path": "tracks/song-370.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3346074369,
       "audioSha256": "7fd55a01caf14513352c40a0e2de714e80448cfb3cc5c847fccc11b2af562d56"
     },
@@ -3232,7 +3232,7 @@
       "songName": "就让这大雨全都落下",
       "path": "tracks/song-373.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1984475097,
       "audioSha256": "2d810422592f0e829311f5d38cf555bfa2dc1a25337087efd83be7aabb8237e4"
     },
@@ -3242,7 +3242,7 @@
       "songName": "伪善者",
       "path": "tracks/song-374.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1929356674,
       "audioSha256": "b7215dd97448e06670840734a11f1b2ae2ab6007863660bb7dc145a6615a54a3"
     },
@@ -3252,7 +3252,7 @@
       "songName": "辞职信",
       "path": "tracks/song-375.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3378909144,
       "audioSha256": "cb3ab9500c250b25d3de4701d36b89cf648d33628e16ed404825ab873ce82f1d"
     },
@@ -3262,7 +3262,7 @@
       "songName": "暗恋人类日记",
       "path": "tracks/song-376.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1962946869,
       "audioSha256": "72f3ef287d9ee963805808ba160420ec84630c0b9a32d7c10224be13111e6d52"
     },
@@ -3282,7 +3282,7 @@
       "songName": "巫山云",
       "path": "tracks/song-378.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1463239438,
       "audioSha256": "293cbe4288a491b8eb8e9545be7efaa817700ade07a8170deeb94dd2f85bc3f8"
     },
@@ -3302,7 +3302,7 @@
       "songName": "苍蝇",
       "path": "tracks/song-38.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3392513819,
       "audioSha256": "86bf4d083c4e2908abf2f79b1fa1d4bca2bd30bfddc0e16eef60ce77bc01af6a"
     },
@@ -3332,7 +3332,7 @@
       "songName": "一片柳叶响山坳",
       "path": "tracks/song-382.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1804555737,
       "audioSha256": "bce41ceac0bfab417e0e6323a2daaa325b18e067e8f80cbe6be844090d060490"
     },
@@ -3342,7 +3342,7 @@
       "songName": "咸咸的",
       "path": "tracks/song-383.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 484708741,
       "audioSha256": "1aa953194609efe0c1bee06659dcae0fbf3a417e6d2a1591a0cd9684f87d77b3"
     },
@@ -3352,7 +3352,7 @@
       "songName": "ツギハギスタッカート",
       "path": "tracks/song-384.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 30148963,
       "audioSha256": "77bee02fedcad57eff27892a41bce16aabd38fadbf8a62e6b3b9664dbda82950"
     },
@@ -3362,7 +3362,7 @@
       "songName": "ヒッチコック",
       "path": "tracks/song-385.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 557581315,
       "audioSha256": "bb2feabf501a9a95688d6b5819d13a1e71b8c8f122ef0414512f3100e699e9c8"
     },
@@ -3392,7 +3392,7 @@
       "songName": "没那么简单",
       "path": "tracks/song-388.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 239188,
       "audioSha256": "0f127b37b9b1021957fe9066b0b96c15f6bad7fc9f4e475d045a913db7e4811a"
     },
@@ -3402,7 +3402,7 @@
       "songName": "套马杆",
       "path": "tracks/song-389.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3349052584,
       "audioSha256": "a331da4b8ed1e3b2353e8ef140b929107cfaac0c8dc0223f072edb2cd8eb9998"
     },
@@ -3412,7 +3412,7 @@
       "songName": "一半一半",
       "path": "tracks/song-39.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 32628084,
       "audioSha256": "4e609f6720058b2588893a9fcdd95ce95a411e058a7fec3209b41ad7496e7987"
     },
@@ -3422,7 +3422,7 @@
       "songName": "山外小楼夜听雨",
       "path": "tracks/song-390.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 405597568,
       "audioSha256": "0c9806ba6f7119e819ea5982c0de1c17aae240de4fd7fd9f9fc0108ec9e53e10"
     },
@@ -3462,7 +3462,7 @@
       "songName": "半壶纱",
       "path": "tracks/song-394.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 28793140,
       "audioSha256": "9769aabbb279ec1bf4153f207ffcc44dad95bf445fbc00c7e9ee1a7b242aa78a"
     },
@@ -3482,7 +3482,7 @@
       "songName": "我的一个道姑朋友",
       "path": "tracks/song-396.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1367452194,
       "audioSha256": "42f8ea9df47c7261ca90578064091fd69c0a959f4325dddd9c9af5ab1889cb23"
     },
@@ -3512,7 +3512,7 @@
       "songName": "倾尽天下",
       "path": "tracks/song-399.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 27571867,
       "audioSha256": "945a1606a9a9dc1f1290c2a9eeae8ea77ed51f5fcaed33aa68d6f2aab3de20f0"
     },
@@ -3532,7 +3532,7 @@
       "songName": "我多想说再见啊",
       "path": "tracks/song-40.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2052910904,
       "audioSha256": "7b15852312082ce73e9e7ea4da5ab949ce230cf455639cfda03e796216e04156"
     },
@@ -3572,7 +3572,7 @@
       "songName": "不问天",
       "path": "tracks/song-403.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1824454149,
       "audioSha256": "ceed601ce44fb0b1e7d1fe4ececdea4fec2dbd467f6caadf547d7930fba0ac70"
     },
@@ -3612,7 +3612,7 @@
       "songName": "情绪未响应",
       "path": "tracks/song-407.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2661119343,
       "audioSha256": "7bff171d4634f97ed471b4257cbb2c6aead6d966de9003dbaac98ecc6d813bf2"
     },
@@ -3622,7 +3622,7 @@
       "songName": "½如梦",
       "path": "tracks/song-408.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1437363540,
       "audioSha256": "4bfe77ada1792e511e427e58d993a6c3870841bb247728830fc42a213105de11"
     },
@@ -3632,7 +3632,7 @@
       "songName": "还是你的笑容最可爱",
       "path": "tracks/song-409.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1927432302,
       "audioSha256": "012fb366ef0c909aabf2da1415b8fe0fed8b9dd380c23bc9374d8e255968f43f"
     },
@@ -3652,7 +3652,7 @@
       "songName": "海芋恋",
       "path": "tracks/song-410.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 168039,
       "audioSha256": "b4a8c46108eb76d171cd35d739f32f51708fa0d5f9bfcf9493b6be85c626517b"
     },
@@ -3662,7 +3662,7 @@
       "songName": "瘦子",
       "path": "tracks/song-411.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2132838764,
       "audioSha256": "ac810d421cd4e297e4ca8add23b319332f7cdc5c24e2fc7777094bfb2ee8f3a4"
     },
@@ -3672,7 +3672,7 @@
       "songName": "我只在乎你",
       "path": "tracks/song-412.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1888076998,
       "audioSha256": "c4fc51d1ed0615ab913275df49f99f71f57f717ca1a79aafd4ca0b52dd910b39"
     },
@@ -3752,7 +3752,7 @@
       "songName": "山遥路远",
       "path": "tracks/song-46.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2040826236,
       "audioSha256": "d64a84733af021c1bca8481a72545627e55385541726e028e0d545b84b864ab6"
     },
@@ -3772,7 +3772,7 @@
       "songName": "雨爱",
       "path": "tracks/song-48.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 316100,
       "audioSha256": "6c66d333ed556181e79daccb4b317c9bde95835e5b3cf7f1be463269fd9e9a99"
     },
@@ -3782,7 +3782,7 @@
       "songName": "世界は恋に落ちている",
       "path": "tracks/song-49.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 28891491,
       "audioSha256": "5969631361c206e3cb3809900b0d9c4259516e5eb5f6e40a0c1d2bb9a5b7b8c7"
     },
@@ -3792,7 +3792,7 @@
       "songName": "后来",
       "path": "tracks/song-5.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 254574,
       "audioSha256": "c149795db53a9df45e6281b0bb2637c908c600c738df21befc5ef46a5d2a9767"
     },
@@ -3812,7 +3812,7 @@
       "songName": "君色に染まる",
       "path": "tracks/song-51.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 39443782,
       "audioSha256": "a2d91d54d658d6fd4272433f2af613b00a12e1a155c96caded6ae11da55ce895"
     },
@@ -3852,7 +3852,7 @@
       "songName": "アヤノの幸福理論",
       "path": "tracks/song-55.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 26440340,
       "audioSha256": "6c14d68d2d0868aef46608072d13ab8f7e24db14dd02b9b6b5dc9629659bafc7"
     },
@@ -3862,7 +3862,7 @@
       "songName": "都落ち",
       "path": "tracks/song-56.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2036445126,
       "audioSha256": "982c59ee630c2e33d7f540e9191875122f96bde5879c1fb969f45fce480e595d"
     },
@@ -3872,7 +3872,7 @@
       "songName": "可愛くてごめん",
       "path": "tracks/song-57.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1996929972,
       "audioSha256": "4af6030ee3d3455fe699dfe30cf8d025f307e498c9613f56596914daf95aaf6f"
     },
@@ -3882,7 +3882,7 @@
       "songName": "風になる",
       "path": "tracks/song-58.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 643034,
       "audioSha256": "91f460e56d8253374cfcb363d2e8bbd71867cf9803c88ec9b7557e6257109566"
     },
@@ -3932,7 +3932,7 @@
       "songName": "所以我伸出了手",
       "path": "tracks/song-62.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2688916758,
       "audioSha256": "8570bd0ad1c8ba8c85a5c15a62f447efe091821354488878e2d92a516b273adc"
     },
@@ -3972,7 +3972,7 @@
       "songName": "聘书",
       "path": "tracks/song-66.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2681734305,
       "audioSha256": "17def90b703daf0e763222f7707328a364ad678abecdf2c27cdb0e6e6c64bac9"
     },
@@ -3982,7 +3982,7 @@
       "songName": "蝴蝶",
       "path": "tracks/song-67.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2750754678,
       "audioSha256": "3887e0dd9f004d9ba1083676046c5c1c1ec9b991bb5cf1ebce66a26ee0e92862"
     },
@@ -3992,7 +3992,7 @@
       "songName": "シリウスの心臓",
       "path": "tracks/song-68.json",
       "matchStatus": "matched",
-      "alignmentStatus": "timing_drift_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1907751320,
       "audioSha256": "fa121436747929e3994c78891c7157c07a6219f733ea8653d87beceed869217a"
     },
@@ -4002,7 +4002,7 @@
       "songName": "アスノヨゾラ哨戒班",
       "path": "tracks/song-69.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 30870173,
       "audioSha256": "63429fd19a835296321cad6f7979f110d8f067616eec0d376ff409992a552667"
     },
@@ -4012,7 +4012,7 @@
       "songName": "木偶",
       "path": "tracks/song-7.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1323302995,
       "audioSha256": "1770ae7d1845022472454f23c91a414e51c397d4d8d361cd96c8ad33583663bd"
     },
@@ -4042,7 +4042,7 @@
       "songName": "CHASE!",
       "path": "tracks/song-72.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1327263606,
       "audioSha256": "7bec97dcd834babc31ffd8523284aa6b565b173332c19a58667b72879b8bd750"
     },
@@ -4052,7 +4052,7 @@
       "songName": "MORE JUMP MORE!",
       "path": "tracks/song-73.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1854231422,
       "audioSha256": "97565984b932b56d3b9a437f95730135ace3a9a235fed067f7a3714d01f68d99"
     },
@@ -4062,7 +4062,7 @@
       "songName": "私、アイドル宣言",
       "path": "tracks/song-74.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 541511317,
       "audioSha256": "fe01759312a44de180e25ca59d2b721e23fb08a46c8b5e857c1fe1cb8862a086"
     },
@@ -4072,7 +4072,7 @@
       "songName": "おともだち",
       "path": "tracks/song-75.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2602239731,
       "audioSha256": "8b759386e63f14f5f59f85b2f7dff788a654865ed15dcdf69cf3e5eaa02b87f5"
     },
@@ -4122,7 +4122,7 @@
       "songName": "绝不认输",
       "path": "tracks/song-8.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 163180,
       "audioSha256": "65113a179ce71cf29fe2e00041ab0141dfe2e2398499479cd3cfd3408e8c2a1d"
     },
@@ -4132,7 +4132,7 @@
       "songName": "SOS",
       "path": "tracks/song-80.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2126481191,
       "audioSha256": "af9578a74b03d183b0664e63f2a6dc4bf4c96c37940fecae68f2cfb8654c76e5"
     },
@@ -4142,7 +4142,7 @@
       "songName": "私のSymphony",
       "path": "tracks/song-81.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2103448203,
       "audioSha256": "2f4b5315d95c84c56184a2cdecf7a88952096c5aa23f266ef5341887a0396709"
     },
@@ -4162,7 +4162,7 @@
       "songName": "アイドル",
       "path": "tracks/song-83.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2034742057,
       "audioSha256": "90153558364d7f2cf1cfdae5fbc153f8f5c329b744f7a275a96e08c30b180825"
     },
@@ -4172,7 +4172,7 @@
       "songName": "二人セゾン",
       "path": "tracks/song-84.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 443882735,
       "audioSha256": "142302705807ffe6c4c9432c5aafb7352bcf1540aa8d393a431771c6eedef6d9"
     },
@@ -4182,7 +4182,7 @@
       "songName": "Fly me to the star",
       "path": "tracks/song-85.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1297747109,
       "audioSha256": "131633c969314d5100311e10fd830b4ddc0f01aef0e102ad02c9886baa5fa903"
     },
@@ -4192,7 +4192,7 @@
       "songName": "I LOVE U",
       "path": "tracks/song-86.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 28830337,
       "audioSha256": "264436f98d123f57ac174b6abb02368fd368aba3797abe8152c9227bfcd11219"
     },
@@ -4212,7 +4212,7 @@
       "songName": "纸星瓶",
       "path": "tracks/song-88.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2091419020,
       "audioSha256": "850febf8e7128c84e19dcd8b7ff11d3cf195ec91ec2e44e2d9256cf799ecf6c7"
     },
@@ -4242,7 +4242,7 @@
       "songName": "栖凰",
       "path": "tracks/song-90.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1319596898,
       "audioSha256": "ab7e271727a53b3aed3b4772d34480a5c102863ad7d4a7782f365b1cd2d3fbf7"
     },
@@ -4252,7 +4252,7 @@
       "songName": "多情岸",
       "path": "tracks/song-91.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 863034934,
       "audioSha256": "e6960af7ad1b8ebae3210cfb165a7d590a4b59bef4c538dbb6fafc9a0faa3334"
     },
@@ -4272,7 +4272,7 @@
       "songName": "夏恋慕",
       "path": "tracks/song-93.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1335529596,
       "audioSha256": "df46b044f308fdb0666881139312fbf33ec8015661d60cdfdea45ed76be9cf7e"
     },
@@ -4282,7 +4282,7 @@
       "songName": "夏霞",
       "path": "tracks/song-94.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1867150097,
       "audioSha256": "fb7ac1dd68dc3a5b28a9cc42dbf47221ce9f6c0bf59b60c3bbdd406b282ed508"
     },
@@ -4302,7 +4302,7 @@
       "songName": "光",
       "path": "tracks/song-96.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1885205681,
       "audioSha256": "e5f52ab1446fb962327186b375aef8a6f9e34b670b58161fcd40c03026865c04"
     },
@@ -4332,7 +4332,7 @@
       "songName": "绿色",
       "path": "tracks/song-99.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1345848098,
       "audioSha256": "d264ad8acdc65eec567632a39444a4134351f1cd97b32d903da2bcc6bdb86fd7"
     }

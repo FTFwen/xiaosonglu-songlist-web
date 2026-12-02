@@ -164,19 +164,19 @@
     "timedLineCount": 73
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-293-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 195.563,
+    "audioDurationSeconds": 195.562,
     "sourceFirstLine": {
       "t": 1.51,
       "text": "「从前，有一个失去了记忆的小女孩」"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 30.32,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "只",
       "meanProbability": 0.031,
       "tokenPrefixOnly": false
@@ -184,6 +184,204 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-293",
+      "rowKey": "梦境与魔女",
+      "audioSha256": "7991c67cd8ecc440b021b05f82c655595496d206a6f2d91bfbe646d0b028b590",
+      "sourceId": 452093215,
+      "sourceSha256": "3cdd5ecf8f0dc5b27f5ca63bcb41a97ee08efd2b5a73cc6d5283318861ef6a70",
+      "durationSeconds": 195.562333,
+      "humanVerified": false,
+      "evidenceSha256": "694f4ec60bc3a22b015bd82145fa2478e70729ad3f38f028330a244c16ba079e",
+      "sections": [
+        {
+          "sourceIndices": [
+            28,
+            29,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "sourceIndices": [
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            57,
+            58,
+            59,
+            60,
+            62,
+            67
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 28,
+          "sourceTime": 77.38,
+          "sourceText": "世界正在倾倒",
+          "audioStart": 59.9,
+          "audioEnd": 61.54,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 80.55,
+          "sourceText": "看这燃烧的人间多可笑",
+          "audioStart": 62.8,
+          "audioEnd": 65.44,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 85.33,
+          "sourceText": "来吧和 梦境的魔女来舞蹈",
+          "audioStart": 67.94,
+          "audioEnd": 71.38,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 88.7,
+          "sourceText": "就让腐朽尽情燃烧",
+          "audioStart": 71.38516728624536,
+          "audioEnd": 71.43516728624536,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 90.71,
+          "sourceText": "在烈火中拥抱缠绕",
+          "audioStart": 73.44,
+          "audioEnd": 75.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 136.65,
+          "sourceText": "看那红色飞舞闪耀",
+          "audioStart": 119.3,
+          "audioEnd": 120.98,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 138.72,
+          "sourceText": "映入瞳孔的唯一讯号",
+          "audioStart": 121.72,
+          "audioEnd": 123.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 141.23,
+          "sourceText": "淹没这无聊世界 挑起暗涌",
+          "audioStart": 123.96,
+          "audioEnd": 127.38,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 144.62,
+          "sourceText": "就让腐朽尽情燃烧",
+          "audioStart": 127.33147540983606,
+          "audioEnd": 127.38147540983606,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 146.72,
+          "sourceText": "在烈火中拥抱缠绕",
+          "audioStart": 129.42,
+          "audioEnd": 131.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 149.27,
+          "sourceText": "沾满鲜血的赞歌 仿若嘲笑",
+          "audioStart": 131.92,
+          "audioEnd": 135.28,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 177.4,
+          "sourceText": "当思念冲开监牢",
+          "audioStart": 159.36,
+          "audioEnd": 161,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 178.85,
+          "sourceText": "是谁在我耳边宣告",
+          "audioStart": 161.46,
+          "audioEnd": 163.22,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 181.31,
+          "sourceText": "这无数命运巨轮不受打扰",
+          "audioStart": 163.9,
+          "audioEnd": 167.34,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 184.81,
+          "sourceText": "就算人间太多无聊",
+          "audioStart": 167.34,
+          "audioEnd": 169.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 189.32,
+          "sourceText": "烈火焚烧过大地终要停消",
+          "audioStart": 171.96,
+          "audioEnd": 175.14,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 202.71,
+          "sourceText": "绝不要求饶",
+          "audioStart": 185.82,
+          "audioEnd": 187.44,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

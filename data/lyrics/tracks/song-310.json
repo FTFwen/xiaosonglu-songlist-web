@@ -166,11 +166,11 @@
     "timedLineCount": 44
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-310-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 235.883,
+    "audioDurationSeconds": 235.882,
     "sourceFirstLine": {
       "t": 12.674,
       "text": "视野之中 傍晚晴空 墨蓝色街灯"
@@ -186,6 +186,310 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-310",
+      "rowKey": "冻夏",
+      "audioSha256": "73280dcc415bd54437a017d5c982b5d3024b72c77be5b3b407ef8b5ac917fff6",
+      "sourceId": 1877233190,
+      "sourceSha256": "91531e987e18a43866f86f4cd3f5ec26c7bfaae6941732325e390785579105ed",
+      "durationSeconds": 235.882333,
+      "humanVerified": false,
+      "evidenceSha256": "0cc2d038aaeee15f9ec1e5562c6951b5940f2d94705ab5a58516effe134fbcbe",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            8,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 23.754,
+          "sourceText": "目的地在 天际铁穹 或森起楼丛",
+          "audioStart": 26.95,
+          "audioEnd": 31.27,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 34.99,
+          "sourceText": "俯瞰着经过 未曾入眠的城市",
+          "audioStart": 37.75,
+          "audioEnd": 40.45,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 45.831,
+          "sourceText": "看路灯点亮 映出灰尘的舞池",
+          "audioStart": 48.89,
+          "audioEnd": 51.59,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 48.87,
+          "sourceText": "盘旋着询问 昨天发生了何事",
+          "audioStart": 52.01,
+          "audioEnd": 54.43,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 51.64,
+          "sourceText": "晚风追逐渐行渐远的落日",
+          "audioStart": 54.43,
+          "audioEnd": 60.57,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 58.45,
+          "sourceText": "明天你会在哪 下一个远处吗",
+          "audioStart": 60.57,
+          "audioEnd": 65.73,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 63.725,
+          "sourceText": "呼喊着应答 听不到 触不到 彼此想法",
+          "audioStart": 66.61,
+          "audioEnd": 71.19,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 68.397,
+          "sourceText": "前往同一座高塔",
+          "audioStart": 71.19,
+          "audioEnd": 74.15,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 72.416,
+          "sourceText": "你留下我的身影",
+          "audioStart": 74.91,
+          "audioEnd": 77.73,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 75.006,
+          "sourceText": "留给某夜的梦境",
+          "audioStart": 77.73,
+          "audioEnd": 80.51,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 93.05,
+          "sourceText": "镜头里晕染的暮色",
+          "audioStart": 95.53,
+          "audioEnd": 101.05,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 127.187,
+          "sourceText": "光圈之中 色彩起落 如常地发生",
+          "audioStart": 130.33,
+          "audioEnd": 135.21,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 132.567,
+          "sourceText": "往复变迁 总是那一种",
+          "audioStart": 135.21,
+          "audioEnd": 137.41,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 138.153,
+          "sourceText": "偶然相遇 你的剪影 恰留在天空",
+          "audioStart": 140.79000000000002,
+          "audioEnd": 146.35,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 143.755,
+          "sourceText": "忽然黄昏 竟会荒谬地不同",
+          "audioStart": 146.35,
+          "audioEnd": 151.09,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 148.813,
+          "sourceText": "昨天也",
+          "audioStart": 151.646335078534,
+          "audioEnd": 151.69633507853402,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 149.294,
+          "sourceText": "匆忙中路过 不愿入眠的城市",
+          "audioStart": 152.15,
+          "audioEnd": 154.87,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 160.329,
+          "sourceText": "游荡到顶层 寻找光影的流逝",
+          "audioStart": 163.67,
+          "audioEnd": 165.79,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 163.293,
+          "sourceText": "向快门询问 今天会发生何事",
+          "audioStart": 166.83,
+          "audioEnd": 168.73,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 166.111,
+          "sourceText": "你的回答恰好在这刻停滞",
+          "audioStart": 168.73,
+          "audioEnd": 172.89,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 172.885,
+          "sourceText": "明天你会去哪 又一次旅行吗",
+          "audioStart": 174.95,
+          "audioEnd": 180.95,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 178.254,
+          "sourceText": "沉默地应答 听不到 触不到 彼此想法",
+          "audioStart": 180.95,
+          "audioEnd": 185.63,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 182.819,
+          "sourceText": "离开同一座高塔",
+          "audioStart": 185.63,
+          "audioEnd": 188.57,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 186.777,
+          "sourceText": "我刻画你的身影",
+          "audioStart": 189.33,
+          "audioEnd": 192.13,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 189.354,
+          "sourceText": "留在模糊的风景",
+          "audioStart": 192.13,
+          "audioEnd": 193.79,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 196.195,
+          "sourceText": "途经过嘈杂的灯火",
+          "audioStart": 199.59,
+          "audioEnd": 204.29,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 201.94,
+          "sourceText": "有你的一颗 仰望着闪烁",
+          "audioStart": 204.29,
+          "audioEnd": 209.87,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 207.515,
+          "sourceText": "镜头里晕染的暮色",
+          "audioStart": 209.87,
+          "audioEnd": 215.79,
+          "similarity": 0.875,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -163,11 +163,11 @@
     "timedLineCount": 56
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-40-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 288.02,
+    "audioDurationSeconds": 288.021,
     "sourceFirstLine": {
       "t": 1.9340000000000002,
       "text": "原唱/词/曲/编曲：柯立可"
@@ -183,6 +183,120 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-40",
+      "rowKey": "我多想说再见啊",
+      "audioSha256": "7b15852312082ce73e9e7ea4da5ab949ce230cf455639cfda03e796216e04156",
+      "sourceId": 2052910904,
+      "sourceSha256": "77cf75b6cfe447e0ea9e0023e504d98cf7c8f87d68142973dff72178827d9f4b",
+      "durationSeconds": 288.020884,
+      "humanVerified": false,
+      "evidenceSha256": "e5f414409489c5358e85f369c788c1b4622dd35552aab076cd06ba771a7f6acd",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 55.56,
+          "sourceText": "印象中少年的身影",
+          "audioStart": 57.14,
+          "audioEnd": 59.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 58.32,
+          "sourceText": "有着清澈的眼睛",
+          "audioStart": 59.96,
+          "audioEnd": 62.22,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 60.57,
+          "sourceText": "嘴里还说着",
+          "audioStart": 62.22,
+          "audioEnd": 63.1,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 61.8,
+          "sourceText": "因为我们还年轻",
+          "audioStart": 63.36,
+          "audioEnd": 65.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 63.27,
+          "sourceText": "所以总有再一次的权力",
+          "audioStart": 65.02,
+          "audioEnd": 68.94,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 67.8,
+          "sourceText": "我也想说再见啊",
+          "audioStart": 69.52,
+          "audioEnd": 71.14,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 69.9,
+          "sourceText": "风月梦话 把想与念留下",
+          "audioStart": 72.4,
+          "audioEnd": 75.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 74.31,
+          "sourceText": "可看到窗台 微微摇曳的花 却难以自拔",
+          "audioStart": 75.92,
+          "audioEnd": 82.18,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 80.67,
+          "sourceText": "曾经路上的 风吹 雨打 有一个灯塔",
+          "audioStart": 82.18,
+          "audioEnd": 86,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

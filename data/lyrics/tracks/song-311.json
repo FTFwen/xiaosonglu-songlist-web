@@ -165,7 +165,7 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-311-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -177,7 +177,7 @@
     "anchorCandidate": {
       "audioSeconds": 7.46,
       "endSeconds": 8.86,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.001,
       "tokenPrefixOnly": false
@@ -185,6 +185,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-311",
+      "rowKey": "フォニイ",
+      "audioSha256": "1eacff282ea197e073d55b6dc89334ae12e06a8a9e4bf1e5ceb9a471d44bf952",
+      "sourceId": 1900172235,
+      "sourceSha256": "31abaa5a5a6e454b745598dd283ebf548004d21af09dfe4ea3947933dcd4e71c",
+      "durationSeconds": 193.365333,
+      "humanVerified": false,
+      "evidenceSha256": "97f0cc05fa744a8e11d80614cd38fc538e86e0698cd8f5fbe2b2f828246e06fb",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            6,
+            12,
+            13,
+            16,
+            17,
+            19,
+            24,
+            25,
+            28,
+            29,
+            31,
+            32,
+            33,
+            34,
+            36
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 5.748,
+          "sourceText": "何故ならば総ては嘘で出来ている",
+          "audioStart": 8.98,
+          "audioEnd": 12.6,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 27.606,
+          "sourceText": "絶望の雨はあたしの傘を突いて",
+          "audioStart": 30.439999999999998,
+          "audioEnd": 34.28,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 50.126,
+          "sourceText": "パパッパラパッパララッパッパ",
+          "audioStart": 53.02,
+          "audioEnd": 54.92,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 52.17,
+          "sourceText": "謎々かぞえて遊びましょう",
+          "audioStart": 55.68,
+          "audioEnd": 58.3,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 61.527,
+          "sourceText": "簡単なことも解らないわ あたしって何だっけ",
+          "audioStart": 65.06,
+          "audioEnd": 68.85,
+          "similarity": 0.6842105263157895,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 66.626,
+          "sourceText": "それすら夜の手に絆されて 愛のように消える消える",
+          "audioStart": 69.34,
+          "audioEnd": 74.2,
+          "similarity": 0.6829268292682927,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 77.658,
+          "sourceText": "嘘に絡まっているあたしはフォニイ",
+          "audioStart": 80.24,
+          "audioEnd": 83.9,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 106.515,
+          "sourceText": "如何して愛なんてものに群がりそれを欲して生きるのだ",
+          "audioStart": 109.6,
+          "audioEnd": 114.65,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 112.186,
+          "sourceText": "今日も泳いでいる夜の電車が通り去っていく",
+          "audioStart": 114.88,
+          "audioEnd": 119.72,
+          "similarity": 0.8947368421052632,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 119.989,
+          "sourceText": "謎々騙して歌いましょう",
+          "audioStart": 123.46,
+          "audioEnd": 126.18,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 123.577,
+          "sourceText": "タタッタラタッタララッタッタ",
+          "audioStart": 126.18,
+          "audioEnd": 128.4,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 140.381,
+          "sourceText": "散々な日々は変わらないわ",
+          "audioStart": 144.08,
+          "audioEnd": 148.66,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 146.044,
+          "sourceText": "絶望の雨は止まないわ",
+          "audioStart": 148.66,
+          "audioEnd": 154.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 151.592,
+          "sourceText": "さようならも言えぬ儘 泣いたフォニイ",
+          "audioStart": 154.18251944887058,
+          "audioEnd": 154.2325194488706,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 156.713,
+          "sourceText": "嘘に絡まっている　ただ",
+          "audioStart": 159.28,
+          "audioEnd": 161.52,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 165.535,
+          "sourceText": "それすら夜の手に絆されて 愛のように消える",
+          "audioStart": 168.92,
+          "audioEnd": 173.26,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

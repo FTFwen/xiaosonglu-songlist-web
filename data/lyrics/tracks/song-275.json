@@ -135,11 +135,11 @@
     "timedLineCount": 50
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-275-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 226.603,
+    "audioDurationSeconds": 226.602,
     "sourceFirstLine": {
       "t": 4.52,
       "text": "监棚配唱：Wario@X-studio"
@@ -148,6 +148,220 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-275",
+      "rowKey": "渊（Deep Down）",
+      "audioSha256": "13fdd8139890f44e9bf9e31420968624de0d39daf44e9dad74bb9019b33b220e",
+      "sourceId": 1966832918,
+      "sourceSha256": "686432b85430307e49e8a19ddac11cd1052ba2caac5a7f161661f9a4d99ab499",
+      "durationSeconds": 226.602333,
+      "humanVerified": false,
+      "evidenceSha256": "87103fad35510630265b1672e5521a420294931ea49dbcb7bab343ea81a3c297",
+      "sections": [
+        {
+          "sourceIndices": [
+            32,
+            35,
+            36,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 32,
+          "sourceTime": 88.76,
+          "sourceText": "还我一点安慰",
+          "audioStart": 88.52,
+          "audioEnd": 92.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 108.86,
+          "sourceText": "像掉进深渊的梦",
+          "audioStart": 108.46,
+          "audioEnd": 111.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 111.91,
+          "sourceText": "U 直到渐渐忘记",
+          "audioStart": 112.90666666666667,
+          "audioEnd": 116.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 123.04,
+          "sourceText": "风继续吹 会不会",
+          "audioStart": 123.12,
+          "audioEnd": 127.9,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 128.59,
+          "sourceText": "再一次将我包围",
+          "audioStart": 128.56,
+          "audioEnd": 131.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 131.87,
+          "sourceText": "U 选择接受谜底",
+          "audioStart": 132.78666666666666,
+          "audioEnd": 135.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 136.65,
+          "sourceText": "U 即便它支离破碎",
+          "audioStart": 137.21131894484412,
+          "audioEnd": 137.26131894484413,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 142.99,
+          "sourceText": "拥有结局 也许还会",
+          "audioStart": 143.08,
+          "audioEnd": 148.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 148.56,
+          "sourceText": "还我一点安慰",
+          "audioStart": 149.14,
+          "audioEnd": 153.02,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 163.07,
+          "sourceText": "离别后也曾懊悔",
+          "audioStart": 162.92,
+          "audioEnd": 165.46,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 166.87,
+          "sourceText": "也曾错过谁",
+          "audioStart": 166.84,
+          "audioEnd": 173.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 174.43,
+          "sourceText": "U 就算丢了自己",
+          "audioStart": 175.32,
+          "audioEnd": 178.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 179.19,
+          "sourceText": "U 不管方向错与对",
+          "audioStart": 180.26,
+          "audioEnd": 185.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 185.65,
+          "sourceText": "你的温柔 会不会",
+          "audioStart": 185.58,
+          "audioEnd": 190.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 191.04,
+          "sourceText": "再一次将我包围",
+          "audioStart": 191.1,
+          "audioEnd": 194.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 194.38,
+          "sourceText": "U 在无尽深渊里",
+          "audioStart": 195.28666666666666,
+          "audioEnd": 199.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 199.15,
+          "sourceText": "U 黑暗中支离破碎",
+          "audioStart": 200.24666666666667,
+          "audioEnd": 205.58,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 205.64,
+          "sourceText": "能拥抱你 也许还会",
+          "audioStart": 205.58,
+          "audioEnd": 211.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 211.18,
+          "sourceText": "予我一点安慰",
+          "audioStart": 211.78,
+          "audioEnd": 214.66,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

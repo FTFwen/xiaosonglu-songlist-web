@@ -161,8 +161,263 @@
     "timedLineCount": 51
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 156.8,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-411",
+      "rowKey": "瘦子",
+      "audioSha256": "ac810d421cd4e297e4ca8add23b319332f7cdc5c24e2fc7777094bfb2ee8f3a4",
+      "sourceId": 2132838764,
+      "sourceSha256": "af3c9dba0e6fc734c28da5b865bc5ba3d3df6f9f265a68474203b6ffb4c4139f",
+      "durationSeconds": 156.800333,
+      "humanVerified": false,
+      "evidenceSha256": "1faccc64eb64433a70ae8e6c8727a3a9a401dee7e12cb1f20d6b181b51b16d6d",
+      "sections": [
+        {
+          "sourceIndices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            25,
+            26,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 62.82,
+          "sourceText": "我想是我太心急",
+          "audioStart": 54.18,
+          "audioEnd": 57.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 65.46,
+          "sourceText": "却忽略了你",
+          "audioStart": 58.1,
+          "audioEnd": 60.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 67.93,
+          "sourceText": "以为只要能在一起",
+          "audioStart": 60.28,
+          "audioEnd": 63.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 71.56,
+          "sourceText": "什么都过得去",
+          "audioStart": 63.86,
+          "audioEnd": 66.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 74.34,
+          "sourceText": "我爱你三个字",
+          "audioStart": 66.04,
+          "audioEnd": 68.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 76.81,
+          "sourceText": "忘掉却要一辈子",
+          "audioStart": 69.32,
+          "audioEnd": 72.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 82.1,
+          "sourceText": "只能这样旁观你的消失",
+          "audioStart": 73.98,
+          "audioEnd": 79.34,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 97.32,
+          "sourceText": "不经意咬着牙思索",
+          "audioStart": 88.52,
+          "audioEnd": 93.7,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 102.7,
+          "sourceText": "瞪着光管走火入魔",
+          "audioStart": 95.36,
+          "audioEnd": 98.46,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 113.07,
+          "sourceText": "我想是我太心急",
+          "audioStart": 104.54,
+          "audioEnd": 108.16,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 115.94,
+          "sourceText": "却忽略了你",
+          "audioStart": 108.52,
+          "audioEnd": 110.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 118.2,
+          "sourceText": "以为只要能在一起",
+          "audioStart": 110.62,
+          "audioEnd": 113.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 121.7,
+          "sourceText": "什么都过得去",
+          "audioStart": 114.12,
+          "audioEnd": 116.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 124.6,
+          "sourceText": "我爱你三个字",
+          "audioStart": 116.38,
+          "audioEnd": 119.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 127.07,
+          "sourceText": "忘掉却要一辈子",
+          "audioStart": 119.68,
+          "audioEnd": 122.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 130.18,
+          "sourceText": "而我",
+          "audioStart": 122.34405959031659,
+          "audioEnd": 122.39405959031659,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 132.44,
+          "sourceText": "只能继续怎么也想不明白",
+          "audioStart": 124.28,
+          "audioEnd": 128.74,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 136.83,
+          "sourceText": "我想是我太心急",
+          "audioStart": 128.74,
+          "audioEnd": 131.84,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 139.69,
+          "sourceText": "却忽略了你",
+          "audioStart": 132.36,
+          "audioEnd": 134.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 142,
+          "sourceText": "以为只要能在一起",
+          "audioStart": 134.98,
+          "audioEnd": 137.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 145.5,
+          "sourceText": "做什么都可以",
+          "audioStart": 138.42,
+          "audioEnd": 138.47,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 149.12,
+          "sourceText": "想说爱你",
+          "audioStart": 141.97794285714286,
+          "audioEnd": 142.02794285714288,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 150.75,
+          "sourceText": "最后还是没言语",
+          "audioStart": 143.58,
+          "audioEnd": 146.08,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

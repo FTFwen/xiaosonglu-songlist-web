@@ -158,7 +158,7 @@
     "timedLineCount": 67
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-370-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,110 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-370",
+      "rowKey": "海海海",
+      "audioSha256": "7fd55a01caf14513352c40a0e2de714e80448cfb3cc5c847fccc11b2af562d56",
+      "sourceId": 3346074369,
+      "sourceSha256": "fbf50d20693e7839c3b2895e05cbee7e2e59f9f382504663fd7e9152dde0745a",
+      "durationSeconds": 246.848333,
+      "humanVerified": false,
+      "evidenceSha256": "fff3b641b38866186656368ca10c00b48825228b58f6ca50880c59ab4ec6b8cf",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            16,
+            18,
+            23,
+            24,
+            25,
+            27,
+            29
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 56.37,
+          "sourceText": "常刺探进我的心脏",
+          "audioStart": 59.08,
+          "audioEnd": 61.22,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 66.98,
+          "sourceText": "我游荡在你心外",
+          "audioStart": 69.26,
+          "audioEnd": 71.52,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 72.03,
+          "sourceText": "沉沦就无法生还",
+          "audioStart": 74.4,
+          "audioEnd": 76.04,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 96.23,
+          "sourceText": "不能停止我对你的爱",
+          "audioStart": 98.44,
+          "audioEnd": 101.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 98.67,
+          "sourceText": "好像时间都停止下来",
+          "audioStart": 101.06,
+          "audioEnd": 103.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 101.13,
+          "sourceText": "我在没有你的空间徘徊",
+          "audioStart": 103.56,
+          "audioEnd": 108.52,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 106.4,
+          "sourceText": "突然一场大雨下来",
+          "audioStart": 109.02,
+          "audioEnd": 111.26,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 111.38,
+          "sourceText": "我窒息在你的心海海海",
+          "audioStart": 113.84,
+          "audioEnd": 116.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -157,7 +157,7 @@
     "timedLineCount": 56
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-337-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -170,6 +170,460 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-337",
+      "rowKey": "入秋的第一场雨真让人矫情",
+      "audioSha256": "3451ef1b073f078ae744dc6666349df8f57bd98b34a7d0108a608dda85885fd5",
+      "sourceId": 1909424935,
+      "sourceSha256": "c0d6a1726642e9cbc9061c5b7e52add962700283b87d8060981dc199a92d041f",
+      "durationSeconds": 268.245333,
+      "humanVerified": false,
+      "evidenceSha256": "2c7b36f0e4d23a5eb1668419b9c0a748271f004667476ab883aa2cd58424f939",
+      "sections": [
+        {
+          "sourceIndices": [
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.396,
+          "sourceText": "打开手机 分享了一首",
+          "audioStart": 51.56,
+          "audioEnd": 54.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 48.898,
+          "sourceText": "藏在角落的英文歌",
+          "audioStart": 54.88,
+          "audioEnd": 57.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 51.896,
+          "sourceText": "开了一罐 打折的啤酒",
+          "audioStart": 58.28,
+          "audioEnd": 60.58,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.646,
+          "sourceText": "这一次别喝醉了",
+          "audioStart": 60.96,
+          "audioEnd": 63.52,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 61.398,
+          "sourceText": "风扇应该收了",
+          "audioStart": 67.56,
+          "audioEnd": 70.14,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 64.147,
+          "sourceText": "夏天怎么结束了",
+          "audioStart": 70.14,
+          "audioEnd": 74.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 68.399,
+          "sourceText": "暧昧和错过 幼稚和脆弱",
+          "audioStart": 74.12,
+          "audioEnd": 80.2,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 74.146,
+          "sourceText": "融进了雨水浇醒落灰的遗憾",
+          "audioStart": 80.2,
+          "audioEnd": 85.7,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 79.897,
+          "sourceText": "此刻的我才是我",
+          "audioStart": 85.7,
+          "audioEnd": 88.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 82.648,
+          "sourceText": "最赤裸真实的我",
+          "audioStart": 88.54,
+          "audioEnd": 91.06,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 85.396,
+          "sourceText": "想写一篇著作 拆穿我",
+          "audioStart": 91.68,
+          "audioEnd": 97.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 91.398,
+          "sourceText": "写到眼睛都酸涩",
+          "audioStart": 97.9,
+          "audioEnd": 99.9,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 93.899,
+          "sourceText": "窗帘渗透橙色",
+          "audioStart": 99.9,
+          "audioEnd": 102.8,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 99.648,
+          "sourceText": "放下那矫情的忐忑",
+          "audioStart": 105.06,
+          "audioEnd": 109.02,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 125.147,
+          "sourceText": "打开手机 只有两个人",
+          "audioStart": 130.84,
+          "audioEnd": 134.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 127.896,
+          "sourceText": "点赞了那首英文歌",
+          "audioStart": 134.74,
+          "audioEnd": 137.04,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 131.148,
+          "sourceText": "或许他们 也和我一样",
+          "audioStart": 137.04,
+          "audioEnd": 139.76,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 133.896,
+          "sourceText": "是失眠大巴的乘客",
+          "audioStart": 139.71584767866455,
+          "audioEnd": 139.76584767866456,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 136.899,
+          "sourceText": "啊 是否听到最后",
+          "audioStart": 142.64,
+          "audioEnd": 145.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 139.649,
+          "sourceText": "啊 是否真的去听了",
+          "audioStart": 145.74,
+          "audioEnd": 149.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 143.147,
+          "sourceText": "也无人在意着",
+          "audioStart": 149.32,
+          "audioEnd": 151.32,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 147.397,
+          "sourceText": "愚蠢 还不自知的愚蠢",
+          "audioStart": 153.08,
+          "audioEnd": 157.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 151.646,
+          "sourceText": "对比出色 还不自知的出色",
+          "audioStart": 158.88,
+          "audioEnd": 163.96,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 158.146,
+          "sourceText": "哪一种 人生可以活得快乐",
+          "audioStart": 163.96,
+          "audioEnd": 169.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 162.896,
+          "sourceText": "在这个雨夜 啤酒 也给不出答案",
+          "audioStart": 169.1,
+          "audioEnd": 177.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 171.858,
+          "sourceText": "此刻的我才是我",
+          "audioStart": 177.66,
+          "audioEnd": 180.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 174.607,
+          "sourceText": "最赤裸真实的我",
+          "audioStart": 180.38,
+          "audioEnd": 182.8,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 177.36,
+          "sourceText": "想写一篇著作 拆穿我",
+          "audioStart": 183.38,
+          "audioEnd": 189.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 183.109,
+          "sourceText": "写到眼睛都酸涩",
+          "audioStart": 189.46,
+          "audioEnd": 191.26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 185.609,
+          "sourceText": "窗帘渗透橙色",
+          "audioStart": 191.7,
+          "audioEnd": 194.48,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 188.359,
+          "sourceText": "删了吧",
+          "audioStart": 194.4442628650904,
+          "audioEnd": 194.4942628650904,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 191.361,
+          "sourceText": "放下那矫情",
+          "audioStart": 197.44,
+          "audioEnd": 200.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 194.361,
+          "sourceText": "明天的我也是我",
+          "audioStart": 200.32,
+          "audioEnd": 203.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 196.857,
+          "sourceText": "最平凡普通的我",
+          "audioStart": 203.08,
+          "audioEnd": 206,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 199.858,
+          "sourceText": "没有时间计算心的痘",
+          "audioStart": 206,
+          "audioEnd": 211.08,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 205.608,
+          "sourceText": "因为换季的冷风",
+          "audioStart": 211.65396377322983,
+          "audioEnd": 211.70396377322984,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 208.36,
+          "sourceText": "穿过毛衣的孔",
+          "audioStart": 214.36,
+          "audioEnd": 217.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 214.107,
+          "sourceText": "原谅我矫情的忐忑",
+          "audioStart": 220.8,
+          "audioEnd": 224.56,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 228.608,
+          "sourceText": "最后打开手机看一眼 天气预报",
+          "audioStart": 234.71999999999997,
+          "audioEnd": 240.42,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 234.361,
+          "sourceText": "明天出门穿什么好呢 中午吃什么",
+          "audioStart": 240.42,
+          "audioEnd": 245.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 239.857,
+          "sourceText": "祈祷今天过得快一些吧",
+          "audioStart": 245.86,
+          "audioEnd": 249.52,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 243.607,
+          "sourceText": "冲个热水澡",
+          "audioStart": 249.52,
+          "audioEnd": 251.18,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 245.61,
+          "sourceText": "但愿今晚做个好梦吧",
+          "audioStart": 251.7,
+          "audioEnd": 255.06,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

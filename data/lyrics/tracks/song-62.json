@@ -165,7 +165,7 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-62-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -175,9 +175,9 @@
       "text": "词曲 Evalia"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 30.16,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "是",
       "meanProbability": 0.019,
       "tokenPrefixOnly": false
@@ -185,6 +185,314 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-62",
+      "rowKey": "所以我伸出了手",
+      "audioSha256": "8570bd0ad1c8ba8c85a5c15a62f447efe091821354488878e2d92a516b273adc",
+      "sourceId": 2688916758,
+      "sourceSha256": "b0e0ecc93f3ed2a20a76cc0c3832882226ff869fb07df8f94c3f7c3b342e1e34",
+      "durationSeconds": 194.746145,
+      "humanVerified": false,
+      "evidenceSha256": "769109e686cd61ba4420716afc0c285c86c8d436fa72445092601d00376716c2",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            7,
+            8,
+            9,
+            10,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        },
+        {
+          "sourceIndices": [
+            40,
+            41,
+            42,
+            44,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 12.99,
+          "sourceText": "我怜爱的滚烫酸涩的",
+          "audioStart": 13.139999999999999,
+          "audioEnd": 16.56,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 21.18,
+          "sourceText": "面无表情地等等待镜头失焦",
+          "audioStart": 21.64,
+          "audioEnd": 24.04,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 25.14,
+          "sourceText": "有人迷恋第三个结局",
+          "audioStart": 25.44,
+          "audioEnd": 28.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 28.08,
+          "sourceText": "有人放弃任时间诟病",
+          "audioStart": 28.52,
+          "audioEnd": 30.76,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 31.17,
+          "sourceText": "有人失去随后再失去",
+          "audioStart": 31.56,
+          "audioEnd": 33.74,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 55.35,
+          "sourceText": "最后轻辙熟路地叛逃",
+          "audioStart": 55.66,
+          "audioEnd": 57.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 57.42,
+          "sourceText": "欣然接受引号熟练背诵坐标",
+          "audioStart": 58.16,
+          "audioEnd": 61.44,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 61.08,
+          "sourceText": "如果执着直到头破血涌",
+          "audioStart": 61.44,
+          "audioEnd": 64.46,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 64.02,
+          "sourceText": "如果嘶喊仍旧震耳欲聋",
+          "audioStart": 64.38,
+          "audioEnd": 64.42999999999999,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 67.08,
+          "sourceText": "撕裂、瓦解、支离、重塑、愈合",
+          "audioStart": 67.44,
+          "audioEnd": 70.44,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 70.05,
+          "sourceText": "我才得以生长",
+          "audioStart": 70.44,
+          "audioEnd": 72.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 71.88,
+          "sourceText": "所以我伸出了手",
+          "audioStart": 72.28,
+          "audioEnd": 76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 75.69,
+          "sourceText": "我伸出了手",
+          "audioStart": 76,
+          "audioEnd": 79.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 78.75,
+          "sourceText": "是勇气拓印着",
+          "audioStart": 79.07051546391753,
+          "audioEnd": 79.12051546391753,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 81.57,
+          "sourceText": "有痛才绚烂的覆辙",
+          "audioStart": 81.900206185567,
+          "audioEnd": 81.950206185567,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 84.42,
+          "sourceText": "眼泪滴落的节奏",
+          "audioStart": 84.76,
+          "audioEnd": 87.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 86.82,
+          "sourceText": "成为我孤注一掷的理由",
+          "audioStart": 87.16,
+          "audioEnd": 91.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 91.65,
+          "sourceText": "那是我对不甘的解救",
+          "audioStart": 91.68,
+          "audioEnd": 94.38,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 96.45,
+          "sourceText": "永不熄灭",
+          "audioStart": 96.7663157894737,
+          "audioEnd": 96.81631578947369,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 97.35,
+          "sourceText": "那是我最雀跃的自由",
+          "audioStart": 97.72,
+          "audioEnd": 102.82,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 145.56,
+          "sourceText": "我才得以生长",
+          "audioStart": 145.86,
+          "audioEnd": 147.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 147.78,
+          "sourceText": "最后",
+          "audioStart": 148.1096,
+          "audioEnd": 148.1596,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 148.56,
+          "sourceText": "我才得以盛放",
+          "audioStart": 148.9,
+          "audioEnd": 150.84,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 151.08,
+          "sourceText": "我伸出了手",
+          "audioStart": 152.84,
+          "audioEnd": 158.34,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 157.98,
+          "sourceText": "我绝不会遗忘",
+          "audioStart": 158.34,
+          "audioEnd": 160.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 160.77,
+          "sourceText": "我炽热鲜活的重量",
+          "audioStart": 161.16,
+          "audioEnd": 163.68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 163.86,
+          "sourceText": "所以我伸出了手",
+          "audioStart": 163.68,
+          "audioEnd": 167.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 167.04,
+          "sourceText": "我伸出了手",
+          "audioStart": 167.32,
+          "audioEnd": 170.48,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

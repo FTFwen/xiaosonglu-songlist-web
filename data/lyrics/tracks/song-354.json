@@ -166,11 +166,11 @@
     "timedLineCount": 49
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-354-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 261.995,
+    "audioDurationSeconds": 261.991,
     "sourceFirstLine": {
       "t": 23.81,
       "text": "朝 目が覚めて"
@@ -219,6 +219,190 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-354",
+      "rowKey": "メルト",
+      "audioSha256": "0fd231ce319193f706e09fc1077be864dbd4e8f76f2aecf98aadb4528a891f9c",
+      "sourceId": 825736,
+      "sourceSha256": "1d56a5b336670945e1bffa7741f61633e81eefb1bff1688ab9007b5618138d00",
+      "durationSeconds": 261.990563,
+      "humanVerified": false,
+      "evidenceSha256": "75d2bcad2900f3bb50aae0e0ed5c811a8dffee9e3c392fe2adb1b70dbf039259",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 23.81,
+          "sourceText": "朝 目が覚めて",
+          "audioStart": 23.54,
+          "audioEnd": 25.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 26.35,
+          "sourceText": "真っ先に思い浮かぶ",
+          "audioStart": 26.54,
+          "audioEnd": 29.48,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 30.14,
+          "sourceText": "君のこと",
+          "audioStart": 29.77640449438202,
+          "audioEnd": 29.82640449438202,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 35.25,
+          "sourceText": "思い切って",
+          "audioStart": 34.14,
+          "audioEnd": 36.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 37.86,
+          "sourceText": "前髪を切った",
+          "audioStart": 36.76154867256637,
+          "audioEnd": 36.81154867256637,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 39.77,
+          "sourceText": "「どうしたの？」って",
+          "audioStart": 38.68,
+          "audioEnd": 40.14,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 46.35,
+          "sourceText": "ピンクのスカート",
+          "audioStart": 43.879999999999995,
+          "audioEnd": 46.64,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 49.15,
+          "sourceText": "お花の髪飾り",
+          "audioStart": 46.60193939393939,
+          "audioEnd": 46.65193939393939,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 51.75,
+          "sourceText": "さして 出かけるの",
+          "audioStart": 49.12945454545454,
+          "audioEnd": 49.17945454545454,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 54.6,
+          "sourceText": "今日の私は",
+          "audioStart": 51.9,
+          "audioEnd": 54.84,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 57.78,
+          "sourceText": "かわいいのよ！",
+          "audioStart": 56.42,
+          "audioEnd": 57.56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 67.24,
+          "sourceText": "絶対に言えない……",
+          "audioStart": 71.34,
+          "audioEnd": 74.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 70.84,
+          "sourceText": "だけど メルト",
+          "audioStart": 74.6,
+          "audioEnd": 76.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 72.96,
+          "sourceText": "目も合わせられない",
+          "audioStart": 76.56,
+          "audioEnd": 79.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 76.56,
+          "sourceText": "恋に恋なんてしないわ わたし",
+          "audioStart": 79.89529411764707,
+          "audioEnd": 79.94529411764707,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 82.48,
+          "sourceText": "だって 君のことが",
+          "audioStart": 85.38,
+          "audioEnd": 90.28,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

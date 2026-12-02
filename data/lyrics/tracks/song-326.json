@@ -160,8 +160,203 @@
     "timedLineCount": 24
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 282.389,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-326",
+      "rowKey": "扉をあけて",
+      "audioSha256": "1bbbb19114aff83df3a9d11f9d9334b43e063d9a45601faff0afd2621eefa4e8",
+      "sourceId": 555959,
+      "sourceSha256": "d587ffc5f9d72c8fb9b40a537034ae813806d72876e3713a36d9089aa1071064",
+      "durationSeconds": 282.389333,
+      "humanVerified": false,
+      "evidenceSha256": "cf275d7c5fa5c8996f7505c62323073901cac6d0fc1fb10e465a7e842eb91eaa",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            8,
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 11.44,
+          "sourceText": "奇跡だって起こせる",
+          "audioStart": 12.8,
+          "audioEnd": 16.46,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.7,
+          "sourceText": "Here we go 行こうよ 行こうよ 行こうよ 翼拡げ",
+          "audioStart": 16.46,
+          "audioEnd": 23,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 22.8,
+          "sourceText": "きっと 何かが 何かが どこかで 出会える日を待ってる",
+          "audioStart": 23,
+          "audioEnd": 32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 53.66,
+          "sourceText": "イザとなると 何も言えない しゃべりたいのに 声も聴きたくて",
+          "audioStart": 56.18,
+          "audioEnd": 70.06,
+          "similarity": 0.7391304347826086,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 77.42,
+          "sourceText": "青い空に飛行機雲 繋いだ手に沸いてくる POWER",
+          "audioStart": 77,
+          "audioEnd": 91.92,
+          "similarity": 0.8292682926829268,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 93.22,
+          "sourceText": "どこだってゆけそうだよ 風に乗って…",
+          "audioStart": 93.96,
+          "audioEnd": 107.24,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 111,
+          "sourceText": "奇跡だって起こせる",
+          "audioStart": 111.68,
+          "audioEnd": 115.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 115.18,
+          "sourceText": "Here we go 行こうよ 行こうよ 行こうよ 翼拡げ",
+          "audioStart": 115.61705982905984,
+          "audioEnd": 115.66705982905984,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 122.7,
+          "sourceText": "きっと 何かが 何かが どこかで 出会える日を待ってる",
+          "audioStart": 122.7,
+          "audioEnd": 131.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 131.059,
+          "sourceText": "DO! DO! DO! DREAMING! DREAMING! そして扉がひらくよ…",
+          "audioStart": 131.78,
+          "audioEnd": 144.76,
+          "similarity": 0.9508196721311475,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 153.19,
+          "sourceText": "なんでもない 小石でさえ 不思議だよね 宝石に変わる",
+          "audioStart": 154.48,
+          "audioEnd": 169.12,
+          "similarity": 0.7555555555555555,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 193.56,
+          "sourceText": "とっても小さな チイサナ ちいさな 種になって",
+          "audioStart": 193.02,
+          "audioEnd": 200.02,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 200.65,
+          "sourceText": "きっと こころのどこかで大きな花が咲き始めてる",
+          "audioStart": 200.02,
+          "audioEnd": 205.6,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 209.44,
+          "sourceText": "DO! DO! DO! DREAMING! DREAMING! そして世界はひらく",
+          "audioStart": 209.1,
+          "audioEnd": 219.84,
+          "similarity": 0.9508196721311475,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 227.3,
+          "sourceText": "Here we go 行こうよ 行こうよ 行こうよ 翼拡げ",
+          "audioStart": 227.04,
+          "audioEnd": 233.34,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 234.4,
+          "sourceText": "きっと 何かが 何かが どこかで 出会える日を待ってる",
+          "audioStart": 233.92,
+          "audioEnd": 242.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 243.03,
+          "sourceText": "DO! DO! DO! DREAMING! DREAMING! そして扉がひらくよ…",
+          "audioStart": 243.8,
+          "audioEnd": 256.46,
+          "similarity": 0.8363636363636363,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

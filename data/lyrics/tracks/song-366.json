@@ -158,11 +158,11 @@
     "timedLineCount": 32
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-366-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 147.968,
+    "audioDurationSeconds": 147.967,
     "sourceFirstLine": {
       "t": 4.261,
       "text": "耶"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 3.7,
       "endSeconds": 4.14,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "这个",
       "meanProbability": 0.687,
       "tokenPrefixOnly": false
@@ -178,6 +178,290 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-366",
+      "rowKey": "宝贝",
+      "audioSha256": "4b44bccf3f103d9c40a254fa74b0d0014c017930ed4dee01ebbd67b0c348c2b3",
+      "sourceId": 1883959452,
+      "sourceSha256": "c568b908e3d6a845f0d9804dee3d97ea417eae86504c9f058c46a0b5fe0506d4",
+      "durationSeconds": 147.967333,
+      "humanVerified": false,
+      "evidenceSha256": "a7119a5f5b4c7b15bcac77a5e4e9ff8eb9b97fadcdee3f6634c3fdb4e53d7253",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 18.505,
+          "sourceText": "给你一点甜甜",
+          "audioStart": 22.32,
+          "audioEnd": 23.96,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 20.265,
+          "sourceText": "让你今夜都好眠",
+          "audioStart": 23.96,
+          "audioEnd": 27.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 23.759,
+          "sourceText": "我的小鬼小鬼",
+          "audioStart": 27.26,
+          "audioEnd": 30.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 26.263,
+          "sourceText": "逗逗你的眉眼",
+          "audioStart": 30.52,
+          "audioEnd": 32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 28.515,
+          "sourceText": "让你喜欢整个世界",
+          "audioStart": 32,
+          "audioEnd": 35.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 33.851,
+          "sourceText": "哗啦啦啦啦啦 我的宝贝",
+          "audioStart": 36.22,
+          "audioEnd": 39.52,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 39.601,
+          "sourceText": "哎呀呀呀呀呀 我的宝贝",
+          "audioStart": 43.5,
+          "audioEnd": 47.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 50.35,
+          "sourceText": "我的宝贝宝贝",
+          "audioStart": 53.14,
+          "audioEnd": 55.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 52.113,
+          "sourceText": "给你一点甜甜",
+          "audioStart": 55.84,
+          "audioEnd": 57.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 54.354,
+          "sourceText": "让你今夜很好眠",
+          "audioStart": 57.92,
+          "audioEnd": 61.34,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 57.849,
+          "sourceText": "我的小鬼小鬼",
+          "audioStart": 61.34,
+          "audioEnd": 63.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 60.111,
+          "sourceText": "捏捏你的笑脸",
+          "audioStart": 63.94,
+          "audioEnd": 65.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 62.097,
+          "sourceText": "让你喜欢整个明天",
+          "audioStart": 65.88,
+          "audioEnd": 69.78,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 65.855,
+          "sourceText": "哗啦啦啦啦啦 我的宝贝",
+          "audioStart": 69.78,
+          "audioEnd": 73.48,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 69.597,
+          "sourceText": "倦的时候有个人陪",
+          "audioStart": 74.16,
+          "audioEnd": 77.4,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 73.35,
+          "sourceText": "哎呀呀呀呀呀 我的宝贝",
+          "audioStart": 77.4,
+          "audioEnd": 81.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 77.599,
+          "sourceText": "让你知道你最美",
+          "audioStart": 81.48,
+          "audioEnd": 84.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 83.861,
+          "sourceText": "哗啦啦啦啦啦 我的宝贝",
+          "audioStart": 87.76,
+          "audioEnd": 91.46,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 87.603,
+          "sourceText": "孤单时有人把你想念",
+          "audioStart": 92.58,
+          "audioEnd": 95.5,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 91.86,
+          "sourceText": "哎呀呀呀呀呀 我的宝贝",
+          "audioStart": 95.5,
+          "audioEnd": 99.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 95.36,
+          "sourceText": "让你知道你最美",
+          "audioStart": 99.98,
+          "audioEnd": 102.6,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 118.036,
+          "sourceText": "哗啦啦啦啦啦 我的宝贝",
+          "audioStart": 121.86,
+          "audioEnd": 125.52,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 121.542,
+          "sourceText": "倦的时候有个人陪",
+          "audioStart": 125.84,
+          "audioEnd": 129.46,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 125.535,
+          "sourceText": "哎呀呀呀呀呀 我的宝贝",
+          "audioStart": 129.46,
+          "audioEnd": 133.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 129.541,
+          "sourceText": "让你知道你最美",
+          "audioStart": 133.9,
+          "audioEnd": 137.4,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 135.786,
+          "sourceText": "让你知道你最美",
+          "audioStart": 139.94,
+          "audioEnd": 143.64,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

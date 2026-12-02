@@ -162,7 +162,7 @@
     "timedLineCount": 60
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-312-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -182,6 +182,440 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-312",
+      "rowKey": "なでなで",
+      "audioSha256": "6fed59e137e54fdddd9638fa164a1e0f91a2f800ba3c9346fda34f82b41b323b",
+      "sourceId": 1912898097,
+      "sourceSha256": "e986db3c7782ae4c0cebc709975ed85e06216c0182e421e8e85f79340e2380a7",
+      "durationSeconds": 269.227333,
+      "humanVerified": false,
+      "evidenceSha256": "2181ac4726b906b8b35fa485fd84998bb997d5f26143a446fa53d9e5ceee9625",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 0.81,
+          "sourceText": "ずっと一緒だよ 離れないでよ",
+          "audioStart": 2.5399999999999974,
+          "audioEnd": 7.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 4.37,
+          "sourceText": "口には出せない",
+          "audioStart": 7.56,
+          "audioEnd": 10.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 7.6899999999999995,
+          "sourceText": "強がり見抜かれてます",
+          "audioStart": 10.62,
+          "audioEnd": 13.76,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 11.03,
+          "sourceText": "そういうとこ嫌いだ",
+          "audioStart": 14.12,
+          "audioEnd": 17.46,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 29.97,
+          "sourceText": "そんな風に見える？",
+          "audioStart": 33.02,
+          "audioEnd": 36.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 33.35,
+          "sourceText": "あいつだけ俺を",
+          "audioStart": 36.16,
+          "audioEnd": 37.34,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 36.65,
+          "sourceText": "真っ直ぐに見てる",
+          "audioStart": 39.71744680851064,
+          "audioEnd": 39.767446808510634,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 40.4,
+          "sourceText": "メイクしたり",
+          "audioStart": 43.76,
+          "audioEnd": 46.26,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43.13,
+          "sourceText": "スカート履いた時も",
+          "audioStart": 46.42,
+          "audioEnd": 49.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 46.51,
+          "sourceText": "あいつだけ付いてくる",
+          "audioStart": 49.5,
+          "audioEnd": 52.84,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 53.88,
+          "sourceText": "自分が自分であるために",
+          "audioStart": 56.54,
+          "audioEnd": 60.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 57.35,
+          "sourceText": "夢だけ追いかける",
+          "audioStart": 60.7,
+          "audioEnd": 63.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 60.69,
+          "sourceText": "一度きり人生",
+          "audioStart": 63.68,
+          "audioEnd": 67,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 64,
+          "sourceText": "さあ張り切って歌おう",
+          "audioStart": 67.00625204582651,
+          "audioEnd": 67.05625204582651,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 66.8,
+          "sourceText": "ずっと一緒だよ 離れないでよ",
+          "audioStart": 69.82,
+          "audioEnd": 73.76,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 70.56,
+          "sourceText": "口には出せない",
+          "audioStart": 74.12,
+          "audioEnd": 76.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 73.9,
+          "sourceText": "強がり見抜かれてます",
+          "audioStart": 76.9,
+          "audioEnd": 79.92666666666666,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 77.22,
+          "sourceText": "そういうとこ嫌いだ",
+          "audioStart": 80.3,
+          "audioEnd": 83.14,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 80.5,
+          "sourceText": "たまに失敗して当たっちゃうけど",
+          "audioStart": 83.14,
+          "audioEnd": 86.86,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 87.13,
+          "sourceText": "迷ったら助けてやるよ",
+          "audioStart": 89.92,
+          "audioEnd": 93.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 90.4,
+          "sourceText": "そういうとこ好きだろ？",
+          "audioStart": 93.62,
+          "audioEnd": 96.74,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 109.42,
+          "sourceText": "何でも知ってる",
+          "audioStart": 112.46,
+          "audioEnd": 115.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 112.63,
+          "sourceText": "あいつの事なら",
+          "audioStart": 115.52,
+          "audioEnd": 118.86,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 116.01,
+          "sourceText": "何でも知ってる",
+          "audioStart": 118.86,
+          "audioEnd": 122.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 120.02,
+          "sourceText": "昼寝の時",
+          "audioStart": 123.04955223880597,
+          "audioEnd": 123.09955223880597,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 122.71,
+          "sourceText": "布団をかけてくれる",
+          "audioStart": 125.86,
+          "audioEnd": 128.82,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 125.79,
+          "sourceText": "お腹が空いた時は",
+          "audioStart": 128.82,
+          "audioEnd": 132.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 129.26,
+          "sourceText": "おやつを分けてくれる",
+          "audioStart": 132.32,
+          "audioEnd": 135.92,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 133.16,
+          "sourceText": "あいつがあいつであるために",
+          "audioStart": 135.92,
+          "audioEnd": 139.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 136.76,
+          "sourceText": "夢だけ追いかける",
+          "audioStart": 140.2,
+          "audioEnd": 143.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 140.1,
+          "sourceText": "邪魔はさせないんだ",
+          "audioStart": 143.08,
+          "audioEnd": 145.58,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 146.22,
+          "sourceText": "遊んでくれよ構ってくれよ",
+          "audioStart": 150.96,
+          "audioEnd": 153.2,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 149.92,
+          "sourceText": "口には出せない",
+          "audioStart": 153.5,
+          "audioEnd": 156.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 153.37,
+          "sourceText": "怖がり見抜かれてます",
+          "audioStart": 156.32,
+          "audioEnd": 159.38,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 156.61,
+          "sourceText": "みんなには秘密な?",
+          "audioStart": 159.74,
+          "audioEnd": 162.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 159.54,
+          "sourceText": "好きな子できたら紹介しろよ",
+          "audioStart": 162.56,
+          "audioEnd": 166.44,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 163.22,
+          "sourceText": "見定めてやるよ",
+          "audioStart": 167.54,
+          "audioEnd": 169.66,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 166.66,
+          "sourceText": "振られた時は任せろ",
+          "audioStart": 170.5,
+          "audioEnd": 173.08,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 169.87,
+          "sourceText": "慰めてやるよ",
+          "audioStart": 173.52,
+          "audioEnd": 176.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 186.78,
+          "sourceText": "暗闇の中 光探した",
+          "audioStart": 189.52,
+          "audioEnd": 195.8,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 193.21,
+          "sourceText": "手を繋いだら怖くない",
+          "audioStart": 196.18,
+          "audioEnd": 203.08,
+          "similarity": 0.9,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

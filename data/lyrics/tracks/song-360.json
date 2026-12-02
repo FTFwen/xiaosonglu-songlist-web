@@ -164,7 +164,7 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-360-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -184,6 +184,310 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-360",
+      "rowKey": "また あした",
+      "audioSha256": "4996377cfd97f80ab4b03c5a64dce658a097cc2472ef07d1f2818bc4bab9956b",
+      "sourceId": 28138666,
+      "sourceSha256": "04a8a9466dba1e43231478a1eb56dc6a4136c3d13c7ea8f1bb97c5e1f338cf33",
+      "durationSeconds": 261.845333,
+      "humanVerified": false,
+      "evidenceSha256": "f25d8ab10dfd005c0bbfb6fc1407a253bba7cd48767ddb5a5217de97dfc13775",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19,
+            20,
+            22,
+            23,
+            24,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 3.06,
+          "sourceText": "「それじゃ またね」って手を振って",
+          "audioStart": 5.260000000000003,
+          "audioEnd": 9.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 6.93,
+          "sourceText": "無理に笑って さみしくなって…",
+          "audioStart": 9.72,
+          "audioEnd": 14.34,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 19.23,
+          "sourceText": "歩道橋 自転車抱えて登る人",
+          "audioStart": 21.780000000000005,
+          "audioEnd": 28.98,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 26.29,
+          "sourceText": "コンビニ 誰かのウワサ話",
+          "audioStart": 28.98,
+          "audioEnd": 36.16,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 42.25,
+          "sourceText": "知らない誰かの笑い合う声",
+          "audioStart": 44.78,
+          "audioEnd": 49.18,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.64,
+          "sourceText": "今日は独りで歩く 通い慣れた街",
+          "audioStart": 51.6,
+          "audioEnd": 58.68,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 56.48,
+          "sourceText": "でもいつもよりもなんだか",
+          "audioStart": 59.44,
+          "audioEnd": 63.84,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 60.82,
+          "sourceText": "自分がちょっと小さく思えるよ",
+          "audioStart": 63.84,
+          "audioEnd": 69.98,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 67.44,
+          "sourceText": "「それじゃ またね」って手を振って",
+          "audioStart": 70.68,
+          "audioEnd": 74.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 71.69,
+          "sourceText": "笑顔作って さみしくなって",
+          "audioStart": 74.74,
+          "audioEnd": 79.68,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 76.6,
+          "sourceText": "ホントはまだ話し足りないけど",
+          "audioStart": 81.02,
+          "audioEnd": 85.9,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 83.14,
+          "sourceText": "「それじゃ またね」って言葉で",
+          "audioStart": 85.9,
+          "audioEnd": 90.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 87.33,
+          "sourceText": "また会えるってウソをついて",
+          "audioStart": 90.18,
+          "audioEnd": 94.94,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 92.28,
+          "sourceText": "いつも通りの笑顔で言うよ",
+          "audioStart": 94.94,
+          "audioEnd": 99.28,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 119.32,
+          "sourceText": "独りには慣れてる フリをしてるけど",
+          "audioStart": 122.9,
+          "audioEnd": 128.98,
+          "similarity": 0.7586206896551724,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 126.13,
+          "sourceText": "ホントはそんなに強くないし",
+          "audioStart": 130.06,
+          "audioEnd": 136.1,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 140.61,
+          "sourceText": "なにも変わらないハズなのに",
+          "audioStart": 142.62,
+          "audioEnd": 148.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 145.14,
+          "sourceText": "自分だけが小さく思えるよ",
+          "audioStart": 148.76,
+          "audioEnd": 155.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 151.84,
+          "sourceText": "「それじゃ またね」じゃなくって",
+          "audioStart": 155.16,
+          "audioEnd": 159.3,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 167.27,
+          "sourceText": "「それじゃ またね」って言葉で",
+          "audioStart": 170.42,
+          "audioEnd": 174.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 171.41,
+          "sourceText": "また自分に ウソをついて",
+          "audioStart": 174.68,
+          "audioEnd": 179.44,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 175.95,
+          "sourceText": "いつも通りの笑顔で隠すこの気持ち",
+          "audioStart": 179.44,
+          "audioEnd": 189.32,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 198.19,
+          "sourceText": "「それじゃ またね」って手を振って",
+          "audioStart": 201.14000000000001,
+          "audioEnd": 205.3,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 202.73,
+          "sourceText": "笑顔作って さみしくなって",
+          "audioStart": 206.1,
+          "audioEnd": 209.42,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 207.31,
+          "sourceText": "ホントはまだ話し足りないけど",
+          "audioStart": 211.92,
+          "audioEnd": 216.56,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 213.53,
+          "sourceText": "「それじゃ またね」って声さえ",
+          "audioStart": 216.56,
+          "audioEnd": 220.84,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 217.92,
+          "sourceText": "届かないほど 近くて遠い",
+          "audioStart": 220.84,
+          "audioEnd": 225.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 222.96,
+          "sourceText": "いつも通りに あと一度だけ言わせて",
+          "audioStart": 225.76,
+          "audioEnd": 235.04,
+          "similarity": 0.9375,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

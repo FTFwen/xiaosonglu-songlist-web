@@ -164,7 +164,7 @@
     "timedLineCount": 39
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-66-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -176,7 +176,7 @@
     "anchorCandidate": {
       "audioSeconds": 29.94,
       "endSeconds": 30.38,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《鬼",
       "meanProbability": 0.978,
       "tokenPrefixOnly": false
@@ -184,6 +184,154 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-66",
+      "rowKey": "聘书",
+      "audioSha256": "17def90b703daf0e763222f7707328a364ad678abecdf2c27cdb0e6e6c64bac9",
+      "sourceId": 2681734305,
+      "sourceSha256": "1f9530ca191f8df26d725d1ab31c68cb3408966cb174e6464017f3abb576aafb",
+      "durationSeconds": 242.881202,
+      "humanVerified": false,
+      "evidenceSha256": "f695bfcf7c89a4f0752fc431bd1cd8b440a34020ec68e1b37a899052047091d5",
+      "sections": [
+        {
+          "sourceIndices": [
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            22
+          ]
+        },
+        {
+          "sourceIndices": [
+            35,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 31.712,
+          "sourceText": "可是啊携手到合墓",
+          "audioStart": 32.08,
+          "audioEnd": 34.18,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 35.749,
+          "sourceText": "不过是万千个朝暮",
+          "audioStart": 36.08,
+          "audioEnd": 40.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 39.817,
+          "sourceText": "忘记了天意总将 有情人放逐",
+          "audioStart": 40.08,
+          "audioEnd": 47.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 49.154,
+          "sourceText": "就换我红笺落款为你写聘书",
+          "audioStart": 50.82,
+          "audioEnd": 55.66,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 55.613,
+          "sourceText": "我知天地陈规无数",
+          "audioStart": 55.66,
+          "audioEnd": 58.8,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 58.592,
+          "sourceText": "亦敢予你这一句爱慕",
+          "audioStart": 60.16,
+          "audioEnd": 63.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 80.559,
+          "sourceText": "树上的鸟儿成双对 绿水青山带笑颜",
+          "audioStart": 79.64,
+          "audioEnd": 96.68,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 167.475,
+          "sourceText": "只求你万世福莫将我记住",
+          "audioStart": 167.58,
+          "audioEnd": 171.88,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 193.155,
+          "sourceText": "不在乎天地之间有多少险阻",
+          "audioStart": 193.48,
+          "audioEnd": 198.3,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 199.469,
+          "sourceText": "爱是跨过山重水复",
+          "audioStart": 199.7,
+          "audioEnd": 202.26,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 202.409,
+          "sourceText": "这天上地下唯一的脚步",
+          "audioStart": 202.6,
+          "audioEnd": 207.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 207.529,
+          "sourceText": "愿君啊 千门万户总有归处",
+          "audioStart": 210.88,
+          "audioEnd": 215.78,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

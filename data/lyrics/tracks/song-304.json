@@ -169,11 +169,11 @@
     "timedLineCount": 59
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-304-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 267.883,
+    "audioDurationSeconds": 267.882,
     "sourceFirstLine": {
       "t": 16.18,
       "text": "穿越过浩瀚星间"
@@ -181,7 +181,7 @@
     "anchorCandidate": {
       "audioSeconds": 28.76,
       "endSeconds": 28.96,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.01,
       "tokenPrefixOnly": false
@@ -189,6 +189,244 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-304",
+      "rowKey": "星愿",
+      "audioSha256": "08ea3864bd14add5bbab81d407eab45f72746a54ae2ad007a0512ca4d3d51217",
+      "sourceId": 497769792,
+      "sourceSha256": "4efb14c2becc3f9ccd0d527d3010e01db0b3047bb9ed4421beff3b2fda1a40bb",
+      "durationSeconds": 267.882333,
+      "humanVerified": false,
+      "evidenceSha256": "032690f3a2414e6d148eb39bc2c8dddf1303cd77b23209259afa7d25aa248105",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "sourceIndices": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 17.71,
+          "sourceText": "经历过无数世界",
+          "audioStart": 19.92,
+          "audioEnd": 21.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 19.56,
+          "sourceText": "看时光交替更迭",
+          "audioStart": 21.64,
+          "audioEnd": 24.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 23.03,
+          "sourceText": "安静无声的空间",
+          "audioStart": 24.82,
+          "audioEnd": 27.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 26.56,
+          "sourceText": "心脏都快要凝结",
+          "audioStart": 28.66,
+          "audioEnd": 31.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 29.22,
+          "sourceText": "忽然间",
+          "audioStart": 31.32701846965699,
+          "audioEnd": 31.377018469656992,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 30.35,
+          "sourceText": "在遥远的那次元",
+          "audioStart": 32.46,
+          "audioEnd": 34.58,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 32.76,
+          "sourceText": "传来一段动人音乐",
+          "audioStart": 35.16,
+          "audioEnd": 37.48,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 35.37,
+          "sourceText": "很亲切",
+          "audioStart": 37.589999999999996,
+          "audioEnd": 37.63999999999999,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 36.24,
+          "sourceText": "吸引着我向前",
+          "audioStart": 38.4,
+          "audioEnd": 41.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 39.64,
+          "sourceText": "去发现",
+          "audioStart": 41.789970501474926,
+          "audioEnd": 41.83997050147492,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 43.02,
+          "sourceText": "蔚蓝的世界",
+          "audioStart": 45.16,
+          "audioEnd": 48.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 46.84,
+          "sourceText": "出现在眼前",
+          "audioStart": 48.98,
+          "audioEnd": 52.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 50.88,
+          "sourceText": "只是在不经意间看了你一眼",
+          "audioStart": 52.84,
+          "audioEnd": 56.46,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 166.7,
+          "sourceText": "用全力最大声唱出你的心愿",
+          "audioStart": 168.32,
+          "audioEnd": 172.44,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 170.15,
+          "sourceText": "忽然间",
+          "audioStart": 172.40081264108355,
+          "audioEnd": 172.45081264108356,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 171.13,
+          "sourceText": "星光闪烁照亮整个世界",
+          "audioStart": 173.56,
+          "audioEnd": 176.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 174.74,
+          "sourceText": "我 能看见你 脸上的喜悦",
+          "audioStart": 176.68,
+          "audioEnd": 180.08,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 179.32,
+          "sourceText": "如果你",
+          "audioStart": 181.39129848229342,
+          "audioEnd": 181.44129848229343,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 180.67,
+          "sourceText": "还愿让我的声音唱出你我心中一切",
+          "audioStart": 182.78,
+          "audioEnd": 188.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 186.9,
+          "sourceText": "我会 用尽所有对你的留恋",
+          "audioStart": 191.18,
+          "audioEnd": 194.22,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 196.28,
+          "sourceText": "属于你我的世界",
+          "audioStart": 198.68,
+          "audioEnd": 201.54,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

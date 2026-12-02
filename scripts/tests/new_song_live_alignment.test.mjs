@@ -319,3 +319,46 @@ test('requested scope must still exactly match current HEAD discovery', () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('discovery accepts untracked HEAD stderr and filters ineligible schemaVersion 1 tracks', () => {
+  const root = fixture();
+  try {
+    const writeFull = (key, extra = {}) => {
+      const file = path.join(root, 'data', 'lyrics', 'tracks', `${key}.json`);
+      fs.writeFileSync(file, JSON.stringify({
+        schemaVersion: 1,
+        key,
+        derivative: false,
+        audio: { sha256: 'a'.repeat(64) },
+        match: { status: 'matched' },
+        alignment: { humanVerified: false },
+        ...extra
+      }));
+    };
+    writeFull('song-20', { match: { status: 'matched' } });
+    writeFull('song-21', { match: { status: 'candidate_review_required' } });
+    writeFull('song-22', { match: { status: 'not_found' } });
+    writeFull('song-23', { match: { status: 'version_review_required' } });
+    writeFull('song-24', { audio: { sha256: null } });
+    writeFull('song-25', { alignment: { humanVerified: true } });
+
+    const untracked = ['song-20', 'song-21', 'song-22', 'song-23', 'song-24', 'song-25']
+      .map(key => `data/lyrics/tracks/${key}.json`);
+    const seenEnv = [];
+    const runner = (command, args, options) => {
+      seenEnv.push(options?.env?.PYTHONPATH || '');
+      if (args[0] === 'rev-parse') return ok('head\n');
+      if (args[0] === 'diff') return ok('');
+      if (args[0] === 'ls-files') return ok(`${untracked.join('\0')}\0`);
+      if (args[0] === 'cat-file') {
+        const file = args[2].slice(5);
+        return { status: 128, stdout: '', stderr: `fatal: path '${file}' exists on disk, but not in 'HEAD'` };
+      }
+      throw Error(`Unexpected git invocation: ${args.join(' ')}`);
+    };
+    assert.deepEqual(discoverNewSongKeys({ root, runner }), ['song-20', 'song-21']);
+    assert.ok(seenEnv[0].includes(path.join(root, '.tmp', 'lyrics-python-deps')));
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

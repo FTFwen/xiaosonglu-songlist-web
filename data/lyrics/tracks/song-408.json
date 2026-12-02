@@ -171,8 +171,443 @@
     "timedLineCount": 59
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 320.874,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-408",
+      "rowKey": "½如梦",
+      "audioSha256": "4bfe77ada1792e511e427e58d993a6c3870841bb247728830fc42a213105de11",
+      "sourceId": 1437363540,
+      "sourceSha256": "941e71b41fe482deb267008fea409bee27c43f4f6f609e0a7c01c897bcfdb167",
+      "durationSeconds": 320.874333,
+      "humanVerified": false,
+      "evidenceSha256": "ae03b83d96c26c8bb03ba5273cefa81ab00e35af9237f85b682eccf2693acd31",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43.6,
+          "sourceText": "你只能猜 猜呀猜",
+          "audioStart": 130.1,
+          "audioEnd": 132.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 45.54,
+          "sourceText": "猜不透也只能猜 猜到天荒地老",
+          "audioStart": 132.38,
+          "audioEnd": 135.12,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 50.82,
+          "sourceText": "每一天 一些些",
+          "audioStart": 137.28,
+          "audioEnd": 139.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 52.65,
+          "sourceText": "相遇相聚又离开",
+          "audioStart": 139.84,
+          "audioEnd": 141.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.65,
+          "sourceText": "重复平凡对白",
+          "audioStart": 141.58,
+          "audioEnd": 144.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 57.7,
+          "sourceText": "每一次 一点点",
+          "audioStart": 144.68,
+          "audioEnd": 146.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 59.83,
+          "sourceText": "故意说出的谎言",
+          "audioStart": 146.98,
+          "audioEnd": 148.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 61.33,
+          "sourceText": "我带着一半的思念",
+          "audioStart": 148.28,
+          "audioEnd": 151.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 64.89,
+          "sourceText": "再给我 一些些",
+          "audioStart": 151.48,
+          "audioEnd": 153.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 66.87,
+          "sourceText": "在你身边的时间",
+          "audioStart": 153.76,
+          "audioEnd": 155.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 68.53,
+          "sourceText": "看着你生气的哭脸",
+          "audioStart": 155.36,
+          "audioEnd": 158.76,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 72.5,
+          "sourceText": "½如梦中",
+          "audioStart": 159.5469123252859,
+          "audioEnd": 159.5969123252859,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 74.18,
+          "sourceText": "似流连忘返",
+          "audioStart": 161.3187039390089,
+          "audioEnd": 161.36870393900892,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 76.4,
+          "sourceText": "全力拥抱悲欢",
+          "audioStart": 163.66,
+          "audioEnd": 166.14,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 79.53,
+          "sourceText": "有一丝丝烦恼",
+          "audioStart": 166.14,
+          "audioEnd": 168.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 82.1,
+          "sourceText": "你看不透那心中的秘密",
+          "audioStart": 168.96,
+          "audioEnd": 172.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 86.4,
+          "sourceText": "我保持的距离",
+          "audioStart": 173.38,
+          "audioEnd": 176.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 89.19,
+          "sourceText": "无心却又刻意",
+          "audioStart": 176.48,
+          "audioEnd": 178.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 111.59,
+          "sourceText": "人生不如意 我轻轻叹息",
+          "audioStart": 198.6,
+          "audioEnd": 201.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 114.7,
+          "sourceText": "你得意的说别在意",
+          "audioStart": 201.6,
+          "audioEnd": 205.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 118.59,
+          "sourceText": "我顿感无力 感叹这智力",
+          "audioStart": 205.26,
+          "audioEnd": 208.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 143.19,
+          "sourceText": "要把一切都告诉你",
+          "audioStart": 229.92,
+          "audioEnd": 233.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 146.68,
+          "sourceText": "我强忍着笑意",
+          "audioStart": 233.46,
+          "audioEnd": 235.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 148.48,
+          "sourceText": "看着你的反应",
+          "audioStart": 235.42,
+          "audioEnd": 237.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 150.7,
+          "sourceText": "你却一点都没听",
+          "audioStart": 237.9,
+          "audioEnd": 240.52,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 153.91,
+          "sourceText": "这一天 一些些",
+          "audioStart": 240.52,
+          "audioEnd": 242.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 155.61,
+          "sourceText": "说出心中的独白",
+          "audioStart": 242.66,
+          "audioEnd": 244.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 157.77,
+          "sourceText": "假装无关要害",
+          "audioStart": 245.46,
+          "audioEnd": 247.74,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 160.88,
+          "sourceText": "这一次 一点点",
+          "audioStart": 247.74,
+          "audioEnd": 249.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 162.84,
+          "sourceText": "你也没有听明白",
+          "audioStart": 249.84,
+          "audioEnd": 251.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 164.5,
+          "sourceText": "我带着一半的无奈",
+          "audioStart": 251.38,
+          "audioEnd": 254.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 167.93,
+          "sourceText": "再给我 一些些",
+          "audioStart": 254.86,
+          "audioEnd": 256.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 169.92,
+          "sourceText": "在你身边的时间",
+          "audioStart": 256.84,
+          "audioEnd": 258.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 171.6,
+          "sourceText": "看着你得意的蠢脸",
+          "audioStart": 258.53133603238865,
+          "audioEnd": 258.58133603238866,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 175.1,
+          "sourceText": "½如梦中",
+          "audioStart": 262.0549527665317,
+          "audioEnd": 262.1049527665317,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 177.33,
+          "sourceText": "似流连忘返",
+          "audioStart": 264.3,
+          "audioEnd": 265.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 179.21,
+          "sourceText": "是你我的日常",
+          "audioStart": 265.94,
+          "audioEnd": 269.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 182.75,
+          "sourceText": "肩并肩在一起",
+          "audioStart": 269.4,
+          "audioEnd": 272.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 185.36,
+          "sourceText": "眺望银河中划过的流星",
+          "audioStart": 272.08,
+          "audioEnd": 276.64,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 189.62,
+          "sourceText": "我们间的距离",
+          "audioStart": 276.64,
+          "audioEnd": 279.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 192.37,
+          "sourceText": "从来没有远离",
+          "audioStart": 279.38,
+          "audioEnd": 282.12,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -168,11 +168,11 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-80-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 235.984,
+    "audioDurationSeconds": 235.985,
     "sourceFirstLine": {
       "t": 2.6470000000000002,
       "text": "キミにFall in love，"
@@ -180,7 +180,7 @@
     "anchorCandidate": {
       "audioSeconds": 31.72,
       "endSeconds": 32.32,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "初",
       "meanProbability": 0.301,
       "tokenPrefixOnly": false
@@ -188,6 +188,90 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-80",
+      "rowKey": "SOS",
+      "audioSha256": "af9578a74b03d183b0664e63f2a6dc4bf4c96c37940fecae68f2cfb8654c76e5",
+      "sourceId": 2126481191,
+      "sourceSha256": "43a7be63127479bf1103453f2ab120ac17c2b59ff8372bb5c9e5d87bcb27dc51",
+      "durationSeconds": 235.984875,
+      "humanVerified": false,
+      "evidenceSha256": "3964f8f0aa69a8392b2fb29a95e52658f56cbfc45f51ca1542b6d7b3626c51cd",
+      "sections": [
+        {
+          "sourceIndices": [
+            27,
+            30,
+            32,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 27,
+          "sourceTime": 149.895,
+          "sourceText": "ただそれだけでもDreaming Dreaming，",
+          "audioStart": 148.86,
+          "audioEnd": 152.16000000000003,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 191.043,
+          "sourceText": "恋のSOSずっと胸が苦しいんです，",
+          "audioStart": 190.36,
+          "audioEnd": 195.44,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 198.045,
+          "sourceText": "「好き」のテレパシーに早く気づいて！",
+          "audioStart": 198.4,
+          "audioEnd": 202.7,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 205.129,
+          "sourceText": "恋のSOSもっとキミに近づきたい，",
+          "audioStart": 204.26,
+          "audioEnd": 209.04,
+          "similarity": 0.7586206896551724,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 210.754,
+          "sourceText": "終わらせて片想いMy heart，",
+          "audioStart": 210.94,
+          "audioEnd": 215,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 216.058,
+          "sourceText": "全部抱きしめて",
+          "audioStart": 215,
+          "audioEnd": 218.22,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

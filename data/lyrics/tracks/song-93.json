@@ -161,7 +161,7 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-93-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -171,14 +171,14 @@
       "text": "君が好きって分かっちゃうな"
     },
     "anchorCandidate": {
-      "audioSeconds": 13.0,
+      "audioSeconds": 13,
       "endSeconds": 17.64,
       "similarity": 0.9230769230769231,
       "recognizedText": "君が好きって わかっちゃうな",
       "meanProbability": 0.777,
       "tokenPrefixOnly": false
     },
-    "offsetSeconds": 1.0,
+    "offsetSeconds": 1,
     "checks": [
       {
         "sourceLine": {
@@ -204,7 +204,7 @@
         "evidencePath": "evidence/song-93-check1.json",
         "candidate": {
           "audioSeconds": 239.18,
-          "endSeconds": 243.0,
+          "endSeconds": 243,
           "similarity": 0.6666666666666666,
           "recognizedText": "ように引かないような",
           "meanProbability": 0.805,
@@ -214,6 +214,90 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-93",
+      "rowKey": "夏恋慕",
+      "audioSha256": "df46b044f308fdb0666881139312fbf33ec8015661d60cdfdea45ed76be9cf7e",
+      "sourceId": 1335529596,
+      "sourceSha256": "79d882f3e18d96d9b0b099b91b5cb2c78be07efebd57a76179b50e2159627d93",
+      "durationSeconds": 263.221202,
+      "humanVerified": false,
+      "evidenceSha256": "697cdda1bbd00b6b5f31277bc8e9bf415f0ae45566d9fbb218235cd6a18d5536",
+      "sections": [
+        {
+          "sourceIndices": [
+            24,
+            25,
+            26,
+            28,
+            29,
+            30
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 24,
+          "sourceTime": 154.6,
+          "sourceText": "闇に溶ける花火みたいに",
+          "audioStart": 156.5,
+          "audioEnd": 161.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 160,
+          "sourceText": "君を前に心がのぞく",
+          "audioStart": 161.72,
+          "audioEnd": 166.84,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 165,
+          "sourceText": "ふらりふらり君に触れる",
+          "audioStart": 166.84,
+          "audioEnd": 172.5,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 184,
+          "sourceText": "そっと 教えてよ",
+          "audioStart": 186.14,
+          "audioEnd": 191.72,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 189.5,
+          "sourceText": "壊れないように優しく",
+          "audioStart": 193.26,
+          "audioEnd": 196.4,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 194.5,
+          "sourceText": "君と僕だけの思い出が",
+          "audioStart": 201,
+          "audioEnd": 204.46,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

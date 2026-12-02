@@ -136,11 +136,11 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-29-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 270.891,
+    "audioDurationSeconds": 270.89,
     "sourceFirstLine": {
       "t": 1.688,
       "text": "ダーリン、ダーリン、私を愛して。"
@@ -156,7 +156,181 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-29",
+      "rowKey": "偏食",
+      "audioSha256": "c685b04d2680f99e7a84cf4bd94a16cb639a167b422db06018fe112f01e8a040",
+      "sourceId": 1841222221,
+      "sourceSha256": "7c5e4da1505822f980d55cf293fc6a5337b35e664613630e2b66e2c1b84dd912",
+      "durationSeconds": 270.890333,
+      "humanVerified": false,
+      "evidenceSha256": "868dbf20e028b397ae20d2de04d9d74517dadcf25b911e548bf8700d55de679f",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            7,
+            8,
+            9,
+            10,
+            11,
+            15,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 5.572,
+          "sourceText": "もっと、もっと、壊れるくらい。",
+          "audioStart": 57.34,
+          "audioEnd": 61.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 34.02,
+          "sourceText": "ねえ、お腹がすいたの。",
+          "audioStart": 85.54,
+          "audioEnd": 89.28,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 37.468,
+          "sourceText": "欲しくて、欲しくて、しかたないの。",
+          "audioStart": 89.28,
+          "audioEnd": 93.5,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 41.658,
+          "sourceText": "ねえ頂戴？頂戴？",
+          "audioStart": 93.44259732170663,
+          "audioEnd": 93.49259732170663,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 43.89,
+          "sourceText": "甘くて咽せちゃうくらいの蜜。",
+          "audioStart": 95.66,
+          "audioEnd": 99.5,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.849,
+          "sourceText": "ねえ、楽しいことしたいの。",
+          "audioStart": 102.14,
+          "audioEnd": 105.42,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 65.656,
+          "sourceText": "ねえ、ダメってことわかっているはずなのに。",
+          "audioStart": 117.18,
+          "audioEnd": 125.56,
+          "similarity": 0.8108108108108109,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 81.814,
+          "sourceText": "ダーリン、ダーリン、私を見つめて？",
+          "audioStart": 133.46,
+          "audioEnd": 137.32,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 85.534,
+          "sourceText": "もっと、もっと、溢れるくらい。",
+          "audioStart": 137.32,
+          "audioEnd": 141.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 89.602,
+          "sourceText": "ダーリン、ダーリン、まだダメ...やめないで。",
+          "audioStart": 141.38,
+          "audioEnd": 145.5,
+          "similarity": 0.7878787878787878,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 93.584,
+          "sourceText": "もっと、ずっと、私を...",
+          "audioStart": 145.5,
+          "audioEnd": 148.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 113.771,
+          "sourceText": "ねえ、気分が悪いの。",
+          "audioStart": 165.46,
+          "audioEnd": 169.18,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 117.615,
+          "sourceText": "苦しい、寂しい、今会いたい",
+          "audioStart": 169.48,
+          "audioEnd": 173.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 121.549,
+          "sourceText": "ねえ、楽しいことだけしたいけど、",
+          "audioStart": 173.36005535287458,
+          "audioEnd": 173.4100553528746,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 125.564,
+          "sourceText": "それは罪だから。",
+          "audioStart": 177.32,
+          "audioEnd": 180.5,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "偏食",
   "edition": "",

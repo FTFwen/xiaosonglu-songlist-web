@@ -158,7 +158,7 @@
     "timedLineCount": 51
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-276-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,140 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-276",
+      "rowKey": "恋爱告急",
+      "audioSha256": "e305d1984d912c31c76124a9809109f188773c777701d5c06c51dcd3444da01d",
+      "sourceId": 1401226842,
+      "sourceSha256": "81538d663a3fdcc9d7d16cb01d650465c771f1635a0084d9f172a5b4d698f797",
+      "durationSeconds": 246.784333,
+      "humanVerified": false,
+      "evidenceSha256": "c91785bfb0144439f7ee8a226d15eb7713ab31b98ab436e3516bc0ec0c14387e",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            7,
+            9,
+            10,
+            11,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 17.078,
+          "sourceText": "还没准备好心意",
+          "audioStart": 17.62,
+          "audioEnd": 19.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 22.618,
+          "sourceText": "暴风雨已经免疫",
+          "audioStart": 23.22,
+          "audioEnd": 25.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 26.182,
+          "sourceText": "编造人生谎言也难躲避",
+          "audioStart": 27.2,
+          "audioEnd": 30.18,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 30.033,
+          "sourceText": "风吹走一半盛夏",
+          "audioStart": 30.18,
+          "audioEnd": 33.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 33.315,
+          "sourceText": "剩下的风令人惊讶",
+          "audioStart": 34.84,
+          "audioEnd": 37.58,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 51.8,
+          "sourceText": "不知不觉谈天说地并肩走两圈八百米",
+          "audioStart": 52.3,
+          "audioEnd": 55.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 55.415,
+          "sourceText": "夕阳落叶汽笛声通知恋爱告急",
+          "audioStart": 55.9060321190756,
+          "audioEnd": 55.956032119075594,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 59.459,
+          "sourceText": "满格讯号 容量不够思考",
+          "audioStart": 59.94,
+          "audioEnd": 63.6,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 62.945,
+          "sourceText": "天真无邪 难道一眼到老",
+          "audioStart": 63.6,
+          "audioEnd": 67.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 66.648,
+          "sourceText": "撤回祈祷 心愿请勿预告",
+          "audioStart": 67.26564626765298,
+          "audioEnd": 67.31564626765298,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 70.38,
+          "sourceText": "黑屏来电 转身不敢逃跑",
+          "audioStart": 70.96,
+          "audioEnd": 74.7,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

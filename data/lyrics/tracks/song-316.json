@@ -162,7 +162,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-316-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -182,6 +182,280 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-316",
+      "rowKey": "心拍数♯0822",
+      "audioSha256": "16d85e39d3793f721e9888a1290e4fa7377bfe85c5578d5adf220f2c576e3287",
+      "sourceId": 22677419,
+      "sourceSha256": "8caa69fd81f78680544fb9f2495ca1492679a6313c2c035bc459efaf08d8178b",
+      "durationSeconds": 316.949333,
+      "humanVerified": false,
+      "evidenceSha256": "1db5febc554961d2595c96c5d7e0107d43cb55d85552c4c5a8e4bb6360f9c659",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            16,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 23.35,
+          "sourceText": "僕の心臓がね、止まる頃にはね",
+          "audioStart": 22.919999999999995,
+          "audioEnd": 28.22,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 31.7,
+          "sourceText": "きっとこの世をね、",
+          "audioStart": 31.06,
+          "audioEnd": 32.5,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.859,
+          "sourceText": "やり残したこと、なんにもないくらい",
+          "audioStart": 39.5,
+          "audioEnd": 44.98,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 47.319,
+          "sourceText": "君の隣でさ、笑い続けていたいと思うんだ",
+          "audioStart": 47.08,
+          "audioEnd": 56.28,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 56.199,
+          "sourceText": "この胸が脈打つうちは君をまだ守っていたい",
+          "audioStart": 56.28,
+          "audioEnd": 64.48,
+          "similarity": 0.7804878048780488,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 64.389,
+          "sourceText": "生きる意味なんてそれでいいの",
+          "audioStart": 64.48,
+          "audioEnd": 70.14,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 72.699,
+          "sourceText": "もう一つ、もう一つって同じ涙を数えて",
+          "audioStart": 71.48,
+          "audioEnd": 80.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 80.41,
+          "sourceText": "僕らはまたお互いを知るんだ",
+          "audioStart": 80.62,
+          "audioEnd": 87.48,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 92.509,
+          "sourceText": "重なる音と流れる想いを",
+          "audioStart": 92.5,
+          "audioEnd": 96.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 96.57,
+          "sourceText": "もう離さないと約束しよう",
+          "audioStart": 96.7,
+          "audioEnd": 100.34,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 100.609,
+          "sourceText": "いつでも君が寂しくないように",
+          "audioStart": 100.34,
+          "audioEnd": 105.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 128.68,
+          "sourceText": "70回のね、「生きている」を叫んでるんだ",
+          "audioStart": 130.44,
+          "audioEnd": 137.14,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 153.75,
+          "sourceText": "この胸が脈打つうちは君をまだ守っていたい",
+          "audioStart": 153.66,
+          "audioEnd": 162.1,
+          "similarity": 0.717948717948718,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 161.76,
+          "sourceText": "生きる意味なんてそれでいいの",
+          "audioStart": 162.1,
+          "audioEnd": 167.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 169.87,
+          "sourceText": "もう一度、もう一度って同じ心を重ねて",
+          "audioStart": 170.28,
+          "audioEnd": 178.36,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 178.6,
+          "sourceText": "僕らはまたお互いを知るんだ",
+          "audioStart": 178.36,
+          "audioEnd": 186.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 186.1,
+          "sourceText": "僕と君が出会えたことに",
+          "audioStart": 186.90697102721685,
+          "audioEnd": 186.95697102721687,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 189.99,
+          "sourceText": "何か理由があるとするならば",
+          "audioStart": 191.34,
+          "audioEnd": 194.34,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 193.97,
+          "sourceText": "運命かは分からなくても",
+          "audioStart": 194.61990361445783,
+          "audioEnd": 194.66990361445784,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 198.29,
+          "sourceText": "嬉しいことに変わりはないよね",
+          "audioStart": 198.18,
+          "audioEnd": 201.72666666666666,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 242.86,
+          "sourceText": "ここに居られることに感謝しよう",
+          "audioStart": 243.14000000000001,
+          "audioEnd": 246.94,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 246.87,
+          "sourceText": "ただ生きていることにありがとう。",
+          "audioStart": 246.94,
+          "audioEnd": 252.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 253.6,
+          "sourceText": "高鳴る鼓動が伝えてく",
+          "audioStart": 253.70276533592988,
+          "audioEnd": 253.7527653359299,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 257.14,
+          "sourceText": "重なる音と流れる想いを",
+          "audioStart": 257.26,
+          "audioEnd": 261.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 261.18,
+          "sourceText": "愛し続けると約束しよう",
+          "audioStart": 261.5,
+          "audioEnd": 265.14,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

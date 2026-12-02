@@ -158,7 +158,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-331-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-331",
+      "rowKey": "数鸭子",
+      "audioSha256": "ca8b1e86302e55f1c48ed5284bad21e9a5874dd78aa5d8a41820b2f2f3d920bf",
+      "sourceId": 2081793137,
+      "sourceSha256": "7dfa03112e487c5bd99c75f9623a209bded2057f1cf62faf1327c6e4396fd6a4",
+      "durationSeconds": 112.917333,
+      "humanVerified": false,
+      "evidenceSha256": "8d66fe929328873912ebfa92e7e1784f8f3c762bbbb350b609ad3006333bd287",
+      "sections": [
+        {
+          "sourceIndices": [
+            20,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 20,
+          "sourceTime": 58.8,
+          "sourceText": "快来快来数一数",
+          "audioStart": 57.26,
+          "audioEnd": 59.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 65.25,
+          "sourceText": "游过一群鸭",
+          "audioStart": 63.96,
+          "audioEnd": 66.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 67.38,
+          "sourceText": "快来快来数一数",
+          "audioStart": 66.04,
+          "audioEnd": 68.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 69.54,
+          "sourceText": "二四六七八",
+          "audioStart": 68.20334883720932,
+          "audioEnd": 68.25334883720932,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 71.67,
+          "sourceText": "咕嘎咕嘎",
+          "audioStart": 70.3366511627907,
+          "audioEnd": 70.3866511627907,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 73.83,
+          "sourceText": "真呀真多呀",
+          "audioStart": 72.5,
+          "audioEnd": 73.62,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 75.9,
+          "sourceText": "数不清到底多少鸭",
+          "audioStart": 74.58,
+          "audioEnd": 78.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 80.16,
+          "sourceText": "数不清到底多少鸭",
+          "audioStart": 78.94,
+          "audioEnd": 83.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 84.54,
+          "sourceText": "赶鸭老爷爷",
+          "audioStart": 83.27290322580646,
+          "audioEnd": 83.32290322580646,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 86.67,
+          "sourceText": "胡子白花花",
+          "audioStart": 85.38,
+          "audioEnd": 87,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 88.8,
+          "sourceText": "唱呀唱着家乡戏",
+          "audioStart": 87.47524475524474,
+          "audioEnd": 87.52524475524474,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 90.96,
+          "sourceText": "还会说笑话",
+          "audioStart": 89.6,
+          "audioEnd": 91.30000000000001,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 93.12,
+          "sourceText": "小孩小孩",
+          "audioStart": 91.7751048951049,
+          "audioEnd": 91.8251048951049,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 95.25,
+          "sourceText": "快快上学校",
+          "audioStart": 93.92,
+          "audioEnd": 95.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 97.44,
+          "sourceText": "别考个鸭蛋抱回家",
+          "audioStart": 96.08,
+          "audioEnd": 100.28,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 101.73,
+          "sourceText": "别考个鸭蛋抱回家",
+          "audioStart": 100.28,
+          "audioEnd": 104.6,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

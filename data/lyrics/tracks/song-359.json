@@ -167,17 +167,17 @@
     "timedLineCount": 64
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-359-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 233.259,
+    "audioDurationSeconds": 233.258,
     "sourceFirstLine": {
       "t": 16.95,
       "text": "ずっと前の気持ち"
     },
     "anchorCandidate": {
-      "audioSeconds": 36.0,
+      "audioSeconds": 36,
       "endSeconds": 36.32,
       "similarity": 0.2,
       "recognizedText": "って",
@@ -187,6 +187,214 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-359",
+      "rowKey": "ちっちゃな私",
+      "audioSha256": "24a1f96734be23d6a0fb9dc332bafed7fbfff20c88d4b748c3810f81c0f7517f",
+      "sourceId": 2084302199,
+      "sourceSha256": "08389d1b43184b4c4032174e588afd53959a4bbac81fa52c089a099d2b2f29e9",
+      "durationSeconds": 233.258333,
+      "humanVerified": false,
+      "evidenceSha256": "5b2d043bccaadd72ac393157d76c8959b9e4bf2cd28593b7e32a2d214644b095",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "sourceIndices": [
+            29,
+            30,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 29.97,
+          "sourceText": "ほら見てごらん",
+          "audioStart": 31.98,
+          "audioEnd": 33.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 33.25,
+          "sourceText": "でかい空",
+          "audioStart": 35.30439097744361,
+          "audioEnd": 35.35439097744361,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 36.62,
+          "sourceText": "もう落ちてきちゃいそうで",
+          "audioStart": 38.72,
+          "audioEnd": 41.64,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 39.22,
+          "sourceText": "もう もう 落ちてきちゃいそうで！",
+          "audioStart": 41.64,
+          "audioEnd": 44.559999999999995,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 43.82,
+          "sourceText": "ちっちゃな私がさ",
+          "audioStart": 45.84,
+          "audioEnd": 47.8,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 45.84,
+          "sourceText": "あーあ",
+          "audioStart": 47.97978436657682,
+          "audioEnd": 48.02978436657682,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 46.65,
+          "sourceText": "あーあ",
+          "audioStart": 48.8378167115903,
+          "audioEnd": 48.8878167115903,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 47.53,
+          "sourceText": "あー繰り返す",
+          "audioStart": 49.77,
+          "audioEnd": 51.5,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 50.3,
+          "sourceText": "ちっちゃな私はさ",
+          "audioStart": 52.36,
+          "audioEnd": 54.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 52.49,
+          "sourceText": "また",
+          "audioStart": 54.544427480916035,
+          "audioEnd": 54.59442748091603,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 53.41,
+          "sourceText": "また",
+          "audioStart": 55.46208651399491,
+          "audioEnd": 55.51208651399491,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 54.23,
+          "sourceText": "あー繰り返す",
+          "audioStart": 56.28,
+          "audioEnd": 58.08,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 92.28,
+          "sourceText": "飛んでったらよかったのにな",
+          "audioStart": 94.1,
+          "audioEnd": 98.13,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 97.63,
+          "sourceText": "ちっちゃな私がさ",
+          "audioStart": 99,
+          "audioEnd": 101.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 104.04,
+          "sourceText": "ちっちゃな私はさ",
+          "audioStart": 105.98,
+          "audioEnd": 108.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 106.13,
+          "sourceText": "今日も",
+          "audioStart": 108.34021108179418,
+          "audioEnd": 108.39021108179418,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 107.02,
+          "sourceText": "今日も",
+          "audioStart": 109.34527704485487,
+          "audioEnd": 109.39527704485486,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 107.83,
+          "sourceText": "あー気にしてる",
+          "audioStart": 110.25999999999999,
+          "audioEnd": 111.86,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

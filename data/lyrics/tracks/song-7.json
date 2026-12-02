@@ -160,7 +160,7 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-7-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -180,6 +180,260 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-7",
+      "rowKey": "木偶",
+      "audioSha256": "1770ae7d1845022472454f23c91a414e51c397d4d8d361cd96c8ad33583663bd",
+      "sourceId": 1323302995,
+      "sourceSha256": "757c6ccec564de035f244f7895f4bdb896256702da29d65d625a2e1f046c058a",
+      "durationSeconds": 189.080454,
+      "humanVerified": false,
+      "evidenceSha256": "5f5de6c496b889df88754be76b7c0e5bf78192db823f8665b9b4ff58d70e256e",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 16.78,
+          "sourceText": "划过夜空的焰火",
+          "audioStart": 18.7,
+          "audioEnd": 20.020000000000003,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 18.813,
+          "sourceText": "点亮孤单的轮廓",
+          "audioStart": 20.52,
+          "audioEnd": 22.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 20.944,
+          "sourceText": "我在窗口小心观摩",
+          "audioStart": 22.718892058963384,
+          "audioEnd": 22.768892058963385,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 23.019,
+          "sourceText": "等你打开这门锁",
+          "audioStart": 24.86,
+          "audioEnd": 26.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 25.157,
+          "sourceText": "灯光亮了又暗后",
+          "audioStart": 26.94,
+          "audioEnd": 28.04,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 27.223,
+          "sourceText": "心从云端上跌落",
+          "audioStart": 28.94,
+          "audioEnd": 31.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 29.349,
+          "sourceText": "默默守候期望明天",
+          "audioStart": 31.16,
+          "audioEnd": 33.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 31.449,
+          "sourceText": "你会突然想起我",
+          "audioStart": 33.38,
+          "audioEnd": 35.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 33.739,
+          "sourceText": "多寂寞的木偶等一个收留",
+          "audioStart": 35.42,
+          "audioEnd": 39.66,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 37.926,
+          "sourceText": "空着心只渴望你的爱填空",
+          "audioStart": 39.66,
+          "audioEnd": 43.84,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 46.424,
+          "sourceText": "空的心找不回久违的感动",
+          "audioStart": 48.12,
+          "audioEnd": 53.12,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 76.049,
+          "sourceText": "多想回到你怀中",
+          "audioStart": 77.88000000000001,
+          "audioEnd": 79.8,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 78.027,
+          "sourceText": "听听心跳的温柔",
+          "audioStart": 79.8,
+          "audioEnd": 81.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 80.193,
+          "sourceText": "你的胸膛那么辽阔",
+          "audioStart": 81.96,
+          "audioEnd": 84.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 82.27,
+          "sourceText": "是我安心的宇宙",
+          "audioStart": 84.14,
+          "audioEnd": 85.96,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 84.395,
+          "sourceText": "为你预备了笑容",
+          "audioStart": 85.96,
+          "audioEnd": 88.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 86.497,
+          "sourceText": "心事不能被泄露",
+          "audioStart": 88.38,
+          "audioEnd": 90.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 88.626,
+          "sourceText": "天亮之后你的拥抱",
+          "audioStart": 90.42,
+          "audioEnd": 92.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 90.701,
+          "sourceText": "能不能再属于我",
+          "audioStart": 92.66,
+          "audioEnd": 94.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 93.321,
+          "sourceText": "多寂寞的木偶只梦一个梦",
+          "audioStart": 94.64,
+          "audioEnd": 98.9,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 97.286,
+          "sourceText": "大世界只认定你这颗星球",
+          "audioStart": 98.9,
+          "audioEnd": 103.1,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 101.405,
+          "sourceText": "最寂寞的木偶心破了个洞",
+          "audioStart": 103.1,
+          "audioEnd": 107.38,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 105.643,
+          "sourceText": "找不到童话中幸福的下落",
+          "audioStart": 107.38,
+          "audioEnd": 112.44,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

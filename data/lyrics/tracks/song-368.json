@@ -158,7 +158,7 @@
     "timedLineCount": 33
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-368-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -168,7 +168,7 @@
       "text": "会いたいな 会えないな"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 32.18,
       "similarity": 0.5,
       "recognizedText": "なせつないな",
@@ -178,6 +178,220 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-368",
+      "rowKey": "Catch You Catch Me",
+      "audioSha256": "0619731527a77686c6db7f929800d1e54ea5287f2601a2ad6364e0736ad95695",
+      "sourceId": 28762528,
+      "sourceSha256": "bb0c4bd3e4d2a34d81371420130916591013ee71c203de2f14330a719684c30f",
+      "durationSeconds": 227.221333,
+      "humanVerified": false,
+      "evidenceSha256": "068fec2706a593f857c9832f55f8a733fcd18d05723740e6f8aa05cf4bf0d851",
+      "sections": [
+        {
+          "sourceIndices": [
+            11,
+            12,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 11,
+          "sourceTime": 60.97,
+          "sourceText": "そう Nice to Meet You Good to See You きっと",
+          "audioStart": 64.42,
+          "audioEnd": 68.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 65.24,
+          "sourceText": "私の想い あなたのハートに飛んで飛んで飛んでいけ",
+          "audioStart": 69,
+          "audioEnd": 72.06,
+          "similarity": 0.7555555555555555,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 87.21,
+          "sourceText": "たまにね なくなっちゃう",
+          "audioStart": 90.3,
+          "audioEnd": 94.4,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 94.76,
+          "sourceText": "あなたの笑顔で いつも充電満タン パワー爆発しちゃえ",
+          "audioStart": 98.02,
+          "audioEnd": 103.99,
+          "similarity": 0.65,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 102.23,
+          "sourceText": "お願い お願い",
+          "audioStart": 105.42,
+          "audioEnd": 109.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 106.05,
+          "sourceText": "まずはお友達から",
+          "audioStart": 109.44,
+          "audioEnd": 113.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 110.15,
+          "sourceText": "笑って 見つめて",
+          "audioStart": 113.62,
+          "audioEnd": 115.44,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 111.98,
+          "sourceText": "楽しい毎日にしたい",
+          "audioStart": 115.44,
+          "audioEnd": 120.28,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 117.25,
+          "sourceText": "ほら Catch You Catch You Catch Me Catch Me ゼッタイ",
+          "audioStart": 120.28,
+          "audioEnd": 123.22,
+          "similarity": 0.8656716417910447,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 121.47,
+          "sourceText": "運命だって お似合いだって",
+          "audioStart": 124.84,
+          "audioEnd": 128.28,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 124.76,
+          "sourceText": "そう Nice to Meet You Good to See You きっと",
+          "audioStart": 128.28,
+          "audioEnd": 131.62,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 128.95,
+          "sourceText": "誰にも負けない あなたに世界で一番一番一番一番",
+          "audioStart": 132.44,
+          "audioEnd": 137.6,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 159.56,
+          "sourceText": "ほら Catch You Catch You Catch Me Catch Me 待って",
+          "audioStart": 162.73999999999998,
+          "audioEnd": 166.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 163.65,
+          "sourceText": "こっちをむいて スキだといって",
+          "audioStart": 167.23401894451962,
+          "audioEnd": 167.28401894451963,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 166.95,
+          "sourceText": "そう Nice to Meet You Good to See You きっと",
+          "audioStart": 170.86,
+          "audioEnd": 174.56,
+          "similarity": 0.9655172413793104,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 171.14,
+          "sourceText": "私の想い あなたのハートに飛んで飛んで飛んでいけ",
+          "audioStart": 175.5,
+          "audioEnd": 179.94,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 178.2,
+          "sourceText": "ほら Catch You Catch You Catch Me Catch Me ゼッタイ",
+          "audioStart": 182.20999999999998,
+          "audioEnd": 184.08,
+          "similarity": 0.711864406779661,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 182.45,
+          "sourceText": "運命だって お似合いだって",
+          "audioStart": 185.86,
+          "audioEnd": 189.26,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 185.7,
+          "sourceText": "そう Nice to Meet You Good to See You きっと",
+          "audioStart": 189.7,
+          "audioEnd": 193.32,
+          "similarity": 0.9655172413793104,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -165,7 +165,7 @@
     "timedLineCount": 52
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-305-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -177,7 +177,7 @@
     "anchorCandidate": {
       "audioSeconds": 33.58,
       "endSeconds": 34.98,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.018,
       "tokenPrefixOnly": false
@@ -185,6 +185,180 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-305",
+      "rowKey": "绮云泽",
+      "audioSha256": "7e14bec18d89af8feed47bb76c3b00bf1dc58342bc3bd4c47d75e026fdf6a0be",
+      "sourceId": 1923262125,
+      "sourceSha256": "cc4c59f03f879d9a56e092184998bcb92cea5408c6e802901a1aec1855af2937",
+      "durationSeconds": 239.381333,
+      "humanVerified": false,
+      "evidenceSha256": "4c9e5930a0cc513c0a7c22670b22f6be130cba7857e226592307065f0911755d",
+      "sections": [
+        {
+          "sourceIndices": [
+            23,
+            24,
+            25,
+            30,
+            31,
+            35,
+            36,
+            37,
+            38,
+            41,
+            46,
+            47,
+            48,
+            51,
+            52
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 23,
+          "sourceTime": 95.127,
+          "sourceText": "藏山百里遥遥不得见",
+          "audioStart": 94.9,
+          "audioEnd": 98.72,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 99.387,
+          "sourceText": "千百句讲来从未有缘",
+          "audioStart": 98.72,
+          "audioEnd": 103.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 103.646,
+          "sourceText": "镜花水月 无人窥见",
+          "audioStart": 104,
+          "audioEnd": 107.18,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 129.693,
+          "sourceText": "晨雾在初阳的彼岸",
+          "audioStart": 129.76000000000002,
+          "audioEnd": 133.46,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 133.951,
+          "sourceText": "藏着一片桃花源",
+          "audioStart": 133.46,
+          "audioEnd": 137.82,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 147.224,
+          "sourceText": "浮游随清风潜入夜",
+          "audioStart": 146.62,
+          "audioEnd": 150.52,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 151.483,
+          "sourceText": "拖着流萤亲吻指尖",
+          "audioStart": 150.85493785310734,
+          "audioEnd": 150.90493785310736,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 156.49,
+          "sourceText": "沉木初生的花蕊",
+          "audioStart": 155.83364971751413,
+          "audioEnd": 155.88364971751415,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 160.499,
+          "sourceText": "抱枝也缠绵",
+          "audioStart": 159.82,
+          "audioEnd": 165.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 169.265,
+          "sourceText": "长流千里浮云起香烟",
+          "audioStart": 169.02,
+          "audioEnd": 173.32,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 182.537,
+          "sourceText": "藏山百里遥遥不得见",
+          "audioStart": 182.68,
+          "audioEnd": 186.42,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 187.047,
+          "sourceText": "千百句讲来从未有缘",
+          "audioStart": 186.42,
+          "audioEnd": 191,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 190.8,
+          "sourceText": "镜花水月 无人窥见",
+          "audioStart": 191.54,
+          "audioEnd": 194.04,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 202.32,
+          "sourceText": "藏山百里遥遥不得见",
+          "audioStart": 202.48,
+          "audioEnd": 206.24,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 206.832,
+          "sourceText": "千百句讲来从未有缘",
+          "audioStart": 206.24,
+          "audioEnd": 210.72,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

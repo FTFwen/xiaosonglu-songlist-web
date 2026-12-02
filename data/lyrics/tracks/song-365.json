@@ -158,7 +158,7 @@
     "timedLineCount": 47
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-365-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,330 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-365",
+      "rowKey": "得了吧张小姐",
+      "audioSha256": "1094507ed4cd9c7f36d94d9d5400046c8375ddca79a5e4ecb6ccf6926f3d0afb",
+      "sourceId": 1329820228,
+      "sourceSha256": "66469a4027bad0679bcb8582716ce40049846ea00938634e3069ebba7ba81f66",
+      "durationSeconds": 207.317333,
+      "humanVerified": false,
+      "evidenceSha256": "e85d26616d90eb8ac068371558c3a51e861536b693589cccd382aaa5c2876ab2",
+      "sections": [
+        {
+          "sourceIndices": [
+            13,
+            14,
+            17,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 28.203,
+          "sourceText": "2016年夏天你学人抽烟",
+          "audioStart": 30.72,
+          "audioEnd": 33.5,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 31.195,
+          "sourceText": "还以为可以获得快乐 像通电",
+          "audioStart": 33.5,
+          "audioEnd": 37.34,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 41.708,
+          "sourceText": "2018年间歇你染上失眠",
+          "audioStart": 44.739999999999995,
+          "audioEnd": 47.44,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 49.207,
+          "sourceText": "多有趣情节 在现实都不明显",
+          "audioStart": 51.34,
+          "audioEnd": 54.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 55.951,
+          "sourceText": "多少次人海中隐秘的浮游",
+          "audioStart": 57.86,
+          "audioEnd": 61.36,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 59.452,
+          "sourceText": "拥挤的空气再多代谢一口",
+          "audioStart": 61.36,
+          "audioEnd": 63.6,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 62.946,
+          "sourceText": "地铁隧道墙壁 望不完的石头",
+          "audioStart": 65.12,
+          "audioEnd": 68.32,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 66.199,
+          "sourceText": "那时候张小姐你有或没有",
+          "audioStart": 68.32,
+          "audioEnd": 72.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 69.705,
+          "sourceText": "那时候张小姐你有或没有",
+          "audioStart": 72.04,
+          "audioEnd": 75.22,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 72.946,
+          "sourceText": "忽然很拼命才能抑制的念头",
+          "audioStart": 75.78,
+          "audioEnd": 79.1,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 76.7,
+          "sourceText": "要大喊吗 或劈开一个出口",
+          "audioStart": 80.16,
+          "audioEnd": 82.22,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 79.95,
+          "sourceText": "最终只能握紧栏杆 安置你的手",
+          "audioStart": 82.22,
+          "audioEnd": 87.9,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 97.7,
+          "sourceText": "1998年你偷看粤语老片",
+          "audioStart": 99.8,
+          "audioEnd": 103.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 100.703,
+          "sourceText": "披上丝巾扮演痴缠的 谁的脸",
+          "audioStart": 103.1,
+          "audioEnd": 106.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 104.695,
+          "sourceText": "虚度二十年 幻想喂胖了镜片",
+          "audioStart": 107.26725296725296,
+          "audioEnd": 107.31725296725295,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 107.696,
+          "sourceText": "没遇到风陵渡口那一面",
+          "audioStart": 110.4,
+          "audioEnd": 113.5,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 111.201,
+          "sourceText": "多少次人海中隐秘的浮游",
+          "audioStart": 113.5,
+          "audioEnd": 117,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 118.198,
+          "sourceText": "地铁隧道墙壁 望不完的石头",
+          "audioStart": 120.48,
+          "audioEnd": 123.98,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 121.701,
+          "sourceText": "那时候张小姐你有或没有",
+          "audioStart": 123.98,
+          "audioEnd": 127.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 125.698,
+          "sourceText": "那时候张小姐你有或没有",
+          "audioStart": 127.62,
+          "audioEnd": 130.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 128.449,
+          "sourceText": "想念人造的千禧年末日尽头",
+          "audioStart": 130.92,
+          "audioEnd": 134.8,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 135.454,
+          "sourceText": "车厢飞起来的时候 松开你的手",
+          "audioStart": 138.34,
+          "audioEnd": 147,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 153.202,
+          "sourceText": "多少次人海中隐秘的浮游",
+          "audioStart": 155.04,
+          "audioEnd": 158.78,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 156.447,
+          "sourceText": "拥挤的空气再多代谢一口",
+          "audioStart": 158.78,
+          "audioEnd": 161.08,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 159.947,
+          "sourceText": "地铁隧道墙壁 望不完的石头",
+          "audioStart": 162.2,
+          "audioEnd": 165.68,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 163.451,
+          "sourceText": "那时候张小姐你有或没有",
+          "audioStart": 165.68,
+          "audioEnd": 169.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 166.956,
+          "sourceText": "那时候张小姐你有或没有",
+          "audioStart": 169.46,
+          "audioEnd": 172.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 173.952,
+          "sourceText": "再一遍吗 私下完整了虚构",
+          "audioStart": 176.5,
+          "audioEnd": 179.6,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 177.205,
+          "sourceText": "车厢飞起来的时候 松开你的手",
+          "audioStart": 179.6,
+          "audioEnd": 185.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 186.955,
+          "sourceText": "松开你的手",
+          "audioStart": 188.96,
+          "audioEnd": 192.48,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

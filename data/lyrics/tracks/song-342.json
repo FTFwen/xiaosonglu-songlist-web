@@ -161,7 +161,7 @@
     "timedLineCount": 39
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-342-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -181,6 +181,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-342",
+      "rowKey": "オノマトペ",
+      "audioSha256": "e5538db14b24ef7ad4a13ff941f33e53f49d308418de0b9fca9b90c15f6bdc9c",
+      "sourceId": 1838030532,
+      "sourceSha256": "c54ad1ed389897935d3a9f8b464d9486aade7c74f677f4b340217cff42b13a0e",
+      "durationSeconds": 85.056,
+      "humanVerified": false,
+      "evidenceSha256": "71b7418953974506f8f4c8c918cf76c662b86fbb772597765e4a502a7cc0b3e0",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            10,
+            12,
+            13,
+            16,
+            17,
+            18
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 29.905,
+          "sourceText": "優柔不断好きじゃないわ",
+          "audioStart": 31.7,
+          "audioEnd": 33.86,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 36.468,
+          "sourceText": "もういいやって言わせるな",
+          "audioStart": 37.08,
+          "audioEnd": 40.36,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 43.018,
+          "sourceText": "凡庸だってわかるでしょ",
+          "audioStart": 44.68,
+          "audioEnd": 46.49,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 46.36,
+          "sourceText": "愛して愛してオノマトペ",
+          "audioStart": 50.18,
+          "audioEnd": 52.42,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 56.16,
+          "sourceText": "私をこんなにしたのに",
+          "audioStart": 56.68,
+          "audioEnd": 59.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 58.733,
+          "sourceText": "おのれおのれ　へらへらしちゃって",
+          "audioStart": 60.14,
+          "audioEnd": 62.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 61.768,
+          "sourceText": "止まらないわ　ドキドキしちゃって",
+          "audioStart": 62.38,
+          "audioEnd": 65.68,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

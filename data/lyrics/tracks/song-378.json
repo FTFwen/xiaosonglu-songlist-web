@@ -165,11 +165,11 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-378-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 227.627,
+    "audioDurationSeconds": 227.626,
     "sourceFirstLine": {
       "t": 5.943,
       "text": "词/曲/调/混：Snapmod"
@@ -177,7 +177,7 @@
     "anchorCandidate": {
       "audioSeconds": 2.14,
       "endSeconds": 2.7,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我想",
       "meanProbability": 0.826,
       "tokenPrefixOnly": false
@@ -185,6 +185,180 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-378",
+      "rowKey": "巫山云",
+      "audioSha256": "293cbe4288a491b8eb8e9545be7efaa817700ade07a8170deeb94dd2f85bc3f8",
+      "sourceId": 1463239438,
+      "sourceSha256": "06c8dbce134423c2a6cde7295d85dd40247779ecc250bd8731a31c632765cc3f",
+      "durationSeconds": 227.626333,
+      "humanVerified": false,
+      "evidenceSha256": "597e66955bd84d06d207a11dd1bae71cd65ab614e294491ea26ebc3059763db8",
+      "sections": [
+        {
+          "sourceIndices": [
+            37,
+            41,
+            42,
+            43,
+            44,
+            45,
+            48,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 37,
+          "sourceTime": 138.279,
+          "sourceText": "并肩走过真正的风景",
+          "audioStart": 141.96,
+          "audioEnd": 144.86,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 150.146,
+          "sourceText": "我寻找着 沉默的桑田 坎坷万千",
+          "audioStart": 153.34,
+          "audioEnd": 159.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 156.75,
+          "sourceText": "眺望过巫山之巅",
+          "audioStart": 159.76,
+          "audioEnd": 162.52,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 159.316,
+          "sourceText": "再不是浮云的翩跹",
+          "audioStart": 162.52,
+          "audioEnd": 164.88,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 162.111,
+          "sourceText": "我寻找着 属于我的那片云烟",
+          "audioStart": 165.34,
+          "audioEnd": 169.94,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 166.823,
+          "sourceText": "在下个时刻出现",
+          "audioStart": 169.94,
+          "audioEnd": 172.94,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 174.036,
+          "sourceText": "我寻找着 沉默的桑田 坎坷万千",
+          "audioStart": 177.32,
+          "audioEnd": 183.74,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 186.12,
+          "sourceText": "我寻找着 属于我的那片云烟",
+          "audioStart": 189.36,
+          "audioEnd": 194.06,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 190.842,
+          "sourceText": "在下个时刻出现",
+          "audioStart": 194.58,
+          "audioEnd": 196.28,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 192.722,
+          "sourceText": "历过沧海的变迁",
+          "audioStart": 196.33535911602212,
+          "audioEnd": 196.38535911602213,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 195.315,
+          "sourceText": "再难为江河的涡旋",
+          "audioStart": 198.75644751381216,
+          "audioEnd": 198.80644751381217,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 198.082,
+          "sourceText": "我寻找着 沉默的桑田 坎坷万千",
+          "audioStart": 201.34,
+          "audioEnd": 207.7,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 204.709,
+          "sourceText": "眺望过巫山之巅",
+          "audioStart": 207.91766749379653,
+          "audioEnd": 207.96766749379654,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 207.351,
+          "sourceText": "再不是浮云的翩跹",
+          "audioStart": 210.54,
+          "audioEnd": 212.86,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 210.112,
+          "sourceText": "我陪伴着 属于我的那片云烟",
+          "audioStart": 213.4,
+          "audioEnd": 218.12,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

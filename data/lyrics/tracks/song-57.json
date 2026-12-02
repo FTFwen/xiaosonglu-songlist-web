@@ -163,7 +163,7 @@
     "timedLineCount": 58
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-57-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -209,6 +209,164 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-57",
+      "rowKey": "可愛くてごめん",
+      "audioSha256": "4af6030ee3d3455fe699dfe30cf8d025f307e498c9613f56596914daf95aaf6f",
+      "sourceId": 1996929972,
+      "sourceSha256": "14093de4d87e6746d28550f91c540cbf6318b01ce18675161915742b03fd7e73",
+      "durationSeconds": 221.054399,
+      "humanVerified": false,
+      "evidenceSha256": "43af7b37554d7ccfb474d49a0abb88fc08620cc378a46d79fc7bbd978b512c89",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "sourceIndices": [
+            26,
+            28,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 36.08,
+          "sourceText": "日傘持って ぼっちだって",
+          "audioStart": 36.24,
+          "audioEnd": 38.9,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 39.01,
+          "sourceText": "幸せだもん！",
+          "audioStart": 39.12,
+          "audioEnd": 42.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 42.21,
+          "sourceText": "Chu！ 可愛くてごめん",
+          "audioStart": 43.08,
+          "audioEnd": 44.94,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 44.95,
+          "sourceText": "生まれてきちゃってごめん",
+          "audioStart": 44.94,
+          "audioEnd": 48.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 48.33,
+          "sourceText": "Chu！あざとくてごめん",
+          "audioStart": 48.54236842105263,
+          "audioEnd": 48.592368421052626,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 51.03,
+          "sourceText": "気になっちゃうよね？ごめん",
+          "audioStart": 51.42,
+          "audioEnd": 53.94,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 54.25,
+          "sourceText": "Chu！ 可愛くてごめん",
+          "audioStart": 54.98,
+          "audioEnd": 56.96,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 90.43,
+          "sourceText": "届きませんね。その陰口",
+          "audioStart": 90.08,
+          "audioEnd": 91.94,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 96.21,
+          "sourceText": "お気に入りのリュックで",
+          "audioStart": 95.92,
+          "audioEnd": 98.21,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 103.43,
+          "sourceText": "お出かけしよ",
+          "audioStart": 103.28,
+          "audioEnd": 104.73,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 105.01,
+          "sourceText": "軽い女？ふざけんな",
+          "audioStart": 105.82,
+          "audioEnd": 107.86,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 108.06,
+          "sourceText": "重すぎるっつーの！",
+          "audioStart": 107.86,
+          "audioEnd": 109.84,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 111.37,
+          "sourceText": "Chu！ 可愛くてごめん",
+          "audioStart": 111.66000000000001,
+          "audioEnd": 113.98,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

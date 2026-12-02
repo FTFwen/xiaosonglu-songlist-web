@@ -163,11 +163,11 @@
     "timedLineCount": 22
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-85-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 191.147,
+    "audioDurationSeconds": 191.146,
     "sourceFirstLine": {
       "t": 3,
       "text": "Strings编曲 : 加藤達也"
@@ -183,6 +183,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-85",
+      "rowKey": "Fly me to the star",
+      "audioSha256": "131633c969314d5100311e10fd830b4ddc0f01aef0e102ad02c9886baa5fa903",
+      "sourceId": 1297747109,
+      "sourceSha256": "78128b27212e15bddc62d8044d247355fae390d6be01ec04847bd79f28c5dbda",
+      "durationSeconds": 191.146485,
+      "humanVerified": false,
+      "evidenceSha256": "749befdebb6f767192ee0acc92e9f599667904c4aec824d9535ef87fe7c0ed2a",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            23,
+            24,
+            25
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 8.14,
+          "sourceText": "【恋】私 ずっとあなたを見てた",
+          "audioStart": 9.36,
+          "audioEnd": 17.76,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 16.74,
+          "sourceText": "【恋】孤独を置いてきたみたい",
+          "audioStart": 17.76,
+          "audioEnd": 24.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 23.96,
+          "sourceText": "【恋】今宵 月も笑いかける",
+          "audioStart": 24.96,
+          "audioEnd": 32.58,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 31.62,
+          "sourceText": "【恋】こっちを向いて",
+          "audioStart": 32.692264150943394,
+          "audioEnd": 32.74226415094339,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 34.56,
+          "sourceText": "【恋】oh, fly me to the star",
+          "audioStart": 35.66,
+          "audioEnd": 40.544,
+          "similarity": 0.9696969696969697,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 54.63,
+          "sourceText": "【光】気持ち 伝えることできなくて",
+          "audioStart": 54.96,
+          "audioEnd": 64.12,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 62.82,
+          "sourceText": "【光】いろんな人生を浮かべ",
+          "audioStart": 64.12,
+          "audioEnd": 71.36,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 81.03,
+          "sourceText": "【光】oh, fly me to the star",
+          "audioStart": 82.2,
+          "audioEnd": 87,
+          "similarity": 0.9696969696969697,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 116.56,
+          "sourceText": "【恋】たまに不安になる だって",
+          "audioStart": 117,
+          "audioEnd": 126.02,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 125.09,
+          "sourceText": "【恋】あなたがいなくなりそうで",
+          "audioStart": 126.02,
+          "audioEnd": 131.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 132.27,
+          "sourceText": "【恋】輝く目に 私以外映さないで",
+          "audioStart": 133.6,
+          "audioEnd": 141.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 142.98,
+          "sourceText": "【恋】oh, fly me to the star",
+          "audioStart": 144.04,
+          "audioEnd": 149.12,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 147.45,
+          "sourceText": "【光】明ける夜を 告げた鳥よ",
+          "audioStart": 149.24,
+          "audioEnd": 157.08,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 173.94,
+          "sourceText": "【光】oh, fly me to the star",
+          "audioStart": 175.22,
+          "audioEnd": 179.856,
+          "similarity": 0.9696969696969697,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 179.36,
+          "sourceText": "【合】連れてって",
+          "audioStart": 180.18,
+          "audioEnd": 182.64,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 181.73,
+          "sourceText": "【合】oh, fly me to the star",
+          "audioStart": 182.64,
+          "audioEnd": 187.708,
+          "similarity": 0.9696969696969697,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

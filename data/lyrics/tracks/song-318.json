@@ -158,7 +158,7 @@
     "timedLineCount": 29
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-318-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,120 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "key": "song-318",
+      "rowKey": "传奇",
+      "audioSha256": "b827359c68307817dc3619e4ffedbc6bd9f6587b35bf37fbe87bcb6f46631b86",
+      "sourceId": 298838,
+      "sourceSha256": "a82d5a2a082205a16523d2b4eaf8591495f77ffd721bfbea0662a8305adb5589",
+      "durationSeconds": 290.965333,
+      "humanVerified": false,
+      "evidenceSha256": "31b18c2f87d5a78c51270ee72e2bea8f5b09ee8f174fadb74c2543c2cadb522b",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 101.899,
+          "sourceText": "今生的爱情故事 不会再改变",
+          "audioStart": 99.74,
+          "audioEnd": 107.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 110.598,
+          "sourceText": "宁愿用这一生等你发现",
+          "audioStart": 108.86,
+          "audioEnd": 114.68,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 116.819,
+          "sourceText": "我一直在你身旁 从未走远",
+          "audioStart": 114.68,
+          "audioEnd": 123.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 159.489,
+          "sourceText": "只是因为在人群中 多看了你一眼",
+          "audioStart": 157.96,
+          "audioEnd": 164.52,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 166.979,
+          "sourceText": "再也没能忘掉你容颜",
+          "audioStart": 165.36,
+          "audioEnd": 172.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 176.199,
+          "sourceText": "梦想着偶然能有一天再相见",
+          "audioStart": 172.74,
+          "audioEnd": 180.18,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 181.788,
+          "sourceText": "从此我开始孤单思念",
+          "audioStart": 180.18,
+          "audioEnd": 187.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 188.998,
+          "sourceText": "想你时 你在天边",
+          "audioStart": 187.28,
+          "audioEnd": 193.6,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 196.198,
+          "sourceText": "想你时 你在眼前",
+          "audioStart": 194.82000000000002,
+          "audioEnd": 200.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }
