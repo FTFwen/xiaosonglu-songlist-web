@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_138.m4a?v=f0c256f8d503",
-    "sha256": "f0c256f8d5034d4e781d488a1341d0f9a022b1785b82c2359fe67b4eccc01e15"
+    "url": "assets/audio/song_138.m4a?v=40585b7bbf68",
+    "sha256": "40585b7bbf68bd402e38879aac171ee34be7b4c8c31b9053227aa1b29c34df5e"
   },
   "retrievedAt": "2026-11-16T03:58:07.279Z",
   "match": {
@@ -140,27 +140,9 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-139-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 243.179,
-    "sourceFirstLine": {
-      "t": 16.83,
-      "text": "以前人们在四月开始收获"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 30.96,
-      "endSeconds": 31.14,
-      "similarity": 0.16666666666666666,
-      "recognizedText": "人",
-      "meanProbability": 0.701,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   },
   "rowKey": "如果有来生",
   "edition": "",

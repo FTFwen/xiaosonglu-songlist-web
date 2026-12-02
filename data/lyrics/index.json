@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26T04:35:12.225Z",
+  "generatedAt": "2026-12-02T02:15:29.317Z",
   "expected": 430,
   "processed": 430,
   "matchCounts": {
@@ -11,10 +11,10 @@
     "version_review_required": 17
   },
   "alignmentCounts": {
-    "anchor_not_found": 355,
+    "anchor_not_found": 345,
     "asr_consistent_draft": 1,
-    "pending_asr": 8,
-    "spotcheck_review_required": 39,
+    "pending_asr": 19,
+    "spotcheck_review_required": 38,
     "timing_drift_review_required": 3,
     "unavailable": 7,
     "version_review_required": 17
@@ -441,9 +441,9 @@
       "songName": "只对你有感觉",
       "path": "tracks/song-121.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 3355672045,
-      "audioSha256": "485253cfee11bb93a2e224c589bc06fef1ab3b42f645eacb017bb1eb06f4f18f"
+      "audioSha256": "ad685be4e6092a9314dd8d42874b9656dff6434e5a017a1c5e1f3fdbd00b7e8d"
     },
     {
       "key": "song-122",
@@ -521,9 +521,9 @@
       "songName": "十万个春天",
       "path": "tracks/song-129.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 2683699962,
-      "audioSha256": "8c25643010edc5978ec7d8d0209053287ab23de74d3d76e8049eb9f007f4e955"
+      "audioSha256": "fc413ae32b933c887f068360f01be4a4c4fe7e9f8d0fd6cee4b0a736034b878c"
     },
     {
       "key": "song-13",
@@ -631,9 +631,9 @@
       "songName": "如果有来生",
       "path": "tracks/song-139.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 293948,
-      "audioSha256": "f0c256f8d5034d4e781d488a1341d0f9a022b1785b82c2359fe67b4eccc01e15"
+      "audioSha256": "40585b7bbf68bd402e38879aac171ee34be7b4c8c31b9053227aa1b29c34df5e"
     },
     {
       "key": "song-14",
@@ -1171,9 +1171,9 @@
       "songName": "住在天狼星的那个人",
       "path": "tracks/song-188.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 2002473823,
-      "audioSha256": "f04a9cdb72082a478ba9a6c4bfba089fb8c272d336a463a5f39d40a9bdfd0df7"
+      "audioSha256": "7a5f10a756b09da180dfa0d1495f002b8aaf210a5ffd659b667345249559fa7b"
     },
     {
       "key": "song-189",
@@ -1341,9 +1341,9 @@
       "songName": "告死鸟",
       "path": "tracks/song-202.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 3372975275,
-      "audioSha256": "ab768bfe10eda6e1f0619948038d86178cb889f8b4b03cbb6e9d81049a8e0edf"
+      "audioSha256": "faedd889638daeb5bd3087c508083697e7ef9d4411ae8f1dfbfe0277c89034de"
     },
     {
       "key": "song-203",
@@ -1783,7 +1783,7 @@
       "matchStatus": "version_review_required",
       "alignmentStatus": "version_review_required",
       "sourceId": 33682739,
-      "audioSha256": "b0189f435650b4a27d136bde76440f786734df54a12f5c6e53c52373d15662a3"
+      "audioSha256": "f8b98818bb66b75712fd938ea50f9dde0ddd02f260300d1765742a6957df136e"
     },
     {
       "key": "song-243",
@@ -1941,9 +1941,9 @@
       "songName": "交织together",
       "path": "tracks/song-257.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 1838286288,
-      "audioSha256": "34e1a030fa8ff79b9371ecdfa99653fffb251d5ee3466f05ee2eb27a4235bcba"
+      "audioSha256": "05297c2e81aa184af3fa6999c3814c04d3c15d6614f4d26c1241ce134b819b78"
     },
     {
       "key": "song-258",
@@ -2711,9 +2711,9 @@
       "songName": "扉をあけて",
       "path": "tracks/song-326.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 555959,
-      "audioSha256": "3e7650e0f53f0688b52a7ee6ac55f593bf0282c72f3ab56d9eb2904ab72c4904"
+      "audioSha256": "1bbbb19114aff83df3a9d11f9d9334b43e063d9a45601faff0afd2621eefa4e8"
     },
     {
       "key": "song-327",
@@ -2861,9 +2861,9 @@
       "songName": "白鸟过河滩",
       "path": "tracks/song-34.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 3392512962,
-      "audioSha256": "9da03ac3ca816fce3507d57af2d5e8c053a714db209cc0d288fdcde2c2a3f102"
+      "audioSha256": "3c86a07bc5e8bcd13d54bed6b4cbed721e26e9d5202f34f0830cbb92c7b72397"
     },
     {
       "key": "song-340",
@@ -3761,9 +3761,9 @@
       "songName": "我的悲伤是水做的",
       "path": "tracks/song-47.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 1439814454,
-      "audioSha256": "f7ae7b2244052e227a4f2decfeb19266a10659a306214199f9fe21df24ffdf3b"
+      "audioSha256": "2663dd3c3eb12cab26254b4c034dd41124403237da8db3b900b6c5b3d703334b"
     },
     {
       "key": "song-48",
@@ -3941,9 +3941,9 @@
       "songName": "世末歌者",
       "path": "tracks/song-63.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "pending_asr",
       "sourceId": 429460239,
-      "audioSha256": "b9919408483491a44a30aff3ddec7381288069ae96a66d4f4c4cb354cfe22cb0"
+      "audioSha256": "731d8cb6f2235dddbcd4f898664b9a3d40a862705f1b02972a9e0fc330af580a"
     },
     {
       "key": "song-64",
@@ -3981,9 +3981,9 @@
       "songName": "蝴蝶",
       "path": "tracks/song-67.json",
       "matchStatus": "matched",
-      "alignmentStatus": "spotcheck_review_required",
+      "alignmentStatus": "pending_asr",
       "sourceId": 2750754678,
-      "audioSha256": "d8fb99252c2684bbf403614cdbfe2e213f33cc5f13533e4d4ebefc9cb6acd398"
+      "audioSha256": "3887e0dd9f004d9ba1083676046c5c1c1ec9b991bb5cf1ebce66a26ee0e92862"
     },
     {
       "key": "song-68",

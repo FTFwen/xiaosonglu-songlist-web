@@ -4,7 +4,7 @@
   "roomId": "1727071052",
   "channelUid": "1891335475",
   "baselineDate": "2026-09-03",
-  "updatedAt": "2026-11-26T04:33:13.184Z",
+  "updatedAt": "2026-12-02T02:16:41.584Z",
   "processedLives": [
     {
       "liveId": "dc67a9ea-6da7-48f4-bd73-349976e92859",
@@ -1846,6 +1846,46 @@
       "lyricLineCount": 0,
       "candidateClusterCount": 6,
       "reviewedAt": "2026-11-26T04:33:13.184Z"
+    },
+    {
+      "liveId": "a42dc57b-92cf-4713-93f3-f1a90e68707c",
+      "date": "2026-11-28",
+      "title": "小看一下这个视频",
+      "startDate": 1795866693000,
+      "stopDate": 1795880947748,
+      "decision": "no-songs",
+      "importedSongKeys": [],
+      "notes": "看视频回（「小看一下这个视频」）：11063 条文本弹幕、无括号歌词弹幕，5 个反应簇全是讨论别人投稿的合唱/翻唱（「paka的声线好有神性」「能不能放一下海獭合唱团洗一下耳朵」「这翻唱的确实好」）；观众在 01:34–02:01 只是点歌与感叹「看小松绿唱唱跳跳会有机会的，但小松绿唱唱跳跳又不太可能」。B 站该日期零歌切（12-01 才有新合集）。判无演唱。",
+      "scannedAt": "2026-12-02T02:15:06.786Z",
+      "sourceFile": "_danmaku_2026-11-28_a42dc57b.json",
+      "nextOffset": 14868,
+      "apiTotal": 14868,
+      "fetchComplete": true,
+      "candidateFile": "_candidate_2026-11-28_a42dc57b.json",
+      "reusedArtifact": false,
+      "lyricLineCount": 0,
+      "candidateClusterCount": 5,
+      "reviewedAt": "2026-12-02T02:16:41.515Z"
+    },
+    {
+      "liveId": "7cee9b25-e628-4568-8220-66d87a65843c",
+      "date": "2026-11-29",
+      "title": "脑子晕晕",
+      "startDate": 1795953105000,
+      "stopDate": 1795964160618,
+      "decision": "no-songs",
+      "importedSongKeys": [],
+      "notes": "「脑子晕晕」：15159 条文本弹幕，2 个 lyric 簇都是视频标题文本（「[4K 中字] STELLIVE 三期生 Yuzuha」「那个游戏」），零反应簇、零点歌/唱歌请求（正则检索 0 命中）；B 站该日期零歌切。判无演唱。",
+      "scannedAt": "2026-12-02T02:15:25.536Z",
+      "sourceFile": "_danmaku_2026-11-29_7cee9b25.json",
+      "nextOffset": 18155,
+      "apiTotal": 18155,
+      "fetchComplete": true,
+      "candidateFile": "_candidate_2026-11-29_7cee9b25.json",
+      "reusedArtifact": false,
+      "lyricLineCount": 4,
+      "candidateClusterCount": 2,
+      "reviewedAt": "2026-12-02T02:16:41.584Z"
     }
   ]
 }

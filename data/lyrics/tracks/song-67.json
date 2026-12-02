@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_25.m4a?v=d8fb99252c26",
-    "sha256": "d8fb99252c2684bbf403614cdbfe2e213f33cc5f13533e4d4ebefc9cb6acd398"
+    "url": "assets/audio/song_25.m4a?v=3887e0dd9f00",
+    "sha256": "3887e0dd9f004d9ba1083676046c5c1c1ec9b991bb5cf1ebce66a26ee0e92862"
   },
   "retrievedAt": "2026-11-16T03:57:40.786Z",
   "match": {
@@ -135,53 +135,9 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "spotcheck_review_required",
-    "evidencePath": "evidence/song-67-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 216.944,
-    "sourceFirstLine": {
-      "t": 14.31,
-      "text": "你说你来到这世界的那天"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 13.22,
-      "endSeconds": 15.7,
-      "similarity": 0.9090909090909091,
-      "recognizedText": "》你说你来到像世界的那天",
-      "meanProbability": 0.622,
-      "tokenPrefixOnly": false
-    },
-    "offsetSeconds": -1.09,
-    "checks": [
-      {
-        "sourceLine": {
-          "t": 109.65,
-          "text": "那一只蝴蝶拼了命破茧"
-        },
-        "evidencePath": "evidence/song-67-check0.json",
-        "candidate": null,
-        "residualSeconds": null
-      },
-      {
-        "sourceLine": {
-          "t": 195.72,
-          "text": "神给了每个人快乐入场券"
-        },
-        "evidencePath": "evidence/song-67-check1.json",
-        "candidate": {
-          "audioSeconds": 194.65,
-          "endSeconds": 196.33,
-          "similarity": 0.7777777777777778,
-          "recognizedText": "给了每个人快乐",
-          "meanProbability": 0.918,
-          "tokenPrefixOnly": false
-        },
-        "residualSeconds": 0.02
-      }
-    ],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
   },
   "rowKey": "蝴蝶",
   "edition": "",

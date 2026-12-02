@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_201.m4a?v=ab768bfe10ed",
-    "sha256": "ab768bfe10eda6e1f0619948038d86178cb889f8b4b03cbb6e9d81049a8e0edf"
+    "url": "assets/audio/song_201.m4a?v=faedd889638d",
+    "sha256": "faedd889638daeb5bd3087c508083697e7ef9d4411ae8f1dfbfe0277c89034de"
   },
   "retrievedAt": "2026-11-16T03:58:47.679Z",
   "match": {
@@ -134,27 +134,9 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-202-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 270.869,
-    "sourceFirstLine": {
-      "t": 13.75,
-      "text": "蝉声稀 竹花起"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 5.68,
-      "endSeconds": 6.46,
-      "similarity": 0.0,
-      "recognizedText": "弄",
-      "meanProbability": 0.508,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   },
   "rowKey": "告死鸟",
   "edition": "",

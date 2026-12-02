@@ -11,8 +11,8 @@
   "edition": "",
   "remark": "桐人今天睡大觉「全自动歌切项目」2026.10.18 歌切合集第 22 分P（章节「23_扉をあけて - ANZA」）。弹幕未直接出现歌名，仅以合集章节 + 日期确认。未定位回放时间点。",
   "audio": {
-    "url": "assets/audio/song_325.m4a?v=3e7650e0f53f",
-    "sha256": "3e7650e0f53f0688b52a7ee6ac55f593bf0282c72f3ab56d9eb2904ab72c4904"
+    "url": "assets/audio/song_325.m4a?v=1bbbb19114af",
+    "sha256": "1bbbb19114aff83df3a9d11f9d9334b43e063d9a45601faff0afd2621eefa4e8"
   },
   "retrievedAt": "2026-11-16T04:06:52.110Z",
   "match": {
@@ -160,26 +160,8 @@
     "timedLineCount": 24
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-326-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 326.165,
-    "sourceFirstLine": {
-      "t": 6.92,
-      "text": "It's all right 大丈夫 ダイジョウブ だいじょうぶ"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 26.92,
-      "endSeconds": 29.72,
-      "similarity": 0.0,
-      "recognizedText": "【音",
-      "meanProbability": 0.009,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   }
 }

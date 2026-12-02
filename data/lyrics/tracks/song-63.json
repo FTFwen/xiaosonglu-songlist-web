@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_48.m4a?v=b99194084834",
-    "sha256": "b9919408483491a44a30aff3ddec7381288069ae96a66d4f4c4cb354cfe22cb0"
+    "url": "assets/audio/song_48.m4a?v=731d8cb6f223",
+    "sha256": "731d8cb6f2235dddbcd4f898664b9a3d40a862705f1b02972a9e0fc330af580a"
   },
   "retrievedAt": "2026-11-16T03:57:35.588Z",
   "match": {
@@ -139,27 +139,9 @@
     "timedLineCount": 51
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-63-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 328.341,
-    "sourceFirstLine": {
-      "t": 0,
-      "text": "编调：COP"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 30.0,
-      "endSeconds": 30.22,
-      "similarity": 0.0,
-      "recognizedText": "我的",
-      "meanProbability": 0.041,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   },
   "rowKey": "世末歌者",
   "edition": "",

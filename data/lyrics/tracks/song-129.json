@@ -11,8 +11,8 @@
   "edition": "",
   "remark": "2026-09-03「也许康复的随便唱唱」21点场；歌切合集【桐人今天睡大觉】【小松绿Viridis】随便唱唱的歌回 歌切合集 2026.09.03 分P9（03:02）。弹幕歌词窗 01:12:57-01:14:10（「十万个春天在我心中」）；网易云：娅娅酱/洛天依《十万个春天》。",
   "audio": {
-    "url": "assets/audio/song_128.m4a?v=8c25643010ed",
-    "sha256": "8c25643010edc5978ec7d8d0209053287ab23de74d3d76e8049eb9f007f4e955"
+    "url": "assets/audio/song_128.m4a?v=fc413ae32b93",
+    "sha256": "fc413ae32b933c887f068360f01be4a4c4fe7e9f8d0fd6cee4b0a736034b878c"
   },
   "retrievedAt": "2026-11-16T04:03:07.691Z",
   "match": {
@@ -102,26 +102,8 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-129-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 179.243,
-    "sourceFirstLine": {
-      "t": 1.83,
-      "text": "春天呐春天啊太美妙"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 30.0,
-      "endSeconds": 30.5,
-      "similarity": 0.0,
-      "recognizedText": "穿",
-      "meanProbability": 0.636,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   }
 }

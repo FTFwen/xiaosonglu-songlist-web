@@ -11,8 +11,8 @@
   "edition": "",
   "remark": "2026-09-03「也许康复的随便唱唱」21点场；歌切合集【桐人今天睡大觉】【小松绿Viridis】随便唱唱的歌回 歌切合集 2026.09.03 分P1（02:33）。飞轮海与田馥甄对唱经典（电视剧《东方茱丽叶》插曲）。",
   "audio": {
-    "url": "assets/audio/song_120.m4a?v=485253cfee11",
-    "sha256": "485253cfee11bb93a2e224c589bc06fef1ab3b42f645eacb017bb1eb06f4f18f"
+    "url": "assets/audio/song_120.m4a?v=ad685be4e609",
+    "sha256": "ad685be4e6092a9314dd8d42874b9656dff6434e5a017a1c5e1f3fdbd00b7e8d"
   },
   "retrievedAt": "2026-11-16T04:12:58.263Z",
   "match": {
@@ -165,26 +165,8 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-121-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 147.669,
-    "sourceFirstLine": {
-      "t": 2.225,
-      "text": "无解的眼神 心像海底针"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 24.86,
-      "endSeconds": 25.94,
-      "similarity": 0.18181818181818182,
-      "recognizedText": "的",
-      "meanProbability": 0.27,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   }
 }

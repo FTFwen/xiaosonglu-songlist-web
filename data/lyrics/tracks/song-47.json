@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_62.m4a?v=f7ae7b224405",
-    "sha256": "f7ae7b2244052e227a4f2decfeb19266a10659a306214199f9fe21df24ffdf3b"
+    "url": "assets/audio/song_62.m4a?v=2663dd3c3eb1",
+    "sha256": "2663dd3c3eb12cab26254b4c034dd41124403237da8db3b900b6c5b3d703334b"
   },
   "retrievedAt": "2026-11-16T03:58:23.004Z",
   "match": {
@@ -135,27 +135,9 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-47-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 223.422,
-    "sourceFirstLine": {
-      "t": 25.606,
-      "text": "嫌弃下雨的天气"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 31.46,
-      "endSeconds": 31.74,
-      "similarity": 0.25,
-      "recognizedText": "下",
-      "meanProbability": 0.418,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   },
   "rowKey": "我的悲伤是水做的",
   "edition": "",

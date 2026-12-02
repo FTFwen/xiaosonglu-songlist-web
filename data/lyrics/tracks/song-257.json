@@ -11,8 +11,8 @@
   "edition": "",
   "remark": "",
   "audio": {
-    "url": "assets/audio/song_256.m4a?v=34e1a030fa8f",
-    "sha256": "34e1a030fa8ff79b9371ecdfa99653fffb251d5ee3466f05ee2eb27a4235bcba"
+    "url": "assets/audio/song_256.m4a?v=05297c2e81aa",
+    "sha256": "05297c2e81aa184af3fa6999c3814c04d3c15d6614f4d26c1241ce134b819b78"
   },
   "retrievedAt": "2026-11-16T04:05:52.326Z",
   "match": {
@@ -183,26 +183,8 @@
     "timedLineCount": 77
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-257-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 260.693,
-    "sourceFirstLine": {
-      "t": 4.385,
-      "text": "----"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 23.78,
-      "endSeconds": 24.18,
-      "similarity": 0.6,
-      "recognizedText": "作词 作曲 作曲 作",
-      "meanProbability": 0.488,
-      "tokenPrefixOnly": true
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   }
 }

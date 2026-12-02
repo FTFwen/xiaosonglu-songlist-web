@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_07.m4a?v=9da03ac3ca81",
-    "sha256": "9da03ac3ca816fce3507d57af2d5e8c053a714db209cc0d288fdcde2c2a3f102"
+    "url": "assets/audio/song_07.m4a?v=3c86a07bc5e8",
+    "sha256": "3c86a07bc5e8bcd13d54bed6b4cbed721e26e9d5202f34f0830cbb92c7b72397"
   },
   "retrievedAt": "2026-11-16T03:57:58.599Z",
   "match": {
@@ -137,27 +137,9 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-34-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 212.075,
-    "sourceFirstLine": {
-      "t": 19.65,
-      "text": "风把我不想知道的事情告诉我"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 36.54,
-      "endSeconds": 37.04,
-      "similarity": 0.26666666666666666,
-      "recognizedText": "我的",
-      "meanProbability": 0.948,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   },
   "rowKey": "白鸟过河滩",
   "edition": "",
