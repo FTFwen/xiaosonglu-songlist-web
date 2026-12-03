@@ -111,7 +111,7 @@ function connect(wsUrl) {
     const scores = [2, 10, 6];
     for (let i = 0; i < keys.length; i += 1) {
       const body = JSON.stringify({ key: keys[i], score: scores[i] });
-      const put = await evaluate(`fetch('/api/rating/song', { method:'PUT', headers:{'Content-Type':'application/json'}, body: ${JSON.stringify(body)} }).then(r=>r.status)`);
+      const put = await evaluate(`fetch('/api/rating/song', { method:'PUT', headers:{'Content-Type':'application/json', 'x-rating-visitor':'${'c'.repeat(64)}'}, body: ${JSON.stringify(body)} }).then(r=>r.status)`);
       console.log(`  打分 ${keys[i]} = ${scores[i]} → HTTP ${put}`);
       await sleep(1400); // 避开服务端 1 秒/IP 的写入节流，否则会吃 429
     }

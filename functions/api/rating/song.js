@@ -2,8 +2,7 @@
 // GET  ?key=<歌名>&key=<歌名>...   一次最多 64 首，返回平均分/人数/分布 + 当前访客自己的评分
 // PUT  { key, score }              写入单曲评分；score 为 0/2/4/6/8/10，0 表示撤销（需 confirmRemove）
 //
-// 访客身份用 Cloudflare 注入的 CF-Connecting-IP（见 functions/_rating.js），
-// 落盘前经盐值哈希，R2 里不出现明文 IP。
+// 访客身份来自浏览器随机凭据，R2 只保存其 SHA-256。
 import {
   applyRating,
   clientIdOf,
@@ -32,12 +31,12 @@ export async function onRequestGet(context) {
   if (!keys.length) return json({ error: 'invalid key' }, 400);
   if (keys.length > MAX_KEYS_PER_REQUEST) return json({ error: 'too many keys' }, 400);
 
-  const clientId = clientIdOf(context);
+  const clientId = await clientIdOf(context);
   const items = await readRatings(context, keys, clientId);
   return json({
     ok: true,
     items,
-    // 拿不到 CF-Connecting-IP 时只能匿名只读，前端据此关掉打分交互。
+    // 缺少有效浏览器凭据时只返回社区均分。
     identified: !!clientId,
   });
 }
@@ -66,8 +65,8 @@ export async function onRequestPut(context) {
     return json({ error: 'removal requires confirmRemove' }, 400);
   }
 
-  const clientId = clientIdOf(context);
-  if (!clientId) return json({ error: 'cannot identify client ip' }, 400);
+  const clientId = await clientIdOf(context);
+  if (!clientId) return json({ error: 'invalid or missing rating visitor' }, 400);
 
   const now = Date.now();
   const last = recentWrites.get(clientId) || 0;

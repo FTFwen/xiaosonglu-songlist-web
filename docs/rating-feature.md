@@ -1,4 +1,4 @@
-# 歌曲评分（按 IP 区分访客）
+# 歌曲评分（按浏览器区分访客）
 
 > 主站歌曲卡片右下角的两行星级评分。最后更新：2026-09-13。
 
@@ -23,9 +23,9 @@
 
 ## 二、访客身份
 
-- 身份来自 Cloudflare 注入的 `CF-Connecting-IP`，经 `RATING_IP_SALT` 哈希后落盘，**R2 里不存在明文 IP**。
-- 拿不到该头部时（异常链路），接口返回 `identified: false`，前端把评分行置为只读，不会静默把评分记到匿名桶里。
-- 已知边界（见文末「局限」）：同一出口 IP 的人会被当成同一位访客。
+- 浏览器将随机生成的 256 位访客凭据保存在当前站点的 `localStorage`，读写时通过 `x-rating-visitor` 请求头发送。R2 只存凭据的 SHA-256 哈希。
+- 凭据缺失或格式无效时，GET 返回社区均分和 `identified: false`，PUT 返回 400。
+- 旧 IP 评分继续计入社区均分。由于无法判断旧票属于同一出口的哪位访客，旧票不会出现在任何浏览器的「我的评分」中。
 
 ## 三、接口
 
@@ -103,7 +103,7 @@ node scripts/tests/_verify_rating_api.mjs
 node scripts/tests/_rating_preview_server.mjs
 ```
 
-本地服务器给每个请求注入固定的 `CF-Connecting-IP`；加 `?ip=198.51.100.9` 可以模拟第二位访客，用来看平均分与「我的评分」是否正确分开。它还能在 `scripts/tests/` 下按 `_diag_xxx.js` 命名放一个页内诊断脚本，用 `DIAG_SCRIPT=__diag_xxx.js` 启动就会自动注入到 index.html 末尾（把断言结果 POST 到 `/__diag-log`，随后打印在终端），用来在真实页面上跑交互自检。
+用两个独立浏览器配置或普通窗口与无痕窗口测试，可验证「我的评分」各自独立而社区均分共享。它还能在 `scripts/tests/` 下按 `_diag_xxx.js` 命名放一个页内诊断脚本，用 `DIAG_SCRIPT=__diag_xxx.js` 启动就会自动注入到 index.html 末尾（把断言结果 POST 到 `/__diag-log`，随后打印在终端），用来在真实页面上跑交互自检。
 
 手工检查清单：桌面与窄屏各看一次卡片右下角两行是否美观；点「我来打分」弹出面板且面板完整落在视口内；面板里点左半星 = 1 分、右半星 = 2 分；打完后卡片第二行变成「我的 X 分」；再点开能改成别的分（人数不变、平均分跟着变）；「清除评分」后平均分回落；点面板外面会关闭；整个过程中点星星都不会触发卡片选中或播放。
 
@@ -114,7 +114,7 @@ node scripts/tests/_rating_preview_server.mjs
 1. 新文件必须进 `xsl-web-tools/deploy_web.ps1` 的 overlay 清单，否则 staging 只用 git HEAD 的版本：
    `js\rating.js`、`functions\_rating.js`、`functions\api\rating\song.js`（已在清单里；`js/rating.js` 同时在静态哈希校验清单里）。
 2. 改了 `js/rating.js` 或 `index.html` 要按项目惯例升版本号（`js/rating.js?v=N`）。
-3. 建议在 Cloudflare Pages 里配置 Secret `RATING_IP_SALT`（任意长随机串）。缺失时用代码内默认盐，哈希仍不可逆，但换盐会让已记录的评分与访客对不上——**上线后不要再改**。
+3. 浏览器访客身份无需新增 Cloudflare Secret。
 
 ```powershell
 # 预检（不联网部署）
@@ -123,8 +123,7 @@ node scripts/tests/_rating_preview_server.mjs
 .\xsl-web-tools\deploy_web.ps1 -Deploy -AllowOAuth
 ```
 
-## 八、局限（按 IP 区分的已知边界）
+## 八、局限
 
-- 同一 WiFi / 同一学校或公司出口的多人算**同一位访客**，会互相覆盖评分。
-- 手机在移动网络下切换基站、IPv6 前缀轮换、开不开代理，都可能被认成新访客，于是「我的评分」丢失（旧评分仍计入平均分）。
-- 这些是 IP 粒度本身的性质。若以后要求「一人一票、换网络也不丢」，需要换成登录账号或浏览器本地生成的持久访客 ID（可在此结构上叠加：把 `clientIdOf` 换成优先读签名 cookie，IP 哈希作为回退）。
+- 清除站点数据、换浏览器或更换站点域名会建立新的访客身份。之前的评分继续计入社区均分。
+- 浏览器凭据适用于匿名评分，无法保证一人一票。

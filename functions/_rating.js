@@ -6,7 +6,7 @@
 //
 // 两个文件用同一个 bucket 函数分片，所以一次评分只读写一对小文件；
 // 评分明细不会随聚合返回值下发，避免把所有人的打分一览暴露出去。
-// 访客标识来自 Cloudflare 注入的 CF-Connecting-IP，经盐值哈希后落盘，R2 里不出现明文 IP。
+// 新评分使用浏览器随机凭据。旧 IP 明细仅保留作为历史数据。
 
 // 分片数：越多 → 单首歌的并发写入越不容易撞车；越少 → 前端拿一屏评分需要的请求越少。
 // 168 首歌散在 16 片里，平均每片约 10 首，一屏卡片大约只涉及十来个分片。
@@ -21,7 +21,6 @@ const DETAIL_WRITE_ATTEMPTS = 8;
 const AGG_WRITE_ATTEMPTS = 8;
 const RETRY_BASE_MS = 60;
 const RETRY_MAX_MS = 800;
-const DEFAULT_SALT = 'xsl-rating-default-salt';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -67,12 +66,12 @@ export function normalizeScore(raw) {
   return score;
 }
 
-export function clientIdOf(context) {
-  const { request, env } = context;
-  const ip = String(request.headers.get('CF-Connecting-IP') || '').trim();
-  if (!ip) return '';
-  const salt = String((env && env.RATING_IP_SALT) || '') || DEFAULT_SALT;
-  return `ip:${hashSongKey(`${salt}\u0000${ip}`)}`;
+export async function clientIdOf({ request }) {
+  const token = request.headers.get('x-rating-visitor') || '';
+  if (!/^[0-9a-f]{64}$/.test(token)) return '';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  return `browser:${hash}`;
 }
 
 export function requestKeyOf(context) {
@@ -262,5 +261,3 @@ export async function readRatings(context, songKeys, clientId) {
   }
   return result;
 }
-
-export { DEFAULT_SALT as RATING_DEFAULT_SALT };

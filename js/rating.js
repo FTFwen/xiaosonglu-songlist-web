@@ -34,6 +34,22 @@
   let flushScheduled = false;
   let popover = null;            // { el, card, songKey, preview, busy, identified, error, lastFocus }
 
+  const VISITOR_STORAGE_KEY = 'xsl.rating.visitor.v1';
+
+  function ratingVisitorToken() {
+    try {
+      let token = localStorage.getItem(VISITOR_STORAGE_KEY) || '';
+      if (!/^[0-9a-f]{64}$/.test(token)) {
+        const bytes = crypto.getRandomValues(new Uint8Array(32));
+        token = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+        localStorage.setItem(VISITOR_STORAGE_KEY, token);
+      }
+      return token;
+    } catch (error) {
+      return '';
+    }
+  }
+
   /* ---------- 哈希：与后端一致，仅用于校验分片 ---------- */
 
   function hashSongKey(value) {
@@ -285,7 +301,11 @@
     const url = new URL(API_BASE, location.href);
     keys.forEach(function (key) { url.searchParams.append('key', key); });
     const promise = (async function () {
-      const response = await fetch(url.toString(), { cache: 'no-store' });
+      const token = ratingVisitorToken();
+      const response = await fetch(url.toString(), {
+        cache: 'no-store',
+        headers: token ? { 'x-rating-visitor': token } : {},
+      });
       if (!response.ok) throw new Error('http ' + response.status);
       const payload = await response.json();
       applyPayload(payload);
@@ -439,12 +459,14 @@
   }
 
   async function putScoreOnce(songKey, score, confirmRemove) {
+    const token = ratingVisitorToken();
+    if (!token) return { ok: false, retryable: false, message: HINT_UNIDENTIFIED };
     let response;
     try {
       response = await fetch(API_BASE, {
         method: 'PUT',
         cache: 'no-store',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'x-rating-visitor': token },
         body: JSON.stringify({ key: songKey, score: score, confirmRemove: confirmRemove === true }),
       });
     } catch (error) {

@@ -4,7 +4,7 @@ import { createTestBucket } from './_test-r2.mjs';
 
 const bucket = createTestBucket();
 const env = { xsl_buttons: bucket, RATING_IP_SALT: 'verify-salt' };
-const IP = '203.0.113.7';
+const VISITOR = 'a'.repeat(64);
 
 function context(path, init) {
   return {
@@ -13,9 +13,9 @@ function context(path, init) {
   };
 }
 
-function withIp(init = {}, ip = IP) {
+function withVisitor(init = {}, visitor = VISITOR) {
   const headers = new Headers(init.headers || {});
-  if (ip) headers.set('CF-Connecting-IP', ip);
+  if (visitor) headers.set('x-rating-visitor', visitor);
   return { ...init, headers };
 }
 
@@ -27,20 +27,20 @@ function check(name, condition, detail = '') {
 
 const SONG = '孤勇者';
 const SONG_QUERY = `key=${encodeURIComponent(SONG)}`;
-const put = (body, ip = IP) => onRequestPut(context(
+const put = (body, visitor = VISITOR) => onRequestPut(context(
   `/api/rating/song?${SONG_QUERY}`,
-  withIp({ method: 'PUT', body: JSON.stringify(body) }, ip)
+  withVisitor({ method: 'PUT', body: JSON.stringify(body) }, visitor)
 ));
 
 // GET 参数校验
-let response = await onRequestGet(context('/api/rating/song', withIp()));
+let response = await onRequestGet(context('/api/rating/song', withVisitor()));
 check('GET 缺 key 返回 400', response.status === 400, `status=${response.status}`);
 
 const manyKeys = Array.from({ length: 70 }, (_, i) => `key=${encodeURIComponent(`歌${i}`)}`).join('&');
-response = await onRequestGet(context(`/api/rating/song?${manyKeys}`, withIp()));
+response = await onRequestGet(context(`/api/rating/song?${manyKeys}`, withVisitor()));
 check('GET 超过 64 个 key 返回 400', response.status === 400, `status=${response.status}`);
 
-response = await onRequestGet(context(`/api/rating/song?${SONG_QUERY}`, withIp()));
+response = await onRequestGet(context(`/api/rating/song?${SONG_QUERY}`, withVisitor()));
 let payload = await response.json();
 check('GET 未评分歌曲返回零值', response.status === 200 && payload.items[SONG].average.count === 0
   && payload.items[SONG].own === 0 && payload.identified === true, JSON.stringify(payload.items));
@@ -58,8 +58,8 @@ check('PUT 撤销需显式确认', response.status === 400);
 response = await put({ key: '别的歌', score: 8 });
 check('PUT key 不匹配被拒绝', response.status === 400, `status=${response.status}`);
 
-response = await onRequestPut(context(`/api/rating/song?${SONG_QUERY}`, withIp({ method: 'PUT', body: JSON.stringify({ key: SONG, score: 8 }) }, '')));
-check('PUT 缺少 CF-Connecting-IP 返回 400', response.status === 400, `status=${response.status}`);
+response = await onRequestPut(context(`/api/rating/song?${SONG_QUERY}`, withVisitor({ method: 'PUT', body: JSON.stringify({ key: SONG, score: 8 }) }, '')));
+check('PUT 缺少访客凭据返回 400', response.status === 400, `status=${response.status}`);
 
 // 正常打分（节流窗口 800ms，验证阶段之间留出间隔）
 await new Promise(resolve => setTimeout(resolve, 850));
@@ -79,11 +79,11 @@ check('PUT 改分人数不变', payload.average.count === 1 && payload.average.t
   JSON.stringify(payload.average));
 
 // 另一位访客 + 批量读
-response = await put({ key: SONG, score: 10 }, '198.51.100.9');
+response = await put({ key: SONG, score: 10 }, 'b'.repeat(64));
 payload = await response.json();
 check('第二位访客打分', payload.average.count === 2 && payload.average.average === 7, JSON.stringify(payload.average));
 
-response = await onRequestGet(context(`/api/rating/song?${SONG_QUERY}`, withIp()));
+response = await onRequestGet(context(`/api/rating/song?${SONG_QUERY}`, withVisitor()));
 payload = await response.json();
 check('读回平均分与自己的评分', payload.items[SONG].average.average === 7
   && payload.items[SONG].own === 4

@@ -5,6 +5,39 @@ import assert from 'node:assert/strict';
 
 import { applyRating, bucketOf, hashSongKey, readRatings } from '../../functions/_rating.js';
 import { createTestBucket, rateWithClientRetry } from './_test-r2.mjs';
+import { onRequestGet, onRequestPut } from '../../functions/api/rating/song.js';
+
+test('同出口的不同浏览器不共享个人评分，旧票仍计入均分', async () => {
+  const bucket = createTestBucket();
+  const key = 'x';
+  const ip = '203.0.113.7';
+  const first = 'a'.repeat(64);
+  const second = 'b'.repeat(64);
+  const request = (token, method = 'GET', address = ip) => ({
+    env: { xsl_buttons: bucket },
+    request: new Request(`https://example.test/api/rating/song?key=${key}`, {
+      method,
+      headers: { 'CF-Connecting-IP': address, 'x-rating-visitor': token },
+      ...(method === 'PUT' ? { body: JSON.stringify({ score: 6 }) } : {}),
+    }),
+  });
+  await applyRating(makeContext(bucket, ip), key, clientIdOf(ip), 10);
+  const written = await onRequestPut(request(first, 'PUT'));
+  assert.equal(written.status, 200);
+  for (const [token, address, own, identified] of [
+    [first, '198.51.100.9', 6, true],
+    [second, ip, 0, true],
+    ['', ip, 0, false],
+    ['invalid', ip, 0, false],
+  ]) {
+    const payload = await (await onRequestGet(request(token, 'GET', address))).json();
+    assert.equal(payload.identified, identified);
+    assert.equal(payload.items[key].own, own);
+    assert.equal(payload.items[key].average.count, 2);
+    assert.equal(payload.items[key].average.average, 8);
+  }
+  assert.equal((await onRequestPut(request('', 'PUT'))).status, 400);
+});
 
 const SALT = 'test-salt';
 const AGG_PREFIX = 'rating/v1/agg-';
