@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-159",
       "rowKey": "中华缘木娘",
       "audioSha256": "33a5fba40e6bbbf89ee4849e7dad75c511a778474f42280ff5efecde27e2f8ea",
@@ -196,13 +196,43 @@
       "sourceSha256": "a627b91da58c660c82e11261b906b3ba1b5af60db9ffddfb9d0c97d622f3c7ac",
       "durationSeconds": 260.017211,
       "humanVerified": false,
-      "evidenceSha256": "866d141e60be49dd048275f02ee0eeb9132d63d3e37162efdea003615c83be8d",
+      "evidenceSha256": "52dd49ad4d87f3c95a2812bc6f2e6c1540303c7f3fc683151240233181367b09",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
             32,
+            33,
+            34,
             35,
             36,
+            37,
             38,
             39,
             40,
@@ -212,12 +242,273 @@
       ],
       "lines": [
         {
+          "sourceIndex": 4,
+          "sourceTime": 52.51,
+          "sourceText": "小桥下积雪消融了水",
+          "audioStart": 54.62,
+          "audioEnd": 59.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 56.94,
+          "sourceText": "河岸边柳絮随风翻飞",
+          "audioStart": 59.12,
+          "audioEnd": 63.46,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 62.24,
+          "sourceText": "画舫外丝竹声引人醉",
+          "audioStart": 64.52,
+          "audioEnd": 68.8,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 66.62,
+          "sourceText": "是我再也看不透的美",
+          "audioStart": 68.8,
+          "audioEnd": 73.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 71.91,
+          "sourceText": "看不透檐下燕儿徘徊",
+          "audioStart": 73.48,
+          "audioEnd": 78.76,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 76.76,
+          "sourceText": "徘徊着成双成对",
+          "audioStart": 78.76,
+          "audioEnd": 83.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 81.6,
+          "sourceText": "我望君兮君未归",
+          "audioStart": 83.5,
+          "audioEnd": 88.7,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 86.39,
+          "sourceText": "繁华落兮空余泪",
+          "audioStart": 88.7,
+          "audioEnd": 93.12,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 91.22,
+          "sourceText": "抬起头仰望振翅的归雁",
+          "audioStart": 93.59,
+          "audioEnd": 96.48,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 94.48,
+          "sourceText": "能否帮我寄去这份思念",
+          "audioStart": 96.48,
+          "audioEnd": 99.72,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 97.74,
+          "sourceText": "只有你的归期你的冷暖",
+          "audioStart": 99.72,
+          "audioEnd": 103.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 101.38,
+          "sourceText": "无尽的挂牵",
+          "audioStart": 103.38,
+          "audioEnd": 106.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 104.22,
+          "sourceText": "花开花落花开了又一遍",
+          "audioStart": 106.14,
+          "audioEnd": 109.64,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 107.45,
+          "sourceText": "年年岁岁盼过了又一年",
+          "audioStart": 111.1,
+          "audioEnd": 112.68,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 110.65,
+          "sourceText": "哪怕沧海桑田碧落黄泉",
+          "audioStart": 113.16,
+          "audioEnd": 116,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 143.39,
+          "sourceText": "长亭外雪花肆意而飞",
+          "audioStart": 146.22,
+          "audioEnd": 149.9,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 147.73,
+          "sourceText": "掩住了深秋最后的悲",
+          "audioStart": 150.48,
+          "audioEnd": 154.86,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 153.07,
+          "sourceText": "习惯了草木枯黄葳蕤",
+          "audioStart": 154.86,
+          "audioEnd": 157.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 157.91,
+          "sourceText": "习惯了月圆与亏",
+          "audioStart": 159.98,
+          "audioEnd": 162.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 162.71,
+          "sourceText": "我望君兮君未归",
+          "audioStart": 164.3,
+          "audioEnd": 169.7,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 167.55,
+          "sourceText": "韶华过兮谁不悔",
+          "audioStart": 169.7,
+          "audioEnd": 174.14,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 172.35,
+          "sourceText": "回望你我许下的旧誓言",
+          "audioStart": 174.14,
+          "audioEnd": 177.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 175.54,
+          "sourceText": "何必功名之后再续前缘",
+          "audioStart": 177.5,
+          "audioEnd": 179.7,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 178.8,
+          "sourceText": "随你天高地远繁华踏遍",
+          "audioStart": 180.76,
+          "audioEnd": 183.5,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 182.44,
+          "sourceText": "也不似今天",
+          "audioStart": 184.44,
+          "audioEnd": 187.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 185.22,
+          "sourceText": "摩挲翻阅千年的旧书柬",
+          "audioStart": 188.34,
+          "audioEnd": 190.1,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 188.51,
+          "sourceText": "抚摸有你存在的字句间",
+          "audioStart": 190.88,
+          "audioEnd": 192.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 191.77,
           "sourceText": "唯有你的归期你的冷暖",
           "audioStart": 193.95,
           "audioEnd": 197.4,
           "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 195.3,
+          "sourceText": "唯一的挂牵",
+          "audioStart": 197.4,
+          "audioEnd": 198.8,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 199.92,
+          "sourceText": "远离尘世带来的悲和欢",
+          "audioStart": 202.94,
+          "audioEnd": 205.04,
+          "similarity": 0.625,
           "kind": "observed"
         },
         {
@@ -239,6 +530,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 37,
+          "sourceTime": 209.99,
+          "sourceText": "忘却了时间",
+          "audioStart": 211.97433903576984,
+          "audioEnd": 212.02433903576986,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 38,
           "sourceTime": 212.78,
           "sourceText": "花开花落花开了又一遍",
@@ -251,10 +551,10 @@
           "sourceIndex": 39,
           "sourceTime": 216.09,
           "sourceText": "年年岁岁盼过了又一年",
-          "audioStart": 218.08012232415902,
-          "audioEnd": 218.13012232415903,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 217.76,
+          "audioEnd": 220.92,
+          "similarity": 0.6,
+          "kind": "observed"
         },
         {
           "sourceIndex": 40,

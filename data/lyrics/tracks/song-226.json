@@ -175,11 +175,11 @@
     "timedLineCount": 28
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-226-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 412.874,
+    "audioDurationSeconds": 412.873,
     "sourceFirstLine": {
       "t": 29.65,
       "text": "浅い風の夜の街を 巡り巡る愛と誠"
@@ -195,6 +195,60 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-226",
+      "rowKey": "少女未遂",
+      "audioSha256": "db05c262bade8da83010c43146963d1da7de6d50ed9eecb823257d4e565c33e9",
+      "sourceId": 4886807,
+      "sourceSha256": "ef2b91b67d64bb0bc3ff6faab919ab702bb52ca1a3a876f88b42499e70058625",
+      "durationSeconds": 412.87322,
+      "humanVerified": false,
+      "evidenceSha256": "e4ea4ddfedf38d44400db7f49b759a3f7392da9f5ef771d116baf62f57e01736",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 60.18,
+          "sourceText": "私は蝶 あなたは虜",
+          "audioStart": 62.32,
+          "audioEnd": 64.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 63.77,
+          "sourceText": "相まって はらはら振って",
+          "audioStart": 65.8738417266187,
+          "audioEnd": 65.9238417266187,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 67.13,
+          "sourceText": "追いかけてね まやかしの少女",
+          "audioStart": 69.2,
+          "audioEnd": 71.64,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

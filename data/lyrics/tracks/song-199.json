@@ -179,7 +179,7 @@
     "timedLineCount": 95
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-199-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -191,7 +191,7 @@
     "anchorCandidate": {
       "audioSeconds": 2.68,
       "endSeconds": 3.34,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《天",
       "meanProbability": 0.031,
       "tokenPrefixOnly": false
@@ -199,6 +199,524 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-199",
+      "rowKey": "千里邀月",
+      "audioSha256": "592076841dda90b812772e80ef65ec9a1c763a06347608fa092bd4a4b54b1bdc",
+      "sourceId": 1391419936,
+      "sourceSha256": "ad67b63e1d83b3762f41588b763ddba1249e13b77e1a67b85f8aa6047a25022c",
+      "durationSeconds": 236.472222,
+      "humanVerified": false,
+      "evidenceSha256": "7672249937aab20d2eabd3575ff7a62dadf0ebbc5d2924ae5c52a23844810175",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "sourceIndices": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            52,
+            54,
+            56,
+            58,
+            59,
+            60,
+            61,
+            62,
+            64,
+            66,
+            67,
+            68,
+            69,
+            70,
+            72,
+            74,
+            75,
+            76,
+            77,
+            78,
+            80,
+            82,
+            83,
+            84,
+            85,
+            86,
+            88,
+            89,
+            90,
+            91,
+            92
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 3.82,
+          "sourceText": "长生殿外自在躲清闲",
+          "audioStart": 3.52,
+          "audioEnd": 5.59,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 7.9,
+          "sourceText": "忽闻三生路魂灯不灭",
+          "audioStart": 7,
+          "audioEnd": 9.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 11.56,
+          "sourceText": "好奇是谁的真情感动上天",
+          "audioStart": 10.12,
+          "audioEnd": 13.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 15.43,
+          "sourceText": "且等我 探一遭 这人间",
+          "audioStart": 13.98,
+          "audioEnd": 17.5,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 94.12,
+          "sourceText": "有人将权贵声望贪恋",
+          "audioStart": 92.7,
+          "audioEnd": 95.50999999999999,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 97.53,
+          "sourceText": "泠鸢/hanser：",
+          "audioStart": 96.0382105263158,
+          "audioEnd": 96.08821052631579,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 97.92,
+          "sourceText": "有人在福中浑然不觉",
+          "audioStart": 96.42,
+          "audioEnd": 99.02,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 101.28,
+          "sourceText": "合：",
+          "audioStart": 99.78905660377359,
+          "audioEnd": 99.83905660377359,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 101.63,
+          "sourceText": "有英雄漂泊异乡故土遥远",
+          "audioStart": 100.14,
+          "audioEnd": 104.4,
+          "similarity": 0.8205882352941177,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 105.51,
+          "sourceText": "三无：",
+          "audioStart": 104.69399061032864,
+          "audioEnd": 104.74399061032864,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 105.89,
+          "sourceText": "同赏此月 夜不眠",
+          "audioStart": 105.14,
+          "audioEnd": 106.91,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 126.78,
+          "sourceText": "满城灯火映面丝竹不歇",
+          "audioStart": 125.98666666666666,
+          "audioEnd": 129.02,
+          "similarity": 0.7764705882352941,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 130.31,
+          "sourceText": "一晃三更过半今夕何年",
+          "audioStart": 129.02,
+          "audioEnd": 131.18,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 133.81,
+          "sourceText": "茶理理/三无：",
+          "audioStart": 132.31516539440204,
+          "audioEnd": 132.36516539440206,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 134.24,
+          "sourceText": "今朝有酒今朝醉倒花间",
+          "audioStart": 132.72,
+          "audioEnd": 136.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 137.41,
+          "sourceText": "泠鸢/hanser：",
+          "audioStart": 136.47371104815863,
+          "audioEnd": 136.52371104815865,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 137.77,
+          "sourceText": "何必苦苦追寻某种机缘",
+          "audioStart": 136.9,
+          "audioEnd": 140.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 141.48,
+          "sourceText": "谁家捣药的月兔顾影自怜",
+          "audioStart": 140.04,
+          "audioEnd": 143.96,
+          "similarity": 0.7258064516129032,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 145.52,
+          "sourceText": "幻化成人红尘间流连",
+          "audioStart": 143.96,
+          "audioEnd": 147.58,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 148.98,
+          "sourceText": "说书的将神话坊间传遍",
+          "audioStart": 147.58,
+          "audioEnd": 151.28,
+          "similarity": 0.84375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 152.75,
+          "sourceText": "殊不知逗笑了 哪路神仙",
+          "audioStart": 151.6,
+          "audioEnd": 153.96,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 156.12,
+          "sourceText": "有人庙中求一线姻缘",
+          "audioStart": 154.62,
+          "audioEnd": 157.52,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 159.18,
+          "sourceText": "hanser：",
+          "audioStart": 157.95982300884955,
+          "audioEnd": 158.00982300884957,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 159.51,
+          "sourceText": "有人为前程寒窗十年",
+          "audioStart": 158.32,
+          "audioEnd": 161.22000000000003,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 162.94,
+          "sourceText": "茶理理：",
+          "audioStart": 161.94448453608248,
+          "audioEnd": 161.9944845360825,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 163.39,
+          "sourceText": "有红颜惊艳时光辜负岁月",
+          "audioStart": 162.42,
+          "audioEnd": 165.9,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 167.23,
+          "sourceText": "到头来 一声叹 一生憾",
+          "audioStart": 165.9,
+          "audioEnd": 168.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 170.97,
+          "sourceText": "有人将权贵声望贪恋",
+          "audioStart": 169.5,
+          "audioEnd": 172.52,
+          "similarity": 0.7627118644067796,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 174.28,
+          "sourceText": "泠鸢/hanser：",
+          "audioStart": 172.81873350923485,
+          "audioEnd": 172.86873350923486,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 174.76,
+          "sourceText": "有人在福中浑然不觉",
+          "audioStart": 173.3,
+          "audioEnd": 175.92,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 177.95,
+          "sourceText": "合：",
+          "audioStart": 175.86231805929918,
+          "audioEnd": 175.9123180592992,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 178.47,
+          "sourceText": "有英雄漂泊异乡故土遥远",
+          "audioStart": 176.28,
+          "audioEnd": 181.28,
+          "similarity": 0.8470588235294118,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 72,
+          "sourceTime": 182.69,
+          "sourceText": "同赏此月 夜不眠",
+          "audioStart": 181.28,
+          "audioEnd": 184.7,
+          "similarity": 0.7384615384615385,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 74,
+          "sourceTime": 186.21,
+          "sourceText": "天上数日换作尘世百年",
+          "audioStart": 184.7,
+          "audioEnd": 188.62,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 75,
+          "sourceTime": 190.3,
+          "sourceText": "一瞬清风擦面",
+          "audioStart": 188.8,
+          "audioEnd": 191.42000000000002,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 76,
+          "sourceTime": 193.25,
+          "sourceText": "茶理理：",
+          "audioStart": 191.65754985754984,
+          "audioEnd": 191.70754985754985,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 77,
+          "sourceTime": 193.81,
+          "sourceText": "何故撩拨我心弦",
+          "audioStart": 192.2,
+          "audioEnd": 194.46,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 78,
+          "sourceTime": 195.94,
+          "sourceText": "凌霄宝殿怎及",
+          "audioStart": 194.46,
+          "audioEnd": 196.32,
+          "similarity": 0.8526315789473684,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 80,
+          "sourceTime": 197.71,
+          "sourceText": "阑珊处烟火点点",
+          "audioStart": 197.34,
+          "audioEnd": 199.56,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 82,
+          "sourceTime": 201.06,
+          "sourceText": "长生殿外自在躲清闲",
+          "audioStart": 199.68,
+          "audioEnd": 202.48000000000002,
+          "similarity": 0.850909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 83,
+          "sourceTime": 204.14,
+          "sourceText": "茶理理：",
+          "audioStart": 202.98843989769819,
+          "audioEnd": 203.0384398976982,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 84,
+          "sourceTime": 204.97,
+          "sourceText": "忽闻三生路魂灯不灭",
+          "audioStart": 203.88,
+          "audioEnd": 206.94,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 85,
+          "sourceTime": 208.25,
+          "sourceText": "三无：",
+          "audioStart": 207.35933701657459,
+          "audioEnd": 207.4093370165746,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 86,
+          "sourceTime": 208.59,
+          "sourceText": "又是谁的真情感动了上天",
+          "audioStart": 207.72,
+          "audioEnd": 210.06,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 88,
+          "sourceTime": 212.34,
+          "sourceText": "不如我 再一探 这人间",
+          "audioStart": 210.84,
+          "audioEnd": 214.58,
+          "similarity": 0.76,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 89,
+          "sourceTime": 216.08,
+          "sourceText": "有情人尝过离合悲欢",
+          "audioStart": 214.58,
+          "audioEnd": 217.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 90,
+          "sourceTime": 219.8,
+          "sourceText": "有知己结伴江山览遍",
+          "audioStart": 218.32,
+          "audioEnd": 221.48,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 91,
+          "sourceTime": 223.53,
+          "sourceText": "有好酒好歌共我玩乐消遣",
+          "audioStart": 222.04,
+          "audioEnd": 226.26,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 92,
+          "sourceTime": 227.76,
+          "sourceText": "共饮此杯 赏此月 夜好眠",
+          "audioStart": 226.5533333333333,
+          "audioEnd": 232.22,
+          "similarity": 0.675,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

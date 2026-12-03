@@ -157,7 +157,7 @@
     "timedLineCount": 49
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-349-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -167,9 +167,9 @@
       "text": "むずかしい感情だった"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 1.6,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "ん",
       "meanProbability": 0.002,
       "tokenPrefixOnly": false
@@ -177,6 +177,70 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-349",
+      "rowKey": "CQCQ",
+      "audioSha256": "21461e3688c7df77bd4872060a9668d14f67f56a1d567b7ff9e2e4c58b42d9f1",
+      "sourceId": 472287534,
+      "sourceSha256": "1b3e4e8903e37ee9026f181ed7843c7a95ec727f5f903293ea94fc7824098b70",
+      "durationSeconds": 115.669333,
+      "humanVerified": false,
+      "evidenceSha256": "f184204bd399c3e66f689ae10005cad6139a0b1a7eafce75c0f5920344838005",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            14
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 39.58,
+          "sourceText": "どこから自分を失っていた",
+          "audioStart": 40.02,
+          "audioEnd": 43.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 42.85,
+          "sourceText": "嘲笑われるくらいに腐っていた",
+          "audioStart": 44.3,
+          "audioEnd": 47.9,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.98,
+          "sourceText": "後に悔やむことがないのなら",
+          "audioStart": 48.6,
+          "audioEnd": 51.28,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 63.8,
+          "sourceText": "どうしたってなれない",
+          "audioStart": 64.48,
+          "audioEnd": 66.02,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

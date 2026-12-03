@@ -162,7 +162,7 @@
     "timedLineCount": 26
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-152-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -174,7 +174,7 @@
     "anchorCandidate": {
       "audioSeconds": 18.74,
       "endSeconds": 20.14,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "ん",
       "meanProbability": 0.01,
       "tokenPrefixOnly": false
@@ -182,6 +182,84 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-152",
+      "rowKey": "純白の花～Under Divine Gaze",
+      "audioSha256": "329623d1a86674a0831e07a0d9008c26152066f769637ea727c0f6e3286116dd",
+      "sourceId": 3333272225,
+      "sourceSha256": "5e01af257807f420323522700ca9031d97b7a3f2583391c56ffb5479000d9aa0",
+      "durationSeconds": 222.424218,
+      "humanVerified": false,
+      "evidenceSha256": "e7cbb42c8a6bf394caf11c0d5eb8a52482f935cd753850d6ca7a939b3f1dfce8",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13
+          ]
+        },
+        {
+          "sourceIndices": [
+            22,
+            23,
+            24
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 72.22,
+          "sourceText": "破滅の中で輝け",
+          "audioStart": 75.9,
+          "audioEnd": 81.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 78.393,
+          "sourceText": "神々の視線のもとで",
+          "audioStart": 81.76,
+          "audioEnd": 86.04,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 138.76,
+          "sourceText": "絶望の中で美しく",
+          "audioStart": 143.09,
+          "audioEnd": 147.54,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 144.085,
+          "sourceText": "破滅の中で輝け",
+          "audioStart": 147.54,
+          "audioEnd": 153.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 150.284,
+          "sourceText": "神々の視線のもとで",
+          "audioStart": 153.86,
+          "audioEnd": 157.9,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

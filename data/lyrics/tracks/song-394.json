@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-394",
       "rowKey": "半壶纱",
       "audioSha256": "9769aabbb279ec1bf4153f207ffcc44dad95bf445fbc00c7e9ee1a7b242aa78a",
@@ -192,14 +192,25 @@
       "sourceSha256": "7c112ce79179212145e77cd0bc53adb6cdfdb35ae88e4a271b99746d96db2d57",
       "durationSeconds": 221.141333,
       "humanVerified": false,
-      "evidenceSha256": "3b9b921b0f3a1b068cf9bdd2ee6b65193fb98d9d0dee4cf66dc5a4e1c10738ce",
+      "evidenceSha256": "3fe79f549e07fc23069ee0d91d72476691a0cb7fc53c854b7d297aabf788f4fd",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
             11,
             12,
             13,
             14,
+            15,
+            16,
             17,
             18,
             19,
@@ -215,6 +226,87 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 25.97,
+          "sourceText": "墨已入水     渡一池青花",
+          "audioStart": 25.47,
+          "audioEnd": 31.04,
+          "similarity": 0.7463414634146341,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 31.74,
+          "sourceText": "揽五分红霞   采竹回家",
+          "audioStart": 31.8,
+          "audioEnd": 36.68,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 38.02,
+          "sourceText": "悠悠风来     埋一地桑麻",
+          "audioStart": 37.96,
+          "audioEnd": 42.86,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 44.29,
+          "sourceText": "一身袈裟     把相思放下",
+          "audioStart": 44.06,
+          "audioEnd": 49.06,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 50.17,
+          "sourceText": "十里桃花     待嫁的年华",
+          "audioStart": 49.06,
+          "audioEnd": 56.38,
+          "similarity": 0.8081632653061225,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 56.72,
+          "sourceText": "凤冠的珍珠   挽进头发",
+          "audioStart": 57.24,
+          "audioEnd": 61.32,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 62.34,
+          "sourceText": "檀香拂过     玉镯弄轻纱",
+          "audioStart": 62.48,
+          "audioEnd": 68.10666666666667,
+          "similarity": 0.8653846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 68.61,
+          "sourceText": "空留一盏     芽色的清茶",
+          "audioStart": 68.54,
+          "audioEnd": 72.42,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 75.18,
+          "sourceText": "倘若我心中的山水 你眼中都看到",
+          "audioStart": 74.46,
+          "audioEnd": 81.64,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 11,
           "sourceTime": 81.82,
@@ -249,6 +341,24 @@
           "audioStart": 123.74,
           "audioEnd": 129.66,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 129.54,
+          "sourceText": "凤冠的珍珠   挽进头发",
+          "audioStart": 130.6,
+          "audioEnd": 135.78,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 135.49,
+          "sourceText": "檀香拂过     玉镯弄轻纱",
+          "audioStart": 135.78,
+          "audioEnd": 140.68,
+          "similarity": 0.828,
           "kind": "observed"
         },
         {
@@ -291,10 +401,10 @@
           "sourceIndex": 21,
           "sourceTime": 167.37,
           "sourceText": "风月花鸟 一笑尘缘了",
-          "audioStart": 167.8602741935484,
-          "audioEnd": 167.91027419354842,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 168.12,
+          "audioEnd": 169.94,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
         },
         {
           "sourceIndex": 22,

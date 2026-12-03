@@ -160,7 +160,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-5",
       "rowKey": "后来",
       "audioSha256": "c149795db53a9df45e6281b0bb2637c908c600c738df21befc5ef46a5d2a9767",
@@ -168,10 +168,20 @@
       "sourceSha256": "bae27f3c3f46d5ea3b52d7d157ddb7739b1cdcea202f393d39f9e73ce854046e",
       "durationSeconds": 328.213333,
       "humanVerified": false,
-      "evidenceSha256": "7ff3a94bde69ea9c6cb2c4d6d54e43b9a228447fea08ebf32ecb1c104596077b",
+      "evidenceSha256": "3904e66512c264617787dd9fe0c62fccb9996c44281440769a38c6023610c5a6",
       "sections": [
         {
           "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
             17,
             18,
             19,
@@ -190,6 +200,7 @@
             32,
             33,
             34,
+            35,
             36,
             37,
             38,
@@ -208,6 +219,96 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 32.064,
+          "sourceText": "有些人 一旦错过就不在",
+          "audioStart": 32.06,
+          "audioEnd": 39.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 39.8,
+          "sourceText": "栀子花 白花瓣",
+          "audioStart": 41.08,
+          "audioEnd": 45.72,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 46.027,
+          "sourceText": "落在我蓝色百褶裙上",
+          "audioStart": 46.58,
+          "audioEnd": 51.42,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 51.763,
+          "sourceText": "爱你 你轻声说",
+          "audioStart": 53.52,
+          "audioEnd": 57.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 58.844,
+          "sourceText": "我低下头 闻见一阵芬芳",
+          "audioStart": 57.88,
+          "audioEnd": 64.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 65.371,
+          "sourceText": "那个永恒的夜晚",
+          "audioStart": 64.7,
+          "audioEnd": 68.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 69.341,
+          "sourceText": "十七岁仲夏",
+          "audioStart": 69.28734590821328,
+          "audioEnd": 69.33734590821328,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 72.104,
+          "sourceText": "你吻我的那个夜晚",
+          "audioStart": 72.48,
+          "audioEnd": 78.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 78.232,
+          "sourceText": "让我往后的时光",
+          "audioStart": 78.24,
+          "audioEnd": 82.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 81.749,
+          "sourceText": "每当有感叹",
+          "audioStart": 82.2,
+          "audioEnd": 85.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 17,
           "sourceTime": 84.862,
@@ -311,19 +412,19 @@
           "sourceIndex": 28,
           "sourceTime": 144.014,
           "sourceText": "带着笑或是很沉默",
-          "audioStart": 144.47555755395683,
-          "audioEnd": 144.52555755395684,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 144.48,
+          "audioEnd": 147.74,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 29,
           "sourceTime": 147.231,
           "sourceText": "这些年来",
-          "audioStart": 147.77356115107912,
-          "audioEnd": 147.82356115107913,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 147.74,
+          "audioEnd": 149.42,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 30,
@@ -371,6 +472,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 35,
+          "sourceTime": 205.379,
+          "sourceText": "你都如何回忆我",
+          "audioStart": 205.3,
+          "audioEnd": 207.94,
+          "similarity": 0.7200000000000001,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 36,
           "sourceTime": 208.132,
           "sourceText": "带着笑或是很沉默",
@@ -383,10 +493,10 @@
           "sourceIndex": 37,
           "sourceTime": 211.296,
           "sourceText": "这些年来",
-          "audioStart": 211.93270690728065,
-          "audioEnd": 211.98270690728066,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 211.78,
+          "audioEnd": 213.5,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 38,

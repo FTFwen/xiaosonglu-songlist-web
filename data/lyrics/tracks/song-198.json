@@ -158,7 +158,7 @@
     "timedLineCount": 53
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-198-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 29.62,
       "endSeconds": 30.28,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": " 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】 】只",
       "meanProbability": 0.976,
       "tokenPrefixOnly": false
@@ -178,6 +178,340 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-198",
+      "rowKey": "珠玉",
+      "audioSha256": "3f15cf85d82e7d366c604af1a04cf98f96c30fac8e448df191495c715705f761",
+      "sourceId": 2704708142,
+      "sourceSha256": "b9e7c5318c5309b2d2ab912b69b0f3762648f5cb0e0a843b2f32e8ecacb27561",
+      "durationSeconds": 199.576213,
+      "humanVerified": false,
+      "evidenceSha256": "03abe42145f50e7800870d3940a2a47bf2b74f3e3010fce120376414e76fe9d5",
+      "sections": [
+        {
+          "sourceIndices": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 21,
+          "sourceTime": 32.449,
+          "sourceText": "眼睛要流泪 蜡烛要融化",
+          "audioStart": 32,
+          "audioEnd": 36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 36.385,
+          "sourceText": "何必要 不疑有他",
+          "audioStart": 36,
+          "audioEnd": 38.32,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 39.776,
+          "sourceText": "谁去明天 遇见我啊",
+          "audioStart": 39.4,
+          "audioEnd": 47.1,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 47.725,
+          "sourceText": "别让今天 叫住我了",
+          "audioStart": 47.1,
+          "audioEnd": 58.553333333333335,
+          "similarity": 0.6510638297872341,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 58.774,
+          "sourceText": "每想到一些",
+          "audioStart": 58.78,
+          "audioEnd": 60.16,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 60.358,
+          "sourceText": "天地都容纳不下的说法",
+          "audioStart": 60.16,
+          "audioEnd": 64.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 64.39,
+          "sourceText": "心里就 烧起烟霞",
+          "audioStart": 64.06,
+          "audioEnd": 67.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 67.478,
+          "sourceText": "没去过",
+          "audioStart": 67.1,
+          "audioEnd": 68.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 72.304,
+          "sourceText": "哪里懂 镜月水花",
+          "audioStart": 72.1,
+          "audioEnd": 74.46,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 74.928,
+          "sourceText": "没看过感情",
+          "audioStart": 74.46,
+          "audioEnd": 76.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 76.544,
+          "sourceText": "千万次面目全非的真假",
+          "audioStart": 76.18,
+          "audioEnd": 78.86,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 80.359,
+          "sourceText": "珠玉 早沉浮在泥沙",
+          "audioStart": 80.36,
+          "audioEnd": 82.3,
+          "similarity": 0.7297297297297297,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 83.255,
+          "sourceText": "喜怒哀乐原来",
+          "audioStart": 82.98,
+          "audioEnd": 84.2,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 84.567,
+          "sourceText": "多招摇 蹊跷 都无伤大雅",
+          "audioStart": 84.2,
+          "audioEnd": 88.08,
+          "similarity": 0.7132075471698114,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 106.583,
+          "sourceText": "雪白的天色 忽尔就炎夏",
+          "audioStart": 105.75999999999999,
+          "audioEnd": 108.8,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 110.423,
+          "sourceText": "飞鸟想飞走 甚至不喧哗",
+          "audioStart": 109.94,
+          "audioEnd": 113.82,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 114.455,
+          "sourceText": "眼睛要流泪 蜡烛要融化",
+          "audioStart": 113.82,
+          "audioEnd": 118.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 118.279,
+          "sourceText": "何必要 不疑有他",
+          "audioStart": 118.04,
+          "audioEnd": 119.66,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 121.643,
+          "sourceText": "谁去明天 遇见我啊",
+          "audioStart": 121.08,
+          "audioEnd": 129.36,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 129.547,
+          "sourceText": "别让今天 叫住我了",
+          "audioStart": 129.36,
+          "audioEnd": 133.24,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 140.79,
+          "sourceText": "每想到一些",
+          "audioStart": 140.82,
+          "audioEnd": 142.12,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 142.31,
+          "sourceText": "天地都容纳不下的说法",
+          "audioStart": 142.12,
+          "audioEnd": 146.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 146.246,
+          "sourceText": "心里就 烧起烟霞",
+          "audioStart": 146.02,
+          "audioEnd": 148.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 149.336,
+          "sourceText": "没去过",
+          "audioStart": 148.98,
+          "audioEnd": 150.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 150.342,
+          "sourceText": "心上人流浪的白发天涯",
+          "audioStart": 150.86,
+          "audioEnd": 154.12,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 154.259,
+          "sourceText": "哪里懂 镜月水花",
+          "audioStart": 154.12,
+          "audioEnd": 156.44,
+          "similarity": 0.7105263157894737,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 157.012,
+          "sourceText": "没看过感情",
+          "audioStart": 156.44,
+          "audioEnd": 158.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 158.484,
+          "sourceText": "千万次面目全非的真假",
+          "audioStart": 159.22,
+          "audioEnd": 160.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 162.388,
+          "sourceText": "珠玉 早沉浮在泥沙",
+          "audioStart": 162.7,
+          "audioEnd": 165.02,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 165.38,
+          "sourceText": "喜怒哀乐原来",
+          "audioStart": 165.45999999999998,
+          "audioEnd": 166.2,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 166.643,
+          "sourceText": "多招摇 蹊跷 都无伤大雅",
+          "audioStart": 166.2,
+          "audioEnd": 170.04,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

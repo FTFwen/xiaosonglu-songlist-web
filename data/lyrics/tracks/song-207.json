@@ -163,7 +163,7 @@
     "timedLineCount": 66
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-207-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -183,6 +183,670 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-207",
+      "rowKey": "权御天下",
+      "audioSha256": "05198474e1445bf0929bdcc7aef696cc75b78bfa72b85ec4e30aa67439e6ef45",
+      "sourceId": 1404797306,
+      "sourceSha256": "529a4f277459ac70269d52f46d13deea429342320dbf5035a0ca76949171a09f",
+      "durationSeconds": 252.494218,
+      "humanVerified": false,
+      "evidenceSha256": "3525bbd2ed759eeee5bba9e94edd52d235063359c64b6e73575f1d6a4c035196",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 22.23,
+          "sourceText": "东汉末狼烟不休",
+          "audioStart": 22.659999999999993,
+          "audioEnd": 24.8,
+          "similarity": 0.8341463414634147,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 23.85,
+          "sourceText": "常侍乱 朝野陷 阿瞒挟天子令诸侯",
+          "audioStart": 24.873333333333335,
+          "audioEnd": 28.14,
+          "similarity": 0.7919999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 27.19,
+          "sourceText": "踞江东志在九州",
+          "audioStart": 28.64,
+          "audioEnd": 29.98,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.16,
+          "sourceText": "继祖业 承父兄 既冕主 吴越万兜鍪",
+          "audioStart": 29.98,
+          "audioEnd": 33.34,
+          "similarity": 0.7875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 32.37,
+          "sourceText": "纵天下几变春秋",
+          "audioStart": 33.34,
+          "audioEnd": 35.18,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 34.3,
+          "sourceText": "稳东南 面中原 水师锁 长江抗曹刘",
+          "audioStart": 35.18,
+          "audioEnd": 38.52,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 37.61,
+          "sourceText": "镇赤壁雄风赳赳",
+          "audioStart": 38.52,
+          "audioEnd": 40.4,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 39.63,
+          "sourceText": "夺荆楚 抚山越 驱金戈 铁马灭仇雠",
+          "audioStart": 40.4,
+          "audioEnd": 43.66,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 53.24,
+          "sourceText": "紫发髯碧色眼眸",
+          "audioStart": 54.5,
+          "audioEnd": 55.9,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 55.07,
+          "sourceText": "射猛虎 倚黄龙 胆识过 凡人谁敌手",
+          "audioStart": 55.9,
+          "audioEnd": 59.2,
+          "similarity": 0.8430379746835445,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 58.46,
+          "sourceText": "御天下半百之久",
+          "audioStart": 59.2,
+          "audioEnd": 61.08,
+          "similarity": 0.8099999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 60.24,
+          "sourceText": "选贤臣 任能将 覆江东 云雨尽风流",
+          "audioStart": 61.08,
+          "audioEnd": 64.46,
+          "similarity": 0.8689655172413794,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.08,
+          "sourceText": "千秋过再难回首",
+          "audioStart": 64.46,
+          "audioEnd": 66.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 65.82,
+          "sourceText": "问古今 兴亡事 几人耀 青史芳名留",
+          "audioStart": 66.32,
+          "audioEnd": 69.56,
+          "similarity": 0.7783783783783784,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 68.91,
+          "sourceText": "笑谈间云烟已旧",
+          "audioStart": 69.56,
+          "audioEnd": 71.5,
+          "similarity": 0.8590909090909092,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 71.16,
+          "sourceText": "终留下 万古叹 生子该当如孙仲谋",
+          "audioStart": 71.5,
+          "audioEnd": 74.92,
+          "similarity": 0.8121951219512196,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 74.45,
+          "sourceText": "运帷幄英雄几拂袖",
+          "audioStart": 74.92,
+          "audioEnd": 77.22,
+          "similarity": 0.7276595744680852,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 76.47,
+          "sourceText": "阴谋阳谋明仇暗斗",
+          "audioStart": 77.22,
+          "audioEnd": 79.16,
+          "similarity": 0.7953488372093024,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 78.51,
+          "sourceText": "化作一江浊浪东流",
+          "audioStart": 79.56,
+          "audioEnd": 81.88,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 81.24,
+          "sourceText": "君不见 军赤壁 纵野火 铁索连环",
+          "audioStart": 81.88,
+          "audioEnd": 84.44,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 83.77,
+          "sourceText": "也不见 御北敌 联西蜀 长江上鏖战",
+          "audioStart": 84.44,
+          "audioEnd": 87.08,
+          "similarity": 0.7250000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 86.34,
+          "sourceText": "继遗志 领江东 屹立于神州东南",
+          "audioStart": 87.11896934116113,
+          "audioEnd": 87.16896934116113,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 88.88,
+          "sourceText": "尽心力 洒英血 展伟业 剑气指苍天",
+          "audioStart": 89.76666666666667,
+          "audioEnd": 92.2,
+          "similarity": 0.768,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 91.55,
+          "sourceText": "军帐内 公瑾智 张昭谋 奇策频献",
+          "audioStart": 92.55135738831615,
+          "audioEnd": 92.60135738831615,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 93.99,
+          "sourceText": "沙场上 太史勇 甘宁霸 一骑当十千",
+          "audioStart": 95.09616838487972,
+          "audioEnd": 95.14616838487972,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 96.64,
+          "sourceText": "纵使有 千万种 寂寞和 孤单相伴",
+          "audioStart": 97.86,
+          "audioEnd": 99.6,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 99.22,
+          "sourceText": "既受终 冠帝冕 龙椅上 成败也笑看",
+          "audioStart": 100.13,
+          "audioEnd": 103.84,
+          "similarity": 0.7555555555555555,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 111.9,
+          "sourceText": "铁瓮城难攻易守",
+          "audioStart": 114.18,
+          "audioEnd": 115.6,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 114.89,
+          "sourceText": "旌旗立 苍空蔽 逾百千雄师万蒙舟",
+          "audioStart": 115.67999999999999,
+          "audioEnd": 118.72,
+          "similarity": 0.820253164556962,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 118.08,
+          "sourceText": "善制衡眼光独秀",
+          "audioStart": 118.94,
+          "audioEnd": 120.78,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 120.02,
+          "sourceText": "擢鲁肃 劝阿蒙 聚贤成 霸业名利收",
+          "audioStart": 120.78,
+          "audioEnd": 124.02,
+          "similarity": 0.6904109589041095,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 123.42,
+          "sourceText": "固疆土施德恩厚",
+          "audioStart": 124.02,
+          "audioEnd": 126.02,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 125.24,
+          "sourceText": "军心定 百姓安 富国又强兵重耕耨",
+          "audioStart": 126.02,
+          "audioEnd": 129.36,
+          "similarity": 0.7373493975903614,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 128.58,
+          "sourceText": "交远好未雨绸缪",
+          "audioStart": 129.52,
+          "audioEnd": 131.28,
+          "similarity": 0.8142857142857144,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 130.3,
+          "sourceText": "联南洋 合林邑 行军远 渡海驻夷洲",
+          "audioStart": 131.38666666666666,
+          "audioEnd": 134.56,
+          "similarity": 0.6685714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 133.91,
+          "sourceText": "残垣下枯木凋朽",
+          "audioStart": 134.56,
+          "audioEnd": 136.36,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 135.58,
+          "sourceText": "想当年 麦城边 截兵缚 关羽终其寿",
+          "audioStart": 136.36,
+          "audioEnd": 139.72,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 140.8,
+          "sourceText": "叹乱世 几时了 天下归 一统没其咎",
+          "audioStart": 141.78,
+          "audioEnd": 144.94,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 144.17,
+          "sourceText": "称帝王壮心仍稠",
+          "audioStart": 145.06666666666666,
+          "audioEnd": 146.72,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 145.89,
+          "sourceText": "却无奈 自孤傲 同室亦操戈子嗣斗",
+          "audioStart": 146.96,
+          "audioEnd": 150.1,
+          "similarity": 0.7312500000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 149.19,
+          "sourceText": "千年后恚恨徒留",
+          "audioStart": 150.1,
+          "audioEnd": 151.94,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 151.06,
+          "sourceText": "再何寻 军帐里 将士聚 欢饮赏箜篌",
+          "audioStart": 151.94,
+          "audioEnd": 155.36,
+          "similarity": 0.7463414634146341,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 154.49,
+          "sourceText": "运帷幄英雄几拂袖",
+          "audioStart": 155.36,
+          "audioEnd": 157.64,
+          "similarity": 0.8608695652173913,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 156.73,
+          "sourceText": "阴谋阳谋明仇暗斗",
+          "audioStart": 157.73999999999998,
+          "audioEnd": 159.51,
+          "similarity": 0.7534883720930232,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 158.65,
+          "sourceText": "化作一江浊浪东流",
+          "audioStart": 159.62,
+          "audioEnd": 162.28,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 161.46,
+          "sourceText": "君不见 吕子明 踏轻舟 白衣渡川",
+          "audioStart": 162.28,
+          "audioEnd": 164.88,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 164.01,
+          "sourceText": "也不见 陆伯言 烧连营 火光上冲天",
+          "audioStart": 164.94,
+          "audioEnd": 167.74,
+          "similarity": 0.6506024096385542,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 166.68,
+          "sourceText": "善制衡 选贤臣 任能将 共谋江山",
+          "audioStart": 167.6408076923077,
+          "audioEnd": 167.69080769230771,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 169.21,
+          "sourceText": "听忠言 摒逆语 树威严 宝剑斫书案",
+          "audioStart": 170.20000000000002,
+          "audioEnd": 172.8,
+          "similarity": 0.7153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 171.79,
+          "sourceText": "夺荆州 抗刘备 合曹操 共克襄樊",
+          "audioStart": 173.13,
+          "audioEnd": 175.26,
+          "similarity": 0.6591549295774648,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 174.78,
+          "sourceText": "守夷陵 任陆逊 剿敌军 火计破蜀胆",
+          "audioStart": 175.26,
+          "audioEnd": 177.94,
+          "similarity": 0.6394736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 177,
+          "sourceText": "固江河 成帝业 立国家 终归于乱",
+          "audioStart": 178.23999999999998,
+          "audioEnd": 180.5,
+          "similarity": 0.6646153846153846,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 192.43,
+          "sourceText": "君不见 军赤壁 纵野火 铁索连环",
+          "audioStart": 193.33999999999997,
+          "audioEnd": 195.96666666666667,
+          "similarity": 0.6324324324324325,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 195.01,
+          "sourceText": "也不见 御北敌 联西蜀 长江上鏖战",
+          "audioStart": 196.02,
+          "audioEnd": 198.66,
+          "similarity": 0.8415584415584415,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 197.66,
+          "sourceText": "继遗志 领江东 屹立于神州东南",
+          "audioStart": 199.05,
+          "audioEnd": 201.26,
+          "similarity": 0.8059701492537313,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 200.19,
+          "sourceText": "尽心力 洒英血 展伟业 剑指苍天",
+          "audioStart": 201.34,
+          "audioEnd": 203.84,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 202.74,
+          "sourceText": "君不见 吕子明 踏轻舟 白衣渡川",
+          "audioStart": 203.84,
+          "audioEnd": 206.42,
+          "similarity": 0.7304347826086957,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 205.26,
+          "sourceText": "也不见 陆伯言 烧连营 火光上冲天",
+          "audioStart": 206.42,
+          "audioEnd": 208.88,
+          "similarity": 0.6607594936708862,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 208.01,
+          "sourceText": "善制衡 选贤臣 任能将 共谋江山",
+          "audioStart": 209.3,
+          "audioEnd": 211.62,
+          "similarity": 0.7071428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 210.34,
+          "sourceText": "听忠言 摒逆语 树威严 宝剑斫书案",
+          "audioStart": 211.76999999999998,
+          "audioEnd": 214.24,
+          "similarity": 0.7440000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 213.06,
+          "sourceText": "纵使有 千万种 寂寞和 孤单相伴",
+          "audioStart": 214.24,
+          "audioEnd": 216.8,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 216.12,
+          "sourceText": "既受终 冠帝冕 龙椅上 成败也笑看",
+          "audioStart": 217.08,
+          "audioEnd": 219.12,
+          "similarity": 0.6835443037974683,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 219,
+          "sourceText": "固江河 成帝业 立国家 终归于乱",
+          "audioStart": 219.91552123552123,
+          "audioEnd": 219.96552123552124,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 221.3,
+          "sourceText": "光阴逝 千载过 功成者 都付笑谈间",
+          "audioStart": 222.18,
+          "audioEnd": 225.1,
+          "similarity": 0.6340909090909091,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

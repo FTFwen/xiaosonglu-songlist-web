@@ -248,7 +248,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-358",
       "rowKey": "不可思議のカルテ",
       "audioSha256": "2aa78023aca6c3873c49eccefda5613171a95275ded05455e98d3928f782caeb",
@@ -256,7 +256,7 @@
       "sourceSha256": "e7002458feead6b4aaa008d2663d62970815bbbb669eba7cc5db879e81c9f30f",
       "durationSeconds": 237.183333,
       "humanVerified": false,
-      "evidenceSha256": "6ccdb140a8ba24e7efb80a591b9f0f29927ce4742d880011c93eb26c72d14fe8",
+      "evidenceSha256": "691b8ca8ba7d55b9e814d3346ec6da3c1b5ff2214f085069ff1ce51f7fb3f792",
       "sections": [
         {
           "sourceIndices": [
@@ -268,6 +268,7 @@
             9,
             11,
             12,
+            15,
             16,
             17,
             18,
@@ -279,11 +280,16 @@
             25,
             26,
             27,
+            28,
+            29,
+            30,
+            31,
             32,
             33,
             34,
             35,
             36,
+            37,
             38,
             39,
             40
@@ -361,6 +367,15 @@
           "audioStart": 60.50000000000001,
           "audioEnd": 63.16,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 72.62,
+          "sourceText": "誰も読めないカルテ",
+          "audioStart": 74.5,
+          "audioEnd": 79.52,
+          "similarity": 0.5882352941176471,
           "kind": "observed"
         },
         {
@@ -463,6 +478,42 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 28,
+          "sourceTime": 175.72,
+          "sourceText": "美しい？",
+          "audioStart": 177.46,
+          "audioEnd": 180.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 178.22,
+          "sourceText": "疑わしい？",
+          "audioStart": 180.08,
+          "audioEnd": 182.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 180.68,
+          "sourceText": "羨ましい？",
+          "audioStart": 183.04,
+          "audioEnd": 184.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 183.06,
+          "sourceText": "ねえ、どれ？",
+          "audioStart": 185.20980056980056,
+          "audioEnd": 185.25980056980057,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 187.7,
           "sourceText": "語れない眠れないトロイメライ",
@@ -505,6 +556,15 @@
           "audioStart": 209.2,
           "audioEnd": 214.26,
           "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 212.32,
+          "sourceText": "あなたと跨ぐ境界",
+          "audioStart": 214.26,
+          "audioEnd": 219.2,
+          "similarity": 0.625,
           "kind": "observed"
         },
         {

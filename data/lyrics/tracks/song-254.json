@@ -159,7 +159,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-254",
       "rowKey": "あの夢をなぞって",
       "audioSha256": "56556b50e63f4ab627b5ed5d90d75e27d7bb4e776903938631f298138cd13cdd",
@@ -167,13 +167,14 @@
       "sourceSha256": "b7b935a774211a63c0fd55beb60ab9c9a9142aafe557ca81b1e31408d4508d27",
       "durationSeconds": 241.664333,
       "humanVerified": false,
-      "evidenceSha256": "9813170f6d67913d8fac9a0cb699eaa81446a422ffa200c588414a68b1a988d4",
+      "evidenceSha256": "67fdaab9cc1dd81e4179e87681b145c1ce1aab10350aeeb8b2ac72cfc8c1aed6",
       "sections": [
         {
           "sourceIndices": [
             2,
             3,
             4,
+            5,
             6,
             7,
             8,
@@ -188,11 +189,22 @@
             17,
             18,
             19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
             26,
             27,
             28,
             29,
             30,
+            31,
+            32,
+            33,
+            34,
+            35,
             36,
             37,
             38,
@@ -203,7 +215,8 @@
             43,
             44,
             45,
-            46
+            46,
+            47
           ]
         }
       ],
@@ -233,6 +246,15 @@
           "audioStart": 11.42,
           "audioEnd": 18.48,
           "similarity": 0.7222222222222222,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 18.774,
+          "sourceText": "「好きだよ」",
+          "audioStart": 18.48,
+          "audioEnd": 19.54,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -362,6 +384,60 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 20,
+          "sourceTime": 106.006,
+          "sourceText": "二人だけの場所へ",
+          "audioStart": 105.31,
+          "audioEnd": 110.27,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 110.452,
+          "sourceText": "もうちょっと",
+          "audioStart": 110.27,
+          "audioEnd": 111.23,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 111.522,
+          "sourceText": "どうか変わらないで",
+          "audioStart": 111.31871039056743,
+          "audioEnd": 111.36871039056743,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 113.166,
+          "sourceText": "もうちょっと",
+          "audioStart": 112.93,
+          "audioEnd": 113.89,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 114.252,
+          "sourceText": "君からの言葉",
+          "audioStart": 113.89,
+          "audioEnd": 115.43,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 115.499,
+          "sourceText": "あの未来で待っているよ",
+          "audioStart": 115.43,
+          "audioEnd": 118.63,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 135.876,
           "sourceText": "誰も知らない",
@@ -392,10 +468,10 @@
           "sourceIndex": 29,
           "sourceTime": 147.029,
           "sourceText": "夏の空に未来と今繋がる様に開く花火",
-          "audioStart": 147.38779685264663,
-          "audioEnd": 147.43779685264664,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 146.61,
+          "audioEnd": 152.05,
+          "similarity": 0.6111111111111112,
+          "kind": "observed"
         },
         {
           "sourceIndex": 30,
@@ -404,6 +480,51 @@
           "audioStart": 152.05,
           "audioEnd": 157.17,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 157.36,
+          "sourceText": "見上げた空を飾る光が今照らした横顔",
+          "audioStart": 157.17,
+          "audioEnd": 168.17,
+          "similarity": 0.9142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 168.673,
+          "sourceText": "そうずっとこの景色のために",
+          "audioStart": 169.07,
+          "audioEnd": 171.73,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 171.661,
+          "sourceText": "そうきっとほら二つの未来が",
+          "audioStart": 171.73,
+          "audioEnd": 174.67,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 174.834,
+          "sourceText": "今重なり合う",
+          "audioStart": 174.67,
+          "audioEnd": 178.57,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 183.457,
+          "sourceText": "夜の中で君と二人",
+          "audioStart": 183.31,
+          "audioEnd": 186.57,
+          "similarity": 0.7692307692307693,
           "kind": "observed"
         },
         {
@@ -503,6 +624,15 @@
           "audioStart": 222.87,
           "audioEnd": 226.27,
           "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 226.793,
+          "sourceText": "「好きだよ」",
+          "audioStart": 226.97,
+          "audioEnd": 227.81,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         }
       ],

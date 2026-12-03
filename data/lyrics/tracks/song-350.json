@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-350",
       "rowKey": "群青",
       "audioSha256": "598fe7412dcde1d200c6c9a18042d637ac31227c2c80bf9f5875b306a39003cc",
@@ -195,7 +195,7 @@
       "sourceSha256": "31c18fc4f9607403a1e61a4b059dd425b89b3de86cb632d70cb48ad7c8e64c41",
       "durationSeconds": 256.682667,
       "humanVerified": false,
-      "evidenceSha256": "72cd91e720618dfc36b811efbd28a722574f7950c07fb2f762471eef88890c6b",
+      "evidenceSha256": "d59c84c454bec3df8d27764353b35c166498a41fd5de81d3a9d2455524432c10",
       "sections": [
         {
           "sourceIndices": [
@@ -227,6 +227,8 @@
             28,
             29,
             30,
+            31,
+            32,
             33,
             34,
             35,
@@ -254,11 +256,14 @@
             59,
             60,
             61,
+            62,
             63,
+            64,
             65,
             66,
             67,
             68,
+            69,
             70,
             71,
             72,
@@ -401,10 +406,10 @@
           "sourceIndex": 17,
           "sourceTime": 40.174,
           "sourceText": "感じたままに描く",
-          "audioStart": 48.56307167235495,
-          "audioEnd": 48.61307167235495,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 48.7,
+          "audioEnd": 51.14,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 18,
@@ -437,17 +442,17 @@
           "sourceIndex": 21,
           "sourceTime": 53.747,
           "sourceText": "好きなものを好きだと言う",
-          "audioStart": 62.01079208876025,
-          "audioEnd": 62.060792088760245,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 61.6,
+          "audioEnd": 63.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 22,
           "sourceTime": 57.314,
           "sourceText": "怖くて仕方ないけど",
-          "audioStart": 65.44529860106125,
-          "audioEnd": 65.49529860106125,
+          "audioStart": 65.25327261869215,
+          "audioEnd": 65.30327261869215,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -521,6 +526,24 @@
           "audioStart": 99.74,
           "audioEnd": 102.3,
           "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 94.205,
+          "sourceText": "涙が出る",
+          "audioStart": 102.3,
+          "audioEnd": 104.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 95.988,
+          "sourceText": "踏み込むほど",
+          "audioStart": 104.04,
+          "audioEnd": 105.66,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -689,10 +712,10 @@
           "sourceIndex": 53,
           "sourceTime": 153.348,
           "sourceText": "それでも",
-          "audioStart": 161.34154053598516,
-          "audioEnd": 161.39154053598517,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 161.38,
+          "audioEnd": 163.72,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 54,
@@ -767,12 +790,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 62,
+          "sourceTime": 186.913,
+          "sourceText": "自分にしか出せない色で",
+          "audioStart": 195.14,
+          "audioEnd": 198.56,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 63,
           "sourceTime": 190.48,
           "sourceText": "朝も夜も走り続け",
           "audioStart": 198.56,
           "audioEnd": 202.34,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 193.296,
+          "sourceText": "見つけ出した青い光",
+          "audioStart": 203.34,
+          "audioEnd": 205.7,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         },
         {
@@ -809,6 +850,15 @@
           "audioStart": 220.12,
           "audioEnd": 221.9,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 213.692,
+          "sourceText": "かけがえの無い僕だ",
+          "audioStart": 221.9,
+          "audioEnd": 223.86,
+          "similarity": 0.5882352941176471,
           "kind": "observed"
         },
         {
@@ -869,10 +919,10 @@
           "sourceIndex": 76,
           "sourceTime": 237.43,
           "sourceText": "見ないフリしていても",
-          "audioStart": 245.64205439814816,
-          "audioEnd": 245.69205439814817,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 245.88,
+          "audioEnd": 246.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 77,

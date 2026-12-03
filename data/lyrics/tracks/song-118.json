@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-118",
       "rowKey": "夏日已所剩无几",
       "audioSha256": "d8679b890995f0b60b55224cb366d3b9142b053eb86ca296784808002a693c3c",
@@ -193,10 +193,29 @@
       "sourceSha256": "a1c848e3400f1bbffe093243e3f229cfa1d30163d5910d41d08ca146c9133c29",
       "durationSeconds": 271.046236,
       "humanVerified": false,
-      "evidenceSha256": "39a0bc6a40ebc78fc6adadd1e155530ecb2236ae4f4f72a693e6c14ab2751547",
+      "evidenceSha256": "52c9033e7540e755953951c6af72583d6fe17da50007a1b3a017feb6bb778b0e",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
             23,
             24,
             25,
@@ -204,11 +223,183 @@
             27,
             29,
             30,
-            31
+            31,
+            32
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 33.655,
+          "sourceText": "背风角落酣睡不醒",
+          "audioStart": 35.1,
+          "audioEnd": 40,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.18,
+          "sourceText": "而故事已近结局",
+          "audioStart": 40,
+          "audioEnd": 46.44,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 45.456,
+          "sourceText": "稍许等候拉长了树影",
+          "audioStart": 47.08,
+          "audioEnd": 52.26,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 51.234,
+          "sourceText": "夏日已所剩无几",
+          "audioStart": 52.26,
+          "audioEnd": 55.873333333333335,
+          "similarity": 0.8470588235294118,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 57.761,
+          "sourceText": "直到天空 倾斜偏移",
+          "audioStart": 58.10000000000001,
+          "audioEnd": 62.28,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 63.283,
+          "sourceText": "而一切依旧延续",
+          "audioStart": 64.2,
+          "audioEnd": 68.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 69.888,
+          "sourceText": "偏偏是最焦躁的季节",
+          "audioStart": 70.5,
+          "audioEnd": 74.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 73.653,
+          "sourceText": "而我却无心再继续",
+          "audioStart": 74.68,
+          "audioEnd": 80.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 82.691,
+          "sourceText": "描摹着已走远的背影",
+          "audioStart": 83.16,
+          "audioEnd": 90.42,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 93.984,
+          "sourceText": "偏偏是在不安等待着",
+          "audioStart": 94.46000000000001,
+          "audioEnd": 98.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 97.751,
+          "sourceText": "迟迟未得到的回应",
+          "audioStart": 98.8,
+          "audioEnd": 105.82,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 106.288,
+          "sourceText": "走在昨日残影中",
+          "audioStart": 106.42,
+          "audioEnd": 112.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 147.462,
+          "sourceText": "失手扑空蓝色的蜻蛉",
+          "audioStart": 148.56,
+          "audioEnd": 154.12,
+          "similarity": 0.8425531914893617,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 153.235,
+          "sourceText": "夏日已所剩无几",
+          "audioStart": 154.12,
+          "audioEnd": 159.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 159.51,
+          "sourceText": "失信冷风 轻唤起蝶群",
+          "audioStart": 160.42,
+          "audioEnd": 165.6,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 165.284,
+          "sourceText": "翩飞着匆匆离去",
+          "audioStart": 166.74,
+          "audioEnd": 171.6,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 171.561,
+          "sourceText": "稍许等候 避开了人群",
+          "audioStart": 173.04,
+          "audioEnd": 177.6,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 177.086,
+          "sourceText": "夏日逃离般消散踪迹",
+          "audioStart": 178.24,
+          "audioEnd": 183.6,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 183.615,
+          "sourceText": "直到结束钟声响起",
+          "audioStart": 184.46,
+          "audioEnd": 186.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 23,
           "sourceTime": 189.134,
@@ -222,10 +413,10 @@
           "sourceIndex": 24,
           "sourceTime": 198.929,
           "sourceText": "偏偏是最焦躁的季节",
-          "audioStart": 199.89873608140994,
-          "audioEnd": 199.94873608140995,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 200.86,
+          "audioEnd": 203.72,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 25,
@@ -258,9 +449,9 @@
           "sourceIndex": 29,
           "sourceTime": 229.56,
           "sourceText": "转瞬即逝的片刻迟疑",
-          "audioStart": 230.62,
+          "audioStart": 232.72,
           "audioEnd": 235.2,
-          "similarity": 0.6666666666666666,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         },
         {
@@ -279,6 +470,15 @@
           "audioStart": 238.3,
           "audioEnd": 241.18,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 240.103,
+          "sourceText": "夏日已消散殆尽",
+          "audioStart": 241.18,
+          "audioEnd": 244.66,
+          "similarity": 0.7384615384615385,
           "kind": "observed"
         }
       ],

@@ -158,7 +158,7 @@
     "timedLineCount": 16
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-263-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -186,7 +186,7 @@
         "candidate": {
           "audioSeconds": 78.23,
           "endSeconds": 78.67,
-          "similarity": 0.0,
+          "similarity": 0,
           "recognizedText": "没",
           "meanProbability": 0.553,
           "tokenPrefixOnly": false
@@ -211,6 +211,60 @@
       }
     ],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-263",
+      "rowKey": "霞光",
+      "audioSha256": "f1a07b05e27d020f035120c150ab46bfd191aea55657149f4d933e309ed36a4d",
+      "sourceId": 2027067479,
+      "sourceSha256": "409d794d84ca84cea83824344c8c6372dc30cc3317cf938c2c64433cd912bfde",
+      "durationSeconds": 156.693333,
+      "humanVerified": false,
+      "evidenceSha256": "a12f1f70651ab1111fc2666cfe73c5b6017833d67ef8478b0052fcce835e81f9",
+      "sections": [
+        {
+          "sourceIndices": [
+            14,
+            15,
+            16
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 107.5,
+          "sourceText": "找寻一个最美丽的希望",
+          "audioStart": 110.36,
+          "audioEnd": 116.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 113.22,
+          "sourceText": "每当天空泛起彩色霞光",
+          "audioStart": 116.04,
+          "audioEnd": 121.84,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 119.01,
+          "sourceText": "带着回忆和幻想一起飞翔",
+          "audioStart": 121.91999999999999,
+          "audioEnd": 127.8,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

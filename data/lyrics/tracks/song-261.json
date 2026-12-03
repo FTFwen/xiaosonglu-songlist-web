@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-261",
       "rowKey": "社畜烧酒",
       "audioSha256": "ca8f17ba39de7ff6dd5e061b673893025d3b358e6a5c1e2cdbd894c6667eeb9e",
@@ -196,10 +196,16 @@
       "sourceSha256": "427788e60f1a6aa13f2692e0d7d659627eadd2632968a08da789fab7f25c8519",
       "durationSeconds": 230.293333,
       "humanVerified": false,
-      "evidenceSha256": "380d68f5b2d986098dc4ee29304dd2bffaf1f7629f59c24d28eac99b3eb0ceef",
+      "evidenceSha256": "308ea4548aa17b55ef924bc5bb52db6ba640a696f220fc38cd3e24024b9ed4b4",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
             10,
             11,
             12,
@@ -213,6 +219,7 @@
             20,
             21,
             22,
+            23,
             24,
             25,
             26,
@@ -220,6 +227,8 @@
             28,
             29,
             30,
+            31,
+            32,
             33,
             34,
             35,
@@ -238,6 +247,60 @@
       ],
       "lines": [
         {
+          "sourceIndex": 2,
+          "sourceTime": 16.716,
+          "sourceText": "追早高峰的地铁",
+          "audioStart": 17.6,
+          "audioEnd": 19.91,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.967,
+          "sourceText": "回家已经十二点",
+          "audioStart": 30.46,
+          "audioEnd": 34.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 34.218,
+          "sourceText": "还有一份报告没写",
+          "audioStart": 34.22,
+          "audioEnd": 37.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.721,
+          "sourceText": "泡上一杯咖啡今晚继续熬夜",
+          "audioStart": 38.24,
+          "audioEnd": 43,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 44.468,
+          "sourceText": "难道你和我一样",
+          "audioStart": 43.82,
+          "audioEnd": 50,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.217,
+          "sourceText": "人生何畜不相逢",
+          "audioStart": 51.093333333333334,
+          "audioEnd": 56.74,
+          "similarity": 0.6631578947368421,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 10,
           "sourceTime": 57.466,
           "sourceText": "每天每天加班加点早畜晚归",
@@ -250,10 +313,10 @@
           "sourceIndex": 11,
           "sourceTime": 61.219,
           "sourceText": "为了明天后天畜类拔萃",
-          "audioStart": 60.82722084367246,
-          "audioEnd": 60.877220843672454,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 61.72,
+          "audioEnd": 64.64,
+          "similarity": 0.7961538461538461,
+          "kind": "observed"
         },
         {
           "sourceIndex": 12,
@@ -355,6 +418,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 23,
+          "sourceTime": 128.22,
+          "sourceText": "越发稀疏的发际线",
+          "audioStart": 128.06,
+          "audioEnd": 131.62,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 24,
           "sourceTime": 131.468,
           "sourceText": "别想了快工作明天早起开会",
@@ -376,10 +448,10 @@
           "sourceIndex": 26,
           "sourceTime": 145.217,
           "sourceText": "人生何畜不相逢",
-          "audioStart": 145.0167147061043,
-          "audioEnd": 145.0667147061043,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 144.74,
+          "audioEnd": 151.04,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 27,
@@ -415,6 +487,24 @@
           "audioStart": 160.32,
           "audioEnd": 161.92,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 161.969,
+          "sourceText": "没时间恋爱没有机会畜双入对",
+          "audioStart": 162.16,
+          "audioEnd": 164.86,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 165.719,
+          "sourceText": "那些学弟学妹后畜可畏",
+          "audioStart": 165.48,
+          "audioEnd": 169.1,
+          "similarity": 0.8117647058823529,
           "kind": "observed"
         },
         {
@@ -466,8 +556,8 @@
           "sourceIndex": 38,
           "sourceTime": 196.969,
           "sourceText": "撸猫喝奶茶",
-          "audioStart": 197.1651325336887,
-          "audioEnd": 197.21513253368872,
+          "audioStart": 197.27367339170155,
+          "audioEnd": 197.32367339170156,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -475,10 +565,10 @@
           "sourceIndex": 39,
           "sourceTime": 198.72,
           "sourceText": "追星看动画",
-          "audioStart": 198.8972042055383,
-          "audioEnd": 198.9472042055383,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 199.06,
+          "audioEnd": 200.16,
+          "similarity": 0.75,
+          "kind": "observed"
         },
         {
           "sourceIndex": 40,
@@ -511,10 +601,10 @@
           "sourceIndex": 43,
           "sourceTime": 207.217,
           "sourceText": "对平凡的我也不简单",
-          "audioStart": 206.89562821245005,
-          "audioEnd": 206.94562821245006,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 207.64,
+          "audioEnd": 210.4,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
         },
         {
           "sourceIndex": 44,

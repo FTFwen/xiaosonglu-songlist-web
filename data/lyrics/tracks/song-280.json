@@ -168,7 +168,7 @@
     "timedLineCount": 32
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-280-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -180,7 +180,7 @@
     "anchorCandidate": {
       "audioSeconds": 22.72,
       "endSeconds": 23.12,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.036,
       "tokenPrefixOnly": false
@@ -188,6 +188,350 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-280",
+      "rowKey": "朝汐",
+      "audioSha256": "b1cff9511c8623b4cc2420358cbad53ce1d3281082c887f6b61d4f1000532ee0",
+      "sourceId": 1315517813,
+      "sourceSha256": "fd23c5a7d95188f1acbce370f521cbf209fecc6675d0520a090134a84cc470b4",
+      "durationSeconds": 292.949333,
+      "humanVerified": false,
+      "evidenceSha256": "b615aa8f68ae1366486f56c035bcd963c393cb300e6d2bddcd786443082d134f",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 30.275,
+          "sourceText": "那轮夕阳 向海中落下",
+          "audioStart": 30.48,
+          "audioEnd": 38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 37.632,
+          "sourceText": "水面上 像是烧着了",
+          "audioStart": 38.72,
+          "audioEnd": 45.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 44.936,
+          "sourceText": "那片光晕 湿淋淋的",
+          "audioStart": 45.84,
+          "audioEnd": 52.18,
+          "similarity": 0.8808510638297872,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 51.565,
+          "sourceText": "是太阳累了吗",
+          "audioStart": 52.18,
+          "audioEnd": 58,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 58.086,
+          "sourceText": "归于寂静 沉入黑暗",
+          "audioStart": 58,
+          "audioEnd": 66.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 65.414,
+          "sourceText": "仅存那 深红的花火",
+          "audioStart": 66.78666666666668,
+          "audioEnd": 73.32,
+          "similarity": 0.7714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 72.355,
+          "sourceText": "抚慰还未 到来的明日",
+          "audioStart": 75.34,
+          "audioEnd": 78.94,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 79.148,
+          "sourceText": "请安宁入梦吧",
+          "audioStart": 80.56,
+          "audioEnd": 85.26,
+          "similarity": 0.7333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 89.119,
+          "sourceText": "而我们 面朝大海",
+          "audioStart": 90.68,
+          "audioEnd": 95.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 95.361,
+          "sourceText": "看潮涨了 潮又落",
+          "audioStart": 96.91692557830169,
+          "audioEnd": 96.96692557830168,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 102.65,
+          "sourceText": "多想 永远这样",
+          "audioStart": 104.2,
+          "audioEnd": 109.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 109.681,
+          "sourceText": "等待着 下一个朝阳",
+          "audioStart": 109.8,
+          "audioEnd": 117.64,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 146.957,
+          "sourceText": "乘着天边 还剩些许微光",
+          "audioStart": 150.18,
+          "audioEnd": 154.42,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 153.469,
+          "sourceText": "朝着海 就这样",
+          "audioStart": 154.42,
+          "audioEnd": 158.46,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 157.088,
+          "sourceText": "许下心愿的话",
+          "audioStart": 158.46,
+          "audioEnd": 162.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 161.033,
+          "sourceText": "就把它与 所有脚印一起",
+          "audioStart": 162.28,
+          "audioEnd": 166.74,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 167.221,
+          "sourceText": "都埋入湿润的沙粒吧",
+          "audioStart": 168.32,
+          "audioEnd": 172.5,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 175.674,
+          "sourceText": "那些与你 一同刻下的痕迹",
+          "audioStart": 175.68,
+          "audioEnd": 182.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 181.399,
+          "sourceText": "多留恋 多疼惜",
+          "audioStart": 182.28,
+          "audioEnd": 185.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 184.627,
+          "sourceText": "潮信来时注定抹去",
+          "audioStart": 185.78,
+          "audioEnd": 190.2,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 189.013,
+          "sourceText": "随地平线 渐渐模糊的轮廓",
+          "audioStart": 190.2,
+          "audioEnd": 196.08,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 195.395,
+          "sourceText": "被缤纷的潮水淹没",
+          "audioStart": 197.92,
+          "audioEnd": 203.06,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 202.29,
+          "sourceText": "而我们 面朝大海",
+          "audioStart": 203.7,
+          "audioEnd": 209.64,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 208.519,
+          "sourceText": "看潮涨了 潮又落",
+          "audioStart": 209.64,
+          "audioEnd": 214.14,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 216.013,
+          "sourceText": "多想 永远这样",
+          "audioStart": 217.42,
+          "audioEnd": 223.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 222.575,
+          "sourceText": "等待着 下一个朝阳",
+          "audioStart": 223.04,
+          "audioEnd": 230.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 230.125,
+          "sourceText": "而我们 说着未来",
+          "audioStart": 230.92,
+          "audioEnd": 237.54,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 236.319,
+          "sourceText": "描绘迷惘 或期待",
+          "audioStart": 237.54,
+          "audioEnd": 241.38,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 243.822,
+          "sourceText": "就让 我的愿望",
+          "audioStart": 244.96,
+          "audioEnd": 251.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 250.776,
+          "sourceText": "随暮光 一并流向 海洋",
+          "audioStart": 251.04,
+          "audioEnd": 262.03999999999996,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 272.289,
+          "sourceText": "朝着海 说过晚安",
+          "audioStart": 272.08,
+          "audioEnd": 276.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 279.272,
+          "sourceText": "余生能否陪我一起看",
+          "audioStart": 279.2,
+          "audioEnd": 286.32,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

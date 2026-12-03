@@ -169,7 +169,7 @@
     "timedLineCount": 39
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-251-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -181,7 +181,7 @@
     "anchorCandidate": {
       "audioSeconds": 27.7,
       "endSeconds": 28.1,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《大",
       "meanProbability": 0.012,
       "tokenPrefixOnly": false
@@ -189,6 +189,370 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-251",
+      "rowKey": "月下蝉",
+      "audioSha256": "5bbb8a747d04fdf192ed7fc1a1f64a52b9e3730dc9a4d15454a148c64f063da2",
+      "sourceId": 31421298,
+      "sourceSha256": "e0a227acf4e37308d09b392c30655257c664a1cc1ceafcf921792ffd8247683c",
+      "durationSeconds": 317.695215,
+      "humanVerified": false,
+      "evidenceSha256": "6052d3cb5d9bd064a0f53c138828008f390474c340dfb8a0b52b0c23619db2b4",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            32,
+            33,
+            35,
+            37,
+            38
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 44.35,
+          "sourceText": "薄纱锦袍 飘啊飘 春来花枝招",
+          "audioStart": 44.88,
+          "audioEnd": 48.36,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 49.58,
+          "sourceText": "坠铃步巧 摇啊摇 声似黄雀咲",
+          "audioStart": 49.24666666666666,
+          "audioEnd": 54.36,
+          "similarity": 0.8869565217391304,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 55.02,
+          "sourceText": "纵使这一曲奏罢 舞步再妖娆",
+          "audioStart": 54.36,
+          "audioEnd": 60.46,
+          "similarity": 0.8419354838709678,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 61.12,
+          "sourceText": "我却只迷 那淡抹的一笑",
+          "audioStart": 60.66,
+          "audioEnd": 65.06,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 65.59,
+          "sourceText": "浓眉细描 臊啊臊 画扇半遮腰",
+          "audioStart": 65.06,
+          "audioEnd": 70.46,
+          "similarity": 0.7791044776119403,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 70.93,
+          "sourceText": "琵琶玉箫 绕啊绕 直把心儿撩",
+          "audioStart": 70.46,
+          "audioEnd": 75.42,
+          "similarity": 0.81,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 76.28,
+          "sourceText": "飘红要掷出多少 我 才能看到 你弯月般的眉梢",
+          "audioStart": 77.86,
+          "audioEnd": 84.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 87.25,
+          "sourceText": "酌一盅小烧 醉不过今朝 这愁借酒也难消",
+          "audioStart": 87.28,
+          "audioEnd": 97.24,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 97.82,
+          "sourceText": "想一世逍遥 敌不过烦恼 为红颜 折腰",
+          "audioStart": 99.22,
+          "audioEnd": 105.44,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 108.39,
+          "sourceText": "谁路过 半开窗棂听树上七日夏蝉",
+          "audioStart": 107.58,
+          "audioEnd": 111.88,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 113.57,
+          "sourceText": "最难过 知知不停了了不歇声凄寒",
+          "audioStart": 113.1,
+          "audioEnd": 115.42,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 118.85,
+          "sourceText": "月愈圆 鸣声愈切 徹一夜 韶华已远",
+          "audioStart": 118.46,
+          "audioEnd": 127.53333333333333,
+          "similarity": 0.7890410958904109,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 129.57,
+          "sourceText": "谁路过 半卷珠帘窥月下琼花一坛",
+          "audioStart": 129.12,
+          "audioEnd": 133.72,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 134.9,
+          "sourceText": "最难过 夜夜难眠日日挂念心不安",
+          "audioStart": 134.38,
+          "audioEnd": 139.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 140.24,
+          "sourceText": "月愈圆 瓣亦欲散 徹一夜 花期也远",
+          "audioStart": 139.56,
+          "audioEnd": 146.68,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 151.18,
+          "sourceText": "胭脂粉药 瞧啊瞧 浓淡妆正好",
+          "audioStart": 150.4,
+          "audioEnd": 155.78,
+          "similarity": 0.7643835616438357,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 156.21,
+          "sourceText": "锦囊香料 调啊调 弥漫烟稍薄",
+          "audioStart": 156.04666666666668,
+          "audioEnd": 161.08,
+          "similarity": 0.6782608695652175,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 161.65,
+          "sourceText": "这酒要斟下多少 醉一梦觅到 甩袖舞姿曼妙",
+          "audioStart": 161.72,
+          "audioEnd": 172.1,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 172.56,
+          "sourceText": "酌一盅小烧 醉不过今朝 这愁借酒也难消",
+          "audioStart": 173.86,
+          "audioEnd": 182.62,
+          "similarity": 0.7096774193548387,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 183.19,
+          "sourceText": "想一世逍遥 敌不过烦恼 为红颜 折腰",
+          "audioStart": 183.26,
+          "audioEnd": 190.8,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 193.55,
+          "sourceText": "谁路过 半开窗棂听树上七日夏蝉",
+          "audioStart": 192.7,
+          "audioEnd": 197.16,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 198.94,
+          "sourceText": "最难过 知知不停了了不歇声凄寒",
+          "audioStart": 198.29595526561042,
+          "audioEnd": 198.34595526561043,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 204.28,
+          "sourceText": "月愈圆 鸣声愈切 徹一夜 韶华已远",
+          "audioStart": 203.84,
+          "audioEnd": 210.82,
+          "similarity": 0.775,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 214.8,
+          "sourceText": "谁路过 半卷珠帘窥月下琼花一坛",
+          "audioStart": 214.46,
+          "audioEnd": 219.04,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 220.2,
+          "sourceText": "最难过 夜夜难眠日日挂念心不安",
+          "audioStart": 219.74,
+          "audioEnd": 224.9,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 225.58,
+          "sourceText": "月愈圆 瓣亦欲散 徹一夜 花期也远",
+          "audioStart": 224.9,
+          "audioEnd": 235.92,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 236.53,
+          "sourceText": "点油灯半盏 照亮林间 伴夏蝉鸣愁怨",
+          "audioStart": 236.52,
+          "audioEnd": 241.54,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 247.23,
+          "sourceText": "浇一壶白月 黑一夜眼圈 赏昙花一现",
+          "audioStart": 247.28,
+          "audioEnd": 255.64,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 257.76,
+          "sourceText": "谁路过 半开窗棂听树上七日夏蝉",
+          "audioStart": 257.08,
+          "audioEnd": 261.18,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 268.34,
+          "sourceText": "月愈圆 鸣声愈悦 徹一夜 无悔无怨",
+          "audioStart": 270.8,
+          "audioEnd": 276.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 278.87,
+          "sourceText": "谁路过 半卷珠帘窥月下琼花一坛",
+          "audioStart": 278.06,
+          "audioEnd": 283.06,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 284.29,
+          "sourceText": "只不过 夜夜难眠日日挂念惹花怜",
+          "audioStart": 283.78,
+          "audioEnd": 288.34,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 289.52,
+          "sourceText": "月愈圆 瓣亦欲散 徹一夜 与君(卿)共眠",
+          "audioStart": 291.68,
+          "audioEnd": 299.4,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 300.23,
+          "sourceText": "月愈圆 琴声已灭 徹一夜 无悔无怨",
+          "audioStart": 300.26,
+          "audioEnd": 308.58,
+          "similarity": 0.7352112676056338,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

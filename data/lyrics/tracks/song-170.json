@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-170",
       "rowKey": "月光食堂",
       "audioSha256": "ebb7b090d44940c6b3edadeba4cb66c4ba35fb11090631ee9d61aebdb9b1febd",
@@ -196,7 +196,7 @@
       "sourceSha256": "d18f2b7346172c737ac881ddcd2bec74b877617a2741d21389d73331f07071d0",
       "durationSeconds": 284.932222,
       "humanVerified": false,
-      "evidenceSha256": "0f6b740b0608c3e95916476dddd6c5a7aeab6fa0ad33ce4628ff015ef20a76c6",
+      "evidenceSha256": "d2ec3a8604256d17376a9e5ce8b9d01e6046bc04b83b00991c9b473747832ee0",
       "sections": [
         {
           "sourceIndices": [
@@ -204,10 +204,14 @@
             7,
             8,
             9,
+            10,
             11,
             12,
             13,
             14,
+            15,
+            16,
+            17,
             18,
             19,
             23,
@@ -254,6 +258,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 10,
+          "sourceTime": 111.65,
+          "sourceText": "お前の夜がやがて终わると",
+          "audioStart": 111.78,
+          "audioEnd": 117.12,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 11,
           "sourceTime": 117.78,
           "sourceText": "新しい朝を迎える",
@@ -287,6 +300,33 @@
           "audioStart": 160.32,
           "audioEnd": 168.28,
           "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 172.69,
+          "sourceText": "もう枯れたんだ 离してくれないか",
+          "audioStart": 171.7,
+          "audioEnd": 184.18,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 184.9,
+          "sourceText": "月もまだ白く清（さや）か光",
+          "audioStart": 184.18,
+          "audioEnd": 189.6,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 190.78,
+          "sourceText": "匙（さじ）に移る淡い影",
+          "audioStart": 191.04,
+          "audioEnd": 196.32,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {

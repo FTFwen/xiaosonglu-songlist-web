@@ -165,11 +165,11 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-120-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 267.61,
+    "audioDurationSeconds": 267.609,
     "sourceFirstLine": {
       "t": 21.906,
       "text": "大抵の事じゃ挫けない 僕は君と共にある"
@@ -185,6 +185,330 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-120",
+      "rowKey": "サリシノハラ",
+      "audioSha256": "6adb10e4217635fc53feff4b6309cfa8f4bcc6d124b89bca7d2285259cd84bde",
+      "sourceId": 26219263,
+      "sourceSha256": "54d52da163990ae05856cb618d8682ae6c9934615952dc006e23f3e7f2e67bc8",
+      "durationSeconds": 267.609206,
+      "humanVerified": false,
+      "evidenceSha256": "8f79f0746a347e14e93a2a0f61bbfc40a25aaedd1d17de5f325671aa74ab326d",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 21.906,
+          "sourceText": "大抵の事じゃ挫けない 僕は君と共にある",
+          "audioStart": 22.440000000000005,
+          "audioEnd": 30.44,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 36.198,
+          "sourceText": "戯言なんて無視しなよ",
+          "audioStart": 38.38,
+          "audioEnd": 40.48,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.95,
+          "sourceText": "人はヒヨリミなんだ しょうがない",
+          "audioStart": 41.66,
+          "audioEnd": 44.44,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 43.641,
+          "sourceText": "60兆の細胞×君の快感を",
+          "audioStart": 45.0396426380368,
+          "audioEnd": 45.0896426380368,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 52.99,
+          "sourceText": "見せてくれ",
+          "audioStart": 53.6,
+          "audioEnd": 55.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 55.72,
+          "sourceText": "新しいトビラの前で 独りで寂しくないかな",
+          "audioStart": 55.48,
+          "audioEnd": 61.6,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 61.14,
+          "sourceText": "いっそ 死にたいなんて 思ってるのかな",
+          "audioStart": 62.04,
+          "audioEnd": 68.78,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 68.33,
+          "sourceText": "それでも君が好きだよ どんなに汚れた未来でも",
+          "audioStart": 68.78,
+          "audioEnd": 77.48,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 75.857,
+          "sourceText": "隠したい過去があっても",
+          "audioStart": 77.48,
+          "audioEnd": 82.92,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 86.718,
+          "sourceText": "大抵の事じゃ砕けない 僕は君と共にある",
+          "audioStart": 88.7,
+          "audioEnd": 92.36,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 93.578,
+          "sourceText": "最前列で手をふるよ 都内一等星の笑顔に",
+          "audioStart": 96.94,
+          "audioEnd": 101.24,
+          "similarity": 0.5517241379310345,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 104.355,
+          "sourceText": "君は貪欲なんだ しょうがない",
+          "audioStart": 106.22,
+          "audioEnd": 108.62,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 107.252,
+          "sourceText": "60兆の細胞×君の危うさを  生(い)かしてくれ",
+          "audioStart": 110.02,
+          "audioEnd": 119.14,
+          "similarity": 0.5789473684210527,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 117.869,
+          "sourceText": "ネコミミつけてた君の フリルのエプロンドレス",
+          "audioStart": 120.16,
+          "audioEnd": 124.18,
+          "similarity": 0.5625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 125.988,
+          "sourceText": "嗚呼 恋のタメイキは 季節を越えて",
+          "audioStart": 127.62,
+          "audioEnd": 133.3,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 132.742,
+          "sourceText": "どれだけ君を脱がせて 画面にキスしてみても",
+          "audioStart": 133.57,
+          "audioEnd": 140.46,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 161.294,
+          "sourceText": "思った以上に 君の目は",
+          "audioStart": 161.5,
+          "audioEnd": 164.92,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 168.163,
+          "sourceText": "思った以上に その肩は",
+          "audioStart": 168.82,
+          "audioEnd": 170.88,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 171.465,
+          "sourceText": "裏も表も少女を極めてた",
+          "audioStart": 172.20237793724496,
+          "audioEnd": 172.25237793724497,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 175.27,
+          "sourceText": "やっと君に会えたのに",
+          "audioStart": 176.1,
+          "audioEnd": 179.22,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 178.538,
+          "sourceText": "剥がされるまで時が100倍速だ",
+          "audioStart": 179.2181233526621,
+          "audioEnd": 179.26812335266212,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 182.858,
+          "sourceText": "触りたい 触りたいよ もう一度",
+          "audioStart": 183.34,
+          "audioEnd": 189.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 189.52,
+          "sourceText": "君の軟（やわ）い 手の平に",
+          "audioStart": 189.70395478427002,
+          "audioEnd": 189.75395478427004,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 195.42,
+          "sourceText": "新しいトビラの前で 独りで寂しくないかな",
+          "audioStart": 195.34,
+          "audioEnd": 202.17000000000002,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 200.983,
+          "sourceText": "いっそ 死にたいなんて 思ってるのかな",
+          "audioStart": 204.82,
+          "audioEnd": 209.24,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 208.96,
+          "sourceText": "それでも君が好きだよ どんなに汚れた未来でも",
+          "audioStart": 209.24,
+          "audioEnd": 217.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 216.991,
+          "sourceText": "構わないから",
+          "audioStart": 217.6,
+          "audioEnd": 220.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 219.377,
+          "sourceText": "ねえ 僕はここだよ どんなに小さな存在でも",
+          "audioStart": 220.46,
+          "audioEnd": 228.58,
+          "similarity": 0.6451612903225806,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 227.212,
+          "sourceText": "君が犯した過ちに 刺し殺されてしまっても",
+          "audioStart": 228.58,
+          "audioEnd": 242.82000000000002,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 246.46,
+          "sourceText": "ここにいるからね",
+          "audioStart": 246.32000000000002,
+          "audioEnd": 248.48,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

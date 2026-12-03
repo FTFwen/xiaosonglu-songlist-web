@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-272",
       "rowKey": "春夏秋冬",
       "audioSha256": "60dc0a6b1ae70ef17c6e835db88ddeb69f7111786067c9bed8c1233c5de75b3c",
@@ -194,10 +194,20 @@
       "sourceSha256": "c19f3f2ffea3dee7b1784666991c43aba6ee8b48fcef2a7502e3cc756fb45aa4",
       "durationSeconds": 181.525333,
       "humanVerified": false,
-      "evidenceSha256": "776c59f220d7d8e71591aa62ec7682f8d718d2b5b9fbf6867c547056c6465e69",
+      "evidenceSha256": "c47c55bc44d9667386f86bfe7ec262c30b6a44109a222b2cc5150149ccff6073",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
             14,
             15,
             16,
@@ -208,6 +218,7 @@
             21,
             22,
             23,
+            24,
             25,
             26,
             27,
@@ -215,11 +226,102 @@
             29,
             30,
             31,
+            32,
             33
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 32.3,
+          "sourceText": "可曾记得碧云天",
+          "audioStart": 32.64,
+          "audioEnd": 34.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 33.9,
+          "sourceText": "春色如雾夏如电",
+          "audioStart": 34.86,
+          "audioEnd": 36.42,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 36.2,
+          "sourceText": "回想着那画面",
+          "audioStart": 37.54,
+          "audioEnd": 38.62,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 37.65,
+          "sourceText": "人生若只如初见",
+          "audioStart": 38.86,
+          "audioEnd": 40.279999999999994,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 39.6,
+          "sourceText": "可曾记得那一年",
+          "audioStart": 40.52,
+          "audioEnd": 42.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 41.35,
+          "sourceText": "不羡鸳鸯不羡仙",
+          "audioStart": 42.46,
+          "audioEnd": 44.5,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 43.7,
+          "sourceText": "当时还以为平常的一眼",
+          "audioStart": 44.5,
+          "audioEnd": 48.26,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.1,
+          "sourceText": "变成一幕幕流年",
+          "audioStart": 50.3,
+          "audioEnd": 52.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 51.3,
+          "sourceText": "用爱熬成今年",
+          "audioStart": 52.16,
+          "audioEnd": 53.88,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.25,
+          "sourceText": "永不变 四季在更迭",
+          "audioStart": 55.34,
+          "audioEnd": 57.4,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 14,
           "sourceTime": 56.6,
@@ -311,6 +413,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 93.26,
+          "sourceText": "一年又复一年",
+          "audioStart": 94.04,
+          "audioEnd": 96.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 120.88,
           "sourceText": "如果你想要春天 就去看桃花舞翩翩",
@@ -371,6 +482,15 @@
           "audioStart": 144.44,
           "audioEnd": 147.38,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 146.43,
+          "sourceText": "我无眠只是因爱未眠 你让我肤浅",
+          "audioStart": 147.38,
+          "audioEnd": 153,
+          "similarity": 0.6428571428571429,
           "kind": "observed"
         },
         {

@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-346",
       "rowKey": "哀温ノ詩",
       "audioSha256": "727b7e964c817635a2e9d32f0ddf4e845c15120f1a13da5fefce812e85900b59",
@@ -192,13 +192,17 @@
       "sourceSha256": "cac429272f45efc85d11e6ba27a0425b2de484d96ca82ecb907a6357e25ff479",
       "durationSeconds": 251.882667,
       "humanVerified": false,
-      "evidenceSha256": "87c3c4f09d5aa2cf60f380cc661a0692906b0be2ee986ccb5a7daafd7db50e65",
+      "evidenceSha256": "28eb71a5020a823b16d448905d7b1ce7f50eb2f0c5f69033413f795009aabbb4",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
             5,
             6,
+            7,
             8,
+            9,
             10,
             11,
             12,
@@ -206,17 +210,43 @@
             14,
             15,
             16,
+            17,
             18,
+            19,
             20,
             21,
             22,
             23,
             24,
-            26
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 14.76,
+          "sourceText": "堪えた涙　流したいなら",
+          "audioStart": 15.04,
+          "audioEnd": 20.3,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 20.95,
+          "sourceText": "溺れるくらい　流しきればいい",
+          "audioStart": 20.3,
+          "audioEnd": 27.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 5,
           "sourceTime": 27.74,
@@ -236,11 +266,29 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 7,
+          "sourceTime": 40.05,
+          "sourceText": "千歳越え　輝く愛を",
+          "audioStart": 43.4,
+          "audioEnd": 46.42,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 8,
           "sourceTime": 46.65,
           "sourceText": "千里越え　思い　こめるから",
           "audioStart": 49.44,
           "audioEnd": 55.8,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 56.18,
+          "sourceText": "佗びし度　奏で",
+          "audioStart": 56.7,
+          "audioEnd": 62.66,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -293,10 +341,10 @@
           "sourceIndex": 15,
           "sourceTime": 101.8,
           "sourceText": "空蝉に出逢えた奇跡",
-          "audioStart": 102.78129182879377,
-          "audioEnd": 102.83129182879377,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 104.04,
+          "audioEnd": 107.94,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -308,12 +356,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 17,
+          "sourceTime": 117.84,
+          "sourceText": "陽だまりの如き",
+          "audioStart": 118.36,
+          "audioEnd": 124.24,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 18,
           "sourceTime": 124.42,
           "sourceText": "夢をみせましょう",
           "audioStart": 124.24,
           "audioEnd": 129.52,
           "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 130.91,
+          "sourceText": "温もりを　与え",
+          "audioStart": 131.9,
+          "audioEnd": 136.79999999999998,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -368,6 +434,60 @@
           "audioStart": 192.2,
           "audioEnd": 197.64,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 199.06,
+          "sourceText": "温もりを　伝え",
+          "audioStart": 199.94,
+          "audioEnd": 205.34,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 205.37,
+          "sourceText": "誰より傍で　嗚呼",
+          "audioStart": 205.84,
+          "audioEnd": 210.23999999999998,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 212.08,
+          "sourceText": "陽だまりの如き",
+          "audioStart": 212.9,
+          "audioEnd": 218.2,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 218.41,
+          "sourceText": "夢をみせましょう",
+          "audioStart": 218.7,
+          "audioEnd": 222.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 224.99,
+          "sourceText": "温もりを　与え",
+          "audioStart": 225.9,
+          "audioEnd": 231.24,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 231.36,
+          "sourceText": "其の　こころへと　唄ってゆこう",
+          "audioStart": 231.63,
+          "audioEnd": 239.9,
+          "similarity": 0.6956521739130435,
           "kind": "observed"
         }
       ],

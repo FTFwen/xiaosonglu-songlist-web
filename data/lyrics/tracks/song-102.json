@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-102",
       "rowKey": "你究竟有几个好妹妹",
       "audioSha256": "9f976cf4ef5be916473c2d9dec00435e1aaadb619c0989cbf788686c8bfb1d54",
@@ -195,10 +195,14 @@
       "sourceSha256": "c9211a390b2ca36320e22256aec4989b55c9e679c7f18139d982782711058b22",
       "durationSeconds": 343.678549,
       "humanVerified": false,
-      "evidenceSha256": "cd8006738e1f314efd865fe8747ecef0e439aaa8f68459f0d4c1e931990230df",
+      "evidenceSha256": "6dfba975f72d30b695898186f2e1d06abafdd917aaad6de70a9da4f3735abb76",
       "sections": [
         {
           "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
             9,
             10,
             11,
@@ -213,9 +217,61 @@
             20,
             21
           ]
+        },
+        {
+          "sourceIndices": [
+            25,
+            26,
+            27,
+            28,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 32.87,
+          "sourceText": "最后都成为你的妹妹",
+          "audioStart": 62.46,
+          "audioEnd": 68.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 39.36,
+          "sourceText": "她的心碎 我的心碎",
+          "audioStart": 68.92,
+          "audioEnd": 75.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 45.85,
+          "sourceText": "是否都是你呀你收集的伤悲",
+          "audioStart": 75.26,
+          "audioEnd": 81.74,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 52.3,
+          "sourceText": "是否每一位快乐过的红颜",
+          "audioStart": 81.74,
+          "audioEnd": 88.26,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 58.86,
@@ -310,9 +366,9 @@
           "sourceIndex": 19,
           "sourceTime": 122.79,
           "sourceText": "Ah我的哥哥 你心里头爱的是谁",
-          "audioStart": 153.46,
+          "audioStart": 154.42,
           "audioEnd": 159.56,
-          "similarity": 0.6923076923076923,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -330,6 +386,114 @@
           "sourceText": "我也只是妹妹",
           "audioStart": 163.04,
           "audioEnd": 168.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 194.09,
+          "sourceText": "Ah 为何每个妹妹都嫁给眼泪",
+          "audioStart": 224.94,
+          "audioEnd": 230.19,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 201.41,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 230.82,
+          "audioEnd": 237.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 207.87,
+          "sourceText": "为何每个妹妹都那么憔悴",
+          "audioStart": 237.22,
+          "audioEnd": 243.19,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 214.35,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 243.62,
+          "audioEnd": 249.58999999999997,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 250.02,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 279.19,
+          "audioEnd": 285.31,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 255.69,
+          "sourceText": "Ah 为何每个妹妹都嫁给眼泪",
+          "audioStart": 286.25,
+          "audioEnd": 292.45,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 262.99,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 292.45,
+          "audioEnd": 298.75,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 269.49,
+          "sourceText": "为何每个妹妹都那么憔悴",
+          "audioStart": 298.75,
+          "audioEnd": 304.53,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 275.96,
+          "sourceText": "你究竟有几个好妹妹",
+          "audioStart": 304.53,
+          "audioEnd": 311.29,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 281.61,
+          "sourceText": "Ah 我的哥哥 你心里头爱的是谁",
+          "audioStart": 312.27,
+          "audioEnd": 317.53,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 288.93,
+          "sourceText": "猜不透 摸不着 唉",
+          "audioStart": 318.41,
+          "audioEnd": 321.91,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 293,
+          "sourceText": "我也只是妹妹",
+          "audioStart": 322.55,
+          "audioEnd": 326.53,
           "similarity": 1,
           "kind": "observed"
         }

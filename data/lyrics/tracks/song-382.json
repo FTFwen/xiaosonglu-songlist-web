@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-382",
       "rowKey": "一片柳叶响山坳",
       "audioSha256": "bce41ceac0bfab417e0e6323a2daaa325b18e067e8f80cbe6be844090d060490",
@@ -193,10 +193,11 @@
       "sourceSha256": "8d8c10f183b546772674ec76525a9ad1a41137268f649b23679368f45faff2d7",
       "durationSeconds": 325.312333,
       "humanVerified": false,
-      "evidenceSha256": "5aa8fb561b4e109895d6271f01a5977c246536d839a71745c056e6ddc069c7aa",
+      "evidenceSha256": "9ad1bba238a017a9bd4c366ae4cda8564ed53cc014f97b14a5e4242ec33a767e",
       "sections": [
         {
           "sourceIndices": [
+            3,
             4,
             5,
             6,
@@ -204,20 +205,40 @@
             8,
             9,
             10,
-            11
-          ]
-        },
-        {
-          "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
             27,
             28,
+            29,
+            30,
             31,
+            32,
+            33,
             34,
+            35,
+            36,
+            37,
+            38,
             39,
             40,
             41,
             42,
             43,
+            44,
             45,
             46,
             47,
@@ -227,65 +248,74 @@
       ],
       "lines": [
         {
+          "sourceIndex": 3,
+          "sourceTime": 28.23,
+          "sourceText": "娇俏女儿家是青衣黛发",
+          "audioStart": 112.03999999999999,
+          "audioEnd": 114.8,
+          "similarity": 0.7961538461538461,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 4,
           "sourceTime": 31.16,
           "sourceText": "一枝柳叶戴耳上随风摇晃",
-          "audioStart": 31.52,
-          "audioEnd": 35.48,
-          "similarity": 0.8181818181818182,
+          "audioStart": 114.8,
+          "audioEnd": 118.84,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
           "sourceIndex": 5,
           "sourceTime": 35.12,
           "sourceText": "山中小儿问阿公和阿嬷",
-          "audioStart": 35.48,
-          "audioEnd": 38.28,
-          "similarity": 1,
+          "audioStart": 118.84,
+          "audioEnd": 120.86,
+          "similarity": 0.8235294117647058,
           "kind": "observed"
         },
         {
           "sourceIndex": 6,
           "sourceTime": 37.98,
           "sourceText": "那个粉面少女 她生在谁人家",
-          "audioStart": 38.7,
-          "audioEnd": 42.3,
-          "similarity": 0.782608695652174,
+          "audioStart": 122.02,
+          "audioEnd": 125.54,
+          "similarity": 0.8695652173913043,
           "kind": "observed"
         },
         {
           "sourceIndex": 7,
           "sourceTime": 41.85,
           "sourceText": "那是白鹭溪谷千百年的供养",
-          "audioStart": 42.60089820359282,
-          "audioEnd": 42.65089820359282,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 125.54,
+          "audioEnd": 128.68,
+          "similarity": 0.8328358208955224,
+          "kind": "observed"
         },
         {
           "sourceIndex": 8,
           "sourceTime": 44.85,
           "sourceText": "垂老的柳树生长出来的新芽",
-          "audioStart": 45.6248502994012,
-          "audioEnd": 45.6748502994012,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 129.54,
+          "audioEnd": 131.74,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
         },
         {
           "sourceIndex": 9,
           "sourceTime": 48,
           "sourceText": "一天天长大 一天天地长大",
-          "audioStart": 48.8,
-          "audioEnd": 51.6,
-          "similarity": 0.9090909090909091,
+          "audioStart": 131.74,
+          "audioEnd": 134.9,
+          "similarity": 0.7253731343283583,
           "kind": "observed"
         },
         {
           "sourceIndex": 10,
           "sourceTime": 50.95,
           "sourceText": "长成如此不施粉黛姣好的模样",
-          "audioStart": 51.6,
-          "audioEnd": 55.22,
+          "audioStart": 134.9,
+          "audioEnd": 138.5,
           "similarity": 0.6923076923076923,
           "kind": "observed"
         },
@@ -293,9 +323,144 @@
           "sourceIndex": 11,
           "sourceTime": 54.68,
           "sourceText": "只要她刮风下雨时唱一曲晴天好",
-          "audioStart": 55.22,
-          "audioEnd": 58.64,
+          "audioStart": 138.72,
+          "audioEnd": 142.32,
           "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 58.64,
+          "sourceText": "羞得乌云都奔逃",
+          "audioStart": 142.57999999999998,
+          "audioEnd": 145.32,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 61.25,
+          "sourceText": "只要她眼泪婆娑着哼一曲甘露谣",
+          "audioStart": 145.55,
+          "audioEnd": 149.16,
+          "similarity": 0.6818181818181818,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 65.47,
+          "sourceText": "潺潺的泉水就来到",
+          "audioStart": 149.86,
+          "audioEnd": 151.96,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 68.39,
+          "sourceText": "只要是她在树下舞蹈 她在山中嬉闹",
+          "audioStart": 152.27,
+          "audioEnd": 155.26,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 72.21,
+          "sourceText": "鸟儿都会结伴来瞧",
+          "audioStart": 155.94,
+          "audioEnd": 157.76,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 74.22,
+          "sourceText": "来瞧她摘下发梢叶儿 来吹响山坳",
+          "audioStart": 158.14,
+          "audioEnd": 162.36,
+          "similarity": 0.56,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 108.42,
+          "sourceText": "黄头小儿年岁还未长大",
+          "audioStart": 192.82,
+          "audioEnd": 194.86,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 111.19,
+          "sourceText": "口若玄天大河飘在云朵上",
+          "audioStart": 194.86,
+          "audioEnd": 198.62,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 115.17,
+          "sourceText": "他说在溪上追赶着鱼虾",
+          "audioStart": 198.62,
+          "audioEnd": 201.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 117.98,
+          "sourceText": "跌落水中呼喊 惊飞岸边乌鸦",
+          "audioStart": 201.74,
+          "audioEnd": 205.40666666666667,
+          "similarity": 0.7999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 121.95,
+          "sourceText": "那时青衣少女踏着涟漪浪花",
+          "audioStart": 205.68,
+          "audioEnd": 208.78,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 124.99,
+          "sourceText": "带他离开水中 他就一遍一遍想",
+          "audioStart": 208.78,
+          "audioEnd": 211.1,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 127.85,
+          "sourceText": "如果娶到了她 如果娶她回家",
+          "audioStart": 211.72,
+          "audioEnd": 214.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 130.92,
+          "sourceText": "就来帮她挑水洗碗修瓦翻泥巴",
+          "audioStart": 214.84,
+          "audioEnd": 218.58,
+          "similarity": 0.8347826086956522,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 134.77,
+          "sourceText": "哄笑的老翁大嫂笑他个歪瓜裂枣",
+          "audioStart": 218.89000000000001,
+          "audioEnd": 222.3,
+          "similarity": 0.6960000000000001,
           "kind": "observed"
         },
         {
@@ -317,6 +482,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 145.28,
+          "sourceText": "掌心焐热的珍宝",
+          "audioStart": 230.3,
+          "audioEnd": 232.04,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 148.33,
+          "sourceText": "只要善良和虔诚祈祷 耕耘万物丰饶",
+          "audioStart": 232.04,
+          "audioEnd": 235.77,
+          "similarity": 0.7902439024390243,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 31,
           "sourceTime": 152.17,
           "sourceText": "她会守在水边微笑",
@@ -326,12 +509,66 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 32,
+          "sourceTime": 154.53,
+          "sourceText": "摘下发梢上的柳叶儿 来吹响山坳",
+          "audioStart": 238.24,
+          "audioEnd": 243.42,
+          "similarity": 0.7540540540540541,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 160.99,
+          "sourceText": "溪水漾 溪水漾 溪上白雾袅袅",
+          "audioStart": 244.84,
+          "audioEnd": 248.32,
+          "similarity": 0.8597014925373134,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 34,
           "sourceTime": 164.5,
           "sourceText": "柳叶摇 柳叶摇 柳叶儿垂树梢",
           "audioStart": 248.32,
           "audioEnd": 251.6,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 167.9,
+          "sourceText": "船儿飘 船儿带着她披上露水晒月亮",
+          "audioStart": 251.6,
+          "audioEnd": 257.48,
+          "similarity": 0.7483146067415731,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 173.64,
+          "sourceText": "人们结队来到 手捧灯盏",
+          "audioStart": 257.76,
+          "audioEnd": 261.88666666666666,
+          "similarity": 0.7758620689655172,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 177.74,
+          "sourceText": "照亮水中星光",
+          "audioStart": 262.54,
+          "audioEnd": 264.1,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 180.56,
+          "sourceText": "千百个日月 陪她",
+          "audioStart": 264.265,
+          "audioEnd": 267.26,
+          "similarity": 0.7578947368421053,
           "kind": "observed"
         },
         {
@@ -348,7 +585,7 @@
           "sourceTime": 197.7,
           "sourceText": "只要她刮风下雨时唱一曲晴天好",
           "audioStart": 282.58,
-          "audioEnd": 285.26,
+          "audioEnd": 284.46,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -365,10 +602,10 @@
           "sourceIndex": 42,
           "sourceTime": 204.6,
           "sourceText": "只要她眼泪婆娑着哼一曲甘露谣",
-          "audioStart": 288.7086350148368,
-          "audioEnd": 288.7586350148368,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 288.18,
+          "audioEnd": 291.78,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
         },
         {
           "sourceIndex": 43,
@@ -377,6 +614,15 @@
           "audioStart": 292.66,
           "audioEnd": 294.98,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 211.47,
+          "sourceText": "只要善良和虔诚祈祷 耕耘万物丰饶",
+          "audioStart": 294.98,
+          "audioEnd": 298.8,
+          "similarity": 0.7744186046511629,
           "kind": "observed"
         },
         {
@@ -392,19 +638,19 @@
           "sourceIndex": 46,
           "sourceTime": 217.43,
           "sourceText": "在山中轻拂面庞微笑",
-          "audioStart": 301.12,
-          "audioEnd": 304.78,
-          "similarity": 0.7777777777777778,
-          "kind": "observed"
+          "audioStart": 301.6520265780731,
+          "audioEnd": 301.7020265780731,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 47,
           "sourceTime": 221.17,
           "sourceText": "在春风吹过的花丛中微笑",
-          "audioStart": 305.07750354609925,
-          "audioEnd": 305.12750354609926,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 304.69,
+          "audioEnd": 308.32,
+          "similarity": 0.7457142857142858,
+          "kind": "observed"
         },
         {
           "sourceIndex": 48,

@@ -217,7 +217,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-209",
       "rowKey": "Lemon",
       "audioSha256": "46e1bb97a662217ae28e1b90d7f265295acad26e92bc96e4ef028a69766aa85c",
@@ -225,10 +225,19 @@
       "sourceSha256": "f31f7d501d6b6f7d3c755020ddb3a23b3b80ffe94df1efb04a4fc3c9c98bcc1a",
       "durationSeconds": 249.080204,
       "humanVerified": false,
-      "evidenceSha256": "b2154d1091d6cb5ec6090a2099796338a40cac929775b1778365ffb72a733de5",
+      "evidenceSha256": "8a5f63b2e48a18d1d68a5d1a3a79fa7df4f3f750e0e590769ff0c36670bfb757",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
             13,
             14,
             15,
@@ -259,11 +268,93 @@
             40,
             41,
             43,
-            44
+            44,
+            45
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 0.851,
+          "sourceText": "夢ならばどれほどよかったでしょう",
+          "audioStart": 1.1200000000000006,
+          "audioEnd": 6.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 6.65,
+          "sourceText": "未だにあなたのことを夢にみる",
+          "audioStart": 6.82,
+          "audioEnd": 12.229999999999999,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 12.34,
+          "sourceText": "忘れた物を取りに帰るように",
+          "audioStart": 12.62,
+          "audioEnd": 18.04,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 17.66,
+          "sourceText": "古びた思い出の埃を払う",
+          "audioStart": 18.04,
+          "audioEnd": 21.14,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 25.82,
+          "sourceText": "戻らない幸せがあることを",
+          "audioStart": 25.860000000000003,
+          "audioEnd": 31.490000000000002,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 31.58,
+          "sourceText": "最後にあなたが教えてくれた",
+          "audioStart": 32.02,
+          "audioEnd": 37.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 36.98,
+          "sourceText": "言えずに隠してた昏い過去も",
+          "audioStart": 37.4150774840474,
+          "audioEnd": 37.4650774840474,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 42.55,
+          "sourceText": "あなたがいなきゃ永遠に昏いまま",
+          "audioStart": 42.98,
+          "audioEnd": 48.17,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 48.23,
+          "sourceText": "きっともうこれ以上 傷つくことなど",
+          "audioStart": 48.75635714285714,
+          "audioEnd": 48.80635714285714,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 13,
           "sourceTime": 53.75,
@@ -430,10 +521,10 @@
           "sourceIndex": 31,
           "sourceTime": 141.47,
           "sourceText": "わたしのことなどどうか 忘れてください",
-          "audioStart": 141.87866551126518,
-          "audioEnd": 141.9286655112652,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 142.51,
+          "audioEnd": 147.69,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 32,
@@ -539,8 +630,17 @@
           "sourceTime": 232.84,
           "sourceText": "切り分けた果実の片方の様に",
           "audioStart": 233.01,
-          "audioEnd": 236.17,
-          "similarity": 0.7619047619047619,
+          "audioEnd": 237.67,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 238.59,
+          "sourceText": "今でもあなたはわたしの光",
+          "audioStart": 239.11,
+          "audioEnd": 243.71,
+          "similarity": 0.8181818181818182,
           "kind": "observed"
         }
       ],

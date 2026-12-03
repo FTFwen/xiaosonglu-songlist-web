@@ -223,7 +223,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-302",
       "rowKey": "流年如歌",
       "audioSha256": "7383d302f7db4321047a5a5cdafe61049f48e7557b463814f5e680a8a4718989",
@@ -231,11 +231,26 @@
       "sourceSha256": "d07814526a980528e8d8c64e623fd2c80ad58d94430985f0acb1c333c80409d8",
       "durationSeconds": 287.317333,
       "humanVerified": false,
-      "evidenceSha256": "7ed3c073d1dfc17ada554bf6bf14c76bbabe9dd3f07ca8e037858dd602be169d",
+      "evidenceSha256": "5f9f71a5038e62f0a27bb9421cdfb28edcd01ed6f6281110c8808344734b96fc",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
             15,
+            17,
+            18,
             19,
             20,
             21,
@@ -249,6 +264,10 @@
             29,
             30,
             31,
+            32,
+            33,
+            34,
+            35,
             36,
             37,
             38,
@@ -263,12 +282,147 @@
       ],
       "lines": [
         {
+          "sourceIndex": 2,
+          "sourceTime": 34.804,
+          "sourceText": "我从这首歌出发",
+          "audioStart": 34.839999999999996,
+          "audioEnd": 37.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 37.304,
+          "sourceText": "踩着节奏的魔法",
+          "audioStart": 38.38,
+          "audioEnd": 40.66,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 40.054,
+          "sourceText": "找寻那天错过的回答",
+          "audioStart": 40.66,
+          "audioEnd": 45.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 45.556,
+          "sourceText": "音符在风里飘荡",
+          "audioStart": 45.72,
+          "audioEnd": 48.6,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 48.054,
+          "sourceText": "旋律随河水流淌",
+          "audioStart": 49.1,
+          "audioEnd": 51.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 50.803,
+          "sourceText": "沿途绮丽景色令人向往",
+          "audioStart": 51.34,
+          "audioEnd": 55.78,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 55.304,
+          "sourceText": "你是冰雪消融唤醒万物第一缕花香",
+          "audioStart": 55.78,
+          "audioEnd": 61.28,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 60.804,
+          "sourceText": "闯进我的心扉揭开暖春神秘的面纱",
+          "audioStart": 61.56,
+          "audioEnd": 66.64,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 66.052,
+          "sourceText": "你是清风拂过荷塘掀起回忆化作漫天星光",
+          "audioStart": 66.64,
+          "audioEnd": 72.64,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 72.053,
+          "sourceText": "璀璨了盛夏如梦一场",
+          "audioStart": 72.64,
+          "audioEnd": 78.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 77.802,
+          "sourceText": "湖面上 小船儿晃晃岁月长",
+          "audioStart": 78.06,
+          "audioEnd": 84.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 84.302,
+          "sourceText": "摇碎了时光摇不到你的身旁",
+          "audioStart": 85.38,
+          "audioEnd": 90.98,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 90.551,
+          "sourceText": "那是我日思夜想的爱呀",
+          "audioStart": 90.98,
+          "audioEnd": 96.1,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 15,
           "sourceTime": 95.303,
           "sourceText": "黑夜中 点燃前路的守望",
           "audioStart": 96.1,
           "audioEnd": 104.66,
           "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 104.05,
+          "sourceText": "或犹红豆心里悄悄萌芽",
+          "audioStart": 104.85333333333332,
+          "audioEnd": 107.26,
+          "similarity": 0.7258064516129032,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 106.8,
+          "sourceText": "兴许是有意偏要去误会雪月风花",
+          "audioStart": 107.26,
+          "audioEnd": 112.52,
+          "similarity": 0.825,
           "kind": "observed"
         },
         {
@@ -386,6 +540,42 @@
           "audioStart": 157.36,
           "audioEnd": 163.34,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 162.547,
+          "sourceText": "点缀了深冬满目琳琅",
+          "audioStart": 163.52,
+          "audioEnd": 168.46,
+          "similarity": 0.7615384615384616,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 168.297,
+          "sourceText": "推开窗 灯花儿晃晃人影长",
+          "audioStart": 168.46,
+          "audioEnd": 173.66,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 175.046,
+          "sourceText": "摇落了希望摇不到你的心上",
+          "audioStart": 175.72,
+          "audioEnd": 181.28,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 181.295,
+          "sourceText": "那是我耿耿于怀的念想",
+          "audioStart": 181.68,
+          "audioEnd": 186.72,
+          "similarity": 1,
           "kind": "observed"
         },
         {

@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-212",
       "rowKey": "啄木鳥",
       "audioSha256": "3a605e305a2d6e7dd57e189ae9059c0f24d6f011a433fcc546509af04e160ff5",
@@ -193,10 +193,15 @@
       "sourceSha256": "a61bc0984510bd68d7ac6b1d8f4f4f208a056378c0ec756df9bb93d91d2bb54f",
       "durationSeconds": 165.999229,
       "humanVerified": false,
-      "evidenceSha256": "2a46d77d454ad5e5381ddb63f66dba10b777b3a79702657a669c101db0484acd",
+      "evidenceSha256": "c407dec0e1a3a7149e7c73c4cc380f76f73edf350d1bbd52f8a4936c29b0dd83",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            8,
+            13,
+            15,
+            16,
             17,
             18,
             19,
@@ -213,6 +218,51 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 16.003,
+          "sourceText": "広い砂漠　私の",
+          "audioStart": 4.4,
+          "audioEnd": 8.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 22.966,
+          "sourceText": "鉛筆を持つがらんどう",
+          "audioStart": 11.88,
+          "audioEnd": 14.26,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 59.265,
+          "sourceText": "数を歌えばいいのか",
+          "audioStart": 51.74,
+          "audioEnd": 53.74,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 81.86,
+          "sourceText": "とうとうと鳴く寂しいバラッド",
+          "audioStart": 71.72,
+          "audioEnd": 74.17999999999999,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 86.057,
+          "sourceText": "机を突く筆の音",
+          "audioStart": 75.26393520977165,
+          "audioEnd": 75.31393520977164,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 17,
           "sourceTime": 89.392,

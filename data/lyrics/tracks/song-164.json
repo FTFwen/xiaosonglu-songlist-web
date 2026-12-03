@@ -166,7 +166,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-164",
       "rowKey": "生死一舞的爱语",
       "audioSha256": "c655bdf1311553504db05243fcc06c827e3bc8ae8dfe679a6941b2728fc83ce3",
@@ -174,23 +174,34 @@
       "sourceSha256": "ba208ba5eef743b5589641496c61124302a36630863f7cc6d0390334d13de37c",
       "durationSeconds": 218.368333,
       "humanVerified": false,
-      "evidenceSha256": "7519b44de265c095a76d3bd6290d709012a9e585e40df62fd6212f9dcec24811",
+      "evidenceSha256": "44b2554d1090eac41b65781f111b2a58ae9c9fb7c2946bd90e71ed211e2656bd",
       "sections": [
         {
           "sourceIndices": [
             4,
             5,
             6,
+            7,
             8,
             9,
             10,
             11,
             12,
             13,
+            14,
+            15,
+            16,
+            17,
+            18,
             19,
             20,
             21,
-            22
+            22,
+            27,
+            28,
+            29,
+            30,
+            34
           ]
         }
       ],
@@ -220,6 +231,15 @@
           "audioStart": 42.68,
           "audioEnd": 46.96,
           "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 50.2,
+          "sourceText": "哭哭啼啼惹你怜惜",
+          "audioStart": 49.78,
+          "audioEnd": 54.88,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -253,10 +273,10 @@
           "sourceIndex": 11,
           "sourceTime": 75.53,
           "sourceText": "时光挟着崇拜回溯",
-          "audioStart": 72.89077294685991,
-          "audioEnd": 72.94077294685991,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 72.28,
+          "audioEnd": 75.76,
+          "similarity": 0.76,
+          "kind": "observed"
         },
         {
           "sourceIndex": 12,
@@ -273,6 +293,51 @@
           "sourceText": "还管它什么对错",
           "audioStart": 80.84,
           "audioEnd": 87.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 92.66,
+          "sourceText": "我在星野里穿梭",
+          "audioStart": 88.74,
+          "audioEnd": 93,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 96.71,
+          "sourceText": "被黑夜侵袭沉默",
+          "audioStart": 93.46,
+          "audioEnd": 97.74,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 100.99,
+          "sourceText": "你所爱的 假装是我",
+          "audioStart": 97.74,
+          "audioEnd": 103.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 109.45,
+          "sourceText": "被你的眼神捕获",
+          "audioStart": 105.46,
+          "audioEnd": 109.96000000000001,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 113.67,
+          "sourceText": "妄想着被你吞没",
+          "audioStart": 110.48,
+          "audioEnd": 114.72,
           "similarity": 1,
           "kind": "observed"
         },
@@ -310,6 +375,51 @@
           "audioStart": 131.98,
           "audioEnd": 140.34,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 151.83,
+          "sourceText": "你是囚我于生的枷锁",
+          "audioStart": 150.14,
+          "audioEnd": 155.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 177.32,
+          "sourceText": "我是龙舌兰的花朵",
+          "audioStart": 173.34,
+          "audioEnd": 177.95999999999998,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 181.74,
+          "sourceText": "只为你生死一舞",
+          "audioStart": 178.5,
+          "audioEnd": 180.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 186.07,
+          "sourceText": "乞求着你的爱抚",
+          "audioStart": 183.4,
+          "audioEnd": 189.34,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 205.43,
+          "sourceText": "不惧坠落",
+          "audioStart": 202.24,
+          "audioEnd": 207.18,
+          "similarity": 0.75,
           "kind": "observed"
         }
       ],

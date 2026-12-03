@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-39",
       "rowKey": "一半一半",
       "audioSha256": "4e609f6720058b2588893a9fcdd95ce95a411e058a7fec3209b41ad7496e7987",
@@ -200,10 +200,17 @@
       "sourceSha256": "9112ec93046a01cda1d0aea60cdc9397c7d154a297d00ecda66e42b83f3198a6",
       "durationSeconds": 272.509909,
       "humanVerified": false,
-      "evidenceSha256": "c5d077dd8e57d259a8e6a46022602df5fafa8e9ca64177b4b59864dfa59e0199",
+      "evidenceSha256": "0e8dd9ff177f02072fde06acde1d0d58ad1425076a6aacd6b8905f7916df94d4",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
             9,
             10,
             11,
@@ -239,11 +246,85 @@
             41,
             42,
             43,
-            44
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 34.5,
+          "sourceText": "时间的微风吹过 缓缓拂过了耳畔",
+          "audioStart": 36.26,
+          "audioEnd": 40.62,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 40.04,
+          "sourceText": "你的容颜一直悄悄改变",
+          "audioStart": 40.62,
+          "audioEnd": 43.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 42.93,
+          "sourceText": "离去太久才发觉",
+          "audioStart": 43.7,
+          "audioEnd": 46.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 45.5,
+          "sourceText": "回忆里面多少片段",
+          "audioStart": 46.18,
+          "audioEnd": 48.48,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 47.74,
+          "sourceText": "还能一一浮现在脑海",
+          "audioStart": 48.94,
+          "audioEnd": 51.54,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 50.64,
+          "sourceText": "想要再重来 回到年少的姿态",
+          "audioStart": 51.54,
+          "audioEnd": 54.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 53.73,
+          "sourceText": "你的白发也不再",
+          "audioStart": 54.7,
+          "audioEnd": 57.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 56.26,
@@ -566,6 +647,105 @@
           "audioStart": 183.98,
           "audioEnd": 188.58,
           "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 199.76,
+          "sourceText": "年轻的牵绊 老去的无奈",
+          "audioStart": 199.76,
+          "audioEnd": 203.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 202.42,
+          "sourceText": "生命重复着因果循环",
+          "audioStart": 203.24,
+          "audioEnd": 205.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 205.11,
+          "sourceText": "还有谁的身影能永远如此伟岸",
+          "audioStart": 205.88,
+          "audioEnd": 208.94,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 210.78,
+          "sourceText": "你的生命给了我一半",
+          "audioStart": 211.38,
+          "audioEnd": 214.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 213.29,
+          "sourceText": "你的爱也给了我一半",
+          "audioStart": 214.28,
+          "audioEnd": 217.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 216.02,
+          "sourceText": "夏天不懂冬日的严寒",
+          "audioStart": 217.08,
+          "audioEnd": 218.96,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 218.85,
+          "sourceText": "未曾想过人生的辛酸",
+          "audioStart": 219.84,
+          "audioEnd": 222.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 221.65,
+          "sourceText": "往昔有过多少的遗憾",
+          "audioStart": 222.54,
+          "audioEnd": 225.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 224.35,
+          "sourceText": "最后全都微笑着释然",
+          "audioStart": 225.28,
+          "audioEnd": 228.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 227.21,
+          "sourceText": "谢谢你让我成为最幸福的小孩",
+          "audioStart": 228.08,
+          "audioEnd": 233.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 232.61,
+          "sourceText": "感谢你的爱",
+          "audioStart": 233.38,
+          "audioEnd": 237.84,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

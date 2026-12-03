@@ -171,7 +171,7 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-89-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -191,6 +191,680 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-89",
+      "rowKey": "流霰",
+      "audioSha256": "a8a43744d4670af054f2333dc843bde38a110f18eb96052427682ae7d389ae4c",
+      "sourceId": 1925101032,
+      "sourceSha256": "e2700c6f870666415ec2eb4e1e3306a541050e959790b8641249f7bf79ab4b2a",
+      "durationSeconds": 235.009161,
+      "humanVerified": false,
+      "evidenceSha256": "7496a35a31fa12318318ff26108cb26571e51a55624e6e30ce25601c673a9caa",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 31.79,
+          "sourceText": "空气中回荡着寒暄",
+          "audioStart": 30,
+          "audioEnd": 32.7,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 35.245,
+          "sourceText": "茫然早已消失不见",
+          "audioStart": 33.3,
+          "audioEnd": 37.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 39.518,
+          "sourceText": "在云中联翩",
+          "audioStart": 37.52,
+          "audioEnd": 38.56,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 42.513,
+          "sourceText": "曾凝结的心愿都遗忘",
+          "audioStart": 40.54,
+          "audioEnd": 44.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 46.128,
+          "sourceText": "在光下化为过往",
+          "audioStart": 44.16,
+          "audioEnd": 47.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 49.384,
+          "sourceText": "拂过云层悄悄寻找着 降落的地方",
+          "audioStart": 47.38,
+          "audioEnd": 52.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 54.765,
+          "sourceText": "说不出的思念",
+          "audioStart": 53.58,
+          "audioEnd": 54.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 56.485,
+          "sourceText": "像风中的流霰",
+          "audioStart": 55.06,
+          "audioEnd": 55.8,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 58.151,
+          "sourceText": "一触碰就消失不见",
+          "audioStart": 56.98,
+          "audioEnd": 59.5,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 61.637,
+          "sourceText": "曾熟稔的语言",
+          "audioStart": 59.96,
+          "audioEnd": 61.42,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 63.325,
+          "sourceText": "在不知不觉间",
+          "audioStart": 61.42,
+          "audioEnd": 63.14,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 65.057,
+          "sourceText": "失落在过眼云烟",
+          "audioStart": 63.14,
+          "audioEnd": 66.56,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 68.45,
+          "sourceText": "长大后的双肩",
+          "audioStart": 66.56,
+          "audioEnd": 68.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 70.168,
+          "sourceText": "离天空有多远",
+          "audioStart": 68.24,
+          "audioEnd": 69.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 71.88,
+          "sourceText": "留不住一片冰霰",
+          "audioStart": 69.98,
+          "audioEnd": 72.5,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 75.312,
+          "sourceText": "将干涸的流霰",
+          "audioStart": 73.44,
+          "audioEnd": 75.08,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 77.066,
+          "sourceText": "淌在我的眼边",
+          "audioStart": 75.4,
+          "audioEnd": 76.82,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 78.736,
+          "sourceText": "再无法到达终点",
+          "audioStart": 76.82,
+          "audioEnd": 80.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 96.951,
+          "sourceText": "窗外云忧郁着阴天",
+          "audioStart": 94.63999999999999,
+          "audioEnd": 98.42,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 100.382,
+          "sourceText": "再无法自在地流连",
+          "audioStart": 98.42,
+          "audioEnd": 100.52,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 103.82,
+          "sourceText": "忽然间拥抱成一片",
+          "audioStart": 101.86,
+          "audioEnd": 105.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 108.097,
+          "sourceText": "在梦境中翩跹",
+          "audioStart": 105.94,
+          "audioEnd": 107.36,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 110.687,
+          "sourceText": "恍惚间又到天边",
+          "audioStart": 108.74,
+          "audioEnd": 112.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 114.071,
+          "sourceText": "空气中回荡着寒暄",
+          "audioStart": 112.06,
+          "audioEnd": 114.96,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 117.534,
+          "sourceText": "茫然早已消失不见",
+          "audioStart": 115.58,
+          "audioEnd": 119.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 121.805,
+          "sourceText": "在云中联翩",
+          "audioStart": 119.48,
+          "audioEnd": 120.8,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 124.827,
+          "sourceText": "曾凝结的心愿都遗忘",
+          "audioStart": 122.8,
+          "audioEnd": 126.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 128.434,
+          "sourceText": "在光下化为过往",
+          "audioStart": 126.56,
+          "audioEnd": 129.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 131.688,
+          "sourceText": "拂过云层悄悄寻找着 降落的地方",
+          "audioStart": 130.14,
+          "audioEnd": 134.98,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 137.024,
+          "sourceText": "说不出的思念",
+          "audioStart": 134.98,
+          "audioEnd": 136.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 138.743,
+          "sourceText": "像风中的流霰",
+          "audioStart": 136.84,
+          "audioEnd": 138.08,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 140.413,
+          "sourceText": "一触碰就消失不见",
+          "audioStart": 138.58,
+          "audioEnd": 141.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 143.873,
+          "sourceText": "曾熟稔的语言",
+          "audioStart": 142.26,
+          "audioEnd": 143.74,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 145.602,
+          "sourceText": "在不知不觉间",
+          "audioStart": 143.74,
+          "audioEnd": 145.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 147.365,
+          "sourceText": "失落在过眼云烟",
+          "audioStart": 145.42,
+          "audioEnd": 148.66,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 150.723,
+          "sourceText": "长大后的双肩",
+          "audioStart": 148.66,
+          "audioEnd": 150.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 152.49,
+          "sourceText": "离天空有多远",
+          "audioStart": 150.84,
+          "audioEnd": 152.28,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 154.158,
+          "sourceText": "留不住一片冰霰",
+          "audioStart": 152.28,
+          "audioEnd": 154.76,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 157.617,
+          "sourceText": "将干涸的流霰",
+          "audioStart": 155.7,
+          "audioEnd": 157.42,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 159.346,
+          "sourceText": "淌在我的眼边",
+          "audioStart": 157.66,
+          "audioEnd": 158.36,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 161.023,
+          "sourceText": "再无法到达终点",
+          "audioStart": 159.14,
+          "audioEnd": 162.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 164.448,
+          "sourceText": "说不出的思念",
+          "audioStart": 162.66,
+          "audioEnd": 164.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 166.149,
+          "sourceText": "像风中的流霰",
+          "audioStart": 164.5,
+          "audioEnd": 165.5,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 167.885,
+          "sourceText": "一触碰就消失不见",
+          "audioStart": 166,
+          "audioEnd": 169.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 171.297,
+          "sourceText": "曾熟稔的语言",
+          "audioStart": 170.2,
+          "audioEnd": 171.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 173.006,
+          "sourceText": "在不知不觉间",
+          "audioStart": 171.48,
+          "audioEnd": 172.86,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 174.675,
+          "sourceText": "失落在过眼云烟",
+          "audioStart": 172.86,
+          "audioEnd": 176.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 178.151,
+          "sourceText": "长大后的双肩",
+          "audioStart": 176.08,
+          "audioEnd": 177.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 179.896,
+          "sourceText": "离天空有多远",
+          "audioStart": 178.26,
+          "audioEnd": 179.7,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 181.632,
+          "sourceText": "留不住一片冰霰",
+          "audioStart": 179.7,
+          "audioEnd": 182.24,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 185.028,
+          "sourceText": "将干涸的流霰",
+          "audioStart": 183.16,
+          "audioEnd": 184.84,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 186.777,
+          "sourceText": "淌在我的眼边",
+          "audioStart": 185.06,
+          "audioEnd": 185.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 188.482,
+          "sourceText": "再无法到达终点",
+          "audioStart": 186.56,
+          "audioEnd": 190,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 191.917,
+          "sourceText": "说不出的思念",
+          "audioStart": 190,
+          "audioEnd": 191.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 193.635,
+          "sourceText": "像风中的流霰",
+          "audioStart": 191.9,
+          "audioEnd": 192.92,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 195.341,
+          "sourceText": "一触碰就消失不见",
+          "audioStart": 194.14,
+          "audioEnd": 196.78,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 198.7,
+          "sourceText": "曾熟稔的语言",
+          "audioStart": 196.78,
+          "audioEnd": 198.58,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 200.461,
+          "sourceText": "在不知不觉间",
+          "audioStart": 198.92,
+          "audioEnd": 200.3,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 202.129,
+          "sourceText": "失落在过眼云烟",
+          "audioStart": 200.3,
+          "audioEnd": 203.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 205.568,
+          "sourceText": "长大后的双肩",
+          "audioStart": 203.56,
+          "audioEnd": 205.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 207.301,
+          "sourceText": "离天空有多远",
+          "audioStart": 205.64,
+          "audioEnd": 207.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 209.009,
+          "sourceText": "留不住一片冰霰",
+          "audioStart": 207.06,
+          "audioEnd": 209.64,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 212.385,
+          "sourceText": "将干涸的流霰",
+          "audioStart": 210.52,
+          "audioEnd": 212.22,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 71,
+          "sourceTime": 214.178,
+          "sourceText": "淌在我的眼边",
+          "audioStart": 212.5,
+          "audioEnd": 213.94,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 72,
+          "sourceTime": 215.867,
+          "sourceText": "再无法到达终点",
+          "audioStart": 213.94,
+          "audioEnd": 218.2,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -154,7 +154,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-275",
       "rowKey": "渊（Deep Down）",
       "audioSha256": "13fdd8139890f44e9bf9e31420968624de0d39daf44e9dad74bb9019b33b220e",
@@ -162,19 +162,31 @@
       "sourceSha256": "686432b85430307e49e8a19ddac11cd1052ba2caac5a7f161661f9a4d99ab499",
       "durationSeconds": 226.602333,
       "humanVerified": false,
-      "evidenceSha256": "87103fad35510630265b1672e5521a420294931ea49dbcb7bab343ea81a3c297",
+      "evidenceSha256": "9e4fc29432a7aa295bd9b1f8fdcd84e4585775804c781c9cd49bbfdf0d0cc756",
       "sections": [
         {
           "sourceIndices": [
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
             32,
+            33,
+            34,
             35,
             36,
+            37,
             38,
             39,
             40,
             41,
             42,
             43,
+            44,
+            45,
             46,
             47,
             48,
@@ -190,11 +202,92 @@
       ],
       "lines": [
         {
+          "sourceIndex": 25,
+          "sourceTime": 51.87,
+          "sourceText": "U 直到渐渐忘记",
+          "audioStart": 53.52,
+          "audioEnd": 56.6,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 56.66,
+          "sourceText": "U 时间残存的气味",
+          "audioStart": 58.26,
+          "audioEnd": 60.72,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 63.11,
+          "sourceText": "风继续吹 会不会",
+          "audioStart": 63.08,
+          "audioEnd": 68.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 68.53,
+          "sourceText": "再一次将我包围",
+          "audioStart": 68.66,
+          "audioEnd": 71.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 71.9,
+          "sourceText": "U 选择接受谜底",
+          "audioStart": 72.96,
+          "audioEnd": 76.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 76.64,
+          "sourceText": "U 即便它支离破碎",
+          "audioStart": 77.80666666666667,
+          "audioEnd": 83.14,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 83.03,
+          "sourceText": "拥有结局 也许还会",
+          "audioStart": 83.14,
+          "audioEnd": 88.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 88.76,
           "sourceText": "还我一点安慰",
           "audioStart": 88.52,
           "audioEnd": 92.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 102.69,
+          "sourceText": "抓不住的",
+          "audioStart": 102.52,
+          "audioEnd": 103.66,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 104.14,
+          "sourceText": "断线风筝",
+          "audioStart": 105.04,
+          "audioEnd": 108.46,
           "similarity": 1,
           "kind": "observed"
         },
@@ -214,6 +307,15 @@
           "audioStart": 112.90666666666667,
           "audioEnd": 116.46,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 116.65,
+          "sourceText": "U 时间残存的气味",
+          "audioStart": 117.42,
+          "audioEnd": 121.12,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         },
         {
@@ -247,10 +349,10 @@
           "sourceIndex": 41,
           "sourceTime": 136.65,
           "sourceText": "U 即便它支离破碎",
-          "audioStart": 137.21131894484412,
-          "audioEnd": 137.26131894484413,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 139.16,
+          "audioEnd": 143.08,
+          "similarity": 0.7200000000000001,
+          "kind": "observed"
         },
         {
           "sourceIndex": 42,
@@ -268,6 +370,24 @@
           "audioStart": 149.14,
           "audioEnd": 153.02,
           "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 153.15,
+          "sourceText": "拂落的灰",
+          "audioStart": 153.45886075949366,
+          "audioEnd": 153.50886075949367,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 158.04,
+          "sourceText": "孤单卑微",
+          "audioStart": 158.06,
+          "audioEnd": 162.92,
+          "similarity": 1,
           "kind": "observed"
         },
         {

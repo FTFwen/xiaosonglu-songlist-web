@@ -222,7 +222,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-55",
       "rowKey": "アヤノの幸福理論",
       "audioSha256": "6c14d68d2d0868aef46608072d13ab8f7e24db14dd02b9b6b5dc9629659bafc7",
@@ -230,7 +230,7 @@
       "sourceSha256": "d4b7fa9de458ed6d1b19e0f525e43eebffcd15a23415691c0223f55521cff4eb",
       "durationSeconds": 332.974807,
       "humanVerified": false,
-      "evidenceSha256": "19b43398cc76e9c0e227131510c9072a1f77de44cfcca90002065ead8715db30",
+      "evidenceSha256": "7cefa851c7a331523a204311d57950582c588f4c96037de7603eb4629c18f801",
       "sections": [
         {
           "sourceIndices": [
@@ -238,18 +238,31 @@
             3,
             4,
             5,
+            7,
+            8,
+            9,
             10,
             11,
             12,
             13,
-            14
-          ]
-        },
-        {
-          "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
             25,
             26,
             27,
+            28,
+            29,
+            30,
+            31,
             32,
             33,
             34,
@@ -310,6 +323,33 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 7,
+          "sourceTime": 42.57,
+          "sourceText": "赤煉瓦の壁 小さな家の中で",
+          "audioStart": 43.12,
+          "audioEnd": 47.68,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 48.1,
+          "sourceText": "ひそひそ話そう 秘密の作戦みたいに",
+          "audioStart": 47.68,
+          "audioEnd": 53.36,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 53.65,
+          "sourceText": "連れて来られた 三人の真っ赤な目には",
+          "audioStart": 53.36,
+          "audioEnd": 58.62,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 10,
           "sourceTime": 59.2,
           "sourceText": "大人に隠していた 過去がある",
@@ -355,6 +395,96 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 15,
+          "sourceTime": 85.86,
+          "sourceText": "面白い事 悩んでは",
+          "audioStart": 85.54,
+          "audioEnd": 91,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 91.4,
+          "sourceText": "今日もお姉ちゃんぶって",
+          "audioStart": 91,
+          "audioEnd": 97.44,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 98,
+          "sourceText": "ほら、見ていて",
+          "audioStart": 97.44,
+          "audioEnd": 99.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 100.44,
+          "sourceText": "赤いマフラー巻き付けた",
+          "audioStart": 100.22,
+          "audioEnd": 102.3,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 104.64,
+          "sourceText": "秘密組織みたい",
+          "audioStart": 104.83945525291828,
+          "audioEnd": 104.88945525291828,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 108.15,
+          "sourceText": "茜色、染めて、始めよう",
+          "audioStart": 108.7,
+          "audioEnd": 113.28,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 113.58,
+          "sourceText": "小さなヒーローのフリだけど",
+          "audioStart": 113.28,
+          "audioEnd": 119.48,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 119.94,
+          "sourceText": "少しでも、また笑えたらって",
+          "audioStart": 119.48,
+          "audioEnd": 124.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 125.2,
+          "sourceText": "今日も家族でいよう",
+          "audioStart": 124.78,
+          "audioEnd": 127.36,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 130.29,
+          "sourceText": "幸せを願おう、先にある未来が",
+          "audioStart": 129.8,
+          "audioEnd": 137.38,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 137.76,
           "sourceText": "どれだけ 悲しくても",
@@ -379,6 +509,42 @@
           "audioStart": 146.82,
           "audioEnd": 153.24,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 162.45,
+          "sourceText": "春風巡り 大人になった世界は",
+          "audioStart": 163.7,
+          "audioEnd": 167.32,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 168.04,
+          "sourceText": "理不尽に曲がる 誰かの陰謀みたいに",
+          "audioStart": 167.76,
+          "audioEnd": 173.34,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 173.65,
+          "sourceText": "膨らんで消えた 愛する人の涙は",
+          "audioStart": 173.34,
+          "audioEnd": 178.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 179.24,
+          "sourceText": "誰も気付けなくて、黒くなる",
+          "audioStart": 178.88,
+          "audioEnd": 182.8,
+          "similarity": 0.88,
           "kind": "observed"
         },
         {
@@ -421,10 +587,10 @@
           "sourceIndex": 36,
           "sourceTime": 205.72,
           "sourceText": "茜色、お願い。これ以上",
-          "audioStart": 205.67590192644482,
-          "audioEnd": 205.72590192644483,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 207.62,
+          "audioEnd": 210.9,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,

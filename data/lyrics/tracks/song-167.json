@@ -170,7 +170,7 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-167-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -190,6 +190,324 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-167",
+      "rowKey": "Say a Good Bye",
+      "audioSha256": "5baf5b5c638b0bba3b69d5793cd215ff04eb26af583897b6751ab35a5b8be84f",
+      "sourceId": 501715986,
+      "sourceSha256": "f8a7108f2c739e2efe448e60292e3075b47f68f635dd6a4acf2fb21e8d4bbcfb",
+      "durationSeconds": 295.985329,
+      "humanVerified": false,
+      "evidenceSha256": "b6889912f7ac4ef318dceac67563503598210660044ea45b7337e76825474cee",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "sourceIndices": [
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 32.31,
+          "sourceText": "迫降海鸥的集市街 吧台窄窄的寿司店",
+          "audioStart": 32.28,
+          "audioEnd": 37.32,
+          "similarity": 0.8891566265060241,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.63,
+          "sourceText": "酱油碟翻滚几个圈 玩笑话里泛着清甜",
+          "audioStart": 37.32,
+          "audioEnd": 42,
+          "similarity": 0.7957894736842106,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43,
+          "sourceText": "红叶满腔沸腾热血 骇得树荫抖落地面",
+          "audioStart": 42.86,
+          "audioEnd": 47,
+          "similarity": 0.7685393258426967,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.28,
+          "sourceText": "杂耍艺人的魔术伞 开出深秋的艳阳天",
+          "audioStart": 49.1,
+          "audioEnd": 53.24,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 53.64,
+          "sourceText": "夕阳中列车正离站 驮着晚霞走得很远",
+          "audioStart": 53.24,
+          "audioEnd": 58,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 58.97,
+          "sourceText": "街头巷尾灯光蹒跚 映得影子跌撞打转",
+          "audioStart": 58.78,
+          "audioEnd": 63,
+          "similarity": 0.8536082474226804,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 64.32,
+          "sourceText": "香气直冒的便当店 暖洋播放着中孝介",
+          "audioStart": 64.16,
+          "audioEnd": 67.66,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 69.64,
+          "sourceText": "单车溜过傍晚公园 惹得落花纷纷纠缠",
+          "audioStart": 69.56,
+          "audioEnd": 74.32,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 75.41,
+          "sourceText": "我也曾 跨越过远山 寻蜷于虹彩之中的溪泉",
+          "audioStart": 75.86,
+          "audioEnd": 79.78,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 80.62,
+          "sourceText": "也试图 把柔光打散 调月色绘满眼瞳看世界",
+          "audioStart": 80.76,
+          "audioEnd": 85.68,
+          "similarity": 0.792,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 85.85,
+          "sourceText": "竟要感谢 你令我 沉浸于这异国迷路的喜悦",
+          "audioStart": 85.91060721062618,
+          "audioEnd": 85.96060721062618,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 91.16,
+          "sourceText": "随处看见 也不吝胶卷 收纳于一匣方寸天地间",
+          "audioStart": 91.14,
+          "audioEnd": 96.52,
+          "similarity": 0.7906542056074767,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 96.62,
+          "sourceText": "Saya- saya- say a good bye-",
+          "audioStart": 98.02,
+          "audioEnd": 101.68,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 140.29,
+          "sourceText": "窸窸窣窣落下雨点 霓虹灯遮了一层帘",
+          "audioStart": 141.22,
+          "audioEnd": 144,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 145.62,
+          "sourceText": "远处高楼看不真切 反而记忆得更真切",
+          "audioStart": 145.3,
+          "audioEnd": 150.3,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 150.94,
+          "sourceText": "银杏展成烫金地毯 枫叶流苏优雅垂边",
+          "audioStart": 150.88,
+          "audioEnd": 155.3,
+          "similarity": 0.8217391304347827,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 156.28,
+          "sourceText": "添了胡桃的温拿铁 凭热气就引人垂涎",
+          "audioStart": 156.18,
+          "audioEnd": 161.54,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 161.64,
+          "sourceText": "弹起吉他的小少年 每个音符都挺腼腆",
+          "audioStart": 161.54,
+          "audioEnd": 164.74,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 166.97,
+          "sourceText": "夜城开始热闹非凡 藏着无穷尽的新鲜",
+          "audioStart": 168.2,
+          "audioEnd": 171.3,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 172.29,
+          "sourceText": "走走停停几度时年 我是渺小过客一员",
+          "audioStart": 172.12,
+          "audioEnd": 174.32,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 177.62,
+          "sourceText": "再穿过这道斑马线 星群仍于城市贪欢",
+          "audioStart": 177.54,
+          "audioEnd": 180.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 183.41,
+          "sourceText": "我也曾 跨越过远山 寻蜷于虹彩之中的溪泉",
+          "audioStart": 183.86,
+          "audioEnd": 187.8,
+          "similarity": 0.6470588235294118,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 188.63,
+          "sourceText": "也试图 把柔光打散 调月色绘满眼瞳看世界",
+          "audioStart": 189.08,
+          "audioEnd": 193.74,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 193.83,
+          "sourceText": "竟要感谢 你令我 沉浸于这异国迷路的喜悦",
+          "audioStart": 193.74,
+          "audioEnd": 198.92000000000002,
+          "similarity": 0.6967741935483871,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 199.13,
+          "sourceText": "随处看见 也不吝胶卷 收纳于一匣方寸天地间",
+          "audioStart": 199.26,
+          "audioEnd": 204.64,
+          "similarity": 0.8256880733944955,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 273.78,
+          "sourceText": "希望能够 再次相遇时 我成为想要成为的存在",
+          "audioStart": 233.16,
+          "audioEnd": 237.98,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 279.13,
+          "sourceText": "再次感谢 一时间 我不知是否亏欠这份善待",
+          "audioStart": 238.3926097105509,
+          "audioEnd": 238.4426097105509,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 284.49,
+          "sourceText": "光阴瀚海 正纷至沓来 车厢边如此瑰丽的意外",
+          "audioStart": 243.63500000000002,
+          "audioEnd": 248.8,
+          "similarity": 0.6514285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 289.98,
+          "sourceText": "Saya-saya-say a good bye-",
+          "audioStart": 250.2,
+          "audioEnd": 253.84,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

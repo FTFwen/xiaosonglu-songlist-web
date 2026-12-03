@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-366",
       "rowKey": "宝贝",
       "audioSha256": "4b44bccf3f103d9c40a254fa74b0d0014c017930ed4dee01ebbd67b0c348c2b3",
@@ -192,7 +192,7 @@
       "sourceSha256": "c568b908e3d6a845f0d9804dee3d97ea417eae86504c9f058c46a0b5fe0506d4",
       "durationSeconds": 147.967333,
       "humanVerified": false,
-      "evidenceSha256": "a7119a5f5b4c7b15bcac77a5e4e9ff8eb9b97fadcdee3f6634c3fdb4e53d7253",
+      "evidenceSha256": "a7773f4814a4955aef4bd5f2f7d6a4205ec4dabd8d9f190c3775ee5fb69f3df1",
       "sections": [
         {
           "sourceIndices": [
@@ -203,6 +203,7 @@
             9,
             10,
             12,
+            13,
             14,
             15,
             16,
@@ -217,6 +218,7 @@
             25,
             26,
             27,
+            28,
             29,
             30,
             31,
@@ -287,6 +289,15 @@
           "audioStart": 43.5,
           "audioEnd": 47.48,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43.847,
+          "sourceText": "让你知道你最美",
+          "audioStart": 48.39,
+          "audioEnd": 51.26,
+          "similarity": 0.7200000000000001,
           "kind": "observed"
         },
         {
@@ -413,6 +424,15 @@
           "audioStart": 99.98,
           "audioEnd": 102.6,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 102.107,
+          "sourceText": "啦啦啦啦啦啦啦 耶哦耶耶耶耶哦",
+          "audioStart": 105.9,
+          "audioEnd": 110.1,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {

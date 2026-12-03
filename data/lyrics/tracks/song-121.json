@@ -174,7 +174,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-121",
       "rowKey": "只对你有感觉",
       "audioSha256": "ad685be4e6092a9314dd8d42874b9656dff6434e5a017a1c5e1f3fdbd00b7e8d",
@@ -182,10 +182,11 @@
       "sourceSha256": "ee170a15c310cc1df8e53887e029dc07f2ab0a66ae09288a46b3a33ad8572fe2",
       "durationSeconds": 288.640333,
       "humanVerified": false,
-      "evidenceSha256": "d624672fb815ede42360834f69411b48dc944f2bf3494122c62d78744d618d6a",
+      "evidenceSha256": "1bfa305d24565c220ac1eb69e2be877637c5f77a2a80f8328c5cc54cbd628755",
       "sections": [
         {
           "sourceIndices": [
+            0,
             1,
             2,
             3,
@@ -198,26 +199,47 @@
             10,
             11,
             13,
+            15,
             16,
             17,
             18,
             19,
             20,
+            21,
             22,
             23,
             24,
-            25
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
           ]
         }
       ],
       "lines": [
         {
+          "sourceIndex": 0,
+          "sourceTime": 2.225,
+          "sourceText": "无解的眼神 心像海底针",
+          "audioStart": 75.56,
+          "audioEnd": 80.28,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 1,
           "sourceTime": 6.023,
           "sourceText": "光是猜测 我食欲不振",
           "audioStart": 80.88,
-          "audioEnd": 84.82,
-          "similarity": 0.7058823529411765,
+          "audioEnd": 82.97999999999999,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         },
         {
@@ -242,10 +264,10 @@
           "sourceIndex": 4,
           "sourceTime": 21.535,
           "sourceText": "不够谨慎 花挑错颜色",
-          "audioStart": 99.19111745008061,
-          "audioEnd": 99.24111745008061,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 98.92,
+          "audioEnd": 103.56,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 5,
@@ -320,6 +342,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 15,
+          "sourceTime": 100.126,
+          "sourceText": "有时天真 有时很邪恶",
+          "audioStart": 171.4,
+          "audioEnd": 176,
+          "similarity": 0.8250000000000001,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 16,
           "sourceTime": 103.984,
           "sourceText": "对你耍狠 就是舍不得",
@@ -365,6 +396,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 129.226,
+          "sourceText": "眼泪 再苦 再咸 有你安慰 又是晴天",
+          "audioStart": 206.46,
+          "audioEnd": 211.14,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 22,
           "sourceTime": 132.973,
           "sourceText": "靠的 再近 再贴 少了拥抱 就算太远",
@@ -395,9 +435,99 @@
           "sourceIndex": 25,
           "sourceTime": 144.199,
           "sourceText": "马路 再宽 再远 只要你牵 就很安全",
-          "audioStart": 224.72,
+          "audioStart": 226.44,
           "audioEnd": 229.14,
-          "similarity": 0.7142857142857143,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 148.063,
+          "sourceText": "我会 又乖 又黏　温柔体贴 绝不敷衍",
+          "audioStart": 230.98,
+          "audioEnd": 234.04,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 152.14,
+          "sourceText": "我只对你有感觉",
+          "audioStart": 234.04,
+          "audioEnd": 237.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 156.663,
+          "sourceText": "微笑 再美 再甜 不是你的 都不特别",
+          "audioStart": 240.3,
+          "audioEnd": 242.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 159.437,
+          "sourceText": "眼泪 再苦 再咸 有你安慰 又是晴天",
+          "audioStart": 242.64,
+          "audioEnd": 247.36,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 163.217,
+          "sourceText": "靠的 再近 再贴 少了拥抱 就算太远",
+          "audioStart": 247.36,
+          "audioEnd": 252.14,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 167.392,
+          "sourceText": "全世界只对你有感觉",
+          "audioStart": 252.46,
+          "audioEnd": 255.6,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 170.617,
+          "sourceText": "玩得 再疯 再野 你瞪一眼 我就收敛",
+          "audioStart": 256.42,
+          "audioEnd": 260.92,
+          "similarity": 0.7342105263157895,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 174.136,
+          "sourceText": "马路 再宽 再远 只要你牵 就很安全",
+          "audioStart": 260.92,
+          "audioEnd": 265.36,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 178.521,
+          "sourceText": "我会 又乖 又黏 温柔体贴 绝不敷衍",
+          "audioStart": 265.36,
+          "audioEnd": 270.16,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 182.224,
+          "sourceText": "我只对你有感觉",
+          "audioStart": 270.16,
+          "audioEnd": 273.18,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

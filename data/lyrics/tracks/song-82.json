@@ -174,7 +174,7 @@
     "timedLineCount": 40
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-82-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -186,7 +186,7 @@
     "anchorCandidate": {
       "audioSeconds": 7.78,
       "endSeconds": 9.08,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "【音",
       "meanProbability": 0.022,
       "tokenPrefixOnly": false
@@ -194,6 +194,190 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-82",
+      "rowKey": "Starlight Prologue",
+      "audioSha256": "1d40e5e1723c3ef638311fdcc2364d6948f2f19f39cdb50c450de5f7e1bbea7b",
+      "sourceId": 1888667282,
+      "sourceSha256": "0888beaeeb8efb4a3a19410e84d962e63bb5ca472bf2c7c4b4000ce601f18bb9",
+      "durationSeconds": 237.981043,
+      "humanVerified": false,
+      "evidenceSha256": "d65477c1238a1d94a3a889539bc228fb158e6e3bdbfc77a9b6b65621cba004b2",
+      "sections": [
+        {
+          "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            38,
+            39,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 48.651,
+          "sourceText": "どこまでも走る",
+          "audioStart": 45.84,
+          "audioEnd": 50.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 53.88,
+          "sourceText": "Looking for light",
+          "audioStart": 51,
+          "audioEnd": 52.010000000000005,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 55.093,
+          "sourceText": "いま動き始めた僕らの物語",
+          "audioStart": 53.32,
+          "audioEnd": 57.84,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 60.939,
+          "sourceText": "小堇＆可可：どんな奇跡だって起こすのさ",
+          "audioStart": 58.577028728846905,
+          "audioEnd": 58.6270287288469,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 65.257,
+          "sourceText": "キラキラ大空に舞い散る夢 かき集めて",
+          "audioStart": 62.46,
+          "audioEnd": 70.48,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 73.299,
+          "sourceText": "ひとつひとつ 叶えてゆこう",
+          "audioStart": 70.48,
+          "audioEnd": 76.94,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 122.771,
+          "sourceText": "もっと強くなる",
+          "audioStart": 121.16,
+          "audioEnd": 123.6,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 126.586,
+          "sourceText": "Going the way",
+          "audioStart": 123.6,
+          "audioEnd": 124.9,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 127.821,
+          "sourceText": "明日は何色に染まってゆくのだろう",
+          "audioStart": 124.93645892351275,
+          "audioEnd": 124.98645892351274,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 133.646,
+          "sourceText": "果てしない希望があふれだす",
+          "audioStart": 131.24,
+          "audioEnd": 135.2,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 138.157,
+          "sourceText": "キラキラ輝くセカイはきっと まだ知らない",
+          "audioStart": 135.2,
+          "audioEnd": 143.2,
+          "similarity": 0.7567567567567568,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 146.012,
+          "sourceText": "はずむ鼓動  教えてくれる",
+          "audioStart": 144.02,
+          "audioEnd": 149.64,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 190.496,
+          "sourceText": "いま動き始めた僕らの物語",
+          "audioStart": 188.58,
+          "audioEnd": 192.62,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 196.237,
+          "sourceText": "どんな奇跡だって起こすのさ",
+          "audioStart": 193.2,
+          "audioEnd": 197.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 208.614,
+          "sourceText": "ひとつひとつ 叶えてゆこう",
+          "audioStart": 205.74,
+          "audioEnd": 211.32,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 214.487,
+          "sourceText": "君と煌めきを 描くよ ずっと",
+          "audioStart": 211.32,
+          "audioEnd": 219.26,
+          "similarity": 0.88,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

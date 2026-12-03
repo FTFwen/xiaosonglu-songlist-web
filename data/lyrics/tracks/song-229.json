@@ -165,7 +165,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-229",
       "rowKey": "为谁而为",
       "audioSha256": "998f8ec0f914a1a432f3726a7b056ea602bb9ce3d575b304871dac45fada6f57",
@@ -173,10 +173,52 @@
       "sourceSha256": "ac4612dd385a97f9b5cbc0e1546418ae760ed8ce2debfd6f157fc1b316cd071b",
       "durationSeconds": 211.395215,
       "humanVerified": false,
-      "evidenceSha256": "70cd46b6c41c88c76807a394f548a61eea37a176d47fa495dd3b4bac7a4e828b",
+      "evidenceSha256": "88b74655e6607bd54796e4bcaa4c031f71c14ec59740484c7bc16028e851beca",
       "sections": [
         {
           "sourceIndices": [
+            5,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
             50,
             51,
             52,
@@ -188,6 +230,384 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 17.8,
+          "sourceText": "倚在满是杂物的窗台",
+          "audioStart": 20.02,
+          "audioEnd": 23.1,
+          "similarity": 0.68,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 27.18,
+          "sourceText": "终于安稳了下来",
+          "audioStart": 29.36,
+          "audioEnd": 32.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 29.03,
+          "sourceText": "即使不满被排除在外安排",
+          "audioStart": 32.06,
+          "audioEnd": 35.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 32.18,
+          "sourceText": "因雨天而失去的笑容",
+          "audioStart": 35.7,
+          "audioEnd": 37.44,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 34.18,
+          "sourceText": "因一丛花在枝头",
+          "audioStart": 37.76,
+          "audioEnd": 39.16,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 36.1,
+          "sourceText": "倔强的摇摆而又重新绽开",
+          "audioStart": 39.16,
+          "audioEnd": 42.26,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 39.15,
+          "sourceText": "为回忆所流下的泪水",
+          "audioStart": 42.26,
+          "audioEnd": 44.48,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 41.43,
+          "sourceText": "为它销声匿迹在",
+          "audioStart": 44.48,
+          "audioEnd": 46.3,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 43.25,
+          "sourceText": "茫茫人海而复又掀起波澜",
+          "audioStart": 46.3,
+          "audioEnd": 49.6,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 46.55,
+          "sourceText": "为谁而为",
+          "audioStart": 50,
+          "audioEnd": 51.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 48.88,
+          "sourceText": "我只是为了自己而为",
+          "audioStart": 51.92,
+          "audioEnd": 55.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 52.55,
+          "sourceText": "并非多么高尚的想法",
+          "audioStart": 55.68,
+          "audioEnd": 59.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 56.15,
+          "sourceText": "却如释重负",
+          "audioStart": 59.12,
+          "audioEnd": 61.34,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 58.93,
+          "sourceText": "失落闪烁你的眼中",
+          "audioStart": 62.48,
+          "audioEnd": 65.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 62.55,
+          "sourceText": "将无关之人刺痛",
+          "audioStart": 65.46,
+          "audioEnd": 69.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 66.05,
+          "sourceText": "某个诞生 并不值得 去反复勾勒 描红",
+          "audioStart": 69.02,
+          "audioEnd": 75.48,
+          "similarity": 0.7586206896551724,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 73.14,
+          "sourceText": "冷漠排练了百遍",
+          "audioStart": 76.22,
+          "audioEnd": 79.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 76.75,
+          "sourceText": "在帷幕之下罢演",
+          "audioStart": 79.7,
+          "audioEnd": 82.1,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 81.26,
+          "sourceText": "唯一观众发出欢呼声",
+          "audioStart": 84.22,
+          "audioEnd": 87.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 84.69,
+          "sourceText": "惊飞伶仃蝴蝶",
+          "audioStart": 87.7,
+          "audioEnd": 90.5,
+          "similarity": 0.8228571428571428,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 103.22,
+          "sourceText": "好不容易早早地醒来",
+          "audioStart": 105.92000000000002,
+          "audioEnd": 108.5,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 105.51,
+          "sourceText": "迎面扑上了晨风",
+          "audioStart": 108.5,
+          "audioEnd": 110.26,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 107.12,
+          "sourceText": "冲淡整个房间被霸占的无奈",
+          "audioStart": 110.56,
+          "audioEnd": 113.36,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 110.34,
+          "sourceText": "看似平淡无奇的日子",
+          "audioStart": 113.36,
+          "audioEnd": 115.56,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 112.62,
+          "sourceText": "藏着拙劣的惊喜",
+          "audioStart": 115.56,
+          "audioEnd": 117.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 114.4,
+          "sourceText": "和早已被看穿的瞒天过海",
+          "audioStart": 117.78,
+          "audioEnd": 120.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 117.63,
+          "sourceText": "多了一个影子的黄昏",
+          "audioStart": 120.52,
+          "audioEnd": 122.66,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 119.71,
+          "sourceText": "多了一桌饭菜",
+          "audioStart": 122.66,
+          "audioEnd": 124.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 121.44,
+          "sourceText": "多了一副精心挑选的碗筷",
+          "audioStart": 124.4,
+          "audioEnd": 127.1,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 124.54,
+          "sourceText": "少了一丝寒冷的春天",
+          "audioStart": 127.54,
+          "audioEnd": 129.82,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 126.75,
+          "sourceText": "少了空旷的回音",
+          "audioStart": 129.82,
+          "audioEnd": 131.32,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 128.57,
+          "sourceText": "少了我静谧中下潜的空白",
+          "audioStart": 131.6,
+          "audioEnd": 134.86,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 131.96,
+          "sourceText": "为你而为",
+          "audioStart": 134.86,
+          "audioEnd": 137.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 134.1,
+          "sourceText": "试着为了这世界而为",
+          "audioStart": 137.86,
+          "audioEnd": 141.02,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 138,
+          "sourceText": "幸福如立足处的冰层",
+          "audioStart": 141.02,
+          "audioEnd": 144.72,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 141.69,
+          "sourceText": "我不知所措",
+          "audioStart": 144.72,
+          "audioEnd": 147.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 144.3,
+          "sourceText": "烛光在你的眼中",
+          "audioStart": 147.34,
+          "audioEnd": 150.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 147.79,
+          "sourceText": "将注视之人包容",
+          "audioStart": 150.84,
+          "audioEnd": 154.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 151.36,
+          "sourceText": "曾见过的 漫天明灯 在其中缓缓流动",
+          "audioStart": 154.4,
+          "audioEnd": 161.5,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 158.57,
+          "sourceText": "愿望默念了百遍",
+          "audioStart": 161.5,
+          "audioEnd": 165.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 162.12,
+          "sourceText": "如果有神明听见",
+          "audioStart": 165.08,
+          "audioEnd": 169.5,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 166.58,
+          "sourceText": "为现在而为的每一天",
+          "audioStart": 170.12,
+          "audioEnd": 173,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 50,
           "sourceTime": 170.14,
@@ -219,10 +639,10 @@
           "sourceIndex": 53,
           "sourceTime": 192.6,
           "sourceText": "被找回后那孩子喜出望外",
-          "audioStart": 195.53903966597076,
-          "audioEnd": 195.58903966597077,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 195.56,
+          "audioEnd": 198.7,
+          "similarity": 0.823728813559322,
+          "kind": "observed"
         },
         {
           "sourceIndex": 54,

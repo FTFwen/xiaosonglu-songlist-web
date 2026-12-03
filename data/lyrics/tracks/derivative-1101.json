@@ -172,7 +172,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1101",
       "rowKey": "小松绿-云烟成雨",
       "audioSha256": "a57ebeff7a64addfa3502fd3f08ab12e3bfc8d4192f9db6b4e7109bd4250cec2",
@@ -180,37 +180,52 @@
       "sourceSha256": "d0bfa443b7c308a866723ab70043ec9602da5f2f279ba7f2f2982cef668ca8ec",
       "durationSeconds": 232.9295,
       "humanVerified": false,
-      "evidenceSha256": "2d33a468d1d4f57daa2c5cb00cde67fade0ed34202368739a9791fff89b05052",
+      "evidenceSha256": "129f386076b884aca46484627948c3ed40bbde3764024b39f168d2b4e3402dc9",
       "sections": [
         {
           "sourceIndices": [
             5,
+            6,
             7,
             8,
             9,
             10,
+            11,
             12,
             13,
             14,
             15,
             16,
+            17,
             18,
             19,
+            20,
             21,
+            22,
+            23,
+            24,
             25,
+            26,
             27,
             28,
             29,
             30,
             31,
             32,
+            33,
             34,
+            35,
             36,
+            37,
+            38,
             39,
             40,
             41,
             42,
-            43
+            43,
+            44,
+            45,
+            46
           ]
         }
       ],
@@ -222,6 +237,15 @@
           "audioStart": 15.22,
           "audioEnd": 22.26,
           "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 24.27,
+          "sourceText": "我留至夜深 治疗失眠梦呓",
+          "audioStart": 23.2,
+          "audioEnd": 28.34,
+          "similarity": 0.7527272727272727,
           "kind": "observed"
         },
         {
@@ -258,6 +282,15 @@
           "audioStart": 47.88,
           "audioEnd": 50.14,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 51.89,
+          "sourceText": "再一次 沾染你",
+          "audioStart": 51.34,
+          "audioEnd": 54.8,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -306,6 +339,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 17,
+          "sourceTime": 82.159,
+          "sourceText": "越走越漫长的林径",
+          "audioStart": 81.5,
+          "audioEnd": 82.88,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 18,
           "sourceTime": 85.349,
           "sourceText": "我多想再见你",
@@ -324,6 +366,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 20,
+          "sourceTime": 91.629,
+          "sourceText": "街巷初次落叶的秋分",
+          "audioStart": 91.27,
+          "audioEnd": 93.31,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 21,
           "sourceTime": 94.769,
           "sourceText": "渐行渐远去的我们",
@@ -333,12 +384,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 22,
+          "sourceTime": 112.48,
+          "sourceText": "若一切 都已云烟成雨",
+          "audioStart": 112.65,
+          "audioEnd": 117.35,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 118.42,
+          "sourceText": "我能否 变成淤泥",
+          "audioStart": 117.35,
+          "audioEnd": 119.65,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 121.308,
+          "sourceText": "再一次 沾染你",
+          "audioStart": 120.83,
+          "audioEnd": 123.75,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 124.959,
           "sourceText": "若生命 如过场电影",
           "audioStart": 123.75,
           "audioEnd": 129.45,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 130.088,
+          "sourceText": "Oh让我再一次 甜梦里惊醒",
+          "audioStart": 130.21,
+          "audioEnd": 137.55,
+          "similarity": 0.6,
           "kind": "observed"
         },
         {
@@ -396,6 +483,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 33,
+          "sourceTime": 157.769,
+          "sourceText": "街巷初次落叶的秋分",
+          "audioStart": 158.39,
+          "audioEnd": 160.31,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 34,
           "sourceTime": 160.799,
           "sourceText": "渐行渐远去的我们",
@@ -405,12 +501,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 35,
+          "sourceTime": 168.81,
+          "sourceText": "站台 汽笛响起",
+          "audioStart": 168.05,
+          "audioEnd": 171.15,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 36,
           "sourceTime": 171.889,
           "sourceText": "想念是你的声音",
           "audioStart": 171.15,
           "audioEnd": 172.89,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 175.239,
+          "sourceText": "我们提着过去 走入人群",
+          "audioStart": 174.21214455588876,
+          "audioEnd": 174.26214455588877,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 181.56,
+          "sourceText": "寻找着一个位置 安放自己",
+          "audioStart": 179.99,
+          "audioEnd": 189.64333333333332,
+          "similarity": 0.6333333333333334,
           "kind": "observed"
         },
         {
@@ -456,6 +579,33 @@
           "audioStart": 204.21,
           "audioEnd": 206.85,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 207.599,
+          "sourceText": "至少玩笑话还能说起",
+          "audioStart": 206.85,
+          "audioEnd": 209.1966666666667,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 211.369,
+          "sourceText": "街巷初次落叶的秋分",
+          "audioStart": 210.65,
+          "audioEnd": 213.95,
+          "similarity": 0.6652173913043479,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 214.579,
+          "sourceText": "渐行渐远去的我们",
+          "audioStart": 213.95,
+          "audioEnd": 218.55,
+          "similarity": 0.8624999999999999,
           "kind": "observed"
         }
       ],

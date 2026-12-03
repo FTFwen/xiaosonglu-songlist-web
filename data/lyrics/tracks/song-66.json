@@ -190,7 +190,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-66",
       "rowKey": "聘书",
       "audioSha256": "17def90b703daf0e763222f7707328a364ad678abecdf2c27cdb0e6e6c64bac9",
@@ -198,30 +198,83 @@
       "sourceSha256": "1f9530ca191f8df26d725d1ab31c68cb3408966cb174e6464017f3abb576aafb",
       "durationSeconds": 242.881202,
       "humanVerified": false,
-      "evidenceSha256": "f695bfcf7c89a4f0752fc431bd1cd8b440a34020ec68e1b37a899052047091d5",
+      "evidenceSha256": "ed3ea7647a2377389e3d143d4d5fa6ca1936fd2154aab3b22b97da75665f71f2",
       "sections": [
         {
           "sourceIndices": [
+            9,
+            10,
+            11,
+            12,
             13,
             14,
             15,
+            16,
             17,
             18,
             19,
-            22
-          ]
-        },
-        {
-          "sourceIndices": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
             35,
+            36,
             37,
             38,
             39,
-            40
+            40,
+            41
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 17.233,
+          "sourceText": "多少人眷恋我眉目",
+          "audioStart": 16.94,
+          "audioEnd": 20.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 19.928,
+          "sourceText": "却只片刻停舟暂驻",
+          "audioStart": 20.06,
+          "audioEnd": 21.38,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 25.418,
+          "sourceText": "无人似你万里远渡",
+          "audioStart": 25.26,
+          "audioEnd": 28.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 27.861,
+          "sourceText": "只为予我一方归处",
+          "audioStart": 28.04,
+          "audioEnd": 32.08,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 13,
           "sourceTime": 31.712,
@@ -247,6 +300,15 @@
           "audioStart": 40.08,
           "audioEnd": 47.72,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 47.512,
+          "sourceText": "请君且留步",
+          "audioStart": 48.3,
+          "audioEnd": 49,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {
@@ -277,6 +339,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 20,
+          "sourceTime": 63.532,
+          "sourceText": "这归途 雾失楼台月迷津渡",
+          "audioStart": 63.82,
+          "audioEnd": 69.56,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 71.593,
+          "sourceText": "若星河荒芜有我为你引路",
+          "audioStart": 71.78,
+          "audioEnd": 79.64,
+          "similarity": 0.8842105263157894,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 22,
           "sourceTime": 80.559,
           "sourceText": "树上的鸟儿成双对 绿水青山带笑颜",
@@ -286,12 +366,129 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 23,
+          "sourceTime": 113.34,
+          "sourceText": "多少人眷恋你眉目",
+          "audioStart": 113.3,
+          "audioEnd": 116.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 115.939,
+          "sourceText": "只我爱你无尽孤独",
+          "audioStart": 116.06,
+          "audioEnd": 121.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 121.303,
+          "sourceText": "无悔为你万里远渡",
+          "audioStart": 122.18,
+          "audioEnd": 124.1,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 123.892,
+          "sourceText": "幸而共你此生甘苦",
+          "audioStart": 124.66,
+          "audioEnd": 127.92,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 127.853,
+          "sourceText": "可是啊携手到合墓",
+          "audioStart": 127.92,
+          "audioEnd": 130.18,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 131.781,
+          "sourceText": "不过是万千个朝暮",
+          "audioStart": 131.86,
+          "audioEnd": 135.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 135.834,
+          "sourceText": "忘记了天意总将 有情人放逐",
+          "audioStart": 135.88,
+          "audioEnd": 143.5,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 143.586,
+          "sourceText": "卿卿且留步",
+          "audioStart": 144.14835002176756,
+          "audioEnd": 144.19835002176757,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 145.022,
+          "sourceText": "就让我在这长路的尽头伫足",
+          "audioStart": 145.68,
+          "audioEnd": 151.72,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 151.442,
+          "sourceText": "我对世事太多辜负",
+          "audioStart": 151.72,
+          "audioEnd": 154.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 154.552,
+          "sourceText": "唯独对你不忍再贪图",
+          "audioStart": 154.86,
+          "audioEnd": 158.44,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 159.445,
+          "sourceText": "弹指间 千秋万岁朝朝暮暮",
+          "audioStart": 161,
+          "audioEnd": 167.58,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 35,
           "sourceTime": 167.475,
           "sourceText": "只求你万世福莫将我记住",
           "audioStart": 167.58,
           "audioEnd": 171.88,
           "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 191.557,
+          "sourceText": "有情人自古",
+          "audioStart": 191.77,
+          "audioEnd": 192.74,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {
@@ -328,6 +525,15 @@
           "audioStart": 210.88,
           "audioEnd": 215.78,
           "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 215.52,
+          "sourceText": "若世间荒芜有人为你引路",
+          "audioStart": 217.52,
+          "audioEnd": 221.86,
+          "similarity": 0.5882352941176471,
           "kind": "observed"
         }
       ],

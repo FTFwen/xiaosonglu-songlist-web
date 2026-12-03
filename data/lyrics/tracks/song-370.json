@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-370",
       "rowKey": "海海海",
       "audioSha256": "7fd55a01caf14513352c40a0e2de714e80448cfb3cc5c847fccc11b2af562d56",
@@ -192,22 +192,146 @@
       "sourceSha256": "fbf50d20693e7839c3b2895e05cbee7e2e59f9f382504663fd7e9152dde0745a",
       "durationSeconds": 246.848333,
       "humanVerified": false,
-      "evidenceSha256": "fff3b641b38866186656368ca10c00b48825228b58f6ca50880c59ab4ec6b8cf",
+      "evidenceSha256": "5cd1d1866a552b1397b2d24c582e2cbea352f84d22a99d2499387f86525f4543",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
             12,
+            13,
+            14,
+            15,
             16,
+            17,
             18,
+            19,
+            20,
             23,
             24,
             25,
             27,
-            29
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 29.25,
+          "sourceText": "我在没有你的空间徘徊",
+          "audioStart": 31.78,
+          "audioEnd": 36.74,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 34.55,
+          "sourceText": "突然一场大雨下来",
+          "audioStart": 36.74,
+          "audioEnd": 39.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 36.97,
+          "sourceText": "回忆像章鱼扑上来",
+          "audioStart": 39.46,
+          "audioEnd": 42,
+          "similarity": 0.7434782608695653,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 39.61,
+          "sourceText": "我窒息在你的心海海海",
+          "audioStart": 42,
+          "audioEnd": 45.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 43.34,
+          "sourceText": "我永远得不到你的",
+          "audioStart": 45.84,
+          "audioEnd": 48.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 46.14,
+          "sourceText": "躲在镜子里的身材",
+          "audioStart": 48.28,
+          "audioEnd": 50.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.68,
+          "sourceText": "我进不去只能观赏",
+          "audioStart": 50.92,
+          "audioEnd": 53.52,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 51.25,
+          "sourceText": "或打碎点燃",
+          "audioStart": 54.06,
+          "audioEnd": 56.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 53.8,
+          "sourceText": "你坚硬华丽的伪装",
+          "audioStart": 57.16,
+          "audioEnd": 58.66,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 12,
           "sourceTime": 56.37,
@@ -218,12 +342,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 13,
+          "sourceTime": 58.93,
+          "sourceText": "求得原谅",
+          "audioStart": 61.22,
+          "audioEnd": 62.94,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 60.83,
+          "sourceText": "毒药蜜糖",
+          "audioStart": 63.42,
+          "audioEnd": 65.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.08,
+          "sourceText": "你就是海海海",
+          "audioStart": 66.3,
+          "audioEnd": 67.34,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 16,
           "sourceTime": 66.98,
           "sourceText": "我游荡在你心外",
-          "audioStart": 69.26,
+          "audioStart": 70.22,
           "audioEnd": 71.52,
-          "similarity": 0.7142857142857143,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 69.2,
+          "sourceText": "你就是海海海",
+          "audioStart": 71.52,
+          "audioEnd": 72.52,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -233,6 +393,24 @@
           "audioStart": 74.4,
           "audioEnd": 76.04,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 74.32,
+          "sourceText": "你就像海海海",
+          "audioStart": 76.62,
+          "audioEnd": 77.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 77.15,
+          "sourceText": "多雨又风云变幻",
+          "audioStart": 79.54,
+          "audioEnd": 81.86,
+          "similarity": 0.8372093023255814,
           "kind": "observed"
         },
         {
@@ -272,11 +450,263 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 28,
+          "sourceTime": 108.87,
+          "sourceText": "回忆像章鱼扑上来",
+          "audioStart": 111.26,
+          "audioEnd": 113.84,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 29,
           "sourceTime": 111.38,
           "sourceText": "我窒息在你的心海海海",
-          "audioStart": 113.84,
+          "audioStart": 114.54,
           "audioEnd": 116.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 115.37,
+          "sourceText": "我永远得不到你的",
+          "audioStart": 116.56,
+          "audioEnd": 119.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 118.03,
+          "sourceText": "躲在镜子里的身材",
+          "audioStart": 120.2,
+          "audioEnd": 122.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 120.57,
+          "sourceText": "我进不去只能观赏",
+          "audioStart": 123.58,
+          "audioEnd": 124.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 123.08,
+          "sourceText": "或打碎点燃",
+          "audioStart": 125.9,
+          "audioEnd": 127.98,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 125.65,
+          "sourceText": "你坚硬华丽的伪装",
+          "audioStart": 127.98,
+          "audioEnd": 130.58,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 128.19,
+          "sourceText": "常刺探进我的心脏",
+          "audioStart": 130.94,
+          "audioEnd": 133.1,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 130.75,
+          "sourceText": "求得原谅",
+          "audioStart": 133.1,
+          "audioEnd": 135.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 135.91,
+          "sourceText": "你就是海海海",
+          "audioStart": 137.84,
+          "audioEnd": 139.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 138.75,
+          "sourceText": "我游荡在你心外",
+          "audioStart": 142.08,
+          "audioEnd": 143.38,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 141.03,
+          "sourceText": "你就是海海海",
+          "audioStart": 143.38,
+          "audioEnd": 144.32,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 143.89,
+          "sourceText": "沉沦就无法生还",
+          "audioStart": 146.22,
+          "audioEnd": 147.94,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 146.11,
+          "sourceText": "你就像海海海",
+          "audioStart": 148.52,
+          "audioEnd": 149.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 149.02,
+          "sourceText": "多雨又风云变幻",
+          "audioStart": 151.42,
+          "audioEnd": 153.62,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 177.01,
+          "sourceText": "你就是海海海",
+          "audioStart": 179.24,
+          "audioEnd": 180.26,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 179.79,
+          "sourceText": "我游荡在你心外",
+          "audioStart": 183.14,
+          "audioEnd": 184.46,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 182.1,
+          "sourceText": "你就是海海海",
+          "audioStart": 184.46,
+          "audioEnd": 185.36,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 185,
+          "sourceText": "沉沦就无法生还",
+          "audioStart": 187.32,
+          "audioEnd": 188.96,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 187.29,
+          "sourceText": "你就像海海海",
+          "audioStart": 189.56,
+          "audioEnd": 190.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 190.09,
+          "sourceText": "多雨又风云变幻",
+          "audioStart": 192.5,
+          "audioEnd": 194.5,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 192.45,
+          "sourceText": "深得喜欢",
+          "audioStart": 194.80585695006747,
+          "audioEnd": 194.85585695006748,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 194.21,
+          "sourceText": "致命扼腕",
+          "audioStart": 196.5254790823212,
+          "audioEnd": 196.5754790823212,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 197.5,
+          "sourceText": "你就是海海海",
+          "audioStart": 199.74,
+          "audioEnd": 200.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 200.42,
+          "sourceText": "我游荡在你心外",
+          "audioStart": 202.74,
+          "audioEnd": 204.94,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 202.58,
+          "sourceText": "你就是海海海",
+          "audioStart": 204.94,
+          "audioEnd": 205.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 205.52,
+          "sourceText": "沉沦就无法生还",
+          "audioStart": 208.22,
+          "audioEnd": 209.54,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 207.74,
+          "sourceText": "你就像海海海",
+          "audioStart": 210.1,
+          "audioEnd": 211.1,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 210.56,
+          "sourceText": "多雨又风云变幻",
+          "audioStart": 213.36,
+          "audioEnd": 214.62,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         }

@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-88",
       "rowKey": "纸星瓶",
       "audioSha256": "850febf8e7128c84e19dcd8b7ff11d3cf195ec91ec2e44e2d9256cf799ecf6c7",
@@ -192,10 +192,23 @@
       "sourceSha256": "30d6232ffec18ca304b6f32b5805abeb2e038df8cd350c027ebb139533d67ee0",
       "durationSeconds": 132.145011,
       "humanVerified": false,
-      "evidenceSha256": "422d6ce12ccbdcff8defdadcf0b9f56eadcb3d241004d0e78f09069698f60f45",
+      "evidenceSha256": "3b0cbc7fdfe796c8d350a18c22b34875622483266b26069e3d2446309f47b522",
       "sections": [
         {
           "sourceIndices": [
+            25,
+            26,
+            27,
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
             40,
             41,
             42,
@@ -206,11 +219,136 @@
             47,
             48,
             49,
-            50
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 25,
+          "sourceTime": 81.3,
+          "sourceText": "暖热漫过街巷",
+          "audioStart": 0,
+          "audioEnd": 3.36,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 84,
+          "sourceText": "散作霓虹流淌",
+          "audioStart": 4.18,
+          "audioEnd": 8.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 88.38,
+          "sourceText": "怀拥着",
+          "audioStart": 8.18,
+          "audioEnd": 11.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 95.49,
+          "sourceText": "颤抖的胸腔",
+          "audioStart": 14.96,
+          "audioEnd": 18.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 99.18,
+          "sourceText": "追向人海茫茫",
+          "audioStart": 19.28,
+          "audioEnd": 22.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 105.57,
+          "sourceText": "与你的影像",
+          "audioStart": 24.4,
+          "audioEnd": 28.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 109.17,
+          "sourceText": "玻璃瓶装的星光",
+          "audioStart": 28.84,
+          "audioEnd": 32.660000000000004,
+          "similarity": 0.8550000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 113.49,
+          "sourceText": "为诗奏响乐章",
+          "audioStart": 33.32,
+          "audioEnd": 36.38,
+          "similarity": 0.8500000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 116.55,
+          "sourceText": "写所有希望",
+          "audioStart": 36.38,
+          "audioEnd": 38.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 118.86,
+          "sourceText": "汇入紧握手掌",
+          "audioStart": 38.62,
+          "audioEnd": 42.4,
+          "similarity": 0.7090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 123.48,
+          "sourceText": "被你填满的心脏",
+          "audioStart": 42.98,
+          "audioEnd": 47.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 128.01,
+          "sourceText": "迟迟不肯说谎",
+          "audioStart": 48.62,
+          "audioEnd": 50.4,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 131.49,
+          "sourceText": "多少念与想",
+          "audioStart": 51.56409356725148,
+          "audioEnd": 51.61409356725148,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 40,
           "sourceTime": 133.14,
@@ -269,19 +407,19 @@
           "sourceIndex": 46,
           "sourceTime": 156.72,
           "sourceText": "却被烛火凝霜",
-          "audioStart": 76.80622222222222,
-          "audioEnd": 76.85622222222221,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 76.56666666666666,
+          "audioEnd": 82.8,
+          "similarity": 0.7297297297297297,
+          "kind": "observed"
         },
         {
           "sourceIndex": 47,
           "sourceTime": 163.47,
           "sourceText": "该如何融消",
-          "audioStart": 83.81733333333332,
-          "audioEnd": 83.86733333333332,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 82.8,
+          "audioEnd": 84.16,
+          "similarity": 0.75,
+          "kind": "observed"
         },
         {
           "sourceIndex": 48,
@@ -296,10 +434,10 @@
           "sourceIndex": 49,
           "sourceTime": 171.51,
           "sourceText": "朦胧睡眼中祈祷",
-          "audioStart": 91.50143250688706,
-          "audioEnd": 91.55143250688705,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 91.16,
+          "audioEnd": 95.32666666666667,
+          "similarity": 0.8590909090909092,
+          "kind": "observed"
         },
         {
           "sourceIndex": 50,
@@ -308,6 +446,78 @@
           "audioStart": 95.68,
           "audioEnd": 98.8,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 179.1,
+          "sourceText": "灯火入梦乡",
+          "audioStart": 98.8,
+          "audioEnd": 100.66,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 181.29,
+          "sourceText": "晚月告别悬窗",
+          "audioStart": 101.76,
+          "audioEnd": 102.9,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 185.85,
+          "sourceText": "我最不肯说的谎",
+          "audioStart": 104.86,
+          "audioEnd": 108.91,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 190.53,
+          "sourceText": "被冷藏于雪霜",
+          "audioStart": 109.86,
+          "audioEnd": 112.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 193.89,
+          "sourceText": "多少念与想",
+          "audioStart": 113.55403508771929,
+          "audioEnd": 113.60403508771928,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 195.66,
+          "sourceText": "如今不再流浪",
+          "audioStart": 115.5,
+          "audioEnd": 119.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 200.97,
+          "sourceText": "所有念与想",
+          "audioStart": 120.43454545454544,
+          "audioEnd": 120.48454545454544,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 203.58,
+          "sourceText": "叠作纸星瓶装",
+          "audioStart": 122.86,
+          "audioEnd": 129.6,
+          "similarity": 0.8,
           "kind": "observed"
         }
       ],

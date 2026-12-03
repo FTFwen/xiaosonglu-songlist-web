@@ -160,11 +160,11 @@
     "timedLineCount": 46
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-249-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 320.505,
+    "audioDurationSeconds": 320.504,
     "sourceFirstLine": {
       "t": 25.4,
       "text": "记忆就像是画片"
@@ -172,7 +172,7 @@
     "anchorCandidate": {
       "audioSeconds": 28.58,
       "endSeconds": 29.98,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.001,
       "tokenPrefixOnly": false
@@ -180,6 +180,390 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-249",
+      "rowKey": "我的故事未写完",
+      "audioSha256": "21f139089837c1fcc32771945f10e2e8d8ddc84ddb25b8b58f9c874af30b8df4",
+      "sourceId": 1989729997,
+      "sourceSha256": "7c254befc364d42f9d843ec75619ea5466fc61f623a10ed94cc9ccdb4c3f2260",
+      "durationSeconds": 320.504218,
+      "humanVerified": false,
+      "evidenceSha256": "d715bc02360e164aaef5fc23e8d8ae589fbc63ca909fd57e898c212eece604a9",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            41,
+            44,
+            45,
+            46,
+            47
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 30.94,
+          "sourceText": "被风吹起又飞远",
+          "audioStart": 31.6,
+          "audioEnd": 36,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 36.61,
+          "sourceText": "不知落在哪一边",
+          "audioStart": 37.94,
+          "audioEnd": 42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 42.32,
+          "sourceText": "被你拾起来翻看",
+          "audioStart": 43.38,
+          "audioEnd": 48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 47.96,
+          "sourceText": "我的故事未写完",
+          "audioStart": 49.12,
+          "audioEnd": 54.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 53.49,
+          "sourceText": "持续一生的连载",
+          "audioStart": 54.34,
+          "audioEnd": 60.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 59.18,
+          "sourceText": "有人无心再追赶",
+          "audioStart": 60.54,
+          "audioEnd": 66.06,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 64.91,
+          "sourceText": "有人一遍遍读完",
+          "audioStart": 66.06,
+          "audioEnd": 71.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 70.55,
+          "sourceText": "不切实际的 写在纸上",
+          "audioStart": 71.46,
+          "audioEnd": 77.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 75.98,
+          "sourceText": "无法实现的 绘成梦吧",
+          "audioStart": 77.2,
+          "audioEnd": 82.48,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 81.39,
+          "sourceText": "哪怕逐渐暗淡无光",
+          "audioStart": 82.48,
+          "audioEnd": 88.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 87.23,
+          "sourceText": "留下痕迹我不会遗忘",
+          "audioStart": 88.36,
+          "audioEnd": 93.48,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 93.08,
+          "sourceText": "我是好高骛远的人呐",
+          "audioStart": 94.06,
+          "audioEnd": 97.8,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 98.42,
+          "sourceText": "已经尝过现实的落差",
+          "audioStart": 99.68,
+          "audioEnd": 103.62,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 104.02,
+          "sourceText": "逆流奔跑有多无望",
+          "audioStart": 106.96,
+          "audioEnd": 110.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 109.81,
+          "sourceText": "被浪拖拽我也想到达",
+          "audioStart": 110.02,
+          "audioEnd": 119.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 129.87,
+          "sourceText": "远方就像海平面",
+          "audioStart": 130.76,
+          "audioEnd": 136.2,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 135.47,
+          "sourceText": "一望无际的孤单",
+          "audioStart": 137.68,
+          "audioEnd": 142.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 141.12,
+          "sourceText": "航行时无波无澜",
+          "audioStart": 143.12,
+          "audioEnd": 145.28,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 146.75,
+          "sourceText": "不知是否在向前",
+          "audioStart": 147.4,
+          "audioEnd": 153.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 152.38,
+          "sourceText": "我的故事未写完",
+          "audioStart": 153.62,
+          "audioEnd": 158.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 158.01,
+          "sourceText": "持续一生的连载",
+          "audioStart": 160.22,
+          "audioEnd": 164.2,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 163.62,
+          "sourceText": "有人悻悻地离开",
+          "audioStart": 164.2,
+          "audioEnd": 170.56,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 169.33,
+          "sourceText": "有人添一笔色彩",
+          "audioStart": 170.56,
+          "audioEnd": 175.2,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 174.86,
+          "sourceText": "不切实际的 写在纸上",
+          "audioStart": 176.64,
+          "audioEnd": 181.56,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 180.39,
+          "sourceText": "无法实现的 绘成梦吧",
+          "audioStart": 181.56,
+          "audioEnd": 187.26,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 185.91,
+          "sourceText": "哪怕眼泪有多滚烫",
+          "audioStart": 187.26,
+          "audioEnd": 191.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 191.67,
+          "sourceText": "我也注视着那个方向",
+          "audioStart": 191.88,
+          "audioEnd": 197.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 197.42,
+          "sourceText": "我是好高骛远的人呐",
+          "audioStart": 198.46,
+          "audioEnd": 202.48,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 202.97,
+          "sourceText": "听过太多劝返的问话",
+          "audioStart": 204.7,
+          "audioEnd": 208.88,
+          "similarity": 0.7961538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 208.52,
+          "sourceText": "可还有期待的目光",
+          "audioStart": 209.84,
+          "audioEnd": 214.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 214.19,
+          "sourceText": "即使到最后无法到达",
+          "audioStart": 216.38,
+          "audioEnd": 220.32,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 255.83,
+          "sourceText": "哪怕结局是平凡",
+          "audioStart": 256.48,
+          "audioEnd": 260.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 288.03,
+          "sourceText": "记忆就像是画片",
+          "audioStart": 288.92,
+          "audioEnd": 293.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 293.63,
+          "sourceText": "被风吹起又飞远",
+          "audioStart": 294.64,
+          "audioEnd": 299.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 299.26,
+          "sourceText": "不知落在哪一边",
+          "audioStart": 299.36,
+          "audioEnd": 305.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 305.03,
+          "sourceText": "被你拾起来翻看",
+          "audioStart": 305.84,
+          "audioEnd": 311.32,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

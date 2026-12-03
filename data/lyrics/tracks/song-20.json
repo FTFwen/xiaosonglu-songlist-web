@@ -158,11 +158,11 @@
     "timedLineCount": 62
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-20-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 196.523,
+    "audioDurationSeconds": 196.533,
     "sourceFirstLine": {
       "t": 5,
       "text": "混音&母带 : LBI利比"
@@ -178,6 +178,328 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-20",
+      "rowKey": "跳楼机",
+      "audioSha256": "6bcf16d586d4242718f5a2857e2986f50526dc1eef91980449cd7d1812304fce",
+      "sourceId": 2645500113,
+      "sourceSha256": "b6a195775d7cb7950c7e1f13a0414945cdf59d600facee9f995428be9f4a23da",
+      "durationSeconds": 196.532667,
+      "humanVerified": false,
+      "evidenceSha256": "fdb05cc8d6d162e83508e457a955bda5728afa98d698766b67104d6e3e7602a9",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "sourceIndices": [
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            46
+          ]
+        },
+        {
+          "sourceIndices": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 18.84,
+          "sourceText": "风走了 只留下一条街的叶落",
+          "audioStart": 19.36,
+          "audioEnd": 23.74,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 23.34,
+          "sourceText": "你走了 只留下我双眼的红",
+          "audioStart": 23.837099236641222,
+          "audioEnd": 23.887099236641223,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 26.7,
+          "sourceText": "逼着自己早点睡",
+          "audioStart": 27.18,
+          "audioEnd": 29.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 28.86,
+          "sourceText": "能不能再做一个有你的美梦",
+          "audioStart": 29.16,
+          "audioEnd": 32.28,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 33.87,
+          "sourceText": "我好像一束极光",
+          "audioStart": 34.3,
+          "audioEnd": 36.79,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 36.9,
+          "sourceText": "守在遥远的世界尽头",
+          "audioStart": 37.82,
+          "audioEnd": 40.370000000000005,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 40.74,
+          "sourceText": "看过了你的眼眸",
+          "audioStart": 41.91943048576215,
+          "audioEnd": 41.969430485762146,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 42.87,
+          "sourceText": "才知道孤独很难忍受",
+          "audioStart": 44.193333333333335,
+          "audioEnd": 46.410000000000004,
+          "similarity": 0.63,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 47.73,
+          "sourceText": "可笑吗 我删访问记录的时候有多慌张",
+          "audioStart": 47.92,
+          "audioEnd": 52.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 52.26,
+          "sourceText": "她会看见吗 曾经只有我能看的模样",
+          "audioStart": 53.12,
+          "audioEnd": 55.64,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 89.28,
+          "sourceText": "你带给我一场疯狂",
+          "audioStart": 89.62,
+          "audioEnd": 91.56,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 91.14,
+          "sourceText": "劫后余生好难呼吸",
+          "audioStart": 91.8,
+          "audioEnd": 93.46,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 93.06,
+          "sourceText": "那天的天气难得放晴",
+          "audioStart": 93.46,
+          "audioEnd": 95.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 95.31,
+          "sourceText": "你说的话却把我困在雨季",
+          "audioStart": 95.76,
+          "audioEnd": 98.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 98.43,
+          "sourceText": "其实你不是不爱了吧",
+          "audioStart": 98.6,
+          "audioEnd": 100.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 100.05,
+          "sourceText": "只是有些摩擦没处理",
+          "audioStart": 100.38,
+          "audioEnd": 102.38,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 101.85,
+          "sourceText": "怎么你闭口不语",
+          "audioStart": 102.38,
+          "audioEnd": 104.04,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 104.19,
+          "sourceText": "是不是我正好",
+          "audioStart": 105,
+          "audioEnd": 106.34,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 105.84,
+          "sourceText": "说中你的心",
+          "audioStart": 106.56,
+          "audioEnd": 107.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 107.49,
+          "sourceText": "就承认还是在意吧",
+          "audioStart": 107.9,
+          "audioEnd": 109.94,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 110.58,
+          "sourceText": "就骗骗我也可以",
+          "audioStart": 112.22,
+          "audioEnd": 114.4,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 132,
+          "sourceText": "你的出现是我不能规避的伤",
+          "audioStart": 132,
+          "audioEnd": 135.18,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 165.93,
+          "sourceText": "其实你不是不爱了吧",
+          "audioStart": 166.36,
+          "audioEnd": 167.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 167.58,
+          "sourceText": "只是有些摩擦没处理",
+          "audioStart": 167.96,
+          "audioEnd": 169.9,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 169.35,
+          "sourceText": "怎么你闭口不语",
+          "audioStart": 169.9,
+          "audioEnd": 171.5,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 171.69,
+          "sourceText": "是不是我正好",
+          "audioStart": 172.54,
+          "audioEnd": 173.86,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 173.34,
+          "sourceText": "说中你的心",
+          "audioStart": 173.86,
+          "audioEnd": 175.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 174.99,
+          "sourceText": "就承认还是在意吧",
+          "audioStart": 175.42,
+          "audioEnd": 178.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 178.11,
+          "sourceText": "哪怕骗骗我也可以",
+          "audioStart": 178.5,
+          "audioEnd": 182.18,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

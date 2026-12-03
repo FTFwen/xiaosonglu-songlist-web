@@ -215,7 +215,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-57",
       "rowKey": "可愛くてごめん",
       "audioSha256": "4af6030ee3d3455fe699dfe30cf8d025f307e498c9613f56596914daf95aaf6f",
@@ -223,31 +223,139 @@
       "sourceSha256": "14093de4d87e6746d28550f91c540cbf6318b01ce18675161915742b03fd7e73",
       "durationSeconds": 221.054399,
       "humanVerified": false,
-      "evidenceSha256": "43af7b37554d7ccfb474d49a0abb88fc08620cc378a46d79fc7bbd978b512c89",
+      "evidenceSha256": "42bd60c55f59ad0e3a8fc0a7c6725b42fd8195b632d453ef82f9488aceb5fab5",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
             12,
             13,
             14,
             15,
             16,
             17,
-            18
-          ]
-        },
-        {
-          "sourceIndices": [
+            18,
+            19,
+            20,
+            21,
+            22,
             26,
+            27,
             28,
+            29,
             30,
             31,
             32,
-            33
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 11.95,
+          "sourceText": "私が私の事を愛して",
+          "audioStart": 11.879999999999997,
+          "audioEnd": 15.1,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.27,
+          "sourceText": "何が悪いの？嫉妬でしょうか？",
+          "audioStart": 15.393496932515337,
+          "audioEnd": 15.443496932515338,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 18.47,
+          "sourceText": "痛いだとか変わってるとか",
+          "audioStart": 18.78,
+          "audioEnd": 21.08,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 21.26,
+          "sourceText": "届きませんね。そのリプライ",
+          "audioStart": 21.54,
+          "audioEnd": 23.96,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 24.33,
+          "sourceText": "大好きなお洋服",
+          "audioStart": 23.96,
+          "audioEnd": 26.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 27.32,
+          "sourceText": "大好きなお化粧で",
+          "audioStart": 26.24,
+          "audioEnd": 28.36,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 30.35,
+          "sourceText": "お決まりのハーフツイン巻いて",
+          "audioStart": 29.98,
+          "audioEnd": 34.3,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 34.51,
+          "sourceText": "お出かけしよ",
+          "audioStart": 34.3,
+          "audioEnd": 35.72,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 12,
           "sourceTime": 36.08,
@@ -312,6 +420,42 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 19,
+          "sourceTime": 56.99,
+          "sourceText": "努力しちゃっててごめん",
+          "audioStart": 56.96,
+          "audioEnd": 60.3,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 60.39,
+          "sourceText": "Chu！ 尊くてごめん",
+          "audioStart": 61.42,
+          "audioEnd": 62.94,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 63.04,
+          "sourceText": "女子力高くてごめん",
+          "audioStart": 64.44,
+          "audioEnd": 65.9,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 66.05,
+          "sourceText": "ムカついちゃうよね？ざまあｗ",
+          "audioStart": 66.16,
+          "audioEnd": 68.28,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 90.43,
           "sourceText": "届きませんね。その陰口",
@@ -321,13 +465,31 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 27,
+          "sourceTime": 93.59,
+          "sourceText": "重い厚底ブーツ",
+          "audioStart": 93.27280276816609,
+          "audioEnd": 93.32280276816608,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 28,
           "sourceTime": 96.21,
           "sourceText": "お気に入りのリュックで",
           "audioStart": 95.92,
-          "audioEnd": 98.21,
-          "similarity": 0.6666666666666666,
+          "audioEnd": 97.32,
+          "similarity": 0.7058823529411765,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 99.2,
+          "sourceText": "崩せない前髪くしでといて",
+          "audioStart": 98.96797783933519,
+          "audioEnd": 99.01797783933519,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 30,
@@ -363,6 +525,240 @@
           "audioStart": 111.66000000000001,
           "audioEnd": 113.98,
           "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 114.14,
+          "sourceText": "この時代生きてごめん",
+          "audioStart": 114.26002272727273,
+          "audioEnd": 114.31002272727272,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 117.54,
+          "sourceText": "Chu！目立っててごめん",
+          "audioStart": 117.45138636363637,
+          "audioEnd": 117.50138636363637,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 120.17,
+          "sourceText": "意識しちゃうよね？ごめん",
+          "audioStart": 119.92,
+          "audioEnd": 123.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 123.42,
+          "sourceText": "Chu！ 可愛くてごめん",
+          "audioStart": 124.5,
+          "audioEnd": 125.9,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 126.18,
+          "sourceText": "自分磨きしてごめん",
+          "audioStart": 125.9,
+          "audioEnd": 129.28,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 129.57,
+          "sourceText": "Chu！ ぶりっ子でごめん",
+          "audioStart": 129.81758278145693,
+          "audioEnd": 129.86758278145695,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 132.22,
+          "sourceText": "虜にしちゃってごめん",
+          "audioStart": 132.88,
+          "audioEnd": 134.9,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 135.2,
+          "sourceText": "ムカついちゃうでしょ？ざまあｗ",
+          "audioStart": 135.66382955476644,
+          "audioEnd": 135.71382955476645,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 137.944,
+          "sourceText": "趣味の違い",
+          "audioStart": 138.22719475553126,
+          "audioEnd": 138.27719475553127,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 139.542,
+          "sourceText": "変わり者と",
+          "audioStart": 139.72,
+          "audioEnd": 141,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 140.857,
+          "sourceText": "バカにされても",
+          "audioStart": 141,
+          "audioEnd": 143.22,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 143.919,
+          "sourceText": "曲げたくない",
+          "audioStart": 144.76,
+          "audioEnd": 145.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 145.363,
+          "sourceText": "怖くもない",
+          "audioStart": 145.86,
+          "audioEnd": 146.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 146.835,
+          "sourceText": "あんたらごとき",
+          "audioStart": 147.2472455327598,
+          "audioEnd": 147.2972455327598,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 149.809,
+          "sourceText": "自分の味方は自分でありたい",
+          "audioStart": 150.05000926538716,
+          "audioEnd": 150.10000926538717,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 152.918,
+          "sourceText": "一番大切にしてあげたい",
+          "audioStart": 152.98,
+          "audioEnd": 156.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 156.007,
+          "sourceText": "理不尽な我慢はさせたくない",
+          "audioStart": 156.02,
+          "audioEnd": 159.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 158.954,
+          "sourceText": "“それが私”",
+          "audioStart": 159.02,
+          "audioEnd": 162.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 177.19,
+          "sourceText": "生まれてきちゃってごめん",
+          "audioStart": 177.04,
+          "audioEnd": 180.12,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 180.54,
+          "sourceText": "Chu！あざとくてごめん",
+          "audioStart": 181.0155528255528,
+          "audioEnd": 181.0655528255528,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 185.33,
+          "sourceText": "人生楽しんでごめん",
+          "audioStart": 186.7,
+          "audioEnd": 188.36,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 188.83,
+          "sourceText": "Chu！ 可愛くてごめん",
+          "audioStart": 189.73000000000002,
+          "audioEnd": 191.2,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 191.39,
+          "sourceText": "努力しちゃっててごめん",
+          "audioStart": 192.16,
+          "audioEnd": 194.38,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 194.73,
+          "sourceText": "Chu！ 尊くてごめん",
+          "audioStart": 195.751868852459,
+          "audioEnd": 195.80186885245902,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 197.49,
+          "sourceText": "女子力高くてごめん",
+          "audioStart": 198.72,
+          "audioEnd": 200.16,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 200.41,
+          "sourceText": "ムカついちゃうよね？ざまあｗ",
+          "audioStart": 200.42,
+          "audioEnd": 202.9,
+          "similarity": 0.8695652173913043,
           "kind": "observed"
         }
       ],

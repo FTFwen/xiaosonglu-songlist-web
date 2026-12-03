@@ -147,11 +147,11 @@
     "timedLineCount": 34
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1109-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 240.562,
+    "audioDurationSeconds": 240.207,
     "sourceFirstLine": {
       "t": 19.82,
       "text": "随着脚步起舞纷飞"
@@ -159,7 +159,7 @@
     "anchorCandidate": {
       "audioSeconds": 23.26,
       "endSeconds": 24.66,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.014,
       "tokenPrefixOnly": false
@@ -167,6 +167,270 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "derivative-1109",
+      "rowKey": "小松绿-春天的芭蕾",
+      "audioSha256": "d15453441f508f30194285e36083721c63de69b792dba50583d035fd3c94afb1",
+      "sourceId": 222799,
+      "sourceSha256": "724e920dffde4acb5d4d204b1ef8cf8ce62190a59e27ef5f9d859e7e076ab6f1",
+      "durationSeconds": 240.20675,
+      "humanVerified": false,
+      "evidenceSha256": "4b0579137b28b0d19fd9008bc1c7f3438b96ac3e1817c10f628785e0c98c1018",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            15,
+            17,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 19.82,
+          "sourceText": "随着脚步起舞纷飞",
+          "audioStart": 19.46,
+          "audioEnd": 24.4,
+          "similarity": 0.8142857142857144,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 24.59,
+          "sourceText": "跳一曲春天的芭蕾",
+          "audioStart": 24.4,
+          "audioEnd": 28.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 29.47,
+          "sourceText": "天使般的容颜最美，尽情绽放青春无悔",
+          "audioStart": 31.56,
+          "audioEnd": 38.92,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.17,
+          "sourceText": "啊 春天已来临，有鲜花点缀",
+          "audioStart": 38.92,
+          "audioEnd": 44.16,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 44.13,
+          "sourceText": "雪地上的足迹是欢乐相随",
+          "audioStart": 44.16,
+          "audioEnd": 46.88,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 49.2,
+          "sourceText": "看那天空雪花飘洒，",
+          "audioStart": 49.88,
+          "audioEnd": 51.72,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 52.41,
+          "sourceText": "这一刻 我们的心 紧紧依偎",
+          "audioStart": 52.32,
+          "audioEnd": 55.36,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 58.89,
+          "sourceText": "啊 啊 春天的芭蕾",
+          "audioStart": 59.78,
+          "audioEnd": 63.92,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 63.96,
+          "sourceText": "啊 啊 幸福的芭蕾",
+          "audioStart": 64.92,
+          "audioEnd": 67.88,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 68.94,
+          "sourceText": "啊啊啊啊啊啊啊啊啊啊啊  啊 啊啊 啊 啊",
+          "audioStart": 69.05543859649123,
+          "audioEnd": 69.10543859649123,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 74.22,
+          "sourceText": "春天的芭蕾 芭蕾",
+          "audioStart": 73.44,
+          "audioEnd": 78.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 99.65,
+          "sourceText": "天使般的容颜最美，绽放青春无悔",
+          "audioStart": 99.68,
+          "audioEnd": 105.56,
+          "similarity": 0.6868421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 114.34,
+          "sourceText": "雪地上的足迹是欢乐相随",
+          "audioStart": 112.59,
+          "audioEnd": 115.91,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 120.34,
+          "sourceText": "这一刻我们的心  紧紧依偎",
+          "audioStart": 120.77,
+          "audioEnd": 124.29,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 127.73,
+          "sourceText": "啊 啊 春天的芭蕾",
+          "audioStart": 129.69,
+          "audioEnd": 132.87,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 132.89,
+          "sourceText": "啊 啊 幸福的芭蕾",
+          "audioStart": 133.99,
+          "audioEnd": 137.45,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 142.81,
+          "sourceText": "春天的芭蕾 芭蕾",
+          "audioStart": 142.69,
+          "audioEnd": 147.71,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 147.91,
+          "sourceText": "脚步起舞纷飞",
+          "audioStart": 149.01,
+          "audioEnd": 150.21,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 150.33,
+          "sourceText": "跳出纯真韵味",
+          "audioStart": 150.905,
+          "audioEnd": 152.73,
+          "similarity": 0.6967741935483871,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 152.69,
+          "sourceText": "大地从梦幻中醒来开出花卉",
+          "audioStart": 152.73,
+          "audioEnd": 156.05,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 157.55,
+          "sourceText": "雪人也想扭动身体来减减肥",
+          "audioStart": 157.63,
+          "audioEnd": 160.75,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 162.44,
+          "sourceText": "春天的芭蕾 灿烂的芭蕾",
+          "audioStart": 162.59,
+          "audioEnd": 167.45,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 198.15,
+          "sourceText": "跳一曲春天的芭蕾",
+          "audioStart": 198.75,
+          "audioEnd": 203.59,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 204.16,
+          "sourceText": "天使般的容颜最美，尽情绽放青春无悔",
+          "audioStart": 204.29,
+          "audioEnd": 215.65,
+          "similarity": 0.6387096774193548,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

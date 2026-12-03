@@ -169,7 +169,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-326",
       "rowKey": "扉をあけて",
       "audioSha256": "1bbbb19114aff83df3a9d11f9d9334b43e063d9a45601faff0afd2621eefa4e8",
@@ -177,7 +177,7 @@
       "sourceSha256": "d587ffc5f9d72c8fb9b40a537034ae813806d72876e3713a36d9089aa1071064",
       "durationSeconds": 282.389333,
       "humanVerified": false,
-      "evidenceSha256": "cf275d7c5fa5c8996f7505c62323073901cac6d0fc1fb10e465a7e842eb91eaa",
+      "evidenceSha256": "e221ab2bf3efc4dd536ffd0986c5bbdaa72940ca836e3c28e094c7440a73aeea",
       "sections": [
         {
           "sourceIndices": [
@@ -185,6 +185,7 @@
             5,
             6,
             8,
+            9,
             10,
             11,
             13,
@@ -192,9 +193,12 @@
             15,
             16,
             17,
+            18,
+            19,
             20,
             21,
             22,
+            23,
             24,
             25,
             26
@@ -236,6 +240,15 @@
           "audioStart": 56.18,
           "audioEnd": 70.06,
           "similarity": 0.7391304347826086,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 68.93,
+          "sourceText": "こころがね あわててる",
+          "audioStart": 71.36,
+          "audioEnd": 77,
+          "similarity": 0.625,
           "kind": "observed"
         },
         {
@@ -302,6 +315,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 18,
+          "sourceTime": 169.49,
+          "sourceText": "一緒にね 見てるだけで… みんな光る",
+          "audioStart": 169.12,
+          "audioEnd": 182.04,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 184.69,
+          "sourceText": "Top secret 大好きな ダイスキな だいすきな 瞬間が増えてゆく",
+          "audioStart": 184.3,
+          "audioEnd": 193.02,
+          "similarity": 0.6333333333333333,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 20,
           "sourceTime": 193.56,
           "sourceText": "とっても小さな チイサナ ちいさな 種になって",
@@ -326,6 +357,15 @@
           "audioStart": 209.1,
           "audioEnd": 219.84,
           "similarity": 0.9508196721311475,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 219.96,
+          "sourceText": "大丈夫 ダイジョウブ だいじょうぶ 奇跡だって起こせる",
+          "audioStart": 221.8,
+          "audioEnd": 226.44,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {

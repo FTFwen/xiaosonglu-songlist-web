@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-262",
       "rowKey": "衡山路宛平路",
       "audioSha256": "f64b2d60d7a08da26307b41d3249ddfa5f3f7e2192b185717d4a350362194fe2",
@@ -193,7 +193,7 @@
       "sourceSha256": "53cd45d037ad73db444877ae3dffea15b0a5f2c2d427854a827759585fbe5b74",
       "durationSeconds": 236.117333,
       "humanVerified": false,
-      "evidenceSha256": "4ef507f1d1e9d747949dddbc83579fcbf923c653e9bf5aa5d6df0e3dcd7b0b75",
+      "evidenceSha256": "001d4fd290e94b7834d6571734a4d48390dc564e5512dcab0604afbc7582066c",
       "sections": [
         {
           "sourceIndices": [
@@ -210,6 +210,8 @@
             13,
             14,
             15,
+            16,
+            17,
             19,
             20,
             21,
@@ -225,6 +227,7 @@
             31,
             32,
             33,
+            34,
             35,
             36,
             37,
@@ -248,10 +251,10 @@
           "sourceIndex": 4,
           "sourceTime": 31.474,
           "sourceText": "只身孤影突然有魅力",
-          "audioStart": 33.14174775851763,
-          "audioEnd": 33.19174775851763,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 33.08,
+          "audioEnd": 36.48,
+          "similarity": 0.9,
+          "kind": "observed"
         },
         {
           "sourceIndex": 5,
@@ -266,10 +269,10 @@
           "sourceIndex": 6,
           "sourceTime": 36.892,
           "sourceText": "像自然厌恶着真空",
-          "audioStart": 38.78416216216216,
-          "audioEnd": 38.83416216216216,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 38.82,
+          "audioEnd": 42.72,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 7,
@@ -338,10 +341,10 @@
           "sourceIndex": 14,
           "sourceTime": 71.959,
           "sourceText": "撕掉作业本的角落",
-          "audioStart": 73.6222163720697,
-          "audioEnd": 73.6722163720697,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 73.74000000000001,
+          "audioEnd": 76.82,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 15,
@@ -350,6 +353,24 @@
           "audioStart": 76.82,
           "audioEnd": 79.26,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 77.448,
+          "sourceText": "直到肚子空空",
+          "audioStart": 79.26,
+          "audioEnd": 81.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 81.877,
+          "sourceText": "我就回家了 真没用",
+          "audioStart": 82.78,
+          "audioEnd": 86.65333333333332,
+          "similarity": 0.72,
           "kind": "observed"
         },
         {
@@ -392,10 +413,10 @@
           "sourceIndex": 23,
           "sourceTime": 120.217,
           "sourceText": "太在意反而是诅咒",
-          "audioStart": 121.93421747328723,
-          "audioEnd": 121.98421747328723,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 122.12,
+          "audioEnd": 125.92,
+          "similarity": 0.7384615384615385,
+          "kind": "observed"
         },
         {
           "sourceIndex": 24,
@@ -419,10 +440,10 @@
           "sourceIndex": 26,
           "sourceTime": 133.981,
           "sourceText": "右手比作枪抵住喉咙",
-          "audioStart": 135.94630576208178,
-          "audioEnd": 135.9963057620818,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 135.78,
+          "audioEnd": 139.28,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 27,
@@ -437,10 +458,10 @@
           "sourceIndex": 28,
           "sourceTime": 140.437,
           "sourceText": "至少不用再嫌作业多",
-          "audioStart": 142.2919510978044,
-          "audioEnd": 142.3419510978044,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 142.28,
+          "audioEnd": 143.68,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
         },
         {
           "sourceIndex": 29,
@@ -488,6 +509,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 34,
+          "sourceTime": 165.032,
+          "sourceText": "趁月亮还没有坠落",
+          "audioStart": 167.32,
+          "audioEnd": 168.66,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 35,
           "sourceTime": 189.572,
           "sourceText": "夜不归宿也是一种",
@@ -527,10 +557,10 @@
           "sourceIndex": 39,
           "sourceTime": 204.744,
           "sourceText": "还是会去怀旧",
-          "audioStart": 206.64336713995942,
-          "audioEnd": 206.69336713995943,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 207,
+          "audioEnd": 207.66,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 40,

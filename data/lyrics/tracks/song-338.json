@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-338",
       "rowKey": "光与影的对白",
       "audioSha256": "e478a10095ab9c79ca9430143d05c4fcc8d99fefe70103b86d4c9c3dce605184",
@@ -194,19 +194,361 @@
       "sourceSha256": "50f1544d798a2f5adb83ffd54f52bec66511c2cb2a9e94218adca8d4dba779c0",
       "durationSeconds": 245.312,
       "humanVerified": false,
-      "evidenceSha256": "b19bfc61077eac1192bf42d3d4bb3c90cfd8ca5680a057d460f20e2a8f1b6a39",
+      "evidenceSha256": "1d0c775f91a18062e6d6046960076966d79e674ee0757536e38071045f7f2ff0",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
             41,
             42,
             43,
             44,
-            46
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 25,
+          "sourceText": "当重逢你清澈眼睛",
+          "audioStart": 23.519999999999996,
+          "audioEnd": 27.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 28.04,
+          "sourceText": "围困我在孤岛的潮汐退去",
+          "audioStart": 27.5,
+          "audioEnd": 31.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 31.94,
+          "sourceText": "蔚蓝涌向干涸心扉印记",
+          "audioStart": 31.24,
+          "audioEnd": 35.24,
+          "similarity": 0.8210526315789475,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 35.97,
+          "sourceText": "不要急于将我唤醒",
+          "audioStart": 35.24,
+          "audioEnd": 37.42,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 39.11,
+          "sourceText": "即使幸福仅是片刻相聚",
+          "audioStart": 40.18,
+          "audioEnd": 42.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 42.69,
+          "sourceText": "敲下音符不为叹息",
+          "audioStart": 42.22,
+          "audioEnd": 45.26,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.14,
+          "sourceText": "循糯米香漫步街井 大快朵颐",
+          "audioStart": 45.582331838565025,
+          "audioEnd": 45.63233183856502,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.38,
+          "sourceText": "佳酿一盏听女儿意气",
+          "audioStart": 48.74,
+          "audioEnd": 51.44,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 52.21,
+          "sourceText": "雨露沾衣 信手拈起",
+          "audioStart": 51.44,
+          "audioEnd": 54.3,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.81,
+          "sourceText": "一花竟藏一世界欢喜",
+          "audioStart": 54.5,
+          "audioEnd": 56.913333333333334,
+          "similarity": 0.8250000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 57.66,
+          "sourceText": "寒星坠地 白鸟飞去",
+          "audioStart": 57,
+          "audioEnd": 59.76,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 60.18,
+          "sourceText": "千宵灯火转眼便览尽",
+          "audioStart": 60.5,
+          "audioEnd": 61.9,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 65.56,
+          "sourceText": "都历历铭记",
+          "audioStart": 64.68,
+          "audioEnd": 66.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 67.89,
+          "sourceText": "将故事传颂吧",
+          "audioStart": 66.92,
+          "audioEnd": 69.36,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 70.27,
+          "sourceText": "风携它远追",
+          "audioStart": 69.36,
+          "audioEnd": 72.4,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 73.26,
+          "sourceText": "向宿命改写时",
+          "audioStart": 72.4,
+          "audioEnd": 74.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 75.29,
+          "sourceText": "字句皆成碑",
+          "audioStart": 74.86,
+          "audioEnd": 76.9,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 78.76,
+          "sourceText": "你脸颊热泪",
+          "audioStart": 77.96,
+          "audioEnd": 80.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 80.92,
+          "sourceText": "绝非被谁取笑的愚昧",
+          "audioStart": 80.12,
+          "audioEnd": 83.06,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 84.86,
+          "sourceText": "愿歌声给些许快慰",
+          "audioStart": 84.2,
+          "audioEnd": 87.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 112.64,
+          "sourceText": "雨滴琴键上跃动不息",
+          "audioStart": 112.54,
+          "audioEnd": 114.94,
+          "similarity": 0.7560000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 115.49,
+          "sourceText": "除岁雪临 檐下相倚",
+          "audioStart": 114.94,
+          "audioEnd": 118.05333333333333,
+          "similarity": 0.8217391304347827,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 118.29,
+          "sourceText": "听我诉说闪耀的光阴",
+          "audioStart": 118,
+          "audioEnd": 120.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 121.19,
+          "sourceText": "小指勾起 一言为定",
+          "audioStart": 121.06,
+          "audioEnd": 122.98,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 123.62,
+          "sourceText": "夏虫振翅向灼热光明",
+          "audioStart": 123.42,
+          "audioEnd": 128.14,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 128.82,
+          "sourceText": "为挚爱而叙",
+          "audioStart": 128.14,
+          "audioEnd": 130.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 131.27,
+          "sourceText": "听共鸣回响吧",
+          "audioStart": 130.76,
+          "audioEnd": 132.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 133.34,
+          "sourceText": "呐喊正纷飞",
+          "audioStart": 132.81881081081082,
+          "audioEnd": 132.86881081081083,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 136.82,
+          "sourceText": "跌落重来便是",
+          "audioStart": 136.28,
+          "audioEnd": 138.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 138.92,
+          "sourceText": "启程就无悔",
+          "audioStart": 139.1,
+          "audioEnd": 141.36,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 142.09,
+          "sourceText": "你一路喜悲",
+          "audioStart": 141.36,
+          "audioEnd": 142.62,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 144.28,
+          "sourceText": "又怎会无人了解体会",
+          "audioStart": 143.6,
+          "audioEnd": 147.72,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 148.27,
+          "sourceText": "旅途未完 千山万水空白待绘",
+          "audioStart": 147.72,
+          "audioEnd": 153.82,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 41,
           "sourceTime": 171.05,
@@ -244,12 +586,120 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 45,
+          "sourceTime": 185.73,
+          "sourceText": "答案落定覆上姓名",
+          "audioStart": 185.22,
+          "audioEnd": 186.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 46,
           "sourceTime": 189.51,
           "sourceText": "为了你唱下去",
           "audioStart": 188.46,
           "audioEnd": 190.62,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 191.87,
+          "sourceText": "为你将希冀传递",
+          "audioStart": 190.62,
+          "audioEnd": 194.6,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 195.34,
+          "sourceText": "歌声将你我紧系",
+          "audioStart": 195.14,
+          "audioEnd": 199.46,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 200.25,
+          "sourceText": "最黯淡的一个",
+          "audioStart": 199.46,
+          "audioEnd": 201.28,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 202.32,
+          "sourceText": "梦最为炽热",
+          "audioStart": 201.58950458715597,
+          "audioEnd": 201.63950458715598,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 205.7,
+          "sourceText": "万千孤单焰火",
+          "audioStart": 205.06666666666666,
+          "audioEnd": 207.20000000000002,
+          "similarity": 0.7941176470588235,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 207.84,
+          "sourceText": "让这虚构灵魂鲜活",
+          "audioStart": 207.3,
+          "audioEnd": 210.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 211.19,
+          "sourceText": "至少在这一刻",
+          "audioStart": 210.52,
+          "audioEnd": 213.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 214.38,
+          "sourceText": "热爱不问为何",
+          "audioStart": 214.46,
+          "audioEnd": 216.54,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 217.25,
+          "sourceText": "存在为将心声响彻",
+          "audioStart": 216.54,
+          "audioEnd": 220.69333333333333,
+          "similarity": 0.7125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 223.2,
+          "sourceText": "多少岁月想要伴你走过",
+          "audioStart": 222,
+          "audioEnd": 227.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 228.46,
+          "sourceText": "燕回春野 蝉鸣夏夜",
+          "audioStart": 227.64,
+          "audioEnd": 230.36,
+          "similarity": 0.8400000000000001,
           "kind": "observed"
         }
       ],

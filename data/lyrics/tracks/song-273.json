@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-273",
       "rowKey": "夏之回忆",
       "audioSha256": "bffbfed5004edca62c51a34c89f6d021ff0e4d99ee630959c5ef4853bb42de51",
@@ -194,21 +194,53 @@
       "sourceSha256": "8dfdfd2f645c9e1ef00cc7c1e5a72ca873a1a06fa5e4612ff0cefe51c743fe57",
       "durationSeconds": 231.935333,
       "humanVerified": false,
-      "evidenceSha256": "f5121023a74118e92b4476af87ec9023a0f176a36e430741656bbe9f20dd9801",
+      "evidenceSha256": "4b8a16c428f3437c813a9a64414df3b45c45a79eac0f0499c08a6c440d91f3b9",
       "sections": [
         {
           "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
             19,
             20,
             21,
             22,
-            23
-          ]
-        },
-        {
-          "sourceIndices": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
             48,
             49,
+            50,
             51,
             52,
             53,
@@ -219,6 +251,105 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 30.631,
+          "sourceText": "花海的中心",
+          "audioStart": 31.58,
+          "audioEnd": 35.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 36.363,
+          "sourceText": "黄昏雪景",
+          "audioStart": 37.30596561001286,
+          "audioEnd": 37.35596561001286,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 39.18,
+          "sourceText": "十年花期",
+          "audioStart": 40.12,
+          "audioEnd": 42.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 41.948,
+          "sourceText": "月下的影",
+          "audioStart": 42.52,
+          "audioEnd": 45.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 44.78,
+          "sourceText": "那些曾经",
+          "audioStart": 45.2,
+          "audioEnd": 48.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 47.63,
+          "sourceText": "所有回忆",
+          "audioStart": 48.18,
+          "audioEnd": 50.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 50.414,
+          "sourceText": "化为泪滴",
+          "audioStart": 51.4,
+          "audioEnd": 53.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 53.164,
+          "sourceText": "悄无声息",
+          "audioStart": 53.93936170212766,
+          "audioEnd": 53.98936170212766,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 55.114,
+          "sourceText": "如花凋零般沉入了心底",
+          "audioStart": 55.74,
+          "audioEnd": 60.1,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 59.631,
+          "sourceText": "眼前夏季",
+          "audioStart": 60.20741553874028,
+          "audioEnd": 60.257415538740275,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 61.796,
+          "sourceText": "烟火划过穹宇",
+          "audioStart": 62.348649685601615,
+          "audioEnd": 62.39864968560161,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 19,
           "sourceTime": 64.497,
@@ -241,10 +372,10 @@
           "sourceIndex": 21,
           "sourceTime": 70.197,
           "sourceText": "那是厚重的云",
-          "audioStart": 70.74375785881085,
-          "audioEnd": 70.79375785881085,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 70.76,
+          "audioEnd": 73.5,
+          "similarity": 0.9,
+          "kind": "observed"
         },
         {
           "sourceIndex": 22,
@@ -265,6 +396,222 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 77.879,
+          "sourceText": "和未得到过的回应",
+          "audioStart": 78.6,
+          "audioEnd": 80.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 83.997,
+          "sourceText": "回忆随天空中烟火幻灭",
+          "audioStart": 84.17999999999999,
+          "audioEnd": 87.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 86.714,
+          "sourceText": "只留下初见那惊鸿一瞥",
+          "audioStart": 87.26,
+          "audioEnd": 90.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 89.964,
+          "sourceText": "多想时间",
+          "audioStart": 90.54,
+          "audioEnd": 91.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 91.43,
+          "sourceText": "不再往前",
+          "audioStart": 91.93519886363637,
+          "audioEnd": 91.98519886363637,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 92.78,
+          "sourceText": "就停在那一天",
+          "audioStart": 93.22,
+          "audioEnd": 94.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 95.247,
+          "sourceText": "花瓣在水面随着风摇曳",
+          "audioStart": 96.34,
+          "audioEnd": 98.48,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 97.903,
+          "sourceText": "可泪却在眼眶之中碎裂",
+          "audioStart": 98.48,
+          "audioEnd": 101.82,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 101.247,
+          "sourceText": "伸出手了却",
+          "audioStart": 101.82,
+          "audioEnd": 102.74,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 102.666,
+          "sourceText": "抓不住一切",
+          "audioStart": 103.56,
+          "audioEnd": 104.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 104.149,
+          "sourceText": "只剩下呜咽",
+          "audioStart": 104.7,
+          "audioEnd": 105.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 106.882,
+          "sourceText": "记忆总是在猛然间涌入脑海里",
+          "audioStart": 107.42,
+          "audioEnd": 113.02,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 112.548,
+          "sourceText": "明明我告诉自己必须忘记",
+          "audioStart": 113.02,
+          "audioEnd": 118.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 117.917,
+          "sourceText": "可每当夜色将苍穹占据",
+          "audioStart": 118.24,
+          "audioEnd": 121.12,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 120.433,
+          "sourceText": "总是忍不住的看向天际",
+          "audioStart": 121.12,
+          "audioEnd": 124.48,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 123.865,
+          "sourceText": "独自一个人叹息",
+          "audioStart": 124.78,
+          "audioEnd": 127.26,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 126.715,
+          "sourceText": "又错过一个花期",
+          "audioStart": 127.26,
+          "audioEnd": 131.28,
+          "similarity": 0.65,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 154.432,
+          "sourceText": "回忆随天空中烟火幻灭",
+          "audioStart": 154.94,
+          "audioEnd": 157.86,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 157.304,
+          "sourceText": "只留下初见那惊鸿一瞥",
+          "audioStart": 157.86,
+          "audioEnd": 161.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 160.496,
+          "sourceText": "多想时间",
+          "audioStart": 161.1,
+          "audioEnd": 162.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 161.996,
+          "sourceText": "不再往前",
+          "audioStart": 162.46,
+          "audioEnd": 163.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 163.313,
+          "sourceText": "就停在那一天",
+          "audioStart": 164.1,
+          "audioEnd": 166.16,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 165.746,
+          "sourceText": "花瓣在水面随着风摇曳",
+          "audioStart": 166.16,
+          "audioEnd": 169.04,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 168.512,
+          "sourceText": "可泪却在眼眶之中碎裂",
+          "audioStart": 169.04,
+          "audioEnd": 172.14,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 48,
           "sourceTime": 171.86,
           "sourceText": "伸出手了却",
@@ -280,6 +627,15 @@
           "audioStart": 174.16,
           "audioEnd": 175.24,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 174.611,
+          "sourceText": "只剩下呜咽",
+          "audioStart": 175.46,
+          "audioEnd": 175.94,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {
@@ -304,10 +660,10 @@
           "sourceIndex": 53,
           "sourceTime": 188.461,
           "sourceText": "可每当夜色将苍穹占据",
-          "audioStart": 189.06742057488654,
-          "audioEnd": 189.11742057488655,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 188.82,
+          "audioEnd": 189.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 54,

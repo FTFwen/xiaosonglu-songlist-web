@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-84",
       "rowKey": "二人セゾン",
       "audioSha256": "142302705807ffe6c4c9432c5aafb7352bcf1540aa8d393a431771c6eedef6d9",
@@ -196,7 +196,7 @@
       "sourceSha256": "437ba266c64dc0e78b4a29e00ceef9aa98497a4448e2240ea7912f041d91804f",
       "durationSeconds": 286.998435,
       "humanVerified": false,
-      "evidenceSha256": "0536f2b27c35ec03142c795d394910c7a67754e618ccd39546c26a69d99ffb0d",
+      "evidenceSha256": "00a905b612e10109b7d0e09040c0eb545f22ab3b0b62fa1af3746cbea9c5355b",
       "sections": [
         {
           "sourceIndices": [
@@ -214,25 +214,34 @@
             17,
             21,
             25,
+            26,
             27,
-            29
-          ]
-        },
-        {
-          "sourceIndices": [
+            29,
+            30,
+            31,
+            35,
+            36,
             39,
+            40,
+            41,
             42,
             44,
+            46,
+            48,
             49,
+            50,
             53,
+            54,
             55,
+            56,
             57,
             58,
             59,
             60,
             61,
             62,
-            63
+            63,
+            65
           ]
         }
       ],
@@ -364,6 +373,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 98.64,
+          "sourceText": "昨日と違った景色よ",
+          "audioStart": 101.22631484794276,
+          "audioEnd": 101.27631484794276,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 105.37,
           "sourceText": "生きるとは変わること",
@@ -382,6 +400,42 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 30,
+          "sourceTime": 125.03,
+          "sourceText": "何かの香りがしてたのに",
+          "audioStart": 126.86,
+          "audioEnd": 131.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 128.31,
+          "sourceText": "振り返る余裕とか",
+          "audioStart": 131.08,
+          "audioEnd": 133.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 143.38,
+          "sourceText": "そんな僕を連れ出してくれたんだ",
+          "audioStart": 145.9,
+          "audioEnd": 152.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 150.7,
+          "sourceText": "What made you do that",
+          "audioStart": 152.9,
+          "audioEnd": 155.24,
+          "similarity": 0.8484848484848485,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 39,
           "sourceTime": 159.66,
           "sourceText": "そのどれが欠けたって",
@@ -389,6 +443,24 @@
           "audioEnd": 166,
           "similarity": 0.7,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 163.4,
+          "sourceText": "永遠は生まれない",
+          "audioStart": 166.07633692458376,
+          "audioEnd": 166.12633692458377,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 166.25,
+          "sourceText": "二人セゾン二人セゾン",
+          "audioStart": 168.9235455435847,
+          "audioEnd": 168.97354554358472,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 42,
@@ -409,12 +481,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 46,
+          "sourceTime": 188.44,
+          "sourceText": "忘れないで",
+          "audioStart": 190.62,
+          "audioEnd": 193.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 197.25,
+          "sourceText": "満開の日を思ったことはあったか?",
+          "audioStart": 199.82,
+          "audioEnd": 205.3,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 49,
           "sourceTime": 204.47,
           "sourceText": "想像しなきゃ夢は見られない",
           "audioStart": 208.66,
           "audioEnd": 213.64,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 210.82,
+          "sourceText": "心の窓",
+          "audioStart": 213.64,
+          "audioEnd": 217.74,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -427,13 +526,31 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 54,
+          "sourceTime": 225.44,
+          "sourceText": "君はセゾン君はセゾン",
+          "audioStart": 228.13634573304157,
+          "audioEnd": 228.18634573304158,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 55,
           "sourceTime": 228.97,
           "sourceText": "僕の前に現れて",
           "audioStart": 231.62,
-          "audioEnd": 235.16,
-          "similarity": 0.7142857142857143,
+          "audioEnd": 233.6,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 232.71,
+          "sourceText": "君はセゾン君はセゾン",
+          "audioStart": 235.52791836734696,
+          "audioEnd": 235.57791836734697,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 57,
@@ -495,6 +612,15 @@
           "sourceText": "思い出はカレンダー",
           "audioStart": 264.64,
           "audioEnd": 269.76,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 277.2,
+          "sourceText": "僕もセゾン",
+          "audioStart": 279.06,
+          "audioEnd": 282.38,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         }

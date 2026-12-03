@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-18",
       "rowKey": "虫儿飞",
       "audioSha256": "ba59281faf209a2a2798830cfe2323730c0c38e702e09c147f460717758e41c8",
@@ -192,10 +192,15 @@
       "sourceSha256": "240df0838649adf47dc87e0e7196e66dfdc4eea72080e943d0c411c64030db60",
       "durationSeconds": 104.35068,
       "humanVerified": false,
-      "evidenceSha256": "9a0a72a550babc50b9edfaca1c4bd47913179bf6daf3179e735a9f81706174df",
+      "evidenceSha256": "0c044241914ecea99629cf531bc72146a02b1aa137e2ca7a73d3951e6042d4f7",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
             11,
             12,
             13,
@@ -205,6 +210,51 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 24.66,
+          "sourceText": "你在思念谁",
+          "audioStart": 30.820000000000004,
+          "audioEnd": 37,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 31.77,
+          "sourceText": "天上的星星流泪",
+          "audioStart": 38,
+          "audioEnd": 42.379999999999995,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 36.25,
+          "sourceText": "地上的玫瑰枯萎",
+          "audioStart": 42.7,
+          "audioEnd": 47.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 40.91,
+          "sourceText": "冷风吹冷风吹",
+          "audioStart": 47.3,
+          "audioEnd": 51.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 45.68,
+          "sourceText": "只要有你陪",
+          "audioStart": 51.83687969924812,
+          "audioEnd": 51.88687969924812,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 11,
           "sourceTime": 51.55,

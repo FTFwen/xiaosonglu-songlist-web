@@ -220,7 +220,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-93",
       "rowKey": "夏恋慕",
       "audioSha256": "df46b044f308fdb0666881139312fbf33ec8015661d60cdfdea45ed76be9cf7e",
@@ -228,20 +228,187 @@
       "sourceSha256": "79d882f3e18d96d9b0b099b91b5cb2c78be07efebd57a76179b50e2159627d93",
       "durationSeconds": 263.221202,
       "humanVerified": false,
-      "evidenceSha256": "697cdda1bbd00b6b5f31277bc8e9bf415f0ae45566d9fbb218235cd6a18d5536",
+      "evidenceSha256": "7b089510e27cf419e656e52a17cf17e3594e5c76054eede33c5f1c4a07434df2",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
             24,
             25,
             26,
             28,
             29,
-            30
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 32,
+          "sourceText": "まだ夏の匂いが",
+          "audioStart": 34.42,
+          "audioEnd": 40.42,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 38.5,
+          "sourceText": "潤んだ瞳を歪めているんだ",
+          "audioStart": 43.14,
+          "audioEnd": 47.82,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 59,
+          "sourceText": "ゆらりゆらり揺れる水面に",
+          "audioStart": 61.199999999999996,
+          "audioEnd": 64.58,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 65,
+          "sourceText": "僕は君の隣で いいの",
+          "audioStart": 66.98,
+          "audioEnd": 72.92,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 71,
+          "sourceText": "ひらり光るその眼差しで",
+          "audioStart": 72.92,
+          "audioEnd": 75.76,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 76,
+          "sourceText": "夏色に心を躍る",
+          "audioStart": 78.44,
+          "audioEnd": 78.49,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 81,
+          "sourceText": "こぼれそうな恋が染まる",
+          "audioStart": 83.96,
+          "audioEnd": 88,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 94,
+          "sourceText": "君に好きって言えないな",
+          "audioStart": 96.86,
+          "audioEnd": 101.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 100,
+          "sourceText": "景色は滲んでまた",
+          "audioStart": 102.03,
+          "audioEnd": 102.08,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 106,
+          "sourceText": "君のことを思い出にしたくない",
+          "audioStart": 107.2,
+          "audioEnd": 112.8,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 110.5,
+          "sourceText": "青く夏が暮れていく",
+          "audioStart": 112.8,
+          "audioEnd": 117.08,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 116.5,
+          "sourceText": "まだあの鈴の音が",
+          "audioStart": 119.66000000000001,
+          "audioEnd": 123.34,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 121.2,
+          "sourceText": "浮かんだ僕を揺らしているんだ",
+          "audioStart": 125.34,
+          "audioEnd": 130.07999999999998,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 133,
+          "sourceText": "それだけで 良かった はずなのに",
+          "audioStart": 134.72,
+          "audioEnd": 142.08,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 143,
+          "sourceText": "ぽたりぽたり通る夏の日",
+          "audioStart": 145.64,
+          "audioEnd": 150.04,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 149,
+          "sourceText": "僕は君に恋して いいの",
+          "audioStart": 150.58,
+          "audioEnd": 156.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 24,
           "sourceTime": 154.6,
@@ -294,6 +461,69 @@
           "audioStart": 201,
           "audioEnd": 204.46,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 208,
+          "sourceText": "くるり泳ぐ",
+          "audioStart": 209.84,
+          "audioEnd": 214,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 215,
+          "sourceText": "ゆらりゆらり揺れる水面に",
+          "audioStart": 216.18,
+          "audioEnd": 219.64,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 220.1,
+          "sourceText": "僕は君の隣でいいの",
+          "audioStart": 222.02,
+          "audioEnd": 227.96,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 226,
+          "sourceText": "きらり光るその眼差しで",
+          "audioStart": 228.6,
+          "audioEnd": 230.84,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 231,
+          "sourceText": "夏色に心は躍る",
+          "audioStart": 232.32,
+          "audioEnd": 237.32,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 236,
+          "sourceText": "泡のようには儚いような",
+          "audioStart": 239.02,
+          "audioEnd": 243.32,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 242,
+          "sourceText": "こぼれそうな恋は染まる",
+          "audioStart": 244.38,
+          "audioEnd": 248.32,
+          "similarity": 0.8,
           "kind": "observed"
         }
       ],

@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-232",
       "rowKey": "∞ TIMEs",
       "audioSha256": "83d0647ab3b99db1e700a39b96fd84a002f826af3677ad47d6cc406f6bee5e3a",
@@ -197,11 +197,12 @@
       "sourceSha256": "55712eb7e6c22cc1031866ebae56f9a50508dbe04c135e030a6f43830a87d2c5",
       "durationSeconds": 205.705215,
       "humanVerified": false,
-      "evidenceSha256": "548008d78d52784d33c139269a0185be92320d0e7e380313f8dd599022e53aab",
+      "evidenceSha256": "eba0774b2b2f9dff3a7493aadd8463228fd5a0dbadd865d803e6e398649ec925",
       "sections": [
         {
           "sourceIndices": [
             3,
+            4,
             5,
             6,
             7,
@@ -216,7 +217,27 @@
             16,
             17,
             18,
-            19
+            19,
+            20,
+            21,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47
           ]
         }
       ],
@@ -228,6 +249,15 @@
           "audioStart": 33.36,
           "audioEnd": 36.22,
           "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 21.87,
+          "sourceText": "我的眼",
+          "audioStart": 36.22,
+          "audioEnd": 37.38,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -270,10 +300,10 @@
           "sourceIndex": 9,
           "sourceTime": 31.98,
           "sourceText": "你扬起脸",
-          "audioStart": 46.470289855072465,
-          "audioEnd": 46.52028985507246,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 46.26,
+          "audioEnd": 47.48,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
         },
         {
           "sourceIndex": 10,
@@ -342,10 +372,10 @@
           "sourceIndex": 17,
           "sourceTime": 61.62,
           "sourceText": "多少缱绻以吻封缄",
-          "audioStart": 75.85776536312848,
-          "audioEnd": 75.90776536312848,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 75.92,
+          "audioEnd": 78.42,
+          "similarity": 0.8117647058823529,
+          "kind": "observed"
         },
         {
           "sourceIndex": 18,
@@ -363,6 +393,186 @@
           "audioStart": 82.48,
           "audioEnd": 84.74,
           "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 70.47,
+          "sourceText": "我的思念",
+          "audioStart": 84.74,
+          "audioEnd": 86.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 72.09,
+          "sourceText": "到你身边",
+          "audioStart": 86.48,
+          "audioEnd": 90.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 91.442,
+          "sourceText": "多少次兜兜转转回到原点",
+          "audioStart": 105.44,
+          "audioEnd": 109.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 95.044,
+          "sourceText": "还有些",
+          "audioStart": 109.38,
+          "audioEnd": 110.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 95.989,
+          "sourceText": "多侥幸拥有的遇见",
+          "audioStart": 111.04,
+          "audioEnd": 112.56,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 98.208,
+          "sourceText": "在此刻悄悄上演",
+          "audioStart": 112.56,
+          "audioEnd": 115.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 100.576,
+          "sourceText": "你说故事到下一篇",
+          "audioStart": 115.04,
+          "audioEnd": 117.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 102.78,
+          "sourceText": "主角是否还要擦肩",
+          "audioStart": 117.1,
+          "audioEnd": 119.1,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 105.132,
+          "sourceText": "短暂无言",
+          "audioStart": 119.38,
+          "audioEnd": 121.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 107.184,
+          "sourceText": "微红了谁笑眼",
+          "audioStart": 121.32,
+          "audioEnd": 124,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 109.68,
+          "sourceText": "偏 在人潮中流连",
+          "audioStart": 124,
+          "audioEnd": 127.88,
+          "similarity": 0.8624999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 113.688,
+          "sourceText": "不觉间 重逢在姗姗来迟的夏夜",
+          "audioStart": 127.88,
+          "audioEnd": 134.5,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 120.26,
+          "sourceText": "与你附耳再诉万语千言",
+          "audioStart": 134.5,
+          "audioEnd": 139.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 125.308,
+          "sourceText": "此刻到永远",
+          "audioStart": 139.38,
+          "audioEnd": 142.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 127.988,
+          "sourceText": "多少次回头总对上你含笑的眼",
+          "audioStart": 142.16,
+          "audioEnd": 146.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 131.955,
+          "sourceText": "多少次落笔仍会回味留恋",
+          "audioStart": 146.12,
+          "audioEnd": 148.58,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 134.818,
+          "sourceText": "多少岁月以吻封缄",
+          "audioStart": 149.06,
+          "audioEnd": 150.84,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 137.134,
+          "sourceText": "多少次我奔跑向前不再怕明天",
+          "audioStart": 151.54,
+          "audioEnd": 155.3,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 141.158,
+          "sourceText": "恍惚间记忆里的麦田",
+          "audioStart": 155.3,
+          "audioEnd": 157.88,
+          "similarity": 0.8250000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 143.67,
+          "sourceText": "你在其间",
+          "audioStart": 157.88,
+          "audioEnd": 159.58,
+          "similarity": 0.75,
           "kind": "observed"
         }
       ],

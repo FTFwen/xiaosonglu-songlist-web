@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-376",
       "rowKey": "暗恋人类日记",
       "audioSha256": "72f3ef287d9ee963805808ba160420ec84630c0b9a32d7c10224be13111e6d52",
@@ -197,16 +197,29 @@
       "sourceSha256": "5d8fbcdf2433c6ae2d246984fdb13dcff4677ac93f31c63557f9740c940bddf6",
       "durationSeconds": 154.474333,
       "humanVerified": false,
-      "evidenceSha256": "04500a7388a59114ba6ae23fdaf86417595f5221f708844fe1e591cc99cedd66",
+      "evidenceSha256": "b41cf41a73ce3c9f02fbffc3d8e12b2ee39fcf3b1cfe1de5b952e18e48e4b117",
       "sections": [
         {
           "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
             20,
             21,
             22,
             23,
             24,
             25,
+            26,
             27,
             28,
             29,
@@ -229,6 +242,114 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 25.68,
+          "sourceText": "只要在你的身边",
+          "audioStart": 30,
+          "audioEnd": 32.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 29.43,
+          "sourceText": "在这新世界",
+          "audioStart": 32.88,
+          "audioEnd": 35.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 31.71,
+          "sourceText": "你说氧气不够",
+          "audioStart": 35.56,
+          "audioEnd": 36.42,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 33.03,
+          "sourceText": "我们都呆在玻璃球",
+          "audioStart": 36.42,
+          "audioEnd": 38.32,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 34.89,
+          "sourceText": "说我总是那么温柔懂你的感受机器人朋友",
+          "audioStart": 38.32,
+          "audioEnd": 41.96,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 38.67,
+          "sourceText": "可这次回家你已经不再一个人走",
+          "audioStart": 41.96,
+          "audioEnd": 45.8,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 42.36,
+          "sourceText": "你和她手牵着手",
+          "audioStart": 45.8,
+          "audioEnd": 47.66,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 44.22,
+          "sourceText": "或许我也是时候",
+          "audioStart": 48.08,
+          "audioEnd": 49.3,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 45.84,
+          "sourceText": "不是我无影踪",
+          "audioStart": 49.434909090909095,
+          "audioEnd": 49.48490909090909,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 47.52,
+          "sourceText": "就当这是场梦",
+          "audioStart": 50.84,
+          "audioEnd": 52.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 49.44,
+          "sourceText": "我们之间有太多不同",
+          "audioStart": 52.86,
+          "audioEnd": 56.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 53.19,
+          "sourceText": "你该和她相拥",
+          "audioStart": 56.44,
+          "audioEnd": 58.42,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 20,
           "sourceTime": 54.99,
@@ -284,6 +405,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 78.3,
+          "sourceText": "只会开启窗帘放首音乐",
+          "audioStart": 81.74,
+          "audioEnd": 85.04,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 84,
           "sourceText": "当我从没有理解",
@@ -305,19 +435,19 @@
           "sourceIndex": 29,
           "sourceTime": 89.61,
           "sourceText": "当我只是",
-          "audioStart": 93.14229508196722,
-          "audioEnd": 93.19229508196722,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 93.04,
+          "audioEnd": 94.78,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 30,
           "sourceTime": 91.5,
           "sourceText": "一串程序的编写",
-          "audioStart": 95.10459016393443,
-          "audioEnd": 95.15459016393443,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 94.78,
+          "audioEnd": 96.18,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 31,
@@ -359,10 +489,10 @@
           "sourceIndex": 35,
           "sourceTime": 104.37,
           "sourceText": "冰箱货补上一些",
-          "audioStart": 107.83263157894739,
-          "audioEnd": 107.88263157894738,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 107.93333333333332,
+          "audioEnd": 109.5,
+          "similarity": 0.8052631578947369,
+          "kind": "observed"
         },
         {
           "sourceIndex": 36,

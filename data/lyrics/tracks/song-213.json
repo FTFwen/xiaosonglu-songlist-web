@@ -164,7 +164,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-213",
       "rowKey": "花と水飴、最終電車",
       "audioSha256": "420683a0298319ebec277b7316db2b796bfe40e4857b793899a135e61b0ba08c",
@@ -172,7 +172,7 @@
       "sourceSha256": "5a2a335ea0c075a89450d80e9ed147a6d059895ac88d16b5b900a23ae5d9d668",
       "durationSeconds": 295.210333,
       "humanVerified": false,
-      "evidenceSha256": "06d10cd82638613c567c8e0140f432f74795463729f27fe99e435a93788bbf76",
+      "evidenceSha256": "860540c446327ae5590cfbe4db6e08bf3d5e2c4866e7e08f24f41a96f255d4ab",
       "sections": [
         {
           "sourceIndices": [
@@ -199,11 +199,13 @@
             23,
             24,
             25,
+            26,
             29,
             30,
             31,
             32,
             33,
+            34,
             35
           ]
         }
@@ -381,6 +383,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 227.19,
+          "sourceText": "忘れても",
+          "audioStart": 228.06,
+          "audioEnd": 232.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 29,
           "sourceTime": 253.67,
           "sourceText": "結局君を忘れないまま",
@@ -423,6 +434,15 @@
           "audioStart": 266.2,
           "audioEnd": 268.72,
           "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 268.77,
+          "sourceText": "きっと きっと僕にしかわからない",
+          "audioStart": 269.48,
+          "audioEnd": 276.64,
+          "similarity": 0.6451612903225806,
           "kind": "observed"
         },
         {

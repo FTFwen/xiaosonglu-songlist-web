@@ -183,7 +183,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-21",
       "rowKey": "苏州河",
       "audioSha256": "2400bd295b236381002d0439ac8c0fb78bfa11027101fac7cbf900e2cd4ea29b",
@@ -191,7 +191,7 @@
       "sourceSha256": "5566ff61472c72c79189087bf7cc5d9d7e4e85e8815e2c9560b695bcc9815c1f",
       "durationSeconds": 238.613333,
       "humanVerified": false,
-      "evidenceSha256": "7d43ca3f40fab31315af45b92c593319e94808dee1a986bbb8cf5f163c3b9592",
+      "evidenceSha256": "e4d35df2b882d21994ee83227a7f56a4e492e7f4819592b69f19e952868d33ea",
       "sections": [
         {
           "sourceIndices": [
@@ -221,7 +221,6 @@
             26,
             27,
             28,
-            29,
             30,
             31,
             32,
@@ -244,7 +243,8 @@
             49,
             50,
             51,
-            52
+            52,
+            53
           ]
         }
       ],
@@ -289,10 +289,10 @@
           "sourceIndex": 7,
           "sourceTime": 42.12,
           "sourceText": "念一首枫桥夜泊",
-          "audioStart": 42.89204301075269,
-          "audioEnd": 42.942043010752684,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 43.18,
+          "audioEnd": 46.42,
+          "similarity": 0.65,
+          "kind": "observed"
         },
         {
           "sourceIndex": 8,
@@ -325,19 +325,19 @@
           "sourceIndex": 11,
           "sourceTime": 56.97,
           "sourceText": "帘外骤雨哀悼我们脆弱",
-          "audioStart": 57.69534003548196,
-          "audioEnd": 57.74534003548196,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 57.28,
+          "audioEnd": 65.3,
+          "similarity": 0.9,
+          "kind": "observed"
         },
         {
           "sourceIndex": 12,
           "sourceTime": 64.739,
           "sourceText": "爱只是爱",
-          "audioStart": 65.59757539917209,
-          "audioEnd": 65.64757539917208,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 65.3,
+          "audioEnd": 67.58,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 13,
@@ -361,10 +361,10 @@
           "sourceIndex": 15,
           "sourceTime": 74.828,
           "sourceText": "追怀追怀",
-          "audioStart": 76.17190789473683,
-          "audioEnd": 76.22190789473683,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 75.74,
+          "audioEnd": 77.78,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -460,10 +460,10 @@
           "sourceIndex": 26,
           "sourceTime": 129.038,
           "sourceText": "爱只是爱",
-          "audioStart": 129.76495967741934,
-          "audioEnd": 129.81495967741935,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 129.52,
+          "audioEnd": 131.92,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 27,
@@ -478,19 +478,10 @@
           "sourceIndex": 28,
           "sourceTime": 135.228,
           "sourceText": "碧空尽的深处谁也不曾存在",
-          "audioStart": 136.04633761105626,
-          "audioEnd": 136.09633761105627,
-          "similarity": null,
-          "kind": "interpolated"
-        },
-        {
-          "sourceIndex": 29,
-          "sourceTime": 139.198,
-          "sourceText": "追怀追怀",
-          "audioStart": 140.05160908193483,
-          "audioEnd": 140.10160908193484,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 137.64,
+          "audioEnd": 140.14,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 30,
@@ -559,10 +550,10 @@
           "sourceIndex": 37,
           "sourceTime": 164.358,
           "sourceText": "寒山寺建于云外",
-          "audioStart": 165.13967220791383,
-          "audioEnd": 165.18967220791384,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 165.76999999999998,
+          "audioEnd": 169.1,
+          "similarity": 0.8,
+          "kind": "observed"
         },
         {
           "sourceIndex": 38,
@@ -595,19 +586,19 @@
           "sourceIndex": 41,
           "sourceTime": 180.768,
           "sourceText": "去的去不明也不白",
-          "audioStart": 181.615667752443,
-          "audioEnd": 181.665667752443,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 181.62,
+          "audioEnd": 184.22,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 42,
           "sourceTime": 186.108,
           "sourceText": "爱只是爱",
-          "audioStart": 186.92957654723125,
-          "audioEnd": 186.97957654723126,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 186.88000000000002,
+          "audioEnd": 188.88,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 43,
@@ -697,6 +688,15 @@
           "audioStart": 217.8,
           "audioEnd": 223.32,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 222.968,
+          "sourceText": "那海市蜃楼只是爱",
+          "audioStart": 225.92,
+          "audioEnd": 232.64,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

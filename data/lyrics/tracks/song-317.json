@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-317",
       "rowKey": "爱情转移",
       "audioSha256": "628399e0ee81c3b1795149accd5dea382dfdf6302687772b239c5d39474765ca",
@@ -192,10 +192,15 @@
       "sourceSha256": "981c3f833a6e084c410b9729a0de0cf4ebccc1e3f665d52e1f45ed25ba43b6d7",
       "durationSeconds": 226.005333,
       "humanVerified": false,
-      "evidenceSha256": "a0c66e4032c074e7706408686766802048473d067f34f009504cbe32ca07d5a8",
+      "evidenceSha256": "e80d552966d8ce63c5ae378367625dd0135488f33d5b2042a3d35eadaa57dafe",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
             11,
             12,
             13,
@@ -207,11 +212,78 @@
             19,
             20,
             21,
-            22
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 31.47,
+          "sourceText": "感情是用来浏览 还是用来珍藏",
+          "audioStart": 33.42,
+          "audioEnd": 37.98,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 36.127,
+          "sourceText": "好让日子天天都过得难忘",
+          "audioStart": 37.98,
+          "audioEnd": 42.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.69,
+          "sourceText": "熬过了多久患难 湿了多少眼眶",
+          "audioStart": 42.56,
+          "audioEnd": 46.78,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 45.232,
+          "sourceText": "才能知道伤感是爱的遗产",
+          "audioStart": 47.1,
+          "audioEnd": 50.7,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 49.829,
+          "sourceText": "流浪几张双人床 换过几次信仰",
+          "audioStart": 51.7,
+          "audioEnd": 56.24,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 11,
           "sourceTime": 54.413,
@@ -234,10 +306,10 @@
           "sourceIndex": 13,
           "sourceTime": 64.122,
           "sourceText": "让上次犯的错反省出梦想",
-          "audioStart": 65.9437842289479,
-          "audioEnd": 65.9937842289479,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 67.18,
+          "audioEnd": 70.52,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 14,
@@ -318,6 +390,204 @@
           "audioStart": 109.72,
           "audioEnd": 113.94,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 112.282,
+          "sourceText": "床单上铺满花瓣 拥抱让它成长",
+          "audioStart": 114.78,
+          "audioEnd": 118.78,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 116.848,
+          "sourceText": "太拥挤就开到了别的土壤",
+          "audioStart": 118.78,
+          "audioEnd": 123.34,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 121.438,
+          "sourceText": "感情需要人接班 接近换来期望",
+          "audioStart": 123.34,
+          "audioEnd": 127.94,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 126.012,
+          "sourceText": "期望带来失望的恶性循环",
+          "audioStart": 127.94,
+          "audioEnd": 132.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 130.58,
+          "sourceText": "短暂的总是浪漫 漫长总会不满",
+          "audioStart": 133.13,
+          "audioEnd": 137.04,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 135.143,
+          "sourceText": "烧完美好青春换一个老伴",
+          "audioStart": 137.74,
+          "audioEnd": 140.98,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 139.741,
+          "sourceText": "把一个人的温暖 转移到另一个的胸膛",
+          "audioStart": 141.6,
+          "audioEnd": 146.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 144.919,
+          "sourceText": "让上次犯的错反省出梦想",
+          "audioStart": 146.82,
+          "audioEnd": 151.36,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 149.482,
+          "sourceText": "每个人都是这样 享受过提心吊胆",
+          "audioStart": 151.36,
+          "audioEnd": 154.82,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 154.019,
+          "sourceText": "才拒绝做爱情待罪的羔羊",
+          "audioStart": 157.24,
+          "audioEnd": 160.56,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 158.578,
+          "sourceText": "回忆是抓不到的月光握紧就变黑暗",
+          "audioStart": 160.56,
+          "audioEnd": 165.12,
+          "similarity": 0.9655172413793104,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 163.181,
+          "sourceText": "等虚假的背影消失于晴朗",
+          "audioStart": 165.24666666666667,
+          "audioEnd": 168.76,
+          "similarity": 0.7263157894736841,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 167.745,
+          "sourceText": "阳光在身上流转 等所有业障被原谅",
+          "audioStart": 169.68,
+          "audioEnd": 176.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 174.608,
+          "sourceText": "爱情不停站 想开往地老天荒",
+          "audioStart": 177.07333333333332,
+          "audioEnd": 181.16,
+          "similarity": 0.7676470588235295,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 179.236,
+          "sourceText": "需要多勇敢",
+          "audioStart": 181.16,
+          "audioEnd": 185.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 183.937,
+          "sourceText": "把一个人的温暖 转移到另一个的胸膛",
+          "audioStart": 185.48,
+          "audioEnd": 191.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 189.211,
+          "sourceText": "让上次犯的错反省出梦想",
+          "audioStart": 191.1,
+          "audioEnd": 195.82,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 193.935,
+          "sourceText": "每个人都是这样 享受过提心吊胆",
+          "audioStart": 195.82,
+          "audioEnd": 199.72,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 198.629,
+          "sourceText": "才拒绝做爱情待罪的羔羊",
+          "audioStart": 200.58,
+          "audioEnd": 202.8,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 203.308,
+          "sourceText": "回忆是抓不到的月光握紧就变黑暗",
+          "audioStart": 206.18,
+          "audioEnd": 209.96,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 208.033,
+          "sourceText": "等虚假的背影消失于晴朗",
+          "audioStart": 210.94,
+          "audioEnd": 214.7,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 212.78,
+          "sourceText": "阳光在身上流转 等所有业障被原谅",
+          "audioStart": 214.7,
+          "audioEnd": 222.28,
+          "similarity": 0.72,
           "kind": "observed"
         }
       ],

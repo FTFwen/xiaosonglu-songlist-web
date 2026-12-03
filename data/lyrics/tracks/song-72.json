@@ -218,7 +218,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-72",
       "rowKey": "CHASE!",
       "audioSha256": "7bec97dcd834babc31ffd8523284aa6b565b173332c19a58667b72879b8bd750",
@@ -226,7 +226,7 @@
       "sourceSha256": "fbe8701ef251e3beb050ecd7202becc9bf3bd5f82a8a67ff55f72bd6977fb30b",
       "durationSeconds": 252.517483,
       "humanVerified": false,
-      "evidenceSha256": "adbe48fd1744fa23117d4dba9a279091b44d630fd5ce77fb4b039d76ce22c98a",
+      "evidenceSha256": "ce8311b9f914cda0db2cbf5aeaf92e693678e50494278a009920c0bcaedd6e70",
       "sections": [
         {
           "sourceIndices": [
@@ -240,16 +240,26 @@
             10,
             11,
             12,
+            13,
+            14,
+            15,
+            17,
+            18,
             19,
+            21,
             22,
             23,
             24,
             25,
-            26
-          ]
-        },
-        {
-          "sourceIndices": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
             35,
             36,
             37,
@@ -349,12 +359,66 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 13,
+          "sourceTime": 65.71,
+          "sourceText": "悩んだら 君の手を握ろう",
+          "audioStart": 66.36,
+          "audioEnd": 71.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 71.35,
+          "sourceText": "なりたい自分を我慢しないでいいよ",
+          "audioStart": 71.96,
+          "audioEnd": 77.58,
+          "similarity": 0.9032258064516129,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 76.96,
+          "sourceText": "夢はいつか ほら輝き出すんだ!",
+          "audioStart": 77.58,
+          "audioEnd": 83.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 99.54,
+          "sourceText": "ステージには一つも悔いは残さない",
+          "audioStart": 100.08,
+          "audioEnd": 104.26,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 105.24,
+          "sourceText": "比べてみた 理想とリアル",
+          "audioStart": 105.75285714285714,
+          "audioEnd": 105.80285714285714,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 19,
           "sourceTime": 107.94,
           "sourceText": "まだ届かないけど感じるから",
           "audioStart": 108.44,
           "audioEnd": 113.76,
           "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 116.56,
+          "sourceText": "努力と継続 眠れない夜だって",
+          "audioStart": 119.84,
+          "audioEnd": 122.42,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -400,6 +464,78 @@
           "audioStart": 145.34,
           "audioEnd": 150.84,
           "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 165.28,
+          "sourceText": "まぶたを閉じれば 何度だって出会える",
+          "audioStart": 167.46,
+          "audioEnd": 171.4,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 169.5,
+          "sourceText": "高鳴る鼓動 信じる未来を ここに宿す",
+          "audioStart": 172.22,
+          "audioEnd": 174.46,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 175.11,
+          "sourceText": "世界が色づいて光りだす瞬間を",
+          "audioStart": 175,
+          "audioEnd": 181.14,
+          "similarity": 0.5806451612903226,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 181.03,
+          "sourceText": "君と見たい その心がアンサー",
+          "audioStart": 181.72,
+          "audioEnd": 186.7,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 188.56,
+          "sourceText": "走り出した! 思いは強くするよ",
+          "audioStart": 188.68,
+          "audioEnd": 194.82,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 194.22,
+          "sourceText": "悩んだら 君の手を握ろう",
+          "audioStart": 195.06,
+          "audioEnd": 200.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 199.86,
+          "sourceText": "なりたい自分を我慢しないでいいよ",
+          "audioStart": 200.59434433541483,
+          "audioEnd": 200.64434433541484,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 205.43,
+          "sourceText": "夢はいつか ほら輝き出すんだ!",
+          "audioStart": 206.06,
+          "audioEnd": 211.48,
+          "similarity": 1,
           "kind": "observed"
         },
         {

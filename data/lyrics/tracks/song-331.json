@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-331",
       "rowKey": "数鸭子",
       "audioSha256": "ca8b1e86302e55f1c48ed5284bad21e9a5874dd78aa5d8a41820b2f2f3d920bf",
@@ -192,11 +192,22 @@
       "sourceSha256": "7dfa03112e487c5bd99c75f9623a209bded2057f1cf62faf1327c6e4396fd6a4",
       "durationSeconds": 112.917333,
       "humanVerified": false,
-      "evidenceSha256": "8d66fe929328873912ebfa92e7e1784f8f3c762bbbb350b609ad3006333bd287",
+      "evidenceSha256": "ec6f66b78a626789da2e86ddb866b37b9316e0f6228ccd0370f7dd0f80b36bcc",
       "sections": [
         {
           "sourceIndices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
             20,
+            22,
             23,
             24,
             25,
@@ -217,12 +228,111 @@
       ],
       "lines": [
         {
+          "sourceIndex": 10,
+          "sourceTime": 33.12,
+          "sourceText": "赶鸭老爷爷",
+          "audioStart": 32.9,
+          "audioEnd": 33.98,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 35.25,
+          "sourceText": "胡子白花花",
+          "audioStart": 34.6,
+          "audioEnd": 35.64,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 37.38,
+          "sourceText": "唱呀唱着家乡戏",
+          "audioStart": 36,
+          "audioEnd": 38.28,
+          "similarity": 0.7578947368421053,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 39.54,
+          "sourceText": "还会说笑话",
+          "audioStart": 38.28,
+          "audioEnd": 39.86,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 41.7,
+          "sourceText": "小孩小孩",
+          "audioStart": 40.32,
+          "audioEnd": 42.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 43.83,
+          "sourceText": "快快上学校",
+          "audioStart": 42.54,
+          "audioEnd": 44.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 46.02,
+          "sourceText": "别考个鸭蛋抱回家",
+          "audioStart": 44.64,
+          "audioEnd": 48.88,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 50.31,
+          "sourceText": "别考个鸭蛋抱回家",
+          "audioStart": 48.88,
+          "audioEnd": 52.78,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 54.51,
+          "sourceText": "门前大桥下",
+          "audioStart": 53.22,
+          "audioEnd": 55.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 56.67,
+          "sourceText": "游过一群鸭",
+          "audioStart": 55.4,
+          "audioEnd": 57.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 20,
           "sourceTime": 58.8,
           "sourceText": "快来快来数一数",
           "audioStart": 57.26,
           "audioEnd": 59.72,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 63.09,
+          "sourceText": "门前大桥下",
+          "audioStart": 61.78,
+          "audioEnd": 63.18,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {
@@ -247,8 +357,8 @@
           "sourceIndex": 25,
           "sourceTime": 69.54,
           "sourceText": "二四六七八",
-          "audioStart": 68.20334883720932,
-          "audioEnd": 68.25334883720932,
+          "audioStart": 68.22517482517483,
+          "audioEnd": 68.27517482517483,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -256,10 +366,10 @@
           "sourceIndex": 26,
           "sourceTime": 71.67,
           "sourceText": "咕嘎咕嘎",
-          "audioStart": 70.3366511627907,
-          "audioEnd": 70.3866511627907,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 70.38,
+          "audioEnd": 72.5,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 27,
@@ -292,10 +402,10 @@
           "sourceIndex": 30,
           "sourceTime": 84.54,
           "sourceText": "赶鸭老爷爷",
-          "audioStart": 83.27290322580646,
-          "audioEnd": 83.32290322580646,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 84.34,
+          "audioEnd": 85.38,
+          "similarity": 0.75,
+          "kind": "observed"
         },
         {
           "sourceIndex": 31,
@@ -310,10 +420,10 @@
           "sourceIndex": 32,
           "sourceTime": 88.8,
           "sourceText": "唱呀唱着家乡戏",
-          "audioStart": 87.47524475524474,
-          "audioEnd": 87.52524475524474,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 87.62,
+          "audioEnd": 89.46,
+          "similarity": 0.7297297297297297,
+          "kind": "observed"
         },
         {
           "sourceIndex": 33,
@@ -328,10 +438,10 @@
           "sourceIndex": 34,
           "sourceTime": 93.12,
           "sourceText": "小孩小孩",
-          "audioStart": 91.7751048951049,
-          "audioEnd": 91.8251048951049,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 91.86,
+          "audioEnd": 93.92,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 35,

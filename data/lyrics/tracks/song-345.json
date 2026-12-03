@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-345",
       "rowKey": "一人行者",
       "audioSha256": "7adfbd03ded63f41596776f1091832fe7823ea10377863d59a66be03eb5120a9",
@@ -196,7 +196,7 @@
       "sourceSha256": "8fa20b2078043bf21727253e2bb0c82eedf2fd5a5030aabb366d6276e4b6dd1c",
       "durationSeconds": 301.888,
       "humanVerified": false,
-      "evidenceSha256": "b64e3c3f40c073f4ebe58875bcc25c19db795f7293fd6108f707d99e23358085",
+      "evidenceSha256": "80b33e8554a00e978bb8b36b6049fc59a24fa18d54070eb5cc18fb9c6b2c667d",
       "sections": [
         {
           "sourceIndices": [
@@ -204,6 +204,8 @@
             6,
             7,
             8,
+            9,
+            10,
             11,
             12
           ]
@@ -223,10 +225,10 @@
           "sourceIndex": 6,
           "sourceTime": 33.84,
           "sourceText": "说说话",
-          "audioStart": 33.88590604026846,
-          "audioEnd": 33.935906040268456,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 33.94,
+          "audioEnd": 36.44,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 7,
@@ -245,6 +247,24 @@
           "audioEnd": 44.38,
           "similarity": 1,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 44.47,
+          "sourceText": "却固执相信着前方",
+          "audioStart": 44.54,
+          "audioEnd": 48.32,
+          "similarity": 0.7043478260869565,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.53,
+          "sourceText": "有为我开出的花",
+          "audioStart": 48.52758620689655,
+          "audioEnd": 48.57758620689655,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 11,

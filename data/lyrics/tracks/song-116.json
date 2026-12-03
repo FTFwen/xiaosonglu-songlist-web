@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-116",
       "rowKey": "下个夏天的烟火",
       "audioSha256": "7222c957d7fcca77b586d3eca8ca76d71fba1f1bf28b0fb66c545336d7eaee04",
@@ -194,7 +194,7 @@
       "sourceSha256": "c45be0e49f7eb7d68a5504234258b81d26fbdabcea2fac8a7934e627c8069d60",
       "durationSeconds": 222.029229,
       "humanVerified": false,
-      "evidenceSha256": "c7defe7e61e6ecff2f5d67dd9566a839aa5a03624afbd15e3c99d0cf7899e581",
+      "evidenceSha256": "5e1ed75f5ed67b617eba99938c1e8a1828b2b60752996c3ff57156bf8b088444",
       "sections": [
         {
           "sourceIndices": [
@@ -202,21 +202,47 @@
             8,
             9,
             10,
-            11
-          ]
-        },
-        {
-          "sourceIndices": [
+            11,
+            12,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
             25,
             26,
             27,
             28,
-            29
-          ]
-        },
-        {
-          "sourceIndices": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
             51,
+            52,
             53,
             54,
             55,
@@ -277,6 +303,114 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 23.34,
+          "sourceText": "一如海 风吹过",
+          "audioStart": 23.3,
+          "audioEnd": 26.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 42.29,
+          "sourceText": "泪如雨下  跌跌撞撞",
+          "audioStart": 42.82,
+          "audioEnd": 46.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 45.43,
+          "sourceText": "热烈 得  像是 假象",
+          "audioStart": 46.12,
+          "audioEnd": 51,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 51.92,
+          "sourceText": "我的心  决堤",
+          "audioStart": 52.94,
+          "audioEnd": 54.78,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 55.1,
+          "sourceText": "在那 无可挽回 的过去",
+          "audioStart": 55.68,
+          "audioEnd": 58.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 58.31,
+          "sourceText": "只言片语  思绪骤停",
+          "audioStart": 58.94,
+          "audioEnd": 62.16,
+          "similarity": 0.8372093023255814,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 61.75,
+          "sourceText": "每个夜 都更 痛心",
+          "audioStart": 62.58,
+          "audioEnd": 63.78,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 64.54,
+          "sourceText": "当",
+          "audioStart": 64.98250000000002,
+          "audioEnd": 65.03250000000001,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 65.35,
+          "sourceText": "我不再 像 少年那般 轻狂",
+          "audioStart": 65.68,
+          "audioEnd": 69.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 68.53,
+          "sourceText": "你的 温柔 不再为我流淌",
+          "audioStart": 69.08,
+          "audioEnd": 72.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 71.32,
+          "sourceText": "我 依旧 会 为你的笑融化",
+          "audioStart": 72.26,
+          "audioEnd": 74.82,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 74.64,
+          "sourceText": "只 因是你  梦境才会被具象",
+          "audioStart": 76.26,
+          "audioEnd": 78.24,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 78.14,
           "sourceText": "即使重伤  浪漫 不会消亡",
@@ -322,12 +456,210 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 30,
+          "sourceTime": 109.5,
+          "sourceText": "我试图  遗忘",
+          "audioStart": 109.72,
+          "audioEnd": 113.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 112.74,
+          "sourceText": "无处不在  便无法埋藏",
+          "audioStart": 113.6,
+          "audioEnd": 116.54,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 115.89,
+          "sourceText": "拼凑出  重逢 希望",
+          "audioStart": 116.76,
+          "audioEnd": 121.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 122.38,
+          "sourceText": "等放晴  那天",
+          "audioStart": 122.4,
+          "audioEnd": 125.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 125.35,
+          "sourceText": "想要对你  说“ 好久不见”",
+          "audioStart": 126.04,
+          "audioEnd": 129.4,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 128.73,
+          "sourceText": "逆流光阴  我的记忆",
+          "audioStart": 129.86,
+          "audioEnd": 132.32,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 132.06,
+          "sourceText": "镌刻着你 名姓",
+          "audioStart": 132.98666666666665,
+          "audioEnd": 134.6,
+          "similarity": 0.806896551724138,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 133.77,
+          "sourceText": "无法忘却",
+          "audioStart": 134.6,
+          "audioEnd": 136.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 135.6,
+          "sourceText": "下个夏天  你我如约出现",
+          "audioStart": 136.32,
+          "audioEnd": 139.52,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 138.98,
+          "sourceText": "戴上 耳机 放听过的音乐",
+          "audioStart": 139.52,
+          "audioEnd": 142.7,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 141.58,
+          "sourceText": "我 带着 信 写满 我的思念",
+          "audioStart": 142.7,
+          "audioEnd": 145.72,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 145.55,
+          "sourceText": "与你相爱  在最正确 的时间",
+          "audioStart": 145.72,
+          "audioEnd": 149.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 148.37,
+          "sourceText": "我 不再 像  少年那般轻狂",
+          "audioStart": 149.1,
+          "audioEnd": 152.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 151.74,
+          "sourceText": "你的温柔  不再为 我流淌",
+          "audioStart": 152.24,
+          "audioEnd": 155.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 155.19,
+          "sourceText": "我依旧 会 为你的笑融化",
+          "audioStart": 155.44,
+          "audioEnd": 158.54,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 157.92,
+          "sourceText": "烟花 都会绽放",
+          "audioStart": 159.18,
+          "audioEnd": 161.04,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 160.4,
+          "sourceText": "夏日祭 典  能再 与你相恋",
+          "audioStart": 161.04,
+          "audioEnd": 165.12,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 165.61,
+          "sourceText": "握住 的不是 幻觉",
+          "audioStart": 165.86,
+          "audioEnd": 169.08,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 168.48,
+          "sourceText": "做 过的梦都实现",
+          "audioStart": 169.64,
+          "audioEnd": 172.28,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 171.64,
+          "sourceText": "此刻 你就在身边",
+          "audioStart": 172.28,
+          "audioEnd": 175.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 174.79,
+          "sourceText": "想要 亲吻 你侧脸",
+          "audioStart": 175.48,
+          "audioEnd": 178.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 51,
           "sourceTime": 178.07,
           "sourceText": "紧张得闭上眼 一同  当年",
           "audioStart": 178.68,
           "audioEnd": 183.72,
           "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 183.08,
+          "sourceText": "那个 夏天",
+          "audioStart": 183.72,
+          "audioEnd": 185.74,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {

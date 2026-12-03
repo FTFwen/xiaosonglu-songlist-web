@@ -159,7 +159,7 @@
     "timedLineCount": 24
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-231-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -212,6 +212,90 @@
       }
     ],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-231",
+      "rowKey": "大鱼",
+      "audioSha256": "2268d5c572915693ac5c2294b995b15c8229e7744e377d937c9c17ad52c808be",
+      "sourceId": 3361256119,
+      "sourceSha256": "839c6f4babb476d8537d0e61714a410a3b01673f59238866e0bfd4f6570fd3b1",
+      "durationSeconds": 300.257211,
+      "humanVerified": false,
+      "evidenceSha256": "7754a6f4a612f2d73594b6dac772fe1418a5fe64028737a3f527a5e9104da956",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 4.26,
+          "sourceText": "海浪无声将夜幕深深淹没",
+          "audioStart": 30.18,
+          "audioEnd": 36.3,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 15,
+          "sourceText": "漫过天空尽头的角落",
+          "audioStart": 42.48389473684211,
+          "audioEnd": 42.53389473684211,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 15.66,
+          "sourceText": "大鱼在梦境的缝隙里游过",
+          "audioStart": 43.24,
+          "audioEnd": 50.02,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 25.47,
+          "sourceText": "看海天一色听风起雨落",
+          "audioStart": 55.66,
+          "audioEnd": 62.88,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 33.27,
+          "sourceText": "大鱼的翅膀已经太辽阔",
+          "audioStart": 69.74,
+          "audioEnd": 77.42,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.59,
+          "sourceText": "我松开时间的绳索",
+          "audioStart": 77.42,
+          "audioEnd": 80.84,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

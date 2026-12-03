@@ -161,7 +161,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-137",
       "rowKey": "花の塔",
       "audioSha256": "adf5c41747c3ebca0926a7e3bbab19c86cc4cbd527b8c62d409c04c1e305bd19",
@@ -169,7 +169,7 @@
       "sourceSha256": "27789f6923c9480b793f60494c44f07e7e4f104806f57481271134e9a97f7b6e",
       "durationSeconds": 206.421333,
       "humanVerified": false,
-      "evidenceSha256": "2c37abb65ba93913a9d90bea108d04484dde915be1c6c0c01e2a612eac076ba7",
+      "evidenceSha256": "c04ff6d7d817f9a919afdc8ba71bb9f98f10a4216287dae43ff425cafbe444b7",
       "sections": [
         {
           "sourceIndices": [
@@ -183,6 +183,7 @@
             10,
             11,
             12,
+            13,
             14,
             18
           ]
@@ -277,6 +278,15 @@
           "audioStart": 61.04,
           "audioEnd": 72.52,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 71.31,
+          "sourceText": "歌って聞かせて　この話の続き",
+          "audioStart": 74.78,
+          "audioEnd": 77.94,
+          "similarity": 0.6,
           "kind": "observed"
         },
         {

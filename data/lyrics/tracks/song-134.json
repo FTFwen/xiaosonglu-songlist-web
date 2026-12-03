@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-134",
       "rowKey": "浴槽とネオンテトラ",
       "audioSha256": "0cf75f1d7ccea7b3d2280009eca12112ac5981eb8682a65a5b286f93e9c68bca",
@@ -195,19 +195,187 @@
       "sourceSha256": "0ad100210f437bc7afd7d1ea9d7b139987fa6b966fa0c675502b96dedeb44aa7",
       "durationSeconds": 386.669667,
       "humanVerified": false,
-      "evidenceSha256": "aeb34479b806593fae9b8a5566f140518b076c93e31a9244769926aff43cd485",
+      "evidenceSha256": "50799136cfdd4cfa46fd18402d0012c9266f36abf32c628e1880c730262fe69b",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            22,
+            23,
+            24,
             25,
             26,
             27,
             28,
-            29
+            29,
+            30,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            44
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.524,
+          "sourceText": "僕がいなければ",
+          "audioStart": 141.66,
+          "audioEnd": 145.68,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 24.22,
+          "sourceText": "月と太陽も",
+          "audioStart": 145.86,
+          "audioEnd": 149.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 27.652,
+          "sourceText": "区別できないでしょう",
+          "audioStart": 149.16,
+          "audioEnd": 152.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 31.263,
+          "sourceText": "空っぽの睡眠剤",
+          "audioStart": 152.92323121235927,
+          "audioEnd": 152.97323121235928,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 35.29,
+          "sourceText": "見ないふりした",
+          "audioStart": 157.12,
+          "audioEnd": 159.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 38.94,
+          "sourceText": "きみの眼は雨の日の",
+          "audioStart": 160.94,
+          "audioEnd": 163.22,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 42.465,
+          "sourceText": "濁った水面のよう",
+          "audioStart": 164.28,
+          "audioEnd": 165.54,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 46.401,
+          "sourceText": "僕の呪いを解いて",
+          "audioStart": 167.96,
+          "audioEnd": 170.42,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 50.055,
+          "sourceText": "風呂場で泣いてないでさ",
+          "audioStart": 172.48,
+          "audioEnd": 175.1,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 53.755,
+          "sourceText": "僕の名前を呼んでくれるなら",
+          "audioStart": 175.1,
+          "audioEnd": 182.82,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 62.006,
+          "sourceText": "飲み干してよ",
+          "audioStart": 183.56,
+          "audioEnd": 185.68,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.165,
+          "sourceText": "飲み干してよダーリン",
+          "audioStart": 185.68,
+          "audioEnd": 188.32,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 74.932,
+          "sourceText": "ぞんざいな嘘は言えないの",
+          "audioStart": 197.78,
+          "audioEnd": 199.22,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 107.036,
+          "sourceText": "たとえばぼくはさ",
+          "audioStart": 228.84666666666666,
+          "audioEnd": 232.1,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 110.795,
+          "sourceText": "無神論者だし",
+          "audioStart": 233.42,
+          "audioEnd": 235.26,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 114.625,
+          "sourceText": "きみの鋭利な横顔に",
+          "audioStart": 236.7,
+          "audioEnd": 239.72,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 25,
           "sourceTime": 118.019,
@@ -251,6 +419,78 @@
           "audioStart": 266.32,
           "audioEnd": 269.52,
           "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 147.874,
+          "sourceText": "でもね",
+          "audioStart": 269.52,
+          "audioEnd": 270.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 200.458,
+          "sourceText": "呑み干してよ",
+          "audioStart": 322.58,
+          "audioEnd": 324.14,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 202.507,
+          "sourceText": "呑み干してよダーリン",
+          "audioStart": 324.48,
+          "audioEnd": 326.82,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 205.096,
+          "sourceText": "ダーリン　吐く濁と不安もついでに",
+          "audioStart": 326.94302245789146,
+          "audioEnd": 326.99302245789147,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 208.919,
+          "sourceText": "ただただ傷つけたい病気",
+          "audioStart": 330.58,
+          "audioEnd": 332.76,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 212.498,
+          "sourceText": "上気、循環器、呼吸器、正気か？",
+          "audioStart": 334.06380860981625,
+          "audioEnd": 334.11380860981626,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 216.213,
+          "sourceText": "出してよ　吐き出してよダーリン",
+          "audioStart": 337.68,
+          "audioEnd": 341.54,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 228.218,
+          "sourceText": "最後にキスしてあげない♡",
+          "audioStart": 350.08,
+          "audioEnd": 353.88,
+          "similarity": 0.9090909090909091,
           "kind": "observed"
         }
       ],

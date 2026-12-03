@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-189",
       "rowKey": "心做し",
       "audioSha256": "485ee6badfc6557a7a6cf37241338371bdae3bb6d5073ecaa4d94649db6abdd4",
@@ -196,28 +196,105 @@
       "sourceSha256": "b23ec85cb934ece636f72c35040c06ffd4f8e4ed9769c3e8dad8986b37b8e1a4",
       "durationSeconds": 266.007211,
       "humanVerified": false,
-      "evidenceSha256": "40a03e373ab0b8d6548473fcd74c31102836c5eb40f0719d80d055fc8f42c24a",
+      "evidenceSha256": "e5d9cade53f819bbf6dcba160ae93a1386979bf38159d0d536c2005c0873d7c0",
       "sections": [
         {
           "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
             15,
             16,
+            17,
+            18,
+            19,
             20,
             21,
             22,
             23,
+            24,
             25,
+            26,
+            27,
             28,
             29,
             30,
             31,
             32,
             33,
+            34,
             35
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 58.23,
+          "sourceText": "でもそんな事できないから",
+          "audioStart": 59.98,
+          "audioEnd": 63.56,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 62.89,
+          "sourceText": "もう何も見せないでよ",
+          "audioStart": 63.56,
+          "audioEnd": 66.52,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 68.47,
+          "sourceText": "君にどれだけ近づいても",
+          "audioStart": 69.47999999999999,
+          "audioEnd": 75.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 74.19,
+          "sourceText": "僕の心臓は一つだけ",
+          "audioStart": 75.12,
+          "audioEnd": 80.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 80.21,
+          "sourceText": "酷いよ 酷いよ、もういっそ僕の体を",
+          "audioStart": 81.68,
+          "audioEnd": 85.64,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 86.03,
+          "sourceText": "壊して 引き裂いて 好きなようにしてよ",
+          "audioStart": 86.6,
+          "audioEnd": 92.16,
+          "similarity": 0.7878787878787878,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 90.9,
+          "sourceText": "叫んで 藻掻（もが）いて 瞼（まぶた）を腫らしても",
+          "audioStart": 92.58,
+          "audioEnd": 96.28,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 15,
           "sourceTime": 96.87,
@@ -233,6 +310,33 @@
           "sourceText": "もういいよ",
           "audioStart": 103.94,
           "audioEnd": 105.30000000000001,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 116.09,
+          "sourceText": "ねぇ、もしも僕の願いが叶うなら",
+          "audioStart": 117.26,
+          "audioEnd": 120.88,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 121.21,
+          "sourceText": "君と同じものが欲しいんだ",
+          "audioStart": 122.08,
+          "audioEnd": 127.78,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 126.88,
+          "sourceText": "でも僕には存在しないから",
+          "audioStart": 127.9,
+          "audioEnd": 132.16,
           "similarity": 1,
           "kind": "observed"
         },
@@ -273,12 +377,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 179.31,
+          "sourceText": "どうしても僕には理解ができないよ",
+          "audioStart": 180.92,
+          "audioEnd": 186.66,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 185.24,
           "sourceText": "痛いよ 痛いよ、言葉で教えてよ",
           "audioStart": 186.66,
           "audioEnd": 190.68,
           "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 191,
+          "sourceText": "こんなの知らないよ 独りにしないで",
+          "audioStart": 192.75704803493448,
+          "audioEnd": 192.8070480349345,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 196.69,
+          "sourceText": "酷いよ 酷いよ、もういっそ僕の体を",
+          "audioStart": 198.78,
+          "audioEnd": 202.62,
+          "similarity": 0.64,
           "kind": "observed"
         },
         {
@@ -333,6 +464,15 @@
           "audioStart": 250.56,
           "audioEnd": 256.58,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 255.38,
+          "sourceText": "少し微笑んで君が言う",
+          "audioStart": 257.76,
+          "audioEnd": 260.26,
+          "similarity": 0.5555555555555556,
           "kind": "observed"
         },
         {

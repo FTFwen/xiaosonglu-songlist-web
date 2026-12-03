@@ -193,7 +193,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-83",
       "rowKey": "アイドル",
       "audioSha256": "90153558364d7f2cf1cfdae5fbc153f8f5c329b744f7a275a96e08c30b180825",
@@ -201,10 +201,22 @@
       "sourceSha256": "2fec136c6ff6d7268bb0dc8310b40caf5329a69c2dd5f99976f4abcc301f0c24",
       "durationSeconds": 255.024399,
       "humanVerified": false,
-      "evidenceSha256": "c25949bdfc4caffc0ddea03fa521a34c4f21a78b086cf85a636d381e84709bf3",
+      "evidenceSha256": "6a184e6b792df8770847e009d19086fcdda9dcea69aaa7759d917815ebc0fe06",
       "sections": [
         {
           "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
             27,
             28,
             29,
@@ -215,13 +227,17 @@
             36,
             37,
             38,
+            39,
             40,
+            41,
+            43,
             46,
             47,
             48,
             49,
             50,
             51,
+            52,
             53,
             54,
             55,
@@ -232,14 +248,134 @@
             60,
             61,
             62,
-            63,
             64,
             65,
-            66
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 18.651,
+          "sourceText": "好きな本は？",
+          "audioStart": 61.18,
+          "audioEnd": 62.68,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 20.078,
+          "sourceText": "遊びに行くならどこに行くの？",
+          "audioStart": 62.68,
+          "audioEnd": 65.06,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 23.12,
+          "sourceText": "何も食べてない",
+          "audioStart": 65.48,
+          "audioEnd": 66.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 24.492,
+          "sourceText": "それは内緒",
+          "audioStart": 66.82,
+          "audioEnd": 68.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 29.83,
+          "sourceText": "だけど燦々と",
+          "audioStart": 72.4,
+          "audioEnd": 72.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 31.297,
+          "sourceText": "見えそうで見えない秘密は蜜の味",
+          "audioStart": 74.48,
+          "audioEnd": 76.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 34.328,
+          "sourceText": "あれもないないない",
+          "audioStart": 76.74,
+          "audioEnd": 78.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 35.644,
+          "sourceText": "これもないないない",
+          "audioStart": 78.16,
+          "audioEnd": 79.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 37.015,
+          "sourceText": "好きなタイプは？",
+          "audioStart": 79.58,
+          "audioEnd": 80.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 38.224,
+          "sourceText": "相手は？",
+          "audioStart": 80.81430321592649,
+          "audioEnd": 80.86430321592648,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 38.974,
+          "sourceText": "さあ答えて",
+          "audioStart": 81.58,
+          "audioEnd": 82.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 40.2,
+          "sourceText": "「誰かを好きになることなんて私分からなくてさ」",
+          "audioStart": 82.62,
+          "audioEnd": 88.48,
+          "similarity": 0.7804878048780488,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 27,
           "sourceTime": 46.002,
@@ -317,8 +453,8 @@
           "sourceTime": 75.256,
           "sourceText": "嘘でもそれは完全なアイ",
           "audioStart": 117.86,
-          "audioEnd": 119.98,
-          "similarity": 0.7,
+          "audioEnd": 119.06,
+          "similarity": 0.7058823529411765,
           "kind": "observed"
         },
         {
@@ -331,12 +467,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 39,
+          "sourceTime": 81.33,
+          "sourceText": "我々はハナからおまけです",
+          "audioStart": 123.8,
+          "audioEnd": 126.46,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 40,
           "sourceTime": 84.021,
           "sourceText": "お星様の引き立て役Bです",
           "audioStart": 126.46,
           "audioEnd": 129.54,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 87.044,
+          "sourceText": "全てがあの子のお陰なわけない",
+          "audioStart": 130.14,
+          "audioEnd": 132.58,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 90.789,
+          "sourceText": "妬み嫉妬なんてないわけがない",
+          "audioStart": 134.06,
+          "audioEnd": 135.44,
+          "similarity": 0.6086956521739131,
           "kind": "observed"
         },
         {
@@ -391,6 +554,15 @@
           "audioStart": 150.4,
           "audioEnd": 152.04,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 109.675,
+          "sourceText": "一番星を宿している",
+          "audioStart": 152.04,
+          "audioEnd": 155.16,
+          "similarity": 0.631578947368421,
           "kind": "observed"
         },
         {
@@ -469,10 +641,10 @@
           "sourceIndex": 61,
           "sourceTime": 137.684,
           "sourceText": "流れる汗も綺麗なアクア",
-          "audioStart": 180.20243741143128,
-          "audioEnd": 180.2524374114313,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 180.18,
+          "audioEnd": 182.28,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 62,
@@ -484,22 +656,13 @@
           "kind": "observed"
         },
         {
-          "sourceIndex": 63,
-          "sourceTime": 143.651,
-          "sourceText": "歌い踊り舞う私はマリア",
-          "audioStart": 186.16878761822872,
-          "audioEnd": 186.21878761822873,
-          "similarity": null,
-          "kind": "interpolated"
-        },
-        {
           "sourceIndex": 64,
           "sourceTime": 147.153,
           "sourceText": "そう嘘はとびきりの愛だ",
-          "audioStart": 189.64167956434505,
-          "audioEnd": 189.69167956434507,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 190.38,
+          "audioEnd": 192.62,
+          "similarity": 0.6,
+          "kind": "observed"
         },
         {
           "sourceIndex": 65,
@@ -517,6 +680,123 @@
           "audioStart": 196.82,
           "audioEnd": 199.88,
           "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 157.714,
+          "sourceText": "そんな私の嘘がいつか本当になること",
+          "audioStart": 199.88,
+          "audioEnd": 205.96,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 163.536,
+          "sourceText": "信じてる",
+          "audioStart": 205.96,
+          "audioEnd": 207.22,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 164.824,
+          "sourceText": "いつかきっと全部手に入れる",
+          "audioStart": 207.22,
+          "audioEnd": 210.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 167.731,
+          "sourceText": "私はそう欲張りなアイドル",
+          "audioStart": 210.12933012710408,
+          "audioEnd": 210.1793301271041,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 71,
+          "sourceTime": 171.066,
+          "sourceText": "等身大でみんなのこと",
+          "audioStart": 213.46700332073743,
+          "audioEnd": 213.51700332073744,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 72,
+          "sourceTime": 173.557,
+          "sourceText": "ちゃんと愛したいから",
+          "audioStart": 215.96,
+          "audioEnd": 218.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 73,
+          "sourceTime": 176.485,
+          "sourceText": "今日も嘘をつくの",
+          "audioStart": 218.94,
+          "audioEnd": 221.3,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 74,
+          "sourceTime": 178.766,
+          "sourceText": "この言葉がいつか本当になる日を願って",
+          "audioStart": 221.3,
+          "audioEnd": 224.02,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 75,
+          "sourceTime": 183.137,
+          "sourceText": "それでもまだ",
+          "audioStart": 225.64,
+          "audioEnd": 226.61,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 76,
+          "sourceTime": 184.544,
+          "sourceText": "君と君にだけは言えずにいたけど",
+          "audioStart": 228.02,
+          "audioEnd": 230.52,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 77,
+          "sourceTime": 188.927,
+          "sourceText": "やっと言えた",
+          "audioStart": 231.48,
+          "audioEnd": 232.74,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 78,
+          "sourceTime": 190.385,
+          "sourceText": "これは絶対嘘じゃない",
+          "audioStart": 232.74,
+          "audioEnd": 234.98,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 79,
+          "sourceTime": 192.522,
+          "sourceText": "愛してる",
+          "audioStart": 235.32,
+          "audioEnd": 236.52,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

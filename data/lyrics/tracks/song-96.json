@@ -190,7 +190,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-96",
       "rowKey": "光",
       "audioSha256": "e5f52ab1446fb962327186b375aef8a6f9e34b670b58161fcd40c03026865c04",
@@ -198,7 +198,7 @@
       "sourceSha256": "eb808b303ea6017d180f338bbe4270101ffbfb7afc1dcdfa635b6d6a3283c163",
       "durationSeconds": 249.237333,
       "humanVerified": false,
-      "evidenceSha256": "f02a3fe9fe156ba0c4bd2a59ee0f72f4386805a3a05529ee35aca266e38b6244",
+      "evidenceSha256": "28b5652c17969776d25a32a8414fee066429f9c18fafdbd4df07f07e0d06e6c2",
       "sections": [
         {
           "sourceIndices": [
@@ -208,6 +208,7 @@
             10,
             11,
             12,
+            13,
             14,
             15,
             16,
@@ -237,9 +238,13 @@
             45,
             46,
             47,
+            48,
+            52,
+            53,
             54,
             55,
             56,
+            57,
             58
           ]
         }
@@ -297,6 +302,15 @@
           "audioStart": 40.16,
           "audioEnd": 41.52,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 31.088,
+          "sourceText": "被浇灭了篝火",
+          "audioStart": 41.52,
+          "audioEnd": 42.38,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -456,10 +470,10 @@
           "sourceIndex": 36,
           "sourceTime": 112.956,
           "sourceText": "心也用脉搏给予回应",
-          "audioStart": 123.088430209569,
-          "audioEnd": 123.138430209569,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 122.84,
+          "audioEnd": 125.74,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,
@@ -483,19 +497,19 @@
           "sourceIndex": 39,
           "sourceTime": 118.398,
           "sourceText": "有力并始终相信",
-          "audioStart": 128.70197870041673,
-          "audioEnd": 128.75197870041674,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 128.66,
+          "audioEnd": 131.16,
+          "similarity": 0.8142857142857144,
+          "kind": "observed"
         },
         {
           "sourceIndex": 40,
           "sourceTime": 121.439,
           "sourceText": "日出的光明",
-          "audioStart": 131.78099706744865,
-          "audioEnd": 131.83099706744866,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 132,
+          "audioEnd": 133.32,
+          "similarity": 0.75,
+          "kind": "observed"
         },
         {
           "sourceIndex": 41,
@@ -561,6 +575,33 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 48,
+          "sourceTime": 147.866,
+          "sourceText": "已经无所畏惧",
+          "audioStart": 157.56,
+          "audioEnd": 158.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 167.971,
+          "sourceText": "再 出发",
+          "audioStart": 178.8,
+          "audioEnd": 185.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 175.97,
+          "sourceText": "跟随风 放飞脑 海中的梦想",
+          "audioStart": 187.22,
+          "audioEnd": 189.18,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 54,
           "sourceTime": 179.21,
           "sourceText": "回应以坚定的步伐",
@@ -586,6 +627,15 @@
           "audioEnd": 199.1,
           "similarity": 0.875,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 189.283,
+          "sourceText": "待到再迷茫时回头望  所有脚印会发出光芒",
+          "audioStart": 199.2390323614226,
+          "audioEnd": 199.2890323614226,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 58,

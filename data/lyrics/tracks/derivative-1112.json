@@ -147,7 +147,7 @@
     "timedLineCount": 30
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1112-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -167,6 +167,180 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "derivative-1112",
+      "rowKey": "小松绿-心墙",
+      "audioSha256": "4d98238926089dbf5931f2007ec449b476aaf64e6d023375d1f1616ae3e69058",
+      "sourceId": 27671269,
+      "sourceSha256": "d28aa39c4ad14132a5d5b0dde97527b7bc846fbb2436461807c942c581f35ecb",
+      "durationSeconds": 96.2,
+      "humanVerified": false,
+      "evidenceSha256": "a745531cc87ce28c8179b778e0e29bb8cb1fa2b48a1ff3199c9cae95aa5d6ccd",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.4,
+          "sourceText": "一个人 眺望碧海和蓝天",
+          "audioStart": 4.739999999999999,
+          "audioEnd": 7.82,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 8.46,
+          "sourceText": "在心里面 那抹灰就淡一些",
+          "audioStart": 11.26,
+          "audioEnd": 17,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.19,
+          "sourceText": "海豚从眼前 飞越",
+          "audioStart": 17.9,
+          "audioEnd": 21.24,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 19.2,
+          "sourceText": "我看见了最阳光的笑脸",
+          "audioStart": 22,
+          "audioEnd": 26.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 23.38,
+          "sourceText": "好时光都该被宝贝 因为有限",
+          "audioStart": 26.4,
+          "audioEnd": 32.78,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 32.119,
+          "sourceText": "我学着不去担心得太远",
+          "audioStart": 36.06,
+          "audioEnd": 38.86,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 35.87,
+          "sourceText": "不计划太多 反而能勇敢冒险",
+          "audioStart": 38.86,
+          "audioEnd": 42.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 39.58,
+          "sourceText": "丰富地过每一天 快乐地看每一天",
+          "audioStart": 43.66,
+          "audioEnd": 48.46,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 47.35,
+          "sourceText": "第一次遇见阴天 遮住你侧脸",
+          "audioStart": 50.26,
+          "audioEnd": 54.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 51.8,
+          "sourceText": "有什么故事好想了解",
+          "audioStart": 54.2,
+          "audioEnd": 57.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.71,
+          "sourceText": "我感觉我懂 你的特别",
+          "audioStart": 57.94,
+          "audioEnd": 63,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 61.13,
+          "sourceText": "你的心有一道墙 但我发现一扇窗",
+          "audioStart": 64.18,
+          "audioEnd": 73.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 70.19,
+          "sourceText": "偶尔透出 一丝暖暖的微光",
+          "audioStart": 73.52,
+          "audioEnd": 80.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 77.3,
+          "sourceText": "就算你有一道墙 我的爱会攀上窗台盛放",
+          "audioStart": 80.1,
+          "audioEnd": 86.86,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 84.88,
+          "sourceText": "打开窗你会看到 悲伤融化",
+          "audioStart": 88.42,
+          "audioEnd": 92.2,
+          "similarity": 0.9,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -146,11 +146,11 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1106-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 162.194,
+    "audioDurationSeconds": 161.957,
     "sourceFirstLine": {
       "t": 20.386,
       "text": "今宵明月不是上选 只合陪我轻轻谈"
@@ -166,6 +166,124 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "derivative-1106",
+      "rowKey": "小松绿-不问天",
+      "audioSha256": "ba84af9fedbd3a4cc22ef6677fb0517920b2da4daa204d5338e7e03ece46a462",
+      "sourceId": 1824454149,
+      "sourceSha256": "1b012e42a31b6397a5f8cce82938fa5b82017d4e5c05312290f0eb1851f99504",
+      "durationSeconds": 161.95675,
+      "humanVerified": false,
+      "evidenceSha256": "d15e18b1b0751048ee924a7682d33d6aca901dd8eba3f054d7365afc66546103",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "sourceIndices": [
+            41,
+            42,
+            43,
+            44
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 51.526,
+          "sourceText": "花要向枝头簪 才不负人间",
+          "audioStart": 50.4,
+          "audioEnd": 53.3,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 55.467,
+          "sourceText": "西厢外那一眼 比梦勇敢",
+          "audioStart": 53.96,
+          "audioEnd": 57.3,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 73.242,
+          "sourceText": "管他江南岸 还是杨柳玉门关",
+          "audioStart": 71.12,
+          "audioEnd": 75.26,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 77.312,
+          "sourceText": "天山千里雪 伸手拦一拦",
+          "audioStart": 75.26,
+          "audioEnd": 79.28,
+          "similarity": 0.8557377049180328,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 81.251,
+          "sourceText": "花雕敬一盏 请为我开颜",
+          "audioStart": 79.28,
+          "audioEnd": 83.28,
+          "similarity": 0.7137931034482758,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 215.339,
+          "sourceText": "良辰不问天 好景在人间",
+          "audioStart": 127.9,
+          "audioEnd": 131.36,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 219.255,
+          "sourceText": "一万年不变",
+          "audioStart": 131.9784229717411,
+          "audioEnd": 132.02842297174112,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 224.115,
+          "sourceText": "良缘不问天 好事属人间",
+          "audioStart": 137.04,
+          "audioEnd": 142.88,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 231.291,
+          "sourceText": "属人间",
+          "audioStart": 143.22,
+          "audioEnd": 146.76,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-30",
       "rowKey": "春日影",
       "audioSha256": "0448782a544bcbd9127f08d8912630bb6d18222e545537dedd507867e8ab6ea1",
@@ -192,14 +192,16 @@
       "sourceSha256": "1f5380136312b5eb14eb570d6d824f31289ba30d9163fc75135f4be73249b3d7",
       "durationSeconds": 256.490667,
       "humanVerified": false,
-      "evidenceSha256": "e9027c16c405462c3e7589b210ce2a5ec2b681ef174989dab97cb24646064868",
+      "evidenceSha256": "8705a0610e20dce44170bf216418526f61910d3cb46b865ebdbec2556643eb04",
       "sections": [
         {
           "sourceIndices": [
+            8,
             9,
             10,
             11,
             12,
+            16,
             17,
             18,
             19,
@@ -208,11 +210,13 @@
             22,
             25,
             26,
+            27,
             31
           ]
         },
         {
           "sourceIndices": [
+            37,
             38,
             39,
             40,
@@ -224,6 +228,15 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 41.373,
+          "sourceText": "ただ ただ 言葉を書き殴って",
+          "audioStart": 43.36,
+          "audioEnd": 47.2,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 47.873,
@@ -257,6 +270,15 @@
           "sourceText": "今ならば 分かる気がする",
           "audioStart": 62.54,
           "audioEnd": 66.44,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 82.205,
+          "sourceText": "雲間をぬって きらりきらり",
+          "audioStart": 82.98,
+          "audioEnd": 85,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -300,10 +322,10 @@
           "sourceIndex": 21,
           "sourceTime": 104.133,
           "sourceText": "ねぇお願い",
-          "audioStart": 103.41928143712575,
-          "audioEnd": 103.46928143712574,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 103.86,
+          "audioEnd": 105.22,
+          "similarity": 0.75,
+          "kind": "observed"
         },
         {
           "sourceIndex": 22,
@@ -333,12 +355,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 27,
+          "sourceTime": 137.849,
+          "sourceText": "（うれしくて さびしくて）",
+          "audioStart": 137.9,
+          "audioEnd": 140.66,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 31,
           "sourceTime": 152.4,
           "sourceText": "光は やさしく抱きしめた",
           "audioStart": 151.68,
           "audioEnd": 158.78,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 212.057,
+          "sourceText": "雲間をぬって きらりきらり",
+          "audioStart": 212.96,
+          "audioEnd": 214.8,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {

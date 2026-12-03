@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-339",
       "rowKey": "星降る海",
       "audioSha256": "edc4e13dfeb34b7d560d6185a85f7050fb3156f73d4a5f093a0e7ba6d8de001a",
@@ -196,7 +196,7 @@
       "sourceSha256": "28d16481e3439628b434ce4d809e33a1018c053f0365e11e8ebcc54c1cb748cb",
       "durationSeconds": 280.490667,
       "humanVerified": false,
-      "evidenceSha256": "6c1465bf471418be333154e571604db33679fd85fa1e60f4b6137d09bcaf897b",
+      "evidenceSha256": "0634040333ee43e679f02399305609c048041455706e7d953516a86f55aea923",
       "sections": [
         {
           "sourceIndices": [
@@ -205,10 +205,13 @@
             5,
             6,
             7,
+            8,
             9,
             10,
             11,
             12,
+            13,
+            14,
             15,
             16,
             17,
@@ -228,7 +231,10 @@
             34,
             36,
             37,
-            39
+            38,
+            39,
+            40,
+            41
           ]
         }
       ],
@@ -279,6 +285,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 8,
+          "sourceTime": 42.47,
+          "sourceText": "星の降る音が聞こえるでしょう？",
+          "audioStart": 70.7,
+          "audioEnd": 76.12,
+          "similarity": 0.5517241379310345,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 9,
           "sourceTime": 47.96,
           "sourceText": "もっと近くに来て",
@@ -315,6 +330,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 13,
+          "sourceTime": 66.25,
+          "sourceText": "唄おうla-la-la-!",
+          "audioStart": 94.50169642857144,
+          "audioEnd": 94.55169642857143,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 68.57,
+          "sourceText": "響けla-la-la-!",
+          "audioStart": 96.62491071428572,
+          "audioEnd": 96.67491071428572,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 15,
           "sourceTime": 70.75,
           "sourceText": "暗がりの道も月明かりが照らすの",
@@ -336,10 +369,10 @@
           "sourceIndex": 17,
           "sourceTime": 87.56,
           "sourceText": "響くように歌えるかな",
-          "audioStart": 116.24641613198901,
-          "audioEnd": 116.296416131989,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 115.66,
+          "audioEnd": 118.77,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 18,
@@ -399,10 +432,10 @@
           "sourceIndex": 24,
           "sourceTime": 134.91,
           "sourceText": "羅針盤みたいね",
-          "audioStart": 162.91360576923077,
-          "audioEnd": 162.96360576923078,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 164.34,
+          "audioEnd": 166.48,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
         },
         {
           "sourceIndex": 25,
@@ -486,12 +519,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 38,
+          "sourceTime": 206.2,
+          "sourceText": "見守っているからさ",
+          "audioStart": 236.06,
+          "audioEnd": 238.16,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 39,
           "sourceTime": 210.05,
           "sourceText": "ほら くしゃくしゃになって笑う日を",
           "audioStart": 238.16,
           "audioEnd": 244.18,
           "similarity": 0.967741935483871,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 215.94,
+          "sourceText": "集めて紡いで 未来へ踏み出す先も",
+          "audioStart": 244.18,
+          "audioEnd": 251.04,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 222.84,
+          "sourceText": "きみと心震わせて",
+          "audioStart": 251.54,
+          "audioEnd": 258.72,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         }
       ],

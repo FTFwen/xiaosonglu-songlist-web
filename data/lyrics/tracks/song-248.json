@@ -159,19 +159,19 @@
     "timedLineCount": 37
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-248-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 275.412,
+    "audioDurationSeconds": 275.411,
     "sourceFirstLine": {
       "t": 5.08,
       "text": "词\\曲\\唱：泠鸢yousa"
     },
     "anchorCandidate": {
-      "audioSeconds": 11.0,
+      "audioSeconds": 11,
       "endSeconds": 11.86,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.129,
       "tokenPrefixOnly": false
@@ -179,6 +179,264 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-248",
+      "rowKey": "我的心是不夜城",
+      "audioSha256": "60ddbc839b2f06a4682d04d5eb2e56784c8f489c59469fda20e6eb19cb0bc0f3",
+      "sourceId": 2664421401,
+      "sourceSha256": "547be6c85c4348e2a2884be74ac3ac26c02b69eb54e9b202be2bb682ce35e26b",
+      "durationSeconds": 275.411224,
+      "humanVerified": false,
+      "evidenceSha256": "ad4c7695135df178d8ca7611179ba7682c69582ec254ca4678cd8b2cf222a070",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "sourceIndices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            31,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 34.19,
+          "sourceText": "我的心是不夜城",
+          "audioStart": 33.72,
+          "audioEnd": 39.38,
+          "similarity": 0.84375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 40.39,
+          "sourceText": "电力负荷  逐渐攀升",
+          "audioStart": 39.540000000000006,
+          "audioEnd": 44.84,
+          "similarity": 0.76,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 45.97,
+          "sourceText": "欢声笑语不迭 烦躁不降反增",
+          "audioStart": 44.84,
+          "audioEnd": 49.88,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 51.68,
+          "sourceText": "越听越看 愈发陌生",
+          "audioStart": 51.16,
+          "audioEnd": 55.2,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 112.6,
+          "sourceText": "繁密的路网间 忙乱的信号灯",
+          "audioStart": 110.62,
+          "audioEnd": 117.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 118.28,
+          "sourceText": "耗费太多 储存养分",
+          "audioStart": 118.27333333333333,
+          "audioEnd": 121.62,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 124.14,
+          "sourceText": "我的心是不夜城",
+          "audioStart": 122.95999999999998,
+          "audioEnd": 126.56,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 129.84,
+          "sourceText": "困意倦怠 无人听闻",
+          "audioStart": 130.5,
+          "audioEnd": 132.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 135.3,
+          "sourceText": "安宁将被驱离 静谧难以辨认",
+          "audioStart": 134,
+          "audioEnd": 139.58,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 140.83,
+          "sourceText": "逐渐剥去 我的灵魂",
+          "audioStart": 139.58,
+          "audioEnd": 144.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 145.79,
+          "sourceText": "这城市繁华绚丽 我无处容身",
+          "audioStart": 144.38,
+          "audioEnd": 149.4,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 150.57,
+          "sourceText": "不明白 我是谁 我是谁",
+          "audioStart": 149.4,
+          "audioEnd": 155.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 156.58,
+          "sourceText": "跃向高空俯瞰 边缘到底多远",
+          "audioStart": 156.1,
+          "audioEnd": 160.54,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 161.47,
+          "sourceText": "不知道 我在哪儿 我在哪儿",
+          "audioStart": 160.54,
+          "audioEnd": 166.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 168.11,
+          "sourceText": "一百万场露天表演奏乐不断",
+          "audioStart": 166.9,
+          "audioEnd": 171.7,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 172.67,
+          "sourceText": "唱着歌的是谁 那是谁",
+          "audioStart": 171.7,
+          "audioEnd": 177.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 178.97,
+          "sourceText": "沿着道路找寻脱困的路线",
+          "audioStart": 177.62,
+          "audioEnd": 182.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 183.79,
+          "sourceText": "离酣梦 再近些 再近些",
+          "audioStart": 182.92,
+          "audioEnd": 188.4,
+          "similarity": 0.8117647058823529,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 217.64,
+          "sourceText": "高呼的人",
+          "audioStart": 216.54,
+          "audioEnd": 221.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 241.68,
+          "sourceText": "我的心是不夜城",
+          "audioStart": 240.22000000000003,
+          "audioEnd": 245.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 247.18,
+          "sourceText": "沸腾吵嚷 直到清晨",
+          "audioStart": 245.68,
+          "audioEnd": 251.3,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 252.82,
+          "sourceText": "光亮穿透纱帘 压下纷乱噪声",
+          "audioStart": 251.3,
+          "audioEnd": 255.76,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 258.21,
+          "sourceText": "等你敲响 我的房门",
+          "audioStart": 256.68,
+          "audioEnd": 263.06,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -163,7 +163,7 @@
     "timedLineCount": 30
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-281-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -183,6 +183,230 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-281",
+      "rowKey": "花月成双",
+      "audioSha256": "d5bfca0023cc2dee3666d92414c02d964abed83ab5bcaeeb02763925c35a16b9",
+      "sourceId": 1831829639,
+      "sourceSha256": "aedc78bcf00c9e4225cd8c6a84a5b44fddb2be510b8a1b4aec87ea28d1b1b551",
+      "durationSeconds": 197.376333,
+      "humanVerified": false,
+      "evidenceSha256": "f5fbea8b7adc25cdd684c0fa7113091f3cf089968b3d9917bf7376ebcdcd4a55",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 29.69,
+          "sourceText": "米 正香 酒 正烫  炉火正旺暖得满厅堂   安康",
+          "audioStart": 28.580000000000002,
+          "audioEnd": 34.88,
+          "similarity": 0.7400000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 34.88,
+          "sourceText": "风轻扬 柳梢荡 烛影晃 听 谁家的姑娘   哼唱",
+          "audioStart": 35.04,
+          "audioEnd": 40,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 40.18,
+          "sourceText": "一曲 花月成双",
+          "audioStart": 40,
+          "audioEnd": 44.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 45.07,
+          "sourceText": "千树 含苞 待放",
+          "audioStart": 44.46,
+          "audioEnd": 46.82,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 47.2,
+          "sourceText": "灯花 摇曳 轩窗",
+          "audioStart": 47.18,
+          "audioEnd": 50.2,
+          "similarity": 0.8526315789473684,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 50.61,
+          "sourceText": "月满江楼星河吹落流光长",
+          "audioStart": 50.54,
+          "audioEnd": 53.3,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 55.44,
+          "sourceText": "人间匆忙一趟偶尔疏狂何妨",
+          "audioStart": 55.16,
+          "audioEnd": 58.6,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 61.07,
+          "sourceText": "恰似花开一场满庭芳",
+          "audioStart": 61.07333333333333,
+          "audioEnd": 63.3,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 63.67,
+          "sourceText": "与君弄影邀月乘光",
+          "audioStart": 63.88,
+          "audioEnd": 66.6,
+          "similarity": 0.7615384615384616,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 114.54,
+          "sourceText": "月笼天街星桥流照光万丈",
+          "audioStart": 115.26,
+          "audioEnd": 119.14,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 119.4,
+          "sourceText": "人间匆忙一趟何妨恣意痴狂",
+          "audioStart": 119.14,
+          "audioEnd": 121.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 125.06,
+          "sourceText": "恰似花开一场胜琳琅",
+          "audioStart": 125.06666666666666,
+          "audioEnd": 127.56,
+          "similarity": 0.7875000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 127.78,
+          "sourceText": "与君弄影邀月乘光",
+          "audioStart": 128.04,
+          "audioEnd": 130.84,
+          "similarity": 0.7043478260869565,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 130.95,
+          "sourceText": "花添香 彩满堂 捞月做陈酿",
+          "audioStart": 131.07,
+          "audioEnd": 135.22,
+          "similarity": 0.7941176470588235,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 135.42,
+          "sourceText": "酿得 岁月都珍藏",
+          "audioStart": 135.94,
+          "audioEnd": 137.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 138.09,
+          "sourceText": "珍藏每段好时光 不忘",
+          "audioStart": 138.36,
+          "audioEnd": 141.1,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 141.56,
+          "sourceText": "步摇晃 袖凝光 舞花月成双",
+          "audioStart": 141.72,
+          "audioEnd": 145.78,
+          "similarity": 0.815625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 146.07,
+          "sourceText": "花月 与君声声唱",
+          "audioStart": 145.78,
+          "audioEnd": 148.48,
+          "similarity": 0.7463414634146341,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 148.78,
+          "sourceText": "是人间 最 值得 模样",
+          "audioStart": 148.48,
+          "audioEnd": 153.73999999999998,
+          "similarity": 0.7714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 156.66,
+          "sourceText": "花飘香",
+          "audioStart": 155.94,
+          "audioEnd": 161.1,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

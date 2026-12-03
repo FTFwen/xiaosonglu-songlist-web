@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-312",
       "rowKey": "なでなで",
       "audioSha256": "6fed59e137e54fdddd9638fa164a1e0f91a2f800ba3c9346fda34f82b41b323b",
@@ -196,7 +196,7 @@
       "sourceSha256": "e986db3c7782ae4c0cebc709975ed85e06216c0182e421e8e85f79340e2380a7",
       "durationSeconds": 269.227333,
       "humanVerified": false,
-      "evidenceSha256": "2181ac4726b906b8b35fa485fd84998bb997d5f26143a446fa53d9e5ceee9625",
+      "evidenceSha256": "9437186e7dadc521779f0108c544bcce9910b84f1e7c06106e265acfcb411ea2",
       "sections": [
         {
           "sourceIndices": [
@@ -204,12 +204,15 @@
             5,
             6,
             7,
+            8,
             9,
             10,
             11,
             12,
             13,
             14,
+            15,
+            16,
             17,
             18,
             19,
@@ -219,6 +222,7 @@
             23,
             24,
             25,
+            26,
             27,
             28,
             30,
@@ -240,7 +244,19 @@
             47,
             48,
             49,
-            50
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
           ]
         }
       ],
@@ -279,6 +295,15 @@
           "audioStart": 14.12,
           "audioEnd": 17.46,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 27.24,
+          "sourceText": "ツンとしてる？",
+          "audioStart": 30.55,
+          "audioEnd": 33.02,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -333,6 +358,24 @@
           "audioStart": 49.5,
           "audioEnd": 52.84,
           "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 49.79,
+          "sourceText": "シッポ振って",
+          "audioStart": 52.88490405117271,
+          "audioEnd": 52.93490405117271,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 51.2,
+          "sourceText": "なでなで",
+          "audioStart": 54.34,
+          "audioEnd": 56.54,
+          "similarity": 0.8,
           "kind": "observed"
         },
         {
@@ -414,6 +457,15 @@
           "audioStart": 83.14,
           "audioEnd": 86.86,
           "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 83.82,
+          "sourceText": "親友だろ？ 許して",
+          "audioStart": 87.86,
+          "audioEnd": 89.92,
+          "similarity": 0.6153846153846154,
           "kind": "observed"
         },
         {
@@ -612,6 +664,114 @@
           "audioStart": 196.18,
           "audioEnd": 203.08,
           "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 200.69,
+          "sourceText": "これは言っておくよ忘れないでよ",
+          "audioStart": 205.08,
+          "audioEnd": 207.82,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 204.63,
+          "sourceText": "?死ぬまでヨロシク?",
+          "audioStart": 209.54,
+          "audioEnd": 210.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 208.03,
+          "sourceText": "初めて驚いた顔",
+          "audioStart": 212.31717717717717,
+          "audioEnd": 212.36717717717718,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 211.27,
+          "sourceText": "そういう顔好きだよ",
+          "audioStart": 214.96366366366365,
+          "audioEnd": 215.01366366366366,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 214.62,
+          "sourceText": "ずっと一緒だよ 離れないでよ",
+          "audioStart": 217.7,
+          "audioEnd": 221.06,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 217.77,
+          "sourceText": "口には出せない",
+          "audioStart": 221.06,
+          "audioEnd": 224.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 221.19,
+          "sourceText": "強がり見抜かれてます",
+          "audioStart": 225.5,
+          "audioEnd": 227.24,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 224.41,
+          "sourceText": "そういうとこ嫌いだ",
+          "audioStart": 227.6,
+          "audioEnd": 230.4,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 227.75,
+          "sourceText": "たまに失敗して当たっちゃうけど",
+          "audioStart": 230.4,
+          "audioEnd": 234.16,
+          "similarity": 0.7878787878787878,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 231.01,
+          "sourceText": "親友だろ?許して",
+          "audioStart": 234.16,
+          "audioEnd": 236.9,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 234.39,
+          "sourceText": "迷ったら助けてやるよ",
+          "audioStart": 236.9,
+          "audioEnd": 240.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 237.69,
+          "sourceText": "そういうとこ好きだろ?",
+          "audioStart": 240.92,
+          "audioEnd": 244.06,
+          "similarity": 0.631578947368421,
           "kind": "observed"
         }
       ],

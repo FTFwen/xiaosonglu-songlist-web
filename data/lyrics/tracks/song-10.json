@@ -227,7 +227,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-10",
       "rowKey": "心愿便利贴",
       "audioSha256": "41d5ec7d9bff80ec6bd9c3a328424dd2c3e827c90ec021f4605eaf7751dfe814",
@@ -235,12 +235,13 @@
       "sourceSha256": "74e32402b2db61f5b00e170d28fb2ace7d356eb2049dd145d11e34eef49ac15c",
       "durationSeconds": 251.588707,
       "humanVerified": false,
-      "evidenceSha256": "6592c1ab0776665fa0226c85e5e04bb27f8d7831567bdb5b9f4c240c50978171",
+      "evidenceSha256": "af758aee16fc68a1218fa06506672634a86bdd81fada7769e1bcddb9a3d41456",
       "sections": [
         {
           "sourceIndices": [
             4,
             5,
+            6,
             7,
             8,
             9,
@@ -252,6 +253,7 @@
             15,
             16,
             17,
+            18,
             19,
             20,
             21,
@@ -262,7 +264,9 @@
             26,
             27,
             28,
+            32,
             33,
+            34,
             35,
             36,
             37,
@@ -291,6 +295,15 @@
           "audioStart": 39.3,
           "audioEnd": 44.36,
           "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 44.277,
+          "sourceText": "先点燃 九支仙女棒 代替",
+          "audioStart": 44.36,
+          "audioEnd": 49.14,
+          "similarity": 0.84,
           "kind": "observed"
         },
         {
@@ -393,6 +406,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 18,
+          "sourceTime": 115.188,
+          "sourceText": "先点燃 九支仙女棒 代替",
+          "audioStart": 114.26,
+          "audioEnd": 119.16,
+          "similarity": 0.78,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 19,
           "sourceTime": 120.599,
           "sourceText": "最灿烂 不一定 要许多 钻石黄金",
@@ -483,12 +505,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 32,
+          "sourceTime": 191.088,
+          "sourceText": "把你的讨厌 宅急便 送到天边",
+          "audioStart": 189.16,
+          "audioEnd": 193.48,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 33,
           "sourceTime": 197.299,
           "sourceText": "平凡的傻事 用了心 变成经典",
           "audioStart": 194.26,
           "audioEnd": 198.48,
           "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 201.027,
+          "sourceText": "存满满的心愿 便利贴 贴成无限",
+          "audioStart": 199.38,
+          "audioEnd": 204.34,
+          "similarity": 0.8289473684210527,
           "kind": "observed"
         },
         {

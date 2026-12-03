@@ -160,7 +160,7 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-391-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -172,7 +172,7 @@
     "anchorCandidate": {
       "audioSeconds": 46.4,
       "endSeconds": 46.72,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.001,
       "tokenPrefixOnly": false
@@ -180,6 +180,410 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-391",
+      "rowKey": "烟雨行舟",
+      "audioSha256": "606d1e85c493d7c96ee2816cb5d93f4d191960183bdfcf3c64a9a2e21d8b3f3f",
+      "sourceId": 32922246,
+      "sourceSha256": "aee4a02ea79b84dae53a70167cf54d3ba8e8536a439c317325417f70c62dc13d",
+      "durationSeconds": 268.523333,
+      "humanVerified": false,
+      "evidenceSha256": "2bba5055748f4c6162c5406ca99ea545d5ada57a486f0d2a6721d691c7111273",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            12,
+            13,
+            14,
+            15,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            36,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 39.24,
+          "sourceText": "山水如墨染",
+          "audioStart": 43.8,
+          "audioEnd": 44.52,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 41.87,
+          "sourceText": "宛若丹青未干",
+          "audioStart": 45.92,
+          "audioEnd": 48.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 44.33,
+          "sourceText": "提笔然 点欲穿",
+          "audioStart": 48.74,
+          "audioEnd": 51.22,
+          "similarity": 0.8228571428571428,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 58.08,
+          "sourceText": "天色沉靛蓝",
+          "audioStart": 61.92,
+          "audioEnd": 63.28,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 60.5,
+          "sourceText": "波光似锦缎",
+          "audioStart": 64.8,
+          "audioEnd": 65.82,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 63.17,
+          "sourceText": "缀着零星白帆",
+          "audioStart": 67.3,
+          "audioEnd": 69.72,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 65.46,
+          "sourceText": "诗情满 千卷难",
+          "audioStart": 69.72,
+          "audioEnd": 72.68,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 85.16,
+          "sourceText": "一绵江风微拂素罗衫",
+          "audioStart": 89.2,
+          "audioEnd": 93.92,
+          "similarity": 0.9000000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 90.51,
+          "sourceText": "渔火点点聚散",
+          "audioStart": 94.6,
+          "audioEnd": 97.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 93.25,
+          "sourceText": "欸乃声声浅淡",
+          "audioStart": 97.44434414668547,
+          "audioEnd": 97.49434414668546,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 95.94,
+          "sourceText": "天近晚",
+          "audioStart": 100.23678420310296,
+          "audioEnd": 100.28678420310295,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 97.6,
+          "sourceText": "炊烟袅飘沿斑",
+          "audioStart": 101.96,
+          "audioEnd": 104.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 101.19,
+          "sourceText": "一叶轻船",
+          "audioStart": 105.34497200447927,
+          "audioEnd": 105.39497200447927,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 103.5,
+          "sourceText": "一双人倚揽",
+          "audioStart": 107.52304591265397,
+          "audioEnd": 107.57304591265397,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 106.53,
+          "sourceText": "一曲烟雨行舟太缓慢",
+          "audioStart": 110.38,
+          "audioEnd": 115.96,
+          "similarity": 0.8117647058823529,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 111.92,
+          "sourceText": "执手相看",
+          "audioStart": 115.96,
+          "audioEnd": 118.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 114.44,
+          "sourceText": "把酒当歌言欢",
+          "audioStart": 118.68,
+          "audioEnd": 120.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 117.63,
+          "sourceText": "红尘路漫漫",
+          "audioStart": 121.72,
+          "audioEnd": 124.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 120.84,
+          "sourceText": "愿今生与你共览",
+          "audioStart": 124.96,
+          "audioEnd": 129.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 177.6,
+          "sourceText": "你闲摆花团扇",
+          "audioStart": 181.62666666666667,
+          "audioEnd": 184.16,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 197.14,
+          "sourceText": "一绵江风微拂素罗衫",
+          "audioStart": 201.28,
+          "audioEnd": 206.46,
+          "similarity": 0.8307692307692308,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 202.65,
+          "sourceText": "渔火点点聚散",
+          "audioStart": 207.22,
+          "audioEnd": 208.14,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 205.4,
+          "sourceText": "欸乃声声浅淡",
+          "audioStart": 209.83333333333334,
+          "audioEnd": 212,
+          "similarity": 0.7297297297297297,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 207.88,
+          "sourceText": "天近晚",
+          "audioStart": 212.29938955823292,
+          "audioEnd": 212.34938955823293,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 209.55,
+          "sourceText": "炊烟袅飘沿斑",
+          "audioStart": 213.96,
+          "audioEnd": 217.32,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 213.16,
+          "sourceText": "一叶轻船",
+          "audioStart": 217.38828859060402,
+          "audioEnd": 217.43828859060403,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 215.51,
+          "sourceText": "一双人倚揽",
+          "audioStart": 219.62,
+          "audioEnd": 220.82,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 218.5,
+          "sourceText": "一曲烟雨行舟太缓慢",
+          "audioStart": 222.66,
+          "audioEnd": 225.5,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 223.84,
+          "sourceText": "执手相看",
+          "audioStart": 228.27965087281794,
+          "audioEnd": 228.32965087281795,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 226.52,
+          "sourceText": "把酒当歌言欢",
+          "audioStart": 231.1,
+          "audioEnd": 233.7,
+          "similarity": 0.8727272727272728,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 229.51,
+          "sourceText": "红尘路漫漫",
+          "audioStart": 233.7,
+          "audioEnd": 236.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 233.38,
+          "sourceText": "欲今生与你共览",
+          "audioStart": 237.54,
+          "audioEnd": 241.04,
+          "similarity": 0.7411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 236.86,
+          "sourceText": "一双月对半",
+          "audioStart": 241.84,
+          "audioEnd": 243.98,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 239.83,
+          "sourceText": "一帘清梦幽幽醉阑珊",
+          "audioStart": 244.17333333333332,
+          "audioEnd": 248.78,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 245.19,
+          "sourceText": "移舟靠岸",
+          "audioStart": 249.45038895859471,
+          "audioEnd": 249.50038895859473,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 247.8,
+          "sourceText": "案前惟剩空盏",
+          "audioStart": 252.02,
+          "audioEnd": 255.02,
+          "similarity": 0.8526315789473684,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 250.95,
+          "sourceText": "莫怨良辰短",
+          "audioStart": 255.16999999999996,
+          "audioEnd": 255.21999999999997,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 254.12,
+          "sourceText": "曲终了韵意未完",
+          "audioStart": 258.34,
+          "audioEnd": 262.82,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

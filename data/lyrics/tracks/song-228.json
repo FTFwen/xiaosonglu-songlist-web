@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-228",
       "rowKey": "月灯りと氷晶核",
       "audioSha256": "2e84b49cef6b052401ba283244dff0c9d29bee9ead4f8f0c02051ca82f980c8a",
@@ -199,10 +199,11 @@
       "sourceSha256": "f2387b8358d9157873f9e05d918c73c1f997ce88488e1115140d6b1857a3a787",
       "durationSeconds": 327.471224,
       "humanVerified": false,
-      "evidenceSha256": "878586945d5a2249b6e61b5fba7f1ee3dba980f8eee465bf9232820a98935088",
+      "evidenceSha256": "1263405a75463fa9c25c56d095a6599ae5051eb6efbc7e3750262b570470d70c",
       "sections": [
         {
           "sourceIndices": [
+            5,
             6,
             7,
             8,
@@ -211,8 +212,11 @@
             11,
             12,
             13,
+            14,
             15,
             16,
+            17,
+            18,
             19,
             22,
             23,
@@ -223,7 +227,10 @@
             28,
             29,
             34,
+            35,
             36,
+            37,
+            38,
             39,
             40,
             41,
@@ -236,6 +243,15 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 24.493,
+          "sourceText": "どんな温度 どんな柔らかさ",
+          "audioStart": 30.286666666666665,
+          "audioEnd": 33.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 6,
           "sourceTime": 30.548000000000002,
@@ -276,10 +292,10 @@
           "sourceIndex": 10,
           "sourceTime": 54.606,
           "sourceText": "中心に出来た結晶",
-          "audioStart": 57.04114956313175,
-          "audioEnd": 57.09114956313175,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 57.46,
+          "audioEnd": 61.26,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 11,
@@ -309,6 +325,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 14,
+          "sourceTime": 76.899,
+          "sourceText": "崩れて雫になり 頬を流る",
+          "audioStart": 80.36436816169716,
+          "audioEnd": 80.41436816169715,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 15,
           "sourceTime": 84.286,
           "sourceText": "ずっと降る雪が",
@@ -323,6 +348,24 @@
           "sourceText": "心の中 染めていくの",
           "audioStart": 91.22,
           "audioEnd": 98.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 96.3,
+          "sourceText": "遺る瀬無い想い",
+          "audioStart": 99.1209152741624,
+          "audioEnd": 99.1709152741624,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 100.368,
+          "sourceText": "白い吐息",
+          "audioStart": 103.22,
+          "audioEnd": 106.02,
           "similarity": 1,
           "kind": "observed"
         },
@@ -417,12 +460,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 35,
+          "sourceTime": 209.515,
+          "sourceText": "融けて 伝ってゆく",
+          "audioStart": 214.1,
+          "audioEnd": 218.46,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 36,
           "sourceTime": 216.676,
           "sourceText": "もしもこの空を飛べたなら",
           "audioStart": 218.46,
           "audioEnd": 225.84,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 223.14,
+          "sourceText": "あなたの元へ",
+          "audioStart": 225.84,
+          "audioEnd": 227.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 228.463,
+          "sourceText": "頼りない氷の薄羽",
+          "audioStart": 231.4,
+          "audioEnd": 233.36,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {

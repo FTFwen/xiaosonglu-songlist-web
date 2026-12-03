@@ -172,7 +172,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1114",
       "rowKey": "小松绿-茉莉雨",
       "audioSha256": "905eb3aabe7b97f97e8c09a0c9a6eb6ffb443853b1405bfb820f8fd32edd84a8",
@@ -180,12 +180,15 @@
       "sourceSha256": "da80f11e3ea17a9256f452864f8d238b9a4c0143560b589fbd4401a41ebbefff",
       "durationSeconds": 82.965964,
       "humanVerified": false,
-      "evidenceSha256": "8379f8a3c5411917a5db2687c98659bdd8e036391aec519688d7709b7b00514c",
+      "evidenceSha256": "76219bb5a3c15c24b2025f5598e672eee8322a4c58b8e2a75481b95c2a73cd1e",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
             6,
             7,
+            8,
             9,
             10,
             11,
@@ -193,11 +196,30 @@
             13,
             14,
             15,
-            16
+            16,
+            17
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 21.95,
+          "sourceText": "垂柳斜向茉莉 雨",
+          "audioStart": 5.88,
+          "audioEnd": 10,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 27.3,
+          "sourceText": "向晚伴 残笛",
+          "audioStart": 11.610711610486891,
+          "audioEnd": 11.660711610486892,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 6,
           "sourceTime": 32.63,
@@ -214,6 +236,15 @@
           "audioStart": 22.3,
           "audioEnd": 25.580000000000002,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43.37,
+          "sourceText": "梧桐秋风沙沙地",
+          "audioStart": 28.34,
+          "audioEnd": 30.06,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -247,10 +278,10 @@
           "sourceIndex": 12,
           "sourceTime": 63.29,
           "sourceText": "琴声里愁几许关于你",
-          "audioStart": 47.85790954773869,
-          "audioEnd": 47.90790954773869,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 47.733333333333334,
+          "audioEnd": 51.76,
+          "similarity": 0.88,
+          "kind": "observed"
         },
         {
           "sourceIndex": 13,
@@ -265,10 +296,10 @@
           "sourceIndex": 14,
           "sourceTime": 73.41,
           "sourceText": "缘分竟然默许你离去",
-          "audioStart": 58.44915887850467,
-          "audioEnd": 58.499158878504666,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 57.5,
+          "audioEnd": 62.56,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
         },
         {
           "sourceIndex": 15,
@@ -286,6 +317,15 @@
           "audioStart": 69,
           "audioEnd": 73.42,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 89.34,
+          "sourceText": "而我酝酿情绪 举杯引醉意",
+          "audioStart": 73.42,
+          "audioEnd": 79.76,
+          "similarity": 0.7263157894736841,
           "kind": "observed"
         }
       ],

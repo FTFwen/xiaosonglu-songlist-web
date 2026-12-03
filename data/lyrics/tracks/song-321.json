@@ -158,19 +158,19 @@
     "timedLineCount": 57
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-321-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 216.704,
+    "audioDurationSeconds": 216.703,
     "sourceFirstLine": {
       "t": 29.33,
       "text": "Hop hop"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.48,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "一",
       "meanProbability": 0.094,
       "tokenPrefixOnly": false
@@ -178,6 +178,150 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-321",
+      "rowKey": "RTRT",
+      "audioSha256": "ba1d3bae9c5f9f0f6c461e4897a25251aca740c9425b4fbb3400393a124b6b26",
+      "sourceId": 435005006,
+      "sourceSha256": "d38842df9977744345348287f77611f37b486b4f9e9611ae68f08ff7b8abdac1",
+      "durationSeconds": 216.703333,
+      "humanVerified": false,
+      "evidenceSha256": "d91c1fd4e28e965cb481cd43ecfba38496cf19cb90d68df9e375fb05f0366ade",
+      "sections": [
+        {
+          "sourceIndices": [
+            40,
+            41,
+            42,
+            45,
+            46,
+            47,
+            49,
+            50,
+            51,
+            52,
+            55,
+            56
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 40,
+          "sourceTime": 148.45,
+          "sourceText": "Then he aimed at your slimy skin",
+          "audioStart": 153.35999999999999,
+          "audioEnd": 156.908,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 153.28,
+          "sourceText": "And pulled the trigger",
+          "audioStart": 157.78,
+          "audioEnd": 162.44,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 158.86,
+          "sourceText": "Your head bursts",
+          "audioStart": 163.18,
+          "audioEnd": 169.07999999999998,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 167.28,
+          "sourceText": "Don't need to show me how",
+          "audioStart": 171.34,
+          "audioEnd": 173.3,
+          "similarity": 0.7878787878787878,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 168.87,
+          "sourceText": "Since I'm the mad scientist, proclaimed by myself",
+          "audioStart": 173.3,
+          "audioEnd": 176.74,
+          "similarity": 0.5897435897435898,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 172.26,
+          "sourceText": "I'll give you plastic eyes",
+          "audioStart": 176.74,
+          "audioEnd": 178.575,
+          "similarity": 0.9047619047619048,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 175.74,
+          "sourceText": "And I'll make sure I get your talisman repaired",
+          "audioStart": 180.26,
+          "audioEnd": 183.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 179.08,
+          "sourceText": "Shark fin soup or Dim sum",
+          "audioStart": 183.8710591471802,
+          "audioEnd": 183.92105914718022,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 181.17,
+          "sourceText": "Dumpling or Peking duck",
+          "audioStart": 186.13067400275102,
+          "audioEnd": 186.18067400275103,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 183.01,
+          "sourceText": "Nothing I make is gonna bring that charm inside you back",
+          "audioStart": 188.12,
+          "audioEnd": 192.06,
+          "similarity": 0.6741573033707865,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 190.54,
+          "sourceText": "I'm seeking for retort",
+          "audioStart": 195.52,
+          "audioEnd": 196.8,
+          "similarity": 0.6060606060606061,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 192.43,
+          "sourceText": "I'm seeking for retort",
+          "audioStart": 197.2,
+          "audioEnd": 198.92,
+          "similarity": 0.6060606060606061,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

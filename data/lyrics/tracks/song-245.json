@@ -197,7 +197,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-245",
       "rowKey": "ローリンガール",
       "audioSha256": "1be6735f7874abf25927525210ccbcf8d25b5e909b369d5048802063650f719d",
@@ -205,21 +205,85 @@
       "sourceSha256": "4ce0fe5c1bd719bddf59734a93c5e269541675c15b00171409494383cd83ff7f",
       "durationSeconds": 191.866213,
       "humanVerified": false,
-      "evidenceSha256": "a459497f09f46f973b49d73f398fb2f64dbac9582becfa57b78b61e3531c5383",
+      "evidenceSha256": "f7a21a76cf47728a248042f031f29f55dc9b7edee651031e85609fb79568e8f1",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
+            9,
+            10,
+            11,
+            14,
             16,
             17,
             20,
             21,
+            22,
             25,
             26,
+            27,
+            29,
+            30,
             31
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 59.05,
+          "sourceText": "「問題ない。」と呟いて、言葉は失われた？",
+          "audioStart": 58.22,
+          "audioEnd": 66.66,
+          "similarity": 0.6451612903225806,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 68.84,
+          "sourceText": "もう失敗、もう失敗。",
+          "audioStart": 66.66,
+          "audioEnd": 69.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 78.688,
+          "sourceText": "もう一回、もう一回。",
+          "audioStart": 76.12,
+          "audioEnd": 78.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 81.01,
+          "sourceText": "「私は今日も転がります。」と、",
+          "audioStart": 78.96,
+          "audioEnd": 81.5,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 83.59,
+          "sourceText": "少女は言う 少女は言う",
+          "audioStart": 81.5,
+          "audioEnd": 84.2,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 89.59,
+          "sourceText": "「まだですよ、まだまだ先は見えないので。息を止めるの、今。」",
+          "audioStart": 87.98,
+          "audioEnd": 96.14,
+          "similarity": 0.6122448979591837,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 16,
           "sourceTime": 118.03,
@@ -257,6 +321,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 22,
+          "sourceTime": 152.589,
+          "sourceText": "少女は言う 少女は言う",
+          "audioStart": 150.36,
+          "audioEnd": 152.74,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 158.459,
           "sourceText": "「もう少し、もうすぐ何か見えるだろうと。息を止めるの、今。」",
@@ -273,6 +346,33 @@
           "audioEnd": 167.02,
           "similarity": 1,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 169.509,
+          "sourceText": "「私は今日も転がります。」と、",
+          "audioStart": 167.26,
+          "audioEnd": 169.64,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 174.429,
+          "sourceText": "言葉に笑みを奏でながら！",
+          "audioStart": 172.24,
+          "audioEnd": 173.78,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 177.089,
+          "sourceText": "「もう良いかい？もう良いよ。そろそろ君も疲れたろう、ね。」",
+          "audioStart": 175.00057366362452,
+          "audioEnd": 175.05057366362453,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 31,

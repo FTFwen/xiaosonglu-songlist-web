@@ -165,7 +165,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-218-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -185,6 +185,84 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-218",
+      "rowKey": "ゴーストルール",
+      "audioSha256": "716c44e131525dcc22c3d9cbd3cfcd851cac1f3084f99beb34ce640cbba220fc",
+      "sourceId": 432486470,
+      "sourceSha256": "5b49844e47c6d434aea105e8edd0fa1c72d5d32885c22cf758648aab789a7eb5",
+      "durationSeconds": 129.939229,
+      "humanVerified": false,
+      "evidenceSha256": "fa440693853b85cfb32db09cf1970f37ee6b5a0e22d772063888970f98c507b6",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "sourceIndices": [
+            35,
+            36
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 27.39,
+          "sourceText": "今日だって叶わない 思ったように騙せない",
+          "audioStart": 30.9,
+          "audioEnd": 35.160000000000004,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 32.11,
+          "sourceText": "腐っている僕には 腐ったものがわからない",
+          "audioStart": 36.36,
+          "audioEnd": 39.8,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 46.39,
+          "sourceText": "「隠して仕舞ったんだ」",
+          "audioStart": 45.02,
+          "audioEnd": 50.3,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 189.48,
+          "sourceText": "亡霊だって知るんだよ",
+          "audioStart": 120.74,
+          "audioEnd": 122.04,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 193.99,
+          "sourceText": "空白だって知るんだよ",
+          "audioStart": 124.56,
+          "audioEnd": 126.7,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

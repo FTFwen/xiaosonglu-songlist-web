@@ -160,7 +160,7 @@
     "timedLineCount": 16
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-333-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -170,9 +170,9 @@
       "text": "粉刷本领强"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 0.22,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "孩子",
       "meanProbability": 0.093,
       "tokenPrefixOnly": false
@@ -180,6 +180,160 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-333",
+      "rowKey": "我是一个粉刷匠",
+      "audioSha256": "ecbc1b5d7627fb6acfa6ebd2d2003162373fa75cc2b4d384b6f6b1eeeeafa4f7",
+      "sourceId": 1417885728,
+      "sourceSha256": "75e0bba6b6e68162346d564112bd9b5628d9acd7253534b2c527e8ff197ac606",
+      "durationSeconds": 93.568333,
+      "humanVerified": false,
+      "evidenceSha256": "a9f4929632d1f353a2862b96d89a9727ebe4abff9c962ae96f5d03c1cdc3ee26",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 4.86,
+          "sourceText": "我是一个粉刷匠",
+          "audioStart": 34.82,
+          "audioEnd": 37.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 7.08,
+          "sourceText": "粉刷本领强",
+          "audioStart": 37.78,
+          "audioEnd": 39.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 9.3,
+          "sourceText": "我要把那新房子",
+          "audioStart": 40.38,
+          "audioEnd": 43.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 13.65,
+          "sourceText": "刷了房顶又刷墙",
+          "audioStart": 45.76,
+          "audioEnd": 48.82,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.99,
+          "sourceText": "刷子像飞一样",
+          "audioStart": 48.82,
+          "audioEnd": 51.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 18.24,
+          "sourceText": "哎呀我的小鼻子",
+          "audioStart": 51.46,
+          "audioEnd": 54.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 27.09,
+          "sourceText": "我是一个粉刷匠",
+          "audioStart": 62.519999999999996,
+          "audioEnd": 65.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 29.28,
+          "sourceText": "粉刷本领强",
+          "audioStart": 65.38,
+          "audioEnd": 66.92,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 31.5,
+          "sourceText": "我要把那新房子",
+          "audioStart": 67.96,
+          "audioEnd": 70.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 35.91,
+          "sourceText": "刷了房顶又刷墙",
+          "audioStart": 73.38,
+          "audioEnd": 75.84,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 38.19,
+          "sourceText": "刷子像飞一样",
+          "audioStart": 76.44,
+          "audioEnd": 79.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 40.5,
+          "sourceText": "哎呀我地小鼻子",
+          "audioStart": 79.1,
+          "audioEnd": 82.04,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 42.6,
+          "sourceText": "变呀变了样",
+          "audioStart": 82.04,
+          "audioEnd": 83.5,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

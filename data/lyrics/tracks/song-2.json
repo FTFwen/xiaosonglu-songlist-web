@@ -196,7 +196,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-2",
       "rowKey": "迂回步",
       "audioSha256": "9ac6037dd71d23dcdf88ed99d43c4cfe9f4b36345c01567ecfdc2a611b8142c7",
@@ -204,15 +204,21 @@
       "sourceSha256": "6ed801248c19a126ee2d8cb61851ebc01994bf19483301a281108eb562e1db51",
       "durationSeconds": 242.904422,
       "humanVerified": false,
-      "evidenceSha256": "e6e3625c7831b5a1641adec98c1bc3baac7316a86f2032b49767d6d842793532",
+      "evidenceSha256": "e5e2691dc0981a259df1fe1436cb9f5668a00630e81c3fa75e496baa5792e1b6",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
             9,
             10,
             11,
+            12,
             13,
             14,
+            15,
             16,
             17,
             18,
@@ -221,12 +227,49 @@
             21,
             22,
             23,
+            24,
             25,
             26
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 22.38,
+          "sourceText": "如果万种温顺谦卑 也逃不过是非",
+          "audioStart": 21.279999999999998,
+          "audioEnd": 28.98,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.43,
+          "sourceText": "不如就做叛逆的人吧 即便可悲可啐",
+          "audioStart": 28.98,
+          "audioEnd": 36.06,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 38.31,
+          "sourceText": "十指交扣手背 谁管谁犯规 月光也偏爱我纯粹",
+          "audioStart": 37.34,
+          "audioEnd": 45.42,
+          "similarity": 0.8947368421052632,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 46.23,
+          "sourceText": "旋转交换滑过谁的裙袂 心驰神往谁的高贵",
+          "audioStart": 45.42,
+          "audioEnd": 53.64,
+          "similarity": 0.7222222222222222,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 68.67,
@@ -255,6 +298,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 96.18,
+          "sourceText": "这一笔韵脚若恰落在舞曲收尾 下回我坦诚你不暧昧",
+          "audioStart": 95.14,
+          "audioEnd": 103.2,
+          "similarity": 0.5909090909090909,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 13,
           "sourceTime": 104.44,
           "sourceText": "不如再给一次 共舞的机会 你前进我绝不后退",
@@ -270,6 +322,15 @@
           "audioStart": 127.11999999999999,
           "audioEnd": 132.28,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 136.41,
+          "sourceText": "脚尖点地叩开谁的心扉 心驰神往谁不避讳",
+          "audioStart": 136.6,
+          "audioEnd": 141.68,
+          "similarity": 0.5806451612903226,
           "kind": "observed"
         },
         {
@@ -342,6 +403,15 @@
           "audioStart": 210.92,
           "audioEnd": 217.26,
           "similarity": 0.6875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 218.24,
+          "sourceText": "这一笔韵脚若恰落在舞曲收尾 下回你真实我不虚伪",
+          "audioStart": 217.26,
+          "audioEnd": 225.42,
+          "similarity": 0.8153846153846155,
           "kind": "observed"
         },
         {

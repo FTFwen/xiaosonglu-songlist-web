@@ -135,7 +135,7 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-205-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -147,7 +147,7 @@
     "anchorCandidate": {
       "audioSeconds": 11.74,
       "endSeconds": 12.14,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "谢谢",
       "meanProbability": 0.792,
       "tokenPrefixOnly": false
@@ -155,7 +155,301 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-205",
+      "rowKey": "遥相逢",
+      "audioSha256": "bbff5fe5159faa104ac6bee2dbb5260c85b6201315097b586c6b5f5e3c12cc11",
+      "sourceId": 1972529962,
+      "sourceSha256": "11c6b262db5fd99bc989bab2e8800d5e314aae0bb7e7c599be3989818b115147",
+      "durationSeconds": 214.459206,
+      "humanVerified": false,
+      "evidenceSha256": "606deea5410825e7e92b5c68087a6c8acfccc5114a8786eb5735f0343b5e779a",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 30.838,
+          "sourceText": "谁且道匆匆，撑伞误入杨柳风",
+          "audioStart": 30.92,
+          "audioEnd": 38.54,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 38.255,
+          "sourceText": "回身拂袖又往夏夜浓",
+          "audioStart": 38.54,
+          "audioEnd": 45.16,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.217,
+          "sourceText": "一踉跄便一相逢",
+          "audioStart": 46.3,
+          "audioEnd": 49.66,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.325,
+          "sourceText": "他背影撞翻落日红",
+          "audioStart": 49.66,
+          "audioEnd": 53.28,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 52.993,
+          "sourceText": "你只管唱着小调荡酒盅",
+          "audioStart": 53.28,
+          "audioEnd": 55.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 57.214,
+          "sourceText": "好比冤家哪怕途穷",
+          "audioStart": 57.42,
+          "audioEnd": 61.08,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 60.925,
+          "sourceText": "再相逢隔西与东",
+          "audioStart": 61.08,
+          "audioEnd": 64.44,
+          "similarity": 0.8550000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.13,
+          "sourceText": "他别去马蹄绕芳丛",
+          "audioStart": 64.44,
+          "audioEnd": 65.84,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 67.758,
+          "sourceText": "你瞧见远山长河正惺忪",
+          "audioStart": 68.04,
+          "audioEnd": 71.02,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 72.035,
+          "sourceText": "分两地但执一心同",
+          "audioStart": 72.84,
+          "audioEnd": 76.1,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 126.827,
+          "sourceText": "你只管唱着小调荡酒盅",
+          "audioStart": 126.72,
+          "audioEnd": 130.54,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 131.05,
+          "sourceText": "好比冤家哪怕途穷",
+          "audioStart": 131.34,
+          "audioEnd": 134.92,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 134.72,
+          "sourceText": "再相逢隔西与东",
+          "audioStart": 134.92,
+          "audioEnd": 138.28,
+          "similarity": 0.8550000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 137.904,
+          "sourceText": "他别去马蹄绕芳丛",
+          "audioStart": 138.28,
+          "audioEnd": 141.86,
+          "similarity": 0.7714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 141.585,
+          "sourceText": "你瞧见远山长河正惺忪",
+          "audioStart": 141.86,
+          "audioEnd": 145.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 145.77,
+          "sourceText": "分两地但执一心同",
+          "audioStart": 146.02,
+          "audioEnd": 149.92,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 151.775,
+          "sourceText": "榴花燃原是相思动",
+          "audioStart": 151.98,
+          "audioEnd": 160.54,
+          "similarity": 0.8081632653061225,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 160.301,
+          "sourceText": "摇曳进月色朦胧",
+          "audioStart": 162.26,
+          "audioEnd": 166.28,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 166.177,
+          "sourceText": "就此抛洒人海中",
+          "audioStart": 166.28,
+          "audioEnd": 169.72,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 169.273,
+          "sourceText": "这离愁小舟载不动",
+          "audioStart": 169.72,
+          "audioEnd": 173.2,
+          "similarity": 0.8042553191489362,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 172.969,
+          "sourceText": "既然并肩走过诗篇峥嵘",
+          "audioStart": 173.2,
+          "audioEnd": 175.54,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 177.147,
+          "sourceText": "回首才觉天地玲珑",
+          "audioStart": 177.44,
+          "audioEnd": 179,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 180.876,
+          "sourceText": "又相逢在槐巷东",
+          "audioStart": 181.08,
+          "audioEnd": 184.44,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 184.047,
+          "sourceText": "他高楼上长剑如虹",
+          "audioStart": 184.44,
+          "audioEnd": 185.88,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 187.694,
+          "sourceText": "你摔碎梅子冰倾身相拥",
+          "audioStart": 188.04,
+          "audioEnd": 192.26,
+          "similarity": 0.8557377049180328,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 191.93,
+          "sourceText": "昨日还如少年懵懂",
+          "audioStart": 192.26,
+          "audioEnd": 198.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 197.895,
+          "sourceText": "今朝赴约余生隽永",
+          "audioStart": 198.04,
+          "audioEnd": 206.35999999999999,
+          "similarity": 0.6576923076923078,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "遥相逢",
   "edition": "",

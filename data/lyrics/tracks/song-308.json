@@ -158,11 +158,11 @@
     "timedLineCount": 41
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-308-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 275.499,
+    "audioDurationSeconds": 275.498,
     "sourceFirstLine": {
       "t": 28.09,
       "text": "不愿染是与非 怎料事与愿违"
@@ -178,6 +178,300 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-308",
+      "rowKey": "不染",
+      "audioSha256": "c62f01e6fe220b8e056ebb852c24536ba6a4fb26bb5e5682a4f54bedb46a2511",
+      "sourceId": 545590357,
+      "sourceSha256": "e5a18a006cd44c9aae2d3b88915f8c4e46e1646e5c11b01dd253e9e965955ceb",
+      "durationSeconds": 275.498333,
+      "humanVerified": false,
+      "evidenceSha256": "4ade27e13c491c685a8252a25de06548a62e1e8caeed3793106cdcc35e29662e",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 28.09,
+          "sourceText": "不愿染是与非 怎料事与愿违",
+          "audioStart": 31.433333333333334,
+          "audioEnd": 37.36,
+          "similarity": 0.815625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 34.86,
+          "sourceText": "心中的花枯萎 时光它去不回",
+          "audioStart": 37.96,
+          "audioEnd": 44.44,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 41.92,
+          "sourceText": "但愿洗去浮华 掸去一身尘灰",
+          "audioStart": 45.14,
+          "audioEnd": 52.08,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 49.08,
+          "sourceText": "再与你一壶清酒 话一世沉醉",
+          "audioStart": 52.08,
+          "audioEnd": 58.44,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 56.02,
+          "sourceText": "不愿染是与非 怎料事与愿违",
+          "audioStart": 58.44,
+          "audioEnd": 63.74,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 63.02,
+          "sourceText": "心中的花枯萎 时光它去不回",
+          "audioStart": 66.26,
+          "audioEnd": 72.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 69.89,
+          "sourceText": "回忆辗转来回 痛不过这心扉",
+          "audioStart": 74.28,
+          "audioEnd": 80.4,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 77.23,
+          "sourceText": "愿只愿余生无悔 随花香远飞",
+          "audioStart": 80.4,
+          "audioEnd": 87.58,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 84.79,
+          "sourceText": "一壶清酒 一身尘灰",
+          "audioStart": 87.58,
+          "audioEnd": 94.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 91.94,
+          "sourceText": "一念来回度余生无悔",
+          "audioStart": 94.66,
+          "audioEnd": 101.94,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 98.93,
+          "sourceText": "一场春秋 生生灭灭 浮华是非",
+          "audioStart": 101.94,
+          "audioEnd": 109.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 105.8,
+          "sourceText": "待花开之时再醉一回",
+          "audioStart": 109.64,
+          "audioEnd": 115.42,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 140.9,
+          "sourceText": "不愿染是与非 怎料事与愿违",
+          "audioStart": 143.66,
+          "audioEnd": 150.88,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 147.81,
+          "sourceText": "心中的花枯萎 时光它去不回",
+          "audioStart": 150.88,
+          "audioEnd": 157.4,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 154.92,
+          "sourceText": "回忆辗转来回 痛不过这心扉",
+          "audioStart": 159.56,
+          "audioEnd": 164.56,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 161.9,
+          "sourceText": "愿只愿余生无悔 随花香远飞",
+          "audioStart": 166.6,
+          "audioEnd": 172.46,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 169.42,
+          "sourceText": "一壶清酒 一身尘灰",
+          "audioStart": 172.46,
+          "audioEnd": 179.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 176.51,
+          "sourceText": "一念来回度余生无悔",
+          "audioStart": 179.56,
+          "audioEnd": 186.16,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 183.46,
+          "sourceText": "一场回忆 生生灭灭 了了心扉",
+          "audioStart": 186.16,
+          "audioEnd": 193.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 190.41,
+          "sourceText": "再回首浅尝心酒余味",
+          "audioStart": 193.62,
+          "audioEnd": 200.6,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 197.65,
+          "sourceText": "愿这生生的时光不再枯萎",
+          "audioStart": 200.6,
+          "audioEnd": 207.94,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 204.83,
+          "sourceText": "待花开之时再醉一回",
+          "audioStart": 207.94,
+          "audioEnd": 214.56,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 212,
+          "sourceText": "愿这生生的时光不再枯萎",
+          "audioStart": 214.56,
+          "audioEnd": 221.86,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 218.79,
+          "sourceText": "再回首浅尝心酒余味",
+          "audioStart": 221.86,
+          "audioEnd": 229.78,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 233.11,
+          "sourceText": "一念来回度余生无悔",
+          "audioStart": 236.04,
+          "audioEnd": 242.9,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 240.06,
+          "sourceText": "一场回忆 生生灭灭 了了心扉",
+          "audioStart": 242.9,
+          "audioEnd": 250.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 247.13,
+          "sourceText": "再回首浅尝心酒余味",
+          "audioStart": 250.06,
+          "audioEnd": 256.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

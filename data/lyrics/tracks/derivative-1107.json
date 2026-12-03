@@ -215,7 +215,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1107",
       "rowKey": "小松绿-世末积雨云",
       "audioSha256": "c44ecef8ded1f54dfdb133dc66667ab07d5e0c9bcdf7089c165ebbf49c710ea1",
@@ -223,7 +223,7 @@
       "sourceSha256": "85fcdd79fb7b9d92f2fc56b02372f26b11c3371d013e8176f98c848dcc4283f2",
       "durationSeconds": 284.33975,
       "humanVerified": false,
-      "evidenceSha256": "ee87db6d234ec86c60593134904c2a12f63a458a0302d0a92b3e91949f79d43c",
+      "evidenceSha256": "1c5b65fd1750965fb3130093c869a0279c7e25978f2d55162e9b4015c38bf02a",
       "sections": [
         {
           "sourceIndices": [
@@ -240,11 +240,17 @@
             13,
             14,
             15,
+            16,
             17,
+            18,
             19,
             20,
+            21,
+            22,
             23,
+            26,
             27,
+            28,
             31,
             32,
             33,
@@ -255,8 +261,30 @@
             38,
             39,
             40,
+            41,
             42,
-            43
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64
           ]
         }
       ],
@@ -379,12 +407,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 16,
+          "sourceTime": 57.918,
+          "sourceText": "唱着鲜少有人问津的歌谣",
+          "audioStart": 56.92,
+          "audioEnd": 60.22,
+          "similarity": 0.69,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 17,
           "sourceTime": 61.241,
           "sourceText": "被问起时总是会微微一笑",
           "audioStart": 61.68,
           "audioEnd": 63.52,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 64.52,
+          "sourceText": "等待着夏日的风某一天停止飘摇",
+          "audioStart": 63.52,
+          "audioEnd": 68.08,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         },
         {
@@ -406,6 +452,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 83.607,
+          "sourceText": "坐落于大都市顶点",
+          "audioStart": 82.91333333333334,
+          "audioEnd": 84.92,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 85.8,
+          "sourceText": "空想构筑的理想乡",
+          "audioStart": 85.00636011693135,
+          "audioEnd": 85.05636011693134,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 23,
           "sourceTime": 87.826,
           "sourceText": "将这一切湮灭的将是谁的愿望",
@@ -415,12 +479,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 97.033,
+          "sourceText": "即使在这黯淡无光",
+          "audioStart": 96.78,
+          "audioEnd": 98.16,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 99.147,
           "sourceText": "令人窒息的日子里",
           "audioStart": 98.42,
           "audioEnd": 100.2,
           "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 101.067,
+          "sourceText": "说着废话的我仍漫无目的地游荡",
+          "audioStart": 101.08,
+          "audioEnd": 103.86,
+          "similarity": 0.6086956521739131,
           "kind": "observed"
         },
         {
@@ -490,9 +572,9 @@
           "sourceIndex": 38,
           "sourceTime": 147.318,
           "sourceText": "愤怒 唾弃着本就从不存在的祝福",
-          "audioStart": 146.72,
+          "audioStart": 148.04,
           "audioEnd": 150.84,
-          "similarity": 0.6666666666666666,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -514,6 +596,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 41,
+          "sourceTime": 166.404,
+          "sourceText": "坐落于大都市顶点",
+          "audioStart": 165.52,
+          "audioEnd": 167.64,
+          "similarity": 0.7772727272727273,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 42,
           "sourceTime": 168.7,
           "sourceText": "泪水构筑的理想乡",
@@ -529,6 +620,195 @@
           "audioStart": 169.7,
           "audioEnd": 173.02,
           "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 173.984,
+          "sourceText": "仰望苍蓝天空仅剩的最后一分钟",
+          "audioStart": 173.92,
+          "audioEnd": 176.3,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 177.29,
+          "sourceText": "因何而动容",
+          "audioStart": 177.24,
+          "audioEnd": 178.76,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 179.918,
+          "sourceText": "即使在这充斥恐惧",
+          "audioStart": 178.76,
+          "audioEnd": 180.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 182.193,
+          "sourceText": "渐渐冰冷的市井中",
+          "audioStart": 180.94,
+          "audioEnd": 182.94,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 183.857,
+          "sourceText": "街角的某个人若无其事绽开笑容",
+          "audioStart": 183.44,
+          "audioEnd": 186.64,
+          "similarity": 0.56,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 187.288,
+          "sourceText": "并无 任何 惶恐",
+          "audioStart": 186.84666666666666,
+          "audioEnd": 188.61,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 190.153,
+          "sourceText": "静待积雨云布满这天空",
+          "audioStart": 189.30666666666667,
+          "audioEnd": 194.64,
+          "similarity": 0.6333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 208.233,
+          "sourceText": "注视着 积雨云 流泪的日子",
+          "audioStart": 207.5,
+          "audioEnd": 212.48,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 214.747,
+          "sourceText": "血液里 涌动的 热度似曾相识",
+          "audioStart": 213.86,
+          "audioEnd": 221.64,
+          "similarity": 0.7476923076923078,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 222.743,
+          "sourceText": "祈求",
+          "audioStart": 221.8668444846293,
+          "audioEnd": 221.9168444846293,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 223.595,
+          "sourceText": "明天不会到来就好了之类的空想",
+          "audioStart": 222.72,
+          "audioEnd": 225.4,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 226.858,
+          "sourceText": "将这一切湮灭的便是你的愿望",
+          "audioStart": 225.98,
+          "audioEnd": 229.3,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 230.188,
+          "sourceText": "伫立于从不存在奇迹的世界中央",
+          "audioStart": 229.94,
+          "audioEnd": 232.64,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 233.475,
+          "sourceText": "待钟声敲响",
+          "audioStart": 232.74704956463495,
+          "audioEnd": 232.79704956463496,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 236.16,
+          "sourceText": "即使在这阴郁天空下",
+          "audioStart": 235.04,
+          "audioEnd": 237.44,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 238.579,
+          "sourceText": "无知无觉地死去",
+          "audioStart": 237.44,
+          "audioEnd": 238.44,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 240.197,
+          "sourceText": "会落泪的也只有世末的积雨云吧",
+          "audioStart": 239.2,
+          "audioEnd": 242.9,
+          "similarity": 0.703125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 243.441,
+          "sourceText": "至少 仍有 某个",
+          "audioStart": 242.8606704281447,
+          "audioEnd": 242.9106704281447,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 246.223,
+          "sourceText": "废物静默地凝望着",
+          "audioStart": 246,
+          "audioEnd": 248.59,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 250.263,
+          "sourceText": "而我 仍是 蝼蚁 般得",
+          "audioStart": 249.68971795254438,
+          "audioEnd": 249.7397179525444,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 252.924,
+          "sourceText": "在倾泻的雨中",
+          "audioStart": 252.12,
+          "audioEnd": 254.84,
+          "similarity": 0.7411764705882353,
           "kind": "observed"
         }
       ],

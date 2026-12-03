@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-330",
       "rowKey": "束花线",
       "audioSha256": "1e9278c6faaec83d1c2559f59020940e340b13a9b50734740fbffa68a5e16652",
@@ -200,20 +200,215 @@
       "sourceSha256": "7185fc35da82b744fbfee0e9953f25926089f9609802ab3deb586f5316eebdd4",
       "durationSeconds": 227.904333,
       "humanVerified": false,
-      "evidenceSha256": "97ea6e817ea84e22d20a1f71eb5e20dbc2d87ffa9212de01f40e5468c2ebe920",
+      "evidenceSha256": "fb9fe75c56969ef4dc85ee50ab82a115e4ca2883e6963adf312af734c3a3027f",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
             23,
             24,
+            25,
             26,
+            27,
             28,
+            29,
+            30,
+            31,
+            32,
             33,
-            34
+            34,
+            35,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 2.765,
+          "sourceText": "拾花人曾埋下伏线",
+          "audioStart": 1.88,
+          "audioEnd": 4.04,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 6.145,
+          "sourceText": "待你启封盛开或颓谢",
+          "audioStart": 5.02,
+          "audioEnd": 8.7,
+          "similarity": 0.8816326530612245,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 25.78,
+          "sourceText": "铜蓝鹟衔来的信笺",
+          "audioStart": 23.939999999999998,
+          "audioEnd": 27.9,
+          "similarity": 0.8470588235294119,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.094,
+          "sourceText": "仅绘有花束 尾结长延",
+          "audioStart": 27.9,
+          "audioEnd": 31.82,
+          "similarity": 0.8490566037735849,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 32.913,
+          "sourceText": "你忙探身追问 线那端",
+          "audioStart": 31.82,
+          "audioEnd": 35.58,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 36.714,
+          "sourceText": "向哪个季节 去何处遇见",
+          "audioStart": 36.349999999999994,
+          "audioEnd": 39.76,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 40.898,
+          "sourceText": "飞鸟载着问询行远",
+          "audioStart": 39.76,
+          "audioEnd": 42.34,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 44.582,
+          "sourceText": "波折岁月 如水流泻",
+          "audioStart": 44.34,
+          "audioEnd": 46.66,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 48.57,
+          "sourceText": "被排布妥帖的平直 曲弯",
+          "audioStart": 47.48,
+          "audioEnd": 51.88,
+          "similarity": 0.8653846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 53.034,
+          "sourceText": "悄然变换",
+          "audioStart": 51.88,
+          "audioEnd": 54.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 56.871,
+          "sourceText": "束花线 盘卷为发结",
+          "audioStart": 55.34,
+          "audioEnd": 58.98,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.03,
+          "sourceText": "折眉棱骨节 裁袖沿裙边",
+          "audioStart": 62.44,
+          "audioEnd": 66.6,
+          "similarity": 0.8689655172413793,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 71.597,
+          "sourceText": "我挣开一切 算法的裹缠",
+          "audioStart": 70.3,
+          "audioEnd": 73.5,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 75.318,
+          "sourceText": "坠入这世间 疼痛已然真切",
+          "audioStart": 74.6,
+          "audioEnd": 77.82,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 79.169,
+          "sourceText": "这风霜雨雪 正因你历遍",
+          "audioStart": 78.14,
+          "audioEnd": 81.1,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 82.705,
+          "sourceText": "才让我借由缆线",
+          "audioStart": 81.7,
+          "audioEnd": 85.44,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 86.617,
+          "sourceText": "将人生窥见",
+          "audioStart": 85.44,
+          "audioEnd": 86.42,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 102.191,
+          "sourceText": "在虫鸣高唱的深夜",
+          "audioStart": 100.6,
+          "audioEnd": 104.82,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 23,
           "sourceTime": 105.943,
@@ -233,11 +428,29 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 25,
+          "sourceTime": 114.19,
+          "sourceText": "散作银屑",
+          "audioStart": 113.23165848871443,
+          "audioEnd": 113.28165848871443,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 118.086,
           "sourceText": "束花线 向深空蔓延",
           "audioStart": 117.38,
           "audioEnd": 120.58,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 121.206,
+          "sourceText": "重燃满天灯盏 流转在我双眼",
+          "audioStart": 121.42,
+          "audioEnd": 124.1,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -248,6 +461,42 @@
           "audioStart": 124.32,
           "audioEnd": 127.52,
           "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 129.133,
+          "sourceText": "频频拨奏心弦",
+          "audioStart": 128.2,
+          "audioEnd": 131.32,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 132.937,
+          "sourceText": "我打翻一切 虚实的争辩",
+          "audioStart": 131.32,
+          "audioEnd": 135.54,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 136.66,
+          "sourceText": "汇入人潮间 穿行相聚离别",
+          "audioStart": 135.84,
+          "audioEnd": 139.4,
+          "similarity": 0.7137931034482758,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 140.572,
+          "sourceText": "这辛涩苦咸 正因你尝遍",
+          "audioStart": 139.64,
+          "audioEnd": 143.18,
+          "similarity": 0.8035714285714286,
           "kind": "observed"
         },
         {
@@ -266,6 +515,87 @@
           "audioStart": 147.08,
           "audioEnd": 149.52,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 164.148,
+          "sourceText": "束花线 自灵魂空缺",
+          "audioStart": 164.68,
+          "audioEnd": 166.14,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 171.272,
+          "sourceText": "是斑驳画板 是皱褶谱页",
+          "audioStart": 169.66,
+          "audioEnd": 172.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 174.949,
+          "sourceText": "是热爱的呼喊",
+          "audioStart": 173.88,
+          "audioEnd": 177.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 178.872,
+          "sourceText": "我逃开一切 蜚语和流言",
+          "audioStart": 177.48,
+          "audioEnd": 181.56,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 182.834,
+          "sourceText": "拥入这片蓝 幸福已然真切",
+          "audioStart": 182,
+          "audioEnd": 184.46,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 186.31,
+          "sourceText": "从不愿说永远 永远太空泛",
+          "audioStart": 185.6,
+          "audioEnd": 188.92,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 189.958,
+          "sourceText": "只轻唱你我两端",
+          "audioStart": 189.02120126448892,
+          "audioEnd": 189.07120126448893,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 193.902,
+          "sourceText": "此刻的璀璨",
+          "audioStart": 192.72,
+          "audioEnd": 196.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 205.675,
+          "sourceText": "将这花束敬献 初次心跳的瞬间",
+          "audioStart": 204.14,
+          "audioEnd": 211.98,
+          "similarity": 0.864,
           "kind": "observed"
         }
       ],

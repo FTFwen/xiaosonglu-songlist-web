@@ -173,7 +173,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1108",
       "rowKey": "小松绿-失落沙洲",
       "audioSha256": "8c1ca0c5f93469685df35ee7bda1f8921ea5c50ab7c5939c37e13ee6f5fdc02d",
@@ -181,7 +181,7 @@
       "sourceSha256": "7f966cf961d93f729a7dd3937f42051ef320990636c920eefae1ec17da2db631",
       "durationSeconds": 323.23,
       "humanVerified": false,
-      "evidenceSha256": "3102e70ef41b4d75d8f7079183d628423a64fcd3343523667be98cc7fac420b3",
+      "evidenceSha256": "7549bd192cbc8fe05120542cff681e436bf61f76a3e90798f93ff1447fe180b3",
       "sections": [
         {
           "sourceIndices": [
@@ -213,10 +213,14 @@
             31,
             32,
             33,
+            35,
             36,
             37,
             38,
             39,
+            40,
+            41,
+            42,
             43
           ]
         }
@@ -475,6 +479,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 35,
+          "sourceTime": 237.74,
+          "sourceText": "只是当又一个人看海",
+          "audioStart": 242.26,
+          "audioEnd": 247.86,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 36,
           "sourceTime": 243.45,
           "sourceText": "疲惫的身影不是我",
@@ -508,6 +521,33 @@
           "audioStart": 267.82,
           "audioEnd": 273.46,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 267.39,
+          "sourceText": "除了你之外的依赖",
+          "audioStart": 277,
+          "audioEnd": 282.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 271.69,
+          "sourceText": "还有谁能教我勇敢",
+          "audioStart": 282.44,
+          "audioEnd": 289.62,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 279.23,
+          "sourceText": "除了你之外的空白",
+          "audioStart": 291.29999999999995,
+          "audioEnd": 295.96,
+          "similarity": 1,
           "kind": "observed"
         },
         {

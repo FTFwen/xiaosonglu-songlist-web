@@ -199,7 +199,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-347",
       "rowKey": "月夜見海月",
       "audioSha256": "5e8eff92114158cf1e1fc96d47c1813cd19b41f814a01a4d1d2dc446a2f89de4",
@@ -207,7 +207,7 @@
       "sourceSha256": "f4814ad442afb3bc32af79163a28fd3cd5671277d12d17004c35f6f88d896204",
       "durationSeconds": 233.109333,
       "humanVerified": false,
-      "evidenceSha256": "60aaa2fac242655d547566a4bec0e4cc86272978395ddf836e25b0059950441b",
+      "evidenceSha256": "951596a0a2134785af054d51662858267607ab40b93a8a6f93f42591c2973d36",
       "sections": [
         {
           "sourceIndices": [
@@ -218,7 +218,8 @@
             8,
             9,
             10,
-            11
+            11,
+            12
           ]
         }
       ],
@@ -236,10 +237,10 @@
           "sourceIndex": 5,
           "sourceTime": 34.485,
           "sourceText": "カラフルに彩った 鱗は花弁(はなびら)のドレス",
-          "audioStart": 36.088392466053435,
-          "audioEnd": 36.13839246605343,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 35.5,
+          "audioEnd": 41.26,
+          "similarity": 0.6285714285714286,
+          "kind": "observed"
         },
         {
           "sourceIndex": 6,
@@ -293,6 +294,15 @@
           "audioStart": 72.76,
           "audioEnd": 78.7,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 78.1,
+          "sourceText": "ほら 藻掻く度に泡粒が 真珠みたいでしょう",
+          "audioStart": 78.7,
+          "audioEnd": 85.42,
+          "similarity": 0.5945945945945946,
           "kind": "observed"
         }
       ],

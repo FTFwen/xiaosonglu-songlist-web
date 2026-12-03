@@ -161,7 +161,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-32",
       "rowKey": "食虫植物",
       "audioSha256": "a15cb9a1e43f9c9e7a543ffe115fc7de0fe091e03b47e797b3d6fe668a9007e3",
@@ -169,10 +169,13 @@
       "sourceSha256": "fb64fc89b7ad016fd0d6c4e161c7261de4acf19b1e4a1df79d4457a29f48ed19",
       "durationSeconds": 161.237333,
       "humanVerified": false,
-      "evidenceSha256": "20207ebe033cee2f85163dda30c7b0659679eb838d20010a3aa8c8f133a6a282",
+      "evidenceSha256": "5221f9706230b8570735bec1accc133c76cfe5817ca801c220c483d4175bd111",
       "sections": [
         {
           "sourceIndices": [
+            13,
+            14,
+            15,
             16,
             18,
             19,
@@ -191,6 +194,33 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43.03,
+          "sourceText": "あたしならいいのに",
+          "audioStart": 43.96,
+          "audioEnd": 47,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 47.292,
+          "sourceText": "満たされない、満たされない",
+          "audioStart": 49.94,
+          "audioEnd": 53.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 51.264,
+          "sourceText": "満たされない、のは、フィーリング、",
+          "audioStart": 53.86283910078303,
+          "audioEnd": 53.912839100783025,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 16,
           "sourceTime": 55.21,

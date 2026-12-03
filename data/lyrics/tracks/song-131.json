@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-131",
       "rowKey": "深夜诗人",
       "audioSha256": "33f3bbcd5e62d8dc697be12caf85db47594c74a1a770b007d86be04c20ba08b4",
@@ -194,19 +194,30 @@
       "sourceSha256": "7f2ffac5ed8efded99c407f519cadf36f6406f597efe2a9e4e49e4a500cc1761",
       "durationSeconds": 342.142333,
       "humanVerified": false,
-      "evidenceSha256": "8ea9b3dd2efe1f24e1039f111b6e054243c0572e1f53f9669aa0b685b2d6cb0b",
+      "evidenceSha256": "b4df6bf8ca93bfba1791bd28882e49befcd2a51218effc32e622ca0863464e80",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            8,
             9,
             10,
-            11,
+            11
+          ]
+        },
+        {
+          "sourceIndices": [
             12,
             13,
             14,
             15,
+            16,
             17,
             18,
+            19,
             20,
             21,
             22,
@@ -216,11 +227,11 @@
             26,
             27,
             28,
-            29
-          ]
-        },
-        {
-          "sourceIndices": [
+            29,
+            30,
+            31,
+            32,
+            33,
             34,
             35,
             36,
@@ -228,11 +239,58 @@
             38,
             39,
             40,
-            41
+            41,
+            42,
+            43
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 11.17,
+          "sourceText": "月光落在我窗台",
+          "audioStart": 10.480000000000002,
+          "audioEnd": 13.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 16.73,
+          "sourceText": "四周静悄悄我还在自己嗨",
+          "audioStart": 16.331060402684564,
+          "audioEnd": 16.381060402684565,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 18.62,
+          "sourceText": "半夜不睡觉进入诗人状态",
+          "audioStart": 18.32,
+          "audioEnd": 22.259999999999998,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 23,
+          "sourceText": "我想大概我上辈子是李白",
+          "audioStart": 22.74,
+          "audioEnd": 27.08,
+          "similarity": 0.7578947368421053,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 27.17,
+          "sourceText": "床前明月光谁低头思故乡",
+          "audioStart": 27.46,
+          "audioEnd": 31.22,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 31.51,
@@ -264,26 +322,26 @@
           "sourceIndex": 12,
           "sourceTime": 44.53,
           "sourceText": "黑夜给了黑夜的人一道光",
-          "audioStart": 45.34,
-          "audioEnd": 48.6,
-          "similarity": 0.8,
+          "audioStart": 186.64,
+          "audioEnd": 191,
+          "similarity": 1,
           "kind": "observed"
         },
         {
           "sourceIndex": 13,
           "sourceTime": 48.82,
           "sourceText": "这翅膀三千丈扇一扇摘月亮",
-          "audioStart": 48.6,
-          "audioEnd": 53.22,
-          "similarity": 0.6666666666666666,
+          "audioStart": 191,
+          "audioEnd": 195.20000000000002,
+          "similarity": 0.7971428571428572,
           "kind": "observed"
         },
         {
           "sourceIndex": 14,
           "sourceTime": 53.31,
           "sourceText": "深夜诗人跟我一起唱我们啦啦啦啦啦",
-          "audioStart": 53.22,
-          "audioEnd": 58.32,
+          "audioStart": 195.56,
+          "audioEnd": 200.68,
           "similarity": 0.9375,
           "kind": "observed"
         },
@@ -291,17 +349,26 @@
           "sourceIndex": 15,
           "sourceTime": 58.45,
           "sourceText": "这夜晚为我们而璀璨",
-          "audioStart": 58.32,
-          "audioEnd": 60.74,
-          "similarity": 0.75,
+          "audioStart": 200.68,
+          "audioEnd": 203.92000000000002,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 79.9,
+          "sourceText": "每天守护着夜幕准时到来",
+          "audioStart": 221.82,
+          "audioEnd": 225.9,
+          "similarity": 0.8181818181818182,
           "kind": "observed"
         },
         {
           "sourceIndex": 17,
           "sourceTime": 83.98,
           "sourceText": "你笑我不健康",
-          "audioStart": 83.64,
-          "audioEnd": 85.52,
+          "audioStart": 225.9,
+          "audioEnd": 227.88,
           "similarity": 1,
           "kind": "observed"
         },
@@ -309,17 +376,26 @@
           "sourceIndex": 18,
           "sourceTime": 85.57,
           "sourceText": "我笑你不明白",
-          "audioStart": 85.52,
-          "audioEnd": 88.34,
+          "audioStart": 227.88,
+          "audioEnd": 230.34,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 88.29,
+          "sourceText": "尼克斯赐我一双发现美的眼",
+          "audioStart": 232.3,
+          "audioEnd": 234.74,
+          "similarity": 0.7368421052631579,
           "kind": "observed"
         },
         {
           "sourceIndex": 20,
           "sourceTime": 92.99,
           "sourceText": "可惜你睡啦永远都看不见",
-          "audioStart": 92.12,
-          "audioEnd": 96.88,
+          "audioStart": 234.74,
+          "audioEnd": 239.26,
           "similarity": 0.9090909090909091,
           "kind": "observed"
         },
@@ -327,8 +403,8 @@
           "sourceIndex": 21,
           "sourceTime": 97.04,
           "sourceText": "床前明月光谁低头思故乡",
-          "audioStart": 97.26,
-          "audioEnd": 100.98,
+          "audioStart": 239.72,
+          "audioEnd": 243.22,
           "similarity": 0.8571428571428571,
           "kind": "observed"
         },
@@ -336,8 +412,8 @@
           "sourceIndex": 22,
           "sourceTime": 101.34,
           "sourceText": "这星空三千丈编一编做翅膀",
-          "audioStart": 100.98,
-          "audioEnd": 105.4,
+          "audioStart": 243.22,
+          "audioEnd": 247.78,
           "similarity": 0.782608695652174,
           "kind": "observed"
         },
@@ -345,8 +421,8 @@
           "sourceIndex": 23,
           "sourceTime": 105.68,
           "sourceText": "不管会不会唱",
-          "audioStart": 105.4,
-          "audioEnd": 106.76,
+          "audioStart": 247.78,
+          "audioEnd": 249.14,
           "similarity": 0.9090909090909091,
           "kind": "observed"
         },
@@ -354,8 +430,8 @@
           "sourceIndex": 24,
           "sourceTime": 107.3,
           "sourceText": "今夜请你和我啦啦啦啦啦",
-          "audioStart": 107.64,
-          "audioEnd": 110.62,
+          "audioStart": 249.98,
+          "audioEnd": 252.98,
           "similarity": 1,
           "kind": "observed"
         },
@@ -363,8 +439,8 @@
           "sourceIndex": 25,
           "sourceTime": 110.79,
           "sourceText": "夜还长我们要怎么办",
-          "audioStart": 110.82,
-          "audioEnd": 114.16,
+          "audioStart": 253.22,
+          "audioEnd": 256.56,
           "similarity": 1,
           "kind": "observed"
         },
@@ -372,95 +448,14 @@
           "sourceIndex": 26,
           "sourceTime": 114.44,
           "sourceText": "黑夜给了黑夜的人一道光",
-          "audioStart": 115.02,
-          "audioEnd": 118.44,
-          "similarity": 0.7,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 27,
-          "sourceTime": 118.69,
-          "sourceText": "这翅膀三千丈扇一扇摘月亮",
-          "audioStart": 118.44,
-          "audioEnd": 123.08,
-          "similarity": 0.6666666666666666,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 28,
-          "sourceTime": 123.14,
-          "sourceText": "深夜诗人跟我一起唱我们啦啦啦啦啦",
-          "audioStart": 123.08,
-          "audioEnd": 128.02,
-          "similarity": 0.9375,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 29,
-          "sourceTime": 128.07,
-          "sourceText": "这夜晚为我们而璀璨",
-          "audioStart": 128.02,
-          "audioEnd": 131.22,
-          "similarity": 1,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 34,
-          "sourceTime": 149.79,
-          "sourceText": "床前明月光谁低头思故乡",
-          "audioStart": 239.72,
-          "audioEnd": 243.22,
-          "similarity": 0.8571428571428571,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 35,
-          "sourceTime": 153.71,
-          "sourceText": "这星空三千丈编一编做翅膀",
-          "audioStart": 243.22,
-          "audioEnd": 247.78,
-          "similarity": 0.782608695652174,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 36,
-          "sourceTime": 157.96,
-          "sourceText": "不管会不会唱",
-          "audioStart": 247.78,
-          "audioEnd": 249.14,
-          "similarity": 0.9090909090909091,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 37,
-          "sourceTime": 159.71,
-          "sourceText": "今夜请你和我啦啦啦啦啦",
-          "audioStart": 249.98,
-          "audioEnd": 252.98,
-          "similarity": 1,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 38,
-          "sourceTime": 163.06,
-          "sourceText": "夜还长我们要怎么办",
-          "audioStart": 253.22,
-          "audioEnd": 256.56,
-          "similarity": 1,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 39,
-          "sourceTime": 167.06,
-          "sourceText": "黑夜给了黑夜的人一道光",
           "audioStart": 256.56,
           "audioEnd": 260.76,
           "similarity": 1,
           "kind": "observed"
         },
         {
-          "sourceIndex": 40,
-          "sourceTime": 171.05,
+          "sourceIndex": 27,
+          "sourceTime": 118.69,
           "sourceText": "这翅膀三千丈扇一扇摘月亮",
           "audioStart": 260.76,
           "audioEnd": 265.4,
@@ -468,12 +463,147 @@
           "kind": "observed"
         },
         {
-          "sourceIndex": 41,
-          "sourceTime": 175.45,
+          "sourceIndex": 28,
+          "sourceTime": 123.14,
           "sourceText": "深夜诗人跟我一起唱我们啦啦啦啦啦",
           "audioStart": 265.4,
           "audioEnd": 270.34,
           "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 128.07,
+          "sourceText": "这夜晚为我们而璀璨",
+          "audioStart": 270.64,
+          "audioEnd": 275.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 133.52,
+          "sourceText": "祝愿所有睡着的人晚安好梦",
+          "audioStart": 275.18,
+          "audioEnd": 278.54,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 137.32,
+          "sourceText": "我们戴上耳机祝你听不见这歌声",
+          "audioStart": 279.56,
+          "audioEnd": 284.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 141.97,
+          "sourceText": "还有点时间赶在天亮之前",
+          "audioStart": 284.06,
+          "audioEnd": 288,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 146.2,
+          "sourceText": "把这首歌献给夜晚",
+          "audioStart": 288,
+          "audioEnd": 291.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 149.79,
+          "sourceText": "床前明月光谁低头思故乡",
+          "audioStart": 292.06,
+          "audioEnd": 294.44,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 153.71,
+          "sourceText": "这星空三千丈编一编做翅膀",
+          "audioStart": 295.74,
+          "audioEnd": 298.82,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 157.96,
+          "sourceText": "不管会不会唱",
+          "audioStart": 300.08,
+          "audioEnd": 302.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 159.71,
+          "sourceText": "今夜请你和我啦啦啦啦啦",
+          "audioStart": 302.08,
+          "audioEnd": 305.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 163.06,
+          "sourceText": "夜还长我们要怎么办",
+          "audioStart": 305.44,
+          "audioEnd": 308.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 167.06,
+          "sourceText": "黑夜给了黑夜的人一道光",
+          "audioStart": 308.8,
+          "audioEnd": 311.7,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 171.05,
+          "sourceText": "这翅膀三千丈扇一扇摘月亮",
+          "audioStart": 313.24,
+          "audioEnd": 317.7,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 175.45,
+          "sourceText": "深夜诗人跟我一起唱我们啦啦啦啦啦",
+          "audioStart": 317.7,
+          "audioEnd": 322.74,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 180.52,
+          "sourceText": "这夜晚为我们而璀璨",
+          "audioStart": 322.74,
+          "audioEnd": 326.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 185.22,
+          "sourceText": "这夜晚为我们而璀璨",
+          "audioStart": 326.88,
+          "audioEnd": 331.88,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

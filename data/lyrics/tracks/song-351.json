@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-351",
       "rowKey": "祝福",
       "audioSha256": "ac17c955841dec0de522664af161754e21f103ca340857c309bbfb17be44bce9",
@@ -192,11 +192,13 @@
       "sourceSha256": "dfc25262b9fc8e7f2883a892039f396f99c310ce088d821af544d45db6f6ac4b",
       "durationSeconds": 89.92,
       "humanVerified": false,
-      "evidenceSha256": "4ba30ea861dce97407b19433c9580e315447bd0ecbf6bb81deb6be252cd5d103",
+      "evidenceSha256": "354d10269f2fe9267600995219cbc9154a5d790be23a20732839d85fa4bbaf75",
       "sections": [
         {
           "sourceIndices": [
+            4,
             5,
+            6,
             7,
             8,
             9,
@@ -206,11 +208,21 @@
             13,
             14,
             15,
-            16
+            16,
+            17
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 3.82,
+          "sourceText": "想い眠りにつく君の",
+          "audioStart": 3.98,
+          "audioEnd": 6.26,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 5,
           "sourceTime": 6.65,
@@ -218,6 +230,15 @@
           "audioStart": 6.66,
           "audioEnd": 9.5,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 9.4,
+          "sourceText": "何処へ続いていても",
+          "audioStart": 9.92,
+          "audioEnd": 11.46,
+          "similarity": 0.625,
           "kind": "observed"
         },
         {
@@ -287,19 +308,19 @@
           "sourceIndex": 14,
           "sourceTime": 47.47,
           "sourceText": "祈り願う",
-          "audioStart": 47.89795081967213,
-          "audioEnd": 47.94795081967213,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 47.68,
+          "audioEnd": 49.02,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 15,
           "sourceTime": 48.97,
           "sourceText": "夢を描き",
-          "audioStart": 49.213524590163935,
-          "audioEnd": 49.26352459016393,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 49.02,
+          "audioEnd": 50.38,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -308,6 +329,15 @@
           "audioStart": 50.38,
           "audioEnd": 51.82,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 51.74,
+          "sourceText": "逃げ出すよりも進むことを",
+          "audioStart": 52.94,
+          "audioEnd": 54.76,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

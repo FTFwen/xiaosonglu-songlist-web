@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-74",
       "rowKey": "私、アイドル宣言",
       "audioSha256": "fe01759312a44de180e25ca59d2b721e23fb08a46c8b5e857c1fe1cb8862a086",
@@ -193,12 +193,16 @@
       "sourceSha256": "40a63e0376d8ff973ede1c15b1d784d06eebf5d13034ba854e198e76b4c1e842",
       "durationSeconds": 263.337596,
       "humanVerified": false,
-      "evidenceSha256": "29e831fb0acbf9e29188945f49151fedd1de34df70cbdcc480284d29e892cf6e",
+      "evidenceSha256": "71607c31e1217c25bb72461e034a74f239a976246316b6dd48be7d9dfecd15f3",
       "sections": [
         {
           "sourceIndices": [
             2,
             3,
+            4,
+            5,
+            6,
+            7,
             8,
             9,
             12,
@@ -209,15 +213,22 @@
             17,
             18,
             19,
-            20
-          ]
-        },
-        {
-          "sourceIndices": [
+            20,
+            21,
+            22,
+            23,
+            26,
+            29,
             30,
             32,
             33,
             34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
             41,
             42,
             43
@@ -241,6 +252,42 @@
           "audioStart": 20.48,
           "audioEnd": 25.88,
           "similarity": 0.7804878048780488,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 37.178,
+          "sourceText": "レッスン開始!意気込むけれど",
+          "audioStart": 35.44,
+          "audioEnd": 41.8,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 42.477,
+          "sourceText": "歌って踊ってヘトヘト",
+          "audioStart": 41.82,
+          "audioEnd": 44.6,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 47.574,
+          "sourceText": "比較される事もあるけど",
+          "audioStart": 46.92,
+          "audioEnd": 52.3,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 52.885,
+          "sourceText": "私は私でありたい",
+          "audioStart": 52.8,
+          "audioEnd": 57.44,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -343,6 +390,51 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 127.748,
+          "sourceText": "言い訳弱音も出ちゃうよ",
+          "audioStart": 127.16,
+          "audioEnd": 132.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 133.089,
+          "sourceText": "向いてないかな?",
+          "audioStart": 133.41,
+          "audioEnd": 134.98,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 136.001,
+          "sourceText": "愛想悪いしこんなアイドル他にいないし",
+          "audioStart": 134.98,
+          "audioEnd": 142.96,
+          "similarity": 0.8648648648648649,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 149.624,
+          "sourceText": "愛してね▽\"日本一\"夢見てる",
+          "audioStart": 149.02,
+          "audioEnd": 153.54,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 164.76,
+          "sourceText": "宜しければ愛を恵んでくれませんか?|д゜)",
+          "audioStart": 164.52,
+          "audioEnd": 168.78,
+          "similarity": 0.6451612903225806,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 30,
           "sourceTime": 169.768,
           "sourceText": "なんてねっ!笑",
@@ -376,6 +468,60 @@
           "audioStart": 206.68000000000004,
           "audioEnd": 212.22,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 213.117,
+          "sourceText": "これは証明私ここだよ",
+          "audioStart": 212.22,
+          "audioEnd": 217.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 218.305,
+          "sourceText": "いくよ!絶対絶対声出してね?",
+          "audioStart": 218.06,
+          "audioEnd": 222.48,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 223.214,
+          "sourceText": "(You're my angel!!)",
+          "audioStart": 222.48,
+          "audioEnd": 223.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 224.236,
+          "sourceText": "可愛くね▽とびきりの愛よ届け!",
+          "audioStart": 223.58,
+          "audioEnd": 228.16,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 228.759,
+          "sourceText": "宜しければ名前だけでも覚えてって下さいm(_ _)m(ハイ!)",
+          "audioStart": 228.56,
+          "audioEnd": 234.04,
+          "similarity": 0.7804878048780488,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 234.806,
+          "sourceText": "あざとくね▽とびきりのスマイルで!",
+          "audioStart": 234.92,
+          "audioEnd": 238.78,
+          "similarity": 0.8148148148148148,
           "kind": "observed"
         },
         {

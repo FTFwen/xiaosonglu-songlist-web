@@ -217,7 +217,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-75",
       "rowKey": "おともだち",
       "audioSha256": "8b759386e63f14f5f59f85b2f7dff788a654865ed15dcdf69cf3e5eaa02b87f5",
@@ -225,19 +225,106 @@
       "sourceSha256": "2cfd8c378c19f537093768e914d0a29051db59e536997d5d76aa21c6a5006f7c",
       "durationSeconds": 174.498345,
       "humanVerified": false,
-      "evidenceSha256": "da2f9bec8cbfd6b171a722eb920cf6cec8adc8f6710d87f70da3e1709bee0894",
+      "evidenceSha256": "48720f48ad4b1c15ad436c8277e7367e53296265a5b0900c31d1c70a80fdb757",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "sourceIndices": [
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "sourceIndices": [
             36,
+            37,
             38,
             40,
             41,
-            42
+            42,
+            43,
+            44,
+            45,
+            46,
+            49,
+            50,
+            51,
+            52
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 0.702,
+          "sourceText": "嘘ついてるのだあれ",
+          "audioStart": 0.8,
+          "audioEnd": 2.14,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 3.466,
+          "sourceText": "裏切らないって言ったよね",
+          "audioStart": 3.48,
+          "audioEnd": 6.26,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 6.717,
+          "sourceText": "嘘ついてるのだあれ",
+          "audioStart": 6.74,
+          "audioEnd": 7.94,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 9.241,
+          "sourceText": "隠しても無駄だよ",
+          "audioStart": 9.34,
+          "audioEnd": 11.260000000000002,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 60.354,
+          "sourceText": "裏切らないって言ったよね",
+          "audioStart": 59.98,
+          "audioEnd": 63.38,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 63.72,
+          "sourceText": "嘘ついてるのだあれ",
+          "audioStart": 63.4,
+          "audioEnd": 64.66,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 66.292,
+          "sourceText": "隠しても無駄だよ",
+          "audioStart": 66.54,
+          "audioEnd": 68.58,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 36,
           "sourceTime": 108.544,
@@ -246,6 +333,15 @@
           "audioEnd": 111.16,
           "similarity": 0.8235294117647058,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 111.618,
+          "sourceText": "降霊の占い",
+          "audioStart": 111.8053391959799,
+          "audioEnd": 111.8553391959799,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 38,
@@ -281,6 +377,78 @@
           "audioStart": 131.16,
           "audioEnd": 135.86,
           "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 138.388,
+          "sourceText": "嘘ついてるのだあれ",
+          "audioStart": 137.56,
+          "audioEnd": 139.74,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 140.81,
+          "sourceText": "裏切らないって言ったよね",
+          "audioStart": 140.94,
+          "audioEnd": 143.86,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 144.136,
+          "sourceText": "嘘ついてるのだあれ",
+          "audioStart": 143.86,
+          "audioEnd": 145.64,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 146.702,
+          "sourceText": "隠しても無駄だよ",
+          "audioStart": 146.78,
+          "audioEnd": 149.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 149.912,
+          "sourceText": "嘘ついてるのだあれ",
+          "audioStart": 149.22,
+          "audioEnd": 151.42,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 152.455,
+          "sourceText": "裏切らないって言ったよね",
+          "audioStart": 152.64,
+          "audioEnd": 155.52,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 155.704,
+          "sourceText": "嘘ついてるのだあれ",
+          "audioStart": 155.52,
+          "audioEnd": 157.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 158.404,
+          "sourceText": "隠しても無駄だよ",
+          "audioStart": 158.3,
+          "audioEnd": 160.86,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

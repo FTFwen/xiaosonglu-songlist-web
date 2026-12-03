@@ -161,7 +161,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-315",
       "rowKey": "回る空うさぎ",
       "audioSha256": "df2e509be126d0eca1de7b207c50b3d7277906e83f0dc8116467750cdd2f7481",
@@ -169,11 +169,13 @@
       "sourceSha256": "4902226220b4332d62be7be6f87e44427b94384d94201ec1cbd41f3d1645f277",
       "durationSeconds": 310.954333,
       "humanVerified": false,
-      "evidenceSha256": "384bb96ba6901871123f233d5310fbaa083bd4963a39182ea7da72a49fca13ac",
+      "evidenceSha256": "a7621859e8698f83767ad9b35c2d85901b182ca620d404c60accbf0dc12e1402",
       "sections": [
         {
           "sourceIndices": [
             2,
+            3,
+            4,
             5,
             6,
             7,
@@ -185,6 +187,7 @@
             13,
             14,
             15,
+            16,
             18,
             19,
             20,
@@ -203,6 +206,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 3,
+          "sourceTime": 8.88,
+          "sourceText": "願い奏でる 言葉をのみこむ",
+          "audioStart": 14.046666666666667,
+          "audioEnd": 18.439999999999998,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 16.71,
+          "sourceText": "Friday Night 泣きだす 君はまだ大丈夫",
+          "audioStart": 20.28,
+          "audioEnd": 26.2,
+          "similarity": 0.6060606060606061,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 5,
           "sourceTime": 24.7,
           "sourceText": "駆け出せ足音 明日を変えたい",
@@ -215,10 +236,10 @@
           "sourceIndex": 6,
           "sourceTime": 33.53,
           "sourceText": "なら なら",
-          "audioStart": 34.97879038939519,
-          "audioEnd": 35.02879038939519,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 35.88,
+          "audioEnd": 37.4,
+          "similarity": 0.75,
+          "kind": "observed"
         },
         {
           "sourceIndex": 7,
@@ -233,10 +254,10 @@
           "sourceIndex": 8,
           "sourceTime": 40.62,
           "sourceText": "また夜空一周に 満たして欠いて流れる",
-          "audioStart": 42.145930232558136,
-          "audioEnd": 42.19593023255813,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 42.4,
+          "audioEnd": 48.66,
+          "similarity": 0.6,
+          "kind": "observed"
         },
         {
           "sourceIndex": 9,
@@ -299,6 +320,15 @@
           "audioStart": 90.34,
           "audioEnd": 99.44,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 99.17,
+          "sourceText": "届かないや",
+          "audioStart": 102.08000000000001,
+          "audioEnd": 103.30000000000001,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {

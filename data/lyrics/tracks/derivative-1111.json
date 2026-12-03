@@ -145,19 +145,19 @@
     "timedLineCount": 39
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/derivative-1111-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 150.073,
+    "audioDurationSeconds": 149.854,
     "sourceFirstLine": {
       "t": 7.332,
       "text": "哈基米 哈基米 哈基米"
     },
     "anchorCandidate": {
-      "audioSeconds": 0.0,
+      "audioSeconds": 0,
       "endSeconds": 1.3,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "は",
       "meanProbability": 0.073,
       "tokenPrefixOnly": false
@@ -165,6 +165,174 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "derivative-1111",
+      "rowKey": "小松绿-神曼波",
+      "audioSha256": "37a67e350cbf2317e729b0390d6c9fdf7c67d3a14e59ac7a9e54f483e5459086",
+      "sourceId": 2754602855,
+      "sourceSha256": "19afeee17d326ae556d3e52a1775beb8929e247a021387c158c15cb6c2e84384",
+      "durationSeconds": 149.854083,
+      "humanVerified": false,
+      "evidenceSha256": "2e035c92f3b64ec3d4711bc79fd4a10b089695965966406de5c999ddeb0b72c4",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "sourceIndices": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            35,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 43.111,
+          "sourceText": "曼波 曼波 喔马自立曼波",
+          "audioStart": 42.74,
+          "audioEnd": 45.7,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 45.84,
+          "sourceText": "哇夏曼波",
+          "audioStart": 45.63279283639884,
+          "audioEnd": 45.68279283639884,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 47.243,
+          "sourceText": "喔马自立曼波",
+          "audioStart": 47.12,
+          "audioEnd": 48.4,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 48.59,
+          "sourceText": "扎布扎布 游哒游哒 喔马自立曼波",
+          "audioStart": 48.57333333333333,
+          "audioEnd": 51.18,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 53.419,
+          "sourceText": "南北路多",
+          "audioStart": 53.00000000000001,
+          "audioEnd": 54.52,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 54.765,
+          "sourceText": "喔马自立曼波",
+          "audioStart": 54.52,
+          "audioEnd": 55.9,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 56.107,
+          "sourceText": "南北路多",
+          "audioStart": 55.9,
+          "audioEnd": 58.48,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 98.376,
+          "sourceText": "基米 基米 基米",
+          "audioStart": 88.82,
+          "audioEnd": 90.36,
+          "similarity": 0.6749999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 100.381,
+          "sourceText": "基米 基米 基米",
+          "audioStart": 91,
+          "audioEnd": 92.4,
+          "similarity": 0.8307692307692308,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 102.371,
+          "sourceText": "基米 基米 基米",
+          "audioStart": 92.64,
+          "audioEnd": 93.56,
+          "similarity": 0.6749999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 104.333,
+          "sourceText": "基米 基米 基米",
+          "audioStart": 94.68,
+          "audioEnd": 97,
+          "similarity": 0.8307692307692308,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 107.968,
+          "sourceText": "哈基米 哈基米 哈基米",
+          "audioStart": 98.76,
+          "audioEnd": 103.64,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 124.469,
+          "sourceText": "哈基米 哈基米",
+          "audioStart": 117.27000000000001,
+          "audioEnd": 119.98,
+          "similarity": 0.7714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 129.697,
+          "sourceText": "哈基米 哈基米",
+          "audioStart": 124.08,
+          "audioEnd": 132.22,
+          "similarity": 0.7200000000000001,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

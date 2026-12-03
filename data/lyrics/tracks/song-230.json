@@ -169,11 +169,11 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-230-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 326.983,
+    "audioDurationSeconds": 326.984,
     "sourceFirstLine": {
       "t": 0.22,
       "text": "音乐总监 : 赵兆"
@@ -189,6 +189,50 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-230",
+      "rowKey": "凉凉",
+      "audioSha256": "9f0f4faed8ffad875e1aa5c133e22a270976a3d7fb5d3a0e1c8217c465e10f69",
+      "sourceId": 479408220,
+      "sourceSha256": "fe549d3ee07a36330cc95d39348708958d9a99b405453034d4443db5b8a00007",
+      "durationSeconds": 326.984218,
+      "humanVerified": false,
+      "evidenceSha256": "5320bfd81f8b60ab1645f352ad498cc4ee74d74e7a13d89b08b2e8c9c2994ba4",
+      "sections": [
+        {
+          "sourceIndices": [
+            19,
+            21
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 19,
+          "sourceTime": 40.53,
+          "sourceText": "耗尽所有暮光 不思量自难相忘",
+          "audioStart": 55.88,
+          "audioEnd": 58.72,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 61.83,
+          "sourceText": "还故作不痛不痒不牵强 都是假象",
+          "audioStart": 76.28,
+          "audioEnd": 79.9,
+          "similarity": 0.6657534246575343,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-403",
       "rowKey": "不问天",
       "audioSha256": "ceed601ce44fb0b1e7d1fe4ececdea4fec2dbd467f6caadf547d7930fba0ac70",
@@ -192,14 +192,29 @@
       "sourceSha256": "1b012e42a31b6397a5f8cce82938fa5b82017d4e5c05312290f0eb1851f99504",
       "durationSeconds": 253.867333,
       "humanVerified": false,
-      "evidenceSha256": "5ef4d36c35cba5a79d2172b16636a3c82e0a25fac2bcd36a9c038698a7df7226",
+      "evidenceSha256": "f02a7168e72296970cc74f83c4ef50dc735555f2368b514a792ddbc733c6783b",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
             15,
             16,
             17,
+            18,
             19,
+            20,
+            21,
             22,
             23,
             24,
@@ -212,7 +227,12 @@
             31,
             32,
             33,
+            34,
+            35,
+            36,
+            37,
             38,
+            39,
             40,
             41,
             42,
@@ -221,6 +241,114 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.386,
+          "sourceText": "今宵明月不是上选 只合陪我轻轻谈",
+          "audioStart": 21.02,
+          "audioEnd": 28.04,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 28.532,
+          "sourceText": "别管胭脂浓淡 桃花输人面",
+          "audioStart": 28.04,
+          "audioEnd": 36.5,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 36.452,
+          "sourceText": "有情人在戏里兜转千年 等一声喊",
+          "audioStart": 36.5,
+          "audioEnd": 42.3,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 44.552,
+          "sourceText": "冲天和地拜上一拜 才算圆满",
+          "audioStart": 44.76,
+          "audioEnd": 51.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 51.526,
+          "sourceText": "花要向枝头簪 才不负人间",
+          "audioStart": 51.88,
+          "audioEnd": 55.34,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 55.467,
+          "sourceText": "西厢外那一眼 比梦勇敢",
+          "audioStart": 56.32,
+          "audioEnd": 59.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 59.517,
+          "sourceText": "而我不必独自 寻遍闲庭院",
+          "audioStart": 59.96,
+          "audioEnd": 64.22,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 63.909,
+          "sourceText": "就遇见余生听琴的少年",
+          "audioStart": 64.22,
+          "audioEnd": 69.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 69.308,
+          "sourceText": "欢喜不问天 十万春风心尖儿看",
+          "audioStart": 70.06,
+          "audioEnd": 73.74,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 73.242,
+          "sourceText": "管他江南岸 还是杨柳玉门关",
+          "audioStart": 73.74,
+          "audioEnd": 77.72,
+          "similarity": 0.7971428571428572,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 77.312,
+          "sourceText": "天山千里雪 伸手拦一拦",
+          "audioStart": 77.72,
+          "audioEnd": 81.16,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 81.251,
+          "sourceText": "花雕敬一盏 请为我开颜",
+          "audioStart": 81.68,
+          "audioEnd": 84.82,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 15,
           "sourceTime": 85.39,
@@ -249,6 +377,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 18,
+          "sourceTime": 97.291,
+          "sourceText": "当时再寻常 滋味都尝遍",
+          "audioStart": 97.76,
+          "audioEnd": 100.4,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 19,
           "sourceTime": 101.298,
           "sourceText": "一万年不变",
@@ -258,12 +395,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 20,
+          "sourceTime": 122.37,
+          "sourceText": "何必七彩祥云跑过了站 作英雄叹",
+          "audioStart": 122.68,
+          "audioEnd": 130.78,
+          "similarity": 0.7974683544303798,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 130.447,
+          "sourceText": "不如好好想个开头 恋恋讲完",
+          "audioStart": 130.78,
+          "audioEnd": 137.76,
+          "similarity": 0.864,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 22,
           "sourceTime": 137.557,
           "sourceText": "小公主和郎君 凤台成了仙",
           "audioStart": 137.76,
-          "audioEnd": 140.88,
-          "similarity": 0.6666666666666666,
+          "audioEnd": 139.56,
+          "similarity": 0.7058823529411765,
           "kind": "observed"
         },
         {
@@ -297,10 +452,10 @@
           "sourceIndex": 26,
           "sourceTime": 155.444,
           "sourceText": "欢喜不问天 十万春风心尖儿看",
-          "audioStart": 156.32026354319177,
-          "audioEnd": 156.37026354319178,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 156.08,
+          "audioEnd": 158.86,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 27,
@@ -315,19 +470,19 @@
           "sourceIndex": 28,
           "sourceTime": 163.364,
           "sourceText": "天山千里雪 伸手拦一拦",
-          "audioStart": 163.82553063274187,
-          "audioEnd": 163.87553063274189,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 164.16,
+          "audioEnd": 167.24,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 29,
           "sourceTime": 167.234,
           "sourceText": "花雕敬一盏 请为我开颜",
-          "audioStart": 167.71237361901575,
-          "audioEnd": 167.76237361901576,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 167.44,
+          "audioEnd": 170.8,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
         },
         {
           "sourceIndex": 30,
@@ -366,12 +521,57 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 34,
+          "sourceTime": 187.35,
+          "sourceText": "温柔不问天 灯烛烧透红的脸",
+          "audioStart": 187.84666666666666,
+          "audioEnd": 191.8,
+          "similarity": 0.7457142857142858,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 191.359,
+          "sourceText": "盖头这一掀 谁又笑着红了眼",
+          "audioStart": 191.91333333333333,
+          "audioEnd": 195.64,
+          "similarity": 0.7605633802816901,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 195.359,
+          "sourceText": "今日结秦晋 此后天河干",
+          "audioStart": 195.64,
+          "audioEnd": 199.68,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 199.3,
+          "sourceText": "鹊桥没人管 借伞不必还",
+          "audioStart": 199.68,
+          "audioEnd": 203.68,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 38,
           "sourceTime": 203.302,
           "sourceText": "问你不问天 桃李梅莲谁娇艳",
           "audioStart": 203.68,
           "audioEnd": 206.1,
           "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 207.262,
+          "sourceText": "一路心花满 勾起手指走不烦",
+          "audioStart": 207.8,
+          "audioEnd": 211.72,
+          "similarity": 0.7548387096774194,
           "kind": "observed"
         },
         {

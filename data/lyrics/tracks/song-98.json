@@ -142,7 +142,7 @@
     "timedLineCount": 55
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-98-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -155,7 +155,205 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-98",
+      "rowKey": "青鸟衔风",
+      "audioSha256": "72967913fd2b8962820a9db9e6e46c076cf80d00ef78bde01975a4645c447ed8",
+      "sourceId": 1409603530,
+      "sourceSha256": "44c0c4bdce07b4a8b48574a5f28ba776827a9f084068d9f0bcf98030e4e6d354",
+      "durationSeconds": 183.321905,
+      "humanVerified": false,
+      "evidenceSha256": "bdaf8cd5296d0fba8980f0f0e4dd1799713177a25b33c12d65662c5206abb871",
+      "sections": [
+        {
+          "sourceIndices": [
+            19,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29
+          ]
+        },
+        {
+          "sourceIndices": [
+            41,
+            42,
+            43,
+            44,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 19,
+          "sourceTime": 66.682,
+          "sourceText": "无关后来",
+          "audioStart": 60.91999999999999,
+          "audioEnd": 63.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 69.683,
+          "sourceText": "入梦是扬帆日月揣一兜江山恢弘",
+          "audioStart": 63.6,
+          "audioEnd": 66.12,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 72.681,
+          "sourceText": "入骨是青春心事骰子玲珑",
+          "audioStart": 67.3,
+          "audioEnd": 69.5,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 76.433,
+          "sourceText": "谁说少女只贪恋珍馐玉盘樱桃红",
+          "audioStart": 70.1,
+          "audioEnd": 73.25333333333333,
+          "similarity": 0.768,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 79.682,
+          "sourceText": "她们在等青鸟衔来一簪风",
+          "audioStart": 73.62,
+          "audioEnd": 76.86,
+          "similarity": 0.815625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 83.182,
+          "sourceText": "光阴是赶着众生向前跑的小顽童",
+          "audioStart": 76.86,
+          "audioEnd": 79.88,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 86.431,
+          "sourceText": "愁绪是明知无用舍不得丢",
+          "audioStart": 80.65333333333334,
+          "audioEnd": 83.82,
+          "similarity": 0.8117647058823529,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 90.183,
+          "sourceText": "谁说少女只懂得闲游相思白日梦",
+          "audioStart": 83.82,
+          "audioEnd": 87.3,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 93.181,
+          "sourceText": "有个天下生长在她们心中",
+          "audioStart": 87.3,
+          "audioEnd": 90.14,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 126.682,
+          "sourceText": "纵马追连翩裙摆",
+          "audioStart": 120.33999999999999,
+          "audioEnd": 123.52,
+          "similarity": 0.8608695652173913,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 130.183,
+          "sourceText": "长空扫万里云苔",
+          "audioStart": 123.96,
+          "audioEnd": 126.98,
+          "similarity": 0.7463414634146341,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 132.932,
+          "sourceText": "鞠仗戏烂漫姿态",
+          "audioStart": 127.21000000000001,
+          "audioEnd": 130.64,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 136.933,
+          "sourceText": "无关后来",
+          "audioStart": 130.64,
+          "audioEnd": 133.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 140.181,
+          "sourceText": "入梦是扬帆日月揣一兜江山恢弘",
+          "audioStart": 133.56,
+          "audioEnd": 137.04,
+          "similarity": 0.802409638554217,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 143.182,
+          "sourceText": "入骨是青春心事骰子玲珑",
+          "audioStart": 137.53,
+          "audioEnd": 139.08,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 146.683,
+          "sourceText": "谁说少女只贪恋珍馐玉盘樱桃红",
+          "audioStart": 140.34,
+          "audioEnd": 143.9,
+          "similarity": 0.8457831325301205,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 149.933,
+          "sourceText": "她们在等青鸟衔来一簪风",
+          "audioStart": 143.9,
+          "audioEnd": 150.24,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "青鸟衔风",
   "edition": "",

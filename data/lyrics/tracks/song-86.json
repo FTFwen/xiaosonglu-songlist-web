@@ -195,7 +195,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-86",
       "rowKey": "I LOVE U",
       "audioSha256": "264436f98d123f57ac174b6abb02368fd368aba3797abe8152c9227bfcd11219",
@@ -203,7 +203,7 @@
       "sourceSha256": "3310e06760edf832322c2ba39f581436a3eda7367ebbfe383f6b99c1c638e88b",
       "durationSeconds": 292.013764,
       "humanVerified": false,
-      "evidenceSha256": "c9aad900ffcc8425017d26525139e263b1f031adc75d3d3a1a2db4e96ded3525",
+      "evidenceSha256": "aeabc39dde24a307d081aa57d6f8557ee915165c0e331cabe30c71229ff1ba9e",
       "sections": [
         {
           "sourceIndices": [
@@ -212,20 +212,31 @@
             6,
             7,
             10,
-            11
-          ]
-        },
-        {
-          "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
             26,
             27,
             28,
             29,
-            30
-          ]
-        },
-        {
-          "sourceIndices": [
+            30,
+            34,
+            35,
+            36,
+            37,
+            38,
             39,
             40,
             41,
@@ -240,6 +251,10 @@
             50,
             51,
             52,
+            53,
+            54,
+            55,
+            56,
             57,
             58,
             59,
@@ -304,6 +319,132 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 40.16,
+          "sourceText": "扬起的嘴角 不敢让你看到",
+          "audioStart": 56.72,
+          "audioEnd": 60.52,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 44,
+          "sourceText": "有你在身旁 是多么的美妙",
+          "audioStart": 60.52,
+          "audioEnd": 64.5,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 47.89,
+          "sourceText": "有些小困扰 在我身边围绕",
+          "audioStart": 64.5,
+          "audioEnd": 68.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 51.76,
+          "sourceText": "也许得不到 空想总是美好",
+          "audioStart": 68.44,
+          "audioEnd": 72.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 55.67,
+          "sourceText": "锁定了目标 直到无可救药",
+          "audioStart": 72.26,
+          "audioEnd": 76.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 59.51,
+          "sourceText": "却钻进死角 不想从中逃掉",
+          "audioStart": 76.1,
+          "audioEnd": 80.44,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 63.87,
+          "sourceText": "悬在半空 却始终不敢确定",
+          "audioStart": 80.44,
+          "audioEnd": 84.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 67.45,
+          "sourceText": "想不去想你 却始终无法忘记",
+          "audioStart": 84.18,
+          "audioEnd": 88.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 71.33,
+          "sourceText": "就算笑自己 像小丑一样滑稽",
+          "audioStart": 88.08,
+          "audioEnd": 91.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 75.19,
+          "sourceText": "也只能够不停继续",
+          "audioStart": 91.94,
+          "audioEnd": 94.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 78.15,
+          "sourceText": "如果你可以肯定 我的一片心意",
+          "audioStart": 94.76,
+          "audioEnd": 98.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 82,
+          "sourceText": "如果你可以回应 我的一个问题",
+          "audioStart": 98.72,
+          "audioEnd": 102.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 85.86,
+          "sourceText": "如果你愿意相信 我们这份默契",
+          "audioStart": 102.5,
+          "audioEnd": 106.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 89.7,
+          "sourceText": "就让我们用生命 许下这个约定",
+          "audioStart": 106.48,
+          "audioEnd": 110.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 93.66,
           "sourceText": "如果你能够辨认 我的一个眼神",
@@ -345,6 +486,51 @@
           "sourceText": "偷偷喜欢你的人",
           "audioStart": 125.84,
           "audioEnd": 129.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 133.07,
+          "sourceText": "你注视着我 我看着你傻笑",
+          "audioStart": 150.68,
+          "audioEnd": 153.56,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 136.93,
+          "sourceText": "仿佛全世界 静止在这一秒",
+          "audioStart": 153.56,
+          "audioEnd": 157.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 140.75,
+          "sourceText": "遇到了苦恼 你会帮我甩掉",
+          "audioStart": 157.36,
+          "audioEnd": 161.24,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 144.68,
+          "sourceText": "你的烦心事 也只有我知道",
+          "audioStart": 161.24,
+          "audioEnd": 164.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 148.47,
+          "sourceText": "明明是朋友 却比朋友更高",
+          "audioStart": 164.96,
+          "audioEnd": 168.9,
           "similarity": 1,
           "kind": "observed"
         },
@@ -471,6 +657,42 @@
           "sourceText": "默默喜欢你的人",
           "audioStart": 218.78,
           "audioEnd": 221.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 219.48,
+          "sourceText": "所以我决定不再 掩饰着我自己",
+          "audioStart": 235.82,
+          "audioEnd": 239.96,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 223.32,
+          "sourceText": "所以我就在这里 唱出我的旋律",
+          "audioStart": 239.96,
+          "audioEnd": 243.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 227.12,
+          "sourceText": "就算你会拒绝我 也没什么关系",
+          "audioStart": 243.86,
+          "audioEnd": 247.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 230.99,
+          "sourceText": "至少你在我心里 是永远的记忆",
+          "audioStart": 247.74,
+          "audioEnd": 251.6,
           "similarity": 1,
           "kind": "observed"
         },

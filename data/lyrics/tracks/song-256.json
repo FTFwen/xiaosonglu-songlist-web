@@ -161,7 +161,7 @@
     "timedLineCount": 47
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-256-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -173,7 +173,7 @@
     "anchorCandidate": {
       "audioSeconds": 4.24,
       "endSeconds": 4.68,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "沒",
       "meanProbability": 0.75,
       "tokenPrefixOnly": false
@@ -181,6 +181,100 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-256",
+      "rowKey": "Grown-up's Paradise",
+      "audioSha256": "f0806d9475421a9a9e250719beb31eefa714f51403886c456ac6d56762fc2028",
+      "sourceId": 2148397627,
+      "sourceSha256": "bb1c7467da2fa6821873e5cf7045097ebbe83646966c2340e344429e4a1b8c61",
+      "durationSeconds": 239.104333,
+      "humanVerified": false,
+      "evidenceSha256": "228bc1bff3cf2033a59a4c8bd860c789bb3e61a2a066d15946fd6fea09bebce6",
+      "sections": [
+        {
+          "sourceIndices": [
+            11,
+            12,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 11,
+          "sourceTime": 30.072,
+          "sourceText": "In order to be heard",
+          "audioStart": 33.72,
+          "audioEnd": 36.856,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 32.436,
+          "sourceText": "In order to be heard",
+          "audioStart": 37.18,
+          "audioEnd": 39.28,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 84.562,
+          "sourceText": "Do you recall?",
+          "audioStart": 90.02,
+          "audioEnd": 91.46,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 87.418,
+          "sourceText": "Back when a smile was more than enough",
+          "audioStart": 91.46,
+          "audioEnd": 96.14,
+          "similarity": 0.6071428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 92.45,
+          "sourceText": "To make us friends",
+          "audioStart": 97.04,
+          "audioEnd": 98.58,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 94.591,
+          "sourceText": "Do you recall?",
+          "audioStart": 99.3,
+          "audioEnd": 101.6,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 97.463,
+          "sourceText": "We couldn't wait to become adults",
+          "audioStart": 101.6,
+          "audioEnd": 104.2,
+          "similarity": 0.7916666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

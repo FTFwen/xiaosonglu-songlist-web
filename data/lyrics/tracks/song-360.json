@@ -190,7 +190,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-360",
       "rowKey": "また あした",
       "audioSha256": "4996377cfd97f80ab4b03c5a64dce658a097cc2472ef07d1f2818bc4bab9956b",
@@ -198,7 +198,7 @@
       "sourceSha256": "04a8a9466dba1e43231478a1eb56dc6a4136c3d13c7ea8f1bb97c5e1f338cf33",
       "durationSeconds": 261.845333,
       "humanVerified": false,
-      "evidenceSha256": "f25d8ab10dfd005c0bbfb6fc1407a253bba7cd48767ddb5a5217de97dfc13775",
+      "evidenceSha256": "9eda8e2d70d8719b2e1c19f79079c8e740a36fe372f5496ad033e7026f6eda23",
       "sections": [
         {
           "sourceIndices": [
@@ -218,9 +218,12 @@
             17,
             19,
             20,
+            21,
             22,
             23,
             24,
+            25,
+            26,
             27,
             28,
             29,
@@ -379,6 +382,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 132.94,
+          "sourceText": "いつもと同じ景色 いつもと同じ街",
+          "audioStart": 136.1,
+          "audioEnd": 141.54,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 22,
           "sourceTime": 140.61,
           "sourceText": "なにも変わらないハズなのに",
@@ -403,6 +415,24 @@
           "audioStart": 155.16,
           "audioEnd": 159.3,
           "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 156.08,
+          "sourceText": "「あと少し」って言えば良かった",
+          "audioStart": 159.3,
+          "audioEnd": 163.9,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 160.67,
+          "sourceText": "気が付いて欲しくて期待していたけど",
+          "audioStart": 163.9,
+          "audioEnd": 168.28,
+          "similarity": 0.5625,
           "kind": "observed"
         },
         {

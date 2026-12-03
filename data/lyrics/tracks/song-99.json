@@ -160,7 +160,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-99",
       "rowKey": "绿色",
       "audioSha256": "d264ad8acdc65eec567632a39444a4134351f1cd97b32d903da2bcc6bdb86fd7",
@@ -168,7 +168,7 @@
       "sourceSha256": "e56e361909ab49adefaa581bd3e00500c123828aff510958212bdf6a0d6394c4",
       "durationSeconds": 279.150295,
       "humanVerified": false,
-      "evidenceSha256": "62a575e6c62045170fb63024d45977b9773295f1b9420b3e04fdcef3b6130744",
+      "evidenceSha256": "e6766d948b040c52fe36b8294d81fd939e2d67df994d694b8854efa29ee3d882",
       "sections": [
         {
           "sourceIndices": [
@@ -189,6 +189,7 @@
             19,
             20,
             21,
+            22,
             23,
             24,
             25,
@@ -201,7 +202,8 @@
             32,
             33,
             34,
-            35
+            35,
+            36
           ]
         },
         {
@@ -356,10 +358,10 @@
           "sourceIndex": 19,
           "sourceTime": 76.31,
           "sourceText": "我也会把曾经的且过 当施舍",
-          "audioStart": 85.84728260869566,
-          "audioEnd": 85.89728260869566,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 85.54,
+          "audioEnd": 89.47333333333333,
+          "similarity": 0.6827586206896552,
+          "kind": "observed"
         },
         {
           "sourceIndex": 20,
@@ -376,6 +378,15 @@
           "sourceText": "从此你在我心里",
           "audioStart": 91.68,
           "audioEnd": 93.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 83.89,
+          "sourceText": "只剩绿色",
+          "audioStart": 93.4,
+          "audioEnd": 96.12,
           "similarity": 1,
           "kind": "observed"
         },
@@ -473,19 +484,19 @@
           "sourceIndex": 33,
           "sourceTime": 139.199,
           "sourceText": "我也会把曾经的且过 当施舍",
-          "audioStart": 148.60066032695804,
-          "audioEnd": 148.65066032695805,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 148.6,
+          "audioEnd": 152.44,
+          "similarity": 0.7627118644067796,
+          "kind": "observed"
         },
         {
           "sourceIndex": 34,
           "sourceTime": 143.21,
           "sourceText": "不去计较你太多",
-          "audioStart": 152.6720888983866,
-          "audioEnd": 152.7220888983866,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 152.68,
+          "audioEnd": 154.52,
+          "similarity": 0.8,
+          "kind": "observed"
         },
         {
           "sourceIndex": 35,
@@ -493,6 +504,15 @@
           "sourceText": "从此你在我心里",
           "audioStart": 154.62,
           "audioEnd": 156.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 146.81,
+          "sourceText": "只剩绿色",
+          "audioStart": 156.3,
+          "audioEnd": 159.06,
           "similarity": 1,
           "kind": "observed"
         },
@@ -599,10 +619,10 @@
           "sourceIndex": 49,
           "sourceTime": 249.43,
           "sourceText": "我也会把曾经的且过 当施舍",
-          "audioStart": 258.9648457670879,
-          "audioEnd": 259.01484576708793,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 258.78,
+          "audioEnd": 262.52,
+          "similarity": 0.7758620689655172,
+          "kind": "observed"
         },
         {
           "sourceIndex": 50,
@@ -617,10 +637,10 @@
           "sourceIndex": 51,
           "sourceTime": 257.319,
           "sourceText": "我怎会把死守的寂寞 放任了",
-          "audioStart": 267.1555159235669,
-          "audioEnd": 267.2055159235669,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 266.66,
+          "audioEnd": 270.62,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
         },
         {
           "sourceIndex": 52,

@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-336",
       "rowKey": "天生反骨的鸵鸟",
       "audioSha256": "6ec1950b17bee04f606ae2738ee7bddf09675919f2d04f240aef5995f94bdd0f",
@@ -192,7 +192,7 @@
       "sourceSha256": "7fe4aa1ae07791dbe2e8382dce41d1538c2e8e9384783307095906dca8e30316",
       "durationSeconds": 182.037333,
       "humanVerified": false,
-      "evidenceSha256": "861bbdd74e2c4f0eddf5166a7dd2f1ec242d97152f3a4b7c736de7e03eec34e5",
+      "evidenceSha256": "f2aa47ad66c0f072d25e78e49f45a82bf7c558210646e86292311baf9fbf7bb9",
       "sections": [
         {
           "sourceIndices": [
@@ -200,6 +200,9 @@
             4,
             5,
             6,
+            7,
+            8,
+            9,
             10,
             11,
             12,
@@ -210,6 +213,7 @@
             17,
             18,
             19,
+            20,
             21,
             22,
             23,
@@ -253,6 +257,33 @@
           "audioStart": 8.66,
           "audioEnd": 10.46,
           "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 9.952,
+          "sourceText": "别对我叫嚣",
+          "audioStart": 10.46,
+          "audioEnd": 11.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 11.119,
+          "sourceText": "我任性逍遥",
+          "audioStart": 11.628033658104517,
+          "audioEnd": 11.678033658104518,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 12.21,
+          "sourceText": "我没有小号",
+          "audioStart": 12.72,
+          "audioEnd": 13.44,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {
@@ -343,6 +374,15 @@
           "audioStart": 39.54,
           "audioEnd": 40.98,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 40.442,
+          "sourceText": "把情歌关掉，把弱鸡踢爆",
+          "audioStart": 40.98,
+          "audioEnd": 44.62,
+          "similarity": 0.8,
           "kind": "observed"
         },
         {

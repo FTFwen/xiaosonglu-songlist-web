@@ -194,7 +194,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-80",
       "rowKey": "SOS",
       "audioSha256": "af9578a74b03d183b0664e63f2a6dc4bf4c96c37940fecae68f2cfb8654c76e5",
@@ -202,13 +202,31 @@
       "sourceSha256": "43a7be63127479bf1103453f2ab120ac17c2b59ff8372bb5c9e5d87bcb27dc51",
       "durationSeconds": 235.984875,
       "humanVerified": false,
-      "evidenceSha256": "3964f8f0aa69a8392b2fb29a95e52658f56cbfc45f51ca1542b6d7b3626c51cd",
+      "evidenceSha256": "1527522a820bb1eefbbdb1c8aeb092c034a5c7a2c4962ea3098c406eb32ac648",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
             27,
+            28,
             30,
+            31,
             32,
+            33,
             34,
             35,
             36
@@ -217,12 +235,156 @@
       ],
       "lines": [
         {
+          "sourceIndex": 4,
+          "sourceTime": 33.037,
+          "sourceText": "初めて出逢ったときからハートが震えてたんだよ，",
+          "audioStart": 31.759999999999998,
+          "audioEnd": 39.06,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.976,
+          "sourceText": "無意識に意識しちゃうこの感じはきっと（重症です），",
+          "audioStart": 39.06,
+          "audioEnd": 46.1,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 46.989,
+          "sourceText": "目と目合うだけで顔が熱いの，",
+          "audioStart": 46.11543872919818,
+          "audioEnd": 46.16543872919818,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 50.552,
+          "sourceText": "話しかけられて頭がパニック，",
+          "audioStart": 49.7,
+          "audioEnd": 52.44,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 54.136,
+          "sourceText": "ドキドキし過ぎて会話続かない，",
+          "audioStart": 53.14,
+          "audioEnd": 56.48,
+          "similarity": 0.5517241379310345,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 69.251,
+          "sourceText": "（トモダチなんかじゃないよ）ときめいてる，",
+          "audioStart": 69.3,
+          "audioEnd": 73.12,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 74.857,
+          "sourceText": "キミにFall in love，",
+          "audioStart": 74.6847000142511,
+          "audioEnd": 74.7347000142511,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 76.268,
+          "sourceText": "恋のSOSずっと胸が苦しいんです，",
+          "audioStart": 76.04,
+          "audioEnd": 80.86,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 82.003,
+          "sourceText": "ハヤクRescue，",
+          "audioStart": 82.26592120181407,
+          "audioEnd": 82.31592120181406,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 83.324,
+          "sourceText": "「好き」のテレパシーに早く気づいて！",
+          "audioStart": 83.7,
+          "audioEnd": 87.78,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 89.033,
+          "sourceText": "これはFall in love，",
+          "audioStart": 88.65800766283525,
+          "audioEnd": 88.70800766283524,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 90.371,
+          "sourceText": "恋のSOSもっとキミに近づきたい，",
+          "audioStart": 89.82,
+          "audioEnd": 95,
+          "similarity": 0.8387096774193549,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 96.016,
+          "sourceText": "終わらせて片想いMy heart，",
+          "audioStart": 95,
+          "audioEnd": 100.3,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 101.32,
+          "sourceText": "全部抱きしめて，",
+          "audioStart": 100.3,
+          "audioEnd": 102.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 124.748,
+          "sourceText": "SNS見るたびにイイネ押すの（アピールだよ），",
+          "audioStart": 123.92,
+          "audioEnd": 130.84,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 149.895,
           "sourceText": "ただそれだけでもDreaming Dreaming，",
           "audioStart": 148.86,
           "audioEnd": 152.16000000000003,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 153.922,
+          "sourceText": "（溺れそうな私を）助け出して，",
+          "audioStart": 153.8,
+          "audioEnd": 159.3,
+          "similarity": 0.6086956521739131,
           "kind": "observed"
         },
         {
@@ -235,6 +397,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 31,
+          "sourceTime": 196.667,
+          "sourceText": "ハヤクRescue，",
+          "audioStart": 196.81772065124252,
+          "audioEnd": 196.86772065124254,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 198.045,
           "sourceText": "「好き」のテレパシーに早く気づいて！",
@@ -242,6 +413,15 @@
           "audioEnd": 202.7,
           "similarity": 0.7407407407407407,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 203.73,
+          "sourceText": "これはFall in love，",
+          "audioStart": 203.10272444946358,
+          "audioEnd": 203.1527244494636,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 34,

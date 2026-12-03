@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-227",
       "rowKey": "しかばねの踊り",
       "audioSha256": "56d530739388aadf4b9a32b81f6ecdd10ede11cf7d107ddd86de8eacf4ce4e35",
@@ -195,19 +195,76 @@
       "sourceSha256": "b5981eebf13388f39b9e51da58418fd1177fa6fa5aee616afb33c84743c9944a",
       "durationSeconds": 455.436213,
       "humanVerified": false,
-      "evidenceSha256": "3ad0fa156c6bffb057b8ab3eeb82c14bea592f7d926a642a31a5aa6e5fdf3820",
+      "evidenceSha256": "3d9309f25e757aef3e98e007fa1dbac0f552efdf2b164d94d5928592f9236739",
       "sections": [
         {
           "sourceIndices": [
+            13,
+            14,
+            15,
+            21,
+            26,
             32,
             33,
             34,
             35,
-            36
+            36,
+            40,
+            42,
+            43,
+            46,
+            49,
+            50,
+            51
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 42.5,
+          "sourceText": "死にたいあなたはご招待",
+          "audioStart": 46.5,
+          "audioEnd": 48.04,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 46.135,
+          "sourceText": "苦しい浮世を離れて",
+          "audioStart": 49.26,
+          "audioEnd": 52.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 49.304,
+          "sourceText": "ここは 甘美な 甘美な",
+          "audioStart": 52.24,
+          "audioEnd": 54.34,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 67.384,
+          "sourceText": "腐った腸詰めつめてゆく",
+          "audioStart": 71.25,
+          "audioEnd": 74.48,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 83.895,
+          "sourceText": "チャチャ ウッ",
+          "audioStart": 87.56,
+          "audioEnd": 88.06,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 32,
           "sourceTime": 112.5,
@@ -251,6 +308,69 @@
           "audioStart": 126.54,
           "audioEnd": 134.78,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 144,
+          "sourceText": "ギトギト脂をつめてゆく",
+          "audioStart": 148.86,
+          "audioEnd": 150.64,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 151.045,
+          "sourceText": "生きてゆくのはつらかろと",
+          "audioStart": 154.56,
+          "audioEnd": 156.06,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 154.318,
+          "sourceText": "楽しい音頭で心のワレメに",
+          "audioStart": 157.28,
+          "audioEnd": 161.46,
+          "similarity": 0.56,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 165.431,
+          "sourceText": "きみの居場所がここにある",
+          "audioStart": 169.08,
+          "audioEnd": 171.72,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 174.024,
+          "sourceText": "墓場で踊りましょう",
+          "audioStart": 177.12,
+          "audioEnd": 177.64,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 175.8,
+          "sourceText": "墓場で踊りましょう",
+          "audioStart": 179.04556732223904,
+          "audioEnd": 179.09556732223905,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 177.99,
+          "sourceText": "チャチャ ウッ",
+          "audioStart": 181.42,
+          "audioEnd": 186.16,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

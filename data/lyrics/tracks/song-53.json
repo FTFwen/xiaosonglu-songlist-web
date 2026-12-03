@@ -160,7 +160,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-53-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -180,6 +180,294 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-53",
+      "rowKey": "繁华唱遍",
+      "audioSha256": "1221b7cf32e26563c28e1fdb319c93de0a81fb74b72b9fec90dce8366a961d07",
+      "sourceId": 1831474117,
+      "sourceSha256": "550a8f825b3fd7518dc32035441d7fcdacab9165f8ccccae9716808e2a8aa1f5",
+      "durationSeconds": 240.118027,
+      "humanVerified": false,
+      "evidenceSha256": "c31d828fc94a08d853faa3106017268da9682cbe6c310a061d4da039b1cff8d3",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 32.4,
+          "sourceText": "行越远越不敢回头细看",
+          "audioStart": 32.46,
+          "audioEnd": 35.28,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 36.11,
+          "sourceText": "怕泪点不争气飞成雨线",
+          "audioStart": 35.76,
+          "audioEnd": 39,
+          "similarity": 0.8678571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 39.76,
+          "sourceText": "一甲子也不过眨眼六十年",
+          "audioStart": 39.58,
+          "audioEnd": 45,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 47.32,
+          "sourceText": "这少女竟皱了桃腮粉面",
+          "audioStart": 46.82,
+          "audioEnd": 50.260000000000005,
+          "similarity": 0.8678571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.8,
+          "sourceText": "那郎君为何已白发苍髯",
+          "audioStart": 50.54,
+          "audioEnd": 53.72,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 54.5,
+          "sourceText": "流光百转 又到你台前",
+          "audioStart": 54.44,
+          "audioEnd": 61.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 62.2,
+          "sourceText": "踮脚顾盼梨园 那年我才一十三",
+          "audioStart": 61.48,
+          "audioEnd": 69.36,
+          "similarity": 0.8383561643835616,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 69.7,
+          "sourceText": "春色随风卷 良辰美景输了奈何天",
+          "audioStart": 69.36,
+          "audioEnd": 80.16,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 80.45,
+          "sourceText": "别怪我心太贪",
+          "audioStart": 81.44,
+          "audioEnd": 83.42,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 83.96,
+          "sourceText": "罪名都在曲牌间",
+          "audioStart": 84.64,
+          "audioEnd": 85.42,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 87.35,
+          "sourceText": "若不是《浣溪沙》把《秋夜月》儿掩",
+          "audioStart": 87.54,
+          "audioEnd": 90.72,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 91.24,
+          "sourceText": "我怎会困守《牧羊关》",
+          "audioStart": 91.78,
+          "audioEnd": 94.6,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 95.19,
+          "sourceText": "最是你太翩跹",
+          "audioStart": 96.48,
+          "audioEnd": 97.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 98.92,
+          "sourceText": "生死爱恨瞬息千万变",
+          "audioStart": 99.62,
+          "audioEnd": 102.36,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 103.13,
+          "sourceText": "将相王侯轮番登殿",
+          "audioStart": 103.14,
+          "audioEnd": 106.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 106.96,
+          "sourceText": "才子佳人鸳鸯愿 谁成全",
+          "audioStart": 106.86,
+          "audioEnd": 110.92,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 170.81,
+          "sourceText": "回眸又见梨园 一到台前就少年",
+          "audioStart": 170.06,
+          "audioEnd": 178.18,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 178.44,
+          "sourceText": "不是韶光贱 姹紫嫣红怎舍得开遍",
+          "audioStart": 179.63,
+          "audioEnd": 186.86,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 189.58,
+          "sourceText": "就怪我心太贪",
+          "audioStart": 189.23999999999998,
+          "audioEnd": 192.18,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 193.28,
+          "sourceText": "要把灯火轻轻燃",
+          "audioStart": 193.16,
+          "audioEnd": 196.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 196.81,
+          "sourceText": "擎了这《一枝花》招来《离亭燕》",
+          "audioStart": 196.32,
+          "audioEnd": 200.22,
+          "similarity": 0.8035714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 201.19,
+          "sourceText": "我此生不肯《解连环》",
+          "audioStart": 200.46,
+          "audioEnd": 202.34,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 203.87,
+          "sourceText": "最爱你太翩跹",
+          "audioStart": 204.24,
+          "audioEnd": 206.7,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 207.71,
+          "sourceText": "做打唱念一字一流连",
+          "audioStart": 209.16,
+          "audioEnd": 211.88,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 212.1,
+          "sourceText": "戏里繁华戏外江山",
+          "audioStart": 212.3,
+          "audioEnd": 214.28,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 215.87,
+          "sourceText": "你的美只愿岁月 看得见",
+          "audioStart": 215.58,
+          "audioEnd": 221.44,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

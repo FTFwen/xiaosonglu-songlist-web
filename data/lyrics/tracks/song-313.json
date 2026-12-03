@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-313",
       "rowKey": "笑忘书",
       "audioSha256": "47f10701527933fcbd35d9dc86d0d193ced3f7677362b88554a39fa4f6eaf950",
@@ -192,12 +192,19 @@
       "sourceSha256": "aa95d0624124e4cb905e22ef71076b0b7a46c23025ce910ab1514d7d627b7dfb",
       "durationSeconds": 259.878231,
       "humanVerified": false,
-      "evidenceSha256": "8484710980f3d9a6c4f2dde9169d240a61be6277cc0ba22fdaa314091f81df75",
+      "evidenceSha256": "d63657be62eacfe27e6722ab5064fdf995fb0b8f4f6c01ab871759998e8c623e",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
             10,
             11,
+            12,
             13,
             14,
             15,
@@ -208,21 +215,35 @@
             20,
             21,
             22,
-            23
-          ]
-        },
-        {
-          "sourceIndices": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
             36,
             37,
             38,
             39,
             40,
-            41
-          ]
-        },
-        {
-          "sourceIndices": [
+            41,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
             53,
             54,
             55,
@@ -236,6 +257,60 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 12.61,
+          "sourceText": "没 没有蜡烛",
+          "audioStart": 12.18,
+          "audioEnd": 13.98,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.28,
+          "sourceText": "就不用勉强庆祝",
+          "audioStart": 13.98,
+          "audioEnd": 15.58,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 18.12,
+          "sourceText": "没 没想到答案",
+          "audioStart": 16.8,
+          "audioEnd": 20.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 21.02,
+          "sourceText": "就不要寻找题目",
+          "audioStart": 20.1,
+          "audioEnd": 22.82,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 23.92,
+          "sourceText": "没 没有退路",
+          "audioStart": 22.82,
+          "audioEnd": 25.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 26.77,
+          "sourceText": "那我也不要散步",
+          "audioStart": 25.74,
+          "audioEnd": 28.3,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 10,
           "sourceTime": 29.48,
@@ -252,6 +327,15 @@
           "audioStart": 31.44,
           "audioEnd": 34.32,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 35.17,
+          "sourceText": "来 来 思前想后",
+          "audioStart": 34.32,
+          "audioEnd": 37.2,
+          "similarity": 0.9,
           "kind": "observed"
         },
         {
@@ -354,6 +438,114 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 83.82,
+          "sourceText": "就可以对谁倾诉",
+          "audioStart": 82.7,
+          "audioEnd": 83.98,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 86.72,
+          "sourceText": "有一个人保护",
+          "audioStart": 85.34,
+          "audioEnd": 88.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 89.57,
+          "sourceText": "就不用自我保护",
+          "audioStart": 88.48,
+          "audioEnd": 91.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 92.42,
+          "sourceText": "有一点满足",
+          "audioStart": 91.46,
+          "audioEnd": 94.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 95.28,
+          "sourceText": "就准备如何结束",
+          "audioStart": 94.24,
+          "audioEnd": 97.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 97.99,
+          "sourceText": "有一点点领悟",
+          "audioStart": 97.1,
+          "audioEnd": 99.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 100.99,
+          "sourceText": "就可以往后回顾",
+          "audioStart": 99.9,
+          "audioEnd": 102.84,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 103.69,
+          "sourceText": "来 来 思前想后",
+          "audioStart": 102.84,
+          "audioEnd": 105.66,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 106.75,
+          "sourceText": "差一点忘记了怎么投诉",
+          "audioStart": 105.66,
+          "audioEnd": 108.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 109.56,
+          "sourceText": "来 来 从此以后",
+          "audioStart": 108.62,
+          "audioEnd": 111.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 112.26,
+          "sourceText": "不要犯同一个错误",
+          "audioStart": 111.48,
+          "audioEnd": 114.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 115.21,
+          "sourceText": "将这样的感触",
+          "audioStart": 114.36,
+          "audioEnd": 115.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 36,
           "sourceTime": 117.22,
           "sourceText": "写一封情书送给我自己",
@@ -404,6 +596,96 @@
           "sourceText": "才能对别人在乎",
           "audioStart": 132.48,
           "audioEnd": 135.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 175.27,
+          "sourceText": "从开始哭着嫉妒",
+          "audioStart": 173.16,
+          "audioEnd": 175.6,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 178.12,
+          "sourceText": "变成了笑着羡慕",
+          "audioStart": 177.18,
+          "audioEnd": 179.33999999999997,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 180.93,
+          "sourceText": "时间是怎么样爬过了我皮肤",
+          "audioStart": 180.02,
+          "audioEnd": 182.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 183.84,
+          "sourceText": "只有我自己最清楚",
+          "audioStart": 182.98,
+          "audioEnd": 185.16,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 186.65,
+          "sourceText": "将这样的感触",
+          "audioStart": 185.72,
+          "audioEnd": 187.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 188.72,
+          "sourceText": "写一封情书送给我自己",
+          "audioStart": 187.84,
+          "audioEnd": 190.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 191.6,
+          "sourceText": "感动得要哭很久没哭",
+          "audioStart": 190.86,
+          "audioEnd": 194.34,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 195.26,
+          "sourceText": "不失为天大的幸福",
+          "audioStart": 194.34,
+          "audioEnd": 197.18,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 198.16,
+          "sourceText": "将这一份礼物这一封情书",
+          "audioStart": 197.18,
+          "audioEnd": 200.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 201.54,
+          "sourceText": "给自己祝福可以不在乎",
+          "audioStart": 200.54,
+          "audioEnd": 203.78,
           "similarity": 1,
           "kind": "observed"
         },

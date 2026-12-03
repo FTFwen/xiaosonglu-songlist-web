@@ -203,7 +203,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-267",
       "rowKey": "达拉崩吧",
       "audioSha256": "31689acc95aaf0bd561144d80d04bbd8beaaccdb7d67a9ab073238e69bc4c75a",
@@ -211,7 +211,7 @@
       "sourceSha256": "bfa4cd699e0be8a012417c30d47dc88cfb7231735c8fdc9996cf191b0a602eb2",
       "durationSeconds": 210.261333,
       "humanVerified": false,
-      "evidenceSha256": "8e5775341690d11a3a082e5cb6df4d844d1fa56fc7d779937a3428fd98549788",
+      "evidenceSha256": "edc1a59b4c9a15ff186d262c38712bc4ae38c165c27f5ef45459687c1b14db2b",
       "sections": [
         {
           "sourceIndices": [
@@ -226,9 +226,43 @@
             11,
             12,
             13,
+            14,
             15,
             16,
-            17
+            17,
+            21,
+            25,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            49,
+            51,
+            52,
+            53,
+            54,
+            62,
+            64,
+            66,
+            68,
+            69,
+            70,
+            72,
+            73,
+            74,
+            75,
+            76
           ]
         }
       ],
@@ -282,19 +316,19 @@
           "sourceIndex": 8,
           "sourceTime": 22.11,
           "sourceText": "一位勇者赶来",
-          "audioStart": 25.195104364326376,
-          "audioEnd": 25.245104364326377,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 25.04,
+          "audioEnd": 27.08,
+          "similarity": 0.8742857142857143,
+          "kind": "observed"
         },
         {
           "sourceIndex": 9,
           "sourceTime": 24.11,
           "sourceText": "大声喊",
-          "audioStart": 27.012941176470587,
-          "audioEnd": 27.062941176470588,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 27.08,
+          "audioEnd": 28.14,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 10,
@@ -333,6 +367,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 14,
+          "sourceTime": 34,
+          "sourceText": "国王非常高兴",
+          "audioStart": 37.595,
+          "audioEnd": 39.06,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 15,
           "sourceTime": 36.11,
           "sourceText": "忙问他的姓名",
@@ -345,10 +388,10 @@
           "sourceIndex": 16,
           "sourceTime": 38.11,
           "sourceText": "年轻人想了想",
-          "audioStart": 41.41789473684211,
-          "audioEnd": 41.467894736842105,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 41.04,
+          "audioEnd": 42.6,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
         },
         {
           "sourceIndex": 17,
@@ -357,6 +400,303 @@
           "audioStart": 43.54,
           "audioEnd": 44.86,
           "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 45.1,
+          "sourceText": "再说一次",
+          "audioStart": 48.24,
+          "audioEnd": 48.82,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 49.31,
+          "sourceText": "是不是",
+          "audioStart": 52.06,
+          "audioEnd": 52.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 74.4,
+          "sourceText": "英雄达拉崩吧",
+          "audioStart": 76.96000000000001,
+          "audioEnd": 78.98,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 75.99,
+          "sourceText": "骑上最快的马",
+          "audioStart": 78.98,
+          "audioEnd": 81,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 78.14,
+          "sourceText": "带着大家的希望",
+          "audioStart": 81,
+          "audioEnd": 83.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 80.22,
+          "sourceText": "从城堡里出发",
+          "audioStart": 83.02,
+          "audioEnd": 84.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 82.04,
+          "sourceText": "战胜怪兽来袭",
+          "audioStart": 84.8,
+          "audioEnd": 87,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 83.83,
+          "sourceText": "获得十二 金币",
+          "audioStart": 87.68,
+          "audioEnd": 89.02,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 86.01,
+          "sourceText": "无数伤痕见证",
+          "audioStart": 89.02,
+          "audioEnd": 90.34,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 88.01,
+          "sourceText": "他慢慢升级",
+          "audioStart": 91.52,
+          "audioEnd": 93.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 90.15,
+          "sourceText": "偏远美丽村庄",
+          "audioStart": 93.62,
+          "audioEnd": 95.04,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 91.97,
+          "sourceText": "打开所有宝箱",
+          "audioStart": 95.04,
+          "audioEnd": 97.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 94.04,
+          "sourceText": "一路风霜伴随",
+          "audioStart": 97.02,
+          "audioEnd": 98.76,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 95.85,
+          "sourceText": "指引前路的圣月光",
+          "audioStart": 98.76,
+          "audioEnd": 100.98,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 98.04,
+          "sourceText": "闯入一座山洞",
+          "audioStart": 100.98,
+          "audioEnd": 102.98,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 99.97,
+          "sourceText": "公主和可怕巨龙",
+          "audioStart": 102.89098522167488,
+          "audioEnd": 102.94098522167488,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 102.1,
+          "sourceText": "英雄拔出宝剑",
+          "audioStart": 105,
+          "audioEnd": 107.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 105.36,
+          "sourceText": "我是昆图库塔卡提考特",
+          "audioStart": 108.22,
+          "audioEnd": 110.88,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 109.15,
+          "sourceText": "再来一次",
+          "audioStart": 112.14,
+          "audioEnd": 112.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 109.76,
+          "sourceText": "昆图库塔卡提考特",
+          "audioStart": 112.72360576923077,
+          "audioEnd": 112.77360576923077,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 111.69,
+          "sourceText": "苏瓦西拉松",
+          "audioStart": 114.57009615384615,
+          "audioEnd": 114.62009615384615,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 113.31,
+          "sourceText": "是不是",
+          "audioStart": 116.12,
+          "audioEnd": 116.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 138.24,
+          "sourceText": "达拉崩吧斑得贝迪卜多比鲁翁",
+          "audioStart": 140.92,
+          "audioEnd": 143.73000000000002,
+          "similarity": 0.7932203389830509,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 141.74,
+          "sourceText": "昆图库塔卡提考特苏瓦西拉松",
+          "audioStart": 146.14,
+          "audioEnd": 148.26,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 146.73,
+          "sourceText": "昆图库塔卡提考特苏瓦西拉松",
+          "audioStart": 150.08,
+          "audioEnd": 152.26,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 150.52,
+          "sourceText": "达拉崩吧斑得贝迪卜多比鲁翁",
+          "audioStart": 152.94,
+          "audioEnd": 155.71,
+          "similarity": 0.7932203389830509,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 153.46,
+          "sourceText": "最后",
+          "audioStart": 156.45717791411045,
+          "audioEnd": 156.50717791411046,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 153.78,
+          "sourceText": "达拉崩吧斑得贝迪卜多比鲁翁",
+          "audioStart": 156.84,
+          "audioEnd": 159.67499999999998,
+          "similarity": 0.7932203389830509,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 72,
+          "sourceTime": 157.8,
+          "sourceText": "昆图库塔卡提考特苏瓦西拉松",
+          "audioStart": 162.14,
+          "audioEnd": 164.24,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 73,
+          "sourceTime": 161.13,
+          "sourceText": "救出了",
+          "audioStart": 164.24,
+          "audioEnd": 164.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 74,
+          "sourceTime": 161.65,
+          "sourceText": "公主米娅莫拉苏娜丹妮谢莉红",
+          "audioStart": 164.9,
+          "audioEnd": 168.22,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 75,
+          "sourceTime": 165.08,
+          "sourceText": "回到了",
+          "audioStart": 168.373417721519,
+          "audioEnd": 168.423417721519,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 76,
+          "sourceTime": 165.6,
+          "sourceText": "蒙达鲁克硫斯伯古比奇巴勒城",
+          "audioStart": 168.89999999999998,
+          "audioEnd": 172.16,
+          "similarity": 0.7000000000000001,
           "kind": "observed"
         }
       ],

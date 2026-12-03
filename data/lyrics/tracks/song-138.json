@@ -133,11 +133,11 @@
     "timedLineCount": 38
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-138-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 145.984,
+    "audioDurationSeconds": 145.983,
     "sourceFirstLine": {
       "t": 0.5,
       "text": "今宵も頭上では 綺麗な満月がキラキラ"
@@ -153,7 +153,201 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-138",
+      "rowKey": "ミカヅキ",
+      "audioSha256": "1771b5797f66c9d62c591475f228b3ebb93cf026ae073a89e7ef72d49009f1be",
+      "sourceId": 34179228,
+      "sourceSha256": "f07e7e3796955dab168b4674713f92dd12407940159a81a0fb23a32b8ad3531b",
+      "durationSeconds": 145.983333,
+      "humanVerified": false,
+      "evidenceSha256": "06a5a253f502f5ed713830f38186ef99bff4feca6fb990bb9806040e41417f77",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 30.485,
+          "sourceText": "それでも 誰かに見つけて欲しくて",
+          "audioStart": 34.82,
+          "audioEnd": 38.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 34.67,
+          "sourceText": "夜空見上げて叫んでいる",
+          "audioStart": 38.78,
+          "audioEnd": 42.5,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 37.777,
+          "sourceText": "逃げ出したいなぁ 逃げ出せない",
+          "audioStart": 42.5,
+          "audioEnd": 45.94,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 41.928,
+          "sourceText": "明るい未来は見えない ねぇ",
+          "audioStart": 47.56999999999999,
+          "audioEnd": 49.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 45.531,
+          "sourceText": "それでも あなたに見つけて欲しくて",
+          "audioStart": 50.22,
+          "audioEnd": 54.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 50.05,
+          "sourceText": "蝶のように舞い上がるの",
+          "audioStart": 54.68,
+          "audioEnd": 57.8,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 53.793,
+          "sourceText": "欠けた翼で飛んだ 醜い星の子ミカヅキ",
+          "audioStart": 58.32,
+          "audioEnd": 63.62,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 68.09,
+          "sourceText": "今宵も頭上では 綺麗な満月がゆらゆら",
+          "audioStart": 72.32,
+          "audioEnd": 80.48,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 75.92,
+          "sourceText": "誰かの腕に抱かれて 眠っている",
+          "audioStart": 80.48,
+          "audioEnd": 86.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 91.297,
+          "sourceText": "誰にも見えない 夜闇這いずり回ってる",
+          "audioStart": 95.66,
+          "audioEnd": 103.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 99.417,
+          "sourceText": "それでも 誰にも負けたくなくて",
+          "audioStart": 103.38,
+          "audioEnd": 107.36,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 103.18,
+          "sourceText": "宇宙の隅で藻掻いている",
+          "audioStart": 107.58,
+          "audioEnd": 111.1,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 106.412,
+          "sourceText": "追いつきたいや、追い越したい ああ",
+          "audioStart": 111.1,
+          "audioEnd": 114.52,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 110.961,
+          "sourceText": "夢に見たような世界 ねぇ",
+          "audioStart": 114.96,
+          "audioEnd": 116.82,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 114.519,
+          "sourceText": "それでも 誰かと比べてばっか",
+          "audioStart": 119.02116659672683,
+          "audioEnd": 119.07116659672683,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 118.11,
+          "sourceText": "周りを見ては立ち止まって",
+          "audioStart": 123.12,
+          "audioEnd": 126.42,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 122.045,
+          "sourceText": "欠けたものを探した そんな自分を変えたい",
+          "audioStart": 126.42,
+          "audioEnd": 133.98,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "ミカヅキ",
   "edition": "",

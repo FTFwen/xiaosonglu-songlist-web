@@ -197,7 +197,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-239",
       "rowKey": "千年食谱颂",
       "audioSha256": "f21e043c65ddf704775b548e1e6502461bcba005e1d720299aaa523884e9d8f2",
@@ -205,22 +205,170 @@
       "sourceSha256": "5f73957b37b6ef42d9e1ec7e0aef66bb61811d70aff89873e86062266bdf6a75",
       "durationSeconds": 325.172222,
       "humanVerified": false,
-      "evidenceSha256": "9f6b03b2f47e9a8532636c783c7c3ede1b496b42e35f1d8e785f67736b4398e3",
+      "evidenceSha256": "5a7a3e612d9250549fb7411dd79c1b1d3d1308b22ca79773c344ff316c845811",
       "sections": [
         {
           "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
             18,
             19,
             20,
+            21,
             22,
             23,
             24,
+            25,
+            26,
+            27,
             28,
-            30
+            29,
+            30,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 36.3,
+          "sourceText": "唯席上 千年丰盛永不变",
+          "audioStart": 32.1,
+          "audioEnd": 38,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 58.32,
+          "sourceText": "北京烤鸭 麻婆豆腐",
+          "audioStart": 53.4,
+          "audioEnd": 56.76,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 62.18,
+          "sourceText": "蒜泥白肉 担担面 酸辣粉",
+          "audioStart": 56.76,
+          "audioEnd": 62.48,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 68.2,
+          "sourceText": "还有那炸酱面",
+          "audioStart": 62.48,
+          "audioEnd": 65.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 72.72,
+          "sourceText": "兰州拉面 鄱阳湖闸蟹",
+          "audioStart": 67.29069356872635,
+          "audioEnd": 67.34069356872635,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 76.13,
+          "sourceText": "海南文昌鸡 烤乳猪 东坡肉",
+          "audioStart": 70.92,
+          "audioEnd": 75.88,
+          "similarity": 0.7627118644067796,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 82.19,
+          "sourceText": "再上拔丝土豆",
+          "audioStart": 76.67036496350364,
+          "audioEnd": 76.72036496350364,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 87.09,
+          "sourceText": "和你一起去周游 其实我只想到处吃个够",
+          "audioStart": 81.32,
+          "audioEnd": 87.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 93.78,
+          "sourceText": "大江的南北通通尝个透",
+          "audioStart": 87.88,
+          "audioEnd": 91.62,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 101.17,
+          "sourceText": "却不敢让你知道 怕你会嫌弃 你会受不了",
+          "audioStart": 95.62,
+          "audioEnd": 100.955,
+          "similarity": 0.688888888888889,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 108.44,
+          "sourceText": "云吞面 麻辣烫 羊肉串 蟹壳黄",
+          "audioStart": 102.66,
+          "audioEnd": 106.44,
+          "similarity": 0.8485714285714285,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 111.6,
+          "sourceText": "静静的 悄悄的 让老板打个包",
+          "audioStart": 107.88,
+          "audioEnd": 112.22,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 120.07,
+          "sourceText": "世界很大很乱 地球在转 数不清各种悲和欢",
+          "audioStart": 114.68,
+          "audioEnd": 119.18,
+          "similarity": 0.6451612903225806,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 18,
           "sourceTime": 127.95,
@@ -246,6 +394,15 @@
           "audioStart": 136.48,
           "audioEnd": 143.56,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 148.91,
+          "sourceText": "嗷！烧麦糯米鸡 嗷！爆筋牛肉丸",
+          "audioStart": 143.74,
+          "audioEnd": 147.32,
+          "similarity": 0.7753846153846153,
           "kind": "observed"
         },
         {
@@ -276,6 +433,33 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 25,
+          "sourceTime": 177.8,
+          "sourceText": "驴肉火烧 江米扣肉",
+          "audioStart": 172.98,
+          "audioEnd": 175.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 181.21,
+          "sourceText": "糖醋里脊 老虎爪 驴打滚",
+          "audioStart": 175.94,
+          "audioEnd": 181.5,
+          "similarity": 0.7659574468085106,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 187.25,
+          "sourceText": "别忘了臭豆腐",
+          "audioStart": 181.5,
+          "audioEnd": 186,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 28,
           "sourceTime": 191.89,
           "sourceText": "四喜丸子 鸭血粉丝汤",
@@ -285,11 +469,137 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 195.45,
+          "sourceText": "过桥米线 烩面 煎饼果子",
+          "audioStart": 190.49,
+          "audioEnd": 195.82,
+          "similarity": 0.7838709677419355,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 30,
           "sourceTime": 201.51,
           "sourceText": "配上番茄炒蛋",
           "audioStart": 195.82,
           "audioEnd": 199.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 230.82,
+          "sourceText": "静静的 悄悄的 让老板打个包",
+          "audioStart": 226.22,
+          "audioEnd": 231.08,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 238.84,
+          "sourceText": "世界很大很乱 地球在转 数不清各种悲和欢",
+          "audioStart": 233.82,
+          "audioEnd": 238.28,
+          "similarity": 0.8387096774193549,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 246.77,
+          "sourceText": "总是想太多还不如什么都别想",
+          "audioStart": 241.62,
+          "audioEnd": 247.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 253.6,
+          "sourceText": "简单的吃一顿 再一餐 吃的那双眼都发亮",
+          "audioStart": 248.18,
+          "audioEnd": 255.6,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 261.22,
+          "sourceText": "然后做运动 消耗掉 多余的脂肪",
+          "audioStart": 255.6,
+          "audioEnd": 262.36,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 267.56,
+          "sourceText": "五千年的文明 多么灿烂 留下食谱世界最长",
+          "audioStart": 262.88,
+          "audioEnd": 266.58,
+          "similarity": 0.7586206896551724,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 275.42,
+          "sourceText": "花落人断肠 吃不了 那真叫忧伤",
+          "audioStart": 270.04,
+          "audioEnd": 275.88,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 281.99,
+          "sourceText": "简单的吃一顿 多一餐 我们共同的小愿望",
+          "audioStart": 276.5,
+          "audioEnd": 284.36,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 289.58,
+          "sourceText": "一起奋斗吧 战胜那 万恶的脂肪",
+          "audioStart": 284.36,
+          "audioEnd": 287.18,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 295.92,
+          "sourceText": "嗷！凉糕热干面 嗷！猪肉炖粉条",
+          "audioStart": 292.1,
+          "audioEnd": 294.4,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 299.96,
+          "sourceText": "回锅肉炖酸菜 还有兰州烧饼",
+          "audioStart": 295.16,
+          "audioEnd": 298.38,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 303.56,
+          "sourceText": "让我们一起吃 全世界都得吃",
+          "audioStart": 298.38,
+          "audioEnd": 301.9,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 307.03,
+          "sourceText": "就不要挣扎了 趁热吃",
+          "audioStart": 301.9,
+          "audioEnd": 305.44,
           "similarity": 1,
           "kind": "observed"
         }

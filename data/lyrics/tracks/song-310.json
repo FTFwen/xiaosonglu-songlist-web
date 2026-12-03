@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-310",
       "rowKey": "冻夏",
       "audioSha256": "73280dcc415bd54437a017d5c982b5d3024b72c77be5b3b407ef8b5ac917fff6",
@@ -200,13 +200,18 @@
       "sourceSha256": "91531e987e18a43866f86f4cd3f5ec26c7bfaae6941732325e390785579105ed",
       "durationSeconds": 235.882333,
       "humanVerified": false,
-      "evidenceSha256": "0cc2d038aaeee15f9ec1e5562c6951b5940f2d94705ab5a58516effe134fbcbe",
+      "evidenceSha256": "87f99b2e6faddeb7291e03a5d7d3d796c04f8cf27c9941cc03e9819117deb29c",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
             5,
-            8,
-            12,
+            6,
+            7,
+            9,
+            10,
+            11,
             13,
             14,
             15,
@@ -214,13 +219,19 @@
             17,
             18,
             19,
+            20,
+            21,
+            22,
             23,
+            24,
             25,
             26,
             27,
             28,
             29,
-            30,
+            31,
+            32,
+            33,
             34,
             35,
             36,
@@ -229,6 +240,7 @@
             39,
             40,
             41,
+            42,
             43,
             44,
             45
@@ -236,6 +248,24 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 12.674,
+          "sourceText": "视野之中 傍晚晴空 墨蓝色街灯",
+          "audioStart": 15.94,
+          "audioEnd": 20,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 18.154,
+          "sourceText": "羽翼掠过 黄昏的橙红",
+          "audioStart": 21.52,
+          "audioEnd": 23.4,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 5,
           "sourceTime": 23.754,
@@ -246,21 +276,48 @@
           "kind": "observed"
         },
         {
-          "sourceIndex": 8,
-          "sourceTime": 34.99,
-          "sourceText": "俯瞰着经过 未曾入眠的城市",
-          "audioStart": 37.75,
-          "audioEnd": 40.45,
-          "similarity": 0.9166666666666666,
+          "sourceIndex": 6,
+          "sourceTime": 33.266,
+          "sourceText": "朝向远处 一言不发的云层",
+          "audioStart": 35.57332348596751,
+          "audioEnd": 35.623323485967504,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 34.586,
+          "sourceText": "我昨天也",
+          "audioStart": 36.77,
+          "audioEnd": 37.75,
+          "similarity": 1,
           "kind": "observed"
         },
         {
-          "sourceIndex": 12,
-          "sourceTime": 45.831,
-          "sourceText": "看路灯点亮 映出灰尘的舞池",
-          "audioStart": 48.89,
-          "audioEnd": 51.59,
-          "similarity": 0.9166666666666666,
+          "sourceIndex": 9,
+          "sourceTime": 37.706,
+          "sourceText": "水泥柱耸立 风在电线间写诗",
+          "audioStart": 40.45,
+          "audioEnd": 43.37,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 40.511,
+          "sourceText": "景色更迭却重复着飞逝",
+          "audioStart": 43.37,
+          "audioEnd": 47.269999999999996,
+          "similarity": 0.7666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 45.555,
+          "sourceText": "今天也",
+          "audioStart": 48.15,
+          "audioEnd": 48.89,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -327,12 +384,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 20,
+          "sourceTime": 77.762,
+          "sourceText": "能够载着你飞行",
+          "audioStart": 80.51,
+          "audioEnd": 84.27,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 81.826,
+          "sourceText": "途经过嘈杂的灯火",
+          "audioStart": 85.19,
+          "audioEnd": 89.39,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 87.41,
+          "sourceText": "有你的一颗 仰望着闪烁",
+          "audioStart": 90.03,
+          "audioEnd": 93.55,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 23,
           "sourceTime": 93.05,
           "sourceText": "镜头里晕染的暮色",
           "audioStart": 95.53,
           "audioEnd": 101.05,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 98.741,
+          "sourceText": "有羽迹一抹 匆匆地飞过",
+          "audioStart": 101.05,
+          "audioEnd": 105.31,
+          "similarity": 0.7714285714285715,
           "kind": "observed"
         },
         {
@@ -375,19 +468,37 @@
           "sourceIndex": 29,
           "sourceTime": 148.813,
           "sourceText": "昨天也",
-          "audioStart": 151.646335078534,
-          "audioEnd": 151.69633507853402,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 151.09,
+          "audioEnd": 152.15,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
-          "sourceIndex": 30,
-          "sourceTime": 149.294,
-          "sourceText": "匆忙中路过 不愿入眠的城市",
-          "audioStart": 152.15,
-          "audioEnd": 154.87,
-          "similarity": 0.9166666666666666,
+          "sourceIndex": 31,
+          "sourceTime": 152.133,
+          "sourceText": "奔波的车轮 在鸣笛声里读诗",
+          "audioStart": 154.87,
+          "audioEnd": 156.17,
+          "similarity": 0.5555555555555556,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 154.933,
+          "sourceText": "有时仰望头顶拥挤轮齿",
+          "audioStart": 157.69,
+          "audioEnd": 161.97,
+          "similarity": 0.7527272727272727,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 159.985,
+          "sourceText": "今天却",
+          "audioStart": 163.2887694588584,
+          "audioEnd": 163.33876945885842,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 34,
@@ -459,6 +570,15 @@
           "audioStart": 192.13,
           "audioEnd": 193.79,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 192.233,
+          "sourceText": "由梦呓为你题名",
+          "audioStart": 194.95,
+          "audioEnd": 198.65,
+          "similarity": 0.8500000000000001,
           "kind": "observed"
         },
         {

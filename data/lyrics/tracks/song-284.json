@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-284",
       "rowKey": "小螺号",
       "audioSha256": "83c4a8ff37a7837ab3082acfb539dfac6206d36a8d621061e02eafe8bbeded3d",
@@ -193,21 +193,110 @@
       "sourceSha256": "54c688a91c31ccf75f4526eedd0302bdcf4f545fc8c80688753926d5187e8883",
       "durationSeconds": 75.008333,
       "humanVerified": false,
-      "evidenceSha256": "340f5d9730bb0c4eb15f0a21fb66993a6d1318efb1221300c69d5659352619d3",
+      "evidenceSha256": "760fb445b033d58065c810d7583a3efc1810bc27813fd41b6201e4ca1c350f73",
       "sections": [
         {
           "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
             13,
+            14,
+            15,
+            16,
+            17,
             18,
+            19,
+            20,
+            21,
+            22,
             23,
             24,
             25,
             26,
-            27
+            27,
+            28
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 7.64,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 5.959999999999998,
+          "audioEnd": 8.98,
+          "similarity": 0.8228571428571428,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 10.04,
+          "sourceText": "海鸥听了展翅飞",
+          "audioStart": 9.32,
+          "audioEnd": 11.3,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 12.34,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 11.3,
+          "audioEnd": 13.74,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 14.72,
+          "sourceText": "浪花听了笑微微",
+          "audioStart": 14.04,
+          "audioEnd": 16.06,
+          "similarity": 0.8052631578947369,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 17.33,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 16.06,
+          "audioEnd": 18.56,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 19.7,
+          "sourceText": "声声唤船归喽",
+          "audioStart": 18.546226012793177,
+          "audioEnd": 18.596226012793178,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 22.02,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 20.98,
+          "audioEnd": 23.28,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 24.48,
+          "sourceText": "阿爸听了快快回喽",
+          "audioStart": 23.54,
+          "audioEnd": 25.28,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 13,
           "sourceTime": 26.81,
@@ -218,12 +307,84 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 14,
+          "sourceTime": 30.48,
+          "sourceText": "蓝蓝的海水",
+          "audioStart": 30.46,
+          "audioEnd": 32.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 33.93,
+          "sourceText": "吹起了螺号",
+          "audioStart": 32.74,
+          "audioEnd": 34.34,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 37.6,
+          "sourceText": "心里美",
+          "audioStart": 36.74,
+          "audioEnd": 40.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 41.32,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 40.04,
+          "audioEnd": 42.56,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 18,
           "sourceTime": 43.63,
           "sourceText": "海鸥听了展翅飞",
           "audioStart": 42.94,
           "audioEnd": 44.78,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 46.02,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 44.78,
+          "audioEnd": 47.34,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 48.41,
+          "sourceText": "浪花听了笑微微",
+          "audioStart": 47.64,
+          "audioEnd": 49.64,
+          "similarity": 0.7846153846153846,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 50.8,
+          "sourceText": "小螺号滴滴滴吹",
+          "audioStart": 49.64,
+          "audioEnd": 52.14,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 53.13,
+          "sourceText": "声声唤船归喽",
+          "audioStart": 52.46,
+          "audioEnd": 54.58,
+          "similarity": 0.8052631578947369,
           "kind": "observed"
         },
         {
@@ -239,10 +400,10 @@
           "sourceIndex": 24,
           "sourceTime": 58,
           "sourceText": "阿爸听了快快回喽",
-          "audioStart": 57.030420168067224,
-          "audioEnd": 57.08042016806722,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 57,
+          "audioEnd": 58.92,
+          "similarity": 0.7534883720930232,
+          "kind": "observed"
         },
         {
           "sourceIndex": 25,
@@ -269,6 +430,15 @@
           "audioStart": 66.48,
           "audioEnd": 70.04,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 71.09,
+          "sourceText": "心里美",
+          "audioStart": 70.04,
+          "audioEnd": 72.74,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

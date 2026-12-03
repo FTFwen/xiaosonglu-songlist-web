@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-197",
       "rowKey": "在夜里跳舞",
       "audioSha256": "1cc72080a73347fb0f6b6bc93d00b0b0c0c172505fa5848c708adc5f61219835",
@@ -192,16 +192,47 @@
       "sourceSha256": "61883d6a16ee022dc0a1777e1c895d5bfd659b1cb84741eb8947c81f0e25f531",
       "durationSeconds": 245.296213,
       "humanVerified": false,
-      "evidenceSha256": "52111f19456acd76e2e2c6da34b8f2fad26612375eb53970a8bcf35e5041af0c",
+      "evidenceSha256": "6241026464aa1a3041b3a84613661c31548db9c34d9cfe80b63c70d5902e9828",
       "sections": [
         {
           "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
             44,
             45,
             46,
             47,
             48,
             49,
+            50,
             51,
             52,
             53,
@@ -213,11 +244,283 @@
             59,
             60,
             61,
+            62,
+            63,
             64
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 9,
+          "sourceText": "我已做好了所有准备",
+          "audioStart": 11.219999999999999,
+          "audioEnd": 16.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 14.53,
+          "sourceText": "随时将自己燃尽成灰",
+          "audioStart": 16.14,
+          "audioEnd": 21.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 19.34,
+          "sourceText": "一场美梦对不对",
+          "audioStart": 21.5,
+          "audioEnd": 25.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 22.56,
+          "sourceText": "一句可惜会不会",
+          "audioStart": 25.04,
+          "audioEnd": 27.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 24.89,
+          "sourceText": "其实没什么可贵",
+          "audioStart": 27.68,
+          "audioEnd": 29.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 30.23,
+          "sourceText": "云层遮盖落日的余晖",
+          "audioStart": 34.6,
+          "audioEnd": 36.980000000000004,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 35.59,
+          "sourceText": "身体需在入夜前麻醉",
+          "audioStart": 38.1,
+          "audioEnd": 41.980000000000004,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 40.98,
+          "sourceText": "理性的话太尖锐",
+          "audioStart": 44.52,
+          "audioEnd": 46.36,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 43.71,
+          "sourceText": "冲动终将会消退",
+          "audioStart": 46.88,
+          "audioEnd": 49.02,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 46.22,
+          "sourceText": "不如就随它破碎",
+          "audioStart": 49.02,
+          "audioEnd": 51.980000000000004,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 52.33,
+          "sourceText": "我在夜里跳舞",
+          "audioStart": 54.48,
+          "audioEnd": 57.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 54.89,
+          "sourceText": "在夜里跳舞",
+          "audioStart": 57.84,
+          "audioEnd": 60.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 57.53,
+          "sourceText": "我不想要所有不属于我的归宿",
+          "audioStart": 60.34,
+          "audioEnd": 65.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 63.2,
+          "sourceText": "一边在流泪",
+          "audioStart": 65.7,
+          "audioEnd": 68.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 65.42,
+          "sourceText": "一边在掩护",
+          "audioStart": 68.18,
+          "audioEnd": 69.58,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 68.1,
+          "sourceText": "最后打消心里对你所有的企图",
+          "audioStart": 70.84,
+          "audioEnd": 76.22,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 73.67,
+          "sourceText": "在夜里跳舞",
+          "audioStart": 76.22,
+          "audioEnd": 78.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 75.9,
+          "sourceText": "我在夜里跳舞",
+          "audioStart": 78.62,
+          "audioEnd": 81.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 78.65,
+          "sourceText": "献给这座城市司空见惯的孤独",
+          "audioStart": 81.24,
+          "audioEnd": 87.08,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 84.23,
+          "sourceText": "总有人在乎",
+          "audioStart": 87.08,
+          "audioEnd": 89.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 86.54,
+          "sourceText": "总有人羡慕",
+          "audioStart": 90.02,
+          "audioEnd": 90.8,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 90.93,
+          "sourceText": "总有人与我同舞",
+          "audioStart": 93.6,
+          "audioEnd": 97.38,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 113.35,
+          "sourceText": "将你溶解在我的身体",
+          "audioStart": 116.24,
+          "audioEnd": 120.04,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 118.19,
+          "sourceText": "深入骨髓和每个缝隙",
+          "audioStart": 120.04,
+          "audioEnd": 125.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 123.33,
+          "sourceText": "淋着七月的雨滴",
+          "audioStart": 126.1,
+          "audioEnd": 129.1,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 126.33,
+          "sourceText": "上野和布鲁克林",
+          "audioStart": 129.1,
+          "audioEnd": 130.78666666666666,
+          "similarity": 0.7071428571428572,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 129.04,
+          "sourceText": "回到事发的源地",
+          "audioStart": 131.38,
+          "audioEnd": 135.34,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 134.97,
+          "sourceText": "我在夜里跳舞",
+          "audioStart": 137.18,
+          "audioEnd": 140.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 137.65,
+          "sourceText": "在夜里跳舞",
+          "audioStart": 140.42,
+          "audioEnd": 142.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 140.1,
+          "sourceText": "我不想要所有不属于我的归宿",
+          "audioStart": 142.82,
+          "audioEnd": 148.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 44,
           "sourceTime": 145.59,
@@ -269,6 +572,15 @@
           "sourceText": "献给这座城市司空见惯的孤独",
           "audioStart": 165.14,
           "audioEnd": 169.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 166.71,
+          "sourceText": "总有人在乎",
+          "audioStart": 169.74,
+          "audioEnd": 170.72,
           "similarity": 0.75,
           "kind": "observed"
         },
@@ -339,10 +651,10 @@
           "sourceIndex": 58,
           "sourceTime": 193.46,
           "sourceText": "统统陷入一场大梦之中再虚度",
-          "audioStart": 196.5274074074074,
-          "audioEnd": 196.5774074074074,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 196.32,
+          "audioEnd": 201.6,
+          "similarity": 0.825,
+          "kind": "observed"
         },
         {
           "sourceIndex": 59,
@@ -370,6 +682,24 @@
           "audioEnd": 211.38,
           "similarity": 0.75,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 209.46,
+          "sourceText": "不要人在乎",
+          "audioStart": 212.40022107590275,
+          "audioEnd": 212.45022107590276,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 212.61,
+          "sourceText": "不要人羡慕",
+          "audioStart": 215.60825350036848,
+          "audioEnd": 215.6582535003685,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 64,

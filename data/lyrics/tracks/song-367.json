@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-367",
       "rowKey": "CLEAR",
       "audioSha256": "fa547a4bd0573a2b726eff6121f6a49a0f42bb9a734bd2855b8856b2cc16c680",
@@ -199,10 +199,15 @@
       "sourceSha256": "905377164f1b96a51ceee2c14cfd9854be2a6e7e974d0609f79c252ca7983e8e",
       "durationSeconds": 254.677333,
       "humanVerified": false,
-      "evidenceSha256": "24cfa98f7fde235d7e271b3dc5d39f1a8b4bd7aeb87ed5150350eff7db0d43d6",
+      "evidenceSha256": "0a8071f602f052ce671d60a6388dcba18f04783f9bd20c0b8194211169065c95",
       "sections": [
         {
           "sourceIndices": [
+            13,
+            14,
+            15,
+            16,
+            17,
             18,
             19,
             20,
@@ -213,18 +218,71 @@
             25,
             26,
             27,
-            28
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37
           ]
         }
       ],
       "lines": [
         {
+          "sourceIndex": 13,
+          "sourceTime": 54.7,
+          "sourceText": "これって これって なんていう気持ちなの",
+          "audioStart": 61.53999999999999,
+          "audioEnd": 67.22,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 60.35,
+          "sourceText": "熱くて 痛くて くすぐったくて 涙が出そう",
+          "audioStart": 67.34,
+          "audioEnd": 70.14,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 66.23,
+          "sourceText": "風って 鳥って 私より自由かな",
+          "audioStart": 73.2,
+          "audioEnd": 78.25,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 72.08,
+          "sourceText": "翼がないなら走ってくわ 行きたいところまで",
+          "audioStart": 80.18,
+          "audioEnd": 85.52,
+          "similarity": 0.5641025641025641,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 78.76,
+          "sourceText": "できるよね",
+          "audioStart": 85.52,
+          "audioEnd": 87.13,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 18,
           "sourceTime": 81.73,
           "sourceText": "Going on!",
-          "audioStart": 90.61,
-          "audioEnd": 92.10333333333334,
-          "similarity": 0.9230769230769231,
+          "audioStart": 89.41,
+          "audioEnd": 90.486,
+          "similarity": 0.875,
           "kind": "observed"
         },
         {
@@ -314,6 +372,78 @@
           "sourceText": "Going on!",
           "audioStart": 152.01,
           "audioEnd": 153.79,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 184.68,
+          "sourceText": "何があっても涸れたりしない",
+          "audioStart": 191.37,
+          "audioEnd": 196.65,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 189.95,
+          "sourceText": "諦めたつもりでもまた 透明なもので満たされていく",
+          "audioStart": 196.65,
+          "audioEnd": 204.79,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 201.06,
+          "sourceText": "これって これって なんていう気持ちなの",
+          "audioStart": 207.69,
+          "audioEnd": 213.39,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 206.69,
+          "sourceText": "熱くて 痛くて くすぐったくて 涙が出そう",
+          "audioStart": 213.33457290767902,
+          "audioEnd": 213.38457290767903,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 212.65,
+          "sourceText": "風って 鳥って 私より自由かな",
+          "audioStart": 219.31,
+          "audioEnd": 225.19,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 218.39,
+          "sourceText": "翼がないなら走ってくわ 行きたいところまで",
+          "audioStart": 225.1285036202735,
+          "audioEnd": 225.17850362027352,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 225.08,
+          "sourceText": "できるよね",
+          "audioStart": 231.91,
+          "audioEnd": 234.17,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 227.97,
+          "sourceText": "Going on!",
+          "audioStart": 236.95,
+          "audioEnd": 239.25,
           "similarity": 1,
           "kind": "observed"
         }

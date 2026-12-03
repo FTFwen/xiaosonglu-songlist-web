@@ -161,7 +161,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-180",
       "rowKey": "年轮",
       "audioSha256": "837f8af16ce7095102bc2a0eabbe32ad577bbf3c0f9288fcc5c70c3a68ad1939",
@@ -169,10 +169,20 @@
       "sourceSha256": "9e7a7a08ee693ed3469317f50347a83f38ed791d92e3711935a1cee22733882f",
       "durationSeconds": 277.717333,
       "humanVerified": false,
-      "evidenceSha256": "d40917b3e334212014acd288b55ec6231c7ce1dc8fa8ef54cabbae11da089b70",
+      "evidenceSha256": "d384de0c4d5aa165e840ee16802bddd56973cb3fb8aac9c5f89f53cf8b1d5d45",
       "sections": [
         {
           "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
             15,
             16,
             17,
@@ -181,8 +191,10 @@
             21,
             22,
             23,
+            24,
             25,
             26,
+            27,
             28,
             29,
             30,
@@ -193,17 +205,24 @@
             35,
             36,
             37,
+            38,
             39,
             40,
             41,
             43,
             44,
             45,
+            46,
+            47,
+            48,
             49,
             50,
+            51,
+            52,
             53,
             54,
             55,
+            56,
             57,
             58,
             59
@@ -211,6 +230,96 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 25.101,
+          "sourceText": "回忆苦涩的吻痕",
+          "audioStart": 30,
+          "audioEnd": 32,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 28.5,
+          "sourceText": "是树根",
+          "audioStart": 32,
+          "audioEnd": 35.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 31.798000000000002,
+          "sourceText": "春去秋来的茂盛",
+          "audioStart": 35.22,
+          "audioEnd": 38.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 35.125,
+          "sourceText": "却遮住了黄昏",
+          "audioStart": 38.54,
+          "audioEnd": 41.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 38.348,
+          "sourceText": "寒夜剩我一个人",
+          "audioStart": 41.84,
+          "audioEnd": 45.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 41.534,
+          "sourceText": "等清晨",
+          "audioStart": 45.1,
+          "audioEnd": 48.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 44.722,
+          "sourceText": "世间最毒的仇恨",
+          "audioStart": 48.63,
+          "audioEnd": 51.5,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 48,
+          "sourceText": "是有缘却无分",
+          "audioStart": 51.5,
+          "audioEnd": 54.74,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 51.24,
+          "sourceText": "可惜你从未心疼",
+          "audioStart": 54.74,
+          "audioEnd": 58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 54.477,
+          "sourceText": "我的笨",
+          "audioStart": 58,
+          "audioEnd": 61.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 15,
           "sourceTime": 57.681,
@@ -251,10 +360,10 @@
           "sourceIndex": 20,
           "sourceTime": 73.31,
           "sourceText": "我认真",
-          "audioStart": 76.77620525059666,
-          "audioEnd": 76.82620525059666,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 76.68,
+          "audioEnd": 78.38,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 21,
@@ -284,6 +393,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 86.283,
+          "sourceText": "我承认",
+          "audioStart": 89.66,
+          "audioEnd": 91.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 87.869,
           "sourceText": "曾幻想过永恒",
@@ -299,6 +417,15 @@
           "audioStart": 94.5,
           "audioEnd": 103.26,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 106.421,
+          "sourceText": "圆圈勾勒成指纹",
+          "audioStart": 109.96,
+          "audioEnd": 113.06,
+          "similarity": 0.7902439024390243,
           "kind": "observed"
         },
         {
@@ -323,10 +450,10 @@
           "sourceIndex": 30,
           "sourceTime": 115.965,
           "sourceText": "是树根",
-          "audioStart": 119.49337472834524,
-          "audioEnd": 119.54337472834524,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 119.62,
+          "audioEnd": 122.84,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 31,
@@ -377,10 +504,10 @@
           "sourceIndex": 36,
           "sourceTime": 135.516,
           "sourceText": "是有缘却无分",
-          "audioStart": 139.13777024946103,
-          "audioEnd": 139.18777024946104,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 139.02,
+          "audioEnd": 142.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,
@@ -388,6 +515,15 @@
           "sourceText": "可惜你从未心疼",
           "audioStart": 142.16,
           "audioEnd": 145.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 141.887,
+          "sourceText": "我的笨",
+          "audioStart": 145.56,
+          "audioEnd": 148.8,
           "similarity": 1,
           "kind": "observed"
         },
@@ -431,10 +567,10 @@
           "sourceIndex": 44,
           "sourceTime": 160.708,
           "sourceText": "我认真",
-          "audioStart": 164.3125713087248,
-          "audioEnd": 164.36257130872482,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 164.26,
+          "audioEnd": 165.92,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 45,
@@ -443,6 +579,33 @@
           "audioStart": 165.92,
           "audioEnd": 167.94,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 165.455,
+          "sourceText": "密密麻麻是我的自尊",
+          "audioStart": 170.78,
+          "audioEnd": 173.84,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 170.407,
+          "sourceText": "修改一次次离分",
+          "audioStart": 174.06666666666666,
+          "audioEnd": 177.2,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 173.737,
+          "sourceText": "我承认",
+          "audioStart": 177.2,
+          "audioEnd": 178.94,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -461,6 +624,24 @@
           "audioStart": 182.06,
           "audioEnd": 186.64,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 207.145,
+          "sourceText": "一圈圈年轮",
+          "audioStart": 210.14,
+          "audioEnd": 211.82,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 209.136,
+          "sourceText": "我认真",
+          "audioStart": 212.8,
+          "audioEnd": 214.44,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -487,6 +668,15 @@
           "sourceText": "修改一次次离分",
           "audioStart": 222.52,
           "audioEnd": 225.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 222.172,
+          "sourceText": "我承认",
+          "audioStart": 225.86,
+          "audioEnd": 227.5,
           "similarity": 1,
           "kind": "observed"
         },

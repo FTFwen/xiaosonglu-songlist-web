@@ -166,11 +166,11 @@
     "timedLineCount": 47
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-59-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 245.179,
+    "audioDurationSeconds": 245.18,
     "sourceFirstLine": {
       "t": 21.722,
       "text": "香音：未来は風のように"
@@ -178,7 +178,7 @@
     "anchorCandidate": {
       "audioSeconds": 29.84,
       "endSeconds": 29.92,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.001,
       "tokenPrefixOnly": false
@@ -186,6 +186,314 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-59",
+      "rowKey": "未来は風のように",
+      "audioSha256": "5e12d6b2d0295321b5b37ef3e4616f8db1107371585c992c96b529667533acfb",
+      "sourceId": 1866489156,
+      "sourceSha256": "c777e60ccbc93258af12ac1a642d4f74340ce6a6c4a04cc6e86cd25924a0e225",
+      "durationSeconds": 245.179977,
+      "humanVerified": false,
+      "evidenceSha256": "6eae66d57bf85ac57ec38d038569751521af20af3994a1191aee60fecb81445d",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "sourceIndices": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 25.04,
+          "sourceText": "僕らを呼んでるんだ",
+          "audioStart": 25.68,
+          "audioEnd": 28.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 28.067,
+          "sourceText": "何が待ち受けてるか",
+          "audioStart": 28.94,
+          "audioEnd": 31.52,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 30.586,
+          "sourceText": "誰も知らない",
+          "audioStart": 32.08,
+          "audioEnd": 34.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 35.868,
+          "sourceText": "小千：それでも進みたいんだ",
+          "audioStart": 37.12882889456403,
+          "audioEnd": 37.17882889456403,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 38.809,
+          "sourceText": "だって　後悔したくないよ",
+          "audioStart": 39.94,
+          "audioEnd": 43.42,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 64.474,
+          "sourceText": "信じることが大事だと",
+          "audioStart": 65.4,
+          "audioEnd": 69.78,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 68.491,
+          "sourceText": "自分に言い聞かせたら",
+          "audioStart": 70.06,
+          "audioEnd": 73.48,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 72.059,
+          "sourceText": "もっと　もっと　遠く",
+          "audioStart": 73.48,
+          "audioEnd": 76.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 75.108,
+          "sourceText": "目指してみよう",
+          "audioStart": 76.36,
+          "audioEnd": 80.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 79.107,
+          "sourceText": "小さな存在だけど",
+          "audioStart": 80.3,
+          "audioEnd": 83.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 82.731,
+          "sourceText": "大きな夢があるから",
+          "audioStart": 83.74,
+          "audioEnd": 87.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 86.941,
+          "sourceText": "負けないよ",
+          "audioStart": 89.28,
+          "audioEnd": 90.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 89.081,
+          "sourceText": "さあ　一緒に飛ぼうよ",
+          "audioStart": 90.5,
+          "audioEnd": 95.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 147.903,
+          "sourceText": "君の未来も変わるよ",
+          "audioStart": 149.66,
+          "audioEnd": 152,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 151.681,
+          "sourceText": "もっと　もっと　熱い光をつかもう",
+          "audioStart": 152.82,
+          "audioEnd": 159.09,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 158.593,
+          "sourceText": "小さな僕らがいつか",
+          "audioStart": 159.7,
+          "audioEnd": 162.28,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 162.298,
+          "sourceText": "大きな夢叶えるよ",
+          "audioStart": 163.48,
+          "audioEnd": 166.09,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 166.224,
+          "sourceText": "本気で飛ぼう",
+          "audioStart": 167.42,
+          "audioEnd": 169.52,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 168.651,
+          "sourceText": "さあ　一緒に飛ぼうよ",
+          "audioStart": 169.9,
+          "audioEnd": 174,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 203.777,
+          "sourceText": "信じることが大事だと",
+          "audioStart": 204.74,
+          "audioEnd": 206.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 208.05,
+          "sourceText": "自分に言い聞かせたら",
+          "audioStart": 209.04,
+          "audioEnd": 212.18,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 211.594,
+          "sourceText": "もっと　もっと　遠く",
+          "audioStart": 212.84,
+          "audioEnd": 215.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 214.429,
+          "sourceText": "目指してみよう",
+          "audioStart": 215.76,
+          "audioEnd": 219.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 218.56,
+          "sourceText": "小さな存在だけど",
+          "audioStart": 219.56,
+          "audioEnd": 222.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 222.05,
+          "sourceText": "大きな夢があるから",
+          "audioStart": 222.98,
+          "audioEnd": 226,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 226.524,
+          "sourceText": "負けないよ",
+          "audioStart": 228.66,
+          "audioEnd": 229.9,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 228.344,
+          "sourceText": "さあ　一緒に飛ぼうよ",
+          "audioStart": 229.9,
+          "audioEnd": 234,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 233.414,
+          "sourceText": "本気で飛ぼう　さあ一緒に飛ぼうよ",
+          "audioStart": 236.67000000000002,
+          "audioEnd": 241.92,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

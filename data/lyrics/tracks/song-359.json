@@ -193,7 +193,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-359",
       "rowKey": "ちっちゃな私",
       "audioSha256": "24a1f96734be23d6a0fb9dc332bafed7fbfff20c88d4b748c3810f81c0f7517f",
@@ -201,7 +201,7 @@
       "sourceSha256": "08389d1b43184b4c4032174e588afd53959a4bbac81fa52c089a099d2b2f29e9",
       "durationSeconds": 233.258333,
       "humanVerified": false,
-      "evidenceSha256": "5b2d043bccaadd72ac393157d76c8959b9e4bf2cd28593b7e32a2d214644b095",
+      "evidenceSha256": "12f576d4f4fbe06c1ab74458e078a801cd720411589fa2762676eb1fa7e9047a",
       "sections": [
         {
           "sourceIndices": [
@@ -216,17 +216,32 @@
             15,
             16,
             17,
-            18
-          ]
-        },
-        {
-          "sourceIndices": [
+            18,
+            27,
+            28,
             29,
             30,
             34,
             35,
             36,
-            37
+            37,
+            41,
+            42,
+            45,
+            47,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            59,
+            63,
+            64,
+            66
           ]
         }
       ],
@@ -235,8 +250,8 @@
           "sourceIndex": 7,
           "sourceTime": 29.97,
           "sourceText": "ほら見てごらん",
-          "audioStart": 31.98,
-          "audioEnd": 33.68,
+          "audioStart": 33.68,
+          "audioEnd": 35.4,
           "similarity": 1,
           "kind": "observed"
         },
@@ -244,10 +259,10 @@
           "sourceIndex": 8,
           "sourceTime": 33.25,
           "sourceText": "でかい空",
-          "audioStart": 35.30439097744361,
-          "audioEnd": 35.35439097744361,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 36.24,
+          "audioEnd": 37.76,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 9,
@@ -340,6 +355,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 27,
+          "sourceTime": 90.92,
+          "sourceText": "飛んで",
+          "audioStart": 92.42,
+          "audioEnd": 93.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 91.5,
+          "sourceText": "飛んで",
+          "audioStart": 93.32,
+          "audioEnd": 94.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 29,
           "sourceTime": 92.28,
           "sourceText": "飛んでったらよかったのにな",
@@ -370,19 +403,19 @@
           "sourceIndex": 35,
           "sourceTime": 106.13,
           "sourceText": "今日も",
-          "audioStart": 108.34021108179418,
-          "audioEnd": 108.39021108179418,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 108.38,
+          "audioEnd": 109.26,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 36,
           "sourceTime": 107.02,
           "sourceText": "今日も",
-          "audioStart": 109.34527704485487,
-          "audioEnd": 109.39527704485486,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 109.26,
+          "audioEnd": 110.02,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,
@@ -391,6 +424,159 @@
           "audioStart": 110.25999999999999,
           "audioEnd": 111.86,
           "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 149.67,
+          "sourceText": "恥ずかしかった",
+          "audioStart": 151.29999999999998,
+          "audioEnd": 153.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 152.85,
+          "sourceText": "やめたい？",
+          "audioStart": 153.98,
+          "audioEnd": 157.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 157.76,
+          "sourceText": "消えたい",
+          "audioStart": 157.84,
+          "audioEnd": 161.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 161.19,
+          "sourceText": "泣きたい",
+          "audioStart": 161.88,
+          "audioEnd": 164.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 165.15,
+          "sourceText": "そうなのよ",
+          "audioStart": 164.34,
+          "audioEnd": 170.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 171.63,
+          "sourceText": "ちっちゃな私がさ",
+          "audioStart": 172.79999999999998,
+          "audioEnd": 175.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 173.32,
+          "sourceText": "ずっと",
+          "audioStart": 175.64,
+          "audioEnd": 176.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 174.18,
+          "sourceText": "ずっと",
+          "audioStart": 176.38,
+          "audioEnd": 177.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 175,
+          "sourceText": "あーここにいる",
+          "audioStart": 177.22,
+          "audioEnd": 179.22,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 177.93,
+          "sourceText": "ちっちゃな私がさ",
+          "audioStart": 179.96,
+          "audioEnd": 182.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 180.04,
+          "sourceText": "ずっと",
+          "audioStart": 182.28,
+          "audioEnd": 183.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 180.92,
+          "sourceText": "ずっと",
+          "audioStart": 183.06,
+          "audioEnd": 183.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 181.72,
+          "sourceText": "胸の中にいる",
+          "audioStart": 184.32,
+          "audioEnd": 185.72,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 184.83,
+          "sourceText": "ちっちゃな私には",
+          "audioStart": 186.52,
+          "audioEnd": 188.56,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 191.39,
+          "sourceText": "ちっちゃな私はさ",
+          "audioStart": 193.3,
+          "audioEnd": 195.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 193.41,
+          "sourceText": "今日も",
+          "audioStart": 195.58,
+          "audioEnd": 196.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 195.14,
+          "sourceText": "あー繰り返す",
+          "audioStart": 197.74,
+          "audioEnd": 199.16,
+          "similarity": 0.9090909090909091,
           "kind": "observed"
         }
       ],

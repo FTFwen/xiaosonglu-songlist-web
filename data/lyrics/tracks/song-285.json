@@ -217,7 +217,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-285",
       "rowKey": "农夫渔夫",
       "audioSha256": "a28fd1cacf4ac7b2a63d2f7ae0d7a9c817d782f7e436b7a566ca76ae131fd8f3",
@@ -225,7 +225,7 @@
       "sourceSha256": "c1d9a86faaff3bb6dd76673bf68a21a455ec840a83b8c175f7da79a36b49bc5e",
       "durationSeconds": 188.986916,
       "humanVerified": false,
-      "evidenceSha256": "755c1a94917f47abd2785ee0ffc016e569f1a190246f82d0427fe4315c2e9bfd",
+      "evidenceSha256": "89f66693e7efb078a6da84004424f96aad4ee6de490dbc60f6bacc83de0d5ec3",
       "sections": [
         {
           "sourceIndices": [
@@ -238,11 +238,13 @@
             8,
             9,
             10,
-            11
-          ]
-        },
-        {
-          "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
             18,
             19,
             20,
@@ -344,6 +346,60 @@
           "audioStart": 60.62,
           "audioEnd": 66.38,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 112.29,
+          "sourceText": "如果有一天我能够拥有一条渔船",
+          "audioStart": 81.54,
+          "audioEnd": 87.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 116.649,
+          "sourceText": "我愿放下所有执着做个渔夫住在海边",
+          "audioStart": 87.98,
+          "audioEnd": 94.94,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 125.219,
+          "sourceText": "每一个早晨我航行在晨曦的海面",
+          "audioStart": 94.94,
+          "audioEnd": 101.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 130.83,
+          "sourceText": "每一个黄昏我遥望在无际的海云间",
+          "audioStart": 101.9,
+          "audioEnd": 108.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 137.51,
+          "sourceText": "我会把思绪都消失在波涛里",
+          "audioStart": 108.92,
+          "audioEnd": 115.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 144.31,
+          "sourceText": "让澎湃的心等待风雨后的平息",
+          "audioStart": 115.06,
+          "audioEnd": 119.52,
+          "similarity": 0.9166666666666666,
           "kind": "observed"
         },
         {

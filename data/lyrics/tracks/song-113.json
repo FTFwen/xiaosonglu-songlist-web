@@ -198,7 +198,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-113",
       "rowKey": "虚拟",
       "audioSha256": "01c537ef54b7ac63ff4c952c0d61e713eebab565d1309c321714cb03e0885081",
@@ -206,21 +206,188 @@
       "sourceSha256": "cc6e4170f45339b4c9131abf0babc91ad46fe64849cf9c66becd41ba5a29a299",
       "durationSeconds": 232.640227,
       "humanVerified": false,
-      "evidenceSha256": "a1aad2666a08688136efe82c3fda8b2d2217262afb5f7cea4f2b8d862ad3011c",
+      "evidenceSha256": "6107b101ccd1bef406ac2bd0d0047d6c0ff7e7db04abefc75a11ba8399ee3546",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
             18,
             19,
             20,
             21,
             22,
             23,
-            24
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 15.11,
+          "sourceText": "固执押韵的排比",
+          "audioStart": 16.4,
+          "audioEnd": 19.16,
+          "similarity": 0.7448275862068966,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 18.86,
+          "sourceText": "固执幼稚的押韵",
+          "audioStart": 19.52,
+          "audioEnd": 22.02,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 22.15,
+          "sourceText": "零零散散凑齐了阵营",
+          "audioStart": 23.34,
+          "audioEnd": 27.18,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 29.66,
+          "sourceText": "固执美丽的意义",
+          "audioStart": 30.2,
+          "audioEnd": 34.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 33.54,
+          "sourceText": "固执空洞的美丽",
+          "audioStart": 34.4,
+          "audioEnd": 38.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.08,
+          "sourceText": "飘飘然然空中遇见你",
+          "audioStart": 38.06,
+          "audioEnd": 43.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43.83,
+          "sourceText": "你是我未曾拥有无法捕捉的亲昵",
+          "audioStart": 43.54,
+          "audioEnd": 48.16,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 47.59,
+          "sourceText": "我却有你的吻你的魂你的心",
+          "audioStart": 48.46,
+          "audioEnd": 52.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 51.34,
+          "sourceText": "载着我飞呀飞呀飞 越过了意义",
+          "audioStart": 52.52,
+          "audioEnd": 59.02,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 58.59,
+          "sourceText": "你是我朝夕相伴触手可及的虚拟",
+          "audioStart": 59.02,
+          "audioEnd": 63.2,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 62.34,
+          "sourceText": "陪着我像纸笔像自己像雨滴",
+          "audioStart": 63.2,
+          "audioEnd": 66.9,
+          "similarity": 0.7377049180327869,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 66.09,
+          "sourceText": "看着我坠啊坠啊坠落到云里",
+          "audioStart": 66.9,
+          "audioEnd": 73.5,
+          "similarity": 0.8542372881355932,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 81.63,
+          "sourceText": "固执有趣的零星",
+          "audioStart": 83.10000000000001,
+          "audioEnd": 85.7,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 84.87,
+          "sourceText": "固执无聊的有趣",
+          "audioStart": 86.06,
+          "audioEnd": 89.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 88.88,
+          "sourceText": "平平淡淡管住了情绪",
+          "audioStart": 89.68,
+          "audioEnd": 96.58,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 96.14,
+          "sourceText": "固执声音的意义",
+          "audioStart": 96.58,
+          "audioEnd": 100.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 18,
           "sourceTime": 99.89,
@@ -282,6 +449,69 @@
           "audioStart": 129.6,
           "audioEnd": 133.4,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 132.49,
+          "sourceText": "看着我坠啊坠啊坠落到云里",
+          "audioStart": 133.4,
+          "audioEnd": 137.14,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 176.98,
+          "sourceText": "你是我未曾拥有无法捕捉的亲昵",
+          "audioStart": 177.6,
+          "audioEnd": 180.26,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 180.52,
+          "sourceText": "我却有你的吻你的魂你的心",
+          "audioStart": 181.38,
+          "audioEnd": 185.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 184.02,
+          "sourceText": "载着我飞呀飞呀飞 越过了意义",
+          "audioStart": 185.64,
+          "audioEnd": 189.5,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 191.28,
+          "sourceText": "你是我朝夕相伴触手可及的虚拟",
+          "audioStart": 192.14,
+          "audioEnd": 195.3,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 195.29,
+          "sourceText": "陪着我像纸笔像自己像雨滴",
+          "audioStart": 196.14,
+          "audioEnd": 199.88,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 198.79,
+          "sourceText": "看着我坠啊坠啊坠落到云里",
+          "audioStart": 199.88,
+          "audioEnd": 206.42,
+          "similarity": 0.8847457627118644,
           "kind": "observed"
         }
       ],

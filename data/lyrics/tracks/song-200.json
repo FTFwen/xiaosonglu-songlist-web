@@ -158,7 +158,7 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-200-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,430 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-200",
+      "rowKey": "惬意的事",
+      "audioSha256": "3a7acd159ec90c04975c879d9defff3c87652ebfce3852ec653c92ad06322184",
+      "sourceId": 1804555744,
+      "sourceSha256": "d5dc3e738ad0eec4323c2e5553cb116882290206b69897fa51ffdae6a8f10d40",
+      "durationSeconds": 280.729229,
+      "humanVerified": false,
+      "evidenceSha256": "169ddc8ae2403fc7844c4aed4c4086dc7b7cd0fdda062fc2aaed166bb7cc4c6e",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 44.34,
+          "sourceText": "蜜糖布丁  和你最讨厌的冷饮",
+          "audioStart": 47,
+          "audioEnd": 50.14,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 48.63,
+          "sourceText": "我一个人的茶厅  心里有一点点窃喜",
+          "audioStart": 50.76,
+          "audioEnd": 55.16,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 54.02,
+          "sourceText": "昨夜凌晨的电话  没讲完的话题",
+          "audioStart": 55.92,
+          "audioEnd": 60.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 59.23,
+          "sourceText": "随便找个纪念日  我要送礼物给你",
+          "audioStart": 61.38,
+          "audioEnd": 66.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 64.7,
+          "sourceText": "你说今天的课题  有些让人担心",
+          "audioStart": 66.76,
+          "audioEnd": 71.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 69.58,
+          "sourceText": "放空时会偶尔偷偷看我那的天气",
+          "audioStart": 71.74,
+          "audioEnd": 76.72,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 74.8,
+          "sourceText": "各自忙碌或冷清  不必在意",
+          "audioStart": 76.72,
+          "audioEnd": 80.42,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 78.25,
+          "sourceText": "每一天醒来查收跨洋的简讯",
+          "audioStart": 80.42,
+          "audioEnd": 85.36,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 85.77,
+          "sourceText": "喜欢是惬意的事情",
+          "audioStart": 87.6,
+          "audioEnd": 90.32,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 88.35,
+          "sourceText": "只要一些心电感应",
+          "audioStart": 90.32,
+          "audioEnd": 92.32,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 91.1,
+          "sourceText": "调和最新鲜的情绪",
+          "audioStart": 93.04,
+          "audioEnd": 95.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 93.66,
+          "sourceText": "做一份微甜巧克力",
+          "audioStart": 95.7,
+          "audioEnd": 98.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 96.32,
+          "sourceText": "如果在星期天投递",
+          "audioStart": 98.4,
+          "audioEnd": 100.68,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 98.95,
+          "sourceText": "航行一万三千海里",
+          "audioStart": 101.04,
+          "audioEnd": 103.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 101.73,
+          "sourceText": "在你最孤单思念的夜晚",
+          "audioStart": 103.7,
+          "audioEnd": 107.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 104.92,
+          "sourceText": "敲开门  送给你",
+          "audioStart": 107.14,
+          "audioEnd": 111.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 129.78,
+          "sourceText": "偷些时间  我们看别人的旅行",
+          "audioStart": 131.34,
+          "audioEnd": 135.9,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 133.89,
+          "sourceText": "虽然没有时间去  心里还是愈发憧憬",
+          "audioStart": 135.9,
+          "audioEnd": 141.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 139.41,
+          "sourceText": "粉色山道蓝色城堡  哪一个才行",
+          "audioStart": 141.3,
+          "audioEnd": 145.82,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 144.51,
+          "sourceText": "想听听你的建议  有些时差没关系",
+          "audioStart": 146.48,
+          "audioEnd": 152.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 150.12,
+          "sourceText": "朋友提出的问题  有些让人担心",
+          "audioStart": 152.02,
+          "audioEnd": 157.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 154.99,
+          "sourceText": "但他们不知道   思念可以无忧无虑",
+          "audioStart": 157.06,
+          "audioEnd": 160.34,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 159.97,
+          "sourceText": "突然尝试新配比  食谱翻新",
+          "audioStart": 162.0228078250863,
+          "audioEnd": 162.0728078250863,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 163.68,
+          "sourceText": "新鲜的滋味  尝过再回我简讯",
+          "audioStart": 165.72,
+          "audioEnd": 168.8,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 170.97,
+          "sourceText": "喜欢是惬意的事情",
+          "audioStart": 173.04,
+          "audioEnd": 175.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 173.74,
+          "sourceText": "只要一些心电感应",
+          "audioStart": 176.06,
+          "audioEnd": 178.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 176.37,
+          "sourceText": "调和最新鲜的情绪",
+          "audioStart": 178.36,
+          "audioEnd": 180.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 179,
+          "sourceText": "做一份微甜巧克力",
+          "audioStart": 181.28,
+          "audioEnd": 183.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 181.84,
+          "sourceText": "如果在星期天投递",
+          "audioStart": 183.7,
+          "audioEnd": 185.56,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 184.36,
+          "sourceText": "航行一万三千海里",
+          "audioStart": 186.68,
+          "audioEnd": 188.72,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 186.97,
+          "sourceText": "在你最孤单思念的夜晚",
+          "audioStart": 188.96,
+          "audioEnd": 192.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 190.22,
+          "sourceText": "敲开门  送给你",
+          "audioStart": 192.74,
+          "audioEnd": 196.62,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 229.57,
+          "sourceText": "从世界另一端投递",
+          "audioStart": 231.52,
+          "audioEnd": 234.4,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 232.29,
+          "sourceText": "调和最新鲜的情绪",
+          "audioStart": 234.4,
+          "audioEnd": 237.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 234.98,
+          "sourceText": "拆开后回封手写信",
+          "audioStart": 237.12,
+          "audioEnd": 239.7,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 237.7,
+          "sourceText": "结尾别忘记要署名",
+          "audioStart": 239.7,
+          "audioEnd": 242.4,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 240.38,
+          "sourceText": "喜欢是惬意的事情",
+          "audioStart": 242.4,
+          "audioEnd": 244.94,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 243.1,
+          "sourceText": "只要一些心电感应",
+          "audioStart": 244.94,
+          "audioEnd": 247.76,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 245.69,
+          "sourceText": "醒来时别忘记回信",
+          "audioStart": 247.76,
+          "audioEnd": 249.72,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 248.27,
+          "sourceText": "因为我们总在一起",
+          "audioStart": 250.74,
+          "audioEnd": 254.74,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

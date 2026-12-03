@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-146",
       "rowKey": "（区）最终祈愿",
       "audioSha256": "01e0781d666655f33216d8d57d5f029b73ff57063367f59b5bcdc9aeabb5be55",
@@ -200,12 +200,16 @@
       "sourceSha256": "7091dda4fc12084ba0614b0bf982adc6aea51d4750ea6e267ff1462e811f5c42",
       "durationSeconds": 258.949229,
       "humanVerified": false,
-      "evidenceSha256": "6243cc92d1cf22d26cc6b497e091b6593b3bae243afaf0aa53f14a48b51684c9",
+      "evidenceSha256": "318e3746a2a7782c49d6e26b5550c8940113aa1e1fa8d228ec751098cd67ccb9",
       "sections": [
         {
           "sourceIndices": [
             11,
             12,
+            13,
+            14,
+            15,
+            16,
             17,
             18,
             19,
@@ -213,9 +217,26 @@
             21,
             22,
             23,
+            24,
+            25,
+            26,
             27,
+            28,
+            29,
+            30,
             32,
-            33
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
           ]
         }
       ],
@@ -236,6 +257,42 @@
           "audioStart": 42.22,
           "audioEnd": 44.94,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43.958,
+          "sourceText": "一切都发生的太快",
+          "audioStart": 45.27398200599799,
+          "audioEnd": 45.32398200599799,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 46.71,
+          "sourceText": "眼睁开 世界已崩坏",
+          "audioStart": 47.85999999999999,
+          "audioEnd": 50.72,
+          "similarity": 0.7384615384615385,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 49.705,
+          "sourceText": "毁灭已扑面而来",
+          "audioStart": 50.9494842263395,
+          "audioEnd": 50.9994842263395,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 52.701,
+          "sourceText": "无法躲开",
+          "audioStart": 54.04,
+          "audioEnd": 56.08,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -269,10 +326,10 @@
           "sourceIndex": 20,
           "sourceTime": 71.706,
           "sourceText": "拜托了",
-          "audioStart": 73.18832629473218,
-          "audioEnd": 73.23832629473218,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 73.26,
+          "audioEnd": 74.68,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 21,
@@ -287,10 +344,10 @@
           "sourceIndex": 22,
           "sourceTime": 80.959,
           "sourceText": "拜托了",
-          "audioStart": 82.40224938875306,
-          "audioEnd": 82.45224938875306,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 82.12,
+          "audioEnd": 83.64,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 23,
@@ -302,12 +359,66 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 89.457,
+          "sourceText": "拜托了",
+          "audioStart": 91.08,
+          "audioEnd": 92.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 90.955,
+          "sourceText": "请将我的心 葬孤独深渊外",
+          "audioStart": 92.48,
+          "audioEnd": 100,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 98.7,
+          "sourceText": "拜托了",
+          "audioStart": 100,
+          "audioEnd": 101.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 99.698,
           "sourceText": "就这一次 能否请你别袖手旁观",
           "audioStart": 101.22,
           "audioEnd": 107.5,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 122.453,
+          "sourceText": "宿命了断 恩怨纠缠",
+          "audioStart": 125.04,
+          "audioEnd": 126.64,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 125.205,
+          "sourceText": "全都已与我无关 消散",
+          "audioStart": 126.86,
+          "audioEnd": 132.56,
+          "similarity": 0.7043478260869565,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 131.209,
+          "sourceText": "迷雾中 终于传来 你对我的不断呼唤",
+          "audioStart": 132.56,
+          "audioEnd": 138.6,
+          "similarity": 0.7111111111111111,
           "kind": "observed"
         },
         {
@@ -326,6 +437,105 @@
           "audioStart": 151.92,
           "audioEnd": 159.19333333333333,
           "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 170.618,
+          "sourceText": "恍然间我已经安然地来到你身旁",
+          "audioStart": 172.22,
+          "audioEnd": 176.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 175.365,
+          "sourceText": "如暗夜灯塔 指引流星归家",
+          "audioStart": 177.02,
+          "audioEnd": 181.28,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 180.115,
+          "sourceText": "孤单的小船 在漫长漂泊后终于靠岸",
+          "audioStart": 181.28,
+          "audioEnd": 187.8,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 189.866,
+          "sourceText": "拜托了",
+          "audioStart": 190.20036557635123,
+          "audioEnd": 190.25036557635124,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 191.549,
+          "sourceText": "请让我 将未完的事了结",
+          "audioStart": 191.73999999999998,
+          "audioEnd": 199.12,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 198.549,
+          "sourceText": "拜托了",
+          "audioStart": 199.9,
+          "audioEnd": 201.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 200.302,
+          "sourceText": "请让我 持利剑 把孽缘全部斩断",
+          "audioStart": 201.4,
+          "audioEnd": 208.72,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 207.301,
+          "sourceText": "拜托了",
+          "audioStart": 208.72,
+          "audioEnd": 210.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 208.8,
+          "sourceText": "请让我 把悲惨宿命亲手掩埋",
+          "audioStart": 210.3,
+          "audioEnd": 214.66,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 216.299,
+          "sourceText": "拜托了",
+          "audioStart": 218.63698730412904,
+          "audioEnd": 218.68698730412905,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 217.543,
+          "sourceText": "与我同在 将这故事画上终结",
+          "audioStart": 220.02,
+          "audioEnd": 226.58,
+          "similarity": 0.8,
           "kind": "observed"
         }
       ],

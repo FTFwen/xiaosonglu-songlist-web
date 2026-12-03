@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-396",
       "rowKey": "我的一个道姑朋友",
       "audioSha256": "42f8ea9df47c7261ca90578064091fd69c0a959f4325dddd9c9af5ab1889cb23",
@@ -192,10 +192,35 @@
       "sourceSha256": "a026729ca84c01b452fe3dbeef0635518b6fa8e5188414c8e1421a5c87c6e6d7",
       "durationSeconds": 284.095333,
       "humanVerified": false,
-      "evidenceSha256": "25b2917b2fff810612f6e1455b217bece2e8a9f3ca636250337d4f3f97e99f25",
+      "evidenceSha256": "b84fa6d4a2a641f9ff7eece393aa690115e61ed7737918118fc281ef918bcccb",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
             32,
             33,
             34,
@@ -203,15 +228,255 @@
             36,
             37,
             38,
+            39,
+            40,
+            41,
+            42,
+            43,
             44,
             45,
             46,
             47,
-            48
+            48,
+            49,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 31.05,
+          "sourceText": "策马同游 烟雨如梦",
+          "audioStart": 31.56,
+          "audioEnd": 38.86,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 38.51,
+          "sourceText": "檐下躲雨",
+          "audioStart": 38.889978213507625,
+          "audioEnd": 38.93997821350762,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.23,
+          "sourceText": "望进一双深邃眼瞳",
+          "audioStart": 40.58,
+          "audioEnd": 45.8,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 45.4,
+          "sourceText": "宛如华山夹着细雪的微风",
+          "audioStart": 46.12,
+          "audioEnd": 51.82,
+          "similarity": 0.81,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 51.68,
+          "sourceText": "雨丝微凉",
+          "audioStart": 52.04844783715013,
+          "audioEnd": 52.098447837150125,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 53.26,
+          "sourceText": "风吹过暗香朦胧",
+          "audioStart": 53.54,
+          "audioEnd": 56.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 56.25,
+          "sourceText": "一时心头悸动 似你温柔剑锋",
+          "audioStart": 56.56,
+          "audioEnd": 59.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 59.36,
+          "sourceText": "过处翩若惊鸿",
+          "audioStart": 59.870000000000005,
+          "audioEnd": 64.74,
+          "similarity": 0.8500000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 64.658,
+          "sourceText": "是否情字写来都空洞",
+          "audioStart": 65.28,
+          "audioEnd": 68.5,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 68.11,
+          "sourceText": "一笔一画斟酌着奉送",
+          "audioStart": 68.5,
+          "audioEnd": 70,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 71.268,
+          "sourceText": "甘愿卑微换个笑容",
+          "audioStart": 71.62,
+          "audioEnd": 73.98,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 77.369,
+          "sourceText": "而你撑伞拥我入怀中",
+          "audioStart": 77.66,
+          "audioEnd": 80.8,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 80.408,
+          "sourceText": "一字一句誓言多慎重",
+          "audioStart": 80.8,
+          "audioEnd": 83.92,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 83.539,
+          "sourceText": "你眼中有柔情千种",
+          "audioStart": 83.92,
+          "audioEnd": 85.4,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 85.899,
+          "sourceText": "如脉脉春风 冰雪也消融",
+          "audioStart": 86.16,
+          "audioEnd": 90.18,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 103.11,
+          "sourceText": "后来谁家喜宴重逢",
+          "audioStart": 103.08,
+          "audioEnd": 108.12,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 107.649,
+          "sourceText": "佳人在侧 烛影摇红",
+          "audioStart": 108.74,
+          "audioEnd": 114.36,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 115.28,
+          "sourceText": "灯火缱绻",
+          "audioStart": 116.16572928946522,
+          "audioEnd": 116.21572928946522,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 116.98,
+          "sourceText": "映照一双如画颜容",
+          "audioStart": 117.82,
+          "audioEnd": 122.5,
+          "similarity": 0.8808510638297872,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 122.25,
+          "sourceText": "宛如豆蔻枝头温柔的旧梦",
+          "audioStart": 123.04,
+          "audioEnd": 128.84,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 128.519,
+          "sourceText": "对面不识",
+          "audioStart": 128.84,
+          "audioEnd": 130.07999999999998,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 130.038,
+          "sourceText": "恍然间思绪翻涌",
+          "audioStart": 130.76,
+          "audioEnd": 133.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 133.098,
+          "sourceText": "望你白衣如旧 神色几分冰冻",
+          "audioStart": 133.56,
+          "audioEnd": 136.66,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 136.378,
+          "sourceText": "谁知我心惶恐",
+          "audioStart": 137.12,
+          "audioEnd": 139.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 138.979,
+          "sourceText": "也许我应该趁醉装疯",
+          "audioStart": 139.22,
+          "audioEnd": 142.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 32,
           "sourceTime": 141.839,
@@ -225,17 +490,17 @@
           "sourceIndex": 33,
           "sourceTime": 144.979,
           "sourceText": "再将旧事轻歌慢诵",
-          "audioStart": 145.38616379310346,
-          "audioEnd": 145.43616379310347,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 145.46,
+          "audioEnd": 147.76,
+          "similarity": 0.8042553191489362,
+          "kind": "observed"
         },
         {
           "sourceIndex": 34,
           "sourceTime": 147.339,
           "sourceText": "任旁人惊动",
-          "audioStart": 147.7207327586207,
-          "audioEnd": 147.7707327586207,
+          "audioStart": 147.76618892508142,
+          "audioEnd": 147.81618892508143,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -252,10 +517,10 @@
           "sourceIndex": 36,
           "sourceTime": 154.199,
           "sourceText": "侧耳听那些情深意重",
-          "audioStart": 154.63577741407528,
-          "audioEnd": 154.6857774140753,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 155.06,
+          "audioEnd": 157.76,
+          "similarity": 0.8217391304347827,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,
@@ -273,6 +538,51 @@
           "audioStart": 159.96,
           "audioEnd": 167.12,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 166.788,
+          "sourceText": "山门外 雪拂过白衣 又在指尖消融",
+          "audioStart": 167.12,
+          "audioEnd": 171.34,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 172.889,
+          "sourceText": "负长剑 试问江湖阔大 该何去何从",
+          "audioStart": 174.1,
+          "audioEnd": 179.08,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 178.748,
+          "sourceText": "今生至此 像个笑话一样 自己都嘲讽",
+          "audioStart": 179.08,
+          "audioEnd": 185.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 184.888,
+          "sourceText": "一厢情愿 有始无终",
+          "audioStart": 185.18,
+          "audioEnd": 189.6,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 194.229,
+          "sourceText": "若你早与他人两心同",
+          "audioStart": 194.57999999999998,
+          "audioEnd": 197.2,
+          "similarity": 0.5882352941176471,
           "kind": "observed"
         },
         {
@@ -318,6 +628,96 @@
           "audioStart": 210.12,
           "audioEnd": 213.16,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 212.688,
+          "sourceText": "怎惧你以薄情为刃 添一道裂缝",
+          "audioStart": 213.16,
+          "audioEnd": 217.52,
+          "similarity": 0.7411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 218.788,
+          "sourceText": "不如将过往埋在风中",
+          "audioStart": 219.68,
+          "audioEnd": 222.22,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 221.878,
+          "sourceText": "以长剑为碑 以霜雪为冢",
+          "audioStart": 222.22,
+          "audioEnd": 225.5,
+          "similarity": 0.8852459016393442,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 224.878,
+          "sourceText": "此生若是错在相逢",
+          "audioStart": 225.5,
+          "audioEnd": 227.02,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 227.278,
+          "sourceText": "求一个善终",
+          "audioStart": 227.64575943244114,
+          "audioEnd": 227.69575943244115,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 231.08,
+          "sourceText": "孤身打马南屏旧桥间过",
+          "audioStart": 231.04500000000002,
+          "audioEnd": 234.68,
+          "similarity": 0.640677966101695,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 234.139,
+          "sourceText": "恰逢山雨来时雾蒙蒙",
+          "audioStart": 234.68,
+          "audioEnd": 237.7,
+          "similarity": 0.7125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 237.229,
+          "sourceText": "想起那年伞下轻拥",
+          "audioStart": 237.7,
+          "audioEnd": 238.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 239.479,
+          "sourceText": "就像躺在桥索之上 做了一场梦",
+          "audioStart": 240.82,
+          "audioEnd": 245,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 244.838,
+          "sourceText": "梦醒后跌落 粉身碎骨",
+          "audioStart": 245.2,
+          "audioEnd": 248.92,
+          "similarity": 0.8888888888888888,
           "kind": "observed"
         }
       ],

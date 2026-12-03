@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-342",
       "rowKey": "オノマトペ",
       "audioSha256": "e5538db14b24ef7ad4a13ff941f33e53f49d308418de0b9fca9b90c15f6bdc9c",
@@ -195,17 +195,22 @@
       "sourceSha256": "c54ad1ed389897935d3a9f8b464d9486aade7c74f677f4b340217cff42b13a0e",
       "durationSeconds": 85.056,
       "humanVerified": false,
-      "evidenceSha256": "71b7418953974506f8f4c8c918cf76c662b86fbb772597765e4a502a7cc0b3e0",
+      "evidenceSha256": "da554e567903766c0966376d014593e270c9949aed71c297f0a6a31096810576",
       "sections": [
         {
           "sourceIndices": [
             8,
+            9,
             10,
+            11,
             12,
             13,
+            14,
+            15,
             16,
             17,
-            18
+            18,
+            20
           ]
         }
       ],
@@ -220,6 +225,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 9,
+          "sourceTime": 33.264,
+          "sourceText": "もう懲り懲りだ乙女の涙",
+          "audioStart": 34.453530397683984,
+          "audioEnd": 34.50353039768398,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 10,
           "sourceTime": 36.468,
           "sourceText": "もういいやって言わせるな",
@@ -227,6 +241,15 @@
           "audioEnd": 40.36,
           "similarity": 0.7272727272727273,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 39.709,
+          "sourceText": "往々にして表層的な",
+          "audioStart": 40.84054961832061,
+          "audioEnd": 40.890549618320605,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 12,
@@ -241,9 +264,27 @@
           "sourceIndex": 13,
           "sourceTime": 46.36,
           "sourceText": "愛して愛してオノマトペ",
-          "audioStart": 50.18,
+          "audioStart": 46.64,
+          "audioEnd": 48.68,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 49.593,
+          "sourceText": "返して返してオノマトペ",
+          "audioStart": 50.7,
           "audioEnd": 52.42,
-          "similarity": 0.7,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 52.862,
+          "sourceText": "あんなにたくさんあげたのに",
+          "audioStart": 53.54,
+          "audioEnd": 56.68,
+          "similarity": 0.56,
           "kind": "observed"
         },
         {
@@ -271,6 +312,15 @@
           "audioStart": 62.38,
           "audioEnd": 65.68,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 68.308,
+          "sourceText": "いじらしいわ　ぽろぽろ笑っていた",
+          "audioStart": 68.43,
+          "audioEnd": 72.96,
+          "similarity": 0.6451612903225806,
           "kind": "observed"
         }
       ],

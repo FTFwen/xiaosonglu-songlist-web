@@ -180,7 +180,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-408",
       "rowKey": "½如梦",
       "audioSha256": "4bfe77ada1792e511e427e58d993a6c3870841bb247728830fc42a213105de11",
@@ -188,12 +188,19 @@
       "sourceSha256": "941e71b41fe482deb267008fea409bee27c43f4f6f609e0a7c01c897bcfdb167",
       "durationSeconds": 320.874333,
       "humanVerified": false,
-      "evidenceSha256": "ae03b83d96c26c8bb03ba5273cefa81ab00e35af9237f85b682eccf2693acd31",
+      "evidenceSha256": "070e393d0f27660d0d2df4c413be7197ad740800c2a60da2dc0a94a00b6feb0d",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
             8,
             9,
+            10,
             11,
             12,
             13,
@@ -213,6 +220,7 @@
             27,
             28,
             29,
+            30,
             33,
             34,
             35,
@@ -226,7 +234,6 @@
             43,
             44,
             45,
-            46,
             47,
             48,
             49,
@@ -237,6 +244,60 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 22.58,
+          "sourceText": "窗外的天气 有一些任性",
+          "audioStart": 109.62,
+          "audioEnd": 112.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 25.8,
+          "sourceText": "跟随那星间的云迹",
+          "audioStart": 112.9,
+          "audioEnd": 114.84,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 29.73,
+          "sourceText": "假装不在意 窗台的手机",
+          "audioStart": 116.74,
+          "audioEnd": 119.78,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 33.2,
+          "sourceText": "等待着谁发送信息",
+          "audioStart": 120.02,
+          "audioEnd": 123.62,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 36.97,
+          "sourceText": "有一丝丝焦急",
+          "audioStart": 123.62,
+          "audioEnd": 125.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 39.61,
+          "sourceText": "猜不透我每句话的含义",
+          "audioStart": 126.74,
+          "audioEnd": 130.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 8,
           "sourceTime": 43.6,
@@ -253,6 +314,15 @@
           "audioStart": 132.38,
           "audioEnd": 135.12,
           "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.31,
+          "sourceText": "回过神我已逃开",
+          "audioStart": 135.32,
+          "audioEnd": 137.28,
+          "similarity": 0.8052631578947369,
           "kind": "observed"
         },
         {
@@ -427,6 +497,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 30,
+          "sourceTime": 121.8,
+          "sourceText": "罪魁祸首就在这里",
+          "audioStart": 210.02,
+          "audioEnd": 212.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 33,
           "sourceTime": 143.19,
           "sourceText": "要把一切都告诉你",
@@ -538,19 +617,10 @@
           "sourceIndex": 45,
           "sourceTime": 171.6,
           "sourceText": "看着你得意的蠢脸",
-          "audioStart": 258.53133603238865,
-          "audioEnd": 258.58133603238866,
-          "similarity": null,
-          "kind": "interpolated"
-        },
-        {
-          "sourceIndex": 46,
-          "sourceTime": 175.1,
-          "sourceText": "½如梦中",
-          "audioStart": 262.0549527665317,
-          "audioEnd": 262.1049527665317,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 258.5,
+          "audioEnd": 260.64,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 47,

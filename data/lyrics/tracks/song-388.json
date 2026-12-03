@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-388",
       "rowKey": "没那么简单",
       "audioSha256": "0f127b37b9b1021957fe9066b0b96c15f6bad7fc9f4e475d045a913db7e4811a",
@@ -193,10 +193,21 @@
       "sourceSha256": "4a1a682b18cd1c5de744a736fbbd20a17e01a9af6905a912aeaf81966688146c",
       "durationSeconds": 293.674667,
       "humanVerified": false,
-      "evidenceSha256": "0e74b9ad002ad6c44d3246f84fae2fb9171da49e70727d7b2835dedebfd52694",
+      "evidenceSha256": "bdfb0500888042706451427a08bb76e28f1ee5f6082c1b12fc4ad24c7ae688e2",
       "sections": [
         {
           "sourceIndices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
             21,
             22,
             23,
@@ -207,11 +218,19 @@
             28,
             29,
             30,
+            31,
             32,
             33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
             40,
             41,
             42,
+            43,
             44,
             45,
             46,
@@ -219,6 +238,7 @@
             48,
             49,
             50,
+            51,
             52,
             53,
             54,
@@ -235,6 +255,105 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 51.639,
+          "sourceText": "就能去爱 别的全不看",
+          "audioStart": 48.02,
+          "audioEnd": 53.02,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 56.679,
+          "sourceText": "变得实际 也许好也许坏各一半",
+          "audioStart": 53.58,
+          "audioEnd": 57.02,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 63.609,
+          "sourceText": "不爱孤单 一久也习惯",
+          "audioStart": 61.94,
+          "audioEnd": 67.02000000000001,
+          "similarity": 0.7105263157894737,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 70.95,
+          "sourceText": "不用担心谁 也不用被谁管",
+          "audioStart": 67.8,
+          "audioEnd": 71.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 78.2,
+          "sourceText": "感觉快乐就忙东忙西",
+          "audioStart": 73.02,
+          "audioEnd": 76.28,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 81.03,
+          "sourceText": "感觉累了就放空自己",
+          "audioStart": 77.6,
+          "audioEnd": 81.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 84.529,
+          "sourceText": "别人说的话 随便听一听",
+          "audioStart": 81.54,
+          "audioEnd": 85.14,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 88.099,
+          "sourceText": "自己作决定",
+          "audioStart": 85.14,
+          "audioEnd": 88.11999999999999,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 91.579,
+          "sourceText": "不想拥有太多情绪",
+          "audioStart": 88.62,
+          "audioEnd": 92.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 94.909,
+          "sourceText": "一杯红酒配电影",
+          "audioStart": 92.2,
+          "audioEnd": 95.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 98.52,
+          "sourceText": "在周末晚上 关上了手机",
+          "audioStart": 95.7,
+          "audioEnd": 99.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 21,
           "sourceTime": 102.599,
@@ -326,6 +445,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 31,
+          "sourceTime": 144.61,
+          "sourceText": "没那么简单",
+          "audioStart": 141.84,
+          "audioEnd": 143.4,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 147.1,
           "sourceText": "就能去爱 别的全不看",
@@ -341,6 +469,60 @@
           "audioStart": 149.62,
           "audioEnd": 156.18,
           "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 159.27,
+          "sourceText": "不爱孤单 一久也习惯",
+          "audioStart": 156.18,
+          "audioEnd": 163.18,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 166.41,
+          "sourceText": "不用担心谁 也不用被谁管",
+          "audioStart": 163.78,
+          "audioEnd": 166.62,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 173.51,
+          "sourceText": "感觉快乐就忙东忙西",
+          "audioStart": 170.36,
+          "audioEnd": 174.08,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 177.69,
+          "sourceText": "感觉累了就放空自己",
+          "audioStart": 174.08,
+          "audioEnd": 177.58,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 181.52,
+          "sourceText": "别人说的话 随便听一听",
+          "audioStart": 177.58,
+          "audioEnd": 181.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 184.97,
+          "sourceText": "自己作决定",
+          "audioStart": 181.38,
+          "audioEnd": 184.62,
+          "similarity": 0.8,
           "kind": "observed"
         },
         {
@@ -368,6 +550,15 @@
           "audioStart": 191.98,
           "audioEnd": 195.66,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 199.18,
+          "sourceText": "舒服窝在沙发里",
+          "audioStart": 196.69,
+          "audioEnd": 198.88,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -431,6 +622,15 @@
           "audioStart": 220.24,
           "audioEnd": 224.12,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 227.7,
+          "sourceText": "曾经最掏心",
+          "audioStart": 224.12,
+          "audioEnd": 225.1,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {

@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-316",
       "rowKey": "心拍数♯0822",
       "audioSha256": "16d85e39d3793f721e9888a1290e4fa7377bfe85c5578d5adf220f2c576e3287",
@@ -196,22 +196,27 @@
       "sourceSha256": "8caa69fd81f78680544fb9f2495ca1492679a6313c2c035bc459efaf08d8178b",
       "durationSeconds": 316.949333,
       "humanVerified": false,
-      "evidenceSha256": "1db5febc554961d2595c96c5d7e0107d43cb55d85552c4c5a8e4bb6360f9c659",
+      "evidenceSha256": "eb4009a6caad0dd4598fabf92b47190149492a855453e3bce05aa6819b4022d6",
       "sections": [
         {
           "sourceIndices": [
             2,
             3,
+            4,
             5,
             6,
             7,
             8,
             9,
             10,
+            11,
             12,
             13,
             14,
+            15,
             16,
+            17,
+            18,
             19,
             20,
             21,
@@ -220,11 +225,13 @@
             24,
             25,
             26,
+            28,
             29,
             30,
             31,
             32,
-            33
+            33,
+            34
           ]
         }
       ],
@@ -245,6 +252,15 @@
           "audioStart": 31.06,
           "audioEnd": 32.5,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 35.359,
+          "sourceText": "満喫し終わっていると思うんだ",
+          "audioStart": 37.14,
+          "audioEnd": 39.5,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -302,6 +318,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 11,
+          "sourceTime": 88.499,
+          "sourceText": "高鳴る鼓動が伝えてく",
+          "audioStart": 88.46,
+          "audioEnd": 92.5,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 12,
           "sourceTime": 92.509,
           "sourceText": "重なる音と流れる想いを",
@@ -329,12 +354,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 15,
+          "sourceTime": 120.579,
+          "sourceText": "僕の心臓はね、1分間にね",
+          "audioStart": 120.36,
+          "audioEnd": 124.7,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 16,
           "sourceTime": 128.68,
           "sourceText": "70回のね、「生きている」を叫んでるんだ",
           "audioStart": 130.44,
           "audioEnd": 137.14,
           "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 137.7,
+          "sourceText": "でも君と居ると、少し駆け足で",
+          "audioStart": 138.9,
+          "audioEnd": 144.46,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 144.9,
+          "sourceText": "110回のね、「愛している」を叫ぶんだ",
+          "audioStart": 146.74,
+          "audioEnd": 153.66,
+          "similarity": 0.6428571428571429,
           "kind": "observed"
         },
         {
@@ -410,6 +462,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 28,
+          "sourceTime": 238.7,
+          "sourceText": "あと何度「好き」と言えるのだろう？",
+          "audioStart": 240.22,
+          "audioEnd": 242.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 29,
           "sourceTime": 242.86,
           "sourceText": "ここに居られることに感謝しよう",
@@ -431,10 +492,10 @@
           "sourceIndex": 31,
           "sourceTime": 253.6,
           "sourceText": "高鳴る鼓動が伝えてく",
-          "audioStart": 253.70276533592988,
-          "audioEnd": 253.7527653359299,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 253.14000000000001,
+          "audioEnd": 257.26,
+          "similarity": 0.6,
+          "kind": "observed"
         },
         {
           "sourceIndex": 32,
@@ -452,6 +513,15 @@
           "audioStart": 261.5,
           "audioEnd": 265.14,
           "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 265.6,
+          "sourceText": "心拍が止まってしまうまで",
+          "audioStart": 266.22,
+          "audioEnd": 269.56,
+          "similarity": 0.6363636363636364,
           "kind": "observed"
         }
       ],

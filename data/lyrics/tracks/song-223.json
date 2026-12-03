@@ -163,7 +163,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-223",
       "rowKey": "からくりピエロ",
       "audioSha256": "809f8dd3d237ad521557dc00f9fbe92cb0a3c7d411d07ca3d548c4093440ce43",
@@ -171,16 +171,20 @@
       "sourceSha256": "4666c20e939dd461da45e31d6b9d541f1893584eb23d3997b15a417e376e24e9",
       "durationSeconds": 256.32,
       "humanVerified": false,
-      "evidenceSha256": "f53f7ed85a21288b838fccc32b1fb39a705247406917e291e63e840b5c9a3b4e",
+      "evidenceSha256": "e07a5fca6ad9541c959806b7cfa2deeb5507c43deb4760fab93c4ed3edd00837",
       "sections": [
         {
           "sourceIndices": [
             2,
+            3,
             4,
+            5,
             6,
             7,
             8,
             9,
+            10,
+            11,
             12,
             13,
             14,
@@ -190,6 +194,7 @@
             18,
             19,
             20,
+            21,
             22,
             25,
             26,
@@ -215,12 +220,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 3,
+          "sourceTime": 34.32,
+          "sourceText": "此処に独り それが答えでしょ",
+          "audioStart": 34.68,
+          "audioEnd": 38.505,
+          "similarity": 0.56,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 4,
           "sourceTime": 39.01,
           "sourceText": "街ゆく人 流れる雲",
           "audioStart": 39.94,
           "audioEnd": 43.36,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 43.69,
+          "sourceText": "僕のことを嘲笑ってた",
+          "audioStart": 43.36,
+          "audioEnd": 47.52,
+          "similarity": 0.6,
           "kind": "observed"
         },
         {
@@ -257,6 +280,24 @@
           "audioStart": 61.78,
           "audioEnd": 66.36500000000001,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 66.47,
+          "sourceText": "回って 回って 回り疲れて",
+          "audioStart": 67.0318668012109,
+          "audioEnd": 67.0818668012109,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 71.47,
+          "sourceText": "息が 息が切れたの",
+          "audioStart": 72.38,
+          "audioEnd": 74.4,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -338,6 +379,15 @@
           "audioStart": 132.6,
           "audioEnd": 135.28,
           "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 136.91,
+          "sourceText": "その笑顔で その仕草で",
+          "audioStart": 136.84,
+          "audioEnd": 138.28,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {

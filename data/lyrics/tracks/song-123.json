@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-123",
       "rowKey": "别找我麻烦",
       "audioSha256": "6a58c17598671b84b547e9b58584c3e02875b4489cd3355627ad4e8397a76bc0",
@@ -197,20 +197,135 @@
       "sourceSha256": "20cd0c52a0b07671ec7c94aa5ad7729a2ab5cee5dff2b9857bf9d2811bddfb2f",
       "durationSeconds": 250.301333,
       "humanVerified": false,
-      "evidenceSha256": "b93575c2b4bb3966d2833acfc71b19b115503959707526fa514124c23717cb3b",
+      "evidenceSha256": "60f66efc11fb644990c11dd292e9a9d62cdaa884bdb7324340046dedfbf95e71",
       "sections": [
         {
           "sourceIndices": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            34,
+            35,
             36,
             37,
             38,
             39,
             40,
-            41
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 21,
+          "sourceTime": 89.86,
+          "sourceText": "妙不可言的下场",
+          "audioStart": 91.28,
+          "audioEnd": 96.38,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 96.3,
+          "sourceText": "乌云乌云 快走开",
+          "audioStart": 96.38,
+          "audioEnd": 99.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 98.51,
+          "sourceText": "你可知道我不常带把伞 带把伞啊",
+          "audioStart": 99.48,
+          "audioEnd": 106.34,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 106.36,
+          "sourceText": "乌云乌云快走开",
+          "audioStart": 107,
+          "audioEnd": 110.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 109.16,
+          "sourceText": "感觉你在挑战我的乐观 的乐观",
+          "audioStart": 110.84,
+          "audioEnd": 116.88,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 117.13,
+          "sourceText": "你还想怎么样",
+          "audioStart": 116.88,
+          "audioEnd": 119.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 119.83,
+          "sourceText": "搞得我快抓狂",
+          "audioStart": 120.44,
+          "audioEnd": 122.04,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 122.58,
+          "sourceText": "求你帮个忙",
+          "audioStart": 123.46,
+          "audioEnd": 126.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 125.18,
+          "sourceText": "乌云乌云别找我麻烦",
+          "audioStart": 126.2,
+          "audioEnd": 129.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 170.48,
+          "sourceText": "你还想怎么样",
+          "audioStart": 169.4,
+          "audioEnd": 173.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 173.13,
+          "sourceText": "搞得我快抓狂",
+          "audioStart": 174.62,
+          "audioEnd": 176.02,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 36,
           "sourceTime": 175.83,
@@ -262,6 +377,51 @@
           "sourceText": "感觉你在挑战我的乐观 的乐观",
           "audioStart": 198.18,
           "audioEnd": 204.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 205.08,
+          "sourceText": "你还想怎么样",
+          "audioStart": 206.44,
+          "audioEnd": 208.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 207.83,
+          "sourceText": "搞得我快抓狂",
+          "audioStart": 209.22,
+          "audioEnd": 210.705,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 210.44,
+          "sourceText": "求你帮个忙",
+          "audioStart": 211.46,
+          "audioEnd": 214.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 213.18,
+          "sourceText": "乌云乌云别找我麻烦 no no no no no no no",
+          "audioStart": 214.14,
+          "audioEnd": 224.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 225.17,
+          "sourceText": "别找我麻烦 no no no no no no no no",
+          "audioStart": 226.2,
+          "audioEnd": 237.12,
           "similarity": 1,
           "kind": "observed"
         }

@@ -111,7 +111,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-129",
       "rowKey": "十万个春天",
       "audioSha256": "fc413ae32b933c887f068360f01be4a4c4fe7e9f8d0fd6cee4b0a736034b878c",
@@ -119,10 +119,28 @@
       "sourceSha256": "8afb00320c1999bd94967bc7e199bdbda4643667b982e1dfc3e042456b6320df",
       "durationSeconds": 274.560333,
       "humanVerified": false,
-      "evidenceSha256": "f38193e6315b6b427837a101f53f0a6c4cb4f9da441ee69f7fbc207ea73106ea",
+      "evidenceSha256": "a1a311e0f00a9f24ae829c25e4c000e46e7d083b58bfabd58ad010260e9bd670",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
             17,
             18,
             19,
@@ -133,15 +151,28 @@
             24,
             25,
             26,
-            27
-          ]
-        },
-        {
-          "sourceIndices": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            39,
+            41,
+            42,
+            43,
+            44,
+            45,
             46,
             47,
             48,
             49,
+            50,
             51,
             52,
             53,
@@ -150,6 +181,132 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 1.83,
+          "sourceText": "春天呐春天啊太美妙",
+          "audioStart": 63.76,
+          "audioEnd": 66.02,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 3.96,
+          "sourceText": "只顾着花开早",
+          "audioStart": 66.02,
+          "audioEnd": 67.61333333333333,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 5.67,
+          "sourceText": "听阳光雨露静悄悄在发酵",
+          "audioStart": 67.72,
+          "audioEnd": 70.76,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 8.67,
+          "sourceText": "十万个春天在我眼睛",
+          "audioStart": 70.76,
+          "audioEnd": 72.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 10.83,
+          "sourceText": "左右转圈舞蹈",
+          "audioStart": 72.94,
+          "audioEnd": 74.56,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 12.54,
+          "sourceText": "看世界有你多美好",
+          "audioStart": 74.56,
+          "audioEnd": 77.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 23.4,
+          "sourceText": "午后阳光肆意照耀",
+          "audioStart": 119.62,
+          "audioEnd": 122.62,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 26.79,
+          "sourceText": "催眠窗台的猫",
+          "audioStart": 122.92,
+          "audioEnd": 124.9,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 30.24,
+          "sourceText": "春日无声只有时钟",
+          "audioStart": 126.02,
+          "audioEnd": 129.44,
+          "similarity": 0.8550000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 33.66,
+          "sourceText": "在答滴答滴敲",
+          "audioStart": 129.44,
+          "audioEnd": 131.9,
+          "similarity": 0.6545454545454545,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 37.14,
+          "sourceText": "海风轻抚扑面而来",
+          "audioStart": 132.9,
+          "audioEnd": 136.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 40.59,
+          "sourceText": "满屋甜甜味道",
+          "audioStart": 136.76,
+          "audioEnd": 138.9,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 43.89,
+          "sourceText": "小小猫咪不如和我",
+          "audioStart": 139.68,
+          "audioEnd": 143.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 47.37,
+          "sourceText": "一起伸个懒腰",
+          "audioStart": 143.18,
+          "audioEnd": 145.28,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 17,
           "sourceTime": 49.56,
@@ -172,10 +329,10 @@
           "sourceIndex": 19,
           "sourceTime": 57.24,
           "sourceText": "窗外你轻敲玻璃窗冲我笑",
-          "audioStart": 152.95644444444443,
-          "audioEnd": 153.00644444444444,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 153.08,
+          "audioEnd": 156.32,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
         },
         {
           "sourceIndex": 20,
@@ -250,6 +407,150 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 28,
+          "sourceTime": 79.41,
+          "sourceText": "只顾着花开早",
+          "audioStart": 175.26,
+          "audioEnd": 176.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 81.06,
+          "sourceText": "牵你的手漫步在春天小道",
+          "audioStart": 176.98,
+          "audioEnd": 179.66,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 84.09,
+          "sourceText": "十万个春天在我心中",
+          "audioStart": 179.96,
+          "audioEnd": 181.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 86.31,
+          "sourceText": "互相胡乱缠绕",
+          "audioStart": 182.2,
+          "audioEnd": 183.86,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 87.96,
+          "sourceText": "看世界有你多美好",
+          "audioStart": 183.86,
+          "audioEnd": 186.85999999999999,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 100.59,
+          "sourceText": "候鸟衔着越冬而来",
+          "audioStart": 196.8,
+          "audioEnd": 199.86,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 103.89,
+          "sourceText": "还未完的歌谣",
+          "audioStart": 199.86,
+          "audioEnd": 202.5,
+          "similarity": 0.8709677419354839,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 107.43,
+          "sourceText": "猫咪脚底踩出一排",
+          "audioStart": 203.1,
+          "audioEnd": 206.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 110.88,
+          "sourceText": "刚嫩绿的韵脚",
+          "audioStart": 207.02,
+          "audioEnd": 208.76,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 112.98,
+          "sourceText": "窗台花在盛开鸟儿在叫",
+          "audioStart": 208.76,
+          "audioEnd": 212.12,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 117.39,
+          "sourceText": "我的心脏怦怦在跳",
+          "audioStart": 213.04,
+          "audioEnd": 215.82,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 120.78,
+          "sourceText": "窗外风筝站在树梢跳舞蹈",
+          "audioStart": 216.42,
+          "audioEnd": 219.76,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 123.99,
+          "sourceText": "从你手中飞好高",
+          "audioStart": 219.76,
+          "audioEnd": 222.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 127.02,
+          "sourceText": "春天呐春天啊太美妙",
+          "audioStart": 222.88,
+          "audioEnd": 225,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 129.12,
+          "sourceText": "只顾着花开早",
+          "audioStart": 225.32,
+          "audioEnd": 226.42,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 130.8,
+          "sourceText": "听阳光雨露静悄悄在发酵",
+          "audioStart": 226.7,
+          "audioEnd": 229.64,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 46,
           "sourceTime": 133.86,
           "sourceText": "十万个春天在我眼睛",
@@ -286,6 +587,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 50,
+          "sourceTime": 142.83,
+          "sourceText": "只顾着花开早",
+          "audioStart": 238.7,
+          "audioEnd": 240.18,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 51,
           "sourceTime": 144.51,
           "sourceText": "牵你的手漫步在春天小道",
@@ -307,10 +617,10 @@
           "sourceIndex": 53,
           "sourceTime": 149.67,
           "sourceText": "互相胡乱缠绕",
-          "audioStart": 245.56790697674418,
-          "audioEnd": 245.6179069767442,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 245.62,
+          "audioEnd": 247.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 54,

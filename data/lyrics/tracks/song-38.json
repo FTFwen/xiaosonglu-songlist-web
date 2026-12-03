@@ -162,7 +162,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-38",
       "rowKey": "苍蝇",
       "audioSha256": "86bf4d083c4e2908abf2f79b1fa1d4bca2bd30bfddc0e16eef60ce77bc01af6a",
@@ -170,10 +170,33 @@
       "sourceSha256": "6236d619b056f8989100a6aa789248865a4273d5cbcf0c409ef7202c7d51ae58",
       "durationSeconds": 208.832333,
       "humanVerified": false,
-      "evidenceSha256": "172c5067bfb9740bc1a094dfe6dde0e5cf31d308e8f16abde399aa2182e1030c",
+      "evidenceSha256": "21e27ecab3b3cba4cd47b8f9aa5d39e7f5dbf6cd088bd548a233d7cb3e6fa6f0",
       "sections": [
         {
           "sourceIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
             33,
             34,
             35,
@@ -185,8 +208,10 @@
             41,
             42,
             43,
+            44,
             45,
             46,
+            47,
             48,
             49,
             50,
@@ -198,6 +223,213 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 27.66,
+          "sourceText": "你说因为你讨厌",
+          "audioStart": 29.98,
+          "audioEnd": 31.3,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 29.94,
+          "sourceText": "但我只是想唱唱歌",
+          "audioStart": 31.3,
+          "audioEnd": 34.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 32.79,
+          "sourceText": "我是病菌 你家就是我家",
+          "audioStart": 34.489999999999995,
+          "audioEnd": 36.72,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 35.28,
+          "sourceText": "搓搓我的前爪 自己拿",
+          "audioStart": 36.72,
+          "audioEnd": 39.2,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 37.77,
+          "sourceText": "我是命运 落在你的下巴",
+          "audioStart": 39.2,
+          "audioEnd": 41.74,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 40.32,
+          "sourceText": "给你一个嘴巴 自己打",
+          "audioStart": 41.74,
+          "audioEnd": 44.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 42.9,
+          "sourceText": "我是苍蝇 是卑劣的优雅",
+          "audioStart": 44.18,
+          "audioEnd": 46.72,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 45.39,
+          "sourceText": "收集这世界的背面的残渣",
+          "audioStart": 46.78,
+          "audioEnd": 49.36,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 47.97,
+          "sourceText": "啦啦啦啦啦以肮脏的名义",
+          "audioStart": 49.36,
+          "audioEnd": 51.66,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 50.46,
+          "sourceText": "把世界净化",
+          "audioStart": 51.66,
+          "audioEnd": 54.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 82.65,
+          "sourceText": "拿起武器",
+          "audioStart": 83.74,
+          "audioEnd": 85.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 84.18,
+          "sourceText": "压倒性的辉煌的实力",
+          "audioStart": 85.66,
+          "audioEnd": 88.22,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 88.17,
+          "sourceText": "你胜利 我死去",
+          "audioStart": 89,
+          "audioEnd": 91.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 90.54,
+          "sourceText": "我在我尸体上站起站起",
+          "audioStart": 91.82,
+          "audioEnd": 93.6,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 93.42,
+          "sourceText": "人类缺乏情趣",
+          "audioStart": 94.8,
+          "audioEnd": 96.54,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 95.61,
+          "sourceText": "把决斗幸存当胜利",
+          "audioStart": 97,
+          "audioEnd": 99.8,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 98.31,
+          "sourceText": "胜利当作正义",
+          "audioStart": 99.8,
+          "audioEnd": 102.02,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 100.65,
+          "sourceText": "把正义当上帝",
+          "audioStart": 102.02,
+          "audioEnd": 103.36,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 102.87,
+          "sourceText": "过度攫取 占有欲",
+          "audioStart": 104.22,
+          "audioEnd": 107.08,
+          "similarity": 0.8500000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 105.6,
+          "sourceText": "去掠夺然后再舍弃",
+          "audioStart": 107.32,
+          "audioEnd": 109.4,
+          "similarity": 0.7902439024390243,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 107.88,
+          "sourceText": "制造垃圾 消费意义",
+          "audioStart": 109.4,
+          "audioEnd": 111.64,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 111.06,
+          "sourceText": "两败俱伤的胜利胜利",
+          "audioStart": 112.88,
+          "audioEnd": 115.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 113.61,
+          "sourceText": "他带着荣耀死去",
+          "audioStart": 115.02,
+          "audioEnd": 117.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 33,
           "sourceTime": 115.83,
@@ -238,10 +470,10 @@
           "sourceIndex": 37,
           "sourceTime": 126.27,
           "sourceText": "偷窥所有长夜 的喜悲",
-          "audioStart": 127.63520958083832,
-          "audioEnd": 127.68520958083832,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 128,
+          "audioEnd": 129.36,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
         },
         {
           "sourceIndex": 38,
@@ -256,10 +488,10 @@
           "sourceIndex": 39,
           "sourceTime": 131.31,
           "sourceText": "你猜你的上帝 更爱谁",
-          "audioStart": 132.6848520710059,
-          "audioEnd": 132.73485207100592,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 132.74,
+          "audioEnd": 135.18,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
         },
         {
           "sourceIndex": 40,
@@ -298,6 +530,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 44,
+          "sourceTime": 164.13,
+          "sourceText": "我是病菌 是命运 是轮回",
+          "audioStart": 165.44,
+          "audioEnd": 169.52,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 45,
           "sourceTime": 168.12,
           "sourceText": "是翻飞的 黑色的世界的 标点",
@@ -313,6 +554,15 @@
           "audioStart": 172.76,
           "audioEnd": 175.4,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 174.21,
+          "sourceText": "我是病菌 你家就是我家",
+          "audioStart": 175.4,
+          "audioEnd": 177.92,
+          "similarity": 0.631578947368421,
           "kind": "observed"
         },
         {
@@ -346,10 +596,10 @@
           "sourceIndex": 51,
           "sourceTime": 184.35,
           "sourceText": "我是苍蝇 是卑劣的优雅",
-          "audioStart": 185.7902380952381,
-          "audioEnd": 185.8402380952381,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 185.66,
+          "audioEnd": 187.82,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
         },
         {
           "sourceIndex": 52,

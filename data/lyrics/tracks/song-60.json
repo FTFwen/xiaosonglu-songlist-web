@@ -158,11 +158,11 @@
     "timedLineCount": 43
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-60-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 280.079,
+    "audioDurationSeconds": 280.08,
     "sourceFirstLine": {
       "t": 4,
       "text": "分轨混音 : Mzf小慕"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 29.72,
       "endSeconds": 30.22,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《《来",
       "meanProbability": 0.982,
       "tokenPrefixOnly": false
@@ -178,6 +178,360 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-60",
+      "rowKey": "人间不值得",
+      "audioSha256": "acea472773f65c18cc54890955e0e90b76c6bafd5a7327f40689de29ba33c955",
+      "sourceId": 1340543218,
+      "sourceSha256": "a8f17b3902598a2c08bc90887e7d532b63f94cb064e0106d7899ba52a6364425",
+      "durationSeconds": 280.079637,
+      "humanVerified": false,
+      "evidenceSha256": "03dcfbef059cf3482d584f7c323a3c975f6ebfde4c183fab7f2c5360ec920804",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            44,
+            45,
+            46,
+            47,
+            48
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 22.96,
+          "sourceText": "渡口爱上深山 薄雪中意晚莲",
+          "audioStart": 22.66,
+          "audioEnd": 26.06,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 28.16,
+          "sourceText": "夕阳熬红双眼 想等来晨钟聊聊天",
+          "audioStart": 26.94,
+          "audioEnd": 32.22,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 33.22,
+          "sourceText": "心上人在梅边柳边 偏不在身边",
+          "audioStart": 32.22,
+          "audioEnd": 37,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 38.01,
+          "sourceText": "小白蛇浇透临安 许仙却没带伞",
+          "audioStart": 37,
+          "audioEnd": 41.52,
+          "similarity": 0.56,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 43.44,
+          "sourceText": "少女压坏秋千 书生十年落选",
+          "audioStart": 41.92,
+          "audioEnd": 47.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 48.36,
+          "sourceText": "命运总是挑挑拣拣 诸事不成全",
+          "audioStart": 47.2,
+          "audioEnd": 52.14,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 53.93,
+          "sourceText": "小和尚没化到缘 又路过烧鸭店",
+          "audioStart": 52.14,
+          "audioEnd": 61.14,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 63.18,
+          "sourceText": "拈杯酒眯着眼 说专心看人间",
+          "audioStart": 62.34,
+          "audioEnd": 67.6,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 68.67,
+          "sourceText": "看长安建安与潘安 都想沾一沾",
+          "audioStart": 67.78,
+          "audioEnd": 72.4,
+          "similarity": 0.8347826086956522,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 73.42,
+          "sourceText": "神仙掐指算 此去少圆满",
+          "audioStart": 72.4,
+          "audioEnd": 77.8,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 78.98,
+          "sourceText": "得来失 聚了散 千万莫求全",
+          "audioStart": 78.26,
+          "audioEnd": 82.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 83.58,
+          "sourceText": "借泥炉烧碗饭 在檐上种炊烟",
+          "audioStart": 82.28,
+          "audioEnd": 88,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 89.08,
+          "sourceText": "管小寒大寒与心寒 都来暖一暖",
+          "audioStart": 88.8,
+          "audioEnd": 92.52,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 93.53,
+          "sourceText": "好提胆闯人海 再叩风月关",
+          "audioStart": 92.52,
+          "audioEnd": 97.76,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 99.18,
+          "sourceText": "兜兜转转八十一难 我们走着看",
+          "audioStart": 98.64,
+          "audioEnd": 106.72,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 132.8,
+          "sourceText": "竹马去寻竹马 青梅意兴阑珊",
+          "audioStart": 131.4,
+          "audioEnd": 135.68,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 137.91,
+          "sourceText": "伯牙琴弦摔断 叔夜刚绝交山巨源",
+          "audioStart": 137.14666666666668,
+          "audioEnd": 141.56,
+          "similarity": 0.7746835443037975,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 143.01,
+          "sourceText": "知己半路就散 结发总另结新欢",
+          "audioStart": 141.98,
+          "audioEnd": 146.74,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 147.84,
+          "sourceText": "小情侣恰好遇见 喜鹊没来上班",
+          "audioStart": 146.74,
+          "audioEnd": 151.62,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 153.38,
+          "sourceText": "长生岂能如愿 古稀尚靠垂怜",
+          "audioStart": 152.34,
+          "audioEnd": 156.96,
+          "similarity": 0.8205882352941177,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 158.08,
+          "sourceText": "老病倒比莺莺燕燕 多陪二十年",
+          "audioStart": 156.96,
+          "audioEnd": 161.92,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 163.69,
+          "sourceText": "小嫦娥偷吃灵药 却反而羡人间",
+          "audioStart": 164.06,
+          "audioEnd": 171.04,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 173.02,
+          "sourceText": "拈杯酒眯着眼 说专心看人间",
+          "audioStart": 173.28,
+          "audioEnd": 177.32,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 183.22,
+          "sourceText": "神仙掐指算 此去少圆满",
+          "audioStart": 182.14,
+          "audioEnd": 186.52,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 188.7,
+          "sourceText": "得来失 聚了散 千万莫求全",
+          "audioStart": 187.68,
+          "audioEnd": 192.04,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 193.16,
+          "sourceText": "借泥炉烧碗饭 在檐上种炊烟",
+          "audioStart": 192.04,
+          "audioEnd": 197.76,
+          "similarity": 0.8112676056338028,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 198.96,
+          "sourceText": "管小寒大寒与心寒 都来暖一暖",
+          "audioStart": 198.6,
+          "audioEnd": 201.54,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 203.56,
+          "sourceText": "好提胆闯人海 再叩风月关",
+          "audioStart": 202.32,
+          "audioEnd": 207.2,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 241.51,
+          "sourceText": "喝完大酒撑条船 说今生不靠岸",
+          "audioStart": 240.44,
+          "audioEnd": 246.22,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 247.24,
+          "sourceText": "去天涯海角浪个遍 失意当尝鲜",
+          "audioStart": 246.22,
+          "audioEnd": 250.86,
+          "similarity": 0.8415584415584415,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 252.22,
+          "sourceText": "这一路手握剑 身侧有千帆",
+          "audioStart": 250.86,
+          "audioEnd": 256.12,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 257.64,
+          "sourceText": "时不时～回头看看 百味是人间",
+          "audioStart": 259.1,
+          "audioEnd": 265.52,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 267.45,
+          "sourceText": "时不时～也睡个懒觉 醒来多加餐！",
+          "audioStart": 268.14,
+          "audioEnd": 277.12,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

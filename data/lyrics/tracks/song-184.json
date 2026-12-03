@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-184",
       "rowKey": "啄木鳥（半首）",
       "audioSha256": "bfbb60262c190528374ede7bd0b7687a4d7a35a8ed033939c6451d7b6430c39e",
@@ -193,14 +193,16 @@
       "sourceSha256": "a61bc0984510bd68d7ac6b1d8f4f4f208a056378c0ec756df9bb93d91d2bb54f",
       "durationSeconds": 59.814218,
       "humanVerified": false,
-      "evidenceSha256": "d65fef39ec620042c8e67ed1617ca2f3e5d2edf7513527557989c653747efbb3",
+      "evidenceSha256": "a7b86f4a758a45d635064b90cb75d5fa7f08c73a2fe76f0d14f36d19739427ad",
       "sections": [
         {
           "sourceIndices": [
             23,
             24,
             25,
+            26,
             27,
+            28,
             29
           ]
         }
@@ -234,12 +236,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 144.081,
+          "sourceText": "茜差す　差す日照りに",
+          "audioStart": 31.16532824647278,
+          "audioEnd": 31.21532824647278,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 152.422,
           "sourceText": "一つのものも言わずに",
           "audioStart": 40.76,
           "audioEnd": 44.2,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 158.375,
+          "sourceText": "私ごと照らす光を",
+          "audioStart": 48.5,
+          "audioEnd": 52.56,
+          "similarity": 0.7692307692307693,
           "kind": "observed"
         },
         {

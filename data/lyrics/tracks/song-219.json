@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-219",
       "rowKey": "独りんぼエンヴィー",
       "audioSha256": "65f06525d662d7ab7c12bc0ef23ee96ab4973a8fc68071f6e51e683dd4931004",
@@ -200,18 +200,30 @@
       "sourceSha256": "39394466d2700f9f474457dc36b4773c00cfede87600dec14a023564cb331af3",
       "durationSeconds": 203.871224,
       "humanVerified": false,
-      "evidenceSha256": "8565fc10c1f766afbf4dd19985e168e4b5d3f7bc4ccbbbf38013566f1531ffb1",
+      "evidenceSha256": "749291e4ff980691522da94313513ea64046ad075ba46132509d77953027c020",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
             12,
             13,
             15,
             16,
             17,
             18,
+            19,
+            20,
             21,
             23,
+            24,
+            25,
             26,
             28,
             29,
@@ -224,6 +236,78 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 29.02,
+          "sourceText": "寂しいな　遊びたいな",
+          "audioStart": 32.38,
+          "audioEnd": 35.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 31.87,
+          "sourceText": "蜂蜜(はちみつ)みたいにどろどろ",
+          "audioStart": 35.5,
+          "audioEnd": 39.6,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 36.26,
+          "sourceText": "あなたにも　あなたにも",
+          "audioStart": 39.6,
+          "audioEnd": 43.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 39.56,
+          "sourceText": "私はさ　必要ないでしょ",
+          "audioStart": 43.42,
+          "audioEnd": 47.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43.33,
+          "sourceText": "世の中に　けんもほろろ",
+          "audioStart": 47.02,
+          "audioEnd": 50.02,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 46.35,
+          "sourceText": "楽しそうな　お祭りね",
+          "audioStart": 49.958622754491024,
+          "audioEnd": 50.00862275449102,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 50.01,
+          "sourceText": "さあ　あんよ　あんよ　こっちおいで",
+          "audioStart": 53.52,
+          "audioEnd": 57.62,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 54.08,
+          "sourceText": "手を叩いて　歩け　らったった",
+          "audioStart": 57.62,
+          "audioEnd": 61.36,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 12,
           "sourceTime": 57.75,
@@ -279,6 +363,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 19,
+          "sourceTime": 92.28,
+          "sourceText": "皆で行こう　走れ　らったった",
+          "audioStart": 96.68,
+          "audioEnd": 98.34,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 95.98,
+          "sourceText": "良いな良いな　羨めば",
+          "audioStart": 99.97008746355685,
+          "audioEnd": 100.02008746355685,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 21,
           "sourceTime": 99.14,
           "sourceText": "楽しく踊る気ままな知らぬ子",
@@ -295,6 +397,24 @@
           "audioEnd": 144.88,
           "similarity": 0.6956521739130435,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 141.41,
+          "sourceText": "いきをきらしてはおにごっこ",
+          "audioStart": 145.35203883495146,
+          "audioEnd": 145.40203883495147,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 145.02,
+          "sourceText": "きみにつかまっちゃった",
+          "audioStart": 148.69917475728155,
+          "audioEnd": 148.74917475728157,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 26,
@@ -336,19 +456,19 @@
           "sourceIndex": 31,
           "sourceTime": 168.7,
           "sourceText": "手を開いて　触れる　あっちっち",
-          "audioStart": 172.0788776448942,
-          "audioEnd": 172.1288776448942,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 172.12,
+          "audioEnd": 174.55,
+          "similarity": 0.7,
+          "kind": "observed"
         },
         {
           "sourceIndex": 32,
           "sourceTime": 172.19,
           "sourceText": "良いの？良いの？目を明けた",
-          "audioStart": 175.68767249310025,
-          "audioEnd": 175.73767249310026,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 176.48,
+          "audioEnd": 179.1,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
         },
         {
           "sourceIndex": 33,
@@ -364,8 +484,8 @@
           "sourceTime": 179.74,
           "sourceText": "みんなと遊ぼう",
           "audioStart": 183.24,
-          "audioEnd": 188.66,
-          "similarity": 0.7142857142857143,
+          "audioEnd": 184.54,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         }
       ],

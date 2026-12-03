@@ -171,7 +171,7 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-379-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -183,7 +183,7 @@
     "anchorCandidate": {
       "audioSeconds": 17.72,
       "endSeconds": 18.6,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《月",
       "meanProbability": 0.085,
       "tokenPrefixOnly": false
@@ -191,6 +191,310 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-379",
+      "rowKey": "桃花笑",
+      "audioSha256": "b38bda183fd2c70b07a19926504c7fde2f40623de85bd8a92824ed98f33ffbb9",
+      "sourceId": 35566904,
+      "sourceSha256": "8ff349b43ef62fade049c04d018d0de8bf1e462aacba4097cfc61e95539b1bab",
+      "durationSeconds": 198.464333,
+      "humanVerified": false,
+      "evidenceSha256": "9297745232c422335dd95810e712f70356fb7432c83ab053ad42f88a8bcabcc4",
+      "sections": [
+        {
+          "sourceIndices": [
+            10,
+            11,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            31,
+            32,
+            33,
+            34,
+            36,
+            38,
+            39,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 18,
+          "sourceText": "云儿在那眼前睡得早",
+          "audioStart": 23.26,
+          "audioEnd": 25.4,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 21,
+          "sourceText": "春风吹不倒",
+          "audioStart": 25.82,
+          "audioEnd": 27.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 24,
+          "sourceText": "在这桃花源里蹦~蹦~跳~跳~",
+          "audioStart": 28.986666666666665,
+          "audioEnd": 31.92,
+          "similarity": 0.7377049180327869,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 27,
+          "sourceText": "言和：少年你莫要归心太早",
+          "audioStart": 31.903333333333332,
+          "audioEnd": 31.953333333333333,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 30,
+          "sourceText": "燕儿它也双双飞来了",
+          "audioStart": 34.82,
+          "audioEnd": 37.32,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 33,
+          "sourceText": "桃之夭夭",
+          "audioStart": 38.405,
+          "audioEnd": 38.455,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 34,
+          "sourceText": "还绿了芭蕉",
+          "audioStart": 39.6,
+          "audioEnd": 40.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 36,
+          "sourceText": "管他雨打风吹夜潇潇",
+          "audioStart": 40.88,
+          "audioEnd": 43.78,
+          "similarity": 0.8653846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 39,
+          "sourceText": "天依：花绽了新红也会凋",
+          "audioStart": 43.86,
+          "audioEnd": 43.91,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 42,
+          "sourceText": "少年的心儿永不老",
+          "audioStart": 46.84,
+          "audioEnd": 49.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 45,
+          "sourceText": "鸡犬相闻 黄发垂髫",
+          "audioStart": 49.78,
+          "audioEnd": 52.84,
+          "similarity": 0.7961538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 48,
+          "sourceText": "我要划着桨儿水中摇",
+          "audioStart": 52.84,
+          "audioEnd": 55.34,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 56,
+          "sourceText": "你可曾 看到红尘纷扰",
+          "audioStart": 61.08,
+          "audioEnd": 64.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 60,
+          "sourceText": "回来跟桃花儿聊一聊",
+          "audioStart": 64.9,
+          "audioEnd": 67.74,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 102,
+          "sourceText": "云儿它也等到风来了",
+          "audioStart": 95.3,
+          "audioEnd": 97.62,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 105,
+          "sourceText": "风也吹不倒",
+          "audioStart": 98.12,
+          "audioEnd": 98.93,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 106,
+          "sourceText": "我的杨柳腰~",
+          "audioStart": 99.04666666666667,
+          "audioEnd": 99.09666666666666,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 108,
+          "sourceText": "在这桃花源里蹦~蹦~跳~跳~",
+          "audioStart": 100.9,
+          "audioEnd": 103.84,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 114,
+          "sourceText": "燕儿它又双双飞来了",
+          "audioStart": 107.24,
+          "audioEnd": 109.62,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 118,
+          "sourceText": "还绿了芭蕉",
+          "audioStart": 111.32,
+          "audioEnd": 111.94,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 120,
+          "sourceText": "雨来也要学那月儿笑",
+          "audioStart": 113.19999999999999,
+          "audioEnd": 113.24999999999999,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 123,
+          "sourceText": "天依：花绽了新红也会凋",
+          "audioStart": 116.02,
+          "audioEnd": 116.07,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 126,
+          "sourceText": "少年的心儿永不老",
+          "audioStart": 118.84,
+          "audioEnd": 121.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 129,
+          "sourceText": "鸡犬相闻",
+          "audioStart": 121.84,
+          "audioEnd": 123.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 132,
+          "sourceText": "此中不足为那外人道",
+          "audioStart": 124.82,
+          "audioEnd": 127.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 135,
+          "sourceText": "阿绫：一片片柳絮飘 飘过了 天之角",
+          "audioStart": 127.9325,
+          "audioEnd": 127.9825,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 140,
+          "sourceText": "你可曾 看到红尘纷扰",
+          "audioStart": 133.12,
+          "audioEnd": 136.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 144,
+          "sourceText": "快来跟桃花儿聊一聊",
+          "audioStart": 137.04999999999998,
+          "audioEnd": 139.96,
+          "similarity": 0.7615384615384616,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

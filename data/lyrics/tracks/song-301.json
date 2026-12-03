@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-301",
       "rowKey": "秘宝",
       "audioSha256": "4ec6ae2f804d86c28aa0e311c6ac8566ac67846d166105d4fbefe3bc9b8c319e",
@@ -200,10 +200,26 @@
       "sourceSha256": "79c3b2bf6deaf8a3bc7fbf295e8d351125aeeb6ddd2e37a8d25156bdae84de7e",
       "durationSeconds": 200.469333,
       "humanVerified": false,
-      "evidenceSha256": "0247efa6ada75c21afc1eac01ad9c840c4885482cb23d7c2110f907f6625af89",
+      "evidenceSha256": "e397e867d9584213f82ed39b81e0678a16e7149fb5edc46e244c3f6e310e51ab",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
             19,
             20,
             21,
@@ -212,11 +228,156 @@
             24,
             25,
             26,
+            27,
             28
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 24.64,
+          "sourceText": "修道院内 传出轻声祷告",
+          "audioStart": 30.065,
+          "audioEnd": 32.72,
+          "similarity": 0.6375000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 29.29,
+          "sourceText": "一束曦光 透过花窗映照",
+          "audioStart": 32.72,
+          "audioEnd": 37.26,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 33.72,
+          "sourceText": "斑斓夺目 恍如神明的怀抱",
+          "audioStart": 37.26,
+          "audioEnd": 41.62,
+          "similarity": 0.8584615384615385,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 38.27,
+          "sourceText": "无垢的少女身披灰袍",
+          "audioStart": 41.93,
+          "audioEnd": 46.08,
+          "similarity": 0.8400000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 42.75,
+          "sourceText": "胸前琥珀 裹挟北国的风暴",
+          "audioStart": 46.260500556173525,
+          "audioEnd": 46.31050055617352,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 47.26,
+          "sourceText": "为何屈服 命运的监牢",
+          "audioStart": 50.62,
+          "audioEnd": 54.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.41,
+          "sourceText": "她心事 我又读懂多少",
+          "audioStart": 54.7,
+          "audioEnd": 58.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 55.7,
+          "sourceText": "那是在天的一方 海的一角",
+          "audioStart": 58.6,
+          "audioEnd": 61.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 60.68,
+          "sourceText": "人鱼之泪 破碎后的秘宝",
+          "audioStart": 64.1,
+          "audioEnd": 67.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 65.23,
+          "sourceText": "触碰不了 是谁凭空虚造 却刻上永恒符号",
+          "audioStart": 68.54,
+          "audioEnd": 77.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 89.61,
+          "sourceText": "冰冷地砖 仿佛非议讥嘲",
+          "audioStart": 93.35333333333334,
+          "audioEnd": 98.02,
+          "similarity": 0.8150943396226416,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 94.47,
+          "sourceText": "纯洁的人 唱起赞美歌谣",
+          "audioStart": 98.02,
+          "audioEnd": 101.96,
+          "similarity": 0.781132075471698,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 98.98,
+          "sourceText": "她的容貌 一转身就苍老",
+          "audioStart": 103.06,
+          "audioEnd": 106.94,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 103.45,
+          "sourceText": "只剩钟声 诉说离别的哀悼",
+          "audioStart": 108.5,
+          "audioEnd": 110.98,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 108,
+          "sourceText": "无垢的少女身披白袍",
+          "audioStart": 111.34,
+          "audioEnd": 115.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 112.47,
+          "sourceText": "匣中琥珀 封藏旧日的惊涛",
+          "audioStart": 115.8,
+          "audioEnd": 120.08,
+          "similarity": 0.78,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 19,
           "sourceTime": 116.94,
@@ -248,10 +409,10 @@
           "sourceIndex": 22,
           "sourceTime": 130.49,
           "sourceText": "人鱼之泪 破碎后的秘宝",
-          "audioStart": 133.77045215562566,
-          "audioEnd": 133.82045215562567,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 133.8,
+          "audioEnd": 138.3,
+          "similarity": 0.6,
+          "kind": "observed"
         },
         {
           "sourceIndex": 23,
@@ -287,6 +448,15 @@
           "audioStart": 166.24,
           "audioEnd": 169.82,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 166.43,
+          "sourceText": "千年万年 定格刹那闪耀",
+          "audioStart": 169.82,
+          "audioEnd": 174.32,
+          "similarity": 0.6,
           "kind": "observed"
         },
         {

@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-122",
       "rowKey": "有点甜",
       "audioSha256": "f182f0428c6fce80981532a2c95f5aa0faa052b0a48e8dad79dcb96dbf7be8d1",
@@ -197,8 +197,21 @@
       "sourceSha256": "88e416ba90b708978b3d6060e6df13fdc41d11737c8ca7e41b92b2b4f62bf071",
       "durationSeconds": 231.190333,
       "humanVerified": false,
-      "evidenceSha256": "2f2070aa70f25a4de6abd2466cd94a32266e7d7ecde6c264b2e2fc59da6c8861",
+      "evidenceSha256": "3296ccd72e51d27a03e7fd70f9f7df6c4ec275c39fc5b4c4668d37d48365d274",
       "sections": [
+        {
+          "sourceIndices": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
         {
           "sourceIndices": [
             32,
@@ -212,6 +225,87 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 28.61,
+          "sourceText": "像冬天的可可",
+          "audioStart": 30.12,
+          "audioEnd": 31.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 31.16,
+          "sourceText": "你是对的时间对的角色",
+          "audioStart": 32.62,
+          "audioEnd": 36.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 35.6,
+          "sourceText": "汪：已经约定过",
+          "audioStart": 36.89053435114504,
+          "audioEnd": 36.94053435114504,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 37.71,
+          "sourceText": "一起过下个周末",
+          "audioStart": 38.92,
+          "audioEnd": 41.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 40.52,
+          "sourceText": "你的小小情绪对我来说",
+          "audioStart": 41.74,
+          "audioEnd": 45.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 44.2,
+          "sourceText": "BY2：我也不知为何",
+          "audioStart": 45.35704510108865,
+          "audioEnd": 45.40704510108865,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 46.95,
+          "sourceText": "伤口还没愈合",
+          "audioStart": 48.06,
+          "audioEnd": 50.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 49.7,
+          "sourceText": "你就这样闯进我的心窝",
+          "audioStart": 50.62,
+          "audioEnd": 54.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 53.78,
+          "sourceText": "是你让我看见干枯沙漠开出花一朵",
+          "audioStart": 54.84,
+          "audioEnd": 59.7,
+          "similarity": 0.7586206896551724,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 32,
           "sourceTime": 100.26,

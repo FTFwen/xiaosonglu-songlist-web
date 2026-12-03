@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-8",
       "rowKey": "绝不认输",
       "audioSha256": "65113a179ce71cf29fe2e00041ab0141dfe2e2398499479cd3cfd3408e8c2a1d",
@@ -192,21 +192,162 @@
       "sourceSha256": "5691a7de3f24ea2072a82e6f1579bbace4aab743ebf733621ed24b943e684674",
       "durationSeconds": 225.187551,
       "humanVerified": false,
-      "evidenceSha256": "e8f781cc1fdbddc67b2f86cc37817092b4a504eb8f3bb509f5989781399aaedd",
+      "evidenceSha256": "39d58fa645d13312096d016bca430c11fb6ac0188065d8fedc5570b73ecbe2b1",
       "sections": [
         {
           "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            25,
+            26,
+            27,
+            28,
             35,
             36,
             37,
             38,
             39,
             40,
-            41
+            41,
+            42
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 41.5,
+          "sourceText": "14岁我踏上DJ不归路",
+          "audioStart": 61.28,
+          "audioEnd": 63.68,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43.69,
+          "sourceText": "也许这就是我唯一的出路",
+          "audioStart": 63.68,
+          "audioEnd": 66.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 46.01,
+          "sourceText": "从小到大我都在无拘无束",
+          "audioStart": 66.06,
+          "audioEnd": 68.04,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 48.54,
+          "sourceText": "没有人真正告诉我什么是错误",
+          "audioStart": 68.24,
+          "audioEnd": 70.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 51.39,
+          "sourceText": "不知不觉我走遍全国各地",
+          "audioStart": 70.96,
+          "audioEnd": 73.24,
+          "similarity": 0.7071428571428572,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 53.2,
+          "sourceText": "遍体鳞伤的我才真正了解自己",
+          "audioStart": 74.28,
+          "audioEnd": 75.72,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 55.93,
+          "sourceText": "只有不断前行不断努力",
+          "audioStart": 75.72,
+          "audioEnd": 78.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 58.01,
+          "sourceText": "才能改变自己出人头地",
+          "audioStart": 78.08,
+          "audioEnd": 80.08,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 60.66,
+          "sourceText": "我不停走在一条不回头的路",
+          "audioStart": 80.28,
+          "audioEnd": 84.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 65.16,
+          "sourceText": "没有走到终点我绝对不认输",
+          "audioStart": 84.92,
+          "audioEnd": 89.02,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 82.89,
+          "sourceText": "绝不认输",
+          "audioStart": 110.72,
+          "audioEnd": 111.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 85.2,
+          "sourceText": "绝不认输",
+          "audioStart": 112.39999999999999,
+          "audioEnd": 113.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 87.01,
+          "sourceText": "Oh Yeah Yeah",
+          "audioStart": 114.29662468513854,
+          "audioEnd": 114.34662468513854,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 89.17,
+          "sourceText": "绝不认输",
+          "audioStart": 116.56,
+          "audioEnd": 117.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 35,
           "sourceTime": 105.82,
@@ -268,6 +409,15 @@
           "audioStart": 140.54,
           "audioEnd": 142.92,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 122.96,
+          "sourceText": "当我用音乐让他们清醒",
+          "audioStart": 142.92,
+          "audioEnd": 143.9,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

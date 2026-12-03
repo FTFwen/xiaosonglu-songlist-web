@@ -158,11 +158,11 @@
     "timedLineCount": 43
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-136-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 132.032,
+    "audioDurationSeconds": 133.319,
     "sourceFirstLine": {
       "t": 0.3,
       "text": "あなたに出会わなければ"
@@ -178,6 +178,110 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-136",
+      "rowKey": "あなたに出会わなければ~夏雪冬花~",
+      "audioSha256": "d0f4a234ae1c120e8659b535b8cae97b373ef3116b1b87df2376450379e3d2bb",
+      "sourceId": 560079,
+      "sourceSha256": "584154c18a34b69a86c2386ab36fd5adc038a151e5cc342b1dae504938fec83a",
+      "durationSeconds": 133.319333,
+      "humanVerified": false,
+      "evidenceSha256": "d8f15d0e3d72c93013e9f62d3546bc2a49c21f93cb2c7235ad9b6b51b5eae7d3",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 28.31,
+          "sourceText": "もう  このまま朝が  来なくたっていいや",
+          "audioStart": 31.94,
+          "audioEnd": 41,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 41.42,
+          "sourceText": "いつも夢の中では  あなたは笑ってる",
+          "audioStart": 42.76,
+          "audioEnd": 53.1,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 52.6,
+          "sourceText": "どうして  ねえ  消えないの?",
+          "audioStart": 53.1,
+          "audioEnd": 61.28,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 60.68,
+          "sourceText": "I gave you everything. You gave me anything?",
+          "audioStart": 62.16,
+          "audioEnd": 64.98,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 63.89,
+          "sourceText": "きっと  いつまででも",
+          "audioStart": 64.98,
+          "audioEnd": 68.08,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 67.24,
+          "sourceText": "You're everything, still my everything.",
+          "audioStart": 68.08,
+          "audioEnd": 71.46,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 70.45,
+          "sourceText": "愛してるんだよ",
+          "audioStart": 71.46,
+          "audioEnd": 74.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 74.11,
+          "sourceText": "真夏に降った雪のような",
+          "audioStart": 76.66,
+          "audioEnd": 81.48,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

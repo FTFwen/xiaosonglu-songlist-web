@@ -144,7 +144,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-67",
       "rowKey": "蝴蝶",
       "audioSha256": "3887e0dd9f004d9ba1083676046c5c1c1ec9b991bb5cf1ebce66a26ee0e92862",
@@ -152,7 +152,7 @@
       "sourceSha256": "b5bf9d4b2ab844b9da47850e112d08a8e55763adb9176fabda10153cf0c23414",
       "durationSeconds": 215.381333,
       "humanVerified": false,
-      "evidenceSha256": "226ba7aff8217eff5e16ec7db998010b92483f89c5297f250f04628de02383aa",
+      "evidenceSha256": "a60ba5a4640224ee7a44f02452b18fd674c0dc1a307de05e9685195c921cd966",
       "sections": [
         {
           "sourceIndices": [
@@ -161,6 +161,7 @@
             2,
             3,
             4,
+            5,
             6,
             7,
             8,
@@ -240,6 +241,15 @@
           "audioEnd": 28.44,
           "similarity": 0.6666666666666666,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 31.53,
+          "sourceText": "啊",
+          "audioStart": 29.475257352941174,
+          "audioEnd": 29.525257352941175,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 6,

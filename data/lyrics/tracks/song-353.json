@@ -193,7 +193,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-353",
       "rowKey": "一梦千宵",
       "audioSha256": "ca400566d35d613170ead81ce424e28ae246d147be264e4fb715cc58b743cf24",
@@ -201,7 +201,7 @@
       "sourceSha256": "0c3a113d65a40cf49b6d0e1bccb06b0a8fa82ba9b4e10b867b32b6e350792095",
       "durationSeconds": 253.312,
       "humanVerified": false,
-      "evidenceSha256": "292b34637aa30cfcf2832d83416e55926e0522d4e6cdbf164542aa72ccd935a0",
+      "evidenceSha256": "0e5e90afd7d56eab7a34a10146cbbb9b74b5d8353e71c61f3b72dac5e30b38b0",
       "sections": [
         {
           "sourceIndices": [
@@ -212,23 +212,40 @@
             24,
             25,
             26,
+            27,
             28,
+            29,
+            30,
+            31,
+            32,
             33,
+            34,
             35,
             36,
             37,
-            38
-          ]
-        },
-        {
-          "sourceIndices": [
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
             51,
             52,
+            53,
             54,
             55,
             56,
             57,
             58,
+            59,
+            60,
             61,
             62,
             63,
@@ -284,19 +301,19 @@
           "sourceIndex": 24,
           "sourceTime": 36.37,
           "sourceText": "买一串 糖葫芦 先尝尝",
-          "audioStart": 36.04668208092485,
-          "audioEnd": 36.09668208092485,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 35.96,
+          "audioEnd": 38.68,
+          "similarity": 0.8307692307692308,
+          "kind": "observed"
         },
         {
           "sourceIndex": 25,
           "sourceTime": 39.26,
           "sourceText": "再挑个 俏铃铛 戴手上",
-          "audioStart": 38.86652023121387,
-          "audioEnd": 38.916520231213866,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 38.68,
+          "audioEnd": 41.54,
+          "similarity": 0.9,
+          "kind": "observed"
         },
         {
           "sourceIndex": 26,
@@ -305,6 +322,15 @@
           "audioStart": 41.54,
           "audioEnd": 43.76,
           "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 44.7,
+          "sourceText": "约上谁 捧捧场",
+          "audioStart": 44.28,
+          "audioEnd": 46.82,
+          "similarity": 0.8999999999999999,
           "kind": "observed"
         },
         {
@@ -317,12 +343,57 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 52.75,
+          "sourceText": "红炉煮茗松花香",
+          "audioStart": 52.32,
+          "audioEnd": 57.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 58.42,
+          "sourceText": "旧时华彩今又唱",
+          "audioStart": 57.86,
+          "audioEnd": 63.18,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 63.92,
+          "sourceText": "一夜花灯漾",
+          "audioStart": 63.18,
+          "audioEnd": 66.54,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 68.7,
+          "sourceText": "明宵梦长",
+          "audioStart": 68.67021702838065,
+          "audioEnd": 68.72021702838065,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 33,
           "sourceTime": 69.91,
           "sourceText": "借漫天的 烟火斑斓",
           "audioStart": 70.06,
           "audioEnd": 72.24,
           "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 72.69,
+          "sourceText": "连同霄灯 许下期盼",
+          "audioStart": 72.24,
+          "audioEnd": 74.22,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         },
         {
@@ -362,6 +433,114 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 39,
+          "sourceTime": 114.68,
+          "sourceText": "这一侧 台上谁 起花腔",
+          "audioStart": 113.74,
+          "audioEnd": 116.32,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 117.35,
+          "sourceText": "那一边 又几人 捏面糖",
+          "audioStart": 116.76,
+          "audioEnd": 119.56,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 120.16,
+          "sourceText": "你赶忙 招呼我 少张望",
+          "audioStart": 119.56,
+          "audioEnd": 122.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 122.86,
+          "sourceText": "别傻傻跟丢地方",
+          "audioStart": 122.4,
+          "audioEnd": 125.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 125.68,
+          "sourceText": "猜是那 仙人们 也一样",
+          "audioStart": 125.6,
+          "audioEnd": 127.98,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 128.47,
+          "sourceText": "会牵手 趁热闹 逛市坊",
+          "audioStart": 128.3,
+          "audioEnd": 129.56,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 131.21,
+          "sourceText": "听海风 徐徐吹 心摇晃",
+          "audioStart": 130.82,
+          "audioEnd": 133.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 133.97,
+          "sourceText": "做宵灯 把它放",
+          "audioStart": 133.64,
+          "audioEnd": 136,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 136.61,
+          "sourceText": "莺歌蝶舞韶光长",
+          "audioStart": 136,
+          "audioEnd": 141.56,
+          "similarity": 0.8099999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 141.98,
+          "sourceText": "红炉煮茗松花香",
+          "audioStart": 141.56,
+          "audioEnd": 147.04,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 147.7,
+          "sourceText": "旧时华彩今又唱",
+          "audioStart": 147.04,
+          "audioEnd": 152.44,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 153.21,
+          "sourceText": "一夜花灯漾",
+          "audioStart": 152.34697514995716,
+          "audioEnd": 152.39697514995717,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 51,
           "sourceTime": 159.37,
           "sourceText": "你我之间 无数牵绊",
@@ -377,6 +556,15 @@
           "audioStart": 161.98,
           "audioEnd": 163.8,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 164.75,
+          "sourceText": "哪怕有天 终将分散",
+          "audioStart": 164.26,
+          "audioEnd": 167.04,
+          "similarity": 0.625,
           "kind": "observed"
         },
         {
@@ -425,6 +613,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 59,
+          "sourceTime": 191.83,
+          "sourceText": "汇成星路一段",
+          "audioStart": 191.22,
+          "audioEnd": 194.22,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 194.7,
+          "sourceText": "牵引迷途的人 启帆",
+          "audioStart": 194.68,
+          "audioEnd": 197,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 61,
           "sourceTime": 202.86,
           "sourceText": "心中的愿 不会暗淡",
@@ -446,10 +652,10 @@
           "sourceIndex": 63,
           "sourceTime": 207.93,
           "sourceText": "连同霄灯 许下期盼",
-          "audioStart": 207.83214414414414,
-          "audioEnd": 207.88214414414415,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 207.54,
+          "audioEnd": 210.36,
+          "similarity": 0.792,
+          "kind": "observed"
         },
         {
           "sourceIndex": 64,

@@ -186,7 +186,7 @@
     "timedLineCount": 66
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-204-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -198,7 +198,7 @@
     "anchorCandidate": {
       "audioSeconds": 30.62,
       "endSeconds": 32.02,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.025,
       "tokenPrefixOnly": false
@@ -206,6 +206,420 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-204",
+      "rowKey": "春意红包",
+      "audioSha256": "9d092c1746167fdc4d5f22abcda726a5272d3ee1a0831337b9dde72e32398caa",
+      "sourceId": 459004290,
+      "sourceSha256": "7407f85a675e2ac77592292d6f3e1d5a66d427c1a76af5b1c24b4afb0d5cc1f0",
+      "durationSeconds": 282.842222,
+      "humanVerified": false,
+      "evidenceSha256": "6c42bf0558fee6217a897e4dcb88a3791fc9fa8e1cf139003ef04eb24359d361",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            45,
+            46,
+            47,
+            48,
+            49,
+            53,
+            54,
+            55,
+            56,
+            57,
+            65,
+            67,
+            68,
+            69
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 5.75,
+          "sourceText": "点柳翠 画春晓",
+          "audioStart": 6.4,
+          "audioEnd": 10.06,
+          "similarity": 0.8341463414634147,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 9.8,
+          "sourceText": "找旧样(儿)铜板(儿)穿一串(儿)吉兆",
+          "audioStart": 10.06,
+          "audioEnd": 14.06,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 14.02,
+          "sourceText": "把春意装满红包",
+          "audioStart": 14.8,
+          "audioEnd": 18.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 61.45,
+          "sourceText": "宰鸡鸭 起炉灶",
+          "audioStart": 61.620000000000005,
+          "audioEnd": 65.94,
+          "similarity": 0.8357142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 65.71,
+          "sourceText": "揭开自家陈酿偷偷尝一瓢",
+          "audioStart": 65.94,
+          "audioEnd": 69.36,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 76.66,
+          "sourceText": "该用什么清扫？",
+          "audioStart": 77,
+          "audioEnd": 79.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 79.28,
+          "sourceText": "三无&小缘：锣鼓鞭炮~",
+          "audioStart": 79.68927884615385,
+          "audioEnd": 79.73927884615385,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 81.18,
+          "sourceText": "泠鸢：小孩儿 快来瞧 别在人堆(儿)胡闹",
+          "audioStart": 81.63951923076924,
+          "audioEnd": 81.68951923076924,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 84.98,
+          "sourceText": "只有听话乖巧",
+          "audioStart": 85.54,
+          "audioEnd": 87.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 87.29,
+          "sourceText": "全员：来年才能长高！",
+          "audioStart": 87.9059691629956,
+          "audioEnd": 87.9559691629956,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 89.74,
+          "sourceText": "洛萱&祖娅&泠鸢：和纸浆 采朱砂 攒一摞春联(儿)叠好",
+          "audioStart": 90.41533039647577,
+          "audioEnd": 90.46533039647576,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 94.06,
+          "sourceText": "剪金花 染红料 再糊一个四方小包",
+          "audioStart": 94.84,
+          "audioEnd": 98.56,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 98.14,
+          "sourceText": "三无&小缘&不才：对花调 抄童谣 写一串(儿)吉祥安好",
+          "audioStart": 99.00722090261283,
+          "audioEnd": 99.05722090261283,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 102.48,
+          "sourceText": "扶正了封面(儿)画上春来到",
+          "audioStart": 103.44,
+          "audioEnd": 105.8,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 106.02,
+          "sourceText": "全员：一片(儿)翠色葱葱明快又跳跃",
+          "audioStart": 106.68813829787234,
+          "audioEnd": 106.73813829787234,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 110,
+          "sourceText": "几瓣(儿)海棠山茶花儿相映笑",
+          "audioStart": 110.34,
+          "audioEnd": 114.56,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 114.17,
+          "sourceText": "再蘸浓墨潦草添只燕子闹",
+          "audioStart": 114.56,
+          "audioEnd": 117.18,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 118.34,
+          "sourceText": "红绳绕 来封一个大红包",
+          "audioStart": 118.68,
+          "audioEnd": 123.16,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 143.36,
+          "sourceText": "看你眼下又布满操劳",
+          "audioStart": 143.44,
+          "audioEnd": 146.2,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 147.4,
+          "sourceText": "编织橙黄蓝绿把烦恼全都忘掉",
+          "audioStart": 147.4,
+          "audioEnd": 152.56,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 152.27,
+          "sourceText": "抬手捧一把红枣",
+          "audioStart": 153.12,
+          "audioEnd": 156.02,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 155.64,
+          "sourceText": "小缘：骗怕生的小妹点灯睡觉",
+          "audioStart": 156.24005115089514,
+          "audioEnd": 156.29005115089515,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 160.09,
+          "sourceText": "会有鬼祟在夜晚来到",
+          "audioStart": 160.36,
+          "audioEnd": 163.92,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 163.75,
+          "sourceText": "她慌张 我偷笑",
+          "audioStart": 164.7,
+          "audioEnd": 168.18,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 167.92,
+          "sourceText": "连说不怕不怕 让我去赶跑",
+          "audioStart": 168.18,
+          "audioEnd": 172.9,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 187.26,
+          "sourceText": "我装作听不到 盘坐把碗檐(儿)敲",
+          "audioStart": 187.685,
+          "audioEnd": 192.3,
+          "similarity": 0.6447761194029851,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 192.23,
+          "sourceText": "全员：踩高跷 抓花包 撩一挂红衣鞭炮",
+          "audioStart": 192.6633389261745,
+          "audioEnd": 192.71333892617452,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 196.2,
+          "sourceText": "打年糕 串辣椒 抹花我的胭脂粉膏",
+          "audioStart": 196.64,
+          "audioEnd": 200.84,
+          "similarity": 0.7746835443037975,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 200.59,
+          "sourceText": "侃八卦 讲小道  等杯中茶酒减少",
+          "audioStart": 201.26,
+          "audioEnd": 205.02,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 204.73,
+          "sourceText": "将手上红包 塞进你棉袄",
+          "audioStart": 205.68,
+          "audioEnd": 207.88,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 220.6,
+          "sourceText": "拱手摇 同鞠一躬对眼笑",
+          "audioStart": 221.38,
+          "audioEnd": 225.44,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 227.27,
+          "sourceText": "全员：小麦面(儿)包饺 喜色上眉梢",
+          "audioStart": 228.06907530981888,
+          "audioEnd": 228.1190753098189,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 231.09,
+          "sourceText": "点柳翠 画春晓",
+          "audioStart": 231.9,
+          "audioEnd": 235.145,
+          "similarity": 0.8052631578947369,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 235.35,
+          "sourceText": "找旧样(儿)铜板(儿)穿一串(儿)吉兆",
+          "audioStart": 236.12,
+          "audioEnd": 239.72,
+          "similarity": 0.7304347826086957,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 239.45,
+          "sourceText": "把春意赠与明朝",
+          "audioStart": 240.28,
+          "audioEnd": 243.44,
+          "similarity": 0.6685714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 256.36,
+          "sourceText": "眯眼瞧 把红包塞进你棉袄",
+          "audioStart": 256.74,
+          "audioEnd": 260.68,
+          "similarity": 0.8584615384615385,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 264.45,
+          "sourceText": "几瓣(儿)海棠山茶花儿相映笑",
+          "audioStart": 264.8,
+          "audioEnd": 267.46,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 268.63,
+          "sourceText": "封着吉祥如意幸福快来到",
+          "audioStart": 269.68,
+          "audioEnd": 273.08,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 272.81,
+          "sourceText": "红绳绕 拆开春意大红包~",
+          "audioStart": 274.44,
+          "audioEnd": 278.36,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

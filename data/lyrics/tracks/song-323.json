@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-323",
       "rowKey": "红豆",
       "audioSha256": "16d532fc76bebea27b3caab177d2071b7dabb24b37cbac42fcdd0991c0dfe36f",
@@ -192,21 +192,26 @@
       "sourceSha256": "289941ee2d101d003493bc4142bd45bd469ad24b5f1bed927748a37dc16830fa",
       "durationSeconds": 258.858333,
       "humanVerified": false,
-      "evidenceSha256": "43bd90956814f876f372e4f4022084624cd368bee1e5fb056b71a926602f6745",
+      "evidenceSha256": "e22ecf494ad66c8de974b35dc8cf0cb49b7e61a7a4821ce2a75e27c550709298",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
             6,
             7,
             8,
             9,
             10,
             11,
-            12
-          ]
-        },
-        {
-          "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
             20,
             21,
             22,
@@ -216,6 +221,12 @@
             26,
             27,
             28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
             35,
             36,
             37,
@@ -231,6 +242,24 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 15.51,
+          "sourceText": "还没好好的感受",
+          "audioStart": 18.130000000000003,
+          "audioEnd": 22.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 20.45,
+          "sourceText": "雪花绽放的气候",
+          "audioStart": 22.56,
+          "audioEnd": 26.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 6,
           "sourceTime": 24.77,
@@ -291,6 +320,69 @@
           "sourceText": "有时候有时候",
           "audioStart": 52.66,
           "audioEnd": 56.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.86,
+          "sourceText": "我会相信一切有尽头",
+          "audioStart": 56.4,
+          "audioEnd": 61.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 59.08,
+          "sourceText": "相聚离开都有时候",
+          "audioStart": 61.2,
+          "audioEnd": 65.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 63.4,
+          "sourceText": "没有什么会永垂不朽",
+          "audioStart": 65.46,
+          "audioEnd": 69.04,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 67.86,
+          "sourceText": "可是我有时候",
+          "audioStart": 69.8,
+          "audioEnd": 74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 71.96,
+          "sourceText": "宁愿选择留恋不放手",
+          "audioStart": 74.76,
+          "audioEnd": 78.5,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 76.29,
+          "sourceText": "等到风景都看透",
+          "audioStart": 78.5,
+          "audioEnd": 82.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 80.51,
+          "sourceText": "也许你会",
+          "audioStart": 82.56,
+          "audioEnd": 84.38,
           "similarity": 1,
           "kind": "observed"
         },
@@ -376,6 +468,60 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 138.49,
+          "sourceText": "有时候有时候",
+          "audioStart": 138.36,
+          "audioEnd": 144.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 142.79,
+          "sourceText": "我会相信一切有尽头",
+          "audioStart": 144.52,
+          "audioEnd": 149.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 146.98,
+          "sourceText": "相聚离开都有时候",
+          "audioStart": 149.14,
+          "audioEnd": 153.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 151.27,
+          "sourceText": "没有什么会永垂不朽",
+          "audioStart": 153.38,
+          "audioEnd": 156.98,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 155.66,
+          "sourceText": "可是我有时候",
+          "audioStart": 157.64,
+          "audioEnd": 161.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 159.87,
+          "sourceText": "宁愿选择留恋不放手",
+          "audioStart": 161.9,
+          "audioEnd": 166.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 35,
           "sourceTime": 164.19,
           "sourceText": "等到风景都看透",
@@ -388,10 +534,10 @@
           "sourceIndex": 36,
           "sourceTime": 168.47,
           "sourceText": "也许你会",
-          "audioStart": 170.71237113402063,
-          "audioEnd": 170.76237113402064,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 170.42,
+          "audioEnd": 172.3,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,
@@ -460,10 +606,10 @@
           "sourceIndex": 45,
           "sourceTime": 217.76,
           "sourceText": "也许你会",
-          "audioStart": 220.04876712328766,
-          "audioEnd": 220.09876712328767,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 219.78,
+          "audioEnd": 221.62,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 46,

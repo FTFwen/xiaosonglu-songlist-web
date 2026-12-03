@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-234",
       "rowKey": "我可能放了假寒假",
       "audioSha256": "0342249516ad8e9e5b8cb45bef64b825a64fd19be1ddb5abd8cbef1023b80d7d",
@@ -194,15 +194,39 @@
       "sourceSha256": "b97381a45ec37b7dfa1cdcf2ff09b0a14d0a895a0a20b1860266c4e0022a6b2c",
       "durationSeconds": 156.015215,
       "humanVerified": false,
-      "evidenceSha256": "a44e6849c78aabfab94f764e4a09b51d6635571b0f07f043688c51967b3a953c",
+      "evidenceSha256": "7847636299b3c6f389bf887d101c647cfb584338e4c5347b777425451fb5c9fd",
       "sections": [
         {
           "sourceIndices": [
             7,
+            9,
             10,
             11,
+            12,
             13,
-            14
+            14,
+            16,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "sourceIndices": [
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
           ]
         }
       ],
@@ -214,6 +238,15 @@
           "audioStart": 30,
           "audioEnd": 33.72,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 32.84,
+          "sourceText": "终于练到了110级呀",
+          "audioStart": 34.64,
+          "audioEnd": 36.1,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -235,6 +268,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 44.1,
+          "sourceText": "番也没追完呀",
+          "audioStart": 46.02,
+          "audioEnd": 48.1,
+          "similarity": 0.7090909090909091,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 13,
           "sourceTime": 46.14,
           "sourceText": "假期怎么就要快没有了呐",
@@ -250,6 +292,168 @@
           "audioStart": 53.3,
           "audioEnd": 57.08,
           "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 56.17,
+          "sourceText": "年还没过完我就要开学啦",
+          "audioStart": 57.08,
+          "audioEnd": 61.70666666666667,
+          "similarity": 0.7672131147540985,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 61.259,
+          "sourceText": "作业还一笔没动",
+          "audioStart": 63.16,
+          "audioEnd": 64.86,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 62.808,
+          "sourceText": "心却还焦急躁动",
+          "audioStart": 65.1,
+          "audioEnd": 67.34,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 65.418,
+          "sourceText": "为什么寒假",
+          "audioStart": 67.34,
+          "audioEnd": 68.18,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 102.18,
+          "sourceText": "正在一分一秒流逝着",
+          "audioStart": 103.98,
+          "audioEnd": 106.56,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 105.12,
+          "sourceText": "想起了学校教室里的景色",
+          "audioStart": 106.92,
+          "audioEnd": 111.5,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 109.45,
+          "sourceText": "然而我依旧",
+          "audioStart": 111.41388593937319,
+          "audioEnd": 111.46388593937318,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 110.959,
+          "sourceText": "作业5分钟",
+          "audioStart": 112.98,
+          "audioEnd": 115.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 113.43,
+          "sourceText": "发呆两个小时",
+          "audioStart": 115.58,
+          "audioEnd": 117.36,
+          "similarity": 0.7200000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 115.459,
+          "sourceText": "假期又是慌慌忙忙地",
+          "audioStart": 117.68,
+          "audioEnd": 119.5,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 117.718,
+          "sourceText": "结束啦",
+          "audioStart": 119.78411384217335,
+          "audioEnd": 119.83411384217335,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 120.87,
+          "sourceText": "我可能放了假寒假",
+          "audioStart": 122.72,
+          "audioEnd": 126.44,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 125.248,
+          "sourceText": "年还没过完我就要开学啦",
+          "audioStart": 126.98,
+          "audioEnd": 130.14,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 128.439,
+          "sourceText": "那就祝你鸡年大吉吧",
+          "audioStart": 130.2911088504578,
+          "audioEnd": 130.3411088504578,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 130.349,
+          "sourceText": "假期还没休息够",
+          "audioStart": 132.273001017294,
+          "audioEnd": 132.32300101729402,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 132.129,
+          "sourceText": "失落却涌上心头",
+          "audioStart": 134.12,
+          "audioEnd": 136.58,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 134.759,
+          "sourceText": "为什么寒假",
+          "audioStart": 136.80259999999998,
+          "audioEnd": 136.8526,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 136.129,
+          "sourceText": "才这么点儿时间呐",
+          "audioStart": 138.2,
+          "audioEnd": 142.42,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         }
       ],

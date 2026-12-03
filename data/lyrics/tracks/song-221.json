@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-221",
       "rowKey": "歌鳥風月",
       "audioSha256": "a9bb1409c8fe10b5b61ac553200212cfaf20a049b247cfea715d0de11c74f898",
@@ -192,31 +192,54 @@
       "sourceSha256": "6ccfe71c288c7901098768133905bfc45c21153fdd392bfe32d2d27c7d8eb31b",
       "durationSeconds": 528.997211,
       "humanVerified": false,
-      "evidenceSha256": "11b1ef25a3d2c68f32bd7c767aa171378b77654537a4323d541bed629660b15c",
+      "evidenceSha256": "a11352fe799faaf4589b63318dfb0341e59e4020d9124d6bdecc3a50c6620d0c",
       "sections": [
         {
           "sourceIndices": [
+            13,
             14,
             15,
             16,
+            17,
             20,
+            21,
             22,
+            23,
             26,
-            27
-          ]
-        },
-        {
-          "sourceIndices": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            34,
             35,
             36,
             37,
+            38,
             39,
             40,
-            41
+            41,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            52
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 13,
+          "sourceTime": 69.55,
+          "sourceText": "すいこまれた",
+          "audioStart": 9.96,
+          "audioEnd": 15.06,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 14,
           "sourceTime": 75,
@@ -245,6 +268,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 17,
+          "sourceTime": 93,
+          "sourceText": "染める様な幻を",
+          "audioStart": 33.46,
+          "audioEnd": 35.519999999999996,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 20,
           "sourceTime": 106.5,
           "sourceText": "鳥に 風に 月に",
@@ -254,12 +286,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 112,
+          "sourceText": "結んだ糸を",
+          "audioStart": 52.78,
+          "audioEnd": 54.06,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 22,
           "sourceTime": 114,
           "sourceText": "そっと手繰り寄せるための",
           "audioStart": 54.06,
           "audioEnd": 60.57,
           "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 120.25,
+          "sourceText": "淡い祈り",
+          "audioStart": 61.62,
+          "audioEnd": 64.06,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         },
         {
@@ -278,6 +328,51 @@
           "audioStart": 97.42,
           "audioEnd": 101.76,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 162,
+          "sourceText": "夜渡る月の",
+          "audioStart": 103.76,
+          "audioEnd": 108.76,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 168,
+          "sourceText": "隠らく惜しも",
+          "audioStart": 109.019375,
+          "audioEnd": 109.069375,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 174.8,
+          "sourceText": "覚えず春の夢よと",
+          "audioStart": 114.98,
+          "audioEnd": 122.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 181.75,
+          "sourceText": "恋い焦がれた",
+          "audioStart": 122.76,
+          "audioEnd": 127.08,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 199,
+          "sourceText": "散る花の香もなき森を",
+          "audioStart": 139.68,
+          "audioEnd": 145.74,
+          "similarity": 0.631578947368421,
           "kind": "observed"
         },
         {
@@ -308,6 +403,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 38,
+          "sourceTime": 218.9,
+          "sourceText": "鳥よ 今宵 傍に",
+          "audioStart": 159.88,
+          "audioEnd": 164.4,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 39,
           "sourceTime": 224,
           "sourceText": "重ねた声を",
@@ -331,6 +435,78 @@
           "sourceText": "遠き冬の君に",
           "audioStart": 172.24,
           "audioEnd": 177.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 274,
+          "sourceText": "名前もない秘密の森を",
+          "audioStart": 215.02,
+          "audioEnd": 220.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 280,
+          "sourceText": "染める様な幻を",
+          "audioStart": 220.78,
+          "audioEnd": 226.7,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 286.35,
+          "sourceText": "咲かないのなら",
+          "audioStart": 226.96,
+          "audioEnd": 229.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 289,
+          "sourceText": "歌を餞とし",
+          "audioStart": 229.8638028169014,
+          "audioEnd": 229.9138028169014,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 293.45,
+          "sourceText": "鳥に 風に 月に",
+          "audioStart": 234.74,
+          "audioEnd": 239.08,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 299,
+          "sourceText": "結んだ糸を",
+          "audioStart": 239.96,
+          "audioEnd": 241.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 301,
+          "sourceText": "そっと手繰り寄せるための",
+          "audioStart": 241.5,
+          "audioEnd": 247.92,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 312,
+          "sourceText": "今も 遠き 君に",
+          "audioStart": 252.26,
+          "audioEnd": 260.2,
           "similarity": 1,
           "kind": "observed"
         }

@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-314",
       "rowKey": "如愿",
       "audioSha256": "c1b0f023005338777b29cb0dc82ab3f1f91060ce0fcf38f0466e5d97c32bcdd1",
@@ -193,7 +193,7 @@
       "sourceSha256": "d8df74518d0e6fd582eb265710a120aa8c34d0bb9343e25293da2db74faf6bc5",
       "durationSeconds": 296.84449,
       "humanVerified": false,
-      "evidenceSha256": "90dd9262fea4e75cd6e593f66b99d837c271d2051dc28a0755a46b8519009853",
+      "evidenceSha256": "27b4876a9c20afc87f2bc312ee04a739949722965bd20228caa78ffe93695daa",
       "sections": [
         {
           "sourceIndices": [
@@ -208,7 +208,30 @@
             15,
             16,
             17,
-            18
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48
           ]
         }
       ],
@@ -289,10 +312,10 @@
           "sourceIndex": 15,
           "sourceTime": 67.8,
           "sourceText": "你的手我蹒跚在牵",
-          "audioStart": 66.15014662756597,
-          "audioEnd": 66.20014662756597,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 66.12,
+          "audioEnd": 67.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -319,6 +342,213 @@
           "audioStart": 77.14,
           "audioEnd": 80.9,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 82.27,
+          "sourceText": "愿不枉啊 愿勇往啊",
+          "audioStart": 81.31369784172661,
+          "audioEnd": 81.3636978417266,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 85.63,
+          "sourceText": "这盛世每一天",
+          "audioStart": 85.22,
+          "audioEnd": 88.46,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 120.38,
+          "sourceText": "你是 岁月长河",
+          "audioStart": 118.12,
+          "audioEnd": 121.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 123.5,
+          "sourceText": "星火燃起的天空",
+          "audioStart": 122.14,
+          "audioEnd": 126.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 127.15,
+          "sourceText": "我是仰望者 就把你唱成歌",
+          "audioStart": 126.64,
+          "audioEnd": 132.68,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 134.84,
+          "sourceText": "你是 我之所来",
+          "audioStart": 132.68,
+          "audioEnd": 136.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 137.81,
+          "sourceText": "也是我心之所归",
+          "audioStart": 136.58,
+          "audioEnd": 140.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 142.87,
+          "sourceText": "世间所有路都将 与你相逢",
+          "audioStart": 141.68,
+          "audioEnd": 146.5,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 148.71,
+          "sourceText": "而我将 爱你所爱的人间",
+          "audioStart": 146.8,
+          "audioEnd": 150.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 152.49,
+          "sourceText": "愿你所愿的笑颜",
+          "audioStart": 151.16,
+          "audioEnd": 154.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 156.22,
+          "sourceText": "你的手我蹒跚在牵",
+          "audioStart": 154.5,
+          "audioEnd": 157.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 159.68,
+          "sourceText": "请带我去明天",
+          "audioStart": 158.08,
+          "audioEnd": 161.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 162.92,
+          "sourceText": "如果说 你曾苦过我的甜",
+          "audioStart": 161.38,
+          "audioEnd": 164.6,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 166.96,
+          "sourceText": "我愿活成你的愿",
+          "audioStart": 165.56,
+          "audioEnd": 168.26,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 170.59,
+          "sourceText": "愿不枉啊 愿勇往啊",
+          "audioStart": 168.86,
+          "audioEnd": 172.72,
+          "similarity": 0.7116279069767443,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 174.02,
+          "sourceText": "这盛世每一天",
+          "audioStart": 173.66,
+          "audioEnd": 177.46,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 179.03,
+          "sourceText": "山河无恙 烟火寻常",
+          "audioStart": 177.46,
+          "audioEnd": 179.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 213.43,
+          "sourceText": "我也将 见你未见的世界",
+          "audioStart": 211.36,
+          "audioEnd": 215.34,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 217.66,
+          "sourceText": "写你未写的诗篇",
+          "audioStart": 216.04,
+          "audioEnd": 219.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 221.14,
+          "sourceText": "天边的月 心中的念",
+          "audioStart": 219.5,
+          "audioEnd": 223.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 224.63,
+          "sourceText": "你永在我身边",
+          "audioStart": 223.06,
+          "audioEnd": 227.74,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 230.16,
+          "sourceText": "与你相约 一生清澈",
+          "audioStart": 228.34,
+          "audioEnd": 231.26,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 234.34,
+          "sourceText": "如你年轻的脸",
+          "audioStart": 233.42,
+          "audioEnd": 237.06,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

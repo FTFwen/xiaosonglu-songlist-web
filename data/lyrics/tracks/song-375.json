@@ -219,7 +219,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-375",
       "rowKey": "辞职信",
       "audioSha256": "cb3ab9500c250b25d3de4701d36b89cf648d33628e16ed404825ab873ce82f1d",
@@ -227,13 +227,14 @@
       "sourceSha256": "5043f505b20061aab506431ea74235aefb2ad1343196c95569a378363319f1da",
       "durationSeconds": 206.570333,
       "humanVerified": false,
-      "evidenceSha256": "4688f5c1c7a7c619da33f48dd333e6c11054044a7fc1b39f9f402976c1b47979",
+      "evidenceSha256": "7e02ad0b4d4dab12775434a023a9188d983696ba5dbd6b797c1cc869aed4c61a",
       "sections": [
         {
           "sourceIndices": [
             2,
             3,
             4,
+            5,
             6,
             7,
             8,
@@ -242,13 +243,20 @@
             11,
             12,
             13,
+            14,
             15,
             16,
             17,
             18,
+            19,
+            20,
             21,
             22,
+            23,
+            24,
             25,
+            26,
+            27,
             28,
             29,
             30,
@@ -258,6 +266,7 @@
             34,
             35,
             36,
+            37,
             38,
             39,
             40
@@ -293,6 +302,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 5,
+          "sourceTime": 31.315,
+          "sourceText": "蒸发成辞职信里两行鞠躬",
+          "audioStart": 31.38,
+          "audioEnd": 36.88,
+          "similarity": 0.7932203389830509,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 6,
           "sourceTime": 36.888,
           "sourceText": "饮料 第三杯 还是 这一种",
@@ -314,10 +332,10 @@
           "sourceIndex": 8,
           "sourceTime": 44.7,
           "sourceText": "曾幻想 有天在这 老态龙钟",
-          "audioStart": 45.15232021709634,
-          "audioEnd": 45.202320217096336,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 44.88,
+          "audioEnd": 47.84,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 9,
@@ -350,10 +368,10 @@
           "sourceIndex": 12,
           "sourceTime": 62.632,
           "sourceText": "哦也许吧 人总有逃不掉的痛",
-          "audioStart": 63.346201709401704,
-          "audioEnd": 63.3962017094017,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 63.56,
+          "audioEnd": 66.82,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
         },
         {
           "sourceIndex": 13,
@@ -362,6 +380,15 @@
           "audioStart": 67.96,
           "audioEnd": 71.48,
           "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 71.624,
+          "sourceText": "风不风 昨日种种 甩甩袖口",
+          "audioStart": 71.61333333333333,
+          "audioEnd": 75.86,
+          "similarity": 0.8347826086956522,
           "kind": "observed"
         },
         {
@@ -401,6 +428,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 19,
+          "sourceTime": 93.914,
+          "sourceText": "余额 瑜伽卡里 还没用空",
+          "audioStart": 94.34972598614875,
+          "audioEnd": 94.39972598614875,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 97.363,
+          "sourceText": "行李的内容 出乎意料的并不很重",
+          "audioStart": 97.86,
+          "audioEnd": 101.76,
+          "similarity": 0.7397260273972602,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 21,
           "sourceTime": 101.649,
           "sourceText": "书签停在 “追寻内心声音” 那课",
@@ -419,12 +464,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 23,
+          "sourceTime": 111.105,
+          "sourceText": "那高跟鞋踩过的旧梦",
+          "audioStart": 111.30089642359498,
+          "audioEnd": 111.35089642359497,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 114.625,
+          "sourceText": "袭来时为何摇着头却露出了笑容",
+          "audioStart": 114.91,
+          "audioEnd": 119.32,
+          "similarity": 0.8366197183098592,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 119.105,
           "sourceText": "颜色微艳的口红",
           "audioStart": 119.66,
           "audioEnd": 122.08,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 121.857,
+          "sourceText": "第一次用",
+          "audioStart": 122.46,
+          "audioEnd": 123.58,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 123.401,
+          "sourceText": "却意外的适合",
+          "audioStart": 123.58,
+          "audioEnd": 124.58,
+          "similarity": 0.6545454545454545,
           "kind": "observed"
         },
         {
@@ -467,10 +548,10 @@
           "sourceIndex": 32,
           "sourceTime": 145.846,
           "sourceText": "风不风 昨日种种 甩甩袖口",
-          "audioStart": 146.15515612397743,
-          "audioEnd": 146.20515612397745,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 146.02,
+          "audioEnd": 148.44,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
         },
         {
           "sourceIndex": 33,
@@ -507,6 +588,15 @@
           "audioEnd": 164.02,
           "similarity": 0.7142857142857143,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 164.262,
+          "sourceText": "云层下的城缩成了谁的掌纹",
+          "audioStart": 165.0559947643979,
+          "audioEnd": 165.1059947643979,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 38,

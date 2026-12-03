@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-258",
       "rowKey": "丑马",
       "audioSha256": "06a64da85d4501fcebf346d19e9ea75ee202ef36fec2614db3369b6535bc77c5",
@@ -197,20 +197,78 @@
       "sourceSha256": "7869b2808443af60c28b063bd7c84d3462846eab18262debd58924bcd519fe38",
       "durationSeconds": 229.141333,
       "humanVerified": false,
-      "evidenceSha256": "33596ece0622483fb5b2fb04de23b762f812ac8ac7cb76e7f3d83fbde0cfb54e",
+      "evidenceSha256": "177993a22d077544136d567129d7b8c836da8a4513191cf8d54eb25497c427c8",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
             6,
             7,
             8,
             9,
             10,
-            11
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 9.689,
+          "sourceText": "游乐园的所有彩色木马里",
+          "audioStart": 14.12,
+          "audioEnd": 16.52,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 14.942,
+          "sourceText": "你是阴暗角落中最丑陋的那一匹",
+          "audioStart": 18.4,
+          "audioEnd": 22.1,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 19.692,
+          "sourceText": "外貌怪异 身上还掉了油漆",
+          "audioStart": 23.38,
+          "audioEnd": 26.64,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 6,
           "sourceTime": 22.941,
@@ -263,6 +321,258 @@
           "audioStart": 51.66,
           "audioEnd": 54.22,
           "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 50.692,
+          "sourceText": "我知道你不甘当下",
+          "audioStart": 54.46,
+          "audioEnd": 56.8,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 53.192,
+          "sourceText": "现啊实啊 太复杂让时间作答",
+          "audioStart": 56.8,
+          "audioEnd": 60.8,
+          "similarity": 0.8262295081967213,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 56.942,
+          "sourceText": "眼中藏的海洋",
+          "audioStart": 60.8,
+          "audioEnd": 63.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 59.442,
+          "sourceText": "会冲刷旁人吵闹",
+          "audioStart": 63.48,
+          "audioEnd": 64.88,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 64.692,
+          "sourceText": "最奇怪的总 是你是你",
+          "audioStart": 69.02,
+          "audioEnd": 71.22,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 67.692,
+          "sourceText": "最独特的也 是你是你",
+          "audioStart": 71.22,
+          "audioEnd": 73.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 69.942,
+          "sourceText": "这世界 绝对不会 只有一个轴心",
+          "audioStart": 73.94,
+          "audioEnd": 78.28,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 74.688,
+          "sourceText": "最孤单的还 是你是你",
+          "audioStart": 78.28,
+          "audioEnd": 80.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 77.192,
+          "sourceText": "最心疼的是赌上所有安全感",
+          "audioStart": 80.82,
+          "audioEnd": 84.5,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 82.689,
+          "sourceText": "作为筹码/丑马的你",
+          "audioStart": 86.6,
+          "audioEnd": 88.68,
+          "similarity": 0.6631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 93.943,
+          "sourceText": "我们总在围绕着什么奔跑",
+          "audioStart": 97.62,
+          "audioEnd": 101.8,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 98.942,
+          "sourceText": "旋转木马 地铁环线 公转的轨道",
+          "audioStart": 102.44,
+          "audioEnd": 107.38,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 103.69,
+          "sourceText": "越长大同行的人却越少",
+          "audioStart": 107.38,
+          "audioEnd": 110.04,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 106.693,
+          "sourceText": "世界变大 还是我们变小",
+          "audioStart": 110.4,
+          "audioEnd": 115.28,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 146.692,
+          "sourceText": "和别人一样 精心雕刻",
+          "audioStart": 150.46,
+          "audioEnd": 153.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 149.192,
+          "sourceText": "而你却 把美丽卸了 悉心存着",
+          "audioStart": 153.4,
+          "audioEnd": 157.34,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 153.689,
+          "sourceText": "默默数过了 多少惊蛰",
+          "audioStart": 157.56,
+          "audioEnd": 159.34,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 156.193,
+          "sourceText": "风中等候着飞上天的那一刻",
+          "audioStart": 160.5,
+          "audioEnd": 163.36,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 161.44,
+          "sourceText": "洒满这片银河",
+          "audioStart": 165.26,
+          "audioEnd": 168.24,
+          "similarity": 0.7411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 165.943,
+          "sourceText": "最耀眼的也 是你是你",
+          "audioStart": 169.18,
+          "audioEnd": 172.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 168.442,
+          "sourceText": "这世界 绝对不会 只有一个轴心",
+          "audioStart": 172.28,
+          "audioEnd": 176.66,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 173.19,
+          "sourceText": "最坚强的还 是你是你",
+          "audioStart": 176.66,
+          "audioEnd": 179.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 175.44,
+          "sourceText": "最浪漫的是 咬破唇边不妥协",
+          "audioStart": 179.2,
+          "audioEnd": 182.42000000000002,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 179.691,
+          "sourceText": "拒绝被改变的你呀",
+          "audioStart": 183.84,
+          "audioEnd": 186.3,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 182.692,
+          "sourceText": "春分之后还剩了些许凉意",
+          "audioStart": 187.06,
+          "audioEnd": 191.36,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 187.442,
+          "sourceText": "四月的夜空还挂着参宿七",
+          "audioStart": 191.36,
+          "audioEnd": 194.34,
+          "similarity": 0.7578947368421053,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 192.441,
+          "sourceText": "我看见一匹丑马有了双翼",
+          "audioStart": 195.9,
+          "audioEnd": 199.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 195.692,
+          "sourceText": "飞进了七彩的云里",
+          "audioStart": 199.48,
+          "audioEnd": 202.64999999999998,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         }
       ],

@@ -174,7 +174,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1102",
       "rowKey": "小松绿-单相思",
       "audioSha256": "f645a1e4bb90cecb267ad4eb36d76a126bdab7532697cb0c1041f59f9ce508fd",
@@ -182,7 +182,7 @@
       "sourceSha256": "a4869043d21150504c4b1c13ef75da230e61416c00860e96feb916ba0dc9dc32",
       "durationSeconds": 201.890333,
       "humanVerified": false,
-      "evidenceSha256": "f28611cf28b8c6a1fb0c5016092a22a6fc3fcc7fc54e0fbc34589cbe2204f715",
+      "evidenceSha256": "b7aeea584ac8c1ff268f439a2dad84ca88340ec8e1db42782a9cf2e1e5eefadd",
       "sections": [
         {
           "sourceIndices": [
@@ -196,6 +196,8 @@
             10,
             11,
             12,
+            13,
+            14,
             15,
             16,
             17,
@@ -217,6 +219,7 @@
             33,
             34,
             35,
+            37,
             38
           ]
         }
@@ -309,6 +312,24 @@
           "sourceText": "お似合いの言葉が見つからないよ",
           "audioStart": 44.58,
           "audioEnd": 49.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 50.36,
+          "sourceText": "Darling 夢が叶ったの",
+          "audioStart": 49.97659259259259,
+          "audioEnd": 50.026592592592586,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 54.7,
+          "sourceText": "「愛してる」",
+          "audioStart": 54.56,
+          "audioEnd": 57.2,
           "similarity": 1,
           "kind": "observed"
         },
@@ -499,6 +520,15 @@
           "audioStart": 168.42,
           "audioEnd": 174.4,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 181.25,
+          "sourceText": "Darling 夢が叶ったの",
+          "audioStart": 180.44,
+          "audioEnd": 181.82,
+          "similarity": 0.7,
           "kind": "observed"
         },
         {

@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-296",
       "rowKey": "走马",
       "audioSha256": "1cc2a35f0be04c21374845d81279defe3dbff03e2395854ff05bde31a12f1848",
@@ -192,27 +192,59 @@
       "sourceSha256": "1b88b9380f3ddc9a595cc9c0e976446b55bd6ae9a4082baeffdd65741fe3bd6d",
       "durationSeconds": 237.546333,
       "humanVerified": false,
-      "evidenceSha256": "efe9b632247bcb199c57821e656163fdae55f9aeeaec4a571b1f97dd4b5ec8d4",
+      "evidenceSha256": "d354c93b12fac7538fa1f57ab43ede7f638d81f843b6063bf14d623f9ff6eae1",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            26,
+            27,
+            28,
             29,
             30,
             31,
+            33,
+            34,
             35,
             36,
             37,
             38,
             39,
             40,
+            41,
             42,
             43,
             45,
-            46
-          ]
-        },
-        {
-          "sourceIndices": [
+            46,
+            47,
+            48,
+            49,
+            50,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            59,
+            60,
             61,
             63,
             64,
@@ -225,6 +257,195 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 13.725999999999999,
+          "sourceText": "窗外雨都停了",
+          "audioStart": 15.099999999999998,
+          "audioEnd": 16.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 17.47,
+          "sourceText": "数着你的冷漠",
+          "audioStart": 18.72,
+          "audioEnd": 20.4,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 20.177,
+          "sourceText": "电话还没拨已经口渴",
+          "audioStart": 22.1,
+          "audioEnd": 25.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 23.177,
+          "sourceText": "为你熬的夜都冷了",
+          "audioStart": 25.22,
+          "audioEnd": 27.14,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 25.378,
+          "sourceText": "数的羊都跑了",
+          "audioStart": 27.56,
+          "audioEnd": 29.12,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 27.028,
+          "sourceText": "一个两个",
+          "audioStart": 29.12,
+          "audioEnd": 30.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 28.628,
+          "sourceText": "嘲笑我",
+          "audioStart": 30.7,
+          "audioEnd": 32.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 30.179,
+          "sourceText": "笑我耳朵失灵的",
+          "audioStart": 32.18,
+          "audioEnd": 33.36,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 33.329,
+          "sourceText": "笑我放你走了走了走了",
+          "audioStart": 34.92,
+          "audioEnd": 38.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 40.838,
+          "sourceText": "路人穿街过河",
+          "audioStart": 42.34,
+          "audioEnd": 44.44,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 42.338,
+          "sourceText": "好景只有片刻",
+          "audioStart": 44.44,
+          "audioEnd": 46.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 44.139,
+          "sourceText": "森林都会凋落",
+          "audioStart": 46.24,
+          "audioEnd": 47.24,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 45.839,
+          "sourceText": "风吹走云朵",
+          "audioStart": 47.82,
+          "audioEnd": 49.56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 47.641,
+          "sourceText": "你留给我的迷离扑朔",
+          "audioStart": 49.56,
+          "audioEnd": 51.66,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 50.692,
+          "sourceText": "岁月风干我的执着",
+          "audioStart": 52.74733319730667,
+          "audioEnd": 52.79733319730667,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 52.542,
+          "sourceText": "我还是把回忆紧握",
+          "audioStart": 54.68,
+          "audioEnd": 57.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 55.394,
+          "sourceText": "太多都散落",
+          "audioStart": 57.36,
+          "audioEnd": 59.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 60.394,
+          "sourceText": "难过时你走了走了走了",
+          "audioStart": 62.42,
+          "audioEnd": 68.56,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 68.244,
+          "sourceText": "过了很久终于我愿抬头看",
+          "audioStart": 69.84,
+          "audioEnd": 73.5,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 71.65,
+          "sourceText": "你就在对岸走得好慢",
+          "audioStart": 73.5,
+          "audioEnd": 76.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 73.995,
+          "sourceText": "任由我独自在假寐与现实之间两难",
+          "audioStart": 76.7,
+          "audioEnd": 83.28,
+          "similarity": 0.7807228915662651,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 29,
           "sourceTime": 82.256,
@@ -250,6 +471,24 @@
           "audioStart": 90.2,
           "audioEnd": 93.64,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 109.365,
+          "sourceText": "浪漫无处消磨",
+          "audioStart": 111.04,
+          "audioEnd": 113.1,
+          "similarity": 0.84375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 110.915,
+          "sourceText": "无聊伴着生活",
+          "audioStart": 113.21,
+          "audioEnd": 114.72,
+          "similarity": 0.6387096774193549,
           "kind": "observed"
         },
         {
@@ -307,12 +546,21 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 41,
+          "sourceTime": 124.87,
+          "sourceText": "都散了",
+          "audioStart": 126.88,
+          "audioEnd": 128.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 42,
           "sourceTime": 126.171,
           "sourceText": "散了太多无关的",
           "audioStart": 128.02,
-          "audioEnd": 130.98,
-          "similarity": 0.7142857142857143,
+          "audioEnd": 129.46,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -338,8 +586,116 @@
           "sourceTime": 140.278,
           "sourceText": "你就在对岸走得好慢",
           "audioStart": 142.4,
-          "audioEnd": 144.82,
-          "similarity": 0.7058823529411765,
+          "audioEnd": 143.62,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 143.378,
+          "sourceText": "任由我独自在假寐与现实之间两难",
+          "audioStart": 145.26,
+          "audioEnd": 151.66,
+          "similarity": 0.8357142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 150.542,
+          "sourceText": "过了很久终于我愿抬头看",
+          "audioStart": 151.66,
+          "audioEnd": 155.92,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 153.143,
+          "sourceText": "你就在对岸等我勇敢",
+          "audioStart": 155.92,
+          "audioEnd": 158.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 157.2,
+          "sourceText": "你还是我的我的我的",
+          "audioStart": 158.8,
+          "audioEnd": 162.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 164.301,
+          "sourceText": "过了很久终于我愿抬头看",
+          "audioStart": 165.98000000000002,
+          "audioEnd": 169.58,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 167.652,
+          "sourceText": "你就在对岸走得好慢",
+          "audioStart": 169.58,
+          "audioEnd": 172.74,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 170.616,
+          "sourceText": "任由我独自在假寐与现实之间两难",
+          "audioStart": 172.74,
+          "audioEnd": 178.94,
+          "similarity": 0.8785714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 179.033,
+          "sourceText": "过了很久终于我愿抬头看",
+          "audioStart": 180.26,
+          "audioEnd": 183.28,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 181.384,
+          "sourceText": "你就在对岸等我勇敢",
+          "audioStart": 183.28,
+          "audioEnd": 186.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 184.488,
+          "sourceText": "你还是我的我的我的",
+          "audioStart": 186.26,
+          "audioEnd": 189.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 205.354,
+          "sourceText": "浪漫无处消磨",
+          "audioStart": 207.51999999999998,
+          "audioEnd": 209.12,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 206.904,
+          "sourceText": "无聊伴着生活",
+          "audioStart": 209.22,
+          "audioEnd": 210.7,
+          "similarity": 0.6967741935483871,
           "kind": "observed"
         },
         {
@@ -391,10 +747,10 @@
           "sourceIndex": 67,
           "sourceTime": 220.817,
           "sourceText": "都散了",
-          "audioStart": 222.97209202322082,
-          "audioEnd": 223.02209202322084,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 222.9,
+          "audioEnd": 224.02,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 68,

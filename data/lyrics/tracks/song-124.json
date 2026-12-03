@@ -160,7 +160,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-124",
       "rowKey": "小半",
       "audioSha256": "d9bb7dfddaf1012fda0509723bdc501fd49efd2def3ac086c8abd2c10969826d",
@@ -168,10 +168,15 @@
       "sourceSha256": "cb2337cd234315c9d2b97501a76bd6683b9c3f69a3b1b419407e41552e2a818c",
       "durationSeconds": 297.268667,
       "humanVerified": false,
-      "evidenceSha256": "a3f748be1734490eaabee4da775ca9f97f254881a0d05a047b4738be18223322",
+      "evidenceSha256": "886c3a4d2763fe5e49b1e0b721ef6c9f4eb5c08e19e43dc76f83dd8f059ac0eb",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
             8,
             9,
             10,
@@ -184,21 +189,90 @@
             17,
             18,
             19,
+            20,
+            21,
             22,
+            23,
             24,
             25,
             26,
             27,
             28,
+            29,
             30,
+            31,
+            32,
+            33,
+            34,
+            35,
             36,
             37,
             38,
-            39
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 1.96,
+          "sourceText": "左顾右盼不自然的暗自喜欢",
+          "audioStart": 6.44,
+          "audioEnd": 10.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 6.34,
+          "sourceText": "偷偷搭讪总没完地坐立难安",
+          "audioStart": 10.06,
+          "audioEnd": 14.26,
+          "similarity": 0.815625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 10.53,
+          "sourceText": "试探说晚安 多空泛又心酸",
+          "audioStart": 14.72,
+          "audioEnd": 21.04,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 17.09,
+          "sourceText": "低头呢喃",
+          "audioStart": 21.28749714285714,
+          "audioEnd": 21.337497142857142,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 19.28,
+          "sourceText": "对你的偏爱太过于明目张胆",
+          "audioStart": 23.48,
+          "audioEnd": 27.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 8,
           "sourceTime": 23.62,
@@ -308,12 +382,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 20,
+          "sourceTime": 86.42,
+          "sourceText": "不算",
+          "audioStart": 90.7128216704289,
+          "audioEnd": 90.76282167042889,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 91.5,
+          "sourceText": "灯火阑珊",
+          "audioStart": 95.38,
+          "audioEnd": 97.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 22,
           "sourceTime": 93.67,
           "sourceText": "我的心借了你的光是明是暗",
           "audioStart": 97.48,
           "audioEnd": 101.22,
           "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 97.81,
+          "sourceText": "笑自己情绪太泛滥形只影单",
+          "audioStart": 102,
+          "audioEnd": 103.68,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -347,10 +448,10 @@
           "sourceIndex": 27,
           "sourceTime": 115.24,
           "sourceText": "在原地打转的小丑伤心不断",
-          "audioStart": 119.37474167623421,
-          "audioEnd": 119.4247416762342,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 119.44,
+          "audioEnd": 123.8,
+          "similarity": 0.7643835616438357,
+          "kind": "observed"
         },
         {
           "sourceIndex": 28,
@@ -362,12 +463,66 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 125.99,
+          "sourceText": "释然 慵懒 尽欢 时间风干后你与我再无关",
+          "audioStart": 133.28,
+          "audioEnd": 138.66,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 30,
           "sourceTime": 134.65,
           "sourceText": "没答案 怎么办 看不惯自我欺瞒",
           "audioStart": 138.66,
-          "audioEnd": 142.16,
-          "similarity": 0.8181818181818182,
+          "audioEnd": 146.7,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 142.58,
+          "sourceText": "纵容着 喜欢的 讨厌的 宠溺的 厌倦的",
+          "audioStart": 146.7,
+          "audioEnd": 152.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 148.21,
+          "sourceText": "一个个慢慢黯淡",
+          "audioStart": 152.36,
+          "audioEnd": 155.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 151.21,
+          "sourceText": "纵容着 任性的 随意的 放肆的 轻易的",
+          "audioStart": 155.5,
+          "audioEnd": 161.12,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 156.85,
+          "sourceText": "将所有欢脱倾翻",
+          "audioStart": 161.12,
+          "audioEnd": 163.88666666666666,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 159.92,
+          "sourceText": "不应该 太心软 不大胆 太死板 不果断",
+          "audioStart": 164.16,
+          "audioEnd": 169,
+          "similarity": 0.9285714285714286,
           "kind": "observed"
         },
         {
@@ -404,6 +559,141 @@
           "audioStart": 199.98,
           "audioEnd": 204.6,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 200.49,
+          "sourceText": "是谁在泛泛而谈",
+          "audioStart": 204.6,
+          "audioEnd": 207.02,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 203.62,
+          "sourceText": "任由着 你来了 你笑了 你走了 不看我",
+          "audioStart": 208.74,
+          "audioEnd": 212.7,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 209.06,
+          "sourceText": "与理所当然分摊",
+          "audioStart": 213.4,
+          "audioEnd": 215.8,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 212.5,
+          "sourceText": "不明白 残存的 没用的 多余的 不必的",
+          "audioStart": 216.6,
+          "audioEnd": 222.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 217.84,
+          "sourceText": "破烂也在手紧攥",
+          "audioStart": 222.24,
+          "audioEnd": 224.5,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 221.05,
+          "sourceText": "不明白 谁赧然 谁无端 谁古板 谁极端",
+          "audioStart": 225.3,
+          "audioEnd": 230.82,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 226.53,
+          "sourceText": "无辜不知所以然",
+          "audioStart": 230.82,
+          "audioEnd": 232.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 229.93,
+          "sourceText": "纵容着 喜欢的 讨厌的 宠溺的 厌倦的（不管）",
+          "audioStart": 234.25133640552997,
+          "audioEnd": 234.30133640552998,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 235.21,
+          "sourceText": "一个个慢慢黯淡",
+          "audioStart": 239.58,
+          "audioEnd": 241.38,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 239.63,
+          "sourceText": "纵容着 任性的 随意的 放肆的 轻易的",
+          "audioStart": 244.02,
+          "audioEnd": 248.42,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 243.99,
+          "sourceText": "将所有欢脱倾翻",
+          "audioStart": 248.42,
+          "audioEnd": 250.92,
+          "similarity": 0.7772727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 247.52,
+          "sourceText": "不应该 太心软 不大胆 太死板 不果断",
+          "audioStart": 251.48,
+          "audioEnd": 256.46,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 252.77,
+          "sourceText": "玩弄着肆无忌惮",
+          "audioStart": 257.74,
+          "audioEnd": 260.18,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 255.95,
+          "sourceText": "不应该 舍弃了 死心了 放手了 断念了",
+          "audioStart": 260.18,
+          "audioEnd": 264.72,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 261.47,
+          "sourceText": "无可奈何不耐烦",
+          "audioStart": 266.28,
+          "audioEnd": 268.6,
+          "similarity": 0.7692307692307693,
           "kind": "observed"
         }
       ],

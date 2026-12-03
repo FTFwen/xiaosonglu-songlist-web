@@ -158,7 +158,7 @@
     "timedLineCount": 52
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-52-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -202,15 +202,419 @@
         "candidate": {
           "audioSeconds": 240.64,
           "endSeconds": 240.92,
-          "similarity": 0.0,
+          "similarity": 0,
           "recognizedText": "月",
           "meanProbability": 0.048,
           "tokenPrefixOnly": false
         },
-        "residualSeconds": -6.0
+        "residualSeconds": -6
       }
     ],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-52",
+      "rowKey": "爱情讯息",
+      "audioSha256": "cc20351c09924d623cfa05b596a8c72c7fea3ea8e336dae84f88bcaadd4c980a",
+      "sourceId": 233888,
+      "sourceSha256": "8c4f060e47a96d1f171b2dccca8b92e255454ed1d3ede253cb8c4f66f7cbfb30",
+      "durationSeconds": 278.68644,
+      "humanVerified": false,
+      "evidenceSha256": "2eda2626c540e9ef26c0f0954b0bda3da7213ebd71206a2b0f3d8cd0f79822e9",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            31,
+            32,
+            33,
+            34,
+            35,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 31.29,
+          "sourceText": "那又怎样 让自己习惯这个频率",
+          "audioStart": 31.78,
+          "audioEnd": 38.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 37.69,
+          "sourceText": "或许是吧 爱情不是个完美旋律",
+          "audioStart": 38.88,
+          "audioEnd": 45.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 44.07,
+          "sourceText": "如果可以 偶尔任性应该也没关系",
+          "audioStart": 45.18,
+          "audioEnd": 51.099999999999994,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 50.5,
+          "sourceText": "心情也会下起大雨不会太美丽啊",
+          "audioStart": 51.1,
+          "audioEnd": 57,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 56.9,
+          "sourceText": "那就追吧 不要让自己放弃决定",
+          "audioStart": 58.14,
+          "audioEnd": 64.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 63.16,
+          "sourceText": "每次相遇",
+          "audioStart": 64.52,
+          "audioEnd": 67.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 66,
+          "sourceText": "都会有一种让人感动的美丽",
+          "audioStart": 67.24,
+          "audioEnd": 72.24,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 71.17,
+          "sourceText": "每天一张开眼睛就会想到你",
+          "audioStart": 72.24,
+          "audioEnd": 77.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 83.71,
+          "sourceText": "想念变成空气在叹息",
+          "audioStart": 83.74000000000001,
+          "audioEnd": 88.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 86.93,
+          "sourceText": "多么想要躺在你怀里",
+          "audioStart": 88.04,
+          "audioEnd": 91.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 90.08,
+          "sourceText": "那是爱情",
+          "audioStart": 91.32,
+          "audioEnd": 92.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 91.15,
+          "sourceText": "带来的讯息让自己傻的很确定",
+          "audioStart": 92.58,
+          "audioEnd": 97.7,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 96.42,
+          "sourceText": "想念变成空气在叹息",
+          "audioStart": 97.7,
+          "audioEnd": 100.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 99.43,
+          "sourceText": "拥抱心中最真的感应 调整呼吸",
+          "audioStart": 100.92,
+          "audioEnd": 105.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 103.91,
+          "sourceText": "写着不管多少时间我都会等你",
+          "audioStart": 105.24,
+          "audioEnd": 114.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 120.86,
+          "sourceText": "不管怎样",
+          "audioStart": 122.03999999999999,
+          "audioEnd": 124.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 123.6,
+          "sourceText": "虽然人们总说爱情会很受伤",
+          "audioStart": 124.9,
+          "audioEnd": 130.14,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 163.47,
+          "sourceText": "需要勇气来面对决心",
+          "audioStart": 165.02,
+          "audioEnd": 168.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 166.64,
+          "sourceText": "调整呼吸 写下",
+          "audioStart": 168.20784240150093,
+          "audioEnd": 168.25784240150094,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 168.8,
+          "sourceText": "不管多少时间我会等你",
+          "audioStart": 170.38,
+          "audioEnd": 174.7,
+          "similarity": 0.7000000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 173.59,
+          "sourceText": "相信 要相信",
+          "audioStart": 174.7,
+          "audioEnd": 177.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 176.04,
+          "sourceText": "幸福它终将会越靠越近",
+          "audioStart": 177.68,
+          "audioEnd": 180.64000000000001,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 198.93,
+          "sourceText": "想念变成空气在叹息",
+          "audioStart": 199.57999999999998,
+          "audioEnd": 203.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 201.88,
+          "sourceText": "多么想要躺在你怀里",
+          "audioStart": 203.24,
+          "audioEnd": 206.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 205.03,
+          "sourceText": "那是爱情带来的讯息",
+          "audioStart": 206.46,
+          "audioEnd": 209.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 208.2,
+          "sourceText": "让自己傻的很确定",
+          "audioStart": 209.52,
+          "audioEnd": 212.92,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 211.66,
+          "sourceText": "想念变成空气在叹息",
+          "audioStart": 212.92,
+          "audioEnd": 216.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 214.69,
+          "sourceText": "拥抱心中最真的感应",
+          "audioStart": 216.06,
+          "audioEnd": 219.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 217.94,
+          "sourceText": "调整呼吸 写着",
+          "audioStart": 219.26,
+          "audioEnd": 221.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 219.94,
+          "sourceText": "不管多少时间我会等你",
+          "audioStart": 221.32,
+          "audioEnd": 225.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 224.47,
+          "sourceText": "想念变成空气在叹息",
+          "audioStart": 225.72,
+          "audioEnd": 228.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 227.48,
+          "sourceText": "多么想要躺在你怀里",
+          "audioStart": 228.86,
+          "audioEnd": 232.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 230.66,
+          "sourceText": "那是爱情带来的讯息",
+          "audioStart": 232.04,
+          "audioEnd": 235.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 233.8,
+          "sourceText": "让自己傻的很确定",
+          "audioStart": 235.12,
+          "audioEnd": 238.44,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 237.08,
+          "sourceText": "爱情总是不能被预期",
+          "audioStart": 238.44,
+          "audioEnd": 241.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 240.4,
+          "sourceText": "需要勇气来面对决心",
+          "audioStart": 241.66,
+          "audioEnd": 245.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 243.73,
+          "sourceText": "调整呼吸 写下",
+          "audioStart": 245.17333333333335,
+          "audioEnd": 247.28,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 246.03,
+          "sourceText": "不管多少时间我会等你",
+          "audioStart": 247.28,
+          "audioEnd": 249.6,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

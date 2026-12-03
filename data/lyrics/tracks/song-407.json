@@ -176,7 +176,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-407",
       "rowKey": "情绪未响应",
       "audioSha256": "7bff171d4634f97ed471b4257cbb2c6aead6d966de9003dbaac98ecc6d813bf2",
@@ -184,7 +184,7 @@
       "sourceSha256": "54b449d5c6e5e61ad35b3bf800d9b662708fea3d8998eaf98cfecf6e3567d64b",
       "durationSeconds": 370.154333,
       "humanVerified": false,
-      "evidenceSha256": "0e3b62a0b388308b71d67f9f009e4a3ab3cf0b84f9d9b3b0b5737e04c40a39f5",
+      "evidenceSha256": "0e305e58011020ef9d9e0036dee98ec5bed34a0ca131487331b892ef044c0fe9",
       "sections": [
         {
           "sourceIndices": [
@@ -192,6 +192,7 @@
             4,
             5,
             6,
+            7,
             8,
             9,
             10,
@@ -202,6 +203,7 @@
             15,
             16,
             17,
+            18,
             19,
             20,
             21,
@@ -214,6 +216,7 @@
             28,
             29,
             30,
+            31,
             32,
             33,
             34,
@@ -235,6 +238,7 @@
             50,
             51,
             52,
+            53,
             54,
             55,
             56,
@@ -250,7 +254,8 @@
             66,
             67,
             68,
-            69
+            69,
+            70
           ]
         }
       ],
@@ -289,6 +294,15 @@
           "audioStart": 52.96,
           "audioEnd": 57.14,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 54.307,
+          "sourceText": "还在提醒",
+          "audioStart": 57.14,
+          "audioEnd": 58.88,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -340,10 +354,10 @@
           "sourceIndex": 13,
           "sourceTime": 81.692,
           "sourceText": "都想回避",
-          "audioStart": 85.18451612903226,
-          "audioEnd": 85.23451612903226,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 84.66,
+          "audioEnd": 86.26,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 14,
@@ -358,19 +372,19 @@
           "sourceIndex": 15,
           "sourceTime": 86.292,
           "sourceText": "在失去",
-          "audioStart": 89.71594462540718,
-          "audioEnd": 89.76594462540717,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 89.36,
+          "audioEnd": 92.08,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
           "sourceTime": 89.388,
           "sourceText": "向人生抛一枚硬币",
-          "audioStart": 92.4955374592834,
-          "audioEnd": 92.5455374592834,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 92.46,
+          "audioEnd": 93.94,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
         },
         {
           "sourceIndex": 17,
@@ -378,6 +392,15 @@
           "sourceText": "唯一确定的是得到不确定",
           "audioStart": 95.9,
           "audioEnd": 100.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 97.108,
+          "sourceText": "期待太多",
+          "audioStart": 100.04,
+          "audioEnd": 102.36,
           "similarity": 1,
           "kind": "observed"
         },
@@ -412,10 +435,10 @@
           "sourceIndex": 22,
           "sourceTime": 110.852,
           "sourceText": "一旦升温就预示着",
-          "audioStart": 113.99567010309278,
-          "audioEnd": 114.04567010309277,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 113.74,
+          "audioEnd": 117.24,
+          "similarity": 0.72,
+          "kind": "observed"
         },
         {
           "sourceIndex": 23,
@@ -490,6 +513,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 31,
+          "sourceTime": 145.165,
+          "sourceText": "你可以哭 没有关系",
+          "audioStart": 148.1,
+          "audioEnd": 150.7,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 163.133,
           "sourceText": "艰难维系的热情",
@@ -538,10 +570,10 @@
           "sourceIndex": 37,
           "sourceTime": 188.085,
           "sourceText": "在失去",
-          "audioStart": 189.9964383561644,
-          "audioEnd": 190.0464383561644,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 188.78,
+          "audioEnd": 191.58,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 38,
@@ -556,19 +588,19 @@
           "sourceIndex": 39,
           "sourceTime": 192.613,
           "sourceText": "把自己关进偏执做的壳里",
-          "audioStart": 194.53799134199136,
-          "audioEnd": 194.58799134199137,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 195.3,
+          "audioEnd": 199.4,
+          "similarity": 0.8035714285714286,
+          "kind": "observed"
         },
         {
           "sourceIndex": 40,
           "sourceTime": 196.477,
           "sourceText": "一鼓作气",
-          "audioStart": 198.9205367965368,
-          "audioEnd": 198.9705367965368,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 199.4,
+          "audioEnd": 201.74,
+          "similarity": 0.75,
+          "kind": "observed"
         },
         {
           "sourceIndex": 41,
@@ -679,6 +711,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 53,
+          "sourceTime": 241.094,
+          "sourceText": "你可以哭 没有关系",
+          "audioStart": 244.96,
+          "audioEnd": 248.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 54,
           "sourceTime": 276.486,
           "sourceText": "我在意 在意 在意",
@@ -736,10 +777,10 @@
           "sourceIndex": 60,
           "sourceTime": 296.007,
           "sourceText": "最宝贵的超能力",
-          "audioStart": 298.91954397394136,
-          "audioEnd": 298.96954397394137,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 298.64,
+          "audioEnd": 300.02,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
         },
         {
           "sourceIndex": 61,
@@ -820,6 +861,15 @@
           "audioStart": 332.4,
           "audioEnd": 334.1,
           "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 331.903,
+          "sourceText": "早点休息",
+          "audioStart": 334.1,
+          "audioEnd": 337.54,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

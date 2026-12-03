@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-318",
       "rowKey": "传奇",
       "audioSha256": "b827359c68307817dc3619e4ffedbc6bd9f6587b35bf37fbe87bcb6f46631b86",
@@ -192,10 +192,19 @@
       "sourceSha256": "a82d5a2a082205a16523d2b4eaf8591495f77ffd721bfbea0662a8305adb5589",
       "durationSeconds": 290.965333,
       "humanVerified": false,
-      "evidenceSha256": "31b18c2f87d5a78c51270ee72e2bea8f5b09ee8f174fadb74c2543c2cadb522b",
+      "evidenceSha256": "2772428ea6038ada6540a4899ba4d0e150bb0f4556f4ce0c8b4f2e5e98edfa0a",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
             12,
             13,
             14,
@@ -204,11 +213,103 @@
             17,
             18,
             19,
-            20
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 36.357,
+          "sourceText": "只是因为在人群中 多看了你一眼",
+          "audioStart": 34.9,
+          "audioEnd": 41.78,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 44.009,
+          "sourceText": "再也没能忘掉你容颜",
+          "audioStart": 41.78,
+          "audioEnd": 49.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 51.488,
+          "sourceText": "梦想着偶然能有一天再相见",
+          "audioStart": 49.24,
+          "audioEnd": 56.44,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 58.778,
+          "sourceText": "从此我开始孤单思念",
+          "audioStart": 56.44,
+          "audioEnd": 63.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 65.598,
+          "sourceText": "想你时 你在天边",
+          "audioStart": 63.78,
+          "audioEnd": 70.64,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 73.398,
+          "sourceText": "想你时 你在眼前",
+          "audioStart": 72.2,
+          "audioEnd": 76.74,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 80.599,
+          "sourceText": "想你时 你在脑海",
+          "audioStart": 78.38,
+          "audioEnd": 84.74,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 88.799,
+          "sourceText": "想你时 你在心田",
+          "audioStart": 85.6,
+          "audioEnd": 92.74,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 96.299,
+          "sourceText": "宁愿相信我们前世有约",
+          "audioStart": 94.18,
+          "audioEnd": 98.46,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 12,
           "sourceTime": 101.899,
@@ -288,6 +389,105 @@
           "audioStart": 194.82000000000002,
           "audioEnd": 200.28,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 203.698,
+          "sourceText": "想你时 你在脑海",
+          "audioStart": 201.92,
+          "audioEnd": 208.76,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 211.489,
+          "sourceText": "想你时 你在心田",
+          "audioStart": 208.76,
+          "audioEnd": 216.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 220.28,
+          "sourceText": "宁愿相信我们前世有约",
+          "audioStart": 217.62,
+          "audioEnd": 222.14,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 225.799,
+          "sourceText": "今生的爱情故事 不会再改变",
+          "audioStart": 223.28,
+          "audioEnd": 231.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 234.168,
+          "sourceText": "宁愿用这一生等你发现",
+          "audioStart": 232.88,
+          "audioEnd": 238.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 240.459,
+          "sourceText": "我一直在你身旁 从未走远",
+          "audioStart": 238.66,
+          "audioEnd": 242.96,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 249.489,
+          "sourceText": "宁愿相信我们前世有约",
+          "audioStart": 246.28,
+          "audioEnd": 252.14,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 255.459,
+          "sourceText": "今生的爱情故事 不会再改变",
+          "audioStart": 254.14,
+          "audioEnd": 261.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 264.67,
+          "sourceText": "宁愿用这一生等你发现",
+          "audioStart": 262.78,
+          "audioEnd": 268.28,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 270.438,
+          "sourceText": "我一直在你身旁 从未走远",
+          "audioStart": 268.28,
+          "audioEnd": 277.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 280.2,
+          "sourceText": "只是因为在人群中 多看了你一眼",
+          "audioStart": 277.5,
+          "audioEnd": 285.16,
+          "similarity": 0.9230769230769231,
           "kind": "observed"
         }
       ],

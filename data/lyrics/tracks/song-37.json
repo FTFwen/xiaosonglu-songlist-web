@@ -161,11 +161,11 @@
     "timedLineCount": 39
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-37-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 269.119,
+    "audioDurationSeconds": 269.12,
     "sourceFirstLine": {
       "t": 24.17,
       "text": "绘/PV/间奏文案：乜"
@@ -173,7 +173,7 @@
     "anchorCandidate": {
       "audioSeconds": 22.56,
       "endSeconds": 23.2,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.031,
       "tokenPrefixOnly": false
@@ -181,6 +181,224 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-37",
+      "rowKey": "目的论",
+      "audioSha256": "8bac8ac98a62667846a65a62f5d76ecea90e459613afdca3fe26ed6ec2b6fa2b",
+      "sourceId": 420400455,
+      "sourceSha256": "980d3531608ee8a066b75df9e661c1157037e355eba9a8ece5e4e02c0d9638bf",
+      "durationSeconds": 269.119796,
+      "humanVerified": false,
+      "evidenceSha256": "65d711a39e70b7c80ba4785125e42fba12d90019170ca1c669d1f98c3b5a38f3",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "sourceIndices": [
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 40.59,
+          "sourceText": "若向深渊之中凝望",
+          "audioStart": 41.26,
+          "audioEnd": 46.04,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 46.11,
+          "sourceText": "便会坠入漆黑夜空",
+          "audioStart": 46.04,
+          "audioEnd": 51,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 51.39,
+          "sourceText": "零落的星光划过我的周身",
+          "audioStart": 52.24,
+          "audioEnd": 57.78,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 88.2,
+          "sourceText": "守护的人也消失不见",
+          "audioStart": 87.78,
+          "audioEnd": 93.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 93.52,
+          "sourceText": "迎接泪水干涸的世界",
+          "audioStart": 93.58,
+          "audioEnd": 97.9,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 98.98,
+          "sourceText": "独自去向的终点",
+          "audioStart": 98.88,
+          "audioEnd": 104.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 126.74,
+          "sourceText": "屹立山顶那座雕像",
+          "audioStart": 127.76,
+          "audioEnd": 131.92,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 132.12,
+          "sourceText": "不知究竟来自何方",
+          "audioStart": 131.92,
+          "audioEnd": 137.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 137.52,
+          "sourceText": "无数夜晚他只静默地",
+          "audioStart": 137.38,
+          "audioEnd": 142.31,
+          "similarity": 0.7578947368421053,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 142.31,
+          "sourceText": "将那星空眺望",
+          "audioStart": 143.22,
+          "audioEnd": 147,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 147.24,
+          "sourceText": "一句从未说出口的话",
+          "audioStart": 147,
+          "audioEnd": 152.7,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 152.66,
+          "sourceText": "一双从未牵起过的手",
+          "audioStart": 153.12,
+          "audioEnd": 158.04,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 158.03,
+          "sourceText": "只有泪水干涸不再流",
+          "audioStart": 158.04,
+          "audioEnd": 163.42,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 163.51,
+          "sourceText": "思念何处是尽头",
+          "audioStart": 163.42,
+          "audioEnd": 169.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 228.03,
+          "sourceText": "独自去向的终点",
+          "audioStart": 227.84,
+          "audioEnd": 233.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 233.22,
+          "sourceText": "求你让我再见他一面",
+          "audioStart": 233.2,
+          "audioEnd": 238.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 238.51,
+          "sourceText": "哪怕只是短短的一眼",
+          "audioStart": 238.54,
+          "audioEnd": 244.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 243.88,
+          "sourceText": "最终泪水干涸也情愿",
+          "audioStart": 244.55333333333334,
+          "audioEnd": 249.44,
+          "similarity": 0.8081632653061225,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 249.38,
+          "sourceText": "情愿回归最初起点",
+          "audioStart": 249.44,
+          "audioEnd": 255.36,
+          "similarity": 0.875,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

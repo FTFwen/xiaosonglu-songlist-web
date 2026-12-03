@@ -161,7 +161,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-114",
       "rowKey": "初恋日記",
       "audioSha256": "ce86ed4fd539d0b43a08052780da607f46362a060b7ce1f3687a826de8b90eeb",
@@ -169,23 +169,31 @@
       "sourceSha256": "c29eace6639ca5a14af466452e7add7cbc3d5533bedbd5a735093f7d06b764a2",
       "durationSeconds": 200.191333,
       "humanVerified": false,
-      "evidenceSha256": "1b59b53629812c3fe629c99ccfa22266cdcf933ab26d5c049498bf6150768e73",
+      "evidenceSha256": "f2d40cb4c126466b5d64b8a5558f7c67ff19f9b8a7b113c21c998238ed0f75c5",
       "sections": [
         {
           "sourceIndices": [
+            9,
             10,
             11,
-            12,
+            13,
+            14,
             15,
             16,
+            18,
             19,
             20,
             21,
+            23,
             24,
             25,
+            26,
             27,
+            28,
+            29,
             31,
             32,
+            33,
             35,
             36,
             37,
@@ -193,12 +201,23 @@
             39,
             41,
             42,
-            45,
-            46
+            43,
+            44,
+            46,
+            47
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 21.222,
+          "sourceText": "強がったあと一人泣くのもう嫌なんだ",
+          "audioStart": 31.04,
+          "audioEnd": 37.52,
+          "similarity": 0.5625,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 10,
           "sourceTime": 27.846,
@@ -218,12 +237,21 @@
           "kind": "observed"
         },
         {
-          "sourceIndex": 12,
-          "sourceTime": 35.024,
-          "sourceText": "だめだ、こんな（ひとりに）",
-          "audioStart": 45.02,
-          "audioEnd": 48.95,
+          "sourceIndex": 13,
+          "sourceTime": 38.201,
+          "sourceText": "好きになっちゃ（しないでよ）",
+          "audioStart": 47.94,
+          "audioEnd": 49.98,
           "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 41.678,
+          "sourceText": "君のひとみ、グラって吸い込まれ",
+          "audioStart": 51.5,
+          "audioEnd": 55.1,
+          "similarity": 0.6153846153846154,
           "kind": "observed"
         },
         {
@@ -242,6 +270,15 @@
           "audioStart": 58.52,
           "audioEnd": 64.42,
           "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 55.75,
+          "sourceText": "嫌だわ、ダーリン",
+          "audioStart": 65.26,
+          "audioEnd": 67.48,
+          "similarity": 0.6153846153846154,
           "kind": "observed"
         },
         {
@@ -272,6 +309,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 23,
+          "sourceTime": 69.564,
+          "sourceText": "お願い絶対見捨てないで",
+          "audioStart": 79.38000000000001,
+          "audioEnd": 82.76,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 24,
           "sourceTime": 72.757,
           "sourceText": "このまま永劫抱きしめていて",
@@ -290,12 +336,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 81.532,
+          "sourceText": "（世界一）",
+          "audioStart": 91.72,
+          "audioEnd": 95.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 96.696,
           "sourceText": "自分のこと無頓着で",
           "audioStart": 105.92,
-          "audioEnd": 109.96,
-          "similarity": 0.6666666666666666,
+          "audioEnd": 108.26,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 100.139,
+          "sourceText": "愚鈍な不道徳になってるかも",
+          "audioStart": 109.6286591321334,
+          "audioEnd": 109.67865913213339,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 103.863,
+          "sourceText": "でも君の手はいつだって綺麗だな",
+          "audioStart": 113.64,
+          "audioEnd": 117.08,
+          "similarity": 0.64,
           "kind": "observed"
         },
         {
@@ -314,6 +387,15 @@
           "audioStart": 124.12,
           "audioEnd": 127.38,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 117.427,
+          "sourceText": "真っ逆さまだからねえ受け止めて",
+          "audioStart": 127.68,
+          "audioEnd": 132.56,
+          "similarity": 0.6153846153846154,
           "kind": "observed"
         },
         {
@@ -347,10 +429,10 @@
           "sourceIndex": 38,
           "sourceTime": 141.365,
           "sourceText": "それでも、ダーリン（あいうぉんちゅー）",
-          "audioStart": 151.0778656243086,
-          "audioEnd": 151.1278656243086,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 150.88,
+          "audioEnd": 154.58,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 39,
@@ -380,12 +462,21 @@
           "kind": "observed"
         },
         {
-          "sourceIndex": 45,
-          "sourceTime": 159.732,
-          "sourceText": "絶対次はない！って言えるよ？",
-          "audioStart": 170.82,
-          "audioEnd": 173.02,
-          "similarity": 0.7,
+          "sourceIndex": 43,
+          "sourceTime": 156.516,
+          "sourceText": "（虚無やばいでしょ？）",
+          "audioStart": 165.8602285909246,
+          "audioEnd": 165.91022859092462,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 158.641,
+          "sourceText": "好きだよ",
+          "audioStart": 167.68,
+          "audioEnd": 169.68,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -395,6 +486,15 @@
           "audioStart": 173.02,
           "audioEnd": 175.4,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 166.385,
+          "sourceText": "早く二人でいこう",
+          "audioStart": 176.18,
+          "audioEnd": 179.06,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

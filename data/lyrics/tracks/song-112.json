@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-112",
       "rowKey": "女孩你为何踮脚尖",
       "audioSha256": "f412293c2044eeea8a39a9f94851d0702239938ceb4613891b4d451fc75f803e",
@@ -195,20 +195,47 @@
       "sourceSha256": "f4967cc4a3bd9bed660205f8380a3db2533d92e91c1b84b5ca9c2539d2c4f2d0",
       "durationSeconds": 298.35322,
       "humanVerified": false,
-      "evidenceSha256": "08173b212665e4dcd296d965027649b8fb5b49baf4337207863748528441baeb",
+      "evidenceSha256": "093520a3264f1f2ba7a4ef3b6bb98e9327d4230ae4f5402b5c39d9a628c28cf2",
       "sections": [
         {
           "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
             17,
             18,
             19,
             20,
             21,
-            22
-          ]
-        },
-        {
-          "sourceIndices": [
+            22,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
             47,
             48,
             49,
@@ -224,6 +251,114 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.903,
+          "sourceText": "窗外的华灯衬一丝幽静",
+          "audioStart": 30.72,
+          "audioEnd": 34.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 35.517,
+          "sourceText": "关上推开门走进夜的游戏",
+          "audioStart": 36.04,
+          "audioEnd": 41.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 40.089,
+          "sourceText": "旋转木马为什么停下",
+          "audioStart": 41.1,
+          "audioEnd": 45.379999999999995,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 45.184,
+          "sourceText": "一个人的跷跷板无力挣扎",
+          "audioStart": 45.64,
+          "audioEnd": 50.28,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 50.204,
+          "sourceText": "开演前的时间滴答滴答",
+          "audioStart": 50.68,
+          "audioEnd": 55.48,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 54.962,
+          "sourceText": "烟花回答马戏团开场啦",
+          "audioStart": 55.48,
+          "audioEnd": 60.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 59.815,
+          "sourceText": "啦啦啦啦啦啦猴子身下骑着马",
+          "audioStart": 60.2,
+          "audioEnd": 65.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 64.728,
+          "sourceText": "啦啦啦啦啦啦尾巴被融化",
+          "audioStart": 65.2,
+          "audioEnd": 69.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 69.478,
+          "sourceText": "表演苹果插飞刀幕布落下很蹊跷",
+          "audioStart": 69.9,
+          "audioEnd": 73.58,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 74.375,
+          "sourceText": "气氛推向了高潮小丑发出尖笑",
+          "audioStart": 75.08,
+          "audioEnd": 79.08,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 79.131,
+          "sourceText": "女孩你为何踮脚尖",
+          "audioStart": 79.58,
+          "audioEnd": 81.68,
+          "similarity": 0.8042553191489362,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 81.279,
+          "sourceText": "是否想看到小丑的笑脸",
+          "audioStart": 81.68,
+          "audioEnd": 84.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 17,
           "sourceTime": 83.959,
@@ -275,6 +410,177 @@
           "sourceText": "和你不同他们没有明天",
           "audioStart": 96.08,
           "audioEnd": 98.89999999999999,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 141.366,
+          "sourceText": "迷宫内有好多人无声喧哗",
+          "audioStart": 142.18,
+          "audioEnd": 146.66,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 146.234,
+          "sourceText": "开演前的时间滴答滴答",
+          "audioStart": 146.66,
+          "audioEnd": 151.56,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 150.984,
+          "sourceText": "烟花回答马戏团开场啦",
+          "audioStart": 151.51068393024954,
+          "audioEnd": 151.56068393024955,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 155.811,
+          "sourceText": "啦啦啦啦啦啦猴子头上顶南瓜",
+          "audioStart": 156.44,
+          "audioEnd": 161.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 160.704,
+          "sourceText": "啦啦啦啦啦啦突然开了花",
+          "audioStart": 161.18,
+          "audioEnd": 165.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 165.589,
+          "sourceText": "飞刀表演前祷告观众表情很微妙",
+          "audioStart": 165.68,
+          "audioEnd": 170.72,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 170.308,
+          "sourceText": "气氛推向了高潮小丑发出尖笑",
+          "audioStart": 170.72,
+          "audioEnd": 175.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 175.277,
+          "sourceText": "女孩你不用踮脚尖",
+          "audioStart": 175.56,
+          "audioEnd": 177.66,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 177.228,
+          "sourceText": "三英寸外是小丑的笑脸",
+          "audioStart": 178.3,
+          "audioEnd": 180.38,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 179.937,
+          "sourceText": "滑稽的动作再一遍",
+          "audioStart": 180.38,
+          "audioEnd": 182.46,
+          "similarity": 0.8608695652173913,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 181.999,
+          "sourceText": "面具后表情你看不见",
+          "audioStart": 182.46,
+          "audioEnd": 185.2,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 184.723,
+          "sourceText": "女孩你不用闭上眼",
+          "audioStart": 185.2,
+          "audioEnd": 187.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 186.742,
+          "sourceText": "水晶球摇摆的怀表催眠",
+          "audioStart": 187.48,
+          "audioEnd": 189.96,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 189.529,
+          "sourceText": "晦涩面具掩盖容颜",
+          "audioStart": 190.48,
+          "audioEnd": 192.08,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 191.602,
+          "sourceText": "来吧让我们狂欢到明天",
+          "audioStart": 192.08,
+          "audioEnd": 194.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 213.684,
+          "sourceText": "女孩你为何踮脚尖",
+          "audioStart": 213.26,
+          "audioEnd": 215.3,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 215.592,
+          "sourceText": "为何不逃离小丑的笑脸",
+          "audioStart": 216.1,
+          "audioEnd": 218.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 218.394,
+          "sourceText": "喧闹却温暖这里好过冰凉的世界",
+          "audioStart": 218.78,
+          "audioEnd": 222.72,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 223.089,
+          "sourceText": "女孩你梦中童话里面温暖如春天",
+          "audioStart": 223.38,
+          "audioEnd": 228.2,
           "similarity": 1,
           "kind": "observed"
         },
@@ -363,10 +669,10 @@
           "sourceIndex": 56,
           "sourceTime": 247.151,
           "sourceText": "晦涩面具掩盖容颜",
-          "audioStart": 247.59818332642058,
-          "audioEnd": 247.6481833264206,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 248.08,
+          "audioEnd": 249.7,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 57,

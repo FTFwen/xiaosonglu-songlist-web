@@ -235,7 +235,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-73",
       "rowKey": "MORE JUMP MORE!",
       "audioSha256": "97565984b932b56d3b9a437f95730135ace3a9a235fed067f7a3714d01f68d99",
@@ -243,7 +243,7 @@
       "sourceSha256": "a1335cad5b0cc68613c174e4d7f28e86ee602d871509b1d23cbb7aed59b52597",
       "durationSeconds": 180.604444,
       "humanVerified": false,
-      "evidenceSha256": "5798c02cbfe2c4f2bded8b862b5acba41fc29684f82894233b0e4ca0ee9c6b31",
+      "evidenceSha256": "5e6eb1b6e3a343040a5592b41ae9440b82de1565024d1e2b774b37cf1db95687",
       "sections": [
         {
           "sourceIndices": [
@@ -258,7 +258,41 @@
             18,
             19,
             20,
-            21
+            21,
+            22,
+            25,
+            26,
+            27,
+            28,
+            31,
+            32,
+            33
+          ]
+        },
+        {
+          "sourceIndices": [
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            64,
+            65,
+            66,
+            67,
+            69
           ]
         }
       ],
@@ -369,6 +403,276 @@
           "audioStart": 52.64,
           "audioEnd": 53.68,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 53.35,
+          "sourceText": "もっと(もっと)声きかせて",
+          "audioStart": 53.68,
+          "audioEnd": 55.9,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 59.79,
+          "sourceText": "(ないない！)",
+          "audioStart": 59.7,
+          "audioEnd": 60.62,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 60.48,
+          "sourceText": "もっと(もっと)アイをしたいから",
+          "audioStart": 60.62,
+          "audioEnd": 63.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 62.83,
+          "sourceText": "もっと(もっと)愛をちょーだい",
+          "audioStart": 63.13677419354838,
+          "audioEnd": 63.18677419354838,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 65.13,
+          "sourceText": "その手つかんだら　はなさないから",
+          "audioStart": 65.6,
+          "audioEnd": 70.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 74.62,
+          "sourceText": "(モア＆モア！)愛をもっと！",
+          "audioStart": 75.72,
+          "audioEnd": 77.32,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 77.06,
+          "sourceText": "(ジャンプ＆ジャンプ！)",
+          "audioStart": 77.73026865671642,
+          "audioEnd": 77.78026865671642,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 77.97,
+          "sourceText": "こんなもんじゃないぞ！",
+          "audioStart": 78.48,
+          "audioEnd": 80.18,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 115.01,
+          "sourceText": "これだけは　今だけはね",
+          "audioStart": 115.18,
+          "audioEnd": 117.32,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 117.42,
+          "sourceText": "負けたくないの",
+          "audioStart": 118.14,
+          "audioEnd": 119.72,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 119.68,
+          "sourceText": "未来でも　世界でも",
+          "audioStart": 120.24,
+          "audioEnd": 122.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 122.04,
+          "sourceText": "今は変えられる気がするんだ",
+          "audioStart": 122.38,
+          "audioEnd": 125.82,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 126.37,
+          "sourceText": "どこまで飛べるかな",
+          "audioStart": 126.36,
+          "audioEnd": 129.16,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 128.93,
+          "sourceText": "今はちょっと想いのカケラ",
+          "audioStart": 129.16,
+          "audioEnd": 131.26,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 131.35,
+          "sourceText": "もうちょっと足りなくても",
+          "audioStart": 132.12,
+          "audioEnd": 134.36,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 133.91,
+          "sourceText": "進みだした夢は",
+          "audioStart": 134.36,
+          "audioEnd": 136.86,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 136.34,
+          "sourceText": "あきらめない！やめたくない！",
+          "audioStart": 137.3,
+          "audioEnd": 138.8,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 138.42,
+          "sourceText": "あのねもっと(もっと)",
+          "audioStart": 139.02375690607735,
+          "audioEnd": 139.07375690607736,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 139.96,
+          "sourceText": "愛してくれるなら",
+          "audioStart": 140.3,
+          "audioEnd": 141.34,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 141.17,
+          "sourceText": "もっと(もっと)アイをあげる！",
+          "audioStart": 141.5971757925072,
+          "audioEnd": 141.6471757925072,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 143.43,
+          "sourceText": "あなたのハートをずっと",
+          "audioStart": 144.02,
+          "audioEnd": 147.34,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 146.94,
+          "sourceText": "はなさないから",
+          "audioStart": 147.8,
+          "audioEnd": 149.44,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 148.45,
+          "sourceText": "(モア＆モア！)声をもっと！",
+          "audioStart": 149.4387213114754,
+          "audioEnd": 149.48872131147542,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 150.66,
+          "sourceText": "(ジャンプ＆ジャンプ！)高く高く！",
+          "audioStart": 151.83711475409837,
+          "audioEnd": 151.88711475409838,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 153.04,
+          "sourceText": "(モア＆モア！)愛をもっと！",
+          "audioStart": 154.42,
+          "audioEnd": 155.94,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 156.37,
+          "sourceText": "こんなもんじゃないない！",
+          "audioStart": 156.66,
+          "audioEnd": 158.04,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 157.85,
+          "sourceText": "(モア＆モア！)声をもっと！",
+          "audioStart": 158.24971993410213,
+          "audioEnd": 158.29971993410214,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 160.18,
+          "sourceText": "(ジャンプ＆ジャンプ！)高く高く！",
+          "audioStart": 160.7524546952224,
+          "audioEnd": 160.80245469522242,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 162.44,
+          "sourceText": "(モア＆モア！)愛をもっと！",
+          "audioStart": 163.18,
+          "audioEnd": 165.98,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 165.86,
+          "sourceText": "こんなもんじゃないぞ！",
+          "audioStart": 165.98,
+          "audioEnd": 168.92,
+          "similarity": 0.9473684210526315,
           "kind": "observed"
         }
       ],

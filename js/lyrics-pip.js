@@ -5,7 +5,7 @@
   const LOCAL_ALGORITHM_VERSION = 2;
   const FUZZY_ALGORITHM_VERSION = 3;
   // Keep in sync with the raw bytes of scripts/align_live_lyrics_fuzzy.py.
-  const FUZZY_GENERATOR_SHA256 = '2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff';
+  const FUZZY_GENERATOR_SHA256 = '98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585';
   const LOCAL_GENERATOR_SHA256 = 'fff290a95d0a509e03d04e76fd625cbd17213443e7a0e7770a9b61355fdde000';
   const NS = 'http://www.w3.org/2000/svg';
   const paths = {
@@ -188,7 +188,7 @@
             line.audioEnd > value.audioDurationSeconds) return null;
         if (fuzzy) {
           if (line.audioEnd > live.durationSeconds || line.audioEnd - line.audioStart > 20 ||
-              (line.kind === 'observed' ? !Number.isFinite(line.similarity) || line.similarity < .65 || line.similarity > 1
+              (line.kind === 'observed' ? !Number.isFinite(line.similarity) || line.similarity < .55 || line.similarity > 1
                 : line.kind !== 'interpolated' || line.similarity !== null)) return null;
         } else if (!Number.isFinite(line.tokenProbabilityMedian) || line.tokenProbabilityMedian < .1 || line.tokenProbabilityMedian > 1) return null;
         const sourceLine = bySource.get(line.sourceIndex);
@@ -210,7 +210,7 @@
         for (const { sourceIndices } of live.sections) {
           const section = live.lines.slice(offset, offset + sourceIndices.length);
           const observed = section.filter(line => line.kind === 'observed');
-          if (new Set(observed.map(line => line.sourceText)).size < 4) return null;
+          if (new Set(observed.map(line => line.sourceText)).size < 2) return null;
           for (let i = 0; i < section.length; i++) {
             if (section[i].kind !== 'interpolated') continue;
             const left = section[i - 1];
@@ -222,7 +222,7 @@
             const sourceGap = right.sourceTime - left.sourceTime;
             const ratio = (right.audioStart - left.audioStart) / sourceGap;
             if (!(sourceGap > 0 && sourceGap <= 14 && ratio >= .80 && ratio <= 1.24) ||
-                Math.min(left.similarity, right.similarity) < .77) return null;
+                Math.min(left.similarity, right.similarity) < .62) return null;
             for (; i < next; i++) {
               const line = section[i], expected = left.audioStart + (line.sourceTime - left.sourceTime) * ratio;
               if (Math.abs(expected - line.audioStart) > .001 || line.audioStart < left.audioEnd - .1 ||

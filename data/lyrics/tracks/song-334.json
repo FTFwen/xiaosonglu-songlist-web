@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-334",
       "rowKey": "TIAN TIAN",
       "audioSha256": "d8d05a6e8f5bcd3419ae8e34326a2f890fe100691bf9bc1a3306932fdae5d15e",
@@ -193,44 +193,103 @@
       "sourceSha256": "ed6d038dd1fdd0cc5fbe1cdd96284b51ae7864e51cad01de58e88a09d925f828",
       "durationSeconds": 249.599333,
       "humanVerified": false,
-      "evidenceSha256": "b8bfe263fefb14ef81aba8f7ea94912f09bfe28035cbf91ad46482bccc1d82cb",
+      "evidenceSha256": "a95311be4d2f598434c33f73d6f88679421f2cb92e6f92d0d50049ea4b1dde45",
       "sections": [
         {
           "sourceIndices": [
+            6,
             7,
+            8,
+            9,
+            10,
             11,
             12,
             13,
             14,
+            15,
+            16,
+            17,
             18,
             19,
             20,
             22,
+            24,
             26,
-            27
-          ]
-        },
-        {
-          "sourceIndices": [
+            27,
+            31,
+            34,
+            38,
+            39,
+            40,
+            41,
+            48,
             49,
+            50,
+            51,
+            52,
             53,
             54,
             56,
+            57,
             58,
             60,
             63,
             64,
             66
           ]
+        },
+        {
+          "sourceIndices": [
+            85,
+            86,
+            87,
+            88
+          ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 3.036,
+          "sourceText": "期待每天",
+          "audioStart": 5.6,
+          "audioEnd": 7.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 7,
           "sourceTime": 5.105,
           "sourceText": "不需要永远",
           "audioStart": 7.28,
           "audioEnd": 10.260000000000002,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 9.07,
+          "sourceText": "阴天",
+          "audioStart": 11.575528180897738,
+          "audioEnd": 11.625528180897739,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 10.084,
+          "sourceText": "晴天",
+          "audioStart": 12.674056699291256,
+          "audioEnd": 12.724056699291257,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 11.031,
+          "sourceText": "无论哪天",
+          "audioStart": 13.7,
+          "audioEnd": 15.4,
           "similarity": 1,
           "kind": "observed"
         },
@@ -271,6 +330,33 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 15,
+          "sourceTime": 25.099,
+          "sourceText": "Lala lalu lula",
+          "audioStart": 27.615626198083067,
+          "audioEnd": 27.665626198083068,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 29.52,
+          "sourceText": "Tututu…",
+          "audioStart": 32.12137380191693,
+          "audioEnd": 32.17137380191693,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 31.535,
+          "sourceText": "“注意身体噢，拜拜”",
+          "audioStart": 34.175000000000004,
+          "audioEnd": 35.66,
+          "similarity": 0.7071428571428572,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 18,
           "sourceTime": 33.634,
           "sourceText": "I used to think it's not worth it",
@@ -307,6 +393,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 57.58,
+          "sourceText": "Kindness leads my way",
+          "audioStart": 60.17333333333333,
+          "audioEnd": 62.04,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 63.041,
           "sourceText": "(No detours, no detours)",
@@ -325,11 +420,101 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 31,
+          "sourceTime": 73.287,
+          "sourceText": "It's rude to overstay",
+          "audioStart": 76.28,
+          "audioEnd": 77.632,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 81.621,
+          "sourceText": "人之初",
+          "audioStart": 83.54,
+          "audioEnd": 86.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 89.777,
+          "sourceText": "It's alright",
+          "audioStart": 91.76,
+          "audioEnd": 94.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 91.766,
+          "sourceText": "Mou man tai",
+          "audioStart": 94.08,
+          "audioEnd": 95.55000000000001,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 93.827,
+          "sourceText": "It is time",
+          "audioStart": 96.14,
+          "audioEnd": 97.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 95.777,
+          "sourceText": "Such is life",
+          "audioStart": 97.96,
+          "audioEnd": 99.92,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 115.088,
+          "sourceText": "期待每天",
+          "audioStart": 117.68,
+          "audioEnd": 119.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 49,
           "sourceTime": 117.062,
           "sourceText": "不需要永远",
           "audioStart": 119.32,
           "audioEnd": 122.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 121.054,
+          "sourceText": "阴天",
+          "audioStart": 123.55787681522284,
+          "audioEnd": 123.60787681522284,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 122.082,
+          "sourceText": "晴天",
+          "audioStart": 124.64919379068603,
+          "audioEnd": 124.69919379068602,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 123.053,
+          "sourceText": "无论哪天",
+          "audioStart": 125.68,
+          "audioEnd": 127.4,
           "similarity": 1,
           "kind": "observed"
         },
@@ -359,6 +544,15 @@
           "audioEnd": 144.18,
           "similarity": 0.7058823529411765,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 141.811,
+          "sourceText": "(无限)",
+          "audioStart": 144.1916937004904,
+          "audioEnd": 144.2416937004904,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 58,
@@ -403,6 +597,42 @@
           "audioStart": 186.3,
           "audioEnd": 191.72,
           "similarity": 0.6756756756756757,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 85,
+          "sourceTime": 233.794,
+          "sourceText": "It's alright",
+          "audioStart": 235.92,
+          "audioEnd": 237.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 86,
+          "sourceTime": 235.717,
+          "sourceText": "Mou man tai",
+          "audioStart": 237.98,
+          "audioEnd": 239.53333333333333,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 87,
+          "sourceTime": 237.8,
+          "sourceText": "It is time",
+          "audioStart": 240.2,
+          "audioEnd": 241.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 88,
+          "sourceTime": 239.844,
+          "sourceText": "Such is life",
+          "audioStart": 241.9,
+          "audioEnd": 243.8,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

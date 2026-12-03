@@ -173,7 +173,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1105",
       "rowKey": "小松绿-雨爱",
       "audioSha256": "8428a5a9df1eff7a97657cd9e8f474c5d2fd9112dacd06d1ee3c6d677732ca58",
@@ -181,22 +181,43 @@
       "sourceSha256": "5cd8dec0eebc873d24bf5bdcbea4947fc494dbb6373d0000be37254f57f3a19d",
       "durationSeconds": 258.277167,
       "humanVerified": false,
-      "evidenceSha256": "ab41b5889b155baec6df96b3176198e17133139da218f8743355d520b4f166a4",
+      "evidenceSha256": "0155ed1036ee33c40efa615095a943e1104c5126b5a8e9483381d053816bf326",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
             17,
             18,
+            19,
             20,
             21,
             22,
+            23,
+            24,
+            25,
+            26,
             27,
             28,
             29,
+            30,
             31,
             32,
             33,
             34,
+            35,
+            36,
             37,
             38,
             39,
@@ -211,6 +232,123 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 16.286,
+          "sourceText": "窗外的天气",
+          "audioStart": 15.64,
+          "audioEnd": 20.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 20.706,
+          "sourceText": "就像是 你多变的表情",
+          "audioStart": 20.58,
+          "audioEnd": 25,
+          "similarity": 0.792,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 26.454,
+          "sourceText": "下雨了 雨陪我哭泣",
+          "audioStart": 25,
+          "audioEnd": 32.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 32.824,
+          "sourceText": "看不清 我也不想看清",
+          "audioStart": 33.92,
+          "audioEnd": 37.98,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 38.411,
+          "sourceText": "离开你 我安静的抽离",
+          "audioStart": 37.98,
+          "audioEnd": 41.32,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 42.188,
+          "sourceText": "不忍揭晓的剧情",
+          "audioStart": 42.13,
+          "audioEnd": 44.82,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 45.138,
+          "sourceText": "我的泪流在心里",
+          "audioStart": 44.82,
+          "audioEnd": 47.84,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 48.145,
+          "sourceText": "学会放弃",
+          "audioStart": 48.68,
+          "audioEnd": 50.04,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 50.943,
+          "sourceText": "听雨的声音 一滴滴清晰",
+          "audioStart": 50.6,
+          "audioEnd": 52.52,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.109,
+          "sourceText": "你的呼吸像雨滴渗入我的爱里",
+          "audioStart": 53.76,
+          "audioEnd": 59.22,
+          "similarity": 0.7627118644067796,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 59.402,
+          "sourceText": "真希望雨能下不停",
+          "audioStart": 59.22,
+          "audioEnd": 62.84,
+          "similarity": 0.8372093023255814,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 63.21,
+          "sourceText": "让想念继续 让爱变透明",
+          "audioStart": 63.00666666666667,
+          "audioEnd": 68.88,
+          "similarity": 0.7627118644067796,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 69.173,
+          "sourceText": "我爱上给我勇气的 Rainie Love",
+          "audioStart": 68.88,
+          "audioEnd": 72.58,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 17,
           "sourceTime": 75.006,
@@ -227,6 +365,15 @@
           "audioStart": 78.36,
           "audioEnd": 83.04,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 83.483,
+          "sourceText": "真希望雨能下不停",
+          "audioStart": 83.04,
+          "audioEnd": 86.82,
+          "similarity": 0.7953488372093024,
           "kind": "observed"
         },
         {
@@ -257,6 +404,42 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 23,
+          "sourceTime": 124.322,
+          "sourceText": "冷冷的空气",
+          "audioStart": 123.80000000000001,
+          "audioEnd": 126.46,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 128.722,
+          "sourceText": "很窒息 我无法呼吸",
+          "audioStart": 128.34,
+          "audioEnd": 134.04,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 134.289,
+          "sourceText": "一万颗雨滴的距离",
+          "audioStart": 134.04,
+          "audioEnd": 140.26,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 140.754,
+          "sourceText": "很彻底 让爱消失无息",
+          "audioStart": 142.18,
+          "audioEnd": 144.84,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 146.302,
           "sourceText": "离开你 我安静的抽离",
@@ -281,6 +464,15 @@
           "audioStart": 152.88,
           "audioEnd": 155.88,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 156.056,
+          "sourceText": "学会放弃",
+          "audioStart": 155.88,
+          "audioEnd": 160.62,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -317,6 +509,24 @@
           "audioStart": 174.4,
           "audioEnd": 179.9,
           "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 180.133,
+          "sourceText": "我爱上给我勇气的 Rainie Love",
+          "audioStart": 179.9,
+          "audioEnd": 183.46,
+          "similarity": 0.8341463414634147,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 185.899,
+          "sourceText": "窗外的雨滴 一滴滴累积",
+          "audioStart": 186.2,
+          "audioEnd": 187.74,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -368,10 +578,10 @@
           "sourceIndex": 42,
           "sourceTime": 213.086,
           "sourceText": "屋内的湿气像储存爱你的记忆",
-          "audioStart": 213.30882439382808,
-          "audioEnd": 213.3588243938281,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 213.28,
+          "audioEnd": 217.62666666666667,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 43,

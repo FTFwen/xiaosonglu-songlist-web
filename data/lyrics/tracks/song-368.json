@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-368",
       "rowKey": "Catch You Catch Me",
       "audioSha256": "0619731527a77686c6db7f929800d1e54ea5287f2601a2ad6364e0736ad95695",
@@ -192,12 +192,19 @@
       "sourceSha256": "bb0c4bd3e4d2a34d81371420130916591013ee71c203de2f14330a719684c30f",
       "durationSeconds": 227.221333,
       "humanVerified": false,
-      "evidenceSha256": "068fec2706a593f857c9832f55f8a733fcd18d05723740e6f8aa05cf4bf0d851",
+      "evidenceSha256": "fecf7d626a57435b22de33eb65065e2953615311c2933c94091ae2ef42219bbd",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
             11,
             12,
+            13,
             14,
             16,
             17,
@@ -208,17 +215,75 @@
             22,
             23,
             24,
+            25,
             26,
             27,
             28,
             29,
+            30,
             31,
             32,
-            33
+            33,
+            34,
+            35
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 27.3,
+          "sourceText": "せつないな この気持ち",
+          "audioStart": 31.16,
+          "audioEnd": 34.66,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.96,
+          "sourceText": "言えないの 言いたいの",
+          "audioStart": 34.66,
+          "audioEnd": 38.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 34.72,
+          "sourceText": "チャンス逃してばかり",
+          "audioStart": 38.3,
+          "audioEnd": 42.06,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 38.5,
+          "sourceText": "だって だって 翼広げ二人で",
+          "audioStart": 42.06,
+          "audioEnd": 49.98,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 53.51,
+          "sourceText": "ほら Catch You Catch You Catch Me Catch Me 待って",
+          "audioStart": 56.879999999999995,
+          "audioEnd": 60.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 57.79,
+          "sourceText": "こっちをむいて スキだといって",
+          "audioStart": 61.205898123324395,
+          "audioEnd": 61.25589812332439,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 11,
           "sourceTime": 60.97,
@@ -235,6 +300,15 @@
           "audioStart": 69,
           "audioEnd": 72.06,
           "similarity": 0.7555555555555555,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 70.54,
+          "sourceText": "迷わない",
+          "audioStart": 74.72,
+          "audioEnd": 76.44,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -328,6 +402,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 25,
+          "sourceTime": 134.4,
+          "sourceText": "コ·イ·シ·テ·ル",
+          "audioStart": 138.74,
+          "audioEnd": 140.28,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 159.56,
           "sourceText": "ほら Catch You Catch You Catch Me Catch Me 待って",
@@ -364,6 +447,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 30,
+          "sourceTime": 176.43,
+          "sourceText": "迷わない",
+          "audioStart": 180.8,
+          "audioEnd": 181.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 31,
           "sourceTime": 178.2,
           "sourceText": "ほら Catch You Catch You Catch Me Catch Me ゼッタイ",
@@ -388,6 +480,24 @@
           "audioStart": 189.7,
           "audioEnd": 193.32,
           "similarity": 0.9655172413793104,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 189.94,
+          "sourceText": "誰にも負けない あなたに世界で一番一番一番一番",
+          "audioStart": 194.13937304075233,
+          "audioEnd": 194.18937304075234,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 195.27,
+          "sourceText": "コ·イ·シ·テ·ル",
+          "audioStart": 199.72,
+          "audioEnd": 201.36,
+          "similarity": 0.75,
           "kind": "observed"
         }
       ],

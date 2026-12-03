@@ -197,7 +197,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-217",
       "rowKey": "愛言葉",
       "audioSha256": "f5b512afc6af59db9986298ef960c7fcb55cc9e90ec25dfb7092ec4448e50398",
@@ -205,12 +205,15 @@
       "sourceSha256": "8940f6b6555b73e8c70c973ac478934d32bef5bfeabf7776950fae8ef3890692",
       "durationSeconds": 267.284218,
       "humanVerified": false,
-      "evidenceSha256": "a7fcfd80c6ba19d89a0e8a3c66574feaade6aa42802cd41fddea275d68d476ff",
+      "evidenceSha256": "abae6c549084f65d002356d0b06bc758093a67d58ad6f298b49cf09c3248afef",
       "sections": [
         {
           "sourceIndices": [
+            2,
             4,
+            5,
             6,
+            7,
             8,
             9,
             10,
@@ -225,6 +228,7 @@
             19,
             20,
             21,
+            26,
             27,
             28,
             29,
@@ -235,11 +239,31 @@
             35,
             38,
             39,
-            40
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            50,
+            51,
+            52
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 28.35,
+          "sourceText": "いつも僕の子供が",
+          "audioStart": 30.02,
+          "audioEnd": 32.46,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 4,
           "sourceTime": 35.31,
@@ -250,12 +274,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 5,
+          "sourceTime": 38.86,
+          "sourceText": "感謝、感謝。",
+          "audioStart": 40.54,
+          "audioEnd": 43.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 6,
           "sourceTime": 42.17,
           "sourceText": "このご恩を一生で忘れないうちに",
           "audioStart": 45.88,
-          "audioEnd": 48.22,
-          "similarity": 0.6666666666666666,
+          "audioEnd": 47.96,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 46.27,
+          "sourceText": "内に秘めた想いとともに",
+          "audioStart": 48.42,
+          "audioEnd": 50.56,
+          "similarity": 0.6,
           "kind": "observed"
         },
         {
@@ -385,6 +427,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 133.39,
+          "sourceText": "君に届けるよ",
+          "audioStart": 134.9,
+          "audioEnd": 136.4,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 135.29,
           "sourceText": "これからもどうかよろしくね",
@@ -481,6 +532,105 @@
           "audioStart": 194.58,
           "audioEnd": 198.07999999999998,
           "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 198.2,
+          "sourceText": "君が好きで",
+          "audioStart": 198.08,
+          "audioEnd": 202.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 200.76,
+          "sourceText": "っていうのは嘘で（笑）",
+          "audioStart": 202.34,
+          "audioEnd": 205.48,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 204.17,
+          "sourceText": "ホントは大好きで",
+          "audioStart": 206.74,
+          "audioEnd": 209.26,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 207.66,
+          "sourceText": "傷つけたくなくて",
+          "audioStart": 209.26,
+          "audioEnd": 213.67999999999998,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 211.91,
+          "sourceText": "でも 君が好きで",
+          "audioStart": 213.82,
+          "audioEnd": 216.58,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 214.84,
+          "sourceText": "愛して暮れて",
+          "audioStart": 216.58,
+          "audioEnd": 219.1,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 218.18,
+          "sourceText": "「こんな歌あったね」って",
+          "audioStart": 219.78640000000001,
+          "audioEnd": 219.83640000000003,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 221.84,
+          "sourceText": "君と笑いたいんだ",
+          "audioStart": 223.3,
+          "audioEnd": 229.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 229.78,
+          "sourceText": "君みたいな僕",
+          "audioStart": 231.28,
+          "audioEnd": 234.56,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 233.25,
+          "sourceText": "似てるけど違って",
+          "audioStart": 234.68,
+          "audioEnd": 238.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 236.67,
+          "sourceText": "違ってるから似てる",
+          "audioStart": 238.82,
+          "audioEnd": 243.1,
+          "similarity": 0.8888888888888888,
           "kind": "observed"
         }
       ],

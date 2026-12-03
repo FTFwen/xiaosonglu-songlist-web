@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-311",
       "rowKey": "フォニイ",
       "audioSha256": "1eacff282ea197e073d55b6dc89334ae12e06a8a9e4bf1e5ceb9a471d44bf952",
@@ -199,30 +199,49 @@
       "sourceSha256": "31abaa5a5a6e454b745598dd283ebf548004d21af09dfe4ea3947933dcd4e71c",
       "durationSeconds": 193.365333,
       "humanVerified": false,
-      "evidenceSha256": "97f0cc05fa744a8e11d80614cd38fc538e86e0698cd8f5fbe2b2f828246e06fb",
+      "evidenceSha256": "b3e1fbae629a84365bf6e9b5a31a37cdd74e81908f6667773b48a251186cf4bc",
       "sections": [
         {
           "sourceIndices": [
+            3,
             4,
             6,
+            11,
             12,
             13,
+            15,
             16,
             17,
+            18,
             19,
             24,
             25,
+            26,
+            27,
             28,
             29,
             31,
             32,
             33,
             34,
-            36
+            35,
+            36,
+            37,
+            38,
+            39
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0.617,
+          "sourceText": "この世で造花より綺麗な花は無いわ",
+          "audioStart": 4.36,
+          "audioEnd": 8.52,
+          "similarity": 0.5517241379310345,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 4,
           "sourceTime": 5.748,
@@ -239,6 +258,15 @@
           "audioStart": 30.439999999999998,
           "audioEnd": 34.28,
           "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 44.536,
+          "sourceText": "鏡に映り嘘を描いて自らを見失なった絵画",
+          "audioStart": 49.62,
+          "audioEnd": 52.09,
+          "similarity": 0.5517241379310345,
           "kind": "observed"
         },
         {
@@ -260,6 +288,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 15,
+          "sourceTime": 57.815,
+          "sourceText": "何故何故此処で踊っているでしょう",
+          "audioStart": 62.48,
+          "audioEnd": 64.18,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 16,
           "sourceTime": 61.527,
           "sourceText": "簡単なことも解らないわ あたしって何だっけ",
@@ -276,6 +313,15 @@
           "audioEnd": 74.2,
           "similarity": 0.6829268292682927,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 72.669,
+          "sourceText": "さようならも言えぬ儘 泣いたフォニイ",
+          "audioStart": 75.31069434372733,
+          "audioEnd": 75.36069434372733,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 19,
@@ -303,6 +349,24 @@
           "audioEnd": 119.72,
           "similarity": 0.8947368421052632,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 116.941,
+          "sourceText": "踊り明かせよ",
+          "audioStart": 120.10848904267588,
+          "audioEnd": 120.15848904267588,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 118.23,
+          "sourceText": "パッパラパッパララッパッパ",
+          "audioStart": 121.52584390618992,
+          "audioEnd": 121.57584390618992,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 28,
@@ -344,10 +408,10 @@
           "sourceIndex": 33,
           "sourceTime": 151.592,
           "sourceText": "さようならも言えぬ儘 泣いたフォニイ",
-          "audioStart": 154.18251944887058,
-          "audioEnd": 154.2325194488706,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 154.14,
+          "audioEnd": 156.9,
+          "similarity": 0.5517241379310345,
+          "kind": "observed"
         },
         {
           "sourceIndex": 34,
@@ -359,12 +423,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 35,
+          "sourceTime": 160.161,
+          "sourceText": "簡単なことも解らないわ あたしって何だっけ",
+          "audioStart": 162.18,
+          "audioEnd": 167.81,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 36,
           "sourceTime": 165.535,
           "sourceText": "それすら夜の手に絆されて 愛のように消える",
           "audioStart": 168.92,
           "audioEnd": 173.26,
           "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 171.554,
+          "sourceText": "さようならまたねと呟いた フォニイ",
+          "audioStart": 174.54399449288664,
+          "audioEnd": 174.59399449288665,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 176.43,
+          "sourceText": "嘘に絡まっているあたしはフォニイ",
+          "audioStart": 179.1,
+          "audioEnd": 182.76,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 182.06,
+          "sourceText": "造花だけが知っている秘密のフォニイ",
+          "audioStart": 185.68,
+          "audioEnd": 188.42,
+          "similarity": 0.6153846153846154,
           "kind": "observed"
         }
       ],

@@ -161,11 +161,11 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-50-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 246.851,
+    "audioDurationSeconds": 246.852,
     "sourceFirstLine": {
       "t": 33.78,
       "text": "誰も居なくなった"
@@ -207,6 +207,204 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-50",
+      "rowKey": "蜜月アン・ドゥ・トロワ",
+      "audioSha256": "7c5d8f7ba884b25419cc1b294bbe39570ce2e7a95f06573e852ad7502808ac75",
+      "sourceId": 29133426,
+      "sourceSha256": "2f61b51e8aedc7cbab3d60794bb738fae019d440280b10be96cdebf3afbbea19",
+      "durationSeconds": 246.851814,
+      "humanVerified": false,
+      "evidenceSha256": "c2dabe562a391bc22673201efbdaa2f5c63ba5d553e29362bbd25c643d040f75",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            14
+          ]
+        },
+        {
+          "sourceIndices": [
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 33.78,
+          "sourceText": "誰も居なくなった",
+          "audioStart": 33.6,
+          "audioEnd": 37.92,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 37.7,
+          "sourceText": "二人だけの街に",
+          "audioStart": 37.92,
+          "audioEnd": 41.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 40.8,
+          "sourceText": "機械仕掛けの時計が",
+          "audioStart": 41.7,
+          "audioEnd": 44.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 45.02,
+          "sourceText": "夜の訪れ知らせる",
+          "audioStart": 45.26,
+          "audioEnd": 49.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 49.32,
+          "sourceText": "夕闇が空を",
+          "audioStart": 49.7,
+          "audioEnd": 53.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 53.19,
+          "sourceText": "ワイン色に染めて",
+          "audioStart": 54.2,
+          "audioEnd": 56.96,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 56.94,
+          "sourceText": "不慣れな二人を",
+          "audioStart": 58.08,
+          "audioEnd": 59.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 88.31,
+          "sourceText": "singin' swingin' sweetest song",
+          "audioStart": 88.44,
+          "audioEnd": 92.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 146.57,
+          "sourceText": "その唇を重ねて",
+          "audioStart": 148.52,
+          "audioEnd": 151.4,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 150.94,
+          "sourceText": "singin' swingin' sweetest song",
+          "audioStart": 151.4,
+          "audioEnd": 154.48000000000002,
+          "similarity": 0.6521739130434783,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 154.63,
+          "sourceText": "二人の愛を奏でる",
+          "audioStart": 154.58,
+          "audioEnd": 158.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 158.29,
+          "sourceText": "月明かりが路地を",
+          "audioStart": 158.6,
+          "audioEnd": 163.22,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 166.48,
+          "sourceText": "幼い二人は",
+          "audioStart": 166.56,
+          "audioEnd": 171.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 170.7,
+          "sourceText": "躓きながら踊る",
+          "audioStart": 171.9,
+          "audioEnd": 174.68,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 174.63,
+          "sourceText": "蜜月  Un·Deux·Trois",
+          "audioStart": 175.51516574585636,
+          "audioEnd": 175.56516574585638,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 177.94,
+          "sourceText": "互いの指を絡めて",
+          "audioStart": 178.56,
+          "audioEnd": 182.64,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 193.48,
+          "sourceText": "その唇を重ねて",
+          "audioStart": 193.72,
+          "audioEnd": 197.96,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

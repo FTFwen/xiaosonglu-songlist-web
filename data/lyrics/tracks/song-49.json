@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-49",
       "rowKey": "世界は恋に落ちている",
       "audioSha256": "5969631361c206e3cb3809900b0d9c4259516e5eb5f6e40a0c1d2bb9a5b7b8c7",
@@ -192,7 +192,7 @@
       "sourceSha256": "0e5668135f6e89c6774adf7dae7f1c010e33f34fc4bf01f7572a44dda66582cf",
       "durationSeconds": 311.449864,
       "humanVerified": false,
-      "evidenceSha256": "45857c38f073da5ac9e4a8d5624cbc4c371a48781dc4e07d2e2ac5c99cf9e3b6",
+      "evidenceSha256": "d0ea0b0dce0f6a660a1c4745124d0556acc606b7d23d6ed2ff163cbeee10465a",
       "sections": [
         {
           "sourceIndices": [
@@ -201,13 +201,24 @@
             4,
             5,
             6,
+            8,
             10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
             17,
-            20
-          ]
-        },
-        {
-          "sourceIndices": [
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
             28,
             29,
             30,
@@ -218,14 +229,26 @@
             35,
             36,
             37,
+            43,
             44,
             45,
             46,
             47,
             48,
+            49,
             50,
             51,
-            52
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
           ]
         }
       ],
@@ -276,6 +299,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 8,
+          "sourceTime": 37.06,
+          "sourceText": "忙しい感情 鼓動にリンクする",
+          "audioStart": 40.68,
+          "audioEnd": 45.12,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 10,
           "sourceTime": 44.72,
           "sourceText": "確かめたいんだ",
@@ -285,13 +317,85 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 11,
+          "sourceTime": 51.63,
+          "sourceText": "目的ばっかにとらわれて",
+          "audioStart": 54,
+          "audioEnd": 58.28,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 55.4,
+          "sourceText": "大事なものが霞んで逃げて",
+          "audioStart": 58.28,
+          "audioEnd": 62.16,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 58.97,
+          "sourceText": "今日もリスタート",
+          "audioStart": 62.76,
+          "audioEnd": 68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 66.35,
+          "sourceText": "世界は恋に落ちている",
+          "audioStart": 69.38,
+          "audioEnd": 73.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 69.95,
+          "sourceText": "光の矢 胸を射す",
+          "audioStart": 73.58,
+          "audioEnd": 76.9,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 73.74,
+          "sourceText": "全部わかりたいんだよ",
+          "audioStart": 77.46,
+          "audioEnd": 80.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 17,
           "sourceTime": 76.97,
           "sourceText": "「ねえ、聞かせて」",
-          "audioStart": 82.34,
+          "audioStart": 80.26,
           "audioEnd": 84.18,
-          "similarity": 0.8,
+          "similarity": 1,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 81.13,
+          "sourceText": "たった1ミリが遠くて",
+          "audioStart": 84.27015437392797,
+          "audioEnd": 84.32015437392796,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 84.85,
+          "sourceText": "駆け抜けた青春（ひび）に",
+          "audioStart": 87.85615780445968,
+          "audioEnd": 87.90615780445968,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 20,
@@ -300,6 +404,60 @@
           "audioStart": 91.5,
           "audioEnd": 95,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 110.72,
+          "sourceText": "お似合いの二人になんだか複雑な",
+          "audioStart": 114.44,
+          "audioEnd": 116.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 116.18,
+          "sourceText": "気持ちがいるよ",
+          "audioStart": 119.28,
+          "audioEnd": 121.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 118.08,
+          "sourceText": "初めての感情 鼓動にリンクする",
+          "audioStart": 121.18405982905982,
+          "audioEnd": 121.23405982905982,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 123.52,
+          "sourceText": "体温計",
+          "audioStart": 126.63568376068375,
+          "audioEnd": 126.68568376068374,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 125.54,
+          "sourceText": "壊れちゃったかな？",
+          "audioStart": 128.66,
+          "audioEnd": 133.72,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 132.86,
+          "sourceText": "自分のこと分からないまま",
+          "audioStart": 135.76,
+          "audioEnd": 139.54,
+          "similarity": 0.9166666666666666,
           "kind": "observed"
         },
         {
@@ -393,6 +551,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 43,
+          "sourceTime": 185.89,
+          "sourceText": "だって",
+          "audioStart": 187.50000000000003,
+          "audioEnd": 189.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 44,
           "sourceTime": 187.03,
           "sourceText": "好きだから",
@@ -438,6 +605,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 49,
+          "sourceTime": 232.48,
+          "sourceText": "ホントの気持ち言葉にして",
+          "audioStart": 235.60000000000002,
+          "audioEnd": 239.04,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 50,
           "sourceTime": 236.13,
           "sourceText": "大事なこと話せたら",
@@ -462,6 +638,96 @@
           "audioStart": 251.78,
           "audioEnd": 253.64,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 250.92,
+          "sourceText": "口に出して言わなきゃ",
+          "audioStart": 253.64,
+          "audioEnd": 257.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 254.64,
+          "sourceText": "今 君に伝えるよ",
+          "audioStart": 257.94,
+          "audioEnd": 261.08000000000004,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 257.89,
+          "sourceText": "「ねえ、好きです」",
+          "audioStart": 261.2,
+          "audioEnd": 265.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 261.98,
+          "sourceText": "世界は恋に落ちている",
+          "audioStart": 265.12,
+          "audioEnd": 268.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 265.66,
+          "sourceText": "光の矢 胸を射す",
+          "audioStart": 268.92,
+          "audioEnd": 272.6,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 269.37,
+          "sourceText": "全部わかりたいんだよ",
+          "audioStart": 272.6,
+          "audioEnd": 275.94,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 272.6,
+          "sourceText": "「ねえ、聞かせて」",
+          "audioStart": 275.94,
+          "audioEnd": 279.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 276.8,
+          "sourceText": "手繰り寄せてもう０センチ",
+          "audioStart": 279.9273417721519,
+          "audioEnd": 279.97734177215193,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 280.5,
+          "sourceText": "駆け抜けた青春（ひび）に",
+          "audioStart": 283.44,
+          "audioEnd": 286.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 284.16,
+          "sourceText": "忘れない忘れられない",
+          "audioStart": 287.34,
+          "audioEnd": 290.7,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-140",
       "rowKey": "泸沽寻梦",
       "audioSha256": "c09694dacb9d427a1f13fb9226a3a34a98b81d2431352ec9bc0bf8a1c32632f1",
@@ -194,21 +194,32 @@
       "sourceSha256": "8cf060a3078a8632802a34f03d8401b655e0752d8b7abc79f7a5be59370d04a7",
       "durationSeconds": 224.188231,
       "humanVerified": false,
-      "evidenceSha256": "5eff4de4cea56d1b7001c5ce76f3245743da1048fde0ef8dc33304ece6649602",
+      "evidenceSha256": "4dbcf3d2b54666574754fc56d27af9dac8748511e71593c8d3f9cdd37d93c468",
       "sections": [
         {
           "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
             13,
             14,
             15,
             16,
             17,
+            18,
             19,
-            20
-          ]
-        },
-        {
-          "sourceIndices": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
             29,
             30,
             31,
@@ -217,12 +228,68 @@
             34,
             35,
             36,
+            37,
+            38,
             39,
             40
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 25.22,
+          "sourceText": "允山风 一抹缥色",
+          "audioStart": 25.4,
+          "audioEnd": 29.74,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 30.15,
+          "sourceText": "拂绿青衫袖上新荷",
+          "audioStart": 29.74,
+          "audioEnd": 35.38,
+          "similarity": 0.8372093023255814,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 35.78,
+          "sourceText": "渺层云 独行千万里",
+          "audioStart": 35.38,
+          "audioEnd": 40.5,
+          "similarity": 0.8042553191489362,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 40.84,
+          "sourceText": "舟中吾且作远来客",
+          "audioStart": 40.96,
+          "audioEnd": 45.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 46.05,
+          "sourceText": "梦里一碗青稞酒接过",
+          "audioStart": 45.5,
+          "audioEnd": 48.92,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 49.06,
+          "sourceText": "辗转欲寻梦外的篝火",
+          "audioStart": 48.92,
+          "audioEnd": 51.02,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 13,
           "sourceTime": 51.93,
@@ -236,19 +303,19 @@
           "sourceIndex": 14,
           "sourceTime": 56.76,
           "sourceText": "行囊不多 只为解惑",
-          "audioStart": 56.553130193905815,
-          "audioEnd": 56.60313019390581,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 57.24,
+          "audioEnd": 58.46,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 15,
           "sourceTime": 59.51,
           "sourceText": "船家停泊靠岸那一刻",
-          "audioStart": 59.452945521698986,
-          "audioEnd": 59.50294552169898,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 59.22,
+          "audioEnd": 62.52,
+          "similarity": 0.8590909090909092,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -269,6 +336,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 18,
+          "sourceTime": 72.39,
+          "sourceText": "这一方风土名曰摩梭",
+          "audioStart": 72.14,
+          "audioEnd": 74.58,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 19,
           "sourceTime": 77.51,
           "sourceText": "日出而作 岁月如梭",
@@ -284,6 +360,78 @@
           "audioStart": 82.44,
           "audioEnd": 88.04,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 110.51,
+          "sourceText": "开春后 崖边覆雪薄",
+          "audioStart": 109.97999999999999,
+          "audioEnd": 115.16,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 115.45,
+          "sourceText": "轻烟未霁犹向藤萝",
+          "audioStart": 115.16,
+          "audioEnd": 120.6,
+          "similarity": 0.8816326530612245,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 120.92,
+          "sourceText": "行尽处 双鹤穿云过",
+          "audioStart": 120.6,
+          "audioEnd": 125.14,
+          "similarity": 0.8624999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 125.98,
+          "sourceText": "也许只在诗行停过",
+          "audioStart": 125.8,
+          "audioEnd": 130.14,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 131.36,
+          "sourceText": "梦里曾有雕花楼一座",
+          "audioStart": 130.88,
+          "audioEnd": 134.18,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 134.48,
+          "sourceText": "凭栏恰似梦外的轮廓",
+          "audioStart": 134.92,
+          "audioEnd": 136.8,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 137.3,
+          "sourceText": "摇红烛影 今夜少了你的醉卧",
+          "audioStart": 136.8,
+          "audioEnd": 141.28666666666666,
+          "similarity": 0.8557377049180328,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 142.1,
+          "sourceText": "投望天井 微澜泛波",
+          "audioStart": 142.28,
+          "audioEnd": 144.52,
+          "similarity": 0.68,
           "kind": "observed"
         },
         {
@@ -308,10 +456,10 @@
           "sourceIndex": 31,
           "sourceTime": 152.1,
           "sourceText": "我再次围着篝火曼舞欢歌",
-          "audioStart": 151.95042857142857,
-          "audioEnd": 152.00042857142859,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 151.4,
+          "audioEnd": 155.44,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 32,
@@ -356,6 +504,24 @@
           "audioStart": 189.08,
           "audioEnd": 193.88,
           "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 194.7,
+          "sourceText": "我应是泸沽烟水里的过客",
+          "audioStart": 193.88,
+          "audioEnd": 200.16,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 200.39,
+          "sourceText": "孑然弹铗 划天地开阖",
+          "audioStart": 200.34,
+          "audioEnd": 204.06,
+          "similarity": 0.6749999999999999,
           "kind": "observed"
         },
         {

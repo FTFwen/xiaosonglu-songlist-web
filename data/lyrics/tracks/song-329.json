@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-329",
       "rowKey": "猪之歌",
       "audioSha256": "21ab6b14062efa824dd5e49cd179d15e891d4bf52c8d3c46d4f53c6b2aa85f8b",
@@ -192,13 +192,22 @@
       "sourceSha256": "db46856a5ee0a817ffee98b94a9b9bd47a03535aeed2a496be3eb8ce764d315a",
       "durationSeconds": 202.026333,
       "humanVerified": false,
-      "evidenceSha256": "5a3d9f94226ff0a124d26f1f40d8a614ef71d4e3260b54d7d5c8ba1be488ff4a",
+      "evidenceSha256": "179084a082f283eaa9569ef913764828efc2c37a055af7f2d52e0a981ef43f1a",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
             10,
             11,
             12,
+            13,
             14,
             15,
             16,
@@ -206,11 +215,90 @@
             18,
             19,
             20,
-            21
+            21,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 27.749,
+          "sourceText": "猪！你的鼻子有两个孔",
+          "audioStart": 31.180000000000003,
+          "audioEnd": 33.76,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 31.499,
+          "sourceText": "感冒时的你还挂着鼻涕牛牛",
+          "audioStart": 34.6,
+          "audioEnd": 36.22,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 35.078,
+          "sourceText": "猪！你有着黑漆漆的眼",
+          "audioStart": 38.24,
+          "audioEnd": 40.76,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 38.898,
+          "sourceText": "望呀望呀望也看不到边",
+          "audioStart": 40.76,
+          "audioEnd": 44.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 42.078,
+          "sourceText": "猪！你的耳朵是那么大",
+          "audioStart": 45.32,
+          "audioEnd": 47.68,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 46.489,
+          "sourceText": "呼扇呼扇也听不到我在骂你傻",
+          "audioStart": 47.68,
+          "audioEnd": 51.3,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 49.048,
+          "sourceText": "猪！你的尾巴是卷又卷",
+          "audioStart": 52.36,
+          "audioEnd": 54.22,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 52.118,
+          "sourceText": "原来跑跑跳跳 还离不开它 哦~~~",
+          "audioStart": 54.84,
+          "audioEnd": 58.3,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 10,
           "sourceTime": 60.789,
@@ -236,6 +324,15 @@
           "audioStart": 69.04,
           "audioEnd": 70.74,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 70.268,
+          "sourceText": "从不刷牙 从不打架",
+          "audioStart": 72.16,
+          "audioEnd": 79.44,
+          "similarity": 0.76,
           "kind": "observed"
         },
         {
@@ -308,6 +405,69 @@
           "audioStart": 124.96,
           "audioEnd": 130.94,
           "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 168.01,
+          "sourceText": "每天睡到日晒三竿后",
+          "audioStart": 167.92,
+          "audioEnd": 171.22,
+          "similarity": 0.7071428571428572,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 171.07,
+          "sourceText": "从不刷牙 从不打架 哦~~~",
+          "audioStart": 171.56,
+          "audioEnd": 177.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 179.2,
+          "sourceText": "传说你的祖先有把钉耙",
+          "audioStart": 177.38,
+          "audioEnd": 180.86,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 182.49,
+          "sourceText": "算命先生说他命中犯桃花",
+          "audioStart": 181.56,
+          "audioEnd": 185.4,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 185.899,
+          "sourceText": "见到漂亮姑娘就嘻嘻哈哈",
+          "audioStart": 185.4,
+          "audioEnd": 188.5,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 189.49,
+          "sourceText": "不会脸红 不会害怕",
+          "audioStart": 188.97963607594937,
+          "audioEnd": 189.02963607594938,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 192.219,
+          "sourceText": "你很像他",
+          "audioStart": 191.7,
+          "audioEnd": 195.26,
+          "similarity": 0.75,
           "kind": "observed"
         }
       ],

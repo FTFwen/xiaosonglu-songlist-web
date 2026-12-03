@@ -196,7 +196,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-81",
       "rowKey": "私のSymphony",
       "audioSha256": "2f4b5315d95c84c56184a2cdecf7a88952096c5aa23f266ef5341887a0396709",
@@ -204,20 +204,77 @@
       "sourceSha256": "2e1af101e62fc3c58bef463b6eafb548d060cab5ab860a393ae149c7ce4d3dc6",
       "durationSeconds": 234.637596,
       "humanVerified": false,
-      "evidenceSha256": "2eeaa0c7beeb03e01d2594cf3cac4d226994b44cc0fe6ff3672d504441cb0c7b",
+      "evidenceSha256": "93727683e92c483578dad9ee2fe0cb156e263c4775d7b3451df5b292d5cf5df7",
       "sections": [
         {
           "sourceIndices": [
+            9,
+            10,
+            11,
+            13,
             14,
             15,
             19,
+            20,
             21,
             22,
             26
           ]
+        },
+        {
+          "sourceIndices": [
+            38,
+            42
+          ]
+        },
+        {
+          "sourceIndices": [
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 25.37,
+          "sourceText": "一番大好きなこと",
+          "audioStart": 26.58,
+          "audioEnd": 29.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 28.84,
+          "sourceText": "どうしたら叶えられるの？",
+          "audioStart": 29.9,
+          "audioEnd": 33.36,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 32.13,
+          "sourceText": "分からなくて立ち止まっていた",
+          "audioStart": 33.74,
+          "audioEnd": 37.26,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 39.06,
+          "sourceText": "目の前に舞いおりてきた",
+          "audioStart": 40.58,
+          "audioEnd": 43.68,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 14,
           "sourceTime": 42.44,
@@ -246,6 +303,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 20,
+          "sourceTime": 59.53,
+          "sourceText": "Liella!：勇気出して進もう",
+          "audioStart": 60.86386086956522,
+          "audioEnd": 60.91386086956522,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 21,
           "sourceTime": 63.94,
           "sourceText": "ちっぽけな昨日までの私じゃない",
@@ -270,6 +336,78 @@
           "audioStart": 83.38,
           "audioEnd": 86.54,
           "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 131.66,
+          "sourceText": "いつか見つけられるように",
+          "audioStart": 133.06,
+          "audioEnd": 136.1,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 145.49,
+          "sourceText": "こぼさず耳を澄まして",
+          "audioStart": 147.46,
+          "audioEnd": 149.84,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 203.71,
+          "sourceText": "踏みだせばほら叶うんだ",
+          "audioStart": 205.2,
+          "audioEnd": 208.28,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 206.85,
+          "sourceText": "唐可可（タンクゥクゥ）：きらり希望響かせるの",
+          "audioStart": 208.39476744186044,
+          "audioEnd": 208.44476744186045,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 210.45,
+          "sourceText": "Liella!：どこまでも広がってけ",
+          "audioStart": 212.05755813953485,
+          "audioEnd": 212.10755813953486,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 214.03,
+          "sourceText": "ラララ ラララ ラララ さあ！",
+          "audioStart": 215.7,
+          "audioEnd": 218.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 217.97,
+          "sourceText": "ラララ ラララ ラララ",
+          "audioStart": 218.94,
+          "audioEnd": 221.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 220.33,
+          "sourceText": "新しい私",
+          "audioStart": 221.3,
+          "audioEnd": 225.32,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

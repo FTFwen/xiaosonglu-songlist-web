@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-224",
       "rowKey": "桜の季節",
       "audioSha256": "737a16514d6b158279f15f5d740aba3078ba4b096c6355ae400ecbdb41acd715",
@@ -196,28 +196,28 @@
       "sourceSha256": "49383f35682e0075459e37a5740186c1385cc8d85027ce2d5670cc7dc21043a8",
       "durationSeconds": 270.629229,
       "humanVerified": false,
-      "evidenceSha256": "a2197f320c26e61d4ddfeab8aea243a42d71ca88a9a2f14c00af310bb4a7a7f3",
+      "evidenceSha256": "96eddeccd002093a2c1a7fdb652219bb83ca9beacd9301defb81eafff716e414",
       "sections": [
         {
           "sourceIndices": [
             2,
             3,
             4,
+            6,
             7,
             11,
             12,
-            13
-          ]
-        },
-        {
-          "sourceIndices": [
+            13,
             16,
             17,
+            18,
             19,
             23,
             24,
             25,
-            26
+            26,
+            27,
+            28
           ]
         }
       ],
@@ -247,6 +247,15 @@
           "audioStart": 45.52,
           "audioEnd": 50.48,
           "similarity": 0.7027027027027027,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 60.98,
+          "sourceText": "時が過ぎて流れた涙も渇いて",
+          "audioStart": 59.98,
+          "audioEnd": 71.28,
+          "similarity": 0.5833333333333334,
           "kind": "observed"
         },
         {
@@ -304,6 +313,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 18,
+          "sourceTime": 199.44,
+          "sourceText": "僕の我侭を聞いて",
+          "audioStart": 199.2438596491228,
+          "audioEnd": 199.29385964912282,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 19,
           "sourceTime": 203.08,
           "sourceText": "さくら　さくら　届けておくれ",
@@ -346,6 +364,24 @@
           "audioStart": 228.32,
           "audioEnd": 231.92,
           "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 232.66,
+          "sourceText": "さくら　さくら　聞こえてくるよ",
+          "audioStart": 233.4,
+          "audioEnd": 235.64,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 236.26,
+          "sourceText": "あの日のありがとう",
+          "audioStart": 240.28,
+          "audioEnd": 241.04,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         }
       ],

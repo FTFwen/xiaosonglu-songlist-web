@@ -164,7 +164,7 @@
     "timedLineCount": 53
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-247-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -184,6 +184,244 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-247",
+      "rowKey": "沸雪煮相思",
+      "audioSha256": "5e59ff04c8585f1884b9ab6f1095e5f15a556b94fb0bf992251dfb44c423fdb7",
+      "sourceId": 2648538864,
+      "sourceSha256": "a1143010054e9acfcd0e4cda3ae8700bfa53ef204589a7a72778bd5e768f301c",
+      "durationSeconds": 168.321224,
+      "humanVerified": false,
+      "evidenceSha256": "d51c3978fefce13eb3694b2c9081bb16d40212954c7e11d9556e6e09c854bfad",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ]
+        },
+        {
+          "sourceIndices": [
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 34.68,
+          "sourceText": "大雪偏爱西渡口 青丝白了头",
+          "audioStart": 32.24,
+          "audioEnd": 34,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 39.18,
+          "sourceText": "翘首盼春 怎奈秋",
+          "audioStart": 34.8,
+          "audioEnd": 37.22,
+          "similarity": 0.7953488372093024,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 42.31,
+          "sourceText": "旧楹联有好些年头",
+          "audioStart": 38.66,
+          "audioEnd": 39.76,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 43.9,
+          "sourceText": "门环已生满了铜锈",
+          "audioStart": 39.76,
+          "audioEnd": 41.44,
+          "similarity": 0.8217391304347827,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 45.68,
+          "sourceText": "想是回忆年久失修",
+          "audioStart": 41.96,
+          "audioEnd": 43.18,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 47.48,
+          "sourceText": "当年景总看不够",
+          "audioStart": 43.18,
+          "audioEnd": 44.96,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 50.94,
+          "sourceText": "功名利禄佐以下酒",
+          "audioStart": 47.22,
+          "audioEnd": 48.44,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 52.79,
+          "sourceText": "如今偏爱故地重游",
+          "audioStart": 48.44,
+          "audioEnd": 50.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 54.8,
+          "sourceText": "物是人非事事休",
+          "audioStart": 50.53295238095238,
+          "audioEnd": 50.58295238095238,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 55.94,
+          "sourceText": "沸雪银壶煮相思",
+          "audioStart": 51.72,
+          "audioEnd": 55.1,
+          "similarity": 0.7578947368421053,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 59.36,
+          "sourceText": "满目相思压低枝",
+          "audioStart": 55.1,
+          "audioEnd": 57.96,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 62.82,
+          "sourceText": "宣纸染墨 滴落肺腑几句诗",
+          "audioStart": 58.74666666666667,
+          "audioEnd": 62.14,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 66.33,
+          "sourceText": "关山难越时人皆知",
+          "audioStart": 62.708977650974795,
+          "audioEnd": 62.75897765097479,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 69.83,
+          "sourceText": "春雨年年总相似",
+          "audioStart": 66.66,
+          "audioEnd": 68.98,
+          "similarity": 0.7285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 73.22,
+          "sourceText": "花开花落人间事",
+          "audioStart": 68.98,
+          "audioEnd": 71.84,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 76.77,
+          "sourceText": "收起伞面 抖落当年几句誓",
+          "audioStart": 72.42,
+          "audioEnd": 75.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 80.26,
+          "sourceText": "尤笑年少时节 最是为情痴",
+          "audioStart": 76.06,
+          "audioEnd": 78.82,
+          "similarity": 0.7999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 122.3,
+          "sourceText": "如今偏爱故地重游",
+          "audioStart": 118.24,
+          "audioEnd": 119.6,
+          "similarity": 0.6461538461538462,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 123.68,
+          "sourceText": "物是人非事事休",
+          "audioStart": 119.6,
+          "audioEnd": 121.16666666666667,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 125.52,
+          "sourceText": "沸雪银壶煮相思",
+          "audioStart": 121.88,
+          "audioEnd": 124.7,
+          "similarity": 0.6631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 128.98,
+          "sourceText": "满目相思压低枝",
+          "audioStart": 124.7,
+          "audioEnd": 127.56,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -195,7 +195,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-341",
       "rowKey": "ぼくのかみさま",
       "audioSha256": "39b87b3fa021d5a99ad3a5da7a38758d53f2cb48b3d082be8e15b63696f4b542",
@@ -203,10 +203,19 @@
       "sourceSha256": "5720923d70d5949d807b054beee120471d7e3153bbef09dd115684adfd2df5c4",
       "durationSeconds": 167.210667,
       "humanVerified": false,
-      "evidenceSha256": "01f480dac1a3c6a8c125aee5dba9d5fdeb7753508254128c1c1c664309a7359a",
+      "evidenceSha256": "13f1f98c78635f13c6cd1f37405d41900e175246a1499b38e6b4a249aaeec4df",
       "sections": [
         {
           "sourceIndices": [
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
             23,
             24,
             25,
@@ -216,11 +225,93 @@
             30,
             31,
             32,
+            33,
             34
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 40.733,
+          "sourceText": "さまが大好きでした",
+          "audioStart": 39.68,
+          "audioEnd": 41.84,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 44.167,
+          "sourceText": "大人にはなれないぼくは",
+          "audioStart": 41.84,
+          "audioEnd": 45.44,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.6,
+          "sourceText": "ありがとうね、大事にするね",
+          "audioStart": 63.040000000000006,
+          "audioEnd": 65.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 68.107,
+          "sourceText": "しばらくは、寂しくなるね",
+          "audioStart": 65.96,
+          "audioEnd": 69.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 71.621,
+          "sourceText": "見えないね、煙が染みて",
+          "audioStart": 69.38,
+          "audioEnd": 70.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 74.95,
+          "sourceText": "夜が来る前にさよなら",
+          "audioStart": 72.74,
+          "audioEnd": 76.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 78.332,
+          "sourceText": "言わなくちゃ、ほら言葉にして",
+          "audioStart": 76.18,
+          "audioEnd": 79.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 81.782,
+          "sourceText": "ぼくはそんな強くなくて",
+          "audioStart": 80.08,
+          "audioEnd": 82.58,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 85.327,
+          "sourceText": "見ていてね、忘れないからね",
+          "audioStart": 83,
+          "audioEnd": 85.66,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 23,
           "sourceTime": 95.482,
@@ -234,10 +325,10 @@
           "sourceIndex": 24,
           "sourceTime": 98.997,
           "sourceText": "かみさまが大好きでした",
-          "audioStart": 96.79730411115887,
-          "audioEnd": 96.84730411115886,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 98.56,
+          "audioEnd": 100.1,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
         },
         {
           "sourceIndex": 25,
@@ -300,6 +391,15 @@
           "audioStart": 137.92,
           "audioEnd": 141.4,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 143.571,
+          "sourceText": "これからは貴方の歌を歌う",
+          "audioStart": 142.38,
+          "audioEnd": 146.18,
+          "similarity": 0.6363636363636364,
           "kind": "observed"
         },
         {

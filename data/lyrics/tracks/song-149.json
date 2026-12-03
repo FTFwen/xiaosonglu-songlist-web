@@ -197,7 +197,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-149",
       "rowKey": "灼之花",
       "audioSha256": "b12f0bef55905793c602613ace61256ec6531a6b9af69a8583614a52726e241c",
@@ -205,25 +205,37 @@
       "sourceSha256": "28a77e4e0a7d8de48750d88a6e110fcbd2d3ea5b34c12dbb74a440e798c921d0",
       "durationSeconds": 486.574218,
       "humanVerified": false,
-      "evidenceSha256": "c68a34049b5a0aa54b2c929635b179128f0244c2f058dd632ee2b254ccaa904f",
+      "evidenceSha256": "1c27e32603ff0549fae056d398973c13cbbc327f292a290be63f3a1bce0a7429",
       "sections": [
         {
           "sourceIndices": [
+            12,
             13,
+            14,
             15,
             16,
             17,
             18,
+            19,
+            20,
+            21,
+            22,
+            23,
             24,
             25,
             26,
             27,
             28,
+            30,
             31,
             32,
             33,
+            34,
+            35,
+            36,
             37,
             39,
+            40,
             41,
             42,
             43,
@@ -235,18 +247,34 @@
             49,
             50,
             53,
+            54,
             55,
+            57,
             58,
             59,
             60,
             61,
             62,
+            63,
             64,
-            65
+            65,
+            66,
+            67,
+            68,
+            69
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 46.62,
+          "sourceText": "终是无人怜惜 注视着空洞的下弦之月",
+          "audioStart": 30,
+          "audioEnd": 34.64,
+          "similarity": 0.8400000000000001,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 13,
           "sourceTime": 51.3,
@@ -255,6 +283,15 @@
           "audioEnd": 36.36,
           "similarity": 0.7692307692307693,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 53.58,
+          "sourceText": "【知树】",
+          "audioStart": 36.661986143187065,
+          "audioEnd": 36.71198614318706,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 15,
@@ -290,6 +327,51 @@
           "audioStart": 51.98,
           "audioEnd": 55.96,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 72.78,
+          "sourceText": "【里子】在期待般拒绝出口之前",
+          "audioStart": 55.96,
+          "audioEnd": 60.56,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 77.32,
+          "sourceText": "【知树】轻轻啃噬便足以隔绝这语言",
+          "audioStart": 60.557205040091624,
+          "audioEnd": 60.60720504009162,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 81.51,
+          "sourceText": "【里子】透明晚霞般的红又再现",
+          "audioStart": 64.8,
+          "audioEnd": 69.32,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 85.99,
+          "sourceText": "【知树】自眼睑到颤抖指尖",
+          "audioStart": 69.32,
+          "audioEnd": 73.32,
+          "similarity": 0.7411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 90.08,
+          "sourceText": "【 合 】请点燃我心的灼之花",
+          "audioStart": 73.32,
+          "audioEnd": 76.12,
+          "similarity": 0.631578947368421,
           "kind": "observed"
         },
         {
@@ -338,6 +420,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 30,
+          "sourceTime": 107.78,
+          "sourceText": "枯萎的花枝 点缀泪辙 排列你的骨骼",
+          "audioStart": 91.19,
+          "audioEnd": 95.5,
+          "similarity": 0.7890410958904109,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 31,
           "sourceTime": 112.08,
           "sourceText": "从指尖滚烫起的温度消融了隔阂",
@@ -350,10 +441,10 @@
           "sourceIndex": 32,
           "sourceTime": 116.02,
           "sourceText": "唇角逐渐溢出 破碎之音 哀歌或是爱歌",
-          "audioStart": 99.4354555940023,
-          "audioEnd": 99.4854555940023,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 99.94,
+          "audioEnd": 104.16,
+          "similarity": 0.6451612903225806,
+          "kind": "observed"
         },
         {
           "sourceIndex": 33,
@@ -363,6 +454,33 @@
           "audioEnd": 106.82,
           "similarity": 0.8,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 124.94,
+          "sourceText": "【里子】沉溺在无节制索取之间",
+          "audioStart": 108.18,
+          "audioEnd": 110.92,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 129.33,
+          "sourceText": "【知树】心中的空洞却愈发深邃暗淡",
+          "audioStart": 112.72,
+          "audioEnd": 115.62,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 133.71,
+          "sourceText": "【里子】最后的注视饱含贪恋",
+          "audioStart": 117.1602752293578,
+          "audioEnd": 117.21027522935779,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 37,
@@ -380,6 +498,15 @@
           "audioStart": 125.62,
           "audioEnd": 128.26,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 144.68,
+          "sourceText": "让灰烬肆意飘洒",
+          "audioStart": 128.26,
+          "audioEnd": 130.46,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         },
         {
@@ -431,10 +558,10 @@
           "sourceIndex": 46,
           "sourceTime": 161.96,
           "sourceText": "能映出什么吗",
-          "audioStart": 145.4996153846154,
-          "audioEnd": 145.5496153846154,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 145.48,
+          "audioEnd": 147.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 47,
@@ -449,8 +576,8 @@
           "sourceIndex": 48,
           "sourceTime": 167.45,
           "sourceText": "【里子】若是你",
-          "audioStart": 150.9396261682243,
-          "audioEnd": 150.9896261682243,
+          "audioStart": 151.00892857142856,
+          "audioEnd": 151.05892857142857,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -458,10 +585,10 @@
           "sourceIndex": 49,
           "sourceTime": 168.69,
           "sourceText": "【 合 】灰烬般飘洒",
-          "audioStart": 152.16417445482867,
-          "audioEnd": 152.21417445482868,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 152.26,
+          "audioEnd": 154.08,
+          "similarity": 0.84375,
+          "kind": "observed"
         },
         {
           "sourceIndex": 50,
@@ -482,12 +609,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 54,
+          "sourceTime": 180.88,
+          "sourceText": "在黄昏暮雨中",
+          "audioStart": 163.64,
+          "audioEnd": 165.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 55,
           "sourceTime": 182.42,
           "sourceText": "令人爱怜的凋谢”",
           "audioStart": 165.94,
           "audioEnd": 170.22,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 187.85,
+          "sourceText": "请铭记我心的灼之花",
+          "audioStart": 171.42000000000002,
+          "audioEnd": 174,
+          "similarity": 0.7363636363636363,
           "kind": "observed"
         },
         {
@@ -536,6 +681,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 63,
+          "sourceTime": 205.71,
+          "sourceText": "紧拥这支灼之花",
+          "audioStart": 189.22,
+          "audioEnd": 191.38,
+          "similarity": 0.8052631578947369,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 64,
           "sourceTime": 207.65,
           "sourceText": "让余温为你飘洒",
@@ -549,8 +703,44 @@
           "sourceTime": 209.9,
           "sourceText": "冰冷的泪终将温暖你的脸颊",
           "audioStart": 193.6,
-          "audioEnd": 195.82,
-          "similarity": 0.8,
+          "audioEnd": 197.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 213.94,
+          "sourceText": "若是没有结局的故事",
+          "audioStart": 197.46,
+          "audioEnd": 200.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 216.38,
+          "sourceText": "能够被延续的话",
+          "audioStart": 200.16,
+          "audioEnd": 202.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 218.68,
+          "sourceText": "将这花枝别在终章吧",
+          "audioStart": 202.28,
+          "audioEnd": 205.07999999999998,
+          "similarity": 0.8653846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 222.56,
+          "sourceText": "让这残留生命",
+          "audioStart": 206.16,
+          "audioEnd": 208.34,
+          "similarity": 0.8333333333333334,
           "kind": "observed"
         }
       ],

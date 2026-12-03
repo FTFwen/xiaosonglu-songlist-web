@@ -162,11 +162,11 @@
     "timedLineCount": 66
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-109-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 256.673,
+    "audioDurationSeconds": 256.674,
     "sourceFirstLine": {
       "t": 1.982,
       "text": "【时之歌project】【原创曲】"
@@ -182,6 +182,390 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-109",
+      "rowKey": "炼金少女日志",
+      "audioSha256": "775173f6b955ace70afca28d5d647a220aa18c9acfe91579fea433eb2769d028",
+      "sourceId": 490869473,
+      "sourceSha256": "194dfb6216876fe493042657af4d73ccc5080c341a93f506679590e0f602dd4c",
+      "durationSeconds": 256.673878,
+      "humanVerified": false,
+      "evidenceSha256": "50b6dc955e655a0cd9f5ea3c4b807d510a3b3d4e65ba7828387ea8392b7611cc",
+      "sections": [
+        {
+          "sourceIndices": [
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            61,
+            62,
+            63,
+            64
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 27,
+          "sourceTime": 63.669,
+          "sourceText": "剥颗糖含才敢吞",
+          "audioStart": 62.43,
+          "audioEnd": 64.36,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 65.825,
+          "sourceText": "悄悄把懒腰伸一伸",
+          "audioStart": 64.36,
+          "audioEnd": 67.04,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 68.607,
+          "sourceText": "人倦了就容易犯困",
+          "audioStart": 67.44,
+          "audioEnd": 68.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 71.263,
+          "sourceText": "劝我的话都省省",
+          "audioStart": 69.96,
+          "audioEnd": 70.8,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 72.794,
+          "sourceText": "我的梦想",
+          "audioStart": 71.34,
+          "audioEnd": 72.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 74.263,
+          "sourceText": "说出来就会成真",
+          "audioStart": 72.86,
+          "audioEnd": 75.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 77.075,
+          "sourceText": "终有天我的炼金术将超越他们",
+          "audioStart": 75.46,
+          "audioEnd": 80.94,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 82.325,
+          "sourceText": "到时 捎上你 寻访 神秘沙漠小镇",
+          "audioStart": 80.94,
+          "audioEnd": 85.52,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 87.029,
+          "sourceText": "也",
+          "audioStart": 85.97497005988023,
+          "audioEnd": 86.02497005988023,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 87.669,
+          "sourceText": "很期待 雪山脚下 约谁稍作停顿",
+          "audioStart": 86.66,
+          "audioEnd": 91.32,
+          "similarity": 0.7440000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 92.95,
+          "sourceText": "欣赏那的 瑰丽星辰",
+          "audioStart": 91.52,
+          "audioEnd": 94.52,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 97.357,
+          "sourceText": "再做阵美梦成不成",
+          "audioStart": 96,
+          "audioEnd": 98.26,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 120.763,
+          "sourceText": "所有人都忙到飞起",
+          "audioStart": 120.12,
+          "audioEnd": 122.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 123.607,
+          "sourceText": "没有空睡",
+          "audioStart": 122.22,
+          "audioEnd": 122.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 125.357,
+          "sourceText": "赖皮猫躲在墙角擦起嘴",
+          "audioStart": 123.24,
+          "audioEnd": 125.88,
+          "similarity": 0.806896551724138,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 127.372,
+          "sourceText": "大个头 面无表情",
+          "audioStart": 125.88,
+          "audioEnd": 127.58,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 130.154,
+          "sourceText": "不肯答应我组队",
+          "audioStart": 128.54,
+          "audioEnd": 130.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 132.404,
+          "sourceText": "要是在野外开派对 放锅杂烩",
+          "audioStart": 130.84,
+          "audioEnd": 133.86,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 135.45,
+          "sourceText": "没多久 就能被晒到滚沸",
+          "audioStart": 133.86,
+          "audioEnd": 136.34,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 138.091,
+          "sourceText": "好想到瑞亚姐那吃冰淇淋",
+          "audioStart": 136.96,
+          "audioEnd": 139.22,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 140.685,
+          "sourceText": "每天换一种口味",
+          "audioStart": 139.22,
+          "audioEnd": 141.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 143.419,
+          "sourceText": "点起纯白透净的灯",
+          "audioStart": 142.08,
+          "audioEnd": 144.36,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 145.935,
+          "sourceText": "岩城的夏夜并不闷",
+          "audioStart": 144.76,
+          "audioEnd": 147.04,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 148.544,
+          "sourceText": "有预感 某个构想 冒险之旅",
+          "audioStart": 147.6,
+          "audioEnd": 150.14,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 151.591,
+          "sourceText": "没准就快要启程",
+          "audioStart": 150.14,
+          "audioEnd": 152.34,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 153.81,
+          "sourceText": "不过你还得在等等",
+          "audioStart": 152.34,
+          "audioEnd": 154.76,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 156.56,
+          "sourceText": "塔米里斯 还在休整",
+          "audioStart": 154.96,
+          "audioEnd": 157.64,
+          "similarity": 0.7463414634146341,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 159.185,
+          "sourceText": "别看它 块头挺大",
+          "audioStart": 157.75,
+          "audioEnd": 159.42,
+          "similarity": 0.7783783783783784,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 161.122,
+          "sourceText": "却是全能",
+          "audioStart": 159.42,
+          "audioEnd": 160.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 162.357,
+          "sourceText": "特别擅长 大变身",
+          "audioStart": 160.84,
+          "audioEnd": 163.14000000000001,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 167.872,
+          "sourceText": "终有天我的炼金术将超越他们",
+          "audioStart": 169,
+          "audioEnd": 174.34,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 175.654,
+          "sourceText": "到时 捎上你 寻访 神秘沙漠小镇",
+          "audioStart": 175.62,
+          "audioEnd": 178.7,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 180.982,
+          "sourceText": "很期待 雪山脚下 约谁稍作停顿",
+          "audioStart": 178.7,
+          "audioEnd": 184.9,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 186.388,
+          "sourceText": "欣赏那的 瑰丽星辰",
+          "audioStart": 185.18,
+          "audioEnd": 188.7,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 191.857,
+          "sourceText": "终有天我的炼金术将超越他们",
+          "audioStart": 190.21999999999997,
+          "audioEnd": 195.62,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 196.95,
+          "sourceText": "到时 捎上你 细数 南国沙滩波纹",
+          "audioStart": 195.62,
+          "audioEnd": 199.28,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

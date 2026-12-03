@@ -158,11 +158,11 @@
     "timedLineCount": 48
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-135-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 103.851,
+    "audioDurationSeconds": 107.733,
     "sourceFirstLine": {
       "t": 12.82,
       "text": "それはいつもの帰り道"
@@ -178,6 +178,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-135",
+      "rowKey": "March of Time",
+      "audioSha256": "e98c942e7e57bfd8eb0da8f9f72be5befb493dd6cd52221ec91747bcfa2d7ea7",
+      "sourceId": 476081906,
+      "sourceSha256": "5ba2c12381edfa808db906a5d01bf17b2e98e068dff6067f2aa29b74b1fbc3f7",
+      "durationSeconds": 107.733333,
+      "humanVerified": false,
+      "evidenceSha256": "b3f77feb1e07f40cd31ca9ed84b0267f0374791eb073af45f55f3ccfd65040cb",
+      "sections": [
+        {
+          "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 57.38,
+          "sourceText": "信じていたい",
+          "audioStart": 60.72,
+          "audioEnd": 63.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 62.7,
+          "sourceText": "君はただ 夢",
+          "audioStart": 64.14,
+          "audioEnd": 69.42,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 68.68,
+          "sourceText": "隣で笑っていたい",
+          "audioStart": 71.32,
+          "audioEnd": 76.68,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 75.37,
+          "sourceText": "それだけで",
+          "audioStart": 77.0525092936803,
+          "audioEnd": 77.1025092936803,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 79.44,
+          "sourceText": "また世界は七色に変わる",
+          "audioStart": 80.54,
+          "audioEnd": 88.8,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-384",
       "rowKey": "ツギハギスタッカート",
       "audioSha256": "77bee02fedcad57eff27892a41bce16aabd38fadbf8a62e6b3b9664dbda82950",
@@ -199,7 +199,7 @@
       "sourceSha256": "5b9acf3d2d0cfecf26405196faaef6e5e1ca42529180b1e23284bc0126c02484",
       "durationSeconds": 250.304333,
       "humanVerified": false,
-      "evidenceSha256": "44ef2f7405439949cd9e0ac445fd986fab5c60b825ae3a89ba633ddcddbeea3b",
+      "evidenceSha256": "d8e9da3685af97d3ec715a5d711df4b1b2f71349929480977113121fa7725f49",
       "sections": [
         {
           "sourceIndices": [
@@ -207,6 +207,7 @@
             6,
             7,
             8,
+            9,
             10,
             11,
             16,
@@ -222,8 +223,10 @@
             26,
             27,
             28,
+            29,
             30,
             31,
+            32,
             33,
             34,
             35,
@@ -233,7 +236,9 @@
             39,
             40,
             41,
-            42
+            42,
+            50,
+            51
           ]
         }
       ],
@@ -272,6 +277,15 @@
           "audioStart": 18.64,
           "audioEnd": 23.12,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 21.02,
+          "sourceText": "重ねた 無駄な時間",
+          "audioStart": 23.12,
+          "audioEnd": 26.36,
+          "similarity": 0.625,
           "kind": "observed"
         },
         {
@@ -369,7 +383,7 @@
           "sourceTime": 74.45,
           "sourceText": "少しだけ 痛いかな...",
           "audioStart": 76.66,
-          "audioEnd": 78.96,
+          "audioEnd": 77.94,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -410,6 +424,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 94.54,
+          "sourceText": "flick tap flick tap 面を滑って",
+          "audioStart": 96.70488822652757,
+          "audioEnd": 96.75488822652757,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 30,
           "sourceTime": 97.97,
           "sourceText": "swipe tap swipe tap A.R→T",
@@ -425,6 +448,15 @@
           "audioStart": 103.94,
           "audioEnd": 107.08,
           "similarity": 0.65,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 104.81,
+          "sourceText": "swipe swipe swipe swipe",
+          "audioStart": 107.08,
+          "audioEnd": 108.72,
+          "similarity": 0.631578947368421,
           "kind": "observed"
         },
         {
@@ -514,6 +546,24 @@
           "sourceText": "少しだけ 痛いけど...",
           "audioStart": 139.62,
           "audioEnd": 143.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 191.92,
+          "sourceText": "気づかない？ まだ気づかないなら...",
+          "audioStart": 194.14,
+          "audioEnd": 197.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 195.29,
+          "sourceText": "...そっかそっか 好きな のは...",
+          "audioStart": 197.84,
+          "audioEnd": 200.92,
           "similarity": 1,
           "kind": "observed"
         }

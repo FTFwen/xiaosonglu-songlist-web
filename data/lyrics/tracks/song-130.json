@@ -159,11 +159,11 @@
     "timedLineCount": 28
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-130-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 276.459,
+    "audioDurationSeconds": 277.374,
     "sourceFirstLine": {
       "t": 29.493,
       "text": "纤弱的 淤泥中妖冶"
@@ -171,7 +171,7 @@
     "anchorCandidate": {
       "audioSeconds": 28.58,
       "endSeconds": 29.98,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.017,
       "tokenPrefixOnly": false
@@ -179,6 +179,290 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-130",
+      "rowKey": "腐草为萤",
+      "audioSha256": "b60324175f6ddd2ee9b21c7fa88a2233515e2900b2dbe99c04188b0d259bf360",
+      "sourceId": 28188426,
+      "sourceSha256": "e1ce9d5f028a6d0f5dbbe0141dc3efaf6a3b2db97849ad1f31bf8cd6fef36d64",
+      "durationSeconds": 277.374,
+      "humanVerified": false,
+      "evidenceSha256": "4029030f63a20f12a5bd091eb4e3da88914ba8d95d6844839d53acd7ce303df4",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 29.493,
+          "sourceText": "纤弱的 淤泥中妖冶",
+          "audioStart": 30.265,
+          "audioEnd": 36.56,
+          "similarity": 0.8790697674418606,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 36.608,
+          "sourceText": "颓废在 季夏第三月",
+          "audioStart": 38.46,
+          "audioEnd": 43.28,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 43.215,
+          "sourceText": "最幼嫩的新叶 连凋零都不屑",
+          "audioStart": 43.28,
+          "audioEnd": 50.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 50.834,
+          "sourceText": "何必生离死别",
+          "audioStart": 50.84,
+          "audioEnd": 56.88,
+          "similarity": 0.8357142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 57.277,
+          "sourceText": "圆润卵石间 缭绕重生的火种",
+          "audioStart": 59.26,
+          "audioEnd": 63.88,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 64.385,
+          "sourceText": "光阴只方寸 延续了枯荣",
+          "audioStart": 64.4,
+          "audioEnd": 70.88,
+          "similarity": 0.8357142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 71.496,
+          "sourceText": "淋漓草檐下 谁撞入窗前旧灯笼",
+          "audioStart": 72.66,
+          "audioEnd": 79.26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 79.119,
+          "sourceText": "擦亮了 仓促的重逢",
+          "audioStart": 79.26,
+          "audioEnd": 86,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 85.719,
+          "sourceText": "于青萍之末 风露更婆娑",
+          "audioStart": 86,
+          "audioEnd": 92.86,
+          "similarity": 0.792,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 92.831,
+          "sourceText": "还以为此刻 恰逢因果",
+          "audioStart": 93.1,
+          "audioEnd": 95.42,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 99.94,
+          "sourceText": "是春秋开落 或夤夜闪烁",
+          "audioStart": 100.04,
+          "audioEnd": 107.62,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 107.569,
+          "sourceText": "哪个更值得 一错再错",
+          "audioStart": 107.62,
+          "audioEnd": 111.7,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 150.78,
+          "sourceText": "躯壳快要冷却 华筵还剩几夜",
+          "audioStart": 150.32,
+          "audioEnd": 157.35333333333332,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 157.89,
+          "sourceText": "思念旦暮未歇",
+          "audioStart": 158.38,
+          "audioEnd": 163.84,
+          "similarity": 0.8727272727272728,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 164.504,
+          "sourceText": "清浅池塘边 重生破土的冲动",
+          "audioStart": 166.66,
+          "audioEnd": 171.9,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 171.617,
+          "sourceText": "天地正玲珑 殡葬了飞虫",
+          "audioStart": 171.9,
+          "audioEnd": 176.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 178.733,
+          "sourceText": "迢迢河汉间 有磷火坠地如彗锋",
+          "audioStart": 179.21,
+          "audioEnd": 186.92,
+          "similarity": 0.864935064935065,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 186.349,
+          "sourceText": "奢望着 能生死相拥",
+          "audioStart": 186.92,
+          "audioEnd": 193.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 192.956,
+          "sourceText": "于青萍之末 风露更婆娑",
+          "audioStart": 193.42,
+          "audioEnd": 200.52,
+          "similarity": 0.8117647058823529,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 200.574,
+          "sourceText": "还以为此刻 恰逢因果",
+          "audioStart": 200.52,
+          "audioEnd": 202.88,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 207.684,
+          "sourceText": "是春秋开落 或夤夜闪烁",
+          "audioStart": 207.74,
+          "audioEnd": 215.3,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 215.301,
+          "sourceText": "谁情愿将错就错",
+          "audioStart": 215.3,
+          "audioEnd": 221.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 221.904,
+          "sourceText": "于盛夏之末 入夜仍灼热",
+          "audioStart": 221.92,
+          "audioEnd": 229.16,
+          "similarity": 0.8448979591836734,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 229.19,
+          "sourceText": "又一场离合 开始凄恻",
+          "audioStart": 229.68,
+          "audioEnd": 232.78,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 236.127,
+          "sourceText": "是扇底闪躲 或雨水摧折",
+          "audioStart": 237.02,
+          "audioEnd": 243.44,
+          "similarity": 0.792,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 243.748,
+          "sourceText": "哪里都值得 恋恋不舍",
+          "audioStart": 244.04,
+          "audioEnd": 252.35000000000002,
+          "similarity": 0.7772727272727273,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

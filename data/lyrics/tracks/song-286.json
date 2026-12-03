@@ -219,7 +219,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-286",
       "rowKey": "ハッピーエンド",
       "audioSha256": "8723b7c8a37cfd81f201e2d89cf4372a31b408226ff7bcb8b18a96ab0f71c35f",
@@ -227,10 +227,11 @@
       "sourceSha256": "702cd7198d1226ff8dc5c39e6fd27e0a6a66a713d988e904892e79a3ea9f688b",
       "durationSeconds": 1024.303855,
       "humanVerified": false,
-      "evidenceSha256": "1cecfc962a2ab5b34ab93ffca638bf88b47f48ebd7216837f5f2621184b5fc43",
+      "evidenceSha256": "5da476995aeadb515532e7ea8a5741c1847f53e0b36a90e24b38cfcb31d7f81a",
       "sections": [
         {
           "sourceIndices": [
+            3,
             4,
             5,
             6,
@@ -239,9 +240,13 @@
             9,
             10,
             11,
+            12,
             13,
             14,
             15,
+            16,
+            17,
+            18,
             19,
             20,
             21,
@@ -250,16 +255,16 @@
             24,
             25,
             26,
-            27
-          ]
-        },
-        {
-          "sourceIndices": [
+            27,
+            30,
             31,
+            32,
             33,
             34,
             35,
             36,
+            37,
+            38,
             39,
             40,
             41,
@@ -269,6 +274,15 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.58,
+          "sourceText": "さよならが喉の奥につっかえてしまって",
+          "audioStart": 350.1,
+          "audioEnd": 356.02,
+          "similarity": 0.6470588235294118,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 4,
           "sourceTime": 26.98,
@@ -342,6 +356,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 70.71,
+          "sourceText": "奥にあった想いと一緒に握り潰したの",
+          "audioStart": 399.7745004757374,
+          "audioEnd": 399.8245004757374,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 13,
           "sourceTime": 75.99,
           "sourceText": "大丈夫 大丈夫",
@@ -366,6 +389,33 @@
           "audioStart": 414.26,
           "audioEnd": 418.68,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 90.42,
+          "sourceText": "それだけ言ってキスをして",
+          "audioStart": 418.68,
+          "audioEnd": 424.12,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 95.19,
+          "sourceText": "なんてね 嘘だよ ごめんね",
+          "audioStart": 424.12,
+          "audioEnd": 432.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 108.04,
+          "sourceText": "こんな時思い出す事じゃないとは思うんだけど",
+          "audioStart": 436.98,
+          "audioEnd": 443.18,
+          "similarity": 0.8837209302325582,
           "kind": "observed"
         },
         {
@@ -450,56 +500,92 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 30,
+          "sourceTime": 206.93,
+          "sourceText": "気が付けば横にいて",
+          "audioStart": 535.74,
+          "audioEnd": 539.08,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 31,
           "sourceTime": 209.95,
           "sourceText": "別に君のままでいいのになんて",
-          "audioStart": 918.92,
-          "audioEnd": 922.72,
-          "similarity": 0.72,
+          "audioStart": 539.08,
+          "audioEnd": 544.02,
+          "similarity": 0.8888888888888888,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 215.18,
+          "sourceText": "勝手に涙拭いたくせに",
+          "audioStart": 544.2797687861272,
+          "audioEnd": 544.3297687861271,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 33,
           "sourceTime": 220.33,
           "sourceText": "見える全部聴こえる全て",
-          "audioStart": 927.59,
-          "audioEnd": 931.02,
-          "similarity": 0.9090909090909091,
+          "audioStart": 549.4,
+          "audioEnd": 552.42,
+          "similarity": 0.7,
           "kind": "observed"
         },
         {
           "sourceIndex": 34,
           "sourceTime": 223.4,
           "sourceText": "色付けたくせに",
-          "audioStart": 931.02,
-          "audioEnd": 933.28,
-          "similarity": 1,
+          "audioStart": 552.42,
+          "audioEnd": 554.76,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         },
         {
           "sourceIndex": 35,
           "sourceTime": 225.86,
           "sourceText": "青いまま枯れてゆく",
-          "audioStart": 933.28,
-          "audioEnd": 936.32,
-          "similarity": 1,
+          "audioStart": 555.58,
+          "audioEnd": 557.78,
+          "similarity": 0.875,
           "kind": "observed"
         },
         {
           "sourceIndex": 36,
           "sourceTime": 228.7,
           "sourceText": "あなたを好きなままで消えてゆく",
-          "audioStart": 936.32,
-          "audioEnd": 941.42,
+          "audioStart": 557.78,
+          "audioEnd": 562.84,
           "similarity": 1,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 233.84,
+          "sourceText": "私みたいと手に取って",
+          "audioStart": 562.84,
+          "audioEnd": 565.26,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 238.91,
+          "sourceText": "奥にあった想いと一緒に握り潰したの",
+          "audioStart": 567.9485551330799,
+          "audioEnd": 567.9985551330799,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 39,
           "sourceTime": 244.36,
           "sourceText": "大丈夫 大丈夫",
-          "audioStart": 951.98,
-          "audioEnd": 958.02,
+          "audioStart": 573.44,
+          "audioEnd": 579.16,
           "similarity": 1,
           "kind": "observed"
         },
@@ -507,8 +593,8 @@
           "sourceIndex": 40,
           "sourceTime": 250.62,
           "sourceText": "今すぐに抱きしめて",
-          "audioStart": 958.02,
-          "audioEnd": 961.16,
+          "audioStart": 579.76,
+          "audioEnd": 582.58,
           "similarity": 1,
           "kind": "observed"
         },
@@ -516,8 +602,8 @@
           "sourceIndex": 41,
           "sourceTime": 253.58,
           "sourceText": "私がいれば何もいらないと",
-          "audioStart": 961.16,
-          "audioEnd": 966.34,
+          "audioStart": 582.58,
+          "audioEnd": 587.66,
           "similarity": 1,
           "kind": "observed"
         },
@@ -525,8 +611,8 @@
           "sourceIndex": 42,
           "sourceTime": 258.79,
           "sourceText": "そう言ってもう離さないで",
-          "audioStart": 966.34,
-          "audioEnd": 971.38,
+          "audioStart": 587.66,
+          "audioEnd": 592.68,
           "similarity": 0.9565217391304348,
           "kind": "observed"
         },
@@ -534,9 +620,9 @@
           "sourceIndex": 43,
           "sourceTime": 263.89,
           "sourceText": "なんてね 嘘だよ さよなら",
-          "audioStart": 971.38,
-          "audioEnd": 980.88,
-          "similarity": 0.9090909090909091,
+          "audioStart": 592.68,
+          "audioEnd": 601.78,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

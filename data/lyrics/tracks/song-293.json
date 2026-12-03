@@ -190,7 +190,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-293",
       "rowKey": "梦境与魔女",
       "audioSha256": "7991c67cd8ecc440b021b05f82c655595496d206a6f2d91bfbe646d0b028b590",
@@ -198,35 +198,183 @@
       "sourceSha256": "3cdd5ecf8f0dc5b27f5ca63bcb41a97ee08efd2b5a73cc6d5283318861ef6a70",
       "durationSeconds": 195.562333,
       "humanVerified": false,
-      "evidenceSha256": "694f4ec60bc3a22b015bd82145fa2478e70729ad3f38f028330a244c16ba079e",
+      "evidenceSha256": "27633b4d354c96652eb3b8a47b40f7077b2b122cbbd691dede2f08eed9d642a0",
       "sections": [
         {
           "sourceIndices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
             28,
             29,
+            30,
             31,
             32,
-            33
-          ]
-        },
-        {
-          "sourceIndices": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
             48,
             49,
             50,
             51,
             52,
             53,
+            54,
             57,
             58,
             59,
             60,
+            61,
             62,
-            67
+            63,
+            64,
+            65,
+            66,
+            67,
+            68
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 46.67,
+          "sourceText": "希望加速着 坠落",
+          "audioStart": 30,
+          "audioEnd": 35.96,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 53.31,
+          "sourceText": "紧锁玻璃牢笼 中的真实",
+          "audioStart": 36.293780260707635,
+          "audioEnd": 36.34378026070763,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 57.41,
+          "sourceText": "深藏 记忆的迷宫",
+          "audioStart": 40.18,
+          "audioEnd": 44.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 61.48,
+          "sourceText": "无形徘徊 呼啸的命运",
+          "audioStart": 45.46,
+          "audioEnd": 47.72,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 65,
+          "sourceText": "支离破碎的 真谛",
+          "audioStart": 47.72,
+          "audioEnd": 51.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 68.98,
+          "sourceText": "谁在寻找",
+          "audioStart": 51.42,
+          "audioEnd": 52.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 69.91,
+          "sourceText": "谁在嘲笑",
+          "audioStart": 52.68,
+          "audioEnd": 53.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 70.92,
+          "sourceText": "谁在咆哮",
+          "audioStart": 53.66,
+          "audioEnd": 54.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 71.93,
+          "sourceText": "谁在祷告",
+          "audioStart": 54.66,
+          "audioEnd": 55.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 72.88,
+          "sourceText": "谁在迷惘",
+          "audioStart": 55.66,
+          "audioEnd": 56.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 73.87,
+          "sourceText": "谁在尖叫",
+          "audioStart": 56.68,
+          "audioEnd": 57.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 74.84,
+          "sourceText": "谁在疯狂",
+          "audioStart": 57.68,
+          "audioEnd": 58.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 75.94,
+          "sourceText": "谁在烦恼",
+          "audioStart": 58.68,
+          "audioEnd": 59.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 28,
           "sourceTime": 77.38,
@@ -243,6 +391,15 @@
           "audioStart": 62.8,
           "audioEnd": 65.44,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 82.83,
+          "sourceText": "只会在最后的一刻哀嚎",
+          "audioStart": 66.13,
+          "audioEnd": 67.94,
+          "similarity": 0.63,
           "kind": "observed"
         },
         {
@@ -270,6 +427,132 @@
           "audioStart": 73.44,
           "audioEnd": 75.98,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 93.27,
+          "sourceText": "沾满鲜血的赞歌 仿若嘲笑",
+          "audioStart": 75.98,
+          "audioEnd": 79.14,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 96.82,
+          "sourceText": "谁能听到",
+          "audioStart": 79.26,
+          "audioEnd": 82.28,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 117.22,
+          "sourceText": "放弃承诺",
+          "audioStart": 99.72,
+          "audioEnd": 100.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 118.01,
+          "sourceText": "放弃拥抱",
+          "audioStart": 100.92,
+          "audioEnd": 101.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 119.02,
+          "sourceText": "放弃温暖",
+          "audioStart": 101.72,
+          "audioEnd": 102.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 119.96,
+          "sourceText": "放弃心跳",
+          "audioStart": 102.96,
+          "audioEnd": 103.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 120.93,
+          "sourceText": "不要害怕",
+          "audioStart": 103.74,
+          "audioEnd": 104.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 121.91,
+          "sourceText": "不要逃跑",
+          "audioStart": 104.74,
+          "audioEnd": 105.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 122.98,
+          "sourceText": "不能沉默",
+          "audioStart": 105.72,
+          "audioEnd": 106.66,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 123.98,
+          "sourceText": "不能求饶",
+          "audioStart": 106.65203883495145,
+          "audioEnd": 106.70203883495145,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 125.04,
+          "sourceText": "是谁又在竭力地炫耀",
+          "audioStart": 107.64,
+          "audioEnd": 110.64666666666666,
+          "similarity": 0.6375000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 128.48,
+          "sourceText": "看燃烧的人间多可笑",
+          "audioStart": 112,
+          "audioEnd": 113.4,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 130.7,
+          "sourceText": "只会在最后的一刻哀嚎",
+          "audioStart": 113.4,
+          "audioEnd": 115.32,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 133.17,
+          "sourceText": "来吧 和梦境的魔女来舞蹈",
+          "audioStart": 115.88,
+          "audioEnd": 118.6,
+          "similarity": 0.9,
           "kind": "observed"
         },
         {
@@ -327,6 +610,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 54,
+          "sourceTime": 152.79,
+          "sourceText": "谁能听到",
+          "audioStart": 135.7,
+          "audioEnd": 138.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 57,
           "sourceTime": 177.4,
           "sourceText": "当思念冲开监牢",
@@ -363,6 +655,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 61,
+          "sourceTime": 186.86,
+          "sourceText": "何必费心去妄自嘲笑",
+          "audioStart": 169.72,
+          "audioEnd": 171.96,
+          "similarity": 0.8250000000000001,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 62,
           "sourceTime": 189.32,
           "sourceText": "烈火焚烧过大地终要停消",
@@ -372,12 +673,57 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 63,
+          "sourceTime": 192.75,
+          "sourceText": "从那腐朽灰烬边角",
+          "audioStart": 175.36,
+          "audioEnd": 177.52,
+          "similarity": 0.6612244897959183,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 194.81,
+          "sourceText": "鲜花盛开在一步之遥",
+          "audioStart": 177.59333333333333,
+          "audioEnd": 179.94,
+          "similarity": 0.7363636363636363,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 197.3,
+          "sourceText": "赞美这纯洁光芒 生命荣耀",
+          "audioStart": 179.94,
+          "audioEnd": 183.42,
+          "similarity": 0.7043478260869566,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 200.74,
+          "sourceText": "绝不会哀嚎",
+          "audioStart": 183.67885397412198,
+          "audioEnd": 183.728853974122,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 67,
           "sourceTime": 202.71,
           "sourceText": "绝不要求饶",
           "audioStart": 185.82,
           "audioEnd": 187.44,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 204.81,
+          "sourceText": "永远骄傲",
+          "audioStart": 187.44,
+          "audioEnd": 189.8,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

@@ -160,8 +160,243 @@
     "timedLineCount": 22
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 222.272,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-415",
+      "rowKey": "在水一方",
+      "audioSha256": "d9f5df6ef9b488339ea1963c1546f8102d882d08e349bea3d3a3e6c9c1b5d848",
+      "sourceId": 229731,
+      "sourceSha256": "34dc550abfc112930da6ed648e470d477437e464530a8a9c05989170a995f0e0",
+      "durationSeconds": 222.272333,
+      "humanVerified": false,
+      "evidenceSha256": "de91b5154a0e15edf127681dba1b33095e7f3d0620e4be59ae846983af11564a",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 26.587,
+          "sourceText": "有位佳人在水一方",
+          "audioStart": 32.6,
+          "audioEnd": 40.3,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 39.399,
+          "sourceText": "绿草萋萋白雾迷离",
+          "audioStart": 40.3,
+          "audioEnd": 53.28,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 52.229,
+          "sourceText": "有位佳人靠水而居",
+          "audioStart": 57.72,
+          "audioEnd": 63.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 66.19,
+          "sourceText": "我愿逆流而上",
+          "audioStart": 66.38,
+          "audioEnd": 71.8,
+          "similarity": 0.8709677419354839,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 71.791,
+          "sourceText": "依偎在她身旁",
+          "audioStart": 73.7,
+          "audioEnd": 77.96,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 77.354,
+          "sourceText": "无奈前有险滩",
+          "audioStart": 77.96,
+          "audioEnd": 81.54,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 83.606,
+          "sourceText": "道路又远又长",
+          "audioStart": 84.38,
+          "audioEnd": 91.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 90.618,
+          "sourceText": "我愿顺流而下",
+          "audioStart": 91.22,
+          "audioEnd": 97.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 96.866,
+          "sourceText": "找寻她的方向",
+          "audioStart": 97.8,
+          "audioEnd": 103.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 102.7,
+          "sourceText": "却见依稀仿佛",
+          "audioStart": 104.54,
+          "audioEnd": 109.56,
+          "similarity": 0.78,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 108.681,
+          "sourceText": "她在水的中央",
+          "audioStart": 110.46,
+          "audioEnd": 115.54,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 141.053,
+          "sourceText": "我愿逆流而上",
+          "audioStart": 141.6,
+          "audioEnd": 147.17333333333335,
+          "similarity": 0.8709677419354839,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 147.305,
+          "sourceText": "与她轻言细语",
+          "audioStart": 148.8,
+          "audioEnd": 153.68,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 152.802,
+          "sourceText": "无奈前有险滩",
+          "audioStart": 154.82,
+          "audioEnd": 157.02,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 159.052,
+          "sourceText": "道路曲折无已",
+          "audioStart": 160.64,
+          "audioEnd": 164.48,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 166.116,
+          "sourceText": "我愿顺流而下",
+          "audioStart": 165.92,
+          "audioEnd": 173.14,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 172.304,
+          "sourceText": "找寻她的踪迹",
+          "audioStart": 173.84,
+          "audioEnd": 177.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 177.868,
+          "sourceText": "却见仿佛依稀",
+          "audioStart": 178.64,
+          "audioEnd": 181.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 184.052,
+          "sourceText": "她在水中伫立",
+          "audioStart": 185.58,
+          "audioEnd": 188.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 190.616,
+          "sourceText": "绿草苍苍白雾茫茫",
+          "audioStart": 194.92,
+          "audioEnd": 204.28,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 203.372,
+          "sourceText": "有位佳人在水一方",
+          "audioStart": 204.28,
+          "audioEnd": 218.24,
+          "similarity": 0.9,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

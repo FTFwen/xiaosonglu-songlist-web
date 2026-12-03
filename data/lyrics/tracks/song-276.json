@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-276",
       "rowKey": "恋爱告急",
       "audioSha256": "e305d1984d912c31c76124a9809109f188773c777701d5c06c51dcd3444da01d",
@@ -192,15 +192,21 @@
       "sourceSha256": "81538d663a3fdcc9d7d16cb01d650465c771f1635a0084d9f172a5b4d698f797",
       "durationSeconds": 246.784333,
       "humanVerified": false,
-      "evidenceSha256": "c91785bfb0144439f7ee8a226d15eb7713ab31b98ab436e3516bc0ec0c14387e",
+      "evidenceSha256": "830249cb65c284360dc62ad76d523740da7949ef27aa29550e47bf1d3ab45b16",
       "sections": [
         {
           "sourceIndices": [
+            4,
             5,
+            6,
             7,
+            8,
             9,
             10,
             11,
+            12,
+            13,
+            15,
             16,
             17,
             18,
@@ -208,9 +214,36 @@
             20,
             21
           ]
+        },
+        {
+          "sourceIndices": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 15.468,
+          "sourceText": "忽然之间的换季",
+          "audioStart": 16.12,
+          "audioEnd": 17.14,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 5,
           "sourceTime": 17.078,
@@ -221,12 +254,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 6,
+          "sourceTime": 18.877,
+          "sourceText": "一个人拖行李无奈没关系",
+          "audioStart": 19.58,
+          "audioEnd": 23.22,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 7,
           "sourceTime": 22.618,
           "sourceText": "暴风雨已经免疫",
           "audioStart": 23.22,
           "audioEnd": 25.08,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 24.401,
+          "sourceText": "恋爱是逆反心理",
+          "audioStart": 25.08,
+          "audioEnd": 26.92,
+          "similarity": 0.8500000000000001,
           "kind": "observed"
         },
         {
@@ -257,6 +308,33 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 36.997,
+          "sourceText": "淋漓尽致的冷漠",
+          "audioStart": 37.58,
+          "audioEnd": 40.78,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 40.399,
+          "sourceText": "脸红后也倾盆而下",
+          "audioStart": 41.24,
+          "audioEnd": 44.7,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 48.07,
+          "sourceText": "教科书式的尴尬搭讪却有共鸣",
+          "audioStart": 48.675,
+          "audioEnd": 52.3,
+          "similarity": 0.8205882352941177,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 16,
           "sourceTime": 51.8,
           "sourceText": "不知不觉谈天说地并肩走两圈八百米",
@@ -269,10 +347,10 @@
           "sourceIndex": 17,
           "sourceTime": 55.415,
           "sourceText": "夕阳落叶汽笛声通知恋爱告急",
-          "audioStart": 55.9060321190756,
-          "audioEnd": 55.956032119075594,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 55.96,
+          "audioEnd": 59.94,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
         },
         {
           "sourceIndex": 18,
@@ -296,10 +374,10 @@
           "sourceIndex": 20,
           "sourceTime": 66.648,
           "sourceText": "撤回祈祷 心愿请勿预告",
-          "audioStart": 67.26564626765298,
-          "audioEnd": 67.31564626765298,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 67.3,
+          "audioEnd": 70.96,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
         },
         {
           "sourceIndex": 21,
@@ -308,6 +386,132 @@
           "audioStart": 70.96,
           "audioEnd": 74.7,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 114.534,
+          "sourceText": "第六页能找回盛夏",
+          "audioStart": 115.96,
+          "audioEnd": 118.42,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 118.332,
+          "sourceText": "指缝中青涩萌芽",
+          "audioStart": 118.9,
+          "audioEnd": 121.61999999999999,
+          "similarity": 0.7941176470588235,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 121.619,
+          "sourceText": "下决心一起走路回家",
+          "audioStart": 121.94,
+          "audioEnd": 126.1,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 125.98,
+          "sourceText": "想要一瞬间惯性表演面无表情生人勿近",
+          "audioStart": 126.42,
+          "audioEnd": 129.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 129.276,
+          "sourceText": "教科书式的尴尬搭讪却有共鸣",
+          "audioStart": 129.905,
+          "audioEnd": 133.48,
+          "similarity": 0.7941176470588235,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 132.935,
+          "sourceText": "不知不觉谈天说地并肩走两圈八百米",
+          "audioStart": 133.99,
+          "audioEnd": 137.22,
+          "similarity": 0.7200000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 136.628,
+          "sourceText": "夕阳落叶汽笛声通知恋爱告急",
+          "audioStart": 137.22,
+          "audioEnd": 141.12,
+          "similarity": 0.8597014925373134,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 140.882,
+          "sourceText": "满格讯号 容量不够思考",
+          "audioStart": 142.16,
+          "audioEnd": 144.8,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 144.108,
+          "sourceText": "天真无邪 难道一眼到老",
+          "audioStart": 144.8,
+          "audioEnd": 148.5,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 147.943,
+          "sourceText": "撤回祈祷 心愿请勿预告",
+          "audioStart": 148.78,
+          "audioEnd": 152.18,
+          "similarity": 0.8830188679245283,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 151.474,
+          "sourceText": "黑屏来电 转身不敢逃跑",
+          "audioStart": 152.18,
+          "audioEnd": 156.28,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 155.577,
+          "sourceText": "wu～无数虚实场景",
+          "audioStart": 157.28,
+          "audioEnd": 161.02,
+          "similarity": 0.8357142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 159.296,
+          "sourceText": "wu～呜咽却难掩的笑意",
+          "audioStart": 162,
+          "audioEnd": 164.8,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 162.916,
+          "sourceText": "wu～物理公式的G 就是你",
+          "audioStart": 164.8,
+          "audioEnd": 169.10000000000002,
+          "similarity": 0.7953488372093024,
           "kind": "observed"
         }
       ],

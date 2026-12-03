@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-85",
       "rowKey": "Fly me to the star",
       "audioSha256": "131633c969314d5100311e10fd830b4ddc0f01aef0e102ad02c9886baa5fa903",
@@ -197,7 +197,7 @@
       "sourceSha256": "78128b27212e15bddc62d8044d247355fae390d6be01ec04847bd79f28c5dbda",
       "durationSeconds": 191.146485,
       "humanVerified": false,
-      "evidenceSha256": "749befdebb6f767192ee0acc92e9f599667904c4aec824d9535ef87fe7c0ed2a",
+      "evidenceSha256": "3b91770af15c31cff6b1830360d1ee513848ba385e3758ed8de5034fe3f17206",
       "sections": [
         {
           "sourceIndices": [
@@ -208,12 +208,16 @@
             10,
             11,
             12,
+            13,
             14,
+            15,
             16,
             17,
             18,
             19,
             20,
+            21,
+            22,
             23,
             24,
             25
@@ -252,10 +256,10 @@
           "sourceIndex": 9,
           "sourceTime": 31.62,
           "sourceText": "【恋】こっちを向いて",
-          "audioStart": 32.692264150943394,
-          "audioEnd": 32.74226415094339,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 33.96,
+          "audioEnd": 35.66,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 10,
@@ -285,12 +289,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 13,
+          "sourceTime": 70.4,
+          "sourceText": "【光】演じてみるの あなたの気を惹きたいから",
+          "audioStart": 71.36,
+          "audioEnd": 77.3,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 14,
           "sourceTime": 81.03,
           "sourceText": "【光】oh, fly me to the star",
           "audioStart": 82.2,
           "audioEnd": 87,
           "similarity": 0.9696969696969697,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 101.78,
+          "sourceText": "【合】二人の鼓動 重ね合わせて",
+          "audioStart": 103.76,
+          "audioEnd": 110.54,
+          "similarity": 0.5833333333333334,
           "kind": "observed"
         },
         {
@@ -336,6 +358,24 @@
           "audioStart": 149.24,
           "audioEnd": 157.08,
           "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 156.05,
+          "sourceText": "【光】時計の針を今 止めて",
+          "audioStart": 157.08,
+          "audioEnd": 164.34,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 163.25,
+          "sourceText": "【光】流れ星が そっと朝を滑っていく 零れ落ちて",
+          "audioStart": 164.8,
+          "audioEnd": 175.22,
+          "similarity": 0.6,
           "kind": "observed"
         },
         {

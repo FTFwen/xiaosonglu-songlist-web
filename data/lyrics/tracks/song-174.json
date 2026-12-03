@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-174",
       "rowKey": "小小",
       "audioSha256": "9f975bfa15ae9e93899a9defdef8ad25d23d01c145aa829abadd915b39e8a9fd",
@@ -192,7 +192,7 @@
       "sourceSha256": "0b758e9583bc122dfcc4466c6e4839b50b948f817a70baa13b75606d76f1435c",
       "durationSeconds": 266.287211,
       "humanVerified": false,
-      "evidenceSha256": "efc6eda8213ecdec47c8023a95d15c2b8d4f0bc4f30458044432f1b8cd0a584c",
+      "evidenceSha256": "989b59b1292da684b6ef48213cfdf26de3ab1d03bdac0f936a5a1c6fe8995002",
       "sections": [
         {
           "sourceIndices": [
@@ -202,6 +202,7 @@
             8,
             9,
             10,
+            11,
             13,
             14,
             15,
@@ -213,12 +214,18 @@
             21,
             22,
             23,
-            24
-          ]
-        },
-        {
-          "sourceIndices": [
+            24,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
             33,
+            34,
+            35,
+            36,
             37,
             38,
             39,
@@ -294,6 +301,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 11,
+          "sourceTime": 40.22,
+          "sourceText": "转多少身 过几次门",
+          "audioStart": 46.04,
+          "audioEnd": 47.42,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 13,
           "sourceTime": 48.22,
           "sourceText": "小小的誓言还不稳",
@@ -360,9 +376,9 @@
           "sourceIndex": 20,
           "sourceTime": 75.91,
           "sourceText": "为戏入迷我也一路跟",
-          "audioStart": 79.32,
+          "audioStart": 80.54,
           "audioEnd": 82.2,
-          "similarity": 0.7058823529411765,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         },
         {
@@ -402,12 +418,102 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 138.22,
+          "sourceText": "用充满乡音的口吻",
+          "audioStart": 142.8,
+          "audioEnd": 145.7,
+          "similarity": 0.6585365853658537,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 142.22,
+          "sourceText": "跳过水坑 绕过小村",
+          "audioStart": 146.26,
+          "audioEnd": 149.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 146.22,
+          "sourceText": "等相遇的缘分",
+          "audioStart": 150.04,
+          "audioEnd": 153.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 150.22,
+          "sourceText": "你用泥巴捏一座城",
+          "audioStart": 153.68,
+          "audioEnd": 157.56,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 154.16,
+          "sourceText": "说将来要娶我进门",
+          "audioStart": 157.56,
+          "audioEnd": 161.58,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 158.22,
+          "sourceText": "转多少身 过几次门",
+          "audioStart": 161.58,
+          "audioEnd": 165.42,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 162.16,
+          "sourceText": "虚掷青春",
+          "audioStart": 165.55959798994974,
+          "audioEnd": 165.60959798994975,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 33,
           "sourceTime": 166.18,
           "sourceText": "小小的感动雨纷纷",
           "audioStart": 169.62,
           "audioEnd": 173.58,
           "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 170.22,
+          "sourceText": "小小的别扭惹人疼",
+          "audioStart": 173.58,
+          "audioEnd": 177.3,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 173.72,
+          "sourceText": "小小的人",
+          "audioStart": 177.3,
+          "audioEnd": 180.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 177.37,
+          "sourceText": "还不会吻",
+          "audioStart": 180.22,
+          "audioEnd": 182.1,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         },
         {

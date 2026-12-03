@@ -170,7 +170,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-411",
       "rowKey": "瘦子",
       "audioSha256": "ac810d421cd4e297e4ca8add23b319332f7cdc5c24e2fc7777094bfb2ee8f3a4",
@@ -178,10 +178,13 @@
       "sourceSha256": "af3c9dba0e6fc734c28da5b865bc5ba3d3df6f9f265a68474203b6ffb4c4139f",
       "durationSeconds": 156.800333,
       "humanVerified": false,
-      "evidenceSha256": "1faccc64eb64433a70ae8e6c8727a3a9a401dee7e12cb1f20d6b181b51b16d6d",
+      "evidenceSha256": "c01e72b8427c296455d1bdc4fab5a1a9c65d848067f5b8d0d073667ea77e5820",
       "sections": [
         {
           "sourceIndices": [
+            11,
+            12,
+            14,
             15,
             16,
             17,
@@ -189,8 +192,10 @@
             19,
             20,
             22,
+            23,
             25,
             26,
+            28,
             29,
             30,
             31,
@@ -209,6 +214,33 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 11,
+          "sourceTime": 44.09,
+          "sourceText": "不经意咬着牙思索",
+          "audioStart": 35.7,
+          "audioEnd": 41.54,
+          "similarity": 0.681081081081081,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 49.59,
+          "sourceText": "瞪着光管走火入魔",
+          "audioStart": 43.4,
+          "audioEnd": 45.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 55.69,
+          "sourceText": "就又睡了",
+          "audioStart": 47.34,
+          "audioEnd": 54.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 15,
           "sourceTime": 62.82,
@@ -273,6 +305,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 23,
+          "sourceTime": 91.06,
+          "sourceText": "话不想说",
+          "audioStart": 82.82,
+          "audioEnd": 85.54,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 97.32,
           "sourceText": "不经意咬着牙思索",
@@ -288,6 +329,15 @@
           "audioStart": 95.36,
           "audioEnd": 98.46,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 109.07,
+          "sourceText": "就又睡了",
+          "audioStart": 100.54,
+          "audioEnd": 103.38,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -393,17 +443,17 @@
           "sourceIndex": 40,
           "sourceTime": 145.5,
           "sourceText": "做什么都可以",
-          "audioStart": 138.42,
-          "audioEnd": 138.47,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 138.14,
+          "audioEnd": 138.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 41,
           "sourceTime": 149.12,
           "sourceText": "想说爱你",
-          "audioStart": 141.97794285714286,
-          "audioEnd": 142.02794285714288,
+          "audioStart": 141.89100952380954,
+          "audioEnd": 141.94100952380956,
           "similarity": null,
           "kind": "interpolated"
         },

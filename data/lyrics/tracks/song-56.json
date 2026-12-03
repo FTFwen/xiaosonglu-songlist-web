@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-56",
       "rowKey": "都落ち",
       "audioSha256": "982c59ee630c2e33d7f540e9191875122f96bde5879c1fb969f45fce480e595d",
@@ -195,7 +195,7 @@
       "sourceSha256": "2f10f5696767731acf7ae062cf949064633889f207679dd9e07ba7538267f6f4",
       "durationSeconds": 254.514422,
       "humanVerified": false,
-      "evidenceSha256": "66b79d28d28a383c77875c7c101146ba4e0b3e33a3b256784aad7d05811e228c",
+      "evidenceSha256": "30e779ba19f72e5e17974ff56d28d86580b309cb6f0f72b2dc60540d9f977bb5",
       "sections": [
         {
           "sourceIndices": [
@@ -203,16 +203,25 @@
             8,
             9,
             10,
+            11,
+            12,
             15,
             16,
             18,
             19,
             20,
+            21,
             22,
+            23,
+            26,
             27,
             28,
             29,
-            30
+            30,
+            34,
+            36,
+            37,
+            38
           ]
         }
       ],
@@ -251,6 +260,24 @@
           "audioStart": 50.04,
           "audioEnd": 52.13,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.792,
+          "sourceText": "心なし乾いたら別れの時間だぜ",
+          "audioStart": 52.13,
+          "audioEnd": 59.81,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 57.89,
+          "sourceText": "夏風揉まれて貴方に浅い影",
+          "audioStart": 60.99,
+          "audioEnd": 64.63,
+          "similarity": 0.5555555555555556,
           "kind": "observed"
         },
         {
@@ -299,12 +326,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 117.964,
+          "sourceText": "人里離れて鳴る音は向かい波",
+          "audioStart": 122.24225617413144,
+          "audioEnd": 122.29225617413144,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 22,
           "sourceTime": 125.859,
           "sourceText": "飛ぶ鳥は遠くへ明日から向こうまで",
           "audioStart": 129.05,
           "audioEnd": 136.67,
           "similarity": 0.8387096774193549,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 135.229,
+          "sourceText": "水に落ち流れやがて憂き",
+          "audioStart": 139.83,
+          "audioEnd": 142.01,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 149.716,
+          "sourceText": "散る思い出は波か都落ち",
+          "audioStart": 153.85,
+          "audioEnd": 157.67,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -341,6 +395,42 @@
           "audioStart": 178.71,
           "audioEnd": 180.87,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 209.805,
+          "sourceText": "今、思い出に僕は",
+          "audioStart": 211.87,
+          "audioEnd": 216.71,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 221.269,
+          "sourceText": "さざなみ、夜は海",
+          "audioStart": 224.57,
+          "audioEnd": 227.03,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 223.769,
+          "sourceText": "貴方は水際一人手を振るだけ",
+          "audioStart": 227.97,
+          "audioEnd": 232.61,
+          "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 229.739,
+          "sourceText": "今、左様なら　僕は都落ち",
+          "audioStart": 232.61,
+          "audioEnd": 236.73,
+          "similarity": 0.5882352941176471,
           "kind": "observed"
         }
       ],

@@ -160,7 +160,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-175",
       "rowKey": "たばこ",
       "audioSha256": "2c61b58f20cd2749e5a5ba20443733ac26bc74a799e73e67633a47297ff23f5d",
@@ -168,19 +168,51 @@
       "sourceSha256": "9ae86a4dfd903a0c53240ef92c62a0ef4e5b3bb7fd9b7bc8df0178e59404d44b",
       "durationSeconds": 359.027211,
       "humanVerified": false,
-      "evidenceSha256": "5eb797d4b33e0c9e076950e0a765e324f05fcf57ed75a53d828eaf9f75038785",
+      "evidenceSha256": "2cb104366677be7ba8e6015a08ac1c0352a565911088a37f0a474585c3dd5883",
       "sections": [
         {
           "sourceIndices": [
+            4,
             6,
             7,
+            8,
+            9,
+            10,
+            11,
             12,
             13,
-            14
+            14,
+            15,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 39.88,
+          "sourceText": "僕はまだ一歩も外には出ていない",
+          "audioStart": 44.6,
+          "audioEnd": 49.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 6,
           "sourceTime": 79.9,
@@ -197,6 +229,42 @@
           "audioStart": 94.18,
           "audioEnd": 100.54,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 99.32,
+          "sourceText": "ベランダで吸ってたっけな",
+          "audioStart": 101.1,
+          "audioEnd": 103.86,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 106.07,
+          "sourceText": "カーテンが揺れて目があつくなった",
+          "audioStart": 108.2,
+          "audioEnd": 113.94,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 112.46,
+          "sourceText": "もうそこに 君はいない",
+          "audioStart": 113.94,
+          "audioEnd": 120.58,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 122.46,
+          "sourceText": "『もっとちゃんと僕をみててよ、もっとちゃんと』って",
+          "audioStart": 123.7,
+          "audioEnd": 129.56,
+          "similarity": 0.9545454545454546,
           "kind": "observed"
         },
         {
@@ -224,6 +292,168 @@
           "audioStart": 142.8,
           "audioEnd": 152.12,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 161.9,
+          "sourceText": "僕の事は多分君がよく知ってる",
+          "audioStart": 162.88,
+          "audioEnd": 168.9,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 188,
+          "sourceText": "そのとき想った僕はきみのこと",
+          "audioStart": 188.36,
+          "audioEnd": 195.52,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 194.31,
+          "sourceText": "どれくらい分かってたんだろ",
+          "audioStart": 195.52,
+          "audioEnd": 199.23,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 200.76,
+          "sourceText": "一番最初に浮かんできたのは",
+          "audioStart": 201.68,
+          "audioEnd": 208.44,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 207.33,
+          "sourceText": "君の好きなタバコの名前",
+          "audioStart": 208.44,
+          "audioEnd": 215.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 213.84,
+          "sourceText": "『もっとちゃんと君を見てれば、もっとちゃんと』って",
+          "audioStart": 215.12,
+          "audioEnd": 221.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 220.83,
+          "sourceText": "いまさら気付いても遅いよな",
+          "audioStart": 221.96262048192773,
+          "audioEnd": 222.01262048192774,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 227.12,
+          "sourceText": "『もっとちゃんと君を見てれば、もっとちゃんと』って",
+          "audioStart": 228.12,
+          "audioEnd": 233.18,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 232.76,
+          "sourceText": "今気づいたって何の意味があんだ",
+          "audioStart": 233.88,
+          "audioEnd": 241.42,
+          "similarity": 0.8387096774193549,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 240,
+          "sourceText": "君が置いていったタバコ",
+          "audioStart": 241.42,
+          "audioEnd": 248.02,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 247.04,
+          "sourceText": "僕の大嫌いなものなのにどうして",
+          "audioStart": 248.02,
+          "audioEnd": 257.14,
+          "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 256.17,
+          "sourceText": "火をつけてしまった",
+          "audioStart": 257.28,
+          "audioEnd": 262.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 266.39,
+          "sourceText": "君の匂いがしたのさ 君の匂い",
+          "audioStart": 267.64000000000004,
+          "audioEnd": 273.29,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 280.25,
+          "sourceText": "一口吸ってしまった でもやっぱりむせた",
+          "audioStart": 281.22,
+          "audioEnd": 291.28,
+          "similarity": 0.5945945945945946,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 293.43,
+          "sourceText": "『もっとちゃんと僕をみててよ、もっとちゃんと』って",
+          "audioStart": 294.72,
+          "audioEnd": 299.72,
+          "similarity": 0.9047619047619048,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 299,
+          "sourceText": "言わなければ君はまだここにいたかな",
+          "audioStart": 300.52,
+          "audioEnd": 307.54,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 306.35,
+          "sourceText": "『もっとちゃんと君を見てれば、もっとちゃんと』って",
+          "audioStart": 307.54,
+          "audioEnd": 312.7,
+          "similarity": 0.9047619047619048,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 312.02,
+          "sourceText": "少し苦い君の匂いに泣けた",
+          "audioStart": 316.44,
+          "audioEnd": 320.38,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

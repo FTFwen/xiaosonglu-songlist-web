@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-373",
       "rowKey": "就让这大雨全都落下",
       "audioSha256": "2d810422592f0e829311f5d38cf555bfa2dc1a25337087efd83be7aabb8237e4",
@@ -194,7 +194,7 @@
       "sourceSha256": "b4222666874a36069578d324e21b1420a85dc146c2c207e8776ee08e32817819",
       "durationSeconds": 250.389333,
       "humanVerified": false,
-      "evidenceSha256": "0efed8f41734a07676825d0d5cfbd27cc9995b21590cd0488af2ce881d54b15a",
+      "evidenceSha256": "4de75eab20c0a7788db48fa8bde09fbc03d015f3fade57c85dd1a6c8f45ed449",
       "sections": [
         {
           "sourceIndices": [
@@ -216,6 +216,7 @@
             37,
             38,
             39,
+            40,
             41,
             42,
             43,
@@ -231,6 +232,7 @@
             53,
             54,
             55,
+            56,
             57,
             58,
             59,
@@ -242,7 +244,9 @@
             66,
             67,
             68,
-            69
+            69,
+            70,
+            71
           ]
         }
       ],
@@ -410,6 +414,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 40,
+          "sourceTime": 81.56,
+          "sourceText": "都快走吧",
+          "audioStart": 83.38,
+          "audioEnd": 85.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 41,
           "sourceTime": 84.35,
           "sourceText": "我晚点就回家",
@@ -545,6 +558,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 56,
+          "sourceTime": 168.07,
+          "sourceText": "都快走吧",
+          "audioStart": 170.2,
+          "audioEnd": 172.06,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 57,
           "sourceTime": 170.92,
           "sourceText": "我晚点就回家",
@@ -602,10 +624,10 @@
           "sourceIndex": 64,
           "sourceTime": 203.17,
           "sourceText": "就让这大雨全都落下",
-          "audioStart": 204.56030816640984,
-          "audioEnd": 204.61030816640985,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 205.38,
+          "audioEnd": 207.5,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 65,
@@ -650,6 +672,24 @@
           "audioStart": 223.58,
           "audioEnd": 226.16,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 224.57,
+          "sourceText": "爱过我吗",
+          "audioStart": 226.16,
+          "audioEnd": 228.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 71,
+          "sourceTime": 227.36,
+          "sourceText": "眼泪是心疼吗",
+          "audioStart": 228.8,
+          "audioEnd": 232.54,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

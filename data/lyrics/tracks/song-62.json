@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-62",
       "rowKey": "所以我伸出了手",
       "audioSha256": "8570bd0ad1c8ba8c85a5c15a62f447efe091821354488878e2d92a516b273adc",
@@ -199,15 +199,20 @@
       "sourceSha256": "b0e0ecc93f3ed2a20a76cc0c3832882226ff869fb07df8f94c3f7c3b342e1e34",
       "durationSeconds": 194.746145,
       "humanVerified": false,
-      "evidenceSha256": "769109e686cd61ba4420716afc0c285c86c8d436fa72445092601d00376716c2",
+      "evidenceSha256": "bd13efa0402fc847b87cbff46ed2093a267038b149a68bdb95b97f99c4cfefe2",
       "sections": [
         {
           "sourceIndices": [
             4,
+            5,
+            6,
             7,
             8,
             9,
             10,
+            11,
+            12,
+            13,
             14,
             15,
             16,
@@ -222,11 +227,18 @@
             25,
             26,
             27,
-            28
-          ]
-        },
-        {
-          "sourceIndices": [
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
             40,
             41,
             42,
@@ -234,7 +246,14 @@
             46,
             47,
             48,
-            49
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56
           ]
         }
       ],
@@ -246,6 +265,24 @@
           "audioStart": 13.139999999999999,
           "audioEnd": 16.56,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 15.87,
+          "sourceText": "美态恶态满布锈斑的",
+          "audioStart": 16.56,
+          "audioEnd": 19.58,
+          "similarity": 0.8250000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 19.08,
+          "sourceText": "过去们在缄默里翻滚",
+          "audioStart": 19.58,
+          "audioEnd": 21.566666666666666,
+          "similarity": 0.6893617021276596,
           "kind": "observed"
         },
         {
@@ -285,6 +322,33 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 11,
+          "sourceTime": 33.24,
+          "sourceText": "反复攫夺咀嚼反复麻木忘却",
+          "audioStart": 33.74,
+          "audioEnd": 37.4,
+          "similarity": 0.7967213114754098,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 49.32,
+          "sourceText": "他垂涎的总决绝疏离",
+          "audioStart": 49.46,
+          "audioEnd": 52.6,
+          "similarity": 0.828,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 52.29,
+          "sourceText": "她艳羡的总无力握紧",
+          "audioStart": 53.86,
+          "audioEnd": 55.66,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 14,
           "sourceTime": 55.35,
           "sourceText": "最后轻辙熟路地叛逃",
@@ -315,10 +379,10 @@
           "sourceIndex": 17,
           "sourceTime": 64.02,
           "sourceText": "如果嘶喊仍旧震耳欲聋",
-          "audioStart": 64.38,
-          "audioEnd": 64.42999999999999,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 64.46,
+          "audioEnd": 67.44,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
         },
         {
           "sourceIndex": 18,
@@ -360,19 +424,19 @@
           "sourceIndex": 22,
           "sourceTime": 78.75,
           "sourceText": "是勇气拓印着",
-          "audioStart": 79.07051546391753,
-          "audioEnd": 79.12051546391753,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 79.12,
+          "audioEnd": 81.98,
+          "similarity": 0.9,
+          "kind": "observed"
         },
         {
           "sourceIndex": 23,
           "sourceTime": 81.57,
           "sourceText": "有痛才绚烂的覆辙",
-          "audioStart": 81.900206185567,
-          "audioEnd": 81.950206185567,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 82.22,
+          "audioEnd": 84.295,
+          "similarity": 0.7953488372093024,
+          "kind": "observed"
         },
         {
           "sourceIndex": 24,
@@ -405,10 +469,10 @@
           "sourceIndex": 27,
           "sourceTime": 96.45,
           "sourceText": "永不熄灭",
-          "audioStart": 96.7663157894737,
-          "audioEnd": 96.81631578947369,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 96.74,
+          "audioEnd": 97.72,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 28,
@@ -417,6 +481,105 @@
           "audioStart": 97.72,
           "audioEnd": 102.82,
           "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 112.83,
+          "sourceText": "向被逃避的祝颂",
+          "audioStart": 113.42,
+          "audioEnd": 115.08,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 115.77,
+          "sourceText": "愿被摒弃的珍重",
+          "audioStart": 116.44,
+          "audioEnd": 119.12,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 118.71,
+          "sourceText": "散发毒药味的温存",
+          "audioStart": 119.12,
+          "audioEnd": 122.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 121.71,
+          "sourceText": "悉数全钉上耻辱柱",
+          "audioStart": 122.08,
+          "audioEnd": 125.14,
+          "similarity": 0.765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 124.8,
+          "sourceText": "我怜爱的滚烫酸涩的",
+          "audioStart": 125.14,
+          "audioEnd": 128.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 127.59,
+          "sourceText": "美态恶态满布锈斑的",
+          "audioStart": 128.28,
+          "audioEnd": 131.32,
+          "similarity": 0.8808510638297872,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 130.8,
+          "sourceText": "过去们陆续撑开了伞",
+          "audioStart": 131.32,
+          "audioEnd": 133.44,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 132.84,
+          "sourceText": "虔诚鹄望祈盼面朝未知对岸",
+          "audioStart": 134.04,
+          "audioEnd": 136.9,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 136.56,
+          "sourceText": "如果执着直到头破血涌",
+          "audioStart": 136.9,
+          "audioEnd": 139.9,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 139.53,
+          "sourceText": "如果嘶喊仍旧震耳欲聋",
+          "audioStart": 139.9,
+          "audioEnd": 142.9,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 142.56,
+          "sourceText": "撕裂、瓦解、支离、重塑、愈合",
+          "audioStart": 142.9,
+          "audioEnd": 145.86,
+          "similarity": 0.8,
           "kind": "observed"
         },
         {
@@ -488,6 +651,69 @@
           "sourceText": "我伸出了手",
           "audioStart": 167.32,
           "audioEnd": 170.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 169.83,
+          "sourceText": "是勇气拓印着",
+          "audioStart": 170.48,
+          "audioEnd": 171.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 172.8,
+          "sourceText": "有痛才绚烂的覆辙",
+          "audioStart": 173.96,
+          "audioEnd": 176.16,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 175.68,
+          "sourceText": "眼泪滴落的节奏",
+          "audioStart": 176.16,
+          "audioEnd": 178.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 178.05,
+          "sourceText": "成为我孤注一掷的理由",
+          "audioStart": 178.6,
+          "audioEnd": 182.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 182.97,
+          "sourceText": "那是我对不甘的解救",
+          "audioStart": 182.98,
+          "audioEnd": 185.76,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 187.77,
+          "sourceText": "永不熄灭",
+          "audioStart": 188.08,
+          "audioEnd": 189.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 188.67,
+          "sourceText": "那是我最憧憬的自己",
+          "audioStart": 189.04,
+          "audioEnd": 192.28,
           "similarity": 1,
           "kind": "observed"
         }

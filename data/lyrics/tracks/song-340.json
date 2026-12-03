@@ -219,7 +219,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-340",
       "rowKey": "地球最後の告白を",
       "audioSha256": "be2d302df528c69bb3ac86f8c2a0a10e9d31ddeff4c7ada9a4a90a6e6500a498",
@@ -227,7 +227,7 @@
       "sourceSha256": "95ebd99c80f4a86dcbaf8b179b0a7f528cdb47be4561b0e64780b26a6dc511a5",
       "durationSeconds": 265.770667,
       "humanVerified": false,
-      "evidenceSha256": "8ad2c266720306bbd2ca114ebf3ed27e5a4e38058eb5f09903eb213ed6b53887",
+      "evidenceSha256": "be87ca202bdf86b578b65087566ad3e193a4f02686a3169ada36ecc384e7404f",
       "sections": [
         {
           "sourceIndices": [
@@ -238,6 +238,7 @@
             4,
             5,
             6,
+            7,
             8,
             9,
             10,
@@ -255,7 +256,13 @@
             22,
             23,
             24,
-            25
+            25,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
           ]
         }
       ],
@@ -309,10 +316,10 @@
           "sourceIndex": 5,
           "sourceTime": 46.44,
           "sourceText": "相当タチの悪い 不老不死のおせっかい",
-          "audioStart": 47.89361702127659,
-          "audioEnd": 47.94361702127659,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 48.06,
+          "audioEnd": 52.36,
+          "similarity": 0.5517241379310345,
+          "kind": "observed"
         },
         {
           "sourceIndex": 6,
@@ -322,6 +329,15 @@
           "audioEnd": 57.18,
           "similarity": 0.8125,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 55.28,
+          "sourceText": "なんて 到底 的外れな",
+          "audioStart": 57.87811659192825,
+          "audioEnd": 57.928116591928244,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 8,
@@ -483,6 +499,60 @@
           "audioStart": 166,
           "audioEnd": 173.48,
           "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 200.34,
+          "sourceText": "臆病 でも今なら言えるんだ",
+          "audioStart": 205.46,
+          "audioEnd": 210.44,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 205.42,
+          "sourceText": "地球最後の 告白を",
+          "audioStart": 210.44,
+          "audioEnd": 215.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 212.07,
+          "sourceText": "いつか見た夕焼けは あんなにキレイだったのに",
+          "audioStart": 216.98,
+          "audioEnd": 222.56,
+          "similarity": 0.8095238095238095,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 217,
+          "sourceText": "恋なんて呼ぶには 遠回りしすぎたよ",
+          "audioStart": 222.56,
+          "audioEnd": 226.5,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 221.92,
+          "sourceText": "そして 何もかもが 手遅れの灰になった後で",
+          "audioStart": 227.56,
+          "audioEnd": 232.76,
+          "similarity": 0.6486486486486487,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 228.72,
+          "sourceText": "僕は今更 君が好きだって",
+          "audioStart": 234.44,
+          "audioEnd": 239.87,
+          "similarity": 0.9523809523809523,
           "kind": "observed"
         }
       ],

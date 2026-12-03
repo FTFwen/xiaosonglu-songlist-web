@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-211",
       "rowKey": "花に亡霊",
       "audioSha256": "c61a71990cc76a18eb4f8f8ccab1f925b94722fcab78f655d0eed9279b29877e",
@@ -192,15 +192,27 @@
       "sourceSha256": "3a99ff7aee01598f6cae19339617cbcaadbd980798876701cd9aaddd2a201dfd",
       "durationSeconds": 240.420227,
       "humanVerified": false,
-      "evidenceSha256": "04296c6de608a290939b4ec13d8dd41a7611a8f8b10ba3817bced2e43ce2b703",
+      "evidenceSha256": "309fc8894f7c87b5220faf69e677789eb05f99abe679092602994a330cb70705",
       "sections": [
         {
           "sourceIndices": [
+            10,
+            11,
+            12,
+            14,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21,
             22,
             23,
             24,
             25,
+            26,
             29,
+            30,
             31,
             32,
             33,
@@ -208,11 +220,102 @@
             36,
             37,
             38,
-            39
+            39,
+            40
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 39.1,
+          "sourceText": "言葉をもっと教えて　夏が来るって教えて",
+          "audioStart": 40.9,
+          "audioEnd": 46.42,
+          "similarity": 0.7567567567567568,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 44.3,
+          "sourceText": "僕は描いてる　眼に映ったのは夏の亡霊だ",
+          "audioStart": 46.42,
+          "audioEnd": 50.4,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 49.69,
+          "sourceText": "風にスカートが揺れて　想い出なんて忘れて",
+          "audioStart": 51.76,
+          "audioEnd": 57.02,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 82.29,
+          "sourceText": "もう忘れてしまったかな",
+          "audioStart": 85,
+          "audioEnd": 86.66,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 84.74,
+          "sourceText": "夏の木陰に座った頃、遠くの丘から顔出した雲があったじゃないか",
+          "audioStart": 87.04,
+          "audioEnd": 93.80000000000001,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 92.74,
+          "sourceText": "君はそれを掴もうとして、馬鹿みたいに空を切った手で",
+          "audioStart": 95.72,
+          "audioEnd": 99.32,
+          "similarity": 0.5853658536585366,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 105.04,
+          "sourceText": "忘れないように",
+          "audioStart": 107.16,
+          "audioEnd": 109.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 107.37,
+          "sourceText": "色褪せないように",
+          "audioStart": 110.02,
+          "audioEnd": 112.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 110.07,
+          "sourceText": "歴史に残るものが全てじゃないから",
+          "audioStart": 113.66,
+          "audioEnd": 118.18,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 117.62,
+          "sourceText": "今だけ顔も失くして",
+          "audioStart": 120.26907278165504,
+          "audioEnd": 120.31907278165504,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 22,
           "sourceTime": 120.1,
@@ -226,17 +329,17 @@
           "sourceIndex": 23,
           "sourceTime": 122.59,
           "sourceText": "君は笑ってる",
-          "audioStart": 125.26562259306804,
-          "audioEnd": 125.31562259306804,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 125.06,
+          "audioEnd": 126.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 24,
           "sourceTime": 124.43,
           "sourceText": "夏を待っている僕ら亡霊だ",
-          "audioStart": 127.35363286264443,
-          "audioEnd": 127.40363286264443,
+          "audioStart": 127.2193962264151,
+          "audioEnd": 127.2693962264151,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -250,12 +353,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 130.55,
+          "sourceText": "夏の匂いを教えて",
+          "audioStart": 134.06,
+          "audioEnd": 135.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 29,
           "sourceTime": 168.74,
           "sourceText": "色褪せないように",
           "audioStart": 171.66,
           "audioEnd": 173.46,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 171.39,
+          "sourceText": "心に響くものが全てじゃないから",
+          "audioStart": 173.46,
+          "audioEnd": 179.02,
+          "similarity": 0.5806451612903226,
           "kind": "observed"
         },
         {
@@ -328,6 +449,15 @@
           "audioStart": 229.7,
           "audioEnd": 232.24,
           "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 229.59,
+          "sourceText": "夏の木陰に座ったまま、氷菓を口に放り込んで風を待っていた",
+          "audioStart": 234.04,
+          "audioEnd": 239.44,
+          "similarity": 0.6122448979591837,
           "kind": "observed"
         }
       ],

@@ -136,11 +136,11 @@
     "timedLineCount": 27
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-24-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 225.396,
+    "audioDurationSeconds": 225.397,
     "sourceFirstLine": {
       "t": 0.56,
       "text": "あなたそれはyou you you you有名人なの"
@@ -189,7 +189,171 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-24",
+      "rowKey": "YOU & IDOL",
+      "audioSha256": "58ee1c39de53db5998e1f986a1b25744f089ac760db63afea1800cbb09a95a59",
+      "sourceId": 27501693,
+      "sourceSha256": "6fa32c8a9664b246467367b82aab5a6d0422445d5a11d7da476efe3a6744fffb",
+      "durationSeconds": 225.396531,
+      "humanVerified": false,
+      "evidenceSha256": "14eb541182824a7cc9e5fcd1374e8cd1c48296a9da1882cc86dbc7cfbfc99475",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            12,
+            13,
+            15,
+            22,
+            24,
+            26,
+            27,
+            28
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 0.56,
+          "sourceText": "あなたそれはyou you you you有名人なの",
+          "audioStart": 5.7,
+          "audioEnd": 12.8,
+          "similarity": 0.8095238095238095,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 32.41,
+          "sourceText": "気づかないような 気づいてるような",
+          "audioStart": 35.72,
+          "audioEnd": 44.5,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 40.14,
+          "sourceText": "勘違いかな 本当かな",
+          "audioStart": 44.5,
+          "audioEnd": 51.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 47.85,
+          "sourceText": "キスしたいなら 貢いじゃってね",
+          "audioStart": 51.82,
+          "audioEnd": 59.82,
+          "similarity": 0.8275862068965517,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 55.66,
+          "sourceText": "段違いな夢 見せてあげるわ",
+          "audioStart": 60.38,
+          "audioEnd": 67.44,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 63.47,
+          "sourceText": "好き?嫌い?好き?嫌い?好き?嫌い?好き?嫌い?好き",
+          "audioStart": 67.44,
+          "audioEnd": 75.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 94.86,
+          "sourceText": "あなたそれはyou you you you憂鬱気取った",
+          "audioStart": 99.08,
+          "audioEnd": 104.76,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 102.56,
+          "sourceText": "わたしそれは I I I I 愛のラビリンス",
+          "audioStart": 107.58,
+          "audioEnd": 115.66,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 132.57,
+          "sourceText": "味見ついでにグラス空ける",
+          "audioStart": 137.74,
+          "audioEnd": 144.2,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 186.98,
+          "sourceText": "あなたそれはyou you you you夕日に隠れた",
+          "audioStart": 191.3,
+          "audioEnd": 198.74,
+          "similarity": 0.9361702127659575,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 204.27,
+          "sourceText": "you you you",
+          "audioStart": 211.74,
+          "audioEnd": 213.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 209.53,
+          "sourceText": "I,idol＆you you you",
+          "audioStart": 215.03333333333333,
+          "audioEnd": 216.62,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 213.41,
+          "sourceText": "I,idol＆you you you",
+          "audioStart": 217.18666666666667,
+          "audioEnd": 223.34,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 217.21,
+          "sourceText": "＆you",
+          "audioStart": 223.34,
+          "audioEnd": 223.64,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "YOU & IDOL",
   "edition": "",

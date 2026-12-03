@@ -163,7 +163,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-143",
       "rowKey": "一花依世界",
       "audioSha256": "7680abc6039652cd69a8db0a718d6fa71b83d8d23dc46f53cea1d31fd86f01ba",
@@ -171,10 +171,19 @@
       "sourceSha256": "f928a84dd419b85b1bf24a885e8d376cd4a3f09179185daf57cd6d3dcddb75ee",
       "durationSeconds": 287.039333,
       "humanVerified": false,
-      "evidenceSha256": "93f96ebe8d134a8315f146e0777e46890f44151df6270d0e840cd4da088039dd",
+      "evidenceSha256": "1331cc7a96df8ab3814ef71588304d1b6a9001a8b75aad2ba142be574725aae9",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
             13,
             14,
             15,
@@ -189,12 +198,14 @@
             24,
             25,
             26,
-            27
-          ]
-        },
-        {
-          "sourceIndices": [
+            27,
+            29,
+            31,
+            32,
+            33,
+            34,
             35,
+            36,
             37,
             38,
             39,
@@ -203,9 +214,12 @@
             42,
             43,
             44,
+            45,
+            46,
             47,
             48,
             49,
+            50,
             51,
             52,
             53,
@@ -217,6 +231,87 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 13.16,
+          "sourceText": "着一身新裳藏半个香囊",
+          "audioStart": 14.3,
+          "audioEnd": 17.04,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 16.65,
+          "sourceText": "轻舟谁在掌",
+          "audioStart": 17.409511278195488,
+          "audioEnd": 17.45951127819549,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 18.48,
+          "sourceText": "缓些晃涟漪片片怎让梳妆",
+          "audioStart": 19.04,
+          "audioEnd": 22.28,
+          "similarity": 0.7457142857142858,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 21.8,
+          "sourceText": "花桥随波漾",
+          "audioStart": 22.28,
+          "audioEnd": 23.86,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 23.64,
+          "sourceText": "那芬芳 慢慢酝酿",
+          "audioStart": 24.3,
+          "audioEnd": 27.22,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 26.93,
+          "sourceText": "载几缕思量身旁",
+          "audioStart": 27.64,
+          "audioEnd": 29.9,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 29.54,
+          "sourceText": "花开满堂",
+          "audioStart": 29.9,
+          "audioEnd": 31.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 30.57,
+          "sourceText": "盛放水中央",
+          "audioStart": 31.56,
+          "audioEnd": 32.84,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 32.28,
+          "sourceText": "微风吻荷塘",
+          "audioStart": 33.57769911504425,
+          "audioEnd": 33.627699115044244,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 13,
           "sourceTime": 33.96,
@@ -239,10 +334,10 @@
           "sourceIndex": 15,
           "sourceTime": 39.27,
           "sourceText": "就好像胭脂红了脸颊的妆",
-          "audioStart": 39.98624768946396,
-          "audioEnd": 40.036247689463956,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 39.92,
+          "audioEnd": 42.94,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -320,10 +415,10 @@
           "sourceIndex": 24,
           "sourceTime": 69.13,
           "sourceText": "谁来回答",
-          "audioStart": 69.91134615384615,
-          "audioEnd": 69.96134615384615,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 69.48,
+          "audioEnd": 72.48,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 25,
@@ -353,12 +448,66 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 112.3,
+          "sourceText": "路中央高厦楼房好似盛唐",
+          "audioStart": 114.02,
+          "audioEnd": 116.28,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 117.79,
+          "sourceText": "蟹壳黄阵阵酥香",
+          "audioStart": 118.2,
+          "audioEnd": 121.18,
+          "similarity": 0.8790697674418606,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 120.83,
+          "sourceText": "绕过陆家浜 松江",
+          "audioStart": 121.18,
+          "audioEnd": 123.82,
+          "similarity": 0.8790697674418606,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 123.39,
+          "sourceText": "穿过城隍",
+          "audioStart": 123.82,
+          "audioEnd": 124.8,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 124.59,
+          "sourceText": "飘进了心房",
+          "audioStart": 124.96,
+          "audioEnd": 125.86,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 35,
           "sourceTime": 128.07,
           "sourceText": "像是踏入了未来的童话",
           "audioStart": 128.42,
           "audioEnd": 133.82,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 133.21,
+          "sourceText": "左顾右盼 眼底风光",
+          "audioStart": 133.82,
+          "audioEnd": 138.84,
+          "similarity": 0.76,
           "kind": "observed"
         },
         {
@@ -374,17 +523,17 @@
           "sourceIndex": 38,
           "sourceTime": 142.39,
           "sourceText": "谁来回答",
-          "audioStart": 142.77073394495412,
-          "audioEnd": 142.82073394495413,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 142.48,
+          "audioEnd": 145.58,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 39,
           "sourceTime": 145.29,
           "sourceText": "嘿 罢啦罢啦",
-          "audioStart": 145.77050458715595,
-          "audioEnd": 145.82050458715597,
+          "audioStart": 145.65113821138212,
+          "audioEnd": 145.70113821138213,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -434,6 +583,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 45,
+          "sourceTime": 189.01,
+          "sourceText": "或许不安 也有过失望",
+          "audioStart": 189.38,
+          "audioEnd": 194.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 194.09,
+          "sourceText": "面对未知 总会有彷徨",
+          "audioStart": 194.72,
+          "audioEnd": 199.92,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 47,
           "sourceTime": 199.3,
           "sourceText": "如果害怕停下了",
@@ -457,6 +624,15 @@
           "sourceText": "如果希望是漫天星光",
           "audioStart": 210.32,
           "audioEnd": 215.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 214.95,
+          "sourceText": "捉个迷藏",
+          "audioStart": 215.48,
+          "audioEnd": 217.38,
           "similarity": 1,
           "kind": "observed"
         },

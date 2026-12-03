@@ -163,7 +163,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-13",
       "rowKey": "棠梨煎雪",
       "audioSha256": "02f43776bd067290d7d67f2c979298ca12bcf0dd801e3f4764bd7c5bbd8d116c",
@@ -171,22 +171,138 @@
       "sourceSha256": "819fac95ac66993c03ec4bc408180eaa4cb41efacac661731a0c89d9f668f369",
       "durationSeconds": 242.304333,
       "humanVerified": false,
-      "evidenceSha256": "5c2e5593178481a3d5def5ea35dcfaffb50f4b14f2c3a151c7bb5d7baabd903e",
+      "evidenceSha256": "75b9db79cbf2680f07c7a8943a3b6c1aaaed6641121ce822d5e46cd52ac91321",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
             12,
             13,
             14,
             15,
             16,
+            17,
+            18,
+            19,
             20,
+            21,
+            22,
+            23,
+            24,
             25,
-            27
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 26.24,
+          "sourceText": "青鲤来时遥闻春溪声声碎",
+          "audioStart": 25.88,
+          "audioEnd": 31.58,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 31.42,
+          "sourceText": "嗅得手植棠梨初发轻黄蕊",
+          "audioStart": 31.58,
+          "audioEnd": 36.78,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 36.76,
+          "sourceText": "待小暑悄过 新梨渐垂",
+          "audioStart": 36.78,
+          "audioEnd": 41.54,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 41.97,
+          "sourceText": "来邀东邻女伴撷果缓缓归",
+          "audioStart": 42.239999999999995,
+          "audioEnd": 47.18,
+          "similarity": 0.8347826086956522,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 49.55,
+          "sourceText": "旧岁采得枝头细雪",
+          "audioStart": 49.72853695324284,
+          "audioEnd": 49.778536953242835,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 55.23,
+          "sourceText": "今朝飘落胭脂梨叶",
+          "audioStart": 55.34,
+          "audioEnd": 60.7,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 60.44,
+          "sourceText": "轻挼草色二三入卷",
+          "audioStart": 60.7,
+          "audioEnd": 65.88,
+          "similarity": 0.7772727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 65.7,
+          "sourceText": "细呷春酒淡始觉甜",
+          "audioStart": 66.46,
+          "audioEnd": 70.36,
+          "similarity": 0.7953488372093024,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 71.67,
+          "sourceText": "依旧是",
+          "audioStart": 71.8,
+          "audioEnd": 74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 73.52,
+          "sourceText": "偏爱枕惊鸿二字入梦的时节",
+          "audioStart": 74,
+          "audioEnd": 79.06,
+          "similarity": 0.8307692307692308,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 12,
           "sourceTime": 78.87,
@@ -218,10 +334,10 @@
           "sourceIndex": 15,
           "sourceTime": 94.81,
           "sourceText": "岁岁花藻檐下共将棠梨煎雪",
-          "audioStart": 95.86983700862896,
-          "audioEnd": 95.91983700862896,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 94.8,
+          "audioEnd": 100.24,
+          "similarity": 0.8763157894736843,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -230,6 +346,33 @@
           "audioStart": 101.68,
           "audioEnd": 105.44,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 105.08,
+          "sourceText": "天淡天青 宿雨沾襟",
+          "audioStart": 105.44,
+          "audioEnd": 110.76,
+          "similarity": 0.8448979591836734,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 110.43,
+          "sourceText": "一年一会信笺却只见寥寥数言",
+          "audioStart": 110.76,
+          "audioEnd": 116.3,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 139.24,
+          "sourceText": "旧岁采得枝头细雪",
+          "audioStart": 140.05333333333334,
+          "audioEnd": 144.98,
+          "similarity": 0.8142857142857144,
           "kind": "observed"
         },
         {
@@ -242,6 +385,42 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 150,
+          "sourceText": "轻挼草色二三入卷",
+          "audioStart": 151.76,
+          "audioEnd": 155.56,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 155.2,
+          "sourceText": "细呷春酒淡始觉甜",
+          "audioStart": 156.1,
+          "audioEnd": 161.44,
+          "similarity": 0.8372093023255814,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 161.14,
+          "sourceText": "依旧是",
+          "audioStart": 161.44,
+          "audioEnd": 163.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 163.27,
+          "sourceText": "偏爱枕惊鸿二字入梦的时节",
+          "audioStart": 163.64,
+          "audioEnd": 168.78,
+          "similarity": 0.8718750000000001,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 25,
           "sourceTime": 168.47,
           "sourceText": "烛火惺忪却可与她漫聊彻夜",
@@ -251,12 +430,93 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 173.65,
+          "sourceText": "早春暮春 酒暖花深",
+          "audioStart": 174.04,
+          "audioEnd": 179.38,
+          "similarity": 0.7659574468085106,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 178.92,
           "sourceText": "便好似一生心事只得一人来解",
           "audioStart": 179.38,
           "audioEnd": 183.56,
           "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 184.3,
+          "sourceText": "岁岁花藻檐下共将棠梨煎雪",
+          "audioStart": 184.3,
+          "audioEnd": 189.88,
+          "similarity": 0.864,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 189.29,
+          "sourceText": "自总角至你我某日辗转天边",
+          "audioStart": 192.04,
+          "audioEnd": 195.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 194.68,
+          "sourceText": "天淡天青 宿雨沾襟",
+          "audioStart": 195.16,
+          "audioEnd": 200.36,
+          "similarity": 0.8624999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 199.9,
+          "sourceText": "一年一会信笺却只见寥寥数言",
+          "audioStart": 200.36,
+          "audioEnd": 206.10000000000002,
+          "similarity": 0.8775000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 210.2,
+          "sourceText": "雨中灯市欲眠 原已萧萧数年",
+          "audioStart": 211.1,
+          "audioEnd": 216.6,
+          "similarity": 0.8500000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 216.13,
+          "sourceText": "似有故人轻叩 再将棠梨煎雪",
+          "audioStart": 216.6,
+          "audioEnd": 222.1,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 222.04,
+          "sourceText": "能否消得",
+          "audioStart": 222.5371724137931,
+          "audioEnd": 222.5871724137931,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 224.83,
+          "sourceText": "你一路而来的半生风雪",
+          "audioStart": 225.34,
+          "audioEnd": 228.17,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

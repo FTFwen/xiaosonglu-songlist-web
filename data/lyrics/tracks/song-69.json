@@ -190,7 +190,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-69",
       "rowKey": "アスノヨゾラ哨戒班",
       "audioSha256": "63429fd19a835296321cad6f7979f110d8f067616eec0d376ff409992a552667",
@@ -198,7 +198,7 @@
       "sourceSha256": "8a2556f11595f4c947324edeabfc4108e10b40aa5cdaf739a6b21767ca3171be",
       "durationSeconds": 234.313016,
       "humanVerified": false,
-      "evidenceSha256": "a3e86e85b05e36864cb2f5a25720dbb6cb564312fc1367dc2200120c7a5efba7",
+      "evidenceSha256": "1ab42dc891d7c348f1019bf28c7d8a0cca58e700566e3da5fcad32c6e8a4fac9",
       "sections": [
         {
           "sourceIndices": [
@@ -221,7 +221,10 @@
             27,
             29,
             30,
+            31,
             32,
+            33,
+            35,
             36,
             37,
             38,
@@ -281,8 +284,8 @@
           "sourceTime": 36.7,
           "sourceText": "闇を照らす魁星",
           "audioStart": 55.24,
-          "audioEnd": 58,
-          "similarity": 0.6666666666666666,
+          "audioEnd": 56.72,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -403,12 +406,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 31,
+          "sourceTime": 111.87,
+          "sourceText": "しないまま藍色の風に吐いた幻想",
+          "audioStart": 150.732972972973,
+          "audioEnd": 150.782972972973,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 114.67,
           "sourceText": "壊してくれって願って踠もがいたって",
           "audioStart": 154.16,
           "audioEnd": 158.16,
           "similarity": 0.9696969696969697,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 119.64,
+          "sourceText": "願ったんなら叶えてしまえやって",
+          "audioStart": 161.14,
+          "audioEnd": 166.62,
+          "similarity": 0.5625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 129.93,
+          "sourceText": "また明日の夜に",
+          "audioStart": 174.5,
+          "audioEnd": 179.2,
+          "similarity": 1,
           "kind": "observed"
         },
         {

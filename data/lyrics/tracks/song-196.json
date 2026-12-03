@@ -162,11 +162,11 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-196-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 220.613,
+    "audioDurationSeconds": 220.612,
     "sourceFirstLine": {
       "t": 0,
       "text": "探窗 - 国风新语/浮生梦/汐音社"
@@ -174,7 +174,7 @@
     "anchorCandidate": {
       "audioSeconds": 2.5,
       "endSeconds": 3.34,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "是",
       "meanProbability": 0.392,
       "tokenPrefixOnly": false
@@ -182,6 +182,470 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-196",
+      "rowKey": "探窗",
+      "audioSha256": "bd507c4dd7b1cbf465279d4d37f5c68023383fc338050811ff82c02d28c6ea24",
+      "sourceId": 1861616820,
+      "sourceSha256": "4443dcf40e076205c6d3aed0a851a66826699b535d94a315254e6fa57c5b9090",
+      "durationSeconds": 220.6122,
+      "humanVerified": false,
+      "evidenceSha256": "f5cd6c1ca45080a42f6f0ad985c517e157f7dc58abfb5f7787176329c389fd98",
+      "sections": [
+        {
+          "sourceIndices": [
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 28.22,
+          "sourceText": "不知今夕何夕",
+          "audioStart": 31.84,
+          "audioEnd": 35.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 31.86,
+          "sourceText": "燕回时 良人无迹",
+          "audioStart": 35.72,
+          "audioEnd": 38.93333333333334,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 35.7,
+          "sourceText": "应有意 此去别离",
+          "audioStart": 39.64,
+          "audioEnd": 42.8,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 39.25,
+          "sourceText": "不愿长情无所寄",
+          "audioStart": 42.8,
+          "audioEnd": 45.16,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 41.91,
+          "sourceText": "远行寻寻觅觅 千里",
+          "audioStart": 45.66,
+          "audioEnd": 49.54,
+          "similarity": 0.8590909090909092,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 46.42,
+          "sourceText": "他挥毫泼墨落笔",
+          "audioStart": 49.54,
+          "audioEnd": 52.446666666666665,
+          "similarity": 0.7875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 49.58,
+          "sourceText": "她舞袖梦里佳期",
+          "audioStart": 52.76,
+          "audioEnd": 56.72,
+          "similarity": 0.7941176470588235,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 53.05,
+          "sourceText": "戏中情 戏中意",
+          "audioStart": 56.72,
+          "audioEnd": 58.56,
+          "similarity": 0.8470588235294118,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 54.51,
+          "sourceText": "陌路人相逢",
+          "audioStart": 59.1,
+          "audioEnd": 62.24,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 58.47,
+          "sourceText": "在花天锦地",
+          "audioStart": 62.33306803594351,
+          "audioEnd": 62.38306803594351,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 62.3,
+          "sourceText": "她唱着 他乡遇故知",
+          "audioStart": 65.46,
+          "audioEnd": 69.78,
+          "similarity": 0.7105263157894737,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 66.08,
+          "sourceText": "一步一句是相思",
+          "audioStart": 69.78,
+          "audioEnd": 73.12,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 69.53,
+          "sourceText": "台下人 金榜正题名",
+          "audioStart": 73.9,
+          "audioEnd": 76.66,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 73.08,
+          "sourceText": "不曾认 台上旧相识",
+          "audioStart": 76.66,
+          "audioEnd": 80.14,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 76.49,
+          "sourceText": "他说着 洞房花烛时",
+          "audioStart": 80.14,
+          "audioEnd": 83.72,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 80.06,
+          "sourceText": "众人贺 佳人配才子",
+          "audioStart": 84.0103724137931,
+          "audioEnd": 84.0603724137931,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 83.74,
+          "sourceText": "未听 一句一叹戏里有情痴",
+          "audioStart": 88,
+          "audioEnd": 95.32,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 108.12,
+          "sourceText": "燕去时 红豆满枝",
+          "audioStart": 111.96000000000001,
+          "audioEnd": 114.12,
+          "similarity": 0.7312500000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 111.42,
+          "sourceText": "远游人 莫问归期",
+          "audioStart": 115.81,
+          "audioEnd": 118.68,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 115.05,
+          "sourceText": "谁独守潇湘水碧",
+          "audioStart": 118.68,
+          "audioEnd": 121.12,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 118.17,
+          "sourceText": "不知今夕何夕",
+          "audioStart": 121.8,
+          "audioEnd": 125.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 122.15,
+          "sourceText": "燕回时 良人无迹",
+          "audioStart": 125.96000000000001,
+          "audioEnd": 128.93333333333334,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 125.59,
+          "sourceText": "应有意 此去别离",
+          "audioStart": 129.26,
+          "audioEnd": 132.86,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 129.21,
+          "sourceText": "不愿长情无所寄",
+          "audioStart": 132.86,
+          "audioEnd": 135.18,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 131.73,
+          "sourceText": "远行寻寻觅觅 千里",
+          "audioStart": 135.56,
+          "audioEnd": 139.58,
+          "similarity": 0.8590909090909092,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 135.93,
+          "sourceText": "他挥毫泼墨落笔",
+          "audioStart": 139.58,
+          "audioEnd": 143.07333333333332,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 139.63,
+          "sourceText": "她舞袖梦里佳期",
+          "audioStart": 143.34,
+          "audioEnd": 146.72,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 143.18,
+          "sourceText": "戏中情 戏中意",
+          "audioStart": 146.72,
+          "audioEnd": 148.41333333333333,
+          "similarity": 0.8470588235294118,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 144.42,
+          "sourceText": "陌路人相逢",
+          "audioStart": 149.06,
+          "audioEnd": 152.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 148.66,
+          "sourceText": "在花天锦地",
+          "audioStart": 152.59514066496163,
+          "audioEnd": 152.64514066496164,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 152.24,
+          "sourceText": "她唱着 他乡遇故知",
+          "audioStart": 155.58,
+          "audioEnd": 159.8,
+          "similarity": 0.8052631578947369,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 156.16,
+          "sourceText": "一步一句是相思",
+          "audioStart": 159.8,
+          "audioEnd": 163.1,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 159.52,
+          "sourceText": "台下人 金榜正题名",
+          "audioStart": 163.1,
+          "audioEnd": 166.64,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 163,
+          "sourceText": "不曾认 台上旧相识",
+          "audioStart": 166.64,
+          "audioEnd": 170.14,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 166.44,
+          "sourceText": "他说着 洞房花烛时",
+          "audioStart": 170.14,
+          "audioEnd": 173.66,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 170.03,
+          "sourceText": "众人贺 佳人配才子",
+          "audioStart": 173.96,
+          "audioEnd": 177.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 173.59,
+          "sourceText": "未听 一句一叹戏里有情痴",
+          "audioStart": 177.4,
+          "audioEnd": 183.98,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 180.25,
+          "sourceText": "她唱着 他乡遇故知",
+          "audioStart": 184.58,
+          "audioEnd": 187.34,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 184.23,
+          "sourceText": "一步一句是相思",
+          "audioStart": 188.06,
+          "audioEnd": 191.36,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 187.7,
+          "sourceText": "台下人 金榜正题名",
+          "audioStart": 192.12,
+          "audioEnd": 194.9,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 191.23,
+          "sourceText": "不曾认 台上旧相识",
+          "audioStart": 194.9,
+          "audioEnd": 198.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 194.63,
+          "sourceText": "他说着 洞房花烛时",
+          "audioStart": 198.32,
+          "audioEnd": 201.8,
+          "similarity": 0.9000000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 198.26,
+          "sourceText": "众人贺 佳人配才子",
+          "audioStart": 201.8,
+          "audioEnd": 205.66,
+          "similarity": 0.7276595744680852,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 201.92,
+          "sourceText": "未听 一句一叹戏里有情痴",
+          "audioStart": 206.24,
+          "audioEnd": 212.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

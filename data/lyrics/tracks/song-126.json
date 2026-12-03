@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-126",
       "rowKey": "东风志",
       "audioSha256": "b0553d8660f4b4f2f70a6de62a432fa6e31a9a5219f3c5c3159c3eb23823e072",
@@ -194,29 +194,135 @@
       "sourceSha256": "d982abf4e8f74fc671e0a5c49fbb63bffc2df93d102f6346b54d9120c4d64509",
       "durationSeconds": 277.356667,
       "humanVerified": false,
-      "evidenceSha256": "b7846035dd1896617947752719548f5a8eec75d22cfe0f6e48836e96fc5a18d9",
+      "evidenceSha256": "e9dce302767745a954d7c386213be2beba38c30738fec309647491bc893dfb66",
       "sections": [
         {
           "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
             24,
+            25,
             26,
+            27,
             28,
             29,
             30,
+            31,
             32,
             33,
             34,
+            35,
             36,
+            37,
             38,
             39,
             40,
             41,
             42,
-            43
+            43,
+            44
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 24.62,
+          "sourceText": "看见什么，灰飞烟灭？",
+          "audioStart": 30.1,
+          "audioEnd": 36.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 56.01,
+          "sourceText": "夜读时节埋下姑苏一坛雪，",
+          "audioStart": 61.76,
+          "audioEnd": 68.1,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 62.2,
+          "sourceText": "借用渔火斟开云梦水千叠，",
+          "audioStart": 68.39333333333333,
+          "audioEnd": 73.72,
+          "similarity": 0.8727272727272728,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 68.29,
+          "sourceText": "今宵于风露中，星辰非昨夜，",
+          "audioStart": 74.4,
+          "audioEnd": 78.38,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 73.63,
+          "sourceText": "都不似谁眼睫 。",
+          "audioStart": 79.96,
+          "audioEnd": 84,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 80.47,
+          "sourceText": "眉间点血，衣上牡丹，愈笑愈孤寒，",
+          "audioStart": 86.48,
+          "audioEnd": 92.88,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 86.62,
+          "sourceText": "故人磊落，曾照旧肝胆。",
+          "audioStart": 92.88,
+          "audioEnd": 94.9,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 91.69,
+          "sourceText": "似这清风明月，凌霜傲雪，最清澈双眼，",
+          "audioStart": 97.94,
+          "audioEnd": 104.56,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 98.49,
+          "sourceText": "两处茫茫可相见？",
+          "audioStart": 105.4,
+          "audioEnd": 110.18,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 104.34,
+          "sourceText": "把酒祝东风，且祝山河与共的从容，",
+          "audioStart": 113,
+          "audioEnd": 116.36,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 24,
           "sourceTime": 110.42,
@@ -227,12 +333,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 25,
+          "sourceTime": 116.51,
+          "sourceText": "若负剑过群峰，云深不知竟一人一骑，青山几重，",
+          "audioStart": 122.5,
+          "audioEnd": 130.14,
+          "similarity": 0.6486486486486487,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 124.52,
           "sourceText": "回眸一眼就心动。",
           "audioStart": 131.56,
           "audioEnd": 135,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 154.95,
+          "sourceText": "幽幽陈笛恰是谁当年谱写？",
+          "audioStart": 160.58,
+          "audioEnd": 166.72,
+          "similarity": 0.8419354838709678,
           "kind": "observed"
         },
         {
@@ -263,6 +387,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 31,
+          "sourceTime": 178.92,
+          "sourceText": "眉间点血，衣上牡丹，愈笑愈孤寒，",
+          "audioStart": 184.98,
+          "audioEnd": 191.4,
+          "similarity": 0.7250000000000001,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 32,
           "sourceTime": 185.05,
           "sourceText": "故人磊落，曾照旧肝胆。",
@@ -290,12 +423,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 35,
+          "sourceTime": 202.42,
+          "sourceText": "把酒祝东风，且祝山河与共的从容，",
+          "audioStart": 211.9,
+          "audioEnd": 214.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 36,
           "sourceTime": 208.45,
           "sourceText": "酩酊人间事，从此不倥偬，",
           "audioStart": 215.78,
           "audioEnd": 218.76,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 214.6,
+          "sourceText": "若负剑过群峰，云深不知竟一人一骑，青山几重，",
+          "audioStart": 220.94,
+          "audioEnd": 229.08,
+          "similarity": 0.8480769230769231,
           "kind": "observed"
         },
         {
@@ -311,10 +462,10 @@
           "sourceIndex": 39,
           "sourceTime": 226.98,
           "sourceText": "把酒祝东风，就祝当时携手的珍重，",
-          "audioStart": 233.8068085106383,
-          "audioEnd": 233.8568085106383,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 233.22,
+          "audioEnd": 239.54,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
         },
         {
           "sourceIndex": 40,
@@ -350,6 +501,15 @@
           "audioStart": 258,
           "audioEnd": 264.98,
           "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 260.09,
+          "sourceText": "一眼岁月都无穷。",
+          "audioStart": 266.04,
+          "audioEnd": 268.42,
+          "similarity": 0.75,
           "kind": "observed"
         }
       ],

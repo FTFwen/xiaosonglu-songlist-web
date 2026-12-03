@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-235",
       "rowKey": "干物女",
       "audioSha256": "c30bff5691630cb237119c9a527444cd85aa763d28a9c928f2f8e9dd4b4693fc",
@@ -199,10 +199,31 @@
       "sourceSha256": "362f27eeca72925430025e78e9a20d80eb215dd4e036224e4662582a17b1ab1e",
       "durationSeconds": 213.809229,
       "humanVerified": false,
-      "evidenceSha256": "78c38aa92bc9f509b6bfa9ee4b7ca2d738fac3c83ef60ffc052490952cf96bf5",
+      "evidenceSha256": "19ddf3132d9e9a075f2f568ad57c9ac03f4fcdf2b5bc77d155b8c79bca4b8980",
       "sections": [
         {
           "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "sourceIndices": [
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            37,
+            39,
+            40,
+            41,
             42,
             43,
             44,
@@ -215,9 +236,15 @@
             51,
             52,
             53,
+            54,
             55,
+            56,
+            57,
             58,
             59,
+            60,
+            61,
+            62,
             64,
             65,
             66,
@@ -228,11 +255,192 @@
             71,
             72,
             73,
-            75
+            74,
+            75,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            86,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 14.106,
+          "sourceText": "告诉自己都会过去",
+          "audioStart": 27.42,
+          "audioEnd": 30.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 16.962,
+          "sourceText": "远处的灯塔上面",
+          "audioStart": 30.16,
+          "audioEnd": 32.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 19.992,
+          "sourceText": "游客们欢声笑语",
+          "audioStart": 32.88,
+          "audioEnd": 34.64,
+          "similarity": 0.7116279069767443,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 21.908,
+          "sourceText": "这里都能听见",
+          "audioStart": 34.64,
+          "audioEnd": 36.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 24.485,
+          "sourceText": "谁动了恻隐之念",
+          "audioStart": 36.72,
+          "audioEnd": 39.6,
+          "similarity": 0.765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 27.376,
+          "sourceText": "还是打给了你却没接",
+          "audioStart": 39.6,
+          "audioEnd": 42.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 60.952,
+          "sourceText": "就这样喂喂",
+          "audioStart": 42.28,
+          "audioEnd": 43.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 62.171,
+          "sourceText": "雨点听着",
+          "audioStart": 44.04,
+          "audioEnd": 44.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 63.077,
+          "sourceText": "喂喂声",
+          "audioStart": 44.84517499016909,
+          "audioEnd": 44.89517499016909,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 64.714,
+          "sourceText": "它们滴答滴答化在",
+          "audioStart": 46.3,
+          "audioEnd": 48.26,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 67.047,
+          "sourceText": "喂喂里",
+          "audioStart": 48.41844004656577,
+          "audioEnd": 48.46844004656577,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 68.44,
+          "sourceText": "是我喂喂",
+          "audioStart": 49.68332945285215,
+          "audioEnd": 49.733329452852146,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 69.868,
+          "sourceText": "地被困在",
+          "audioStart": 50.98,
+          "audioEnd": 51.6,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 72.446,
+          "sourceText": "想说的太多都变成了",
+          "audioStart": 52.9,
+          "audioEnd": 55.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 75.964,
+          "sourceText": "记起一段你总哼的调调",
+          "audioStart": 56.14,
+          "audioEnd": 58.64,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 79.447,
+          "sourceText": "那 年这大街上阳光普照",
+          "audioStart": 59.24488925348646,
+          "audioEnd": 59.29488925348646,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 83.278,
+          "sourceText": "我想打了这通",
+          "audioStart": 62.66,
+          "audioEnd": 64.24,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 42,
           "sourceTime": 87.109,
@@ -291,10 +499,10 @@
           "sourceIndex": 48,
           "sourceTime": 100.937,
           "sourceText": "一样的夜",
-          "audioStart": 76.94994883456509,
-          "audioEnd": 76.99994883456509,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 76.96,
+          "audioEnd": 78,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 49,
@@ -342,12 +550,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 54,
+          "sourceTime": 113.615,
+          "sourceText": "倒映在江面",
+          "audioStart": 88.3857556198531,
+          "audioEnd": 88.4357556198531,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 55,
           "sourceTime": 116.227,
           "sourceText": "风吹散过往云烟",
           "audioStart": 90.56,
           "audioEnd": 93.28,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 119.118,
+          "sourceText": "现实的我打着把小伞",
+          "audioStart": 93.54666666666667,
+          "audioEnd": 95.98,
+          "similarity": 0.6954545454545454,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 122.496,
+          "sourceText": "就这样喂喂",
+          "audioStart": 95.98,
+          "audioEnd": 96.9,
+          "similarity": 0.75,
           "kind": "observed"
         },
         {
@@ -366,6 +601,33 @@
           "audioStart": 99.8,
           "audioEnd": 101.94,
           "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 128.835,
+          "sourceText": "喂喂里",
+          "audioStart": 102.01759456838022,
+          "audioEnd": 102.06759456838022,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 130.229,
+          "sourceText": "是我喂喂",
+          "audioStart": 103.34263821532494,
+          "audioEnd": 103.39263821532494,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 131.657,
+          "sourceText": "地被困在",
+          "audioStart": 104.7,
+          "audioEnd": 105.3,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         },
         {
@@ -399,19 +661,19 @@
           "sourceIndex": 67,
           "sourceTime": 140.469,
           "sourceText": "那年这大街上阳光普照",
-          "audioStart": 112.64370385950151,
-          "audioEnd": 112.69370385950151,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 112.28,
+          "audioEnd": 115.62,
+          "similarity": 0.72,
+          "kind": "observed"
         },
         {
           "sourceIndex": 68,
           "sourceTime": 144.091,
           "sourceText": "我想打了这通",
-          "audioStart": 115.6756861920286,
-          "audioEnd": 115.7256861920286,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 115.78,
+          "audioEnd": 117.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 69,
@@ -459,12 +721,264 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 74,
+          "sourceTime": 168.681,
+          "sourceText": "这也罢",
+          "audioStart": 138.31122846595574,
+          "audioEnd": 138.36122846595575,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 75,
           "sourceTime": 170.492,
           "sourceText": "任花自飘零水自流",
           "audioStart": 140.12,
           "audioEnd": 142.26,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 77,
+          "sourceTime": 177.11,
+          "sourceText": "我竟生不起",
+          "audioStart": 145.34,
+          "audioEnd": 147.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 78,
+          "sourceTime": 179.478,
+          "sourceText": "一丝想要恋爱的念头",
+          "audioStart": 147.2,
+          "audioEnd": 153.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 79,
+          "sourceTime": 186.514,
+          "sourceText": "就这样喂喂",
+          "audioStart": 153.56069759164788,
+          "audioEnd": 153.6106975916479,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 80,
+          "sourceTime": 187.907,
+          "sourceText": "雨点听着 喂喂声",
+          "audioStart": 154.82,
+          "audioEnd": 156.84,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 81,
+          "sourceTime": 190.275,
+          "sourceText": "它们滴答滴答化在",
+          "audioStart": 157.07,
+          "audioEnd": 159,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 82,
+          "sourceTime": 192.574,
+          "sourceText": "喂喂里",
+          "audioStart": 159.175919921875,
+          "audioEnd": 159.225919921875,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 83,
+          "sourceTime": 194.002,
+          "sourceText": "是我喂喂",
+          "audioStart": 160.483990234375,
+          "audioEnd": 160.533990234375,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 84,
+          "sourceTime": 195.395,
+          "sourceText": "地被困在",
+          "audioStart": 161.76,
+          "audioEnd": 162.38,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 86,
+          "sourceTime": 197.973,
+          "sourceText": "想说的太多都变成了",
+          "audioStart": 163.74,
+          "audioEnd": 165.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 88,
+          "sourceTime": 201.491,
+          "sourceText": "记起一段你总哼的调调",
+          "audioStart": 166.94,
+          "audioEnd": 169.1,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 89,
+          "sourceTime": 205.217,
+          "sourceText": "那年这大街上阳光普照",
+          "audioStart": 169.42,
+          "audioEnd": 172.84,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 90,
+          "sourceTime": 208.77,
+          "sourceText": "我想打了这通",
+          "audioStart": 173.46,
+          "audioEnd": 175.32,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 91,
+          "sourceTime": 210.86,
+          "sourceText": "这是最后一通",
+          "audioStart": 175.32,
+          "audioEnd": 177,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 92,
+          "sourceTime": 212.288,
+          "sourceText": "结果根本停不下来",
+          "audioStart": 177,
+          "audioEnd": 179.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 93,
+          "sourceTime": 214.587,
+          "sourceText": "就这样喂喂",
+          "audioStart": 179.94,
+          "audioEnd": 180.78,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 94,
+          "sourceTime": 217.373,
+          "sourceText": "雨点听着 喂喂声",
+          "audioStart": 181.64,
+          "audioEnd": 183.72,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 95,
+          "sourceTime": 220.264,
+          "sourceText": "它们滴答滴答化在",
+          "audioStart": 183.93,
+          "audioEnd": 185.84,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 96,
+          "sourceTime": 223.05,
+          "sourceText": "喂喂里",
+          "audioStart": 186.4646925315228,
+          "audioEnd": 186.5146925315228,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 97,
+          "sourceTime": 223.991,
+          "sourceText": "是我喂喂",
+          "audioStart": 187.3208108632396,
+          "audioEnd": 187.3708108632396,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 98,
+          "sourceTime": 225.419,
+          "sourceText": "地被困在",
+          "audioStart": 188.62,
+          "audioEnd": 189.24,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 100,
+          "sourceTime": 227.996,
+          "sourceText": "想说的太多都变成了",
+          "audioStart": 190.62,
+          "audioEnd": 192.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 101,
+          "sourceTime": 230.295,
+          "sourceText": "喂喂喂",
+          "audioStart": 192.747376538146,
+          "audioEnd": 192.797376538146,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 102,
+          "sourceTime": 231.479,
+          "sourceText": "记起一段你总哼的调调",
+          "audioStart": 193.8429893355209,
+          "audioEnd": 193.89298933552092,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 103,
+          "sourceTime": 234.091,
+          "sourceText": "那年这大街上阳光普照",
+          "audioStart": 196.26,
+          "audioEnd": 198.9,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 104,
+          "sourceTime": 238.794,
+          "sourceText": "我想打了这通",
+          "audioStart": 200.32,
+          "audioEnd": 202.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 105,
+          "sourceTime": 240.918,
+          "sourceText": "这是最后一通",
+          "audioStart": 202.16,
+          "audioEnd": 203.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 106,
+          "sourceTime": 242.729,
+          "sourceText": "结果根本停不下来",
+          "audioStart": 203.86,
+          "audioEnd": 206.98,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

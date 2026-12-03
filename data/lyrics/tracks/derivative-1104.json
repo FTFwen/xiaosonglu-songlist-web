@@ -175,7 +175,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1104",
       "rowKey": "小松绿-群青",
       "audioSha256": "4a57d94b4ea65d04a7134c4bfcf7825811e81234f25c7bcf47a1d36a4e07fc06",
@@ -183,7 +183,7 @@
       "sourceSha256": "31c18fc4f9607403a1e61a4b059dd425b89b3de86cb632d70cb48ad7c8e64c41",
       "durationSeconds": 65.55275,
       "humanVerified": false,
-      "evidenceSha256": "e36b4a709c40d858dea5e1504b57d775c3b1b5b6f76cf67d67ebe7c11534b1f0",
+      "evidenceSha256": "c5c7cfd0cdf18f3f139a0ae36f3c42c3ae26495b8edb6e5259d17839eeaf4867",
       "sections": [
         {
           "sourceIndices": [
@@ -207,7 +207,8 @@
             20,
             21,
             22,
-            23
+            23,
+            24
           ]
         }
       ],
@@ -399,6 +400,15 @@
           "audioStart": 59.48,
           "audioEnd": 61.96,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 62.613,
+          "sourceText": "出会えた気がしたんだ",
+          "audioStart": 62.84,
+          "audioEnd": 64.1,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

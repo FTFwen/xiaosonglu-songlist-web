@@ -160,7 +160,7 @@
     "timedLineCount": 48
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-176-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -172,7 +172,7 @@
     "anchorCandidate": {
       "audioSeconds": 2.64,
       "endSeconds": 3.36,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "で",
       "meanProbability": 0.018,
       "tokenPrefixOnly": false
@@ -180,6 +180,154 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-176",
+      "rowKey": "我愛你-上海蟹-",
+      "audioSha256": "181cdbec38d9aaefc81999afd6081f5389ceec7bdbd84a66ce96a940fade752e",
+      "sourceId": 2029927056,
+      "sourceSha256": "c040eb6fa698a9e8c0f93d170c3475c1bef752dacec498214082d0740b50eae4",
+      "durationSeconds": 103.561224,
+      "humanVerified": false,
+      "evidenceSha256": "0b1354a59d13e91da0cd1319c0c9bec558db3ce403239451d0bffa0fcd4a3514",
+      "sections": [
+        {
+          "sourceIndices": [
+            10,
+            14,
+            16,
+            18
+          ]
+        },
+        {
+          "sourceIndices": [
+            32,
+            34,
+            36,
+            38,
+            40,
+            42,
+            44,
+            46
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 27.14,
+          "sourceText": "君は 気づいてないでしょ",
+          "audioStart": 16.7,
+          "audioEnd": 20.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 33.47,
+          "sourceText": "君は 気づいてないでしょ",
+          "audioStart": 23.22,
+          "audioEnd": 26.050000000000004,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 39.34,
+          "sourceText": "学校までロケット",
+          "audioStart": 28.310000000000002,
+          "audioEnd": 31.55,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 42.66,
+          "sourceText": "君から乗ってった",
+          "audioStart": 31.77,
+          "audioEnd": 34.71,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 63.51,
+          "sourceText": "我 愛你",
+          "audioStart": 52.89,
+          "audioEnd": 54.27,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 64.84,
+          "sourceText": "君は気づいてないでしょ",
+          "audioStart": 54.27,
+          "audioEnd": 57.45,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 69.5,
+          "sourceText": "我愛你",
+          "audioStart": 58.769999999999996,
+          "audioEnd": 60.55,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 71.09,
+          "sourceText": "君は気づいてないでしょ",
+          "audioStart": 60.55,
+          "audioEnd": 64.53,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 76.48,
+          "sourceText": "我愛你",
+          "audioStart": 65.25,
+          "audioEnd": 68.55,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 79.16,
+          "sourceText": "我 愛你",
+          "audioStart": 68.55,
+          "audioEnd": 71.37,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 82.32,
+          "sourceText": "我愛你",
+          "audioStart": 71.37,
+          "audioEnd": 73.13,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 83.63,
+          "sourceText": "君は気づいてないでしょ",
+          "audioStart": 73.13,
+          "audioEnd": 76.21,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

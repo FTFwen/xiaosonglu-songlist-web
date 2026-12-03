@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-216",
       "rowKey": "愛して愛して愛して",
       "audioSha256": "427f0a8d8daf2cc41e5c02da13bca34d6827564be1a4481a9dbf19992035250b",
@@ -199,21 +199,271 @@
       "sourceSha256": "e7f9e3b53c37187bc65cac9c54791a75b2bf221776cd829a5f69659501c55b26",
       "durationSeconds": 249.800227,
       "humanVerified": false,
-      "evidenceSha256": "50a71c6ec3217c7cabb63728cd673c90bda1d0023799dc5de75426d244d90997",
+      "evidenceSha256": "87dc617fb1be1cb51bda83b9e8839f374644a4c0d8a748fe063264d5a62da160",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
             26,
+            28,
             31,
             32,
+            33,
             34,
             36,
+            37,
+            38,
+            39,
             40,
-            41
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            67
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 22.22,
+          "sourceText": "はるか遠い遠い昔",
+          "audioStart": 23.56,
+          "audioEnd": 26.14,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 25.3,
+          "sourceText": "巻かれた首輪",
+          "audioStart": 26.14,
+          "audioEnd": 26.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 28.49,
+          "sourceText": "人が欲しい人が欲しいと叫ぶ",
+          "audioStart": 28.92,
+          "audioEnd": 32.26,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 32.38,
+          "sourceText": "呪いの首輪",
+          "audioStart": 33.32,
+          "audioEnd": 34.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 34.81,
+          "sourceText": "怒らないで見捨てないで",
+          "audioStart": 35.58,
+          "audioEnd": 38.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.82,
+          "sourceText": "どこもいかないで",
+          "audioStart": 38.68,
+          "audioEnd": 41.56,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 43.85,
+          "sourceText": "人がいないいないと",
+          "audioStart": 44.98,
+          "audioEnd": 47.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 46.98,
+          "sourceText": "いい成績でしょ",
+          "audioStart": 49.230000000000004,
+          "audioEnd": 50.9,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 50.13,
+          "sourceText": "ねえ ねえ いい子でしょ",
+          "audioStart": 50.9,
+          "audioEnd": 54.14,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 53.48,
+          "sourceText": "かわいい子でしょ",
+          "audioStart": 54.14,
+          "audioEnd": 57.08,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 56.24,
+          "sourceText": "ねえ ねえ 良い子でしょう",
+          "audioStart": 57.08,
+          "audioEnd": 60.32,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 59.4,
+          "sourceText": "苦しい ねえ",
+          "audioStart": 60.62,
+          "audioEnd": 63.12,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 62.82,
+          "sourceText": "愛して",
+          "audioStart": 63.590358565737056,
+          "audioEnd": 63.64035856573705,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 64.42,
+          "sourceText": "愛して",
+          "audioStart": 64.98,
+          "audioEnd": 66.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 65.93,
+          "sourceText": "愛して",
+          "audioStart": 66.64,
+          "audioEnd": 68.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 67.54,
+          "sourceText": "もっともっと",
+          "audioStart": 68.28,
+          "audioEnd": 70.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 69.14,
+          "sourceText": "愛して",
+          "audioStart": 70.06,
+          "audioEnd": 71.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 70.61,
+          "sourceText": "愛して",
+          "audioStart": 71.32,
+          "audioEnd": 73,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 72.16,
+          "sourceText": "狂おしいほどに",
+          "audioStart": 72.93910828025477,
+          "audioEnd": 72.98910828025477,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 75.32,
+          "sourceText": "苦しい",
+          "audioStart": 76.24,
+          "audioEnd": 77.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 76.96,
+          "sourceText": "苦しい",
+          "audioStart": 77.64,
+          "audioEnd": 79.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 78.55,
+          "sourceText": "呪縛を",
+          "audioStart": 79.33258064516129,
+          "audioEnd": 79.38258064516128,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 26,
           "sourceTime": 80.06,
@@ -221,6 +471,15 @@
           "audioStart": 80.94,
           "audioEnd": 82.98,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 84.71,
+          "sourceText": "止められない 嗚呼",
+          "audioStart": 85.64,
+          "audioEnd": 88.74,
+          "similarity": 0.5714285714285714,
           "kind": "observed"
         },
         {
@@ -242,12 +501,21 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 33,
+          "sourceTime": 131.73,
+          "sourceText": "クラスの誰にも負けない",
+          "audioStart": 132.87201219512195,
+          "audioEnd": 132.92201219512197,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 34,
           "sourceTime": 134.95,
           "sourceText": "キレイないい子でしょう",
-          "audioStart": 135.08,
+          "audioStart": 136.2,
           "audioEnd": 138.56,
-          "similarity": 0.6666666666666666,
+          "similarity": 0.7058823529411765,
           "kind": "observed"
         },
         {
@@ -257,6 +525,33 @@
           "audioStart": 138.56,
           "audioEnd": 142.02,
           "similarity": 0.72,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 141.26,
+          "sourceText": "誰も彼も私を見てよ",
+          "audioStart": 142.02,
+          "audioEnd": 144.78,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 144.23,
+          "sourceText": "体育館裏",
+          "audioStart": 144.91855670103092,
+          "audioEnd": 144.96855670103093,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 147.08,
+          "sourceText": "あなたに告白を",
+          "audioStart": 147.7,
+          "audioEnd": 149.6,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -275,6 +570,231 @@
           "audioStart": 158.52,
           "audioEnd": 160.38,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 159.9,
+          "sourceText": "愛して",
+          "audioStart": 160.38,
+          "audioEnd": 162.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 161.49,
+          "sourceText": "愛して",
+          "audioStart": 162.28,
+          "audioEnd": 163.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 163.01,
+          "sourceText": "愛して",
+          "audioStart": 163.84,
+          "audioEnd": 165.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 164.63,
+          "sourceText": "全部あげる",
+          "audioStart": 165.5057053291536,
+          "audioEnd": 165.55570532915362,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 166.2,
+          "sourceText": "あなたに",
+          "audioStart": 167.12,
+          "audioEnd": 168.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 167.67,
+          "sourceText": "あなたに",
+          "audioStart": 168.66,
+          "audioEnd": 170.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 169.23,
+          "sourceText": "全部背負ってもらうよ",
+          "audioStart": 170.08462809917356,
+          "audioEnd": 170.13462809917357,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 172.51,
+          "sourceText": "足りない",
+          "audioStart": 173.08,
+          "audioEnd": 174.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 174.02,
+          "sourceText": "あなたが",
+          "audioStart": 174.68,
+          "audioEnd": 176.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 175.57,
+          "sourceText": "足りない",
+          "audioStart": 176.2,
+          "audioEnd": 177.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 177.11,
+          "sourceText": "離さないよ",
+          "audioStart": 178.38,
+          "audioEnd": 179.36,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 178.74,
+          "sourceText": "嗚呼",
+          "audioStart": 179.68806652806654,
+          "audioEnd": 179.73806652806655,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 181.92,
+          "sourceText": "ご め ん な さ い",
+          "audioStart": 182.24,
+          "audioEnd": 185.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 184.93,
+          "sourceText": "愛して",
+          "audioStart": 185.58,
+          "audioEnd": 187.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 186.52,
+          "sourceText": "愛して",
+          "audioStart": 187.36,
+          "audioEnd": 188.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 188.03,
+          "sourceText": "愛して",
+          "audioStart": 188.92,
+          "audioEnd": 190.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 189.62,
+          "sourceText": "もっと もっと",
+          "audioStart": 190.14,
+          "audioEnd": 192.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 191.2,
+          "sourceText": "愛して",
+          "audioStart": 192.12,
+          "audioEnd": 193.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 192.72,
+          "sourceText": "愛して",
+          "audioStart": 193.76,
+          "audioEnd": 195.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 194.29,
+          "sourceText": "狂おしいほどに",
+          "audioStart": 196,
+          "audioEnd": 198.38,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 197.46,
+          "sourceText": "苦しい",
+          "audioStart": 198.7,
+          "audioEnd": 199.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 199.01,
+          "sourceText": "離さない",
+          "audioStart": 200.22,
+          "audioEnd": 201.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 200.66,
+          "sourceText": "苦しい",
+          "audioStart": 201.28,
+          "audioEnd": 202.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 202.19,
+          "sourceText": "もっともっと",
+          "audioStart": 202.82,
+          "audioEnd": 206.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 206.89,
+          "sourceText": "幸  せ  な  の",
+          "audioStart": 207.33999999999997,
+          "audioEnd": 211.09,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

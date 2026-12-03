@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-171",
       "rowKey": "大小姐和大少爷的反派生涯",
       "audioSha256": "0b569b715783e922b078ba555fd13eee439d7d4658bf692a1bafac39aee8f43d",
@@ -200,7 +200,7 @@
       "sourceSha256": "f2e14a0bf6eeb2b42b83ee3958fde04dfa8bcd1297771e419deb569ea89b3813",
       "durationSeconds": 199.296213,
       "humanVerified": false,
-      "evidenceSha256": "3e2ecefc5b49cd554b3311182e196f74c5a62fe6ad6c9a8d04a82691825f1f6c",
+      "evidenceSha256": "7ddc2894976c2b3fe80d8b8ad83cd4ecc71ce9d65e5d172ec45092e779cbaf14",
       "sections": [
         {
           "sourceIndices": [
@@ -209,12 +209,18 @@
             6,
             7,
             8,
-            9
-          ]
-        },
-        {
-          "sourceIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
             21,
+            22,
             23,
             24,
             25,
@@ -229,7 +235,25 @@
             35,
             36,
             37,
-            39
+            38,
+            39,
+            40,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
           ]
         }
       ],
@@ -289,12 +313,102 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 10,
+          "sourceTime": 28,
+          "sourceText": "现在又注视哪里",
+          "audioStart": 57.56,
+          "audioEnd": 59.56,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 37,
+          "sourceText": "大少爷今天换了一副新墨镜",
+          "audioStart": 66.18,
+          "audioEnd": 69.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 40,
+          "sourceText": "西装穿得笔挺",
+          "audioStart": 69.78,
+          "audioEnd": 70.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43,
+          "sourceText": "嘴角正抿起",
+          "audioStart": 72.825,
+          "audioEnd": 72.875,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 44,
+          "sourceText": "摸不透的心情",
+          "audioStart": 73.84,
+          "audioEnd": 75.34,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 46,
+          "sourceText": "从未见晴雨",
+          "audioStart": 75.34,
+          "audioEnd": 76.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 48,
+          "sourceText": "还有双冰冷眼睛",
+          "audioStart": 76.94,
+          "audioEnd": 79.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 50,
+          "sourceText": "此刻 请将一切抛诸脑后",
+          "audioStart": 79.98,
+          "audioEnd": 82.44,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 54,
+          "sourceText": "目标你清晰否",
+          "audioStart": 82.86666666666666,
+          "audioEnd": 83.74000000000001,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 21,
           "sourceTime": 57,
           "sourceText": "最好别听任何借口",
           "audioStart": 87.48,
           "audioEnd": 89.48,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 60,
+          "sourceText": "话多易出纰漏",
+          "audioStart": 89.48,
+          "audioEnd": 91.04,
+          "similarity": 0.78,
           "kind": "observed"
         },
         {
@@ -424,12 +538,174 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 38,
+          "sourceTime": 109,
+          "sourceText": "两人鲜血都将涌流",
+          "audioStart": 138.16,
+          "audioEnd": 140.38,
+          "similarity": 0.7000000000000001,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 39,
           "sourceTime": 111,
+          "sourceText": "你留在此处",
+          "audioStart": 140.44,
+          "audioEnd": 140.49,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 112,
           "sourceText": "你留在此处",
           "audioStart": 141.57999999999998,
           "audioEnd": 143.2,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 124,
+          "sourceText": "此刻 请将一切抛诸脑后",
+          "audioStart": 152.84,
+          "audioEnd": 155.96,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 127,
+          "sourceText": "我在你的左右",
+          "audioStart": 155.96,
+          "audioEnd": 157.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 128,
+          "sourceText": "一起流过的血和泪",
+          "audioStart": 157.48,
+          "audioEnd": 159.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 130,
+          "sourceText": "舔舐过的伤口",
+          "audioStart": 160.04,
+          "audioEnd": 161.1,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 132,
+          "sourceText": "你是叛徒我是什么",
+          "audioStart": 161.1,
+          "audioEnd": 162.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 134,
+          "sourceText": "是叛徒的挚友",
+          "audioStart": 162.98,
+          "audioEnd": 164.14,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 135,
+          "sourceText": "反正罪名是莫须有",
+          "audioStart": 164.5,
+          "audioEnd": 166.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 137,
+          "sourceText": "谁都难逃其咎",
+          "audioStart": 166.58,
+          "audioEnd": 168.12,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 139,
+          "sourceText": "请将一切抛诸脑后",
+          "audioStart": 168.12,
+          "audioEnd": 170.22,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 141,
+          "sourceText": "交给你的背后",
+          "audioStart": 170.22,
+          "audioEnd": 171.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 143,
+          "sourceText": "那搀扶着同伴的手",
+          "audioStart": 172.22,
+          "audioEnd": 173.68,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 144,
+          "sourceText": "曾属残暴野兽",
+          "audioStart": 173.68,
+          "audioEnd": 175.3,
+          "similarity": 0.84375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 146,
+          "sourceText": "一条血路两人共走",
+          "audioStart": 175.3,
+          "audioEnd": 177.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 148,
+          "sourceText": "是决战在等候",
+          "audioStart": 178.1,
+          "audioEnd": 178.86,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 150,
+          "sourceText": "枪口抵那先生的头",
+          "audioStart": 179.66,
+          "audioEnd": 180.8,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 152,
+          "sourceText": "告诉我谁去谁当留",
+          "audioStart": 180.8,
+          "audioEnd": 182.26,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         }
       ],

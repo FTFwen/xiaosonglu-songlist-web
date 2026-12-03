@@ -208,7 +208,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-110",
       "rowKey": "四重罪孽",
       "audioSha256": "4c2a8ccc2907107ef4b67241307f5945cb5f9369485b3349c9bb257ab9e09b57",
@@ -216,10 +216,29 @@
       "sourceSha256": "77076790c2f85bea207c6a3610a1029b800f82f677017dfd6dd2fbcea4fd1055",
       "durationSeconds": 229.692222,
       "humanVerified": false,
-      "evidenceSha256": "2b55b34104cb95bdd55aac36e3d40c7f9161d21ba9e3f70b981bf4d88cc566e8",
+      "evidenceSha256": "c54b215e6183a300b1b5e4d76364e11178f714e178c044283fef559ccd5e6039",
       "sections": [
         {
           "sourceIndices": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
             30,
             31,
             32,
@@ -228,15 +247,22 @@
             35,
             36,
             37,
+            38,
+            39,
             40,
+            41,
             42,
+            43,
             44,
             45,
-            46
-          ]
-        },
-        {
-          "sourceIndices": [
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
             54,
             55,
             56,
@@ -249,6 +275,177 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 10,
+          "sourceTime": 16.35,
+          "sourceText": "我经历一场革变 在沉睡的记忆里面",
+          "audioStart": 18.279999999999998,
+          "audioEnd": 22.48,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 20.01,
+          "sourceText": "沾着血迹的刀尖 她可怖的容颜",
+          "audioStart": 22.48,
+          "audioEnd": 26.58,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 24.08,
+          "sourceText": "天哪 我的内心在争辩",
+          "audioStart": 26.58,
+          "audioEnd": 28.98,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 27.23,
+          "sourceText": "我现在安安全全 不会是谎言",
+          "audioStart": 29.62,
+          "audioEnd": 34.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 32.06,
+          "sourceText": "我享受一场爱恋 在现下的时光中间",
+          "audioStart": 34.66,
+          "audioEnd": 38.68,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 36,
+          "sourceText": "餐桌精巧的糕点 他俊朗的容颜",
+          "audioStart": 38.68,
+          "audioEnd": 42.64,
+          "similarity": 0.8415584415584415,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 40,
+          "sourceText": "停下 我的内心在争辩",
+          "audioStart": 42.64,
+          "audioEnd": 44.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 43,
+          "sourceText": "不可以向他许愿 这是个谎言",
+          "audioStart": 45.64,
+          "audioEnd": 50.42,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 47.92,
+          "sourceText": "刻意掩盖的 糟糕记忆在",
+          "audioStart": 51.46,
+          "audioEnd": 54.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 51.9,
+          "sourceText": "恐惧中解放原本模样",
+          "audioStart": 54.32,
+          "audioEnd": 57.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 55.16,
+          "sourceText": "看见了 歪曲的楼房 杀器的寒光",
+          "audioStart": 57.66,
+          "audioEnd": 62.38,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 59.76,
+          "sourceText": "才明白一切都是妄想",
+          "audioStart": 62.38,
+          "audioEnd": 66.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 63.92,
+          "sourceText": "我是最可恶的妖怪 我将这一切都更改",
+          "audioStart": 66.34,
+          "audioEnd": 70.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 67.82,
+          "sourceText": "是我将她召唤出来 却没法将她掩埋",
+          "audioStart": 70.34,
+          "audioEnd": 73,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 71.9,
+          "sourceText": "我是最可怜的女孩 我什么都不明不白",
+          "audioStart": 74.34,
+          "audioEnd": 78.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 75.71,
+          "sourceText": "是我将他召唤出来 响应我的期待",
+          "audioStart": 78.32,
+          "audioEnd": 82.94,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 83.74,
+          "sourceText": "可我也把世界破坏 还痴恋他给的爱",
+          "audioStart": 86.34,
+          "audioEnd": 90.32,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 87.68,
+          "sourceText": "我犯下了重重罪孽 我到底是什么存在",
+          "audioStart": 90.32,
+          "audioEnd": 94.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 91.74,
+          "sourceText": "我是最恐怖的危害 能否从此逃开",
+          "audioStart": 94.38,
+          "audioEnd": 99.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 30,
           "sourceTime": 112.03,
@@ -322,6 +519,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 38,
+          "sourceTime": 143.79,
+          "sourceText": "装着乖巧装着受伤",
+          "audioStart": 146.39333333333335,
+          "audioEnd": 148.38,
+          "similarity": 0.7560000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 145.79,
+          "sourceText": "装着天真装着冤枉",
+          "audioStart": 148.6,
+          "audioEnd": 150.3,
+          "similarity": 0.7125,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 40,
           "sourceTime": 147.88,
           "sourceText": "哭着撒娇喊着绝望",
@@ -331,12 +546,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 41,
+          "sourceTime": 149.69,
+          "sourceText": "说着想不开的话",
+          "audioStart": 153.06,
+          "audioEnd": 154.14,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 42,
           "sourceTime": 151.48,
           "sourceText": "深陷在重重妄想的泥沼",
           "audioStart": 154.68,
           "audioEnd": 156.24,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 154.13,
+          "sourceText": "悲痛得无法自拔",
+          "audioStart": 157.46,
+          "audioEnd": 158.56,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -364,6 +597,69 @@
           "audioStart": 162.12,
           "audioEnd": 166.02,
           "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 163.62,
+          "sourceText": "各位观众朋友 观众朋友 有没有将我想念",
+          "audioStart": 166.02,
+          "audioEnd": 170.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 167.55,
+          "sourceText": "我不会再离开 因为有着 恐惧在她血里面",
+          "audioStart": 170.12,
+          "audioEnd": 174.1,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 171.54,
+          "sourceText": "我要继续加害 继续加害 妄想的女孩",
+          "audioStart": 174.1,
+          "audioEnd": 178.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 175.58,
+          "sourceText": "现在向下穿越 向下穿越 反思我犯的罪孽",
+          "audioStart": 178.21333333333334,
+          "audioEnd": 182.12,
+          "similarity": 0.801980198019802,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 179.58,
+          "sourceText": "该要怎么祈求 怎么祈求 才能够被谁拯救",
+          "audioStart": 182.12,
+          "audioEnd": 186.1,
+          "similarity": 0.9142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 183.37,
+          "sourceText": "我是罪魁祸首 失去自由 最最该死的妖怪",
+          "audioStart": 186.1,
+          "audioEnd": 190.14,
+          "similarity": 0.7647058823529411,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 187.42,
+          "sourceText": "我是无法停止 无法停止 妄想的女孩",
+          "audioStart": 190.14,
+          "audioEnd": 194.12,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -424,10 +720,10 @@
           "sourceIndex": 60,
           "sourceTime": 215.61,
           "sourceText": "我（她）是罪魁祸首 失去自由 最最该死的妖怪",
-          "audioStart": 218.1439405204461,
-          "audioEnd": 218.19394052044612,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 218.08,
+          "audioEnd": 221.74,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 61,

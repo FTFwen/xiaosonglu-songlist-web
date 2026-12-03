@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-178",
       "rowKey": "Melody（半首）",
       "audioSha256": "a07f84592d657b1f29a32600ef54001e193dc0b8cc028631dbdc4302caab6f25",
@@ -195,7 +195,7 @@
       "sourceSha256": "92e68e7192b0b96a152ea9ec23f98f3fd891a8b06c004310050e0dbe76fe5e8b",
       "durationSeconds": 195.767211,
       "humanVerified": false,
-      "evidenceSha256": "dae7892d47c4b2e1b178315c3e50fd9d3ec0a3325d30e3aac0e6c18ad070c030",
+      "evidenceSha256": "8fdc9e37be525529c155af3cc7f194a6da59ae06d19430724ae5de245831719b",
       "sections": [
         {
           "sourceIndices": [
@@ -204,11 +204,14 @@
             9,
             10,
             11,
-            12
-          ]
-        },
-        {
-          "sourceIndices": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
             20,
             21,
             22,
@@ -220,9 +223,11 @@
             28,
             30,
             31,
+            32,
             33,
             34,
             35,
+            36,
             37
           ]
         }
@@ -250,9 +255,9 @@
           "sourceIndex": 9,
           "sourceTime": 37.52,
           "sourceText": "像埋伏在街头的某种气息",
-          "audioStart": 42.84,
+          "audioStart": 43.04,
           "audioEnd": 45.08,
-          "similarity": 0.6666666666666666,
+          "similarity": 0.7058823529411765,
           "kind": "observed"
         },
         {
@@ -279,6 +284,69 @@
           "sourceText": "原来从未忘记",
           "audioStart": 55.04,
           "audioEnd": 58.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 56.92,
+          "sourceText": "Melody",
+          "audioStart": 63.1,
+          "audioEnd": 65.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 60.78,
+          "sourceText": "脑海中的旋律转个不停",
+          "audioStart": 65.8,
+          "audioEnd": 70.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 65.36,
+          "sourceText": "爱过你",
+          "audioStart": 70.44,
+          "audioEnd": 74.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 69.28,
+          "sourceText": "有太多话忘了要告诉你",
+          "audioStart": 74.18,
+          "audioEnd": 79.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 74.1,
+          "sourceText": "Melody",
+          "audioStart": 79.26,
+          "audioEnd": 82.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 78.12,
+          "sourceText": "无数动人音符在我生命",
+          "audioStart": 83.44,
+          "audioEnd": 87.92,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 82.8,
+          "sourceText": "爱过你",
+          "audioStart": 89,
+          "audioEnd": 91.78,
           "similarity": 1,
           "kind": "observed"
         },
@@ -382,6 +450,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 32,
+          "sourceTime": 154.79,
+          "sourceText": "爱过你",
+          "audioStart": 159.88,
+          "audioEnd": 163.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 33,
           "sourceTime": 158.81,
           "sourceText": "在我心里只能轻轻叹息",
@@ -406,6 +483,15 @@
           "audioStart": 172.1,
           "audioEnd": 177.32,
           "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 172.28,
+          "sourceText": "爱过你",
+          "audioStart": 177.32,
+          "audioEnd": 181.22,
+          "similarity": 1,
           "kind": "observed"
         },
         {

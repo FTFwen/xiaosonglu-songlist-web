@@ -161,7 +161,7 @@
     "timedLineCount": 30
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-79-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -214,6 +214,200 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-79",
+      "rowKey": "光景",
+      "audioSha256": "3b0d21feed5a9e484a55bc3a48c601b0166b5fc1838177b2792511f9d9396d6d",
+      "sourceId": 2156579770,
+      "sourceSha256": "98900dadbffb8431cd302c047c75f6a365843395d6a6196ccbb95ad677acea46",
+      "durationSeconds": 276.619002,
+      "humanVerified": false,
+      "evidenceSha256": "884df6424d63f2b2fe1095cdf811bb7d63638b6ad8138d43ff7f2a14e22b267d",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19,
+            23,
+            25,
+            27,
+            28
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 17.763,
+          "sourceText": "たのしみねまた",
+          "audioStart": 30.86,
+          "audioEnd": 34.28,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 22.973,
+          "sourceText": "声がしたの",
+          "audioStart": 34.28,
+          "audioEnd": 39.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 28.335,
+          "sourceText": "それで ふれて",
+          "audioStart": 39.666286864620034,
+          "audioEnd": 39.71628686462003,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 32.908,
+          "sourceText": "確かめられない 光の目が",
+          "audioStart": 44.26,
+          "audioEnd": 53.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 47.755,
+          "sourceText": "まつ毛の向こうで",
+          "audioStart": 58.26,
+          "audioEnd": 62.98,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.613,
+          "sourceText": "誰かが瞬く方で",
+          "audioStart": 63.04,
+          "audioEnd": 66.86,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 63.077,
+          "sourceText": "見えてるずっと先で",
+          "audioStart": 74.11999999999999,
+          "audioEnd": 78.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 67.604,
+          "sourceText": "選んだときから",
+          "audioStart": 79.54,
+          "audioEnd": 82.7,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 71.335,
+          "sourceText": "目のおくがふるえて",
+          "audioStart": 83.0792328042328,
+          "audioEnd": 83.1292328042328,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 76.319,
+          "sourceText": "呼ばれる",
+          "audioStart": 87.80706349206349,
+          "audioEnd": 87.85706349206349,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 78.188,
+          "sourceText": "明るくて熱くて ひどく賑やかな",
+          "audioStart": 89.58,
+          "audioEnd": 97.76,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 86.523,
+          "sourceText": "わたしの景色で",
+          "audioStart": 98.78,
+          "audioEnd": 103.92,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 130.913,
+          "sourceText": "向こうの(向こうの)",
+          "audioStart": 139.96,
+          "audioEnd": 146.14,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 146.015,
+          "sourceText": "迎える",
+          "audioStart": 157.66,
+          "audioEnd": 161.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 177.187,
+          "sourceText": "ずっと残っていて",
+          "audioStart": 188.68,
+          "audioEnd": 192.12,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 187.847,
+          "sourceText": "またいつか",
+          "audioStart": 199.04,
+          "audioEnd": 201.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 190.358,
+          "sourceText": "涙のような熱になるわたしの景色は",
+          "audioStart": 201.84,
+          "audioEnd": 212.66000000000003,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

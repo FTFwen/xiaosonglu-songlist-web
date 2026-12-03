@@ -136,7 +136,7 @@
     "timedLineCount": 32
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-203-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -149,7 +149,311 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-203",
+      "rowKey": "木兰行",
+      "audioSha256": "3a3d6dbc17d910c2a6c51593b98b3a6ab7ffae9fdd314c75c776f9e04556525d",
+      "sourceId": 1436879629,
+      "sourceSha256": "85d483fb68d9bda07be9d1f2b64f55d89ca677eb448bf50a341739e48cbe920a",
+      "durationSeconds": 211.477333,
+      "humanVerified": false,
+      "evidenceSha256": "6b50008cc6cc44ee1aaf20000e359de7b478ee979ac693a48c42c53707f357a1",
+      "sections": [
+        {
+          "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 15.299,
+          "sourceText": "杀伐阵云密布，红缨猎火，惹天命谁主？",
+          "audioStart": 16.38,
+          "audioEnd": 21.545,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 20.55,
+          "sourceText": "挥军千营共呼，交逢擂鼓，弯弓折眉目",
+          "audioStart": 21.92,
+          "audioEnd": 27.24,
+          "similarity": 0.8600000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 25.799,
+          "sourceText": "抛掷前生如故，洗净明珠，不屑荣辱",
+          "audioStart": 27.426666666666666,
+          "audioEnd": 32.58,
+          "similarity": 0.768,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 31.303,
+          "sourceText": "豪气力挽山湖，春风代渡",
+          "audioStart": 32.58,
+          "audioEnd": 38.54,
+          "similarity": 0.8490566037735849,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 37.295,
+          "sourceText": "游丝投机杼，木兰当户，为拆解歧途",
+          "audioStart": 40.3,
+          "audioEnd": 44.06,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 42.8,
+          "sourceText": "辛勤换罗幕，开眼将扶，不见惭辜",
+          "audioStart": 44.06,
+          "audioEnd": 49.32,
+          "similarity": 0.768,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 48.048,
+          "sourceText": "腻粉下尘土，行规百弊，纵是弃之又何如？",
+          "audioStart": 49.32,
+          "audioEnd": 54.72,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 53.293,
+          "sourceText": "卸发拔剑舞，竟披戎服，慷慨奔赴",
+          "audioStart": 54.72,
+          "audioEnd": 60.08,
+          "similarity": 0.8873239436619719,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 58.542,
+          "sourceText": "扬鞭策过江湖，仰望天地朝暮，黄沙涌没马足，随处是白骨",
+          "audioStart": 60.08,
+          "audioEnd": 65.44,
+          "similarity": 0.7875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.042,
+          "sourceText": "我见朔风吹拂，我见胡骑报复，都化作一剑出",
+          "audioStart": 65.44,
+          "audioEnd": 71.24,
+          "similarity": 0.8448979591836734,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 70.05,
+          "sourceText": "杀伐阵云密布，红缨猎火，惹天命谁主？",
+          "audioStart": 71.24,
+          "audioEnd": 76.255,
+          "similarity": 0.8222222222222223,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 75.304,
+          "sourceText": "挥军千营共呼，交逢擂鼓，弯弓折眉目",
+          "audioStart": 76.54,
+          "audioEnd": 81.94,
+          "similarity": 0.8494382022471911,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 80.306,
+          "sourceText": "抛掷前生如故，洗净明珠，不屑荣辱",
+          "audioStart": 82.10666666666667,
+          "audioEnd": 87.26,
+          "similarity": 0.8383561643835616,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 85.801,
+          "sourceText": "豪气力挽山湖，春风代渡",
+          "audioStart": 87.26,
+          "audioEnd": 92.52,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 113.299,
+          "sourceText": "领万里归复，天子面晤，策勋转高途",
+          "audioStart": 114.48,
+          "audioEnd": 120.02,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 118.79,
+          "sourceText": "认功勇封付，拒以尚书，隆恩不赴",
+          "audioStart": 120.02,
+          "audioEnd": 125.32,
+          "similarity": 0.7676470588235295,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 124.04,
+          "sourceText": "打马还家故，裳钗妆梳，对镜而视知者无",
+          "audioStart": 125.32,
+          "audioEnd": 130.38,
+          "similarity": 0.7063291139240507,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 129.292,
+          "sourceText": "谓旁人于我，安能痛饮，倾杯交互",
+          "audioStart": 130.81333333333333,
+          "audioEnd": 135.98,
+          "similarity": 0.8136986301369863,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 134.542,
+          "sourceText": "扬鞭策过江湖，仰望天地朝暮，黄沙涌没马足，随处是白骨",
+          "audioStart": 136.54,
+          "audioEnd": 141.34,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 140.057,
+          "sourceText": "我见朔风吹拂，我见胡骑报复，都化作一剑出",
+          "audioStart": 141.34,
+          "audioEnd": 145.4,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 145.799,
+          "sourceText": "杀伐阵云密布，红缨猎火，惹天命谁主？",
+          "audioStart": 147.06,
+          "audioEnd": 152.62,
+          "similarity": 0.8780487804878049,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 151.049,
+          "sourceText": "挥军千营共呼，交逢擂鼓，弯弓折眉目",
+          "audioStart": 152.62,
+          "audioEnd": 157.94,
+          "similarity": 0.8494382022471911,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 156.548,
+          "sourceText": "抛掷前生如故，洗净明珠，不屑荣辱",
+          "audioStart": 157.94,
+          "audioEnd": 163.26,
+          "similarity": 0.8383561643835616,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 162.052,
+          "sourceText": "豪气力挽山湖，春风代渡",
+          "audioStart": 163.44,
+          "audioEnd": 168.62,
+          "similarity": 0.8307692307692308,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 167.303,
+          "sourceText": "环顾苍生悲苦，倦鸟啼哭，荒凉聚坟土",
+          "audioStart": 169.23,
+          "audioEnd": 173.9,
+          "similarity": 0.7928571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 172.547,
+          "sourceText": "身陷百战桎梏，旌旗凋卒，滑簪仗剑除",
+          "audioStart": 173.9,
+          "audioEnd": 179.26,
+          "similarity": 0.8689655172413794,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 177.802,
+          "sourceText": "此去衣冠翻覆，心性犹固，浩然称怒",
+          "audioStart": 179.6,
+          "audioEnd": 184.58,
+          "similarity": 0.863013698630137,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 183.3,
+          "sourceText": "何惧生死长物，一往前无",
+          "audioStart": 184.58,
+          "audioEnd": 186.64,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "木兰行",
   "edition": "",

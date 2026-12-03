@@ -53,9 +53,29 @@ class FuzzySectionsTest(unittest.TestCase):
         self.assertTrue(result)
         self.assertFalse(set([4, 5]).intersection(line['sourceIndex'] for line in result))
 
-    def test_repeated_chorus_without_other_context_is_ambiguous(self):
-        performance = [(4 * index + 1, text) for index, text in enumerate(TEXT[:5])]
-        self.assertEqual(fit_sections(source(TEXT[:5] * 2), transcript(performance), 25), [])
+    def test_repeated_chorus_prefers_temporally_closer_section(self):
+        performance = [(4 * index + 10, text) for index, text in enumerate(TEXT[:5])]
+        result = flatten(fit_sections(source(TEXT[:5] * 2), transcript(performance), 35))
+        self.assertEqual([line['sourceIndex'] for line in result], list(range(5)))
+
+    def test_two_line_low_confidence_section_is_accepted(self):
+        performance = [(5, 'silver trees beside a mountain'), (9, 'morning birds prepares for winter')]
+        tx = transcript([])
+        tx['result']['segments'] = [{'no_speech_prob': 0.92, 'words': [
+            {'word': word, 'start': start + index * .3, 'end': start + index * .3 + .24, 'probability': .18}
+            for start, text in performance for index, word in enumerate(text.split())
+        ]}]
+        result = flatten(fit_sections(source(TEXT[:2]), tx, 20))
+        self.assertEqual([line['sourceIndex'] for line in result], [0, 1])
+
+    def test_chinese_homophone_section_is_recovered(self):
+        zh_src = [{'text': '杀伐阵云密布红缨猎火惹天命谁主', 't': 10}, {'text': '挥军千营共呼交逢擂鼓弯弓折眉目', 't': 16}]
+        tx = {'language': 'zh', 'result': {'segments': [{'no_speech_prob': 0.85, 'words': [
+            {'word': '沙发正云密布红营烈火热天明水煮', 'start': 10.0, 'end': 14.5, 'probability': .4},
+            {'word': '灰军迁隐共福江峰雷鼓挽攻折眉目', 'start': 16.0, 'end': 20.5, 'probability': .4},
+        ]}]}}
+        result = flatten(fit_sections(zh_src, tx, 25))
+        self.assertEqual([line['sourceIndex'] for line in result], [0, 1])
 
     def test_unrelated_transcript_is_rejected(self):
         performance = [(4 * index + 1, 'apples kiwi pear mango raspberries apricot') for index in range(9)]

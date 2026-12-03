@@ -191,7 +191,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-305",
       "rowKey": "绮云泽",
       "audioSha256": "7e14bec18d89af8feed47bb76c3b00bf1dc58342bc3bd4c47d75e026fdf6a0be",
@@ -199,29 +199,158 @@
       "sourceSha256": "cc4c59f03f879d9a56e092184998bcb92cea5408c6e802901a1aec1855af2937",
       "durationSeconds": 239.381333,
       "humanVerified": false,
-      "evidenceSha256": "4c9e5930a0cc513c0a7c22670b22f6be130cba7857e226592307065f0911755d",
+      "evidenceSha256": "66a981ccbea35f6f975129950133cf4c52ab3bba25f785032a806ce76f88d512",
       "sections": [
         {
           "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15,
+            17,
+            18,
+            19,
+            21,
             23,
             24,
             25,
+            27,
             30,
             31,
+            32,
+            33,
             35,
             36,
             37,
             38,
             41,
+            42,
+            44,
+            45,
             46,
             47,
             48,
+            50,
             51,
-            52
+            52,
+            53,
+            54
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 39.767,
+          "sourceText": "当云雾被夕阳晕染",
+          "audioStart": 39.12,
+          "audioEnd": 43.48,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 44.026,
+          "sourceText": "我身误入桃花源",
+          "audioStart": 43.48,
+          "audioEnd": 47,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.283,
+          "sourceText": "鸟唽虫鸣人语不现",
+          "audioStart": 47.82,
+          "audioEnd": 52.28,
+          "similarity": 0.8624999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 52.797,
+          "sourceText": "游离在天外边",
+          "audioStart": 53.44,
+          "audioEnd": 56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 57.302,
+          "sourceText": "浮游随清风潜入夜",
+          "audioStart": 56,
+          "audioEnd": 61.1,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 61.562,
+          "sourceText": "拖着流萤亲吻指尖",
+          "audioStart": 61.1,
+          "audioEnd": 65.98,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 66.568,
+          "sourceText": "沉木初生的花蕊",
+          "audioStart": 65.98,
+          "audioEnd": 69.78,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 70.327,
+          "sourceText": "抱枝也缠绵",
+          "audioStart": 69.78,
+          "audioEnd": 76.44,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 77.587,
+          "sourceText": "花灯百盏遥遥一线牵",
+          "audioStart": 76.44,
+          "audioEnd": 80.3,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 81.598,
+          "sourceText": "长流千里浮云起香烟",
+          "audioStart": 81.2,
+          "audioEnd": 85.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 85.86,
+          "sourceText": "举杯对饮 小扇窗前",
+          "audioStart": 85.36,
+          "audioEnd": 89.62,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 90.116,
+          "sourceText": "人影憧憧非凡郡仙",
+          "audioStart": 89.62,
+          "audioEnd": 94.26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 23,
           "sourceTime": 95.127,
@@ -250,6 +379,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 27,
+          "sourceTime": 107.9,
+          "sourceText": "它翩翩于人世间",
+          "audioStart": 107.18,
+          "audioEnd": 110.04,
+          "similarity": 0.8052631578947369,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 30,
           "sourceTime": 129.693,
           "sourceText": "晨雾在初阳的彼岸",
@@ -268,6 +406,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 32,
+          "sourceTime": 138.209,
+          "sourceText": "乌鹊呼晴燕语声曼",
+          "audioStart": 137.82,
+          "audioEnd": 142.34,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 142.716,
+          "sourceText": "露珠睡在草尖",
+          "audioStart": 142.74,
+          "audioEnd": 146.62,
+          "similarity": 0.8470588235294118,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 35,
           "sourceTime": 147.224,
           "sourceText": "浮游随清风潜入夜",
@@ -280,19 +436,19 @@
           "sourceIndex": 36,
           "sourceTime": 151.483,
           "sourceText": "拖着流萤亲吻指尖",
-          "audioStart": 150.85493785310734,
-          "audioEnd": 150.90493785310736,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 152.28,
+          "audioEnd": 156.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,
           "sourceTime": 156.49,
           "sourceText": "沉木初生的花蕊",
-          "audioStart": 155.83364971751413,
-          "audioEnd": 155.88364971751415,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 156.16,
+          "audioEnd": 159.82,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
         },
         {
           "sourceIndex": 38,
@@ -311,6 +467,33 @@
           "audioEnd": 173.32,
           "similarity": 0.8888888888888888,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 173.77,
+          "sourceText": "举杯对饮 小扇窗前",
+          "audioStart": 173.32,
+          "audioEnd": 177.46,
+          "similarity": 0.7854545454545455,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 178.032,
+          "sourceText": "人影憧憧非凡郡仙",
+          "audioStart": 177.46,
+          "audioEnd": 182.04,
+          "similarity": 0.8150943396226416,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 182.035,
+          "sourceText": "【橙】",
+          "audioStart": 182.09832630410654,
+          "audioEnd": 182.14832630410655,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 46,
@@ -340,6 +523,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 50,
+          "sourceTime": 195.561,
+          "sourceText": "它翩翩于人世间",
+          "audioStart": 195,
+          "audioEnd": 200.4,
+          "similarity": 0.9000000000000001,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 51,
           "sourceTime": 202.32,
           "sourceText": "藏山百里遥遥不得见",
@@ -355,6 +547,24 @@
           "audioStart": 206.24,
           "audioEnd": 210.72,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 211.089,
+          "sourceText": "水盈泽满 月光幻现",
+          "audioStart": 210.72,
+          "audioEnd": 214.58,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 215.349,
+          "sourceText": "她翩翩于人世间",
+          "audioStart": 214.58,
+          "audioEnd": 220.48,
+          "similarity": 0.9000000000000001,
           "kind": "observed"
         }
       ],

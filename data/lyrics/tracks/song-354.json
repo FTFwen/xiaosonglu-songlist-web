@@ -225,7 +225,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-354",
       "rowKey": "メルト",
       "audioSha256": "0fd231ce319193f706e09fc1077be864dbd4e8f76f2aecf98aadb4528a891f9c",
@@ -233,7 +233,7 @@
       "sourceSha256": "1d56a5b336670945e1bffa7741f61633e81eefb1bff1688ab9007b5618138d00",
       "durationSeconds": 261.990563,
       "humanVerified": false,
-      "evidenceSha256": "75d2bcad2900f3bb50aae0e0ed5c811a8dffee9e3c392fe2adb1b70dbf039259",
+      "evidenceSha256": "e192f55c62b5f7db3052661c611373ccd5c9cde53d5e9cdb166829dd5168b4d2",
       "sections": [
         {
           "sourceIndices": [
@@ -248,11 +248,27 @@
             11,
             12,
             13,
+            15,
             16,
             17,
             18,
             19,
-            20
+            20,
+            28,
+            30,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            43,
+            44,
+            45,
+            48,
+            49,
+            50
           ]
         }
       ],
@@ -279,10 +295,10 @@
           "sourceIndex": 4,
           "sourceTime": 30.14,
           "sourceText": "君のこと",
-          "audioStart": 29.77640449438202,
-          "audioEnd": 29.82640449438202,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 29.48,
+          "audioEnd": 32.72,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 5,
@@ -324,8 +340,8 @@
           "sourceIndex": 10,
           "sourceTime": 49.15,
           "sourceText": "お花の髪飾り",
-          "audioStart": 46.60193939393939,
-          "audioEnd": 46.65193939393939,
+          "audioStart": 46.83901234567901,
+          "audioEnd": 46.889012345679006,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -333,10 +349,10 @@
           "sourceIndex": 11,
           "sourceTime": 51.75,
           "sourceText": "さして 出かけるの",
-          "audioStart": 49.12945454545454,
-          "audioEnd": 49.17945454545454,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 49.586666666666666,
+          "audioEnd": 51.9,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 12,
@@ -354,6 +370,15 @@
           "audioStart": 56.42,
           "audioEnd": 57.56,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 65.21,
+          "sourceText": "好きだなんて",
+          "audioStart": 69.28,
+          "audioEnd": 71.34,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -387,10 +412,10 @@
           "sourceIndex": 19,
           "sourceTime": 76.56,
           "sourceText": "恋に恋なんてしないわ わたし",
-          "audioStart": 79.89529411764707,
-          "audioEnd": 79.94529411764707,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 80.8,
+          "audioEnd": 82.54,
+          "similarity": 0.7,
+          "kind": "observed"
         },
         {
           "sourceIndex": 20,
@@ -398,6 +423,141 @@
           "sourceText": "だって 君のことが",
           "audioStart": 85.38,
           "audioEnd": 90.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 122.49,
+          "sourceText": "「しょうがないから入ってやる」なんて",
+          "audioStart": 121.56,
+          "audioEnd": 126.94,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 132.48,
+          "sourceText": "恋に落ちる音がした",
+          "audioStart": 130.22,
+          "audioEnd": 135.32,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 152.73,
+          "sourceText": "手を伸ばせば届く距離",
+          "audioStart": 157.56,
+          "audioEnd": 159.54,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 156.14,
+          "sourceText": "どうしよう……！",
+          "audioStart": 161.56,
+          "audioEnd": 163.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 158.67,
+          "sourceText": "想いよ届け 君に",
+          "audioStart": 163.77254752851712,
+          "audioEnd": 163.82254752851713,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 164.03,
+          "sourceText": "お願い 時間をとめて",
+          "audioStart": 168.46,
+          "audioEnd": 171.62,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 168.31,
+          "sourceText": "泣きそうなの",
+          "audioStart": 172.56,
+          "audioEnd": 174.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 170.43,
+          "sourceText": "でも嬉しくて",
+          "audioStart": 174.06,
+          "audioEnd": 177.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 210.01,
+          "sourceText": "メルト 駅についてしまう……",
+          "audioStart": 217.31,
+          "audioEnd": 225.08,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 214.58,
+          "sourceText": "もう会えない",
+          "audioStart": 225.08,
+          "audioEnd": 226.66,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 216.74,
+          "sourceText": "近くて遠いよ だから",
+          "audioStart": 227.8,
+          "audioEnd": 231.4,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 221.31,
+          "sourceText": "メルト 手をつないで",
+          "audioStart": 231.64,
+          "audioEnd": 234.26,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 232.26,
+          "sourceText": "今すぐ わたしを",
+          "audioStart": 240.74,
+          "audioEnd": 243.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 235.04,
+          "sourceText": "抱きしめて",
+          "audioStart": 243.96,
+          "audioEnd": 245.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 237.37,
+          "sourceText": "……なんてね",
+          "audioStart": 245.76,
+          "audioEnd": 246.9,
           "similarity": 1,
           "kind": "observed"
         }

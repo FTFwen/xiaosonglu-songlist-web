@@ -165,7 +165,7 @@
     "timedLineCount": 58
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-215-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -185,6 +185,80 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-215",
+      "rowKey": "妄想感傷代償連盟",
+      "audioSha256": "9420db1483fdd815d7aa924087cf27a780ca478e646f33336a9d1d70e6770e55",
+      "sourceId": 432486474,
+      "sourceSha256": "50bfd46fbe039b9e3532cd876bfc026aa7941538987851dab431b7586a39f92b",
+      "durationSeconds": 266.519229,
+      "humanVerified": false,
+      "evidenceSha256": "d5290704818a14b3870dcd038c37397ab1c5708363e1eeccbb966bd2d9942813",
+      "sections": [
+        {
+          "sourceIndices": [
+            47,
+            50,
+            51,
+            52,
+            53
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 47,
+          "sourceTime": 175.69,
+          "sourceText": "だから",
+          "audioStart": 61.96,
+          "audioEnd": 62.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 183.23,
+          "sourceText": "行き場のない愚者のメロディー",
+          "audioStart": 67.4,
+          "audioEnd": 71.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 187.05,
+          "sourceText": "再挑戦•転生•テレポーテーション",
+          "audioStart": 71.15319554848968,
+          "audioEnd": 71.20319554848967,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 189.52,
+          "sourceText": "何回だって　重ねて逝くんだ",
+          "audioStart": 73.58,
+          "audioEnd": 76,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 191.91,
+          "sourceText": "終わりなき愛の随に　さあ",
+          "audioStart": 76,
+          "audioEnd": 79.98,
+          "similarity": 0.64,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

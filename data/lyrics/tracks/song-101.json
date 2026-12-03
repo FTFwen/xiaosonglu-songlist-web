@@ -225,7 +225,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-101",
       "rowKey": "想和你迎着台风去看海",
       "audioSha256": "9bd41e2a8c179302aee34e9186a6184a934a7ec0d04fa8b5e8c8c0cafbd0c2ce",
@@ -233,7 +233,7 @@
       "sourceSha256": "56b1320ca94bbbcd83905618771527376ebb30e391b48c95b45d9a668f229dc6",
       "durationSeconds": 102.037333,
       "humanVerified": false,
-      "evidenceSha256": "0f056ded6425fc02cb43aac1789554b665e88dd89c2b6240755768587eaf0626",
+      "evidenceSha256": "3398fa2f01ef638df5eb594c074b5b2242adb9163d4aab95c43dba40e6058a7d",
       "sections": [
         {
           "sourceIndices": [
@@ -252,7 +252,9 @@
             14,
             15,
             16,
-            18
+            17,
+            18,
+            19
           ]
         }
       ],
@@ -315,10 +317,10 @@
           "sourceIndex": 8,
           "sourceTime": 38.368,
           "sourceText": "谁叫你Sunshine，我也挺可爱",
-          "audioStart": 39.21679233544855,
-          "audioEnd": 39.26679233544855,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 39.1,
+          "audioEnd": 43.28,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
         },
         {
           "sourceIndex": 9,
@@ -378,10 +380,10 @@
           "sourceIndex": 15,
           "sourceTime": 69.597,
           "sourceText": "保护我",
-          "audioStart": 70.57131209503238,
-          "audioEnd": 70.62131209503238,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 70.56,
+          "audioEnd": 72,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -393,12 +395,30 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 17,
+          "sourceTime": 78.069,
+          "sourceText": "我会偷偷打败想要偷袭你的龙虾",
+          "audioStart": 78.84,
+          "audioEnd": 82.6,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 18,
           "sourceTime": 81.913,
           "sourceText": "我们顶着被风吹乱的头发",
           "audioStart": 82.6,
           "audioEnd": 85.96,
           "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 85.059,
+          "sourceText": "一起唱呐呐呐",
+          "audioStart": 85.96,
+          "audioEnd": 87.12,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         }
       ],

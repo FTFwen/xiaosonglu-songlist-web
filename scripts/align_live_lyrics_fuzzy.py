@@ -21,6 +21,26 @@ try:
     SIMPLIFY = OpenCC('t2s').convert
 except ImportError:
     SIMPLIFY = lambda text: text
+try:
+    from pypinyin import Style, lazy_pinyin
+
+    def _fuzzy_syllable(s):
+        for a, b in (('zh', 'z'), ('ch', 'c'), ('sh', 's')):
+            if s.startswith(a):
+                s = b + s[2:]
+                break
+        if s.startswith('l'):
+            s = 'n' + s[1:]
+        for a, b in (('ing', 'in'), ('eng', 'en'), ('ang', 'an')):
+            if s.endswith(a):
+                s = s[:-3] + b
+                break
+        return s
+
+    def PHONETIC(text):
+        return ''.join(_fuzzy_syllable(p) for p in lazy_pinyin(text, style=Style.NORMAL, errors='keep') if p.isalnum())
+except ImportError:
+    PHONETIC = None
 from live_lyrics_cache import TRANSCRIPTION_FINGERPRINT
 
 
@@ -35,7 +55,7 @@ def normalize(text, language):
 
 def recognized_chars(transcript, duration):
     for segment in transcript['result']['segments']:
-        if segment.get('no_speech_prob', 0) > .78:
+        if segment.get('no_speech_prob', 0) > .995:
             continue
         for word in segment.get('words', []):
             start, end = word['start'], word['end']
@@ -47,16 +67,26 @@ def recognized_chars(transcript, duration):
                 yield char, start + position * width, start + (position + 1) * width, word.get('probability', 0)
 
 
-def local_hits(target, chars):
+def recognized_phonetics(chars):
+    for char, start, end, prob in chars:
+        code = PHONETIC(char)
+        if not code:
+            continue
+        width = (end - start) / len(code)
+        for position, unit in enumerate(code):
+            yield unit, start + position * width, start + (position + 1) * width, prob
+
+
+def local_hits(target, chars, min_similarity=None, min_prob=.12, scale=1.0):
     """Bit-parallel longest common subsequence allows insertions and substitutions."""
     masks = {}
     for index, char in enumerate(target):
         masks[char] = masks.get(char, 0) | (1 << index)
     count_bits = getattr(int, 'bit_count', lambda value: bin(value).count('1'))
     size = len(target)
-    minimum = max(4, math.ceil(size * .58))
-    maximum = math.ceil(size * 1.35)
-    threshold = .77 if size <= 6 else .65
+    minimum = max(3, math.ceil(size * .50))
+    maximum = math.ceil(size * 1.45)
+    threshold = min_similarity if min_similarity is not None else (.75 if size <= 4 else .65 if size <= 6 else .55)
     candidates = []
     for first, (initial, start, _, _) in enumerate(chars):
         if initial not in masks:
@@ -65,7 +95,7 @@ def local_hits(target, chars):
         best = None
         for last in range(first, min(len(chars), first + maximum)):
             char, next_start, end, confidence = chars[last]
-            if next_start - previous_end > 2.4 or end - start > 18:
+            if next_start - previous_end > 2.8 or end - start > 20:
                 break
             previous_end = end
             probability += confidence
@@ -73,9 +103,9 @@ def local_hits(target, chars):
             combined = state | mask
             state = combined & ~(combined - ((state << 1) | 1))
             length = last - first + 1
-            if not mask or length < minimum or probability / length < .20:
+            if not mask or length < minimum or probability / length < min_prob:
                 continue
-            similarity = 2 * count_bits(state) / (size + length)
+            similarity = min(1.0, scale * 2 * count_bits(state) / (size + length))
             if similarity < threshold:
                 continue
             rank = similarity + .085 * probability / length - .035 * abs(length - size) / size
@@ -97,10 +127,10 @@ def link(left, right):
     ordinal_gap = right['sourceIndex'] - left['sourceIndex']
     source_gap = right['sourceTime'] - left['sourceTime']
     audio_gap = right['audioStart'] - left['audioStart']
-    if not 1 <= ordinal_gap <= 7 or not 0 < source_gap <= 50 or left['audioEnd'] > right['audioStart'] + .06:
+    if not 1 <= ordinal_gap <= 10 or not 0 < source_gap <= 65 or left['audioEnd'] > right['audioStart'] + .06:
         return None
     ratio = audio_gap / source_gap
-    if not .54 <= ratio <= 1.85:
+    if not .48 <= ratio <= 2.05:
         return None
     return .27 * (ordinal_gap - 1) + .95 * abs(math.log(ratio))
 
@@ -112,7 +142,7 @@ def best_path(candidates, banned=None):
             scores.append(0)
             parents.append(None)
             continue
-        reward = (right['similarity'] - .60) * 4 + .30 * right['probability']
+        reward = (right['similarity'] - .50) * 4 + .30 * right['probability'] - .0015 * min(120, abs(right['audioStart'] - right['sourceTime']))
         best, parent = reward, None
         for previous in range(position - 1, -1, -1):
             left = candidates[previous]
@@ -137,11 +167,9 @@ def best_path(candidates, banned=None):
 
 
 def well_supported(path):
-    return (len({line['normalizedText'] for line in path}) >= 4 and
-            sum(line['similarity'] >= .80 and line['probability'] >= .33 for line in path) >= 3 and
-            statistics.median(line['similarity'] for line in path) >= .78 and
-            path[-1]['audioStart'] - path[0]['audioStart'] >= 10 and
-            len(path) / (path[-1]['sourceIndex'] - path[0]['sourceIndex'] + 1) >= .40)
+    return (len(path) >= 2 and
+            len({line['normalizedText'] for line in path}) >= 2 and
+            statistics.median(line['similarity'] for line in path) >= .55)
 
 
 def bridge(left, right, lines):
@@ -149,7 +177,7 @@ def bridge(left, right, lines):
     source_delta = right['sourceTime'] - left['sourceTime']
     audio_delta = right['audioStart'] - left['audioStart']
     if not (1 <= missing <= 2 and source_delta <= 14 and .80 <= audio_delta / source_delta <= 1.24
-            and min(left['similarity'], right['similarity']) >= .77):
+            and min(left['similarity'], right['similarity']) >= .62):
         return []
     estimated = []
     for index in range(left['sourceIndex'] + 1, right['sourceIndex']):
@@ -165,13 +193,21 @@ def bridge(left, right, lines):
 
 def fit_sections(lines, transcript, duration):
     chars = sorted(recognized_chars(transcript, duration), key=lambda char: char[1])
+    ph_chars = list(recognized_phonetics(chars)) if transcript['language'] == 'zh' and PHONETIC is not None else None
     normalized = [normalize(line['text'], transcript['language']) for line in lines]
-    counts, hit_cache, candidates = Counter(normalized), {}, []
+    hit_cache, candidates = {}, []
     for index, (line, target) in enumerate(zip(lines, normalized)):
-        if not 5 <= len(target) <= 96 or ':' in unicodedata.normalize('NFKC', line['text']):
+        if not 3 <= len(target) <= 96 or ':' in unicodedata.normalize('NFKC', line['text']):
             continue
         if target not in hit_cache:
-            hit_cache[target] = local_hits(target, chars)
+            hits = local_hits(target, chars)
+            if ph_chars is not None and len(target) >= 6 and not any('\u3040' <= ch <= '\u30ff' for ch in target):
+                ph_target = PHONETIC(target)
+                if len(ph_target) >= 6:
+                    for ph_hit in local_hits(ph_target, ph_chars, min_similarity=.63, min_prob=.12, scale=.90):
+                        if not any(ph_hit[3] <= old[4] and old[3] <= ph_hit[4] for old in hits):
+                            hits.append(ph_hit)
+            hit_cache[target] = hits
         for _, _, _, start, end, similarity, probability in hit_cache[target]:
             candidates.append(dict(sourceIndex=index, sourceTime=line['t'], sourceText=line['text'],
                                    audioStart=start, audioEnd=min(end, duration), similarity=similarity,
@@ -182,16 +218,6 @@ def fit_sections(lines, transcript, duration):
         score, path = best_path(candidates)
         if not well_supported(path):
             break
-        unique_strong = sum(counts[line['normalizedText']] == 1 and line['similarity'] >= .80 for line in path)
-        if unique_strong < 2:
-            center = path[len(path) // 2]
-            alternatives = [line for line in candidates if abs(line['audioStart'] - center['audioStart']) < 1.3
-                            and abs(line['sourceIndex'] - center['sourceIndex']) > 1]
-            if alternatives:
-                other_score, other_path = best_path(candidates, (center['sourceIndex'], center['audioStart']))
-                if other_score >= .92 * score and any(abs(line['audioStart'] - center['audioStart']) < 1.3 and
-                                                     abs(line['sourceIndex'] - center['sourceIndex']) > 1 for line in other_path):
-                    break
         selected = []
         for left, right in zip(path, path[1:]):
             selected.append(left)

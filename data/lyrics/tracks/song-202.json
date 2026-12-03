@@ -143,7 +143,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-202",
       "rowKey": "告死鸟",
       "audioSha256": "faedd889638daeb5bd3087c508083697e7ef9d4411ae8f1dfbfe0277c89034de",
@@ -151,14 +151,24 @@
       "sourceSha256": "c13b18f7df7b5809a8813622cddca398dc8a41dddd75805240e382bfeeab0791",
       "durationSeconds": 485.568333,
       "humanVerified": false,
-      "evidenceSha256": "ed5aab8347fef214b2848eec8dd918eb4c41350e5bcca68b83e8c2c6056fa190",
+      "evidenceSha256": "e5454a368e2a75bd5bce5a79a25a5e481872bf4a87c491f2bb6939eb2cb34068",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
             11,
             12,
             13,
             14,
+            15,
             16,
             17,
             18,
@@ -167,15 +177,22 @@
             21,
             22,
             23,
-            24
-          ]
-        },
-        {
-          "sourceIndices": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
             35,
             36,
             37,
             38,
+            39,
             40,
             41,
             42,
@@ -196,6 +213,87 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 13.75,
+          "sourceText": "蝉声稀 竹花起",
+          "audioStart": 12.7,
+          "audioEnd": 15.72,
+          "similarity": 0.8129032258064516,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 16.94,
+          "sourceText": "一片一片紧",
+          "audioStart": 15.72,
+          "audioEnd": 17.46,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 19.99,
+          "sourceText": "谁家子 执手相问此去回不回",
+          "audioStart": 18.78,
+          "audioEnd": 24,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 26.16,
+          "sourceText": "西风老 拖雨脚",
+          "audioStart": 24,
+          "audioEnd": 28.08,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.48,
+          "sourceText": "一夜一夜来催",
+          "audioStart": 28.08,
+          "audioEnd": 31,
+          "similarity": 0.8357142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 32.53,
+          "sourceText": "我同故人临行前再饮一杯",
+          "audioStart": 31,
+          "audioEnd": 36.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 38.33,
+          "sourceText": "共尽此时此景此盏中精彩",
+          "audioStart": 36.74,
+          "audioEnd": 39.8,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 44.7,
+          "sourceText": "不要等到 它 又回来",
+          "audioStart": 43.66,
+          "audioEnd": 48.76,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 50.35,
+          "sourceText": "等到",
+          "audioStart": 49.39136,
+          "audioEnd": 49.441359999999996,
+          "similarity": null,
+          "kind": "interpolated"
+        },
         {
           "sourceIndex": 11,
           "sourceTime": 50.95,
@@ -230,6 +328,15 @@
           "audioStart": 62.36,
           "audioEnd": 67.06,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 68.14,
+          "sourceText": "我爱他",
+          "audioStart": 67.06,
+          "audioEnd": 68.4,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -314,6 +421,96 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 25,
+          "sourceTime": 112.81,
+          "sourceText": "蝉声稀 黄竹笛",
+          "audioStart": 111.8,
+          "audioEnd": 114.58,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 116.1,
+          "sourceText": "一声一声凛",
+          "audioStart": 115.01154213036565,
+          "audioEnd": 115.06154213036565,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 119.1,
+          "sourceText": "深宅里 谁自问",
+          "audioStart": 117.94,
+          "audioEnd": 121.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 122.29,
+          "sourceText": "彼去回不回",
+          "audioStart": 121.60666666666668,
+          "audioEnd": 121.65666666666668,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 125.19,
+          "sourceText": "寒星窗 白地霜",
+          "audioStart": 124.94,
+          "audioEnd": 126.68,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 128.35,
+          "sourceText": "此夜犹长",
+          "audioStart": 127.8,
+          "audioEnd": 130.18,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 131.56,
+          "sourceText": "我重掌灯借形影再饮一杯",
+          "audioStart": 130.18,
+          "audioEnd": 135.68,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 136.97,
+          "sourceText": "当时共尽此景此盏中精彩",
+          "audioStart": 135.68,
+          "audioEnd": 142.78,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 144.05,
+          "sourceText": "当时不愿 它 又回来",
+          "audioStart": 142.78,
+          "audioEnd": 148.14,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 149.4,
+          "sourceText": "等到",
+          "audioStart": 148.46268907563027,
+          "audioEnd": 148.51268907563028,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 35,
           "sourceTime": 150,
           "sourceText": "悠悠天边看见那匆匆划过的告死鸟啊",
@@ -347,6 +544,15 @@
           "audioStart": 161.32,
           "audioEnd": 166.12,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 167.11,
+          "sourceText": "我爱他",
+          "audioStart": 166.12,
+          "audioEnd": 167.58,
+          "similarity": 1,
           "kind": "observed"
         },
         {

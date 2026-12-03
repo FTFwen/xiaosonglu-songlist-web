@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-356",
       "rowKey": "泛泛人类不会祈祷",
       "audioSha256": "f8b653cb5aa20bdd77527fe8914a07a4cf9ebe87ba3e1b22eda00476438f5fa6",
@@ -196,16 +196,25 @@
       "sourceSha256": "dbaf5ca30b75dc0a23a72474d05e085b52b7d605fcf30b9b7da3be29d9e298bd",
       "durationSeconds": 256.405333,
       "humanVerified": false,
-      "evidenceSha256": "f04500c3f91230670bed3be996ee983aac481bcde7dc7545598187f8ec40b05f",
+      "evidenceSha256": "b3e7f2137b9950d2a904accacf3b73bb8e0b1714b9c561296dde85090a8528d1",
       "sections": [
         {
           "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
             9,
             10,
             11,
             12,
             13,
+            14,
+            15,
             16,
+            17,
+            18,
             19,
             20,
             21,
@@ -213,11 +222,80 @@
             23,
             24,
             25,
-            27
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 33.63,
+          "sourceText": "响了几下 悲伤的 城市中风景",
+          "audioStart": 34.06,
+          "audioEnd": 40.4,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 40.65,
+          "sourceText": "星星会从哪一刻 哪一刻",
+          "audioStart": 40.4,
+          "audioEnd": 44.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 44.22,
+          "sourceText": "哪一片天空升起",
+          "audioStart": 44.04,
+          "audioEnd": 47.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 47.7,
+          "sourceText": "还是他本来就因为懒在那里",
+          "audioStart": 47.5,
+          "audioEnd": 54.1,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 55.35,
+          "sourceText": "我承认不是因为贪吃才跟着你",
+          "audioStart": 55,
+          "audioEnd": 58.89,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 59.04,
@@ -264,13 +342,49 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 14,
+          "sourceTime": 75.24,
+          "sourceText": "追上你",
+          "audioStart": 75.55390243902438,
+          "audioEnd": 75.60390243902438,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 76.62,
+          "sourceText": "打个盹",
+          "audioStart": 77.18634146341465,
+          "audioEnd": 77.23634146341465,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 16,
           "sourceTime": 77.46,
           "sourceText": "在夏末到来之前",
-          "audioStart": 77.28,
+          "audioStart": 78.18,
           "audioEnd": 80.1,
-          "similarity": 0.7142857142857143,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 82.26,
+          "sourceText": "知了一直叫",
+          "audioStart": 82.41941605839416,
+          "audioEnd": 82.46941605839416,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 84,
+          "sourceText": "衣服一直飘",
+          "audioStart": 83.95620437956204,
+          "audioEnd": 84.00620437956204,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 19,
@@ -294,8 +408,8 @@
           "sourceIndex": 21,
           "sourceTime": 89.1,
           "sourceText": "夏日的冰棒",
-          "audioStart": 89.02721311475409,
-          "audioEnd": 89.07721311475409,
+          "audioStart": 89.43897810218976,
+          "audioEnd": 89.48897810218976,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -303,10 +417,10 @@
           "sourceIndex": 22,
           "sourceTime": 91.2,
           "sourceText": "甜的正好",
-          "audioStart": 90.97803278688525,
-          "audioEnd": 91.02803278688525,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 91.82,
+          "audioEnd": 95.66,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
         },
         {
           "sourceIndex": 23,
@@ -336,12 +450,228 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 103.77,
+          "sourceText": "再跑 再跑",
+          "audioStart": 103.36,
+          "audioEnd": 105.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 27,
           "sourceTime": 105.36,
           "sourceText": "好多话没和你讲",
           "audioStart": 105.16,
           "audioEnd": 108.38,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 110.34,
+          "sourceText": "我跟上你 向哪去 向哪去 向哪去 海边风铃",
+          "audioStart": 109.66,
+          "audioEnd": 117,
+          "similarity": 0.7647058823529411,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 117.09,
+          "sourceText": "响了几下 悲伤的 城市中风景",
+          "audioStart": 117.34,
+          "audioEnd": 120.6,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 124.17,
+          "sourceText": "星星会从哪一刻 哪一刻",
+          "audioStart": 123.88,
+          "audioEnd": 127.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 127.68,
+          "sourceText": "哪一片天空升起",
+          "audioStart": 127.56,
+          "audioEnd": 130.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 131.16,
+          "sourceText": "还是他本来就因为 懒在那里",
+          "audioStart": 130.92,
+          "audioEnd": 138.32,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 139.74,
+          "sourceText": "街角的小猫",
+          "audioStart": 139.01000000000002,
+          "audioEnd": 141.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 141.75,
+          "sourceText": "饿了好久没人喂",
+          "audioStart": 141.68,
+          "audioEnd": 143.5,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 145.29,
+          "sourceText": "游荡的我",
+          "audioStart": 145.23421686746988,
+          "audioEnd": 145.2842168674699,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 146.73,
+          "sourceText": "用这样的方式留在你身边",
+          "audioStart": 146.68,
+          "audioEnd": 152.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 152.55,
+          "sourceText": "要是 在夜晚能把回忆",
+          "audioStart": 152.28,
+          "audioEnd": 156.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 156.75,
+          "sourceText": "吃掉的话",
+          "audioStart": 156.74,
+          "audioEnd": 158.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 158.7,
+          "sourceText": "那样的告别",
+          "audioStart": 158.54,
+          "audioEnd": 160.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 161.16,
+          "sourceText": "就还算圆满吧",
+          "audioStart": 160.92,
+          "audioEnd": 164.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 165.99,
+          "sourceText": "我跟上你 向哪去 向哪去 向哪去 海边风铃",
+          "audioStart": 165.57000000000002,
+          "audioEnd": 172.62,
+          "similarity": 0.7647058823529411,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 172.77,
+          "sourceText": "响了几下 悲伤的 城市中风景",
+          "audioStart": 173.04,
+          "audioEnd": 179.56,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 180.03,
+          "sourceText": "星星会从哪一刻 哪一刻",
+          "audioStart": 179.56,
+          "audioEnd": 183.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 183.33,
+          "sourceText": "哪一片天空升起",
+          "audioStart": 183.24,
+          "audioEnd": 186.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 186.84,
+          "sourceText": "还是他本来就因为 懒在那里",
+          "audioStart": 186.6,
+          "audioEnd": 192.26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 193.86,
+          "sourceText": "我跟上你 向哪去 向哪去 夏日花火和市集",
+          "audioStart": 193.42000000000002,
+          "audioEnd": 200.52,
+          "similarity": 0.7647058823529411,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 200.61,
+          "sourceText": "纯白色的长裙 你 头发变透明",
+          "audioStart": 200.52,
+          "audioEnd": 207.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 207.93,
+          "sourceText": "星星会从哪一刻 哪一刻",
+          "audioStart": 207.36,
+          "audioEnd": 211.12,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 211.14,
+          "sourceText": "哪一片天空升起",
+          "audioStart": 211.62,
+          "audioEnd": 214.36,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 214.71,
+          "sourceText": "你的微笑 看不清 遗落在哪里",
+          "audioStart": 214.36,
+          "audioEnd": 219.94,
+          "similarity": 0.9166666666666666,
           "kind": "observed"
         }
       ],

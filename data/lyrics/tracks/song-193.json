@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-193",
       "rowKey": "又三郎",
       "audioSha256": "ebf5d8faf2c3b1bcc0ffbdfd13f20733b81f6053251d79fb4802b9a2f5e59b78",
@@ -193,7 +193,7 @@
       "sourceSha256": "4b4bf572af5031c4af0570e982b8655cd09989135a0a79e574564a33236be499",
       "durationSeconds": 228.902222,
       "humanVerified": false,
-      "evidenceSha256": "0f64a68a94cd3e2f184338b2723676f8834c2aa2a6a009e5fb8447ac77c5dd4f",
+      "evidenceSha256": "dd63d9bb944111da26b110b02dc84a243863e3276d8b2dcb6e0084bb0a7dc7b4",
       "sections": [
         {
           "sourceIndices": [
@@ -204,6 +204,7 @@
             26,
             27,
             28,
+            29,
             30,
             31,
             32,
@@ -230,10 +231,10 @@
           "sourceIndex": 23,
           "sourceTime": 126.332,
           "sourceText": "この気分も飛ばす風を",
-          "audioStart": 127.20976108456495,
-          "audioEnd": 127.25976108456494,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 127.4,
+          "audioEnd": 129.86,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
         },
         {
           "sourceIndex": 24,
@@ -281,6 +282,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 29,
+          "sourceTime": 155.624,
+          "sourceText": "酸っぱいかりんも吹き飛ばせ",
+          "audioStart": 157.52,
+          "audioEnd": 161.8,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 30,
           "sourceTime": 160.713,
           "sourceText": "もっと大きく　酷く大きく",
@@ -293,10 +303,10 @@
           "sourceIndex": 31,
           "sourceTime": 165.546,
           "sourceText": "この街を壊す風を",
-          "audioStart": 167.06324978392394,
-          "audioEnd": 167.11324978392395,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 166.62,
+          "audioEnd": 168.52,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 32,
@@ -338,10 +348,10 @@
           "sourceIndex": 36,
           "sourceTime": 194.366,
           "sourceText": "言葉が貴方の風だ",
-          "audioStart": 195.3554538078127,
-          "audioEnd": 195.4054538078127,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 195.76,
+          "audioEnd": 199.96,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 37,

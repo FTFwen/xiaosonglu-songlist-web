@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-48",
       "rowKey": "雨爱",
       "audioSha256": "6c66d333ed556181e79daccb4b317c9bde95835e5b3cf7f1be463269fd9e9a99",
@@ -193,7 +193,7 @@
       "sourceSha256": "5cd8dec0eebc873d24bf5bdcbea4947fc494dbb6373d0000be37254f57f3a19d",
       "durationSeconds": 265.92,
       "humanVerified": false,
-      "evidenceSha256": "4620622b866705bf7939cb5c97d0db3f00ddb58a046336f1596a31f0b01dae95",
+      "evidenceSha256": "06ad8f9b6b9f509567496746c97f0309b77dd5f6efeeb79cb40259f2698a3792",
       "sections": [
         {
           "sourceIndices": [
@@ -209,6 +209,7 @@
             13,
             14,
             15,
+            16,
             17,
             18,
             19,
@@ -222,6 +223,7 @@
             27,
             28,
             29,
+            30,
             31,
             32,
             33,
@@ -309,10 +311,10 @@
           "sourceIndex": 11,
           "sourceTime": 48.145,
           "sourceText": "学会放弃",
-          "audioStart": 47.03549009474591,
-          "audioEnd": 47.08549009474591,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 47.5,
+          "audioEnd": 49.86,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 12,
@@ -348,6 +350,15 @@
           "audioStart": 62.58,
           "audioEnd": 68.1,
           "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 69.173,
+          "sourceText": "我爱上给我勇气的 Rainie Love",
+          "audioStart": 68.52,
+          "audioEnd": 72.46,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         },
         {
@@ -468,6 +479,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 30,
+          "sourceTime": 156.056,
+          "sourceText": "学会放弃",
+          "audioStart": 155.04,
+          "audioEnd": 160.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 31,
           "sourceTime": 161.954,
           "sourceText": "听雨的声音 一滴滴清晰",
@@ -507,10 +527,10 @@
           "sourceIndex": 35,
           "sourceTime": 180.133,
           "sourceText": "我爱上给我勇气的 Rainie Love",
-          "audioStart": 180.01147974413647,
-          "audioEnd": 180.06147974413648,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 179.1,
+          "audioEnd": 184.256,
+          "similarity": 0.6060606060606061,
+          "kind": "observed"
         },
         {
           "sourceIndex": 36,
@@ -525,9 +545,9 @@
           "sourceIndex": 37,
           "sourceTime": 189.082,
           "sourceText": "屋内的湿气像储存爱你的记忆",
-          "audioStart": 188.52,
+          "audioStart": 189.88,
           "audioEnd": 193.36,
-          "similarity": 0.6666666666666666,
+          "similarity": 0.7,
           "kind": "observed"
         },
         {
@@ -570,9 +590,9 @@
           "sourceIndex": 42,
           "sourceTime": 213.086,
           "sourceText": "屋内的湿气像储存爱你的记忆",
-          "audioStart": 212.52,
+          "audioStart": 214.1,
           "audioEnd": 217.34,
-          "similarity": 0.6666666666666666,
+          "similarity": 0.7,
           "kind": "observed"
         },
         {

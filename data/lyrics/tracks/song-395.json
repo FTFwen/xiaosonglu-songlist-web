@@ -158,7 +158,7 @@
     "timedLineCount": 28
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-395-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,310 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-395",
+      "rowKey": "千古",
+      "audioSha256": "9c544fb87c3916205016e00ec312d6791bd7584778083d3218a0e7c293e36d9d",
+      "sourceId": 33223036,
+      "sourceSha256": "0f37df7f4c11b83bf0e4a0c0f2d76e4bba6e5e4a03e229af10fabe217e8c889e",
+      "durationSeconds": 253.760333,
+      "humanVerified": false,
+      "evidenceSha256": "7f6c915b36c5a8e8b5b78f405d72c9cd4a5cf1cbdcd9d62dcfb23f932320c297",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 27.359,
+          "sourceText": "夏蝉冬雪不过轮回一瞥",
+          "audioStart": 28.6,
+          "audioEnd": 32.62,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 33.595,
+          "sourceText": "悟道修炼不问一生缘劫",
+          "audioStart": 34.8,
+          "audioEnd": 39.24,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 39.804,
+          "sourceText": "白纸画卷寥寥几笔绘江湖深浅",
+          "audioStart": 40.16,
+          "audioEnd": 46.5,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 45.904,
+          "sourceText": "难绘你不染纤尘的容颜",
+          "audioStart": 46.5,
+          "audioEnd": 51.5,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 52.55,
+          "sourceText": "夜不成眠心还为谁萦牵",
+          "audioStart": 51.5,
+          "audioEnd": 58.84,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 58.505,
+          "sourceText": "灯火竹帘梦里随风摇曳",
+          "audioStart": 58.84,
+          "audioEnd": 62.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 64.688,
+          "sourceText": "月华似练遥看万载沧海成桑田",
+          "audioStart": 65.08,
+          "audioEnd": 71.34,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 70.891,
+          "sourceText": "它不言不言命途的明灭",
+          "audioStart": 71.64,
+          "audioEnd": 76.5,
+          "similarity": 0.8448979591836734,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 76.641,
+          "sourceText": "若流芳千古爱的人却反目",
+          "audioStart": 80.32,
+          "audioEnd": 83.4,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 82.991,
+          "sourceText": "错过了幸福谁又为你在乎",
+          "audioStart": 83.4,
+          "audioEnd": 89.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 89.141,
+          "sourceText": "若贻笑千古因为爱得执迷又糊涂",
+          "audioStart": 89.6,
+          "audioEnd": 96.78,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 97.132,
+          "sourceText": "也不悔做你的信徒",
+          "audioStart": 97.24,
+          "audioEnd": 100.32,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 114.681,
+          "sourceText": "夏蝉冬雪不过轮回一瞥",
+          "audioStart": 115.9,
+          "audioEnd": 119.94,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 120.706,
+          "sourceText": "悟道修炼不问一生缘劫",
+          "audioStart": 122.1,
+          "audioEnd": 125.32,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 126.811,
+          "sourceText": "白纸画卷寥寥几笔绘江湖深浅",
+          "audioStart": 127.42,
+          "audioEnd": 133.66,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 133.211,
+          "sourceText": "难绘你不染纤尘的容颜",
+          "audioStart": 133.66,
+          "audioEnd": 139.9,
+          "similarity": 0.8357142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 139.364,
+          "sourceText": "夜不成眠心还为谁萦牵",
+          "audioStart": 139.9,
+          "audioEnd": 143.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 145.801,
+          "sourceText": "灯火竹帘梦里随风摇曳",
+          "audioStart": 146.1,
+          "audioEnd": 152.2,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 152.32,
+          "sourceText": "月华似练遥看万载沧海成桑田",
+          "audioStart": 152.2,
+          "audioEnd": 158.58,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 158.136,
+          "sourceText": "它不言不言命途的明灭",
+          "audioStart": 159.16,
+          "audioEnd": 163.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 163.988,
+          "sourceText": "若流芳千古爱的人却反目",
+          "audioStart": 167.32,
+          "audioEnd": 170.74,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 170.144,
+          "sourceText": "错过了幸福谁又为你在乎",
+          "audioStart": 170.74,
+          "audioEnd": 177,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 176.348,
+          "sourceText": "若贻笑千古因为爱得执迷又糊涂",
+          "audioStart": 177,
+          "audioEnd": 184.42,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 184.2,
+          "sourceText": "也不悔做你的信徒",
+          "audioStart": 184.42,
+          "audioEnd": 187.44,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 198.353,
+          "sourceText": "若流芳千古爱的人却反目",
+          "audioStart": 201.44,
+          "audioEnd": 204.96,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 204.408,
+          "sourceText": "错过了幸福谁又为你在乎",
+          "audioStart": 204.96,
+          "audioEnd": 211.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 210.561,
+          "sourceText": "若贻笑千古因为爱得执迷又糊涂",
+          "audioStart": 213.74,
+          "audioEnd": 218.98,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 218.703,
+          "sourceText": "也不悔做你的信徒",
+          "audioStart": 218.98,
+          "audioEnd": 222.46,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

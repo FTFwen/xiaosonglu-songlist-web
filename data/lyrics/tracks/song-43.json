@@ -158,11 +158,11 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-43-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 249.614,
+    "audioDurationSeconds": 249.615,
     "sourceFirstLine": {
       "t": 15.45,
       "text": "日本原曲：夢と葉桜"
@@ -170,7 +170,7 @@
     "anchorCandidate": {
       "audioSeconds": 28.58,
       "endSeconds": 29.98,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "《大",
       "meanProbability": 0.006,
       "tokenPrefixOnly": false
@@ -178,6 +178,300 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-43",
+      "rowKey": "外婆桥",
+      "audioSha256": "0fd994607b509548a699afa47ac445596977d3d88f0942fbf1b99f762b03e408",
+      "sourceId": 1393659632,
+      "sourceSha256": "a505481f91262ce1d80b5a539baf36dab072a22378b1e417d91ded6072a76ce8",
+      "durationSeconds": 249.614989,
+      "humanVerified": false,
+      "evidenceSha256": "babb2ffe7d5b518ea3601733fcf2f298951467244e0cd5f55be15943d97fa7b7",
+      "sections": [
+        {
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 36.79,
+          "sourceText": "喃喃细雨时 归来燕子它不等人",
+          "audioStart": 34.5,
+          "audioEnd": 38.32,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 42.62,
+          "sourceText": "五指方扣桨 蓑衣翁正系桥下绳",
+          "audioStart": 38.32,
+          "audioEnd": 44.38,
+          "similarity": 0.84,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 48.78,
+          "sourceText": "春雨轻敛去 绣花鞋落起唢呐声",
+          "audioStart": 44.38,
+          "audioEnd": 49.88,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 54.34,
+          "sourceText": "爆竹燃暗淡月弯弯",
+          "audioStart": 49.88,
+          "audioEnd": 55.94,
+          "similarity": 0.8590909090909092,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 60.46,
+          "sourceText": "锣鼓转踏醒路长长",
+          "audioStart": 56.88,
+          "audioEnd": 62.04,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 66.67,
+          "sourceText": "烛火晃斑驳儿时廊旁谁家白墙",
+          "audioStart": 62.04,
+          "audioEnd": 69.04,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 73.57,
+          "sourceText": "照湿谁家闺女脸庞",
+          "audioStart": 70.38,
+          "audioEnd": 74.38,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 79.28,
+          "sourceText": "摇啊摇 十五摇过春分就是外婆桥",
+          "audioStart": 74.38,
+          "audioEnd": 80.58,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 85.12,
+          "sourceText": "盼啊盼 阿嬷阿嬷地甜甜叫",
+          "audioStart": 80.58,
+          "audioEnd": 84.66,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 91.33,
+          "sourceText": "吵啊吵 米花糖挂嘴角 总是吃不饱",
+          "audioStart": 87.2,
+          "audioEnd": 92.38,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 97.37,
+          "sourceText": "美啊美 小脚桥上翘啊翘",
+          "audioStart": 92.82,
+          "audioEnd": 98.12,
+          "similarity": 0.8379310344827586,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 117.06,
+          "sourceText": "乌篷点纱灯 岩上青石悄着新纹",
+          "audioStart": 113.86,
+          "audioEnd": 116.46,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 122.79,
+          "sourceText": "喃喃细雨时 归来燕子它不等人",
+          "audioStart": 119.64,
+          "audioEnd": 123.58,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 128.79,
+          "sourceText": "五指方扣桨 蓑衣翁正系桥下绳",
+          "audioStart": 124.38,
+          "audioEnd": 129.66,
+          "similarity": 0.8756756756756756,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 135,
+          "sourceText": "春雨轻敛去 绣花鞋落起唢呐声",
+          "audioStart": 130.5,
+          "audioEnd": 134.38,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 140.4,
+          "sourceText": "步儿缓 踩的泪潸潸",
+          "audioStart": 135.9,
+          "audioEnd": 142,
+          "similarity": 0.8372093023255814,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 146.58,
+          "sourceText": "穿弄堂 望去忆满满",
+          "audioStart": 142,
+          "audioEnd": 148.26,
+          "similarity": 0.8448979591836734,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 152.74,
+          "sourceText": "石阶上 转身零落多少银铃啷啷",
+          "audioStart": 149.04,
+          "audioEnd": 152.18,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 159.65,
+          "sourceText": "收起了多少晨与晚",
+          "audioStart": 155.14,
+          "audioEnd": 157.56,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 164.76,
+          "sourceText": "摇啊摇 十五摇过秋分就是外婆桥",
+          "audioStart": 160.18,
+          "audioEnd": 166.40666666666667,
+          "similarity": 0.775,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 171.2,
+          "sourceText": "乐啊乐 阿嬷阿嬷地紧紧抱",
+          "audioStart": 166.76,
+          "audioEnd": 169.62,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 177.42,
+          "sourceText": "跳啊跳 牛郎织女遥遥总是够不着",
+          "audioStart": 172.76,
+          "audioEnd": 178.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 183.6,
+          "sourceText": "眨啊眨 对着它们笑啊笑",
+          "audioStart": 179.58,
+          "audioEnd": 184.44,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 189.48,
+          "sourceText": "摇啊摇 十五摇过春分就是外婆桥",
+          "audioStart": 188.04,
+          "audioEnd": 190.72,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 195.72,
+          "sourceText": "盼啊盼 阿嬷阿嬷地甜甜叫",
+          "audioStart": 191.28,
+          "audioEnd": 195.38,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 201.76,
+          "sourceText": "吵啊吵 米花糖挂嘴角 总是吃不饱",
+          "audioStart": 199.66,
+          "audioEnd": 203.64,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 207.9,
+          "sourceText": "美啊美 小脚桥上翘啊翘",
+          "audioStart": 203.64,
+          "audioEnd": 209.22,
+          "similarity": 0.8709677419354839,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

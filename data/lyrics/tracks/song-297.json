@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-297",
       "rowKey": "余命3日少女",
       "audioSha256": "a77a872b39a55a767d61aa0afd550067ec476bce1aec1373813e4acad39277f0",
@@ -196,22 +196,31 @@
       "sourceSha256": "bd456df8f0dd4e09100e46d2f71f83654900eef663f9d5577f6c012417114d08",
       "durationSeconds": 237.525333,
       "humanVerified": false,
-      "evidenceSha256": "09e7867c668da86dc7405c9765093db595e5582fffc373e4fd7b6a141b524cae",
+      "evidenceSha256": "c7591a56279ca3a5b85accdcf87ea0e3354c4df8d7501b8c1acca5b3a503f01e",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
             9,
             10,
             11,
             12,
             13,
             14,
+            16,
             17,
             18,
             19,
             20,
             21,
             22,
+            25,
             26,
             27,
             28,
@@ -223,6 +232,69 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 31.519,
+          "sourceText": "今になって思うの",
+          "audioStart": 34.4,
+          "audioEnd": 38.44,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 34.93,
+          "sourceText": "光は沈む",
+          "audioStart": 38.44,
+          "audioEnd": 41.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 38.759,
+          "sourceText": "灰色 水色",
+          "audioStart": 43.26,
+          "audioEnd": 45.980000000000004,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 45.075,
+          "sourceText": "誰かに気づいて欲しくて",
+          "audioStart": 48.080000000000005,
+          "audioEnd": 53.459999999999994,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 49.877,
+          "sourceText": "ただ ただ 歩きまわるの",
+          "audioStart": 53.64,
+          "audioEnd": 57.46,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 54.226,
+          "sourceText": "そんな嘘ばっか",
+          "audioStart": 57.86,
+          "audioEnd": 59.64,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 57.384,
+          "sourceText": "実らせていくけど",
+          "audioStart": 61.62,
+          "audioEnd": 63.84,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 60.443,
@@ -278,6 +350,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 16,
+          "sourceTime": 122.146,
+          "sourceText": "灰色 水色",
+          "audioStart": 125.62,
+          "audioEnd": 129.7,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 17,
           "sourceTime": 128.747,
           "sourceText": "貴方に気づいて欲しくて",
@@ -329,6 +410,15 @@
           "audioStart": 156.35,
           "audioEnd": 163.97,
           "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 168.32,
+          "sourceText": "記憶の奥底で開いた壁 夢見て殺して",
+          "audioStart": 171.67,
+          "audioEnd": 179.77,
+          "similarity": 0.6451612903225806,
           "kind": "observed"
         },
         {

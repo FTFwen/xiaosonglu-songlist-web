@@ -184,7 +184,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-390",
       "rowKey": "山外小楼夜听雨",
       "audioSha256": "0c9806ba6f7119e819ea5982c0de1c17aae240de4fd7fd9f9fc0108ec9e53e10",
@@ -192,21 +192,25 @@
       "sourceSha256": "f1c27c2da00d060eaa82c0eacb2afffce6eaee2387d4861be6459531a33be047",
       "durationSeconds": 252.202333,
       "humanVerified": false,
-      "evidenceSha256": "1230d388ca64223490529384aaddc16758b71e0c0b5e3b43ca509562875ac88e",
+      "evidenceSha256": "2fdb265ccbd29d1f861892db88aab5f5a9001cb1e16308e2959518cde50c3a01",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
             7,
             8,
             9,
             10,
             11,
+            12,
             13,
-            14
-          ]
-        },
-        {
-          "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
             18,
             19,
             20,
@@ -222,6 +226,42 @@
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 31.86,
+          "sourceText": "数着春去熟透的红豆 无人黄昏后",
+          "audioStart": 34,
+          "audioEnd": 40.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 38.92,
+          "sourceText": "庭前寒冷深秋为谁消瘦",
+          "audioStart": 41.4,
+          "audioEnd": 44.12,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 45.75,
+          "sourceText": "月下惟有我的身影投 该与谁厮守",
+          "audioStart": 47.22,
+          "audioEnd": 54.12,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 52.39,
+          "sourceText": "酒入喉却解不了愁",
+          "audioStart": 55.98,
+          "audioEnd": 60.94,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 7,
           "sourceTime": 59.4,
@@ -268,6 +308,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 94.13,
+          "sourceText": "醉后让人烦忧 心事难收",
+          "audioStart": 96.86,
+          "audioEnd": 102.48,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 13,
           "sourceTime": 100.41,
           "sourceText": "山外小阁楼 我乘一叶小舟",
@@ -283,6 +332,33 @@
           "audioStart": 109.6,
           "audioEnd": 115.06,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 142.02,
+          "sourceText": "芙蓉花又栖满了枝头 奈何蝶难留",
+          "audioStart": 143.4,
+          "audioEnd": 149.1,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 148.99,
+          "sourceText": "漂泊如江水向东流",
+          "audioStart": 152,
+          "audioEnd": 156.32,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 155.57,
+          "sourceText": "望断门前隔岸的杨柳 寂寞仍不休",
+          "audioStart": 157.14000000000001,
+          "audioEnd": 163.8,
+          "similarity": 0.7857142857142857,
           "kind": "observed"
         },
         {

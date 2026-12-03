@@ -217,7 +217,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-183",
       "rowKey": "言って。",
       "audioSha256": "245a35c58ee6ea44c05378c8348d4956b46bce572817186cb12d670ef5b91340",
@@ -225,23 +225,28 @@
       "sourceSha256": "35189b9cc12747e918ec36dfc6671190957c74cbad506946801fc35801fb4dc0",
       "durationSeconds": 237.888231,
       "humanVerified": false,
-      "evidenceSha256": "ad4031f2fe869e08cbec70f4485564b08d6ac788ff9a34724caf1ec4556d5590",
+      "evidenceSha256": "00600b29efacf4a82dc2c6854383c856a1d7b339591dac3fc9a27abdf442bf18",
       "sections": [
         {
           "sourceIndices": [
             7,
+            8,
             9,
+            10,
             11,
             12,
             13,
             15,
+            16,
             17,
             18,
             19,
             20,
+            21,
             26,
             27,
-            28
+            28,
+            34
           ]
         }
       ],
@@ -256,6 +261,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 8,
+          "sourceTime": 50.03,
+          "sourceText": "衝動的な焦燥的な消極的なままじゃ駄目だったんだ",
+          "audioStart": 50.86,
+          "audioEnd": 54.12,
+          "similarity": 0.55,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 9,
           "sourceTime": 60.71,
           "sourceText": "きっと、人生最後の日を前に思うのだろう",
@@ -263,6 +277,15 @@
           "audioEnd": 64.18,
           "similarity": 0.7058823529411765,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 66.05,
+          "sourceText": "全部、全部言い足りなくて惜しいけど",
+          "audioStart": 64.3805060728745,
+          "audioEnd": 64.4305060728745,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 11,
@@ -298,6 +321,15 @@
           "audioStart": 115.22,
           "audioEnd": 125.6,
           "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 127.37,
+          "sourceText": "言って",
+          "audioStart": 125.6,
+          "audioEnd": 126.7,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -337,6 +369,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 21,
+          "sourceTime": 172.7,
+          "sourceText": "忘れないようメモにしてよ",
+          "audioStart": 171.04,
+          "audioEnd": 173.74,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 191.28,
           "sourceText": "君が言って",
@@ -361,6 +402,15 @@
           "audioStart": 198.64,
           "audioEnd": 203.6,
           "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 235.34,
+          "sourceText": "もっと、ちゃんと言って",
+          "audioStart": 234.14,
+          "audioEnd": 237.06,
+          "similarity": 0.8235294117647058,
           "kind": "observed"
         }
       ],

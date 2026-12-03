@@ -160,7 +160,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-147",
       "rowKey": "小雨",
       "audioSha256": "2f7fe46c79c9da9c58c9043c1ab5eee6c110b4390e7b72a43459c6aadcf03be5",
@@ -168,15 +168,27 @@
       "sourceSha256": "3045f101e6f140d0a9e0b3f8427a742c6cc447082a07676def13999bc927419f",
       "durationSeconds": 167.322222,
       "humanVerified": false,
-      "evidenceSha256": "40dca320d2dc8686702cbb3541f92c6ab764fce9d5c0e1e77e16cc2af19f96c4",
+      "evidenceSha256": "a02c9ca661efea082e68c66f21c8c943a3947fb24eacbdc9a1552aa26362ce00",
       "sections": [
         {
           "sourceIndices": [
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
             29,
             30,
             31,
             32,
+            33,
             34,
+            35,
+            36,
+            37,
             38,
             39,
             40,
@@ -194,6 +206,78 @@
       ],
       "lines": [
         {
+          "sourceIndex": 21,
+          "sourceTime": 25.8,
+          "sourceText": "河水洗掉了足印 回忆都成了透明",
+          "audioStart": 30.56,
+          "audioEnd": 32.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 29.64,
+          "sourceText": "不忍心拆穿的姓名 模糊一段身影",
+          "audioStart": 32.82,
+          "audioEnd": 36.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 32.88,
+          "sourceText": "把往事都埋进竹林 埋掉一切痕迹",
+          "audioStart": 36.38,
+          "audioEnd": 40.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 37.38,
+          "sourceText": "一点一滴淅淅沥沥一句又一句",
+          "audioStart": 40.4,
+          "audioEnd": 43.84,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 40.59,
+          "sourceText": "年轮刻下的伏笔 是我们的秘密",
+          "audioStart": 44.16,
+          "audioEnd": 47.98,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 44.79,
+          "sourceText": "一曲一曲断断续续是什么结局",
+          "audioStart": 47.98,
+          "audioEnd": 51.28,
+          "similarity": 0.84375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 47.97,
+          "sourceText": "等待传来的回音 留在梦里",
+          "audioStart": 51.28,
+          "audioEnd": 54.46,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 51.57,
+          "sourceText": "忽而雷声隐隐 如你哭泣",
+          "audioStart": 54.46,
+          "audioEnd": 58.28,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 29,
           "sourceTime": 55.03,
           "sourceText": "浸泡时间里 寂寞侵袭",
@@ -206,10 +290,10 @@
           "sourceIndex": 30,
           "sourceTime": 58.94,
           "sourceText": "发不出声音 吞入海底",
-          "audioStart": 62.18999999999999,
-          "audioEnd": 62.23999999999999,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 62.18,
+          "audioEnd": 65.88,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 31,
@@ -230,12 +314,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 33,
+          "sourceTime": 74.07,
+          "sourceText": "呼啸而来 滚烫的雨滴",
+          "audioStart": 77.64,
+          "audioEnd": 80.78,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 34,
           "sourceTime": 77.56,
           "sourceText": "浇打我身体 烙上红印",
           "audioStart": 81.32,
           "audioEnd": 83.86,
           "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 94.68,
+          "sourceText": "夏夜低沉的云雾里 往事更迭一季",
+          "audioStart": 99.24,
+          "audioEnd": 101.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 98.25,
+          "sourceText": "闷不吭声的浮萍 摇曳着欲说还静",
+          "audioStart": 101.46,
+          "audioEnd": 105.36,
+          "similarity": 0.7054054054054054,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 102.17,
+          "sourceText": "窗帘它揉碎了灯影 揉不灭的心意",
+          "audioStart": 106.46,
+          "audioEnd": 108.94,
+          "similarity": 0.5833333333333334,
           "kind": "observed"
         },
         {
@@ -287,10 +407,10 @@
           "sourceIndex": 43,
           "sourceTime": 124.1,
           "sourceText": "忽而雷声隐隐 如你哭泣",
-          "audioStart": 127.35664411366712,
-          "audioEnd": 127.40664411366711,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 127.1,
+          "audioEnd": 130.96,
+          "similarity": 0.6,
+          "kind": "observed"
         },
         {
           "sourceIndex": 44,
@@ -305,10 +425,10 @@
           "sourceIndex": 45,
           "sourceTime": 131.59,
           "sourceText": "发不出声音 吞入海底",
-          "audioStart": 134.66039682539682,
-          "audioEnd": 134.71039682539683,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 134.7,
+          "audioEnd": 138.42,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
         },
         {
           "sourceIndex": 46,

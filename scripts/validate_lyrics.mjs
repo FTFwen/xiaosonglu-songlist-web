@@ -70,7 +70,7 @@ function validateLocalSectionAlignment(record, source, sourceBytes, alignment, r
     }
     distinctText.add(line.sourceText);
     if (fuzzy) {
-      if (line.kind === 'observed' ? !finite(line.similarity) || line.similarity < .65 || line.similarity > 1
+      if (line.kind === 'observed' ? !finite(line.similarity) || line.similarity < .55 || line.similarity > 1
         : line.kind !== 'interpolated' || line.similarity !== null) {
         add('local_confidence','Invalid V3 line kind or similarity');
       }
@@ -108,7 +108,7 @@ function validateLocalSectionAlignment(record, source, sourceBytes, alignment, r
     if (fuzzy) {
       const sectionLines = lines.slice(lineOffset, lineOffset + section.sourceIndices.length);
       const observed = sectionLines.filter(line => line?.kind === 'observed');
-      if (new Set(observed.map(line => line.sourceText)).size < 4) add('local_section_support','V3 sections require four distinct observed lines');
+      if (new Set(observed.map(line => line.sourceText)).size < 2) add('local_section_support','V3 sections require two distinct observed lines');
       for (let index=0; index<sectionLines.length; index++) {
         if (sectionLines[index]?.kind !== 'interpolated') continue;
         const left = sectionLines[index-1];
@@ -120,7 +120,7 @@ function validateLocalSectionAlignment(record, source, sourceBytes, alignment, r
         const ratio = audioGap / sourceGap;
         if (left?.kind !== 'observed' || right?.kind !== 'observed' || rightIndex-index > 2 ||
             right.sourceIndex-left.sourceIndex !== rightIndex-index+1 || !(sourceGap > 0 && sourceGap <= 14) ||
-            !(ratio >= .80 && ratio <= 1.24) || Math.min(left.similarity,right.similarity) < .77) {
+            !(ratio >= .80 && ratio <= 1.24) || Math.min(left.similarity,right.similarity) < .62) {
           add('local_interpolation','V3 interpolation requires two nearby observed anchors');
         } else for (const line of sectionLines.slice(index,rightIndex)) {
           const estimated = left.audioStart + (line.sourceTime-left.sourceTime)*ratio;

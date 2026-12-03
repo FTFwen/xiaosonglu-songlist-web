@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-295",
       "rowKey": "奇妙能力歌",
       "audioSha256": "3365f04049a77d6c9d403f4ae1d81bde9e6d6511574956a52b69ce1c039ce1cf",
@@ -194,25 +194,30 @@
       "sourceSha256": "3ef42190b090525dc0da96f01d3651312e1beecf8245c5f6a4c17a3ae0be22da",
       "durationSeconds": 255.530333,
       "humanVerified": false,
-      "evidenceSha256": "ad6b5083567eb8b24351d668975d1208b6bb2cf99c771236ea259d09df0687a6",
+      "evidenceSha256": "d65119f68b485be39d47303f7b75452618e7a4e72d030bcb83eaebf0591f99a3",
       "sections": [
         {
           "sourceIndices": [
             3,
             4,
             5,
+            6,
             7,
             8,
             9,
+            10,
             11,
             12,
             13,
+            14,
             15,
             16,
             17,
+            18,
             19,
             20,
             21,
+            22,
             23,
             24,
             25,
@@ -222,15 +227,21 @@
             29,
             30,
             31,
+            32,
             33,
+            34,
+            35,
             36,
             37,
+            38,
+            39,
             40,
             41,
             42,
             43,
             44,
-            45
+            45,
+            46
           ]
         }
       ],
@@ -263,6 +274,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 6,
+          "sourceTime": 32.263,
+          "sourceText": "没看过你",
+          "audioStart": 34.06,
+          "audioEnd": 38.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 7,
           "sourceTime": 37.664,
           "sourceText": "我知道美丽会老去",
@@ -286,6 +306,15 @@
           "sourceText": "我知道风里有诗句",
           "audioStart": 47.78,
           "audioEnd": 51.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 49.617,
+          "sourceText": "不知道你",
+          "audioStart": 51.5,
+          "audioEnd": 55.42,
           "similarity": 1,
           "kind": "observed"
         },
@@ -317,6 +346,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 14,
+          "sourceTime": 67.17,
+          "sourceText": "没听过你",
+          "audioStart": 68.88,
+          "audioEnd": 73.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 15,
           "sourceTime": 72.621,
           "sourceText": "我明白眼前都是气泡",
@@ -344,6 +382,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 18,
+          "sourceTime": 84.472,
+          "sourceText": "不明白你",
+          "audioStart": 86.34,
+          "audioEnd": 89.19999999999999,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 19,
           "sourceTime": 90.273,
           "sourceText": "我拒绝更好更圆的月亮",
@@ -367,6 +414,15 @@
           "sourceText": "拒绝声色的张扬",
           "audioStart": 100.38,
           "audioEnd": 103.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 102.24,
+          "sourceText": "不拒绝你",
+          "audioStart": 103.74,
+          "audioEnd": 107.52,
           "similarity": 1,
           "kind": "observed"
         },
@@ -419,10 +475,10 @@
           "sourceIndex": 28,
           "sourceTime": 164.496,
           "sourceText": "雨水浇绿孤山岭",
-          "audioStart": 165.86114285714285,
-          "audioEnd": 165.91114285714286,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 166.54,
+          "audioEnd": 170.32,
+          "similarity": 0.72,
+          "kind": "observed"
         },
         {
           "sourceIndex": 29,
@@ -437,10 +493,10 @@
           "sourceIndex": 30,
           "sourceTime": 172.49,
           "sourceText": "没听过你",
-          "audioStart": 174.0407997193967,
-          "audioEnd": 174.0907997193967,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 173.6,
+          "audioEnd": 178.22,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 31,
@@ -452,12 +508,39 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 32,
+          "sourceTime": 181.649,
+          "sourceText": "缱绻的馥郁让我紧张",
+          "audioStart": 183.96,
+          "audioEnd": 187.42,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 33,
           "sourceTime": 185.949,
           "sourceText": "我抓住时间的假象",
           "audioStart": 187.42,
           "audioEnd": 191.1,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 189.2,
+          "sourceText": "没抓住你",
+          "audioStart": 191.1,
+          "audioEnd": 196.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 194.65,
+          "sourceText": "我包容六月清泉结冰",
+          "audioStart": 196.26,
+          "audioEnd": 198.06,
+          "similarity": 0.7142857142857143,
           "kind": "observed"
         },
         {
@@ -476,6 +559,24 @@
           "audioStart": 205.12,
           "audioEnd": 208.6,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 206.789,
+          "sourceText": "没包容你",
+          "audioStart": 208.6,
+          "audioEnd": 213.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 212.139,
+          "sourceText": "我忘了置身濒绝孤岛",
+          "audioStart": 213.56,
+          "audioEnd": 218.08,
+          "similarity": 0.5555555555555556,
           "kind": "observed"
         },
         {
@@ -530,6 +631,15 @@
           "audioStart": 239.8,
           "audioEnd": 243.62,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 242.142,
+          "sourceText": "我想要你",
+          "audioStart": 243.62,
+          "audioEnd": 247.76,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

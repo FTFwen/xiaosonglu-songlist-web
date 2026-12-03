@@ -163,7 +163,7 @@
     "timedLineCount": 42
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-168-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -175,7 +175,7 @@
     "anchorCandidate": {
       "audioSeconds": 22.76,
       "endSeconds": 24.16,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.006,
       "tokenPrefixOnly": false
@@ -183,6 +183,430 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-168",
+      "rowKey": "中华墨水娘",
+      "audioSha256": "f79d526340808e50f836ded4b237f0c66d28142091c37061e7525fc718d7d2b9",
+      "sourceId": 28445471,
+      "sourceSha256": "e263b48e9bd7306d7f821b3dddf90eef1e1e8158512c7c9f1ebfc397f5c24a02",
+      "durationSeconds": 208.98,
+      "humanVerified": false,
+      "evidenceSha256": "f6b16ab53c4e4653f05faa283cc9bda5b5f232007a54455a82f4f908e6ead8ba",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.38,
+          "sourceText": "雾蒙蒙 城头上 玄月下",
+          "audioStart": 31.48,
+          "audioEnd": 33.28,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 33.29,
+          "sourceText": "指尖 轻拭过 脸颊的 旧伤疤",
+          "audioStart": 33.76,
+          "audioEnd": 37.08,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.16,
+          "sourceText": "路隐隐 旧马车 浅泥洼",
+          "audioStart": 37.08,
+          "audioEnd": 40.14,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.26,
+          "sourceText": "嘴角 又勾起 稀疏的 短胡茬",
+          "audioStart": 40.15009646302251,
+          "audioEnd": 40.200096463022504,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 44,
+          "sourceText": "杀 厮杀 厮杀",
+          "audioStart": 43.8540192926045,
+          "audioEnd": 43.904019292604495,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 46.49,
+          "sourceText": "千万年恩怨 终归于剑下",
+          "audioStart": 46.32,
+          "audioEnd": 50.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 50.9,
+          "sourceText": "杀 厮杀 厮杀",
+          "audioStart": 50.82106194690265,
+          "audioEnd": 50.87106194690265,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 53.27,
+          "sourceText": "刀光的酬酢 我蘸血为画",
+          "audioStart": 53.24,
+          "audioEnd": 57.06,
+          "similarity": 0.8526315789473684,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 57.44,
+          "sourceText": "莫笑 旧衣衫 旧长剑 走过天涯",
+          "audioStart": 57.06,
+          "audioEnd": 60.7,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 60.76,
+          "sourceText": "且看 风为屏 草为席 天地为家",
+          "audioStart": 61.04,
+          "audioEnd": 63.74,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 64.2,
+          "sourceText": "意气 刀之尖 血之涯 划过春夏",
+          "audioStart": 64.58,
+          "audioEnd": 67.58,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 67.69,
+          "sourceText": "把酒 一生笑 一生醉 一世为侠",
+          "audioStart": 67.78999999999999,
+          "audioEnd": 70.865,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 71.14,
+          "sourceText": "一剑 一瞬间 一眨眼 事了不见",
+          "audioStart": 70.96,
+          "audioEnd": 74.46,
+          "similarity": 0.7522388059701492,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 74.61,
+          "sourceText": "只见 琉璃片 房瓦间 留下墨点",
+          "audioStart": 74.66999999999999,
+          "audioEnd": 77.9,
+          "similarity": 0.825,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 77.94,
+          "sourceText": "闻听 说书人 也曾将 故事杜撰",
+          "audioStart": 78.38,
+          "audioEnd": 80.52,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 81.32,
+          "sourceText": "听罢 取壶酒 踏歌去 醉意阑珊",
+          "audioStart": 81.3,
+          "audioEnd": 84.84,
+          "similarity": 0.8210526315789475,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 86.82,
+          "sourceText": "雾蒙蒙 城头上 玄月下",
+          "audioStart": 88.32,
+          "audioEnd": 89.82,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 89.87,
+          "sourceText": "指尖 轻拭过 脸颊的 旧伤疤",
+          "audioStart": 91.08,
+          "audioEnd": 93.64,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 93.73,
+          "sourceText": "路隐隐 旧马车 浅泥洼",
+          "audioStart": 93.64,
+          "audioEnd": 95.48,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 96.77,
+          "sourceText": "嘴角 又勾起 稀疏的 短胡茬",
+          "audioStart": 96.73207708779442,
+          "audioEnd": 96.78207708779442,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 100.64,
+          "sourceText": "杀 厮杀 厮杀",
+          "audioStart": 100.66837259100643,
+          "audioEnd": 100.71837259100643,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 103.07,
+          "sourceText": "千万年恩怨 终归于剑下",
+          "audioStart": 103.14,
+          "audioEnd": 106.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 107.51,
+          "sourceText": "杀 厮杀 厮杀",
+          "audioStart": 107.63625730994153,
+          "audioEnd": 107.68625730994152,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 109.91,
+          "sourceText": "刀光的酬酢 我蘸血为画",
+          "audioStart": 110.06666666666666,
+          "audioEnd": 113.54,
+          "similarity": 0.7854545454545455,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 114.04,
+          "sourceText": "莫笑 旧衣衫 旧长剑 走过天涯",
+          "audioStart": 113.89,
+          "audioEnd": 117.24,
+          "similarity": 0.8366197183098592,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 117.36,
+          "sourceText": "且看 风为屏 草为席 天地为家",
+          "audioStart": 117.24,
+          "audioEnd": 120.58500000000001,
+          "similarity": 0.8608695652173913,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 120.85,
+          "sourceText": "意气 刀之尖 血之涯 划过春夏",
+          "audioStart": 120.9,
+          "audioEnd": 124.1,
+          "similarity": 0.815625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 124.26,
+          "sourceText": "把酒 一生笑 一生醉 一世为侠",
+          "audioStart": 124.1,
+          "audioEnd": 126.8,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 127.65,
+          "sourceText": "一剑 一瞬间 一眨眼 事了不见",
+          "audioStart": 127.48,
+          "audioEnd": 130.265,
+          "similarity": 0.7932203389830509,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 131.07,
+          "sourceText": "只见 琉璃片 房瓦间 留下墨点",
+          "audioStart": 131.14999999999998,
+          "audioEnd": 134.48,
+          "similarity": 0.8228571428571428,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 134.5,
+          "sourceText": "闻听 说书人 也曾将 故事杜撰",
+          "audioStart": 134.48,
+          "audioEnd": 137.86,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 137.9,
+          "sourceText": "听罢 取壶酒 踏歌去 醉意阑珊",
+          "audioStart": 137.86,
+          "audioEnd": 141.2,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 155,
+          "sourceText": "莫笑 旧衣衫 旧长剑 走过天涯",
+          "audioStart": 154.94,
+          "audioEnd": 158.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 158.56,
+          "sourceText": "且看 风为屏 草为席 天地为家",
+          "audioStart": 158.65333333333334,
+          "audioEnd": 161.84,
+          "similarity": 0.8205882352941177,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 161.92,
+          "sourceText": "意气 刀之尖 血之涯 划过春夏",
+          "audioStart": 161.84,
+          "audioEnd": 165.24,
+          "similarity": 0.790909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 165.3,
+          "sourceText": "把酒 一生笑 一生醉 一世为侠",
+          "audioStart": 165.7,
+          "audioEnd": 167.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 168.79,
+          "sourceText": "一剑 一瞬间 一眨眼 事了不见",
+          "audioStart": 168.66,
+          "audioEnd": 172.1,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 172.2,
+          "sourceText": "只见 琉璃片 房瓦间 留下墨点",
+          "audioStart": 172.24,
+          "audioEnd": 175.6,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 175.63,
+          "sourceText": "闻听 说书人 也曾将 故事杜撰",
+          "audioStart": 175.98,
+          "audioEnd": 178.28,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 178.99,
+          "sourceText": "听罢 取壶酒 踏歌去 醉意阑珊",
+          "audioStart": 179.02,
+          "audioEnd": 182.6,
+          "similarity": 0.7263157894736841,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

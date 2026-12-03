@@ -161,7 +161,7 @@
     "timedLineCount": 44
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-300-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -181,6 +181,104 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-300",
+      "rowKey": "XY&Z",
+      "audioSha256": "a47024e254b305f5c90de8868a970d08d0b03358c62a49f73065b5f6e55a55ba",
+      "sourceId": 41643682,
+      "sourceSha256": "3e42cfd71cfb813a899583016f07e28ef11776160ced934af1646d39ee346126",
+      "durationSeconds": 216.704333,
+      "humanVerified": false,
+      "evidenceSha256": "30eb9fbb70988f19cec89d11316dfc9d3191b2e6ea63209f3a609d0d4489c1bb",
+      "sections": [
+        {
+          "sourceIndices": [
+            9,
+            12
+          ]
+        },
+        {
+          "sourceIndices": [
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 9,
+          "sourceTime": 33.46,
+          "sourceText": "どこまでも強くなれる",
+          "audioStart": 38.56,
+          "audioEnd": 44.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 48.67,
+          "sourceText": "いくZ!! ピンチはチャンスだぜ",
+          "audioStart": 54.1,
+          "audioEnd": 57.54,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 168.01,
+          "sourceText": "絶対に諦めない",
+          "audioStart": 173,
+          "audioEnd": 176.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 171.54,
+          "sourceText": "いくZ!! 譲れない夢がある",
+          "audioStart": 176.68738853503183,
+          "audioEnd": 176.73738853503184,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 175.18,
+          "sourceText": "いくZ!! 必ずゲットだぜ",
+          "audioStart": 180.48968152866243,
+          "audioEnd": 180.53968152866244,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 179,
+          "sourceText": "いこうZ!! 手を伸ばして",
+          "audioStart": 184.48,
+          "audioEnd": 188.18,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 183.05,
+          "sourceText": "いつか描いた未来へ",
+          "audioStart": 188.18,
+          "audioEnd": 191.06,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

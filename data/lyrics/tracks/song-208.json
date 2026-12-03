@@ -165,11 +165,11 @@
     }
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-208-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 309.267,
+    "audioDurationSeconds": 309.266,
     "sourceFirstLine": {
       "t": 28.44,
       "text": "当万木俱焚别走近我"
@@ -185,6 +185,360 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-208",
+      "rowKey": "404 Not Found",
+      "audioSha256": "ae5804240b75214b814d340e63d1886ce057ec88fa0d79b149a3192d8729bdf4",
+      "sourceId": 1957493200,
+      "sourceSha256": "02aeed205b555e38686350590fb8b5210be7c3d5314664eda46557f6aeb3de97",
+      "durationSeconds": 309.266236,
+      "humanVerified": false,
+      "evidenceSha256": "bb9f9690d59da252723c793da47d21e581d0b522d999154d347a576db2a46562",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 37.23,
+          "sourceText": "就让所有的梦境不坠落",
+          "audioStart": 35.959999999999994,
+          "audioEnd": 41.12,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 51.09,
+          "sourceText": "层叠的冰依偎着我",
+          "audioStart": 50.96,
+          "audioEnd": 55.18,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 56.55,
+          "sourceText": "湍流涌动月将落",
+          "audioStart": 56.52,
+          "audioEnd": 61.36,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 62.49,
+          "sourceText": "被你的温柔重新点燃的火光",
+          "audioStart": 61.86,
+          "audioEnd": 68.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 69.36,
+          "sourceText": "激活我的心脏",
+          "audioStart": 68.3,
+          "audioEnd": 72.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 73.47,
+          "sourceText": "无法传达到的悲伤",
+          "audioStart": 72.44,
+          "audioEnd": 75.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 76.29,
+          "sourceText": "藏在我的笑容下",
+          "audioStart": 75.34,
+          "audioEnd": 80.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 83.67,
+          "sourceText": "听得见吗",
+          "audioStart": 82.52,
+          "audioEnd": 84.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 85.14,
+          "sourceText": "把你刻在我的城墙",
+          "audioStart": 84.08,
+          "audioEnd": 86.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 88.29,
+          "sourceText": "把所有记忆全部 埋藏",
+          "audioStart": 86.98,
+          "audioEnd": 92.48,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 95.25,
+          "sourceText": "像旅行的风将时间带走",
+          "audioStart": 94.26,
+          "audioEnd": 100.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 101.97,
+          "sourceText": "我的心中那沉闷到底为谁拥有",
+          "audioStart": 100.96,
+          "audioEnd": 106.48,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 107.34,
+          "sourceText": "向着天空伸出了手",
+          "audioStart": 106.92,
+          "audioEnd": 112.48,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 113.67,
+          "sourceText": "我多么希望再一次对你说",
+          "audioStart": 112.48,
+          "audioEnd": 118.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 122.07,
+          "sourceText": "当万木俱焚别走近我",
+          "audioStart": 118.62,
+          "audioEnd": 128.22,
+          "similarity": 0.7875000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 133.11,
+          "sourceText": "就让所有的梦境不坠落",
+          "audioStart": 128.22,
+          "audioEnd": 140.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 144.81,
+          "sourceText": "雨会绵延雪会飘落",
+          "audioStart": 144.66,
+          "audioEnd": 149.2,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 150.21,
+          "sourceText": "曾经说过的承诺",
+          "audioStart": 149.2,
+          "audioEnd": 154.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 156.09,
+          "sourceText": "在你的眼里最终沉默",
+          "audioStart": 154.58,
+          "audioEnd": 161.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 189.06,
+          "sourceText": "我的心情绪开关在你的眼眸流转",
+          "audioStart": 187.79999999999998,
+          "audioEnd": 194.98,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 196.02,
+          "sourceText": "等待着你的潮汐回溯这片海岸",
+          "audioStart": 194.98,
+          "audioEnd": 200.88,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 201.93,
+          "sourceText": "繁星与伴正升焰时的我却不想成为",
+          "audioStart": 200.88,
+          "audioEnd": 208.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 209.55,
+          "sourceText": "你沧海一粟的人世山川",
+          "audioStart": 208.62,
+          "audioEnd": 211.42,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 215.34,
+          "sourceText": "像旅行的风将时间带走",
+          "audioStart": 212.94,
+          "audioEnd": 220.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 221.94,
+          "sourceText": "我的心中那沉闷到底为谁拥有",
+          "audioStart": 220.92,
+          "audioEnd": 226.48,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 227.34,
+          "sourceText": "向着天空伸出了手",
+          "audioStart": 226.48,
+          "audioEnd": 232.04000000000002,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 233.67,
+          "sourceText": "我多么希望再一次对你说",
+          "audioStart": 232.54,
+          "audioEnd": 236.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 238.8,
+          "sourceText": "我眼泪之中背负了所有",
+          "audioStart": 236.94,
+          "audioEnd": 244.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 245.31,
+          "sourceText": "在最深处的心情却无法说出口",
+          "audioStart": 244.26,
+          "audioEnd": 249.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 250.8,
+          "sourceText": "心中的痛别离的梦",
+          "audioStart": 249.9,
+          "audioEnd": 255.42000000000002,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 257.1,
+          "sourceText": "我多么希望再次与你相拥",
+          "audioStart": 255.9,
+          "audioEnd": 260.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 265.5,
+          "sourceText": "当万木俱焚别走近我",
+          "audioStart": 262.9,
+          "audioEnd": 268.06,
+          "similarity": 0.7434782608695653,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 274.32,
+          "sourceText": "就让所有的梦境不坠落",
+          "audioStart": 273.08,
+          "audioEnd": 283.26,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

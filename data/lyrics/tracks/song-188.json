@@ -167,7 +167,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-188",
       "rowKey": "住在天狼星的那个人",
       "audioSha256": "7a5f10a756b09da180dfa0d1495f002b8aaf210a5ffd659b667345249559fa7b",
@@ -175,7 +175,7 @@
       "sourceSha256": "23e49ab33c573593fd62ad5d62b16774c76fd13f1bd3d23f30cb6c4c73388807",
       "durationSeconds": 264.192333,
       "humanVerified": false,
-      "evidenceSha256": "fea5e0e6d20e5ae70301c7bd03c37fd8193c39c26bc8269820c9254d93fb342f",
+      "evidenceSha256": "354645048146b64ae07f0e51666b73217f3237dc301316c119b5326ae19ebc4d",
       "sections": [
         {
           "sourceIndices": [
@@ -286,10 +286,10 @@
           "sourceIndex": 5,
           "sourceTime": 27.73,
           "sourceText": "乘坐太空船赶走了思念",
-          "audioStart": 29.346756756756758,
-          "audioEnd": 29.39675675675676,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 29.89,
+          "audioEnd": 33.96,
+          "similarity": 0.7967213114754098,
+          "kind": "observed"
         },
         {
           "sourceIndex": 6,

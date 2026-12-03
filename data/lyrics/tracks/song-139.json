@@ -149,7 +149,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-139",
       "rowKey": "如果有来生",
       "audioSha256": "40585b7bbf68bd402e38879aac171ee34be7b4c8c31b9053227aa1b29c34df5e",
@@ -157,10 +157,17 @@
       "sourceSha256": "1f490dfeac47478c1ad7cddb4f0b6ce5cbb265b845800d7f4db3d42961ed91f0",
       "durationSeconds": 298.795333,
       "humanVerified": false,
-      "evidenceSha256": "63555f0d50bc3f687a0cd8d207bc0cafc98a20d802fbc9e533e1d6b2ad9bcacb",
+      "evidenceSha256": "722114b90c322df88a340b77ef859528316bf4b4b77de52ba80482393a6c407d",
       "sections": [
         {
           "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
             10,
             11,
             12,
@@ -168,11 +175,13 @@
             14,
             15,
             16,
-            17
-          ]
-        },
-        {
-          "sourceIndices": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
             24,
             25,
             26,
@@ -188,11 +197,75 @@
             36,
             37,
             38,
-            39
+            39,
+            40
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 16.83,
+          "sourceText": "以前人们在四月开始收获",
+          "audioStart": 17.68,
+          "audioEnd": 22.200000000000003,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 22.89,
+          "sourceText": "躺在高高的谷堆上面笑着",
+          "audioStart": 22.66,
+          "audioEnd": 26.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 28.69,
+          "sourceText": "我穿过 金黄的麦田",
+          "audioStart": 27.84,
+          "audioEnd": 31.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 31.94,
+          "sourceText": "去给 稻草人唱歌",
+          "audioStart": 31.98,
+          "audioEnd": 34.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 34.78,
+          "sourceText": "等着 落山风吹过",
+          "audioStart": 35.08,
+          "audioEnd": 39.68,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 40.98,
+          "sourceText": "你从一座叫“我”的小镇经过",
+          "audioStart": 39.68,
+          "audioEnd": 46.72,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 46.72,
+          "sourceText": "刚好屋顶的雪化成雨飘落",
+          "audioStart": 47.02,
+          "audioEnd": 51.74,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 10,
           "sourceTime": 52.45,
@@ -263,6 +336,60 @@
           "audioStart": 82.36,
           "audioEnd": 86.08,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 87.23,
+          "sourceText": "就这样吧",
+          "audioStart": 87.18,
+          "audioEnd": 92.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 112.97,
+          "sourceText": "以前人们在四月开始收获",
+          "audioStart": 113.54,
+          "audioEnd": 118.52,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 118.57,
+          "sourceText": "躺在高高的谷堆上面笑着",
+          "audioStart": 118.52,
+          "audioEnd": 122.86,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 124.44,
+          "sourceText": "我穿过 金黄的麦田",
+          "audioStart": 124.3,
+          "audioEnd": 127.68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 127.51,
+          "sourceText": "去给 稻草人唱歌",
+          "audioStart": 127.68,
+          "audioEnd": 130.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 130.73,
+          "sourceText": "等着 落山风吹过",
+          "audioStart": 130.76,
+          "audioEnd": 135.82,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         },
         {
@@ -359,10 +486,10 @@
           "sourceIndex": 34,
           "sourceTime": 182.7,
           "sourceText": "说好了吧",
-          "audioStart": 182.88444444444443,
-          "audioEnd": 182.93444444444444,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 183.2,
+          "audioEnd": 187.68,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 35,
@@ -406,6 +533,15 @@
           "sourceText": "我给你写信 你不用回信",
           "audioStart": 205.28,
           "audioEnd": 210.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 210.14,
+          "sourceText": "就这样吧",
+          "audioStart": 210.14,
+          "audioEnd": 215.6,
           "similarity": 1,
           "kind": "observed"
         }

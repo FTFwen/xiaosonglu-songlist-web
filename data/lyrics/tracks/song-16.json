@@ -168,7 +168,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-16",
       "rowKey": "青柠",
       "audioSha256": "8e7a326eb86030de12d6e6501b06bd319d0ef1f4c7f93845e6a97d0b965fb442",
@@ -176,32 +176,50 @@
       "sourceSha256": "537fd7f473384aebc6f6de34cf50ecbef38c91b6ff7117d5b11f012eb70fc4b1",
       "durationSeconds": 196.629333,
       "humanVerified": false,
-      "evidenceSha256": "2961ea416ad2564d7af3380b046941590dd9c109a0d2b8df340e723d56ffb3da",
+      "evidenceSha256": "95d7df9815a7b85d444a161b1f551b44402a910d12f57e388cb4c765ff5a7b23",
       "sections": [
         {
           "sourceIndices": [
             3,
             5,
             6,
+            8,
+            9,
             10,
             11,
+            12,
             13,
             14,
             15,
             16,
             17,
+            18,
             19,
             21,
             22,
             23,
             24,
+            25,
+            26,
+            27,
             28,
             29,
             30,
             31,
             32,
             33,
-            34
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            42,
+            45,
+            46,
+            47,
+            48
           ]
         }
       ],
@@ -234,6 +252,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 8,
+          "sourceTime": 28.5,
+          "sourceText": "可嗅到仲夏柠叶香",
+          "audioStart": 27.74,
+          "audioEnd": 30.7,
+          "similarity": 0.8042553191489362,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 31.09,
+          "sourceText": "你莞尔的笑",
+          "audioStart": 30.61,
+          "audioEnd": 30.66,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 10,
           "sourceTime": 32.94,
           "sourceText": "身旁青色的柠檬微荡",
@@ -252,6 +288,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 12,
+          "sourceTime": 39.46,
+          "sourceText": "仿若青柠的悠扬",
+          "audioStart": 39.68,
+          "audioEnd": 41.48,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 13,
           "sourceTime": 41.82,
           "sourceText": "到达直通你心门的方向",
@@ -264,17 +309,17 @@
           "sourceIndex": 14,
           "sourceTime": 46.14,
           "sourceText": "可嗅到仲夏柠叶香",
-          "audioStart": 45.83424688561722,
-          "audioEnd": 45.884246885617216,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 45.46,
+          "audioEnd": 48.58,
+          "similarity": 0.8042553191489362,
+          "kind": "observed"
         },
         {
           "sourceIndex": 15,
           "sourceTime": 48.95,
           "sourceText": "你莞尔的笑",
-          "audioStart": 48.66652321630804,
-          "audioEnd": 48.71652321630804,
+          "audioStart": 48.52545454545455,
+          "audioEnd": 48.57545454545455,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -294,6 +339,15 @@
           "audioStart": 54.46,
           "audioEnd": 56.84,
           "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 57.24,
+          "sourceText": "仿若青柠的悠扬",
+          "audioStart": 56.84,
+          "audioEnd": 59.22,
+          "similarity": 0.765,
           "kind": "observed"
         },
         {
@@ -327,10 +381,10 @@
           "sourceIndex": 23,
           "sourceTime": 104.34,
           "sourceText": "有种诱惑起个名字叫菠萝",
-          "audioStart": 103.99433142857143,
-          "audioEnd": 104.04433142857143,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 103.68,
+          "audioEnd": 107.6,
+          "similarity": 0.6,
+          "kind": "observed"
         },
         {
           "sourceIndex": 24,
@@ -340,6 +394,33 @@
           "audioEnd": 111.94,
           "similarity": 0.8571428571428571,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 112.53,
+          "sourceText": "女：",
+          "audioStart": 111.98772727272727,
+          "audioEnd": 112.03772727272727,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 112.92,
+          "sourceText": "可嗅到仲夏柠叶香",
+          "audioStart": 112.36,
+          "audioEnd": 115.14,
+          "similarity": 0.7125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 115.49,
+          "sourceText": "你莞尔的笑",
+          "audioStart": 115.15399082568807,
+          "audioEnd": 115.20399082568807,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 28,
@@ -354,19 +435,19 @@
           "sourceIndex": 29,
           "sourceTime": 121.44,
           "sourceText": "我明了害羞地彷徨",
-          "audioStart": 121.21325842696629,
-          "audioEnd": 121.26325842696629,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 121.08,
+          "audioEnd": 123.68,
+          "similarity": 0.625,
+          "kind": "observed"
         },
         {
           "sourceIndex": 30,
           "sourceTime": 123.87,
           "sourceText": "仿若青柠的悠扬",
-          "audioStart": 123.61595505617977,
-          "audioEnd": 123.66595505617977,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 123.68,
+          "audioEnd": 125.9,
+          "similarity": 0.8099999999999999,
+          "kind": "observed"
         },
         {
           "sourceIndex": 31,
@@ -381,17 +462,17 @@
           "sourceIndex": 32,
           "sourceTime": 130.59,
           "sourceText": "可嗅到仲夏柠叶香",
-          "audioStart": 130.35464566929133,
-          "audioEnd": 130.40464566929134,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 129.96,
+          "audioEnd": 132.78,
+          "similarity": 0.8808510638297872,
+          "kind": "observed"
         },
         {
           "sourceIndex": 33,
           "sourceTime": 133.37,
           "sourceText": "你莞尔的笑",
-          "audioStart": 133.1627896512936,
-          "audioEnd": 133.2127896512936,
+          "audioStart": 133.01303571428573,
+          "audioEnd": 133.06303571428575,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -402,6 +483,105 @@
           "audioStart": 134.88,
           "audioEnd": 136.98,
           "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 139.39,
+          "sourceText": "我明了害羞地彷徨",
+          "audioStart": 138.9,
+          "audioEnd": 141.34,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 141.74,
+          "sourceText": "仿若青柠的悠扬",
+          "audioStart": 141.34,
+          "audioEnd": 143.66,
+          "similarity": 0.8099999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 144.08,
+          "sourceText": "到达直通你心门的方向",
+          "audioStart": 143.66,
+          "audioEnd": 148.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 149.48,
+          "sourceText": "夏天白昼",
+          "audioStart": 148.94,
+          "audioEnd": 153.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 153.92,
+          "sourceText": "有风经过",
+          "audioStart": 153.56,
+          "audioEnd": 156.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 158.42,
+          "sourceText": "我明了你害羞的彷徨",
+          "audioStart": 157.72,
+          "audioEnd": 161.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 166.18,
+          "sourceText": "可嗅到仲夏柠叶香",
+          "audioStart": 165.5,
+          "audioEnd": 168.56,
+          "similarity": 0.7434782608695653,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 170.7,
+          "sourceText": "身旁青色的柠檬微荡",
+          "audioStart": 170.36,
+          "audioEnd": 172.56,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 174.81,
+          "sourceText": "我明了害羞地彷徨",
+          "audioStart": 174.38,
+          "audioEnd": 175.92,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 177.27,
+          "sourceText": "仿若青柠的悠扬",
+          "audioStart": 176.96,
+          "audioEnd": 179.22,
+          "similarity": 0.7297297297297297,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 179.59,
+          "sourceText": "摘下星星戴上你的肩膀",
+          "audioStart": 179.22,
+          "audioEnd": 181.8,
+          "similarity": 0.7777777777777778,
           "kind": "observed"
         }
       ],

@@ -160,7 +160,7 @@
     "timedLineCount": 50
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-381-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -172,7 +172,7 @@
     "anchorCandidate": {
       "audioSeconds": 23.44,
       "endSeconds": 24.16,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "作",
       "meanProbability": 0.002,
       "tokenPrefixOnly": false
@@ -180,6 +180,450 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-381",
+      "rowKey": "好字唯之",
+      "audioSha256": "ba343034e39adab58ef2e0ecdb5bab04d5ccb13bc3ee6b2ab4fe6fc735929863",
+      "sourceId": 1455047532,
+      "sourceSha256": "fdf5a3b79ad7ca1671b61ad84752a8b285b012ee265a0b78be3277a672a49073",
+      "durationSeconds": 202.112333,
+      "humanVerified": false,
+      "evidenceSha256": "13663d7c115e06b15132a572a56654d474711c8b632d5f254fb0058c1551b6a7",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            24,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52,
+            53
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 14.967,
+          "sourceText": "春风度会稽 处处人间",
+          "audioStart": 9.88,
+          "audioEnd": 13.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 18.217,
+          "sourceText": "开一砚快雪 润蚕茧",
+          "audioStart": 13.48,
+          "audioEnd": 15.06,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 21.716,
+          "sourceText": "我字如我心 太缠绵",
+          "audioStart": 16.86,
+          "audioEnd": 19.68,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 24.467,
+          "sourceText": "或惊蛇 或游云 为谁羡",
+          "audioStart": 19.68,
+          "audioEnd": 23,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 28.718,
+          "sourceText": "俯仰在天地 情随事迁",
+          "audioStart": 24.54,
+          "audioEnd": 26.2,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 32.218,
+          "sourceText": "悲欢道寻常 俱不厌",
+          "audioStart": 27.54,
+          "audioEnd": 30.92,
+          "similarity": 0.7043478260869565,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 35.718,
+          "sourceText": "痴儿贪说梦 几成全",
+          "audioStart": 31.38,
+          "audioEnd": 33.26,
+          "similarity": 0.7578947368421053,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 38.468,
+          "sourceText": "花月下 旧堂前 也过眼",
+          "audioStart": 33.6,
+          "audioEnd": 37.04,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 41.969,
+          "sourceText": "横竖折撇 起起伏伏落哪碑 或哪帖",
+          "audioStart": 37.04,
+          "audioEnd": 41.46,
+          "similarity": 0.7791044776119403,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 46.216,
+          "sourceText": "讨什么齐赵韩燕",
+          "audioStart": 41.46,
+          "audioEnd": 43.94,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 48.967,
+          "sourceText": "我乘扁舟 一叶过青山几叠",
+          "audioStart": 43.94,
+          "audioEnd": 47.52,
+          "similarity": 0.8262295081967213,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 52.219,
+          "sourceText": "得天真自然 笔笔潦草也风流 谁能解",
+          "audioStart": 47.8,
+          "audioEnd": 53.52,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 58.467,
+          "sourceText": "你看那 宇宙飞快 你别他又拜",
+          "audioStart": 53.52,
+          "audioEnd": 57.68,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 62.467,
+          "sourceText": "浮沉又能有几岁感慨",
+          "audioStart": 57.92,
+          "audioEnd": 60.92,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 65.718,
+          "sourceText": "不过放浪形骸 余情却要澎湃",
+          "audioStart": 60.92,
+          "audioEnd": 64.48,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 72.468,
+          "sourceText": "我欲将 淡墨化开 书人世百态",
+          "audioStart": 67.56,
+          "audioEnd": 71.86,
+          "similarity": 0.8584615384615385,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 76.468,
+          "sourceText": "嘲是这乌纱曾错戴",
+          "audioStart": 71.86,
+          "audioEnd": 75.44,
+          "similarity": 0.7285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 80.217,
+          "sourceText": "幸而纸上春秋 留过几行隶楷",
+          "audioStart": 76.68,
+          "audioEnd": 78.92,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 101.718,
+          "sourceText": "此之非彼之 形法百变",
+          "audioStart": 97.02,
+          "audioEnd": 100.46,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 105.219,
+          "sourceText": "须毫虽千斤 似疾电",
+          "audioStart": 100.46,
+          "audioEnd": 103.84,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 108.719,
+          "sourceText": "我心在我字 不流连",
+          "audioStart": 103.84,
+          "audioEnd": 106.66,
+          "similarity": 0.765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 111.218,
+          "sourceText": "醒就醒 醉就醉 各成篇",
+          "audioStart": 106.94,
+          "audioEnd": 110.8,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 115.717,
+          "sourceText": "西客来东床 我自随便",
+          "audioStart": 111.6,
+          "audioEnd": 114.28,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 119.218,
+          "sourceText": "行世趁兴致 枉少年",
+          "audioStart": 114.28,
+          "audioEnd": 117.88,
+          "similarity": 0.8217391304347827,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 122.467,
+          "sourceText": "妙法在鹅身 怎窥见",
+          "audioStart": 117.88,
+          "audioEnd": 120.6,
+          "similarity": 0.8217391304347827,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 125.217,
+          "sourceText": "左昂首 右引颈 独我怜",
+          "audioStart": 120.6,
+          "audioEnd": 123.96,
+          "similarity": 0.8250000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 128.717,
+          "sourceText": "山河易裂 分分合合应谁验 传谁言",
+          "audioStart": 124.18,
+          "audioEnd": 128.42,
+          "similarity": 0.7342105263157895,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 133.216,
+          "sourceText": "再多陈迹都从前",
+          "audioStart": 128.42,
+          "audioEnd": 130.96,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 135.718,
+          "sourceText": "潭水愈练 我指下笔锋愈险",
+          "audioStart": 131.09333333333333,
+          "audioEnd": 134.5,
+          "similarity": 0.6300000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 139.218,
+          "sourceText": "观汉魏风度 恨不能摧贼破羌 还洛阙",
+          "audioStart": 134.5,
+          "audioEnd": 140.52,
+          "similarity": 0.7862068965517242,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 145.469,
+          "sourceText": "你看那 宇宙飞快 你别他又拜",
+          "audioStart": 140.52,
+          "audioEnd": 143.9,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 149.716,
+          "sourceText": "浮沉又能有几岁感慨",
+          "audioStart": 144.94,
+          "audioEnd": 147.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 152.966,
+          "sourceText": "不过放浪形骸 余情却要澎湃",
+          "audioStart": 147.94,
+          "audioEnd": 151.48,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 159.216,
+          "sourceText": "我欲将 淡墨化开 书人世百态",
+          "audioStart": 154.52,
+          "audioEnd": 157.78,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 163.468,
+          "sourceText": "嘲是这乌纱曾错戴",
+          "audioStart": 158.92,
+          "audioEnd": 162.46,
+          "similarity": 0.7846153846153846,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 167.219,
+          "sourceText": "幸而纸上春秋 留过几行隶楷",
+          "audioStart": 162.95499999999998,
+          "audioEnd": 168.56,
+          "similarity": 0.667741935483871,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 173.467,
+          "sourceText": "我知那 天涯路窄 方寸都为碍",
+          "audioStart": 168.56,
+          "audioEnd": 172.52,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 177.466,
+          "sourceText": "此处超脱方才得自在",
+          "audioStart": 172.8,
+          "audioEnd": 175.7,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 180.718,
+          "sourceText": "与其嗟叹兴衰 不如游目畅怀",
+          "audioStart": 175.7,
+          "audioEnd": 179.28,
+          "similarity": 0.7312500000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 187.217,
+          "sourceText": "我欲将 流年化开 书来时风采",
+          "audioStart": 182.38,
+          "audioEnd": 186.72,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 191.468,
+          "sourceText": "你我无非一粟沧海",
+          "audioStart": 186.72,
+          "audioEnd": 190.28,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 194.968,
+          "sourceText": "难免闲情雅事 能供后人详载",
+          "audioStart": 190.28,
+          "audioEnd": 193.66,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

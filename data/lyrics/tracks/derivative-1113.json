@@ -206,7 +206,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "derivative-1113",
       "rowKey": "小松绿-天狼星的心脏",
       "audioSha256": "b986e4c72837388150ad14a35e5e58ba3c58009c476e2ab4c879cafa6152f809",
@@ -214,7 +214,7 @@
       "sourceSha256": "2b23c029a8efe489254cbddb25f96424b384157b4aa1ac1478b6ac8779d5b9ba",
       "durationSeconds": 291.824762,
       "humanVerified": false,
-      "evidenceSha256": "dc00b215d33c616d66f61feaf285a38ea8e49e9be7f970e8338de8368f4d024c",
+      "evidenceSha256": "d5f503f44a6a1ede1a0a6441c06c0f8c0d0148086d18a75fc71269351074cfd7",
       "sections": [
         {
           "sourceIndices": [
@@ -223,6 +223,7 @@
             5,
             6,
             7,
+            8,
             9,
             10,
             11,
@@ -240,6 +241,14 @@
             23,
             24,
             25
+          ]
+        },
+        {
+          "sourceIndices": [
+            32,
+            33,
+            34,
+            35
           ]
         }
       ],
@@ -287,6 +296,15 @@
           "audioStart": 28,
           "audioEnd": 35.44,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 35.04,
+          "sourceText": "宇宙を飛べるまで待っていて",
+          "audioStart": 35.96,
+          "audioEnd": 41.84,
+          "similarity": 0.6086956521739131,
           "kind": "observed"
         },
         {
@@ -404,6 +422,42 @@
           "audioStart": 189.52,
           "audioEnd": 196.66,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 262.49,
+          "sourceText": "明かりになったあなたへ",
+          "audioStart": 262.94,
+          "audioEnd": 269.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 269.01,
+          "sourceText": "宇宙を飛べるまで待っていて",
+          "audioStart": 270,
+          "audioEnd": 276.06,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 275.6,
+          "sourceText": "明かりになったあなたの",
+          "audioStart": 276.06,
+          "audioEnd": 282.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 282.43,
+          "sourceText": "心臓は点滅するかしら",
+          "audioStart": 282.76,
+          "audioEnd": 289.72,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         }
       ],

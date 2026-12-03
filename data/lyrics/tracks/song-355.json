@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-355",
       "rowKey": "EMOTION",
       "audioSha256": "720e146a70c4fc2b26f7e45dda9ce874c15c5663b9cd707a81cf0de891383027",
@@ -197,7 +197,7 @@
       "sourceSha256": "bfbd7a2b416e8281cbdc2bebbd16753f0a67478e2883ff071acffac8dff37bc9",
       "durationSeconds": 237.674333,
       "humanVerified": false,
-      "evidenceSha256": "71745ae9eedf4f8552756b88fb3b315d617c07969835b0a98535a193abbb7d8f",
+      "evidenceSha256": "08245cac69dc1ab3c89fd9b3b362b37ae80f25fcdd713ddcea633f38772833d6",
       "sections": [
         {
           "sourceIndices": [
@@ -206,6 +206,8 @@
             6,
             7,
             8,
+            9,
+            10,
             11,
             12,
             13,
@@ -221,6 +223,9 @@
             23,
             24,
             25,
+            26,
+            27,
+            28,
             29,
             30,
             31
@@ -272,6 +277,24 @@
           "audioEnd": 59.91,
           "similarity": 0.9565217391304348,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 61.5,
+          "sourceText": "素直でもっといたい　心を隠したり",
+          "audioStart": 63.42,
+          "audioEnd": 67,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 67.12,
+          "sourceText": "あの日の私はまだ弱くて簡単に泣いたけど",
+          "audioStart": 68.09943380516236,
+          "audioEnd": 68.14943380516236,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 11,
@@ -409,6 +432,33 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 26,
+          "sourceTime": 166.15,
+          "sourceText": "もう抑えることはないよ信じる道を行こう",
+          "audioStart": 166.8,
+          "audioEnd": 174.78,
+          "similarity": 0.9142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 178.46,
+          "sourceText": "素直でもっといたい　心を隠したり",
+          "audioStart": 179.5,
+          "audioEnd": 183.5,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 183.64,
+          "sourceText": "あの日の私はまだ弱くて簡単に泣いたけど",
+          "audioStart": 184.06,
+          "audioEnd": 189.88,
+          "similarity": 0.8947368421052632,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 29,
           "sourceTime": 189.65,
           "sourceText": "ちょっと背伸びして臆病もバイバイする",
@@ -421,10 +471,10 @@
           "sourceIndex": 30,
           "sourceTime": 194.8,
           "sourceText": "解き放って　ここで",
-          "audioStart": 194.87580838323353,
-          "audioEnd": 194.92580838323354,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 194.94,
+          "audioEnd": 196.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 31,

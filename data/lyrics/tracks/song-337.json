@@ -176,7 +176,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-337",
       "rowKey": "入秋的第一场雨真让人矫情",
       "audioSha256": "3451ef1b073f078ae744dc6666349df8f57bd98b34a7d0108a608dda85885fd5",
@@ -184,7 +184,7 @@
       "sourceSha256": "c0d6a1726642e9cbc9061c5b7e52add962700283b87d8060981dc199a92d041f",
       "durationSeconds": 268.245333,
       "humanVerified": false,
-      "evidenceSha256": "2c7b36f0e4d23a5eb1668419b9c0a748271f004667476ab883aa2cd58424f939",
+      "evidenceSha256": "3b237eec622a175f1ac6cdb96eaa947125f7528c85a8e5cd127861e984d0428a",
       "sections": [
         {
           "sourceIndices": [
@@ -192,6 +192,7 @@
             11,
             12,
             13,
+            14,
             15,
             16,
             17,
@@ -201,6 +202,7 @@
             21,
             22,
             23,
+            24,
             25,
             26,
             27,
@@ -225,6 +227,7 @@
             46,
             47,
             48,
+            49,
             50,
             51,
             52,
@@ -269,6 +272,15 @@
           "audioStart": 60.96,
           "audioEnd": 63.52,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 57.646,
+          "sourceText": "啊 雨还要下多久呢",
+          "audioStart": 63.52,
+          "audioEnd": 67.56,
+          "similarity": 0.625,
           "kind": "observed"
         },
         {
@@ -339,8 +351,8 @@
           "sourceTime": 91.398,
           "sourceText": "写到眼睛都酸涩",
           "audioStart": 97.9,
-          "audioEnd": 99.9,
-          "similarity": 0.6666666666666666,
+          "audioEnd": 99.48,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -350,6 +362,15 @@
           "audioStart": 99.9,
           "audioEnd": 102.8,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 96.649,
+          "sourceText": "删了吧",
+          "audioStart": 102.8,
+          "audioEnd": 105.06,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -392,10 +413,10 @@
           "sourceIndex": 29,
           "sourceTime": 133.896,
           "sourceText": "是失眠大巴的乘客",
-          "audioStart": 139.71584767866455,
-          "audioEnd": 139.76584767866456,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 139.76,
+          "audioEnd": 142.40666666666667,
+          "similarity": 0.876923076923077,
+          "kind": "observed"
         },
         {
           "sourceIndex": 30,
@@ -554,10 +575,10 @@
           "sourceIndex": 47,
           "sourceTime": 205.608,
           "sourceText": "因为换季的冷风",
-          "audioStart": 211.65396377322983,
-          "audioEnd": 211.70396377322984,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 211.68,
+          "audioEnd": 214.36,
+          "similarity": 0.8052631578947369,
+          "kind": "observed"
         },
         {
           "sourceIndex": 48,
@@ -565,6 +586,15 @@
           "sourceText": "穿过毛衣的孔",
           "audioStart": 214.36,
           "audioEnd": 217.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 211.108,
+          "sourceText": "而难过",
+          "audioStart": 217.14,
+          "audioEnd": 219.96,
           "similarity": 1,
           "kind": "observed"
         },

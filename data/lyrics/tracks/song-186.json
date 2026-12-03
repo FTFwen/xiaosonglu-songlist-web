@@ -189,7 +189,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-186",
       "rowKey": "死別",
       "audioSha256": "a1796bbdcbb620f98741735eadbd6e7db36e367700538d062ce2fc89cf04ffba",
@@ -197,13 +197,17 @@
       "sourceSha256": "0c69c61658c4c0a7acad160b86f3cfee50272130a8e32f7a9083913176738a54",
       "durationSeconds": 213.995215,
       "humanVerified": false,
-      "evidenceSha256": "57ca1d9afacd4d2c81297105ab86db5963572ad2d662aa902bbe5c92aada9573",
+      "evidenceSha256": "34d9597fd338642e3fbc19fa8c20c0d9c4b378ff14812e7267319ce192993f1a",
       "sections": [
         {
           "sourceIndices": [
             3,
             4,
+            5,
             6,
+            7,
+            9,
+            10,
             11,
             12,
             13,
@@ -212,9 +216,14 @@
             16,
             17,
             18,
+            19,
             20,
             21,
             22,
+            23,
+            25,
+            26,
+            27,
             28,
             29,
             30,
@@ -243,12 +252,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 5,
+          "sourceTime": 16.21,
+          "sourceText": "他人事みたいね蝉は時雨",
+          "audioStart": 18.64,
+          "audioEnd": 22.66,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 6,
           "sourceTime": 22.91,
           "sourceText": "君が早く死んでよかったな",
           "audioStart": 25.12,
           "audioEnd": 29.42,
           "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.21,
+          "sourceText": "君が早く死んでよかったな",
+          "audioStart": 29.42,
+          "audioEnd": 35.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 38.39,
+          "sourceText": "君と過ごした夏が",
+          "audioStart": 40.44,
+          "audioEnd": 46.42,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 44.76,
+          "sourceText": "腐り落ちてしまう前にさ",
+          "audioStart": 47.2,
+          "audioEnd": 51.16,
+          "similarity": 0.8421052631578947,
           "kind": "observed"
         },
         {
@@ -283,8 +328,8 @@
           "sourceTime": 72.03,
           "sourceText": "どれほど終わりを待ち望もう",
           "audioStart": 74.7,
-          "audioEnd": 78.96,
-          "similarity": 0.6956521739130435,
+          "audioEnd": 77.76,
+          "similarity": 0.7,
           "kind": "observed"
         },
         {
@@ -324,6 +369,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 19,
+          "sourceTime": 100.01,
+          "sourceText": "君と見た蝉たちや",
+          "audioStart": 103.04,
+          "audioEnd": 107.32,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 20,
           "sourceTime": 104.72,
           "sourceText": "君と過ごした夏が",
@@ -348,6 +402,42 @@
           "audioStart": 119.06,
           "audioEnd": 124.36,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 129.8,
+          "sourceText": "君が早く死んでよかったな",
+          "audioStart": 131.96,
+          "audioEnd": 141.74,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 140.86,
+          "sourceText": "君と見た蝉たちや",
+          "audioStart": 143.34,
+          "audioEnd": 147.88,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 145.25,
+          "sourceText": "君と過ごした夏が",
+          "audioStart": 147.88,
+          "audioEnd": 153.36,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 151.85,
+          "sourceText": "腐り落ちてしまう前にさ",
+          "audioStart": 154.22,
+          "audioEnd": 158.22,
+          "similarity": 0.8421052631578947,
           "kind": "observed"
         },
         {

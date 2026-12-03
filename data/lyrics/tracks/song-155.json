@@ -187,7 +187,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-155",
       "rowKey": "兔子先生",
       "audioSha256": "898d7f62c90a196667e38157b0813e51d053d7ee451c612117e60d016fba73d1",
@@ -195,11 +195,19 @@
       "sourceSha256": "b5935a4a1b2f0bb38708a781b72e2024c9fb0f2042505b804609e9352c638b4d",
       "durationSeconds": 207.609229,
       "humanVerified": false,
-      "evidenceSha256": "354d49754375012390241e181ad87f8e9df4c6984c0f66003d272abd6d463423",
+      "evidenceSha256": "3589b8e8bfbb1effb30bc3197071c11e15b569832e25d80387bff68544629048",
       "sections": [
         {
           "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
             17,
+            18,
+            19,
             20,
             21,
             22,
@@ -225,11 +233,67 @@
             43,
             44,
             46,
-            47
+            47,
+            48,
+            49
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 11,
+          "sourceTime": 29.96,
+          "sourceText": "小孩子问妈妈",
+          "audioStart": 32.66,
+          "audioEnd": 35.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 33.39,
+          "sourceText": "兔子先生咋不回家",
+          "audioStart": 36.06,
+          "audioEnd": 40.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 37.87,
+          "sourceText": "妈妈笑着回答",
+          "audioStart": 40.48,
+          "audioEnd": 43.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 41.23,
+          "sourceText": "流浪是兔子先生的特长",
+          "audioStart": 43.78,
+          "audioEnd": 48.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 45.4,
+          "sourceText": "小孩子嘟着嘴",
+          "audioStart": 48.06,
+          "audioEnd": 51.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 48.97,
+          "sourceText": "说兔子先生怎么不听话",
+          "audioStart": 51.32,
+          "audioEnd": 55.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 17,
           "sourceTime": 52.83,
@@ -237,6 +301,24 @@
           "audioStart": 55.32,
           "audioEnd": 58.96,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 56.61,
+          "sourceText": "会想念它",
+          "audioStart": 58.96,
+          "audioEnd": 60.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 58.72,
+          "sourceText": "会担心它",
+          "audioStart": 61.16,
+          "audioEnd": 61.92,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         },
         {
@@ -470,6 +552,24 @@
           "sourceText": "啊小孩小孩请你快回家",
           "audioStart": 175.02,
           "audioEnd": 179.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 178.02,
+          "sourceText": "无论在屋外",
+          "audioStart": 179.24,
+          "audioEnd": 180.44,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 184.68,
+          "sourceText": "还是天涯",
+          "audioStart": 186.51999999999998,
+          "audioEnd": 189.88,
           "similarity": 1,
           "kind": "observed"
         }

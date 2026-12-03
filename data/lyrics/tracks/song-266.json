@@ -163,19 +163,19 @@
     "timedLineCount": 39
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-266-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 156.864,
+    "audioDurationSeconds": 156.863,
     "sourceFirstLine": {
       "t": 0,
       "text": "行将就木的人生"
     },
     "anchorCandidate": {
       "audioSeconds": 11.6,
-      "endSeconds": 12.0,
-      "similarity": 0.0,
+      "endSeconds": 12,
+      "similarity": 0,
       "recognizedText": "我",
       "meanProbability": 0.011,
       "tokenPrefixOnly": false
@@ -183,6 +183,104 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-266",
+      "rowKey": "春天没有落花。",
+      "audioSha256": "cbcc1ba270458fe2ab54d2680fcc92a51ffdf64e2e95ab837198a189a8ab53f2",
+      "sourceId": 2035797254,
+      "sourceSha256": "82f9998abdbef366083d36e614b28eafe34d84d1695d7c124dc85611096f1c90",
+      "durationSeconds": 156.863333,
+      "humanVerified": false,
+      "evidenceSha256": "01b155546d8526801e58043213d9b66e1d07d2e6d5e44166b35a25f8242195b0",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "sourceIndices": [
+            15,
+            17,
+            18
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 0,
+          "sourceText": "行将就木的人生",
+          "audioStart": 4.34,
+          "audioEnd": 7.22,
+          "similarity": 0.827027027027027,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 5.04,
+          "sourceText": "在春天吞下了刀片",
+          "audioStart": 8.34,
+          "audioEnd": 10.84,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 9.5,
+          "sourceText": "在真正的死去之前 我回望",
+          "audioStart": 13.02,
+          "audioEnd": 16.58,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 13.89,
+          "sourceText": "没用的我会想起你吧",
+          "audioStart": 17.38,
+          "audioEnd": 18.96,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 73.48,
+          "sourceText": "所以啊 如果你能说些什么啊",
+          "audioStart": 50.279999999999994,
+          "audioEnd": 53.76,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 83.16,
+          "sourceText": "如同那 春天不复盛开的落花",
+          "audioStart": 59.82,
+          "audioEnd": 62.74,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 87.88,
+          "sourceText": "就当你啊 早就明白吧",
+          "audioStart": 65.24,
+          "audioEnd": 70.16,
+          "similarity": 0.75,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -194,7 +194,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-94",
       "rowKey": "夏霞",
       "audioSha256": "fb7ac1dd68dc3a5b28a9cc42dbf47221ce9f6c0bf59b60c3bbdd406b282ed508",
@@ -202,7 +202,7 @@
       "sourceSha256": "96b6c698ca531478ed46b077072797ebe835cd14e8c7e59138a73dfbfbae64df",
       "durationSeconds": 226.371769,
       "humanVerified": false,
-      "evidenceSha256": "9628b82d41b2f6b1a4faac0afd0b0558a97ca1e295fa85f44f798e40596bed75",
+      "evidenceSha256": "0311cc75ecc710ac4e56249f3d4b0896a94b26fbe70c59142d278d28fb22edc4",
       "sections": [
         {
           "sourceIndices": [
@@ -229,6 +229,7 @@
             22,
             23,
             24,
+            25,
             26,
             27,
             29,
@@ -442,6 +443,15 @@
           "audioStart": 176.6,
           "audioEnd": 181.56,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 180.877,
+          "sourceText": "それでも僕らは",
+          "audioStart": 182.28,
+          "audioEnd": 185.76,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {

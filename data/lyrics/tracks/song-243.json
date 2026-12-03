@@ -188,7 +188,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-243",
       "rowKey": "红昭愿",
       "audioSha256": "d0f56297b3e75bbb9b308bb30778c900ed864ae7b8544127b314417c1ebd9174",
@@ -196,18 +196,184 @@
       "sourceSha256": "aa05ee7f1dd30f74ce1c304cf5d5e5e39662d363c30de555d7fdd3859758ebd6",
       "durationSeconds": 178.096213,
       "humanVerified": false,
-      "evidenceSha256": "d49d0597c3c36a8035d0bde85dfb7c5089523d594eae600cf0f4fe73e75b1035",
+      "evidenceSha256": "f10f5289223c248b5a9ad00a50f91af6b220de0234aa17876187187d7cfc06fb",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            19,
             20,
             21,
+            22,
+            23,
+            24,
+            25,
             26,
-            27
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 26.95,
+          "sourceText": "春风绕过发梢红纱",
+          "audioStart": 30.52,
+          "audioEnd": 32,
+          "similarity": 0.6324324324324325,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.98,
+          "sourceText": "刺绣赠他",
+          "audioStart": 32.16404938271605,
+          "audioEnd": 32.21404938271605,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 31,
+          "sourceText": "眉目刚烈拟作妆嫁",
+          "audioStart": 33.8,
+          "audioEnd": 34.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 35.04,
+          "sourceText": "轰烈流沙枕上白发",
+          "audioStart": 38.5,
+          "audioEnd": 40.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 37.03,
+          "sourceText": "杯中酒比划",
+          "audioStart": 40.2570243902439,
+          "audioEnd": 40.307024390243896,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 39.14,
+          "sourceText": "年少风雅鲜衣怒马",
+          "audioStart": 42.12,
+          "audioEnd": 44.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 41.08,
+          "sourceText": "也不过一刹那",
+          "audioStart": 44.36,
+          "audioEnd": 46.36,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 43.37,
+          "sourceText": "难免疏漏儿时檐下",
+          "audioStart": 46.36,
+          "audioEnd": 47.5,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 45.27,
+          "sourceText": "莫测变化",
+          "audioStart": 48.28807881773399,
+          "audioEnd": 48.33807881773399,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 47.43,
+          "sourceText": "隔却山海",
+          "audioStart": 50.48,
+          "audioEnd": 52.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 49.05,
+          "sourceText": "转身从容煎茶",
+          "audioStart": 52.36,
+          "audioEnd": 54.48,
+          "similarity": 0.9000000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 69.2,
+          "sourceText": "重寄一段过往",
+          "audioStart": 72.6,
+          "audioEnd": 73.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 70.79,
+          "sourceText": "将希冀都流放",
+          "audioStart": 73.98,
+          "audioEnd": 76.04,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 20,
           "sourceTime": 72.799,
@@ -227,6 +393,42 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 22,
+          "sourceTime": 76.638,
+          "sourceText": "一身霜",
+          "audioStart": 79.92604690831557,
+          "audioEnd": 79.97604690831557,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 77.409,
+          "sourceText": "谁提笔只两行",
+          "audioStart": 80.7841748400853,
+          "audioEnd": 80.8341748400853,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 79.31,
+          "sourceText": "换一隅你安康",
+          "audioStart": 82.9,
+          "audioEnd": 84.46,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 81.519,
+          "sourceText": "便销得这沧桑",
+          "audioStart": 84.78998910081745,
+          "audioEnd": 84.83998910081745,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 26,
           "sourceTime": 82.98,
           "sourceText": "你还在我的心上",
@@ -242,6 +444,294 @@
           "audioStart": 104.74000000000001,
           "audioEnd": 106.22,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 103.909,
+          "sourceText": "刀锋千转蜿蜒成画",
+          "audioStart": 108,
+          "audioEnd": 109.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 107.73,
+          "sourceText": "是桥畔某处人家",
+          "audioStart": 110.86,
+          "audioEnd": 113.44,
+          "similarity": 0.8307692307692307,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 110.34,
+          "sourceText": "春风绕过发梢红纱",
+          "audioStart": 114.06,
+          "audioEnd": 115.48,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 112.438,
+          "sourceText": "刺绣赠他",
+          "audioStart": 115.48,
+          "audioEnd": 116.46,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 114.42,
+          "sourceText": "眉目刚烈拟作妆嫁",
+          "audioStart": 117.28,
+          "audioEnd": 121.44,
+          "similarity": 0.8608695652173913,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 118.629,
+          "sourceText": "轰烈流沙枕上白发",
+          "audioStart": 121.44,
+          "audioEnd": 123.68,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 122.718,
+          "sourceText": "年少风雅鲜衣怒马",
+          "audioStart": 125.66,
+          "audioEnd": 127.84,
+          "similarity": 0.8372093023255814,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 124.659,
+          "sourceText": "也不过一刹那",
+          "audioStart": 127.84,
+          "audioEnd": 129.08,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 126.938,
+          "sourceText": "难免疏漏儿时檐下",
+          "audioStart": 129.76,
+          "audioEnd": 132.12,
+          "similarity": 0.7953488372093024,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 128.78,
+          "sourceText": "莫测变化",
+          "audioStart": 132.12,
+          "audioEnd": 134.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 130.989,
+          "sourceText": "隔却山海",
+          "audioStart": 134.04,
+          "audioEnd": 135.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 132.579,
+          "sourceText": "转身从容煎茶",
+          "audioStart": 135.66,
+          "audioEnd": 136.94,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 135.109,
+          "sourceText": "一生长",
+          "audioStart": 138.05862017804154,
+          "audioEnd": 138.10862017804155,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 135.949,
+          "sourceText": "重寄一段过往",
+          "audioStart": 138.855,
+          "audioEnd": 140.8,
+          "similarity": 0.6545454545454545,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 137.78,
+          "sourceText": "将希冀都流放",
+          "audioStart": 140.8,
+          "audioEnd": 142.88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 139.699,
+          "sourceText": "可曾添些荒唐",
+          "audioStart": 142.88,
+          "audioEnd": 144.46,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 141.389,
+          "sourceText": "才记得你的模样",
+          "audioStart": 144.46,
+          "audioEnd": 146.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 143.319,
+          "sourceText": "一身霜",
+          "audioStart": 146.36,
+          "audioEnd": 147.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 144.019,
+          "sourceText": "谁提笔只两行",
+          "audioStart": 147.16,
+          "audioEnd": 148.28,
+          "similarity": 0.7548387096774194,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 146.169,
+          "sourceText": "换一隅你安康",
+          "audioStart": 149.84,
+          "audioEnd": 151.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 148.119,
+          "sourceText": "便销得这沧桑",
+          "audioStart": 151.9,
+          "audioEnd": 152.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 149.699,
+          "sourceText": "你还在我的心上",
+          "audioStart": 152.78,
+          "audioEnd": 154.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 151.829,
+          "sourceText": "一生长",
+          "audioStart": 154.9451098901099,
+          "audioEnd": 154.99510989010992,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 152.429,
+          "sourceText": "重寄一段过往",
+          "audioStart": 155.555,
+          "audioEnd": 157.5,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 154.339,
+          "sourceText": "将希冀都流放",
+          "audioStart": 158.08,
+          "audioEnd": 159.54,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 156.44,
+          "sourceText": "可曾添些荒唐",
+          "audioStart": 159.54,
+          "audioEnd": 161.18,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 158.03,
+          "sourceText": "才记得你的模样",
+          "audioStart": 161.18,
+          "audioEnd": 163.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 160.069,
+          "sourceText": "一身霜",
+          "audioStart": 163.04,
+          "audioEnd": 163.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 160.81,
+          "sourceText": "谁提笔只两行",
+          "audioStart": 164.04,
+          "audioEnd": 164.9,
+          "similarity": 0.7548387096774194,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 162.78,
+          "sourceText": "换一隅你安康",
+          "audioStart": 166.52,
+          "audioEnd": 167.82,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 164.769,
+          "sourceText": "便销得这沧桑",
+          "audioStart": 168.6,
+          "audioEnd": 169.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 166.399,
+          "sourceText": "你还在我的心上",
+          "audioStart": 169.56,
+          "audioEnd": 172.12,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

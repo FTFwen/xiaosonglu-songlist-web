@@ -186,7 +186,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-260",
       "rowKey": "贝加尔湖畔",
       "audioSha256": "6dec1a7f759a7e911aaa3e1c16181d5a0394ae50e57da8bb2517b2319c9adcff",
@@ -194,7 +194,7 @@
       "sourceSha256": "be2f28a1f4e189c5a429e11270d9768f0608fafe2838c6202235075690a2aacd",
       "durationSeconds": 245.311333,
       "humanVerified": false,
-      "evidenceSha256": "45ee528873fb4f3282c50a12ea3cc2890a23bc93f9150434dc50c4f48d1490c9",
+      "evidenceSha256": "f7a0d56179fe018958444744c118a113e22b1128f7d2bad9d03a408b8ae50875",
       "sections": [
         {
           "sourceIndices": [
@@ -202,11 +202,19 @@
             5,
             6,
             7,
+            8,
             9,
             10,
             11,
             12,
-            13
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
           ]
         }
       ],
@@ -245,6 +253,15 @@
           "audioStart": 73.78,
           "audioEnd": 79.96,
           "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 78.7,
+          "sourceText": "多少年以后 如云般游走",
+          "audioStart": 79.96,
+          "audioEnd": 83.76,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -290,6 +307,69 @@
           "audioStart": 123.52,
           "audioEnd": 127.62,
           "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 161.65,
+          "sourceText": "多少年以后 往事随云走",
+          "audioStart": 163.8,
+          "audioEnd": 168.52,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 170.34,
+          "sourceText": "那纷飞的冰雪容不下那温柔",
+          "audioStart": 171.62,
+          "audioEnd": 179.14,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 178.08,
+          "sourceText": "这一生一世 这时间太少",
+          "audioStart": 179.14,
+          "audioEnd": 187.14,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 186.02,
+          "sourceText": "不够证明融化冰雪的深情",
+          "audioStart": 187.68,
+          "audioEnd": 193.18,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 197.83,
+          "sourceText": "就在某一天 你忽然出现",
+          "audioStart": 198.98000000000002,
+          "audioEnd": 207.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 206.15,
+          "sourceText": "你清澈又神秘 在贝加尔湖畔",
+          "audioStart": 209.62,
+          "audioEnd": 215.22,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 213.83,
+          "sourceText": "你清澈又神秘 像贝加尔湖畔",
+          "audioStart": 215.22,
+          "audioEnd": 225.5,
+          "similarity": 0.8059701492537313,
           "kind": "observed"
         }
       ],

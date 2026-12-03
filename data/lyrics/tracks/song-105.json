@@ -167,7 +167,7 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-105-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -179,7 +179,7 @@
     "anchorCandidate": {
       "audioSeconds": 6.22,
       "endSeconds": 7.62,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "不",
       "meanProbability": 0.033,
       "tokenPrefixOnly": false
@@ -187,6 +187,270 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-105",
+      "rowKey": "临川浮梦",
+      "audioSha256": "c1b6abdfba527d007669f071fb9cf7cf0a841fd4ad65704d8fd89c5c3a8e49ca",
+      "sourceId": 2019526861,
+      "sourceSha256": "6092a97fe790902a2b61290121a312ff8a8da7f0e3477eab6c1eb28fbbc8a785",
+      "durationSeconds": 238.028209,
+      "humanVerified": false,
+      "evidenceSha256": "f2e11d75963a577700350d3ab98a7ada49c4d72d50b7540ace66f574151b6903",
+      "sections": [
+        {
+          "sourceIndices": [
+            15,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 15,
+          "sourceTime": 7.353,
+          "sourceText": "不到园林，怎知春色如许",
+          "audioStart": 6.66,
+          "audioEnd": 19.1,
+          "similarity": 0.684,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 35,
+          "sourceText": "一滴梦沿着笔锋摔落",
+          "audioStart": 34.96,
+          "audioEnd": 41.5,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 41.209,
+          "sourceText": "洇开了满纸鲜活",
+          "audioStart": 42.4,
+          "audioEnd": 47.26,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 47.257,
+          "sourceText": "梅花岭畔月 留待多情者",
+          "audioStart": 47.26,
+          "audioEnd": 58.74,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 59.057,
+          "sourceText": "荒唐、荒乱、荒凉的哪种结局更配我",
+          "audioStart": 58.74,
+          "audioEnd": 65.14,
+          "similarity": 0.8386363636363636,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 64.84,
+          "sourceText": "人间、人生、人心何曾被现实放过",
+          "audioStart": 65.14,
+          "audioEnd": 70.8,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 70,
+          "sourceText": "我病着与生俱来的反骨",
+          "audioStart": 72.86,
+          "audioEnd": 76.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 76.314,
+          "sourceText": "戏中人各饮一杯哭",
+          "audioStart": 77.00999999999999,
+          "audioEnd": 82.34,
+          "similarity": 0.8780487804878049,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 82.095,
+          "sourceText": "梦过知音千樽酒 知交共白头 知苦与恨皆休",
+          "audioStart": 82.34,
+          "audioEnd": 87.6,
+          "similarity": 0.7485148514851486,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 87.622,
+          "sourceText": "一生快哉风里舟 最顽心不改少年游",
+          "audioStart": 88.24,
+          "audioEnd": 93.26,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 93.648,
+          "sourceText": "倏尔惊醒窗前霜雪凛夜 浊世淹过喉",
+          "audioStart": 94.52666666666667,
+          "audioEnd": 100.44,
+          "similarity": 0.7483146067415731,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 100.204,
+          "sourceText": "梦在心上心便温柔",
+          "audioStart": 100.44,
+          "audioEnd": 106.8,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 130.427,
+          "sourceText": "一笺未曾干枯的魂魄",
+          "audioStart": 130.24,
+          "audioEnd": 136.24,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 135.941,
+          "sourceText": "生动着悲欢离合",
+          "audioStart": 136.24,
+          "audioEnd": 142.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 141.986,
+          "sourceText": "鬓边紫玉钗 榻上槐安国",
+          "audioStart": 142.4466666666667,
+          "audioEnd": 153.86,
+          "similarity": 0.8836363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 153.793,
+          "sourceText": "凄惘、迷惘、怅惘的哪种困顿能困我",
+          "audioStart": 154.82,
+          "audioEnd": 160,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 159.564,
+          "sourceText": "灵气、浩气、锐气向世间扬手一泼",
+          "audioStart": 160,
+          "audioEnd": 165.02,
+          "similarity": 0.8347826086956522,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 165.357,
+          "sourceText": "且以这一字字碎玉词歌",
+          "audioStart": 165.6,
+          "audioEnd": 171.48,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 171.134,
+          "sourceText": "为苍生抔起一簇火",
+          "audioStart": 171.48,
+          "audioEnd": 174.86,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 176.894,
+          "sourceText": "梦过无际闲云岫 无拘春至秋 无愧逝水悠悠",
+          "audioStart": 177.04,
+          "audioEnd": 183.06,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 182.667,
+          "sourceText": "一生清白月如钩 最一往而深著风流",
+          "audioStart": 183.06,
+          "audioEnd": 188.88,
+          "similarity": 0.7999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 188.708,
+          "sourceText": "倏尔惊醒窗前霜雪凛夜 浊世淹过喉",
+          "audioStart": 188.88,
+          "audioEnd": 195.24,
+          "similarity": 0.8689655172413794,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 195.027,
+          "sourceText": "梦在心上心便温柔",
+          "audioStart": 195.24,
+          "audioEnd": 200.88,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 201.868,
+          "sourceText": "黄粱酒尚温，孰醒孰梦深。拂面是红尘，亦幻亦当真",
+          "audioStart": 201.275,
+          "audioEnd": 221.13,
+          "similarity": 0.7621621621621623,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -158,7 +158,7 @@
     "timedLineCount": 27
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-287-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -178,6 +178,70 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-287",
+      "rowKey": "萤萤微光",
+      "audioSha256": "54bcbc926fc31f16bc86c45f669304fb6e870fecdf77f69bd1a6c8773597d235",
+      "sourceId": 2601618915,
+      "sourceSha256": "fbe2397d152d5336c436c6246f8e6cbfa61e106472c4ede0a31a6a212ef2e319",
+      "durationSeconds": 233.941333,
+      "humanVerified": false,
+      "evidenceSha256": "190d97ca9bfb1ea2c1999bb63643871a68e8eec19951d95dc74083771ea0069d",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 16.17,
+          "sourceText": "并非所有的旅途 都有领悟",
+          "audioStart": 15.44,
+          "audioEnd": 20.34,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 21.75,
+          "sourceText": "我所剩 每分每秒 像破碎沙漏  慢慢随尘埃飘走",
+          "audioStart": 22.24,
+          "audioEnd": 28.92,
+          "similarity": 0.7428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.9,
+          "sourceText": "孤身在 遥远星球追寻答案",
+          "audioStart": 31.64,
+          "audioEnd": 35.5,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 37.42,
+          "sourceText": "璀璨银河点亮了希望的 那片海",
+          "audioStart": 36.82,
+          "audioEnd": 42.76,
+          "similarity": 0.6352941176470589,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -167,7 +167,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-127",
       "rowKey": "她追逐着月光的尽头",
       "audioSha256": "91d505caf3ef070f3bcc04ace61405a09bbc2a9cb1548816bb11bc349552d40c",
@@ -175,10 +175,15 @@
       "sourceSha256": "3fc41dd4297ca7c150a949417bbf0fe628635e7569834b7086100c3ee8b5705b",
       "durationSeconds": 224.106333,
       "humanVerified": false,
-      "evidenceSha256": "2ca22b335e605c55e3a7bbbe7826fadadb3ecc0c5730907622822c6d76608a0e",
+      "evidenceSha256": "f0f06d0876ad10c2c6e3ad2b4b0d5514e225573bc3d795273c4d42671a490f67",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
             11,
             12,
             13,
@@ -188,14 +193,71 @@
             17,
             18,
             19,
+            20,
             21,
             22,
             23,
-            24
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 1.103,
+          "sourceText": "十一点钟 皓月升空 夜色垂落",
+          "audioStart": 4.86,
+          "audioEnd": 9.44,
+          "similarity": 0.6086956521739131,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 6.239,
+          "sourceText": "此刻似乎也该 如同平常 要钻进被窝",
+          "audioStart": 9.44,
+          "audioEnd": 15,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 12.127,
+          "sourceText": "但是还有很多要做的事没能去做",
+          "audioStart": 15.86,
+          "audioEnd": 20.12,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 17.79,
+          "sourceText": "可是我也没办法 闭上了双眼",
+          "audioStart": 21,
+          "audioEnd": 24.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 20.951999999999998,
+          "sourceText": "逃避这无趣的生活吧",
+          "audioStart": 24.22,
+          "audioEnd": 27.82,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 11,
           "sourceTime": 54.86,
@@ -264,8 +326,8 @@
           "sourceTime": 108.142,
           "sourceText": "昨晚没有睡好 两眼惺忪 看闹钟没响",
           "audioStart": 111.44,
-          "audioEnd": 115.42,
-          "similarity": 0.6896551724137931,
+          "audioEnd": 113.66,
+          "similarity": 0.6956521739130435,
           "kind": "observed"
         },
         {
@@ -275,6 +337,15 @@
           "audioStart": 117.63,
           "audioEnd": 122.72,
           "similarity": 0.967741935483871,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 119.427,
+          "sourceText": "昨日的重担又要 压在今日上",
+          "audioStart": 123.1,
+          "audioEnd": 125.94,
+          "similarity": 0.6086956521739131,
           "kind": "observed"
         },
         {
@@ -309,8 +380,107 @@
           "sourceTime": 136.317,
           "sourceText": "最可怕的不是 随着大潮一起",
           "audioStart": 139.46,
-          "audioEnd": 142.16,
-          "similarity": 0.8571428571428571,
+          "audioEnd": 142.78,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 139.357,
+          "sourceText": "会逐渐迷失方向",
+          "audioStart": 142.78,
+          "audioEnd": 145.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 142.043,
+          "sourceText": "而是清醒地看到了自己 无动于衷吧",
+          "audioStart": 145.53,
+          "audioEnd": 148.54,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 147.699,
+          "sourceText": "这样的我终究 会到达怎样的对岸 又会停滞吗",
+          "audioStart": 150.94,
+          "audioEnd": 156.66,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 153.405,
+          "sourceText": "只是想要得到更多的爱 追随着月光",
+          "audioStart": 156.66,
+          "audioEnd": 162.32,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 170.318,
+          "sourceText": "想要知道 世界的回答 关于生存的方法",
+          "audioStart": 173.24,
+          "audioEnd": 178.60000000000002,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 175.946,
+          "sourceText": "是成为大人模样 还是拥抱着微光",
+          "audioStart": 179.2,
+          "audioEnd": 186.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 184.287,
+          "sourceText": "温暖阳光在此刻照到我的空白心脏",
+          "audioStart": 187.68,
+          "audioEnd": 192.68,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 190.053,
+          "sourceText": "我最后还是知道了方法 继续面对吧",
+          "audioStart": 193.24,
+          "audioEnd": 198.4,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 195.651,
+          "sourceText": "如此匆忙地度过 这段时间",
+          "audioStart": 199.04,
+          "audioEnd": 201.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 198.306,
+          "sourceText": "然后去描绘生命吧",
+          "audioStart": 201.66,
+          "audioEnd": 204.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 201.371,
+          "sourceText": "不停地追逐着温柔月光 奔跑下去吧",
+          "audioStart": 204.76,
+          "audioEnd": 210.92,
+          "similarity": 0.8666666666666667,
           "kind": "observed"
         }
       ],

@@ -192,7 +192,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-257",
       "rowKey": "交织together",
       "audioSha256": "05297c2e81aa184af3fa6999c3814c04d3c15d6614f4d26c1241ce134b819b78",
@@ -200,10 +200,16 @@
       "sourceSha256": "3f2d42deb7720133ca822ceaada0538fb8536da7c71a5ff0a1d8912b19dc8a4b",
       "durationSeconds": 261.163333,
       "humanVerified": false,
-      "evidenceSha256": "560e91c699ecea1ab9b5cc745d770cdaf415ac626c0c6ff6d5236dedf89e8347",
+      "evidenceSha256": "f12d08b9cab8f27c74695809083a6343e8228a556e9398e8a1a151fc265692d4",
       "sections": [
         {
           "sourceIndices": [
+            12,
+            13,
+            14,
+            16,
+            17,
+            19,
             20,
             24,
             26,
@@ -213,31 +219,95 @@
             32,
             35,
             36,
+            37,
+            38,
             40,
             41,
             42,
             43,
+            44,
             46,
             47,
             48,
             49,
             50,
+            51,
+            52,
             53,
+            54,
+            55,
             56,
             61,
+            62,
             65,
             67,
+            68,
             71,
             74,
             77,
             78,
             79,
             80,
-            81
+            81,
+            82
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 7.382,
+          "sourceText": "在无人的空房间和灯影作伴",
+          "audioStart": 6.78,
+          "audioEnd": 10.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 9.635,
+          "sourceText": "【舞雪】手臂张开伸展 定格完美画面",
+          "audioStart": 10.48,
+          "audioEnd": 13.98,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 13.628,
+          "sourceText": "用笑脸去渲染",
+          "audioStart": 13.98,
+          "audioEnd": 17.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 18.878,
+          "sourceText": "满天交错光线撞击地面",
+          "audioStart": 18.36,
+          "audioEnd": 21.38,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 22.14,
+          "sourceText": "每一道都碎成音符飞溅",
+          "audioStart": 21.38,
+          "audioEnd": 25.04,
+          "similarity": 0.8526315789473684,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 25.137,
+          "sourceText": "踩踏上重拍在弱拍跳跃",
+          "audioStart": 26.78,
+          "audioEnd": 28.5,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 20,
           "sourceTime": 27.635,
@@ -314,9 +384,27 @@
           "sourceIndex": 36,
           "sourceTime": 80.953,
           "sourceText": "每一次跳跃都闪烁变幻",
-          "audioStart": 79.64,
-          "audioEnd": 82.74,
-          "similarity": 0.8421052631578947,
+          "audioStart": 81.7108587966079,
+          "audioEnd": 81.76085879660789,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 82.709,
+          "sourceText": "绚烂的应援荧光棒链接",
+          "audioStart": 83.33,
+          "audioEnd": 86.64,
+          "similarity": 0.8129032258064516,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 86.713,
+          "sourceText": "交织我们的经纬线",
+          "audioStart": 86.64,
+          "audioEnd": 88.44,
+          "similarity": 0.6153846153846154,
           "kind": "observed"
         },
         {
@@ -353,6 +441,15 @@
           "audioStart": 101.18,
           "audioEnd": 103.32,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 102.709,
+          "sourceText": "都看见",
+          "audioStart": 104.66,
+          "audioEnd": 107.12,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -401,12 +498,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 51,
+          "sourceTime": 138.607,
+          "sourceText": "【迟色】",
+          "audioStart": 137.49764124145184,
+          "audioEnd": 137.54764124145186,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 139.592,
+          "sourceText": "我们各自奔跑 我们各自摔跤",
+          "audioStart": 138.3494771173067,
+          "audioEnd": 138.3994771173067,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 53,
           "sourceTime": 140.853,
           "sourceText": "在拍落了尘土后对各自微笑",
           "audioStart": 139.44,
           "audioEnd": 141.32,
           "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 143.598,
+          "sourceText": "【饼饼Causa】每一次的骄傲 每一次超越",
+          "audioStart": 141.32,
+          "audioEnd": 143.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 145.345,
+          "sourceText": "我都想要",
+          "audioStart": 144.58,
+          "audioEnd": 146.56,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -428,6 +561,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 62,
+          "sourceTime": 184.955,
+          "sourceText": "数下第一百零一次循环",
+          "audioStart": 185.58,
+          "audioEnd": 188.6,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 65,
           "sourceTime": 192.207,
           "sourceText": "抓拍最灿烂的笑脸",
@@ -443,6 +585,15 @@
           "audioStart": 196.6,
           "audioEnd": 199.48,
           "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 68,
+          "sourceTime": 199.713,
+          "sourceText": "每一道都碎成音符飞溅",
+          "audioStart": 199.48,
+          "audioEnd": 203.24,
+          "similarity": 0.7714285714285715,
           "kind": "observed"
         },
         {
@@ -506,6 +657,15 @@
           "audioStart": 235.68,
           "audioEnd": 237.84,
           "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 82,
+          "sourceTime": 241.213,
+          "sourceText": "都看见",
+          "audioStart": 239.24,
+          "audioEnd": 242.36,
+          "similarity": 1,
           "kind": "observed"
         }
       ],

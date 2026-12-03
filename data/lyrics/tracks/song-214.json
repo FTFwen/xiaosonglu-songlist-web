@@ -215,7 +215,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-214",
       "rowKey": "打上花火",
       "audioSha256": "ab45bf06f9b89d419305fdec06842518afbf16f10117af9c6e717e60691072bd",
@@ -223,22 +223,31 @@
       "sourceSha256": "fe88f176fe972792db8bd8fe220f67909768a142343e00aa6e2734bb94c328e5",
       "durationSeconds": 273.717211,
       "humanVerified": false,
-      "evidenceSha256": "cd93fbe3c4e12959090668b3e9fe1644d684768ddd19c94b93f250f0a283b8b7",
+      "evidenceSha256": "07f3e5bdb3fb6e1cbc73f0259c43935531514fdc9760e8a6df147c014d2d0a06",
       "sections": [
         {
           "sourceIndices": [
             4,
             5,
+            6,
+            7,
+            8,
             9,
+            10,
             11,
             12,
             13,
-            16
-          ]
-        },
-        {
-          "sourceIndices": [
-            38,
+            14,
+            15,
+            16,
+            25,
+            27,
+            28,
+            29,
+            33,
+            35,
+            36,
+            37,
             39,
             40,
             41,
@@ -271,12 +280,48 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 6,
+          "sourceTime": 29.5,
+          "sourceText": "砂の上に刻んだ言葉",
+          "audioStart": 29.5,
+          "audioEnd": 34.48,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 34.6,
+          "sourceText": "君の後ろ姿",
+          "audioStart": 34.813772455089826,
+          "audioEnd": 34.86377245508982,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 39.64,
+          "sourceText": "寄り返す波が",
+          "audioStart": 40.065029940119764,
+          "audioEnd": 40.11502994011976,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
           "sourceIndex": 9,
           "sourceTime": 42.86,
           "sourceText": "足元をよぎり何かを攫う",
           "audioStart": 43.42,
           "audioEnd": 47,
           "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 49.58,
+          "sourceText": "夕凪の中",
+          "audioStart": 49.84,
+          "audioEnd": 52.78,
+          "similarity": 1,
           "kind": "observed"
         },
         {
@@ -307,6 +352,24 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 14,
+          "sourceTime": 64.54,
+          "sourceText": "きっとまだ 終わらない夏が",
+          "audioStart": 64.61322314049588,
+          "audioEnd": 64.66322314049587,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 69.56,
+          "sourceText": "曖昧な心を 解かして繋いだ",
+          "audioStart": 70.38,
+          "audioEnd": 73.08,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 16,
           "sourceTime": 74.5,
           "sourceText": "この夜が 続いて欲しかった",
@@ -316,10 +379,73 @@
           "kind": "observed"
         },
         {
-          "sourceIndex": 38,
-          "sourceTime": 173.18,
-          "sourceText": "もう少しだけ",
-          "audioStart": 172.82,
+          "sourceIndex": 25,
+          "sourceTime": 120.26,
+          "sourceText": "もう二度と悲しまずに済むように",
+          "audioStart": 120.19999999999999,
+          "audioEnd": 129.14,
+          "similarity": 0.8666666666666667,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 139.43,
+          "sourceText": "消えちゃいそうな光が",
+          "audioStart": 138.64,
+          "audioEnd": 140.88,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 142.1,
+          "sourceText": "きっとまだ 胸に住んでいた",
+          "audioStart": 142,
+          "audioEnd": 145.92,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 147.3,
+          "sourceText": "手を伸ばせば触れた",
+          "audioStart": 146.86,
+          "audioEnd": 148.46,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 160.56,
+          "sourceText": "夜に咲いた（夜に咲いた）",
+          "audioStart": 160.86,
+          "audioEnd": 164.62,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 165.62,
+          "sourceText": "静かに消えた（静かに消えた）",
+          "audioStart": 165.76,
+          "audioEnd": 167.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 168.15,
+          "sourceText": "離さないで（離れないで）",
+          "audioStart": 167.92,
+          "audioEnd": 170.4,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 170.7,
+          "sourceText": "もう少しだけ（もう少しだけ）",
+          "audioStart": 170.8,
           "audioEnd": 174.36,
           "similarity": 1,
           "kind": "observed"

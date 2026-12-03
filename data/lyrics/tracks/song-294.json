@@ -185,7 +185,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-294",
       "rowKey": "易燃易爆炸",
       "audioSha256": "a5eb2c3eaf6d181ab88ab869fb9266eb4023d9dc18becb99e54ab8f4b2b5b030",
@@ -193,14 +193,19 @@
       "sourceSha256": "e81518a6533f80f4506a68fc6fa8d11246b69f7cd41e754328809203a808585d",
       "durationSeconds": 189.930333,
       "humanVerified": false,
-      "evidenceSha256": "4c6852fb636374a5d86ccb82d86cb99f79e369caa106e1fb7e39a04973c3905e",
+      "evidenceSha256": "0818a0e1c702a25d233463641efed6af6a3547dd479a94892a20d1e76c915722",
       "sections": [
         {
           "sourceIndices": [
+            2,
+            3,
+            4,
             5,
             6,
+            7,
             8,
             9,
+            10,
             11,
             12,
             13,
@@ -215,11 +220,42 @@
             22,
             23,
             24,
-            25
+            25,
+            26,
+            27,
+            28,
+            29
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 15.82,
+          "sourceText": "盼我疯魔还盼我孑孓不独活",
+          "audioStart": 19.04,
+          "audioEnd": 22.26,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.16,
+          "sourceText": "想我冷艳还想我轻佻又下贱",
+          "audioStart": 22.8,
+          "audioEnd": 25.84,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 24.23,
+          "sourceText": "要我阳光还要我风情不摇晃",
+          "audioStart": 27.26,
+          "audioEnd": 30.43,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 5,
           "sourceTime": 28.45,
@@ -239,6 +275,15 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 7,
+          "sourceTime": 36.7,
+          "sourceText": "与我沉睡还与我蹉跎无慈悲",
+          "audioStart": 39.4,
+          "audioEnd": 43.12,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 8,
           "sourceTime": 40.83,
           "sourceText": "爱我纯粹还爱我赤裸不靡颓",
@@ -254,6 +299,15 @@
           "audioStart": 47.72,
           "audioEnd": 52.1,
           "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 49.6,
+          "sourceText": "愿我如烟还愿我曼丽又懒倦",
+          "audioStart": 52.4,
+          "audioEnd": 54.86,
+          "similarity": 0.5555555555555556,
           "kind": "observed"
         },
         {
@@ -296,10 +350,10 @@
           "sourceIndex": 15,
           "sourceTime": 69.88,
           "sourceText": "图我情真还图我眼波销魂",
-          "audioStart": 72.77142162818954,
-          "audioEnd": 72.82142162818954,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 73.2,
+          "audioEnd": 75.68,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
         },
         {
           "sourceIndex": 16,
@@ -389,6 +443,42 @@
           "audioStart": 131.52,
           "audioEnd": 135.94,
           "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 149.21,
+          "sourceText": "请我迷人还请我艳情透渗",
+          "audioStart": 152.04,
+          "audioEnd": 155.08,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 153.52,
+          "sourceText": "似我盛放还似我缺氧乖张",
+          "audioStart": 156.8,
+          "audioEnd": 160.26,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 157.77,
+          "sourceText": "由我美丽还由我贪恋着迷",
+          "audioStart": 160.98,
+          "audioEnd": 164.02,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 161.8,
+          "sourceText": "怨我百岁无忧还怨我徒有泪流",
+          "audioStart": 166.16,
+          "audioEnd": 169.92,
+          "similarity": 0.8181818181818182,
           "kind": "observed"
         }
       ],

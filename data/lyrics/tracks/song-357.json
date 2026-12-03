@@ -169,11 +169,11 @@
     }
   },
   "alignment": {
-    "status": "spotcheck_review_required",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-357-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
-    "audioDurationSeconds": 160.107,
+    "audioDurationSeconds": 160.106,
     "sourceFirstLine": {
       "t": 3.22,
       "text": "何か忘れている気がしたんだ"
@@ -222,6 +222,70 @@
       }
     ],
     "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-357",
+      "rowKey": "追憶",
+      "audioSha256": "c0c89cda5bb5ea51f0ea3b46a81403ee08f4a6c3f0414e2d4f46720d86bb73d7",
+      "sourceId": 1869161372,
+      "sourceSha256": "b17402aac25dbe263a0b4933551f3edbd6eaf9f4685077b633c17e8556c03e9d",
+      "durationSeconds": 160.106333,
+      "humanVerified": false,
+      "evidenceSha256": "ac45e530da7a2f7c680bf26bcf49a51f94d41abdf36af7f367f5f807130a4c37",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 46.09,
+          "sourceText": "いつもいつも",
+          "audioStart": 47.84,
+          "audioEnd": 50.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 48.95,
+          "sourceText": "君の背中を",
+          "audioStart": 50.16,
+          "audioEnd": 52.24,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 51.22,
+          "sourceText": "見て追いかけては",
+          "audioStart": 52.24,
+          "audioEnd": 55.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 54.01,
+          "sourceText": "彷徨いを繰り返して",
+          "audioStart": 55.26,
+          "audioEnd": 58,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

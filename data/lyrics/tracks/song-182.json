@@ -159,7 +159,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-182",
       "rowKey": "老人と海",
       "audioSha256": "2184a412bca0d69114adf2f68a89ca1ceabf1ac8c00cf2a2d1736e8670e11116",
@@ -167,18 +167,39 @@
       "sourceSha256": "f5e4027b52cc01a86828aa8c9eb22efb8bb9bfe11854932a4d90a9571c09d89b",
       "durationSeconds": 155.157333,
       "humanVerified": false,
-      "evidenceSha256": "59b868fea28e5dd316c033f9db67dae76343b73b0d13127dc6bf2387c5710889",
+      "evidenceSha256": "f1bae36d197d09f0ecb31edba6d1091035851e8caedfa73b43aca6dc7c95a3a3",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
             9,
             10,
             11,
-            12
+            12,
+            13
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 36.761,
+          "sourceText": "柔らかい麻の匂いがする",
+          "audioStart": 107.71000000000001,
+          "audioEnd": 110.80000000000001,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 42.047,
+          "sourceText": "遥か遠くへ まだ遠くへ",
+          "audioStart": 113.96,
+          "audioEnd": 117.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 9,
           "sourceTime": 50.608,
@@ -212,6 +233,15 @@
           "sourceText": "まだ遠くへ まだ遠くへ",
           "audioStart": 135.6,
           "audioEnd": 139.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 69.4,
+          "sourceText": "海の方へ",
+          "audioStart": 139.56,
+          "audioEnd": 141.04,
           "similarity": 1,
           "kind": "observed"
         }

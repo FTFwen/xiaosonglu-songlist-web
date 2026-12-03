@@ -180,7 +180,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-409",
       "rowKey": "还是你的笑容最可爱",
       "audioSha256": "012fb366ef0c909aabf2da1415b8fe0fed8b9dd380c23bc9374d8e255968f43f",
@@ -188,11 +188,19 @@
       "sourceSha256": "25ed7db5800f954de59552712ab69ff99d3f787179ea26bb2e208994b9ea9fc9",
       "durationSeconds": 166.037333,
       "humanVerified": false,
-      "evidenceSha256": "9d00d20a8c0bd0d10876d65cad46dd42b40cc3df79f72c2498a1576e3563477a",
+      "evidenceSha256": "1a037342df1d6b44437e3ed69f3c5563fd11273739332c48783cfeaae51699c2",
       "sections": [
         {
           "sourceIndices": [
+            5,
+            6,
+            7,
+            9,
             10,
+            11,
+            12,
+            13,
+            14,
             15,
             16,
             17,
@@ -201,13 +209,19 @@
             21,
             22,
             23,
+            24,
+            26,
+            27,
+            29,
             30,
+            31,
+            32,
+            33,
             34,
             35,
             37,
             38,
             39,
-            40,
             41,
             42,
             43,
@@ -221,12 +235,84 @@
       ],
       "lines": [
         {
+          "sourceIndex": 5,
+          "sourceTime": 20.21,
+          "sourceText": "想被理睬",
+          "audioStart": 22.26,
+          "audioEnd": 23.68,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 22.1,
+          "sourceText": "偷偷地张望开眉黛",
+          "audioStart": 23.68,
+          "audioEnd": 25.58,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 26.25,
+          "sourceText": "我望章台在外",
+          "audioStart": 27.1,
+          "audioEnd": 29.893333333333334,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 30.35,
+          "sourceText": "忐忑着地等待你来",
+          "audioStart": 33.12,
+          "audioEnd": 34.8,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 10,
           "sourceTime": 33.52,
           "sourceText": "流光把人抛",
           "audioStart": 34.8,
           "audioEnd": 35.86,
           "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 35.07,
+          "sourceText": "一壶茶醉倒",
+          "audioStart": 36.63980169971671,
+          "audioEnd": 36.68980169971671,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 37.05,
+          "sourceText": "寄信件的人误了船票",
+          "audioStart": 38.989999999999995,
+          "audioEnd": 41.3,
+          "similarity": 0.7961538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 39.52,
+          "sourceText": "正懊恼",
+          "audioStart": 41.59826972010178,
+          "audioEnd": 41.64826972010178,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 40.98,
+          "sourceText": "赏风月太早",
+          "audioStart": 43.14,
+          "audioEnd": 44.8,
+          "similarity": 0.6666666666666666,
           "kind": "observed"
         },
         {
@@ -269,8 +355,8 @@
           "sourceIndex": 20,
           "sourceTime": 53.05,
           "sourceText": "托着腮",
-          "audioStart": 54.96871287128713,
-          "audioEnd": 55.01871287128713,
+          "audioStart": 55.00178571428571,
+          "audioEnd": 55.05178571428571,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -278,10 +364,10 @@
           "sourceIndex": 21,
           "sourceTime": 54.11,
           "sourceText": "发梢别一支钗",
-          "audioStart": 56.22811881188119,
-          "audioEnd": 56.278118811881185,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 56.269999999999996,
+          "audioEnd": 58.96,
+          "similarity": 0.8,
+          "kind": "observed"
         },
         {
           "sourceIndex": 22,
@@ -302,6 +388,42 @@
           "kind": "observed"
         },
         {
+          "sourceIndex": 24,
+          "sourceTime": 82.47,
+          "sourceText": "抓一把云彩",
+          "audioStart": 84.34,
+          "audioEnd": 86.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 86.65,
+          "sourceText": "赧赧地蔓延在眉黛",
+          "audioStart": 89.64,
+          "audioEnd": 90.92,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 90.5,
+          "sourceText": "我把思念戴在",
+          "audioStart": 92.16,
+          "audioEnd": 94.5,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 94.81,
+          "sourceText": "条条的明示着可爱",
+          "audioStart": 97.06,
+          "audioEnd": 99.36,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
           "sourceIndex": 30,
           "sourceTime": 97.66,
           "sourceText": "流光把人抛",
@@ -309,6 +431,33 @@
           "audioEnd": 101.3,
           "similarity": 0.8888888888888888,
           "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 99.45,
+          "sourceText": "一壶茶醉倒",
+          "audioStart": 101.42086734693878,
+          "audioEnd": 101.47086734693877,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 101.58,
+          "sourceText": "寄信件的人误了船票",
+          "audioStart": 103.53999999999999,
+          "audioEnd": 105.88,
+          "similarity": 0.8150943396226416,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 104.1,
+          "sourceText": "正懊恼",
+          "audioStart": 106.22886597938144,
+          "audioEnd": 106.27886597938144,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 34,
@@ -356,22 +505,13 @@
           "kind": "observed"
         },
         {
-          "sourceIndex": 40,
-          "sourceTime": 117.48,
-          "sourceText": "托着腮",
-          "audioStart": 119.77349693251533,
-          "audioEnd": 119.82349693251533,
-          "similarity": null,
-          "kind": "interpolated"
-        },
-        {
           "sourceIndex": 41,
           "sourceTime": 118.67,
           "sourceText": "发梢别一支钗",
-          "audioStart": 121.07300613496932,
-          "audioEnd": 121.12300613496932,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 120.36,
+          "audioEnd": 123.46,
+          "similarity": 0.8129032258064516,
+          "kind": "observed"
         },
         {
           "sourceIndex": 42,
@@ -404,8 +544,8 @@
           "sourceIndex": 45,
           "sourceTime": 134.09,
           "sourceText": "托着腮",
-          "audioStart": 136.14522407170293,
-          "audioEnd": 136.19522407170294,
+          "audioStart": 135.70974789915968,
+          "audioEnd": 135.7597478991597,
           "similarity": null,
           "kind": "interpolated"
         },
@@ -413,10 +553,10 @@
           "sourceIndex": 46,
           "sourceTime": 134.81,
           "sourceText": "发梢别一支钗",
-          "audioStart": 136.97308578745196,
-          "audioEnd": 137.02308578745198,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 136.46,
+          "audioEnd": 139.44,
+          "similarity": 0.6685714285714286,
+          "kind": "observed"
         },
         {
           "sourceIndex": 47,

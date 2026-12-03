@@ -139,7 +139,7 @@
     "timedLineCount": 68
   },
   "alignment": {
-    "status": "anchor_not_found",
+    "status": "asr_local_section_candidate",
     "evidencePath": "evidence/song-201-first.json",
     "method": "whisper-base-first-line-rigid-shift",
     "humanVerified": false,
@@ -149,9 +149,9 @@
       "text": "喜鹊叫闹"
     },
     "anchorCandidate": {
-      "audioSeconds": 30.0,
+      "audioSeconds": 30,
       "endSeconds": 30.56,
-      "similarity": 0.0,
+      "similarity": 0,
       "recognizedText": "也",
       "meanProbability": 0.103,
       "tokenPrefixOnly": false
@@ -159,7 +159,191 @@
     "offsetSeconds": null,
     "checks": [],
     "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-201",
+      "rowKey": "大喜",
+      "audioSha256": "123d563d479228de220109001d286c15b286578d8e94b116032c1a2476cfe112",
+      "sourceId": 1824222230,
+      "sourceSha256": "6061c435ba14e8e2d1961cb048c5b2ef514d625de67d3a80d9e654c9aaeb7485",
+      "durationSeconds": 181.719206,
+      "humanVerified": false,
+      "evidenceSha256": "a222d3e6c960cb93abaea2f257bf9861cbdfc88c728ab86b64ce22187f634ee0",
+      "sections": [
+        {
+          "sourceIndices": [
+            12,
+            13,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            34,
+            38,
+            39,
+            40,
+            42,
+            43
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 12,
+          "sourceTime": 30.937,
+          "sourceText": "我才攥住一颗喜糖",
+          "audioStart": 32.18,
+          "audioEnd": 36.74,
+          "similarity": 0.7846153846153846,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 35.552,
+          "sourceText": "分些喜气给红娘",
+          "audioStart": 36.74,
+          "audioEnd": 39.3,
+          "similarity": 0.702439024390244,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 54.197,
+          "sourceText": "一拜同心邀 山水迢迢",
+          "audioStart": 54.56,
+          "audioEnd": 57.24,
+          "similarity": 0.6631578947368422,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 55.923,
+          "sourceText": "二拜永结好 欢欢笑笑",
+          "audioStart": 57.24,
+          "audioEnd": 59.08,
+          "similarity": 0.7392857142857142,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 57.441,
+          "sourceText": "三拜共垂老 暮暮朝朝",
+          "audioStart": 59.08,
+          "audioEnd": 61.18,
+          "similarity": 0.7276595744680852,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 59.353,
+          "sourceText": "南来飞燕终归巢",
+          "audioStart": 61.18,
+          "audioEnd": 63.04,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 61.389,
+          "sourceText": "恰君子天骄 淑女窈窕",
+          "audioStart": 63.04,
+          "audioEnd": 64.92,
+          "similarity": 0.8150943396226416,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 63.1,
+          "sourceText": "有情相会七夕桥",
+          "audioStart": 64.92,
+          "audioEnd": 66.8,
+          "similarity": 0.9000000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 65.137,
+          "sourceText": "天官凡尘也落俗套",
+          "audioStart": 66.8,
+          "audioEnd": 69.16666666666667,
+          "similarity": 0.8808510638297872,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 84.724,
+          "sourceText": "许你我此生不辜负",
+          "audioStart": 85.35999999999999,
+          "audioEnd": 88,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 92.129,
+          "sourceText": "许你我此生不辜负",
+          "audioStart": 93.78,
+          "audioEnd": 95.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 99.763,
+          "sourceText": "只此刻都心慌",
+          "audioStart": 102.5,
+          "audioEnd": 103.3,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 101.759,
+          "sourceText": "像是小鹿撞",
+          "audioStart": 103.6,
+          "audioEnd": 105.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 103.384,
+          "sourceText": "来人来客匆忙",
+          "audioStart": 105.22,
+          "audioEnd": 107.22,
+          "similarity": 0.7941176470588235,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 107.649,
+          "sourceText": "我才攥住一颗喜糖",
+          "audioStart": 108.96,
+          "audioEnd": 113.38,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 112.272,
+          "sourceText": "分些喜气给红娘",
+          "audioStart": 113.38,
+          "audioEnd": 116.12,
+          "similarity": 0.7902439024390243,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "大喜",
   "edition": "",

@@ -196,7 +196,7 @@
       "method": "whole-live-asr+fuzzy-ordered-sections",
       "model": "whisper-medium",
       "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "2b610f29b9501491499cdd88685db8ef909c98576260c919abc3656008825cff",
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-269",
       "rowKey": "花园舞曲",
       "audioSha256": "b07fe063ab2f119e8ffb61fa8c271de20cf22e2c4249409a10bf4c4f5b0f10e5",
@@ -204,23 +204,421 @@
       "sourceSha256": "8a38c35799dec4a2bc8aa8db112938e521d057aeb65611ce37b10f91cbfb7c44",
       "durationSeconds": 267.114333,
       "humanVerified": false,
-      "evidenceSha256": "72232470c322fa8174d737ee07ff677633438d7ada79597a825224169ee025d9",
+      "evidenceSha256": "356c66453b0caaa64e75971aadb0b01e5d6ce02c50158a5f04f3d9bbbfd76ccd",
       "sections": [
         {
           "sourceIndices": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "sourceIndices": [
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
             54,
+            55,
             56,
             57,
             58,
             59,
             60,
             61,
+            62,
+            63,
+            64,
+            65,
+            66,
             67,
-            68
+            68,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79
           ]
         }
       ],
       "lines": [
+        {
+          "sourceIndex": 6,
+          "sourceTime": 26.7,
+          "sourceText": "花只开花园里",
+          "audioStart": 26.78,
+          "audioEnd": 29.04,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.8,
+          "sourceText": "那多么可惜它与生俱来的美丽",
+          "audioStart": 29.04,
+          "audioEnd": 33.2,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 33.91,
+          "sourceText": "何不摘入手里",
+          "audioStart": 34.02,
+          "audioEnd": 36.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 35.83,
+          "sourceText": "轻嗅若有似无却专属你的香气",
+          "audioStart": 36.36,
+          "audioEnd": 40.2,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 41.3,
+          "sourceText": "若七情和六欲",
+          "audioStart": 41.88,
+          "audioEnd": 43.3,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 43.23,
+          "sourceText": "是罪过那道德不过遮羞的道具",
+          "audioStart": 43.3,
+          "audioEnd": 47.2,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 48.27,
+          "sourceText": "正视你的内心",
+          "audioStart": 49.14,
+          "audioEnd": 50.64,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 50.37,
+          "sourceText": "便是我手中这朵花所说的花语",
+          "audioStart": 50.64,
+          "audioEnd": 54.32,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 54.1,
+          "sourceText": "嘴张一点点",
+          "audioStart": 54.32,
+          "audioEnd": 56.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 57.7,
+          "sourceText": "让舌尖触碰指尖",
+          "audioStart": 57.86,
+          "audioEnd": 60.2,
+          "similarity": 0.8099999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 61.44,
+          "sourceText": "不要着急眨眼",
+          "audioStart": 61.28,
+          "audioEnd": 65.1,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 65.1,
+          "sourceText": "好戏才刚准备上演",
+          "audioStart": 65.1,
+          "audioEnd": 67.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 68.6,
+          "sourceText": "花蕊在唇间",
+          "audioStart": 68.66,
+          "audioEnd": 71.2,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 72.11,
+          "sourceText": "你浅尝微妙的甜",
+          "audioStart": 72.02,
+          "audioEnd": 75.72,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 75.92,
+          "sourceText": "目光失去焦点",
+          "audioStart": 76.4,
+          "audioEnd": 78.6,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 79.47,
+          "sourceText": "在意乱中丢了语言",
+          "audioStart": 79.46,
+          "audioEnd": 81.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 106.17,
+          "sourceText": "并非我的演技",
+          "audioStart": 106.4,
+          "audioEnd": 107.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 109.6,
+          "sourceText": "向耳边轻轻靠近",
+          "audioStart": 110.86,
+          "audioEnd": 112.36,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 112.4,
+          "sourceText": "不经意",
+          "audioStart": 112.36,
+          "audioEnd": 113.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 113.46,
+          "sourceText": "听到了我爱你",
+          "audioStart": 113.56,
+          "audioEnd": 117.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 131.3,
+          "sourceText": "花园是花的墓地",
+          "audioStart": 130.92000000000002,
+          "audioEnd": 133.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 133.35,
+          "sourceText": "禁锢了花瓣飞舞与盛开的瑰丽",
+          "audioStart": 134.18,
+          "audioEnd": 136.5,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 138.51,
+          "sourceText": "拥有者多扭曲",
+          "audioStart": 138.76,
+          "audioEnd": 140.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 140.61,
+          "sourceText": "他的本质是种对美畸形的占据",
+          "audioStart": 140.88,
+          "audioEnd": 145.08,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 144.21,
+          "sourceText": "轻轻闭上眼",
+          "audioStart": 145.08,
+          "audioEnd": 148.02,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 147.91,
+          "sourceText": "放松手紧握的剑",
+          "audioStart": 148.02,
+          "audioEnd": 150.18,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 151.69,
+          "sourceText": "你不需要收敛",
+          "audioStart": 151.48,
+          "audioEnd": 155.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 155.23,
+          "sourceText": "跟从本能理智如烟",
+          "audioStart": 155.2,
+          "audioEnd": 158.86,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 158.97,
+          "sourceText": "如坠花田间",
+          "audioStart": 158.82572222222223,
+          "audioEnd": 158.87572222222224,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 162.43,
+          "sourceText": "我已经无心分辨",
+          "audioStart": 162.18,
+          "audioEnd": 164.96,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 166.1,
+          "sourceText": "这是真切感觉",
+          "audioStart": 166.08,
+          "audioEnd": 169.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 169.68,
+          "sourceText": "或是狡黠的梦魇",
+          "audioStart": 169.72,
+          "audioEnd": 172.6,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 177,
+          "sourceText": "无需言语",
+          "audioStart": 176.68,
+          "audioEnd": 178.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 178.33,
+          "sourceText": "夜幕下的情迷",
+          "audioStart": 178.54,
+          "audioEnd": 179.92,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 180.2,
+          "sourceText": "修饰太过多余",
+          "audioStart": 180.88,
+          "audioEnd": 182.16,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 181.99,
+          "sourceText": "在温柔乡沉溺",
+          "audioStart": 182.16,
+          "audioEnd": 185.58,
+          "similarity": 0.8999999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 185.7,
+          "sourceText": "任你贪婪索取",
+          "audioStart": 185.58,
+          "audioEnd": 187.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 187.28,
+          "sourceText": "别人的不可及",
+          "audioStart": 187.52,
+          "audioEnd": 189.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
         {
           "sourceIndex": 54,
           "sourceTime": 189.14,
@@ -228,6 +626,15 @@
           "audioStart": 189.32,
           "audioEnd": 191.88,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 191.21,
+          "sourceText": "请你相信",
+          "audioStart": 191.88,
+          "audioEnd": 192.84,
+          "similarity": 0.8571428571428571,
           "kind": "observed"
         },
         {
@@ -243,10 +650,10 @@
           "sourceIndex": 57,
           "sourceTime": 194.54,
           "sourceText": "是命运在编剧",
-          "audioStart": 194.72016304347827,
-          "audioEnd": 194.77016304347828,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 194.7,
+          "audioEnd": 196.58,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
         },
         {
           "sourceIndex": 58,
@@ -270,10 +677,10 @@
           "sourceIndex": 60,
           "sourceTime": 202.34,
           "sourceText": "不经意",
-          "audioStart": 202.70087855297157,
-          "audioEnd": 202.75087855297159,
-          "similarity": null,
-          "kind": "interpolated"
+          "audioStart": 202.56,
+          "audioEnd": 203.78,
+          "similarity": 1,
+          "kind": "observed"
         },
         {
           "sourceIndex": 61,
@@ -282,6 +689,51 @@
           "audioStart": 203.78,
           "audioEnd": 206.7,
           "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 225.6,
+          "sourceText": "请拜托你",
+          "audioStart": 225.44,
+          "audioEnd": 227.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 227.2,
+          "sourceText": "将花摘去",
+          "audioStart": 227.5,
+          "audioEnd": 229.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 229,
+          "sourceText": "是精致的诳语",
+          "audioStart": 229.02,
+          "audioEnd": 230.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 230.7,
+          "sourceText": "是迷醉中插叙",
+          "audioStart": 230.86,
+          "audioEnd": 232.6,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 232.51,
+          "sourceText": "或耳旁风一缕",
+          "audioStart": 233.12,
+          "audioEnd": 235.98,
+          "similarity": 0.7272727272727273,
           "kind": "observed"
         },
         {
@@ -300,6 +752,78 @@
           "audioStart": 238.16,
           "audioEnd": 239.88,
           "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 72,
+          "sourceTime": 245.1,
+          "sourceText": "随蜜语喝下去",
+          "audioStart": 245.3,
+          "audioEnd": 247.08,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 73,
+          "sourceTime": 247.1,
+          "sourceText": "你无片刻迟疑",
+          "audioStart": 247.08,
+          "audioEnd": 250.52,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 74,
+          "sourceTime": 250.1,
+          "sourceText": "向耳边轻轻靠近",
+          "audioStart": 250.52,
+          "audioEnd": 253.12,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 75,
+          "sourceTime": 253.12,
+          "sourceText": "不经意",
+          "audioStart": 253.12,
+          "audioEnd": 254.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 76,
+          "sourceTime": 254.25,
+          "sourceText": "听到了我爱你",
+          "audioStart": 254.32,
+          "audioEnd": 257.08000000000004,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 77,
+          "sourceTime": 257.61,
+          "sourceText": "我有没有告诉你",
+          "audioStart": 257.76,
+          "audioEnd": 260.36,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 78,
+          "sourceTime": 260.31,
+          "sourceText": "说爱你",
+          "audioStart": 260.36,
+          "audioEnd": 261.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 79,
+          "sourceTime": 261.47,
+          "sourceText": "只是逢场作戏",
+          "audioStart": 261.52,
+          "audioEnd": 264.1,
+          "similarity": 1,
           "kind": "observed"
         }
       ],
