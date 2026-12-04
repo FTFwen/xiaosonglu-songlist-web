@@ -798,7 +798,7 @@ function compareSongs(a, b, field, dir) {
   let vb;
   if (field === 'rating') {
     // 均分来自服务端。没评分的歌无论升序降序都排在最后（否则一堆 0 分会把降序结果淹掉）；
-    // 两边都没评分时退回按热度排，保证顺序稳定不随机。
+    // 两边都没评分时退回按演唱次数排，保证顺序稳定不随机。
     const ratingApi = window.__XSL_RATING || null;
     const keyOf = song => String(song && (song.display_song_name || song.song_name || song.row_key) || '').trim();
     const ra = ratingApi && ratingApi.averageOf ? ratingApi.averageOf(keyOf(a)) : 0;
