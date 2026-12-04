@@ -103,7 +103,13 @@ function Release-DeployLock {
     }
 }
 trap {
-    Release-DeployLock
+    # Dispose inline: this trap can fire from a nested scope that cannot resolve
+    # the script's functions, which would mask the real error with CommandNotFound.
+    if ($script:deployLockStream) {
+        try { $script:deployLockStream.Dispose() } catch { }
+        $script:deployLockStream = $null
+    }
+    Write-Host ('DEPLOY FAILED: ' + $_.Exception.Message)
     throw
 }
 try {
