@@ -81,7 +81,7 @@ R2 bucket `xsl_buttons`（与按钮墙、中意存档共用一个 bucket，前�
 
 | 路径 | 说明 |
 | --- | --- |
-| `functions/_rating.js` | 共享逻辑：分片、归一化、IP 哈希、条件写入重试、聚合计算 |
+| `functions/_rating.js` | 共享逻辑：分片、归一化、访客凭据哈希、条件写入重试、聚合计算 |
 | `functions/api/rating/song.js` | `GET`（单曲/批量读）/ `PUT`（写评分） |
 | `js/rating.js` | 前端模块：卡片/播放栏挂载、懒加载、打分弹窗、提交与补偿重试 |
 | `js/app.js` | 卡片 HTML 里加 `data-rating-key` / `data-rating-name` 与 `data-rating-host` 锚点（`getSongCardHtml`）；播放栏由 rating.js 自己盯 `#playerSongName` 同步 |

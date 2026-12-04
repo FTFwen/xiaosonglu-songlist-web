@@ -138,6 +138,6 @@ wrangler pages deploy . --project-name xsl-songlist --branch main --commit-dirty
 ---
 
 ## 七、参考
-- 仓库内 `COLLABORATION.md`：git/部署/结构
+- [维护指南](maintenance.md)
 - 本地（不在 git）`E:\tool\plugin\docs\`：功能说明.md、阿里云 CDN 方案
 - 备案进行中（阿里云），通过后可切国内 CDN（与本 UI 任务无关，勿阻塞）

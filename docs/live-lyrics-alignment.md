@@ -18,7 +18,11 @@
 - `scripts/reconcile_live_lyrics_alignment.mjs` 只撤销有确切证据的旧机器局部字段，保留原全局 offset/timeline；人工或不明记录不处理。
 - 前端只有成功取得共享 `record: null` 且本地候选身份、版本、代码指纹、源行和音频边界全部有效时，才使用局部行时间。共享记录优先；读取失败回退完整歌词和原有全局规则。
 
-## 手动批处理
+## V3 与旧版批处理
+
+当前新歌管线使用 V3。`scripts/new_song_live_alignment.mjs` 调用 `scripts/align_live_lyrics_fuzzy.py`，在需要时生成逐词转写。中文对齐可使用 `pypinyin` 的模糊音节匹配。发布通过 `scripts/apply_live_lyrics_alignment.mjs --version=3 --inventory=<保护快照>`，并再次检查线上共享校准和曲目身份。
+
+下面保留 V2 的历史批处理步骤。
 
 以下命令都只处理本机文件，最后一条 apply 也只写本地 track，不写共享校准：
 
@@ -68,4 +72,4 @@ PowerShell 中应显式收集 `Get-ChildItem -Path scripts/tests/*.test.mjs`，�
 
 ## 修改算法时
 
-局部算法版本当前为 2。`live_lyrics_segments.py` 或 `align_live_lyrics_sections.py` 改变后，Python 缓存、Node 发布校验和前端 `js/lyrics-pip.js` 的算法指纹都必须同步；旧局部候选先退场或重建，不能只改扩展名或伪造 hash。相关测试会比较实际代码指纹与前端锁。
+V2 的指纹依赖 `live_lyrics_segments.py` 与 `align_live_lyrics_sections.py`，V3 的指纹依赖 `align_live_lyrics_fuzzy.py`。修改算法时同步检查缓存、Node 校验和 `js/lyrics-pip.js` 中的指纹约束。失效的机器候选应重建或退场。
