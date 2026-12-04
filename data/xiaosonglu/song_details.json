@@ -1,7 +1,7 @@
 {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-11-26T04:33:13.052Z",
+  "generatedAt": "2026-12-02T05:24:17.342Z",
   "source": "local-replay-ingestion",
   "bySongKey": {
     "少女レイ": {
@@ -240,8 +240,23 @@
       "display_song_name": "プロポーズ",
       "artist": "なとり",
       "cut_link": "https://www.bilibili.com/video/BV19Fu16GEdc/",
-      "total_count": 3,
+      "total_count": 4,
       "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "なとり",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "分P 另有一版「绿半首」，合并记在本条。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=8"
+        },
         {
           "date": "2026-10-10",
           "time": "",
@@ -525,8 +540,23 @@
       "display_song_name": "小幸运",
       "artist": "田馥甄",
       "cut_link": "https://www.bilibili.com/video/BV1nbu16WEA6/",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "田馥甄",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=12"
+        },
         {
           "date": "2026-08-09",
           "time": "00:58:30",
@@ -1339,6 +1369,46 @@
         }
       ]
     },
+    "青鸟衔风": {
+      "row_key": "青鸟衔风",
+      "song_name": "青鸟衔风",
+      "display_song_name": "青鸟衔风",
+      "artist": "海伊 / 诗岸",
+      "cut_link": "https://www.bilibili.com/video/BV1mwuz62EfH/",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-10-02",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "忘川风华录, 海伊, 诗岸",
+          "replay_id": "live:dc67a9ea-6da7-48f4-bd73-349976e92859",
+          "replay_title": "【小松绿Viridis】久违的唱唱歌 2026-10-02",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=8"
+        },
+        {
+          "date": "2026-08-11",
+          "time": "",
+          "end_time": "",
+          "status": "歌切直补、待原始回放定位",
+          "artist": "海伊 / 诗岸",
+          "replay_id": "BV1mwuz62EfH",
+          "replay_title": "【小松绿Viridis】《青鸟衔风》",
+          "replay_url": "https://www.bilibili.com/video/BV1mwuz62EfH/",
+          "remark": "歌切标题《【小松绿Viridis】《青鸟衔风》》（UP 天生就喜欢笑，简介 20260811）。萌百核实：忘川风华录 2019-12-14 投稿 Synthesizer V 中文原创，海伊与诗岸演唱（慕清明作词、PoKeR 作曲）。按 song-cut-first 规则收录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-title",
+          "replay_date_source": "cut-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV1mwuz62EfH/"
+        }
+      ]
+    },
     "白鸟过河滩": {
       "row_key": "白鸟过河滩",
       "song_name": "白鸟过河滩",
@@ -1566,6 +1636,71 @@
           "song_resolution_method": "lyric-web-search",
           "replay_date_source": "replay-title",
           "cut_link": "https://www.bilibili.com/video/BV1SKuC68Eaj/"
+        }
+      ]
+    },
+    "炼金少女日志": {
+      "row_key": "炼金少女日志",
+      "song_name": "炼金少女日志",
+      "display_song_name": "炼金少女日志",
+      "artist": "时之歌Project（泛音堂）/ 言和",
+      "cut_link": "https://www.bilibili.com/video/BV1i8gV6xExv/",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-08-11",
+          "time": "",
+          "end_time": "",
+          "status": "自动识别待人工复核",
+          "artist": "时之歌Project（泛音堂）/ 言和",
+          "replay_id": "BV1ujuB6EE6y",
+          "replay_title": "【直播回放】中v歌回（半场 2026年08月11日18点场",
+          "replay_url": "https://www.bilibili.com/video/BV1ujuB6EE6y/",
+          "remark": "2026-08-29 B站歌切搜索补充：超级绿考子晴川单切（BV1i8gV6xExv，4:17，08-12发布）与《2026-08-11 部分歌切》合集分P4（也许是因为我喜欢）双重印证。萌百核实：时之歌Project（泛音堂）2017-07-15投稿的VOCALOID中文原创曲，言和演唱；另有洛萱人声版。08-11 中v歌回（半场 场次补录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-title + collection-chapter",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1i8gV6xExv/"
+        }
+      ]
+    },
+    "月巷": {
+      "row_key": "月巷",
+      "song_name": "月巷",
+      "display_song_name": "月巷",
+      "artist": "乐正绫",
+      "cut_link": "https://www.bilibili.com/video/BV1Msg56SEuV/",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-09-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "星葵77, 乐正绫",
+          "replay_id": "live:80412b54-3b2e-45b6-b0fc-039908d74e13",
+          "replay_title": "【小松绿Viridis】歌杂吧好像是 2026-09-27",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=6"
+        },
+        {
+          "date": "2026-08-12",
+          "time": "",
+          "end_time": "",
+          "status": "歌切直补、待原始回放定位",
+          "artist": "乐正绫",
+          "replay_id": "BV1Msg56SEuV",
+          "replay_title": "【小松绿Viridis|歌切】月巷 8.12",
+          "replay_url": "https://www.bilibili.com/video/BV1Msg56SEuV/",
+          "remark": "歌切标题《【小松绿Viridis|歌切】月巷 8.12》（UP 银河的鱼，2026-08-12 发布）。vcpedia 核实：《月巷》中文原创歌曲，乐正绫演唱，2024 虚拟歌手贺岁纪单品，另有祈Inory人声本家。按 song-cut-first 规则收录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-title",
+          "replay_date_source": "cut-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV1Msg56SEuV/"
         }
       ]
     },
@@ -1920,8 +2055,23 @@
       "display_song_name": "雨爱",
       "artist": "杨丞琳",
       "cut_link": "https://www.bilibili.com/video/BV1YZbC6WEJJ/",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "杨丞琳",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=26"
+        },
         {
           "date": "2026-10-27",
           "time": "",
@@ -1951,6 +2101,221 @@
           "song_resolution_method": "song-cut-title",
           "replay_date_source": "description-date",
           "cut_link": "https://www.bilibili.com/video/BV1YZbC6WEJJ/"
+        }
+      ]
+    },
+    "四重罪孽": {
+      "row_key": "四重罪孽",
+      "song_name": "四重罪孽",
+      "display_song_name": "四重罪孽",
+      "artist": "DELA / 雨狸 / 洛天依、言和、乐正绫",
+      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=6",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-08-15",
+          "time": "",
+          "end_time": "",
+          "status": "自动识别待人工复核",
+          "artist": "DELA / 雨狸 / 洛天依、言和、乐正绫",
+          "replay_id": "BV1vzb26PEpJ",
+          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
+          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
+          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P6 与 也许是因为我喜欢《2026-08-15 歌切》分P6 双重印证，垒下浮云单切（BV1Aqba6uEF8，3:38）佐证。萌百核实：DELA与雨狸合作 2016-03-26 投稿的VOCALOID中文原创曲，洛天依（少女音）、言和（少女音/男声）、乐正绫（少女音）分别演绎泠珞/颜语/零羽。08-15 歌？杂？场次补录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=6"
+        }
+      ]
+    },
+    "月出": {
+      "row_key": "月出",
+      "song_name": "月出",
+      "display_song_name": "月出",
+      "artist": "双笙（词：温莨 / 曲：徐梦圆）",
+      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=2",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-11-12",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "",
+          "replay_id": "live:ae0c0949-a6ae-4cf3-9e59-7b125cc98118",
+          "replay_title": "【小松绿Viridis】唱唱歌 2026-11-12",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1LRWd6jEqp/?p=13"
+        },
+        {
+          "date": "2026-08-15",
+          "time": "",
+          "end_time": "",
+          "status": "自动识别待人工复核",
+          "artist": "双笙（词：温莨 / 曲：徐梦圆）",
+          "replay_id": "BV1vzb26PEpJ",
+          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
+          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
+          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P2 与 也许是因为我喜欢《2026-08-15 歌切》分P2 双重印证，垒下浮云单切（BV18sba67EZa，4:00，08-17发布）佐证。萌百核实：双笙演唱，作词温莨、作曲/编曲徐梦圆，2016-04-16发行。08-15 歌？杂？场次补录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=2"
+        }
+      ]
+    },
+    "女孩你为何踮脚尖": {
+      "row_key": "女孩你为何踮脚尖",
+      "song_name": "女孩你为何踮脚尖",
+      "display_song_name": "女孩你为何踮脚尖",
+      "artist": "Ddickky / 墨兰花语 / 洛天依",
+      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=12",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-10-10",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "Ddickky / 墨兰花语 / 洛天依",
+          "replay_id": "live:f2b6d1fe-4426-4669-b761-d4d5823974a0",
+          "replay_title": "【小松绿Viridis】随机的一个唱 2026-10-10",
+          "replay_url": "",
+          "remark": "两份合集（BV1TApG6uEPX 分P04、BV1Qrpj6ZELm 分P04）同曲同序；弹幕 00:38:40 与 00:39:24 两次「绿神来首女孩你为何踮脚尖」。曲目与歌手沿用本站 2026-08-15 的同曲记录（Ddickky / 墨兰花语 / 洛天依，中V、原创（平行四界））。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1TApG6uEPX/?p=4"
+        },
+        {
+          "date": "2026-08-15",
+          "time": "",
+          "end_time": "",
+          "status": "自动识别待人工复核",
+          "artist": "Ddickky / 墨兰花语 / 洛天依",
+          "replay_id": "BV1vzb26PEpJ",
+          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
+          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
+          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P12 与 也许是因为我喜欢《2026-08-15 歌切》分P12 双重印证。萌百核实：秦楼凤吹制作、Ddickky/墨兰花语 2015-04 投稿的VOCALOID中文原创曲（洛天依演唱，平行四界Quadimension 2收录，Youtube传说曲/B站殿堂曲）；另有双笙人声本家。08-15 歌？杂？场次补录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=12"
+        }
+      ]
+    },
+    "虚拟": {
+      "row_key": "虚拟",
+      "song_name": "虚拟",
+      "display_song_name": "虚拟",
+      "artist": "陈粒",
+      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=10",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-09-13",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "陈粒",
+          "replay_id": "live:477e9075-4472-49f2-87c5-a1f925fefdb8",
+          "replay_title": "【小松绿Viridis】安静唱唱歌 歌切合集 2026.09.13",
+          "replay_url": "https://www.bilibili.com/video/BV1q9YB6xErK/",
+          "remark": "弹幕 03:15「刚刚唱虚拟的牛劲呢」印证；与 2026-09-03 陈粒《小半》同标注惯例（民谣、流行）",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "song-cut-title",
+          "cut_link": "https://www.bilibili.com/video/BV1q9YB6xErK/?p=19"
+        },
+        {
+          "date": "2026-08-15",
+          "time": "",
+          "end_time": "",
+          "status": "自动识别待人工复核",
+          "artist": "陈粒",
+          "replay_id": "BV1vzb26PEpJ",
+          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
+          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
+          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P10、也许是因为我喜欢《2026-08-15 歌切》分P10、垒下浮云单切（BV127bv6UEnN，3:19）、祝理安_单切（BV18Xb26sEYg，3:51，08-15 23:45发布）多源印证。判定为陈粒《虚拟》（萌百无同名中V曲目；08-15 歌？杂？场含人声歌如双笙《月出》）。歌手待人工复核。08-15 场次补录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=10"
+        }
+      ]
+    },
+    "蝴蝶": {
+      "row_key": "蝴蝶",
+      "song_name": "蝴蝶",
+      "display_song_name": "蝴蝶",
+      "artist": "洛天依Official",
+      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=8",
+      "total_count": 4,
+      "entries": [
+        {
+          "date": "2026-11-25",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "洛天依Official",
+          "replay_id": "live:3252ace9-c7e0-401f-aa78-b1e02c7c0757",
+          "replay_title": "【小松绿Viridis】和麦克风培养感情中 2026-11-25",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1ZbyCz7Ejt/?p=5"
+        },
+        {
+          "date": "2026-10-16",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "洛天依",
+          "replay_id": "live:a64bea65-edb2-4044-a43c-b34e601d9d2e",
+          "replay_title": "【小松绿Viridis】来一起看！！！ 2026-10-16",
+          "replay_url": "",
+          "remark": "弹幕 03:12:30「绿神蝴蝶练熟了吗，想听蝴蝶了」与 03:31:01「这首蝴蝶真好听」；两份合集 P5 同名同序。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1uPJ86DE95/?p=5"
+        },
+        {
+          "date": "2026-08-18",
+          "time": "01:19:50",
+          "end_time": "01:23:27",
+          "status": "歌切合集补录、待后续回放时间定位",
+          "artist": "洛天依Official",
+          "replay_id": "BV1rv8V6DExk",
+          "replay_title": "【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】",
+          "replay_url": "https://www.bilibili.com/video/BV1rv8V6DExk/",
+          "remark": "来自 2026-08-18 歌切合集《【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】》的分P《20-蝴蝶》。经复核为洛天依演唱的《蝴蝶》（温莨作词、瞿子千作曲，收录于洛天依十二周年纪念专辑《再生》），非陶喆同名歌曲。按当前 song-cut-first 策略，将合集章节名直接并入正式曲库；当前记录的是合集内顺序时间，不是原始直播回放时间。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "collection-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/"
+        },
+        {
+          "date": "2026-08-15",
+          "time": "",
+          "end_time": "",
+          "status": "自动识别待人工复核",
+          "artist": "洛天依Official",
+          "replay_id": "BV1vzb26PEpJ",
+          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
+          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
+          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P8 印证 08-15 歌？杂？场亦唱过《蝴蝶》（已在库，08-18 场另有演唱，song_id 67 洛天依Official，温莨词/瞿子千曲，《再生》专辑）。补当日 segment，勿按歌名全局去重。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=8"
         }
       ]
     },
@@ -2150,8 +2515,23 @@
       "display_song_name": "都落ち",
       "artist": "ヨルシカ",
       "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "ヨルシカ",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "沿用站内既有记录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=8"
+        },
         {
           "date": "2026-08-18",
           "time": "00:33:31",
@@ -2509,76 +2889,6 @@
         }
       ]
     },
-    "蝴蝶": {
-      "row_key": "蝴蝶",
-      "song_name": "蝴蝶",
-      "display_song_name": "蝴蝶",
-      "artist": "洛天依Official",
-      "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/",
-      "total_count": 4,
-      "entries": [
-        {
-          "date": "2026-11-25",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "洛天依Official",
-          "replay_id": "live:3252ace9-c7e0-401f-aa78-b1e02c7c0757",
-          "replay_title": "【小松绿Viridis】和麦克风培养感情中 2026-11-25",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1ZbyCz7Ejt/?p=5"
-        },
-        {
-          "date": "2026-10-16",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "洛天依",
-          "replay_id": "live:a64bea65-edb2-4044-a43c-b34e601d9d2e",
-          "replay_title": "【小松绿Viridis】来一起看！！！ 2026-10-16",
-          "replay_url": "",
-          "remark": "弹幕 03:12:30「绿神蝴蝶练熟了吗，想听蝴蝶了」与 03:31:01「这首蝴蝶真好听」；两份合集 P5 同名同序。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1uPJ86DE95/?p=5"
-        },
-        {
-          "date": "2026-08-18",
-          "time": "01:19:50",
-          "end_time": "01:23:27",
-          "status": "歌切合集补录、待后续回放时间定位",
-          "artist": "洛天依Official",
-          "replay_id": "BV1rv8V6DExk",
-          "replay_title": "【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】",
-          "replay_url": "https://www.bilibili.com/video/BV1rv8V6DExk/",
-          "remark": "来自 2026-08-18 歌切合集《【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】》的分P《20-蝴蝶》。经复核为洛天依演唱的《蝴蝶》（温莨作词、瞿子千作曲，收录于洛天依十二周年纪念专辑《再生》），非陶喆同名歌曲。按当前 song-cut-first 策略，将合集章节名直接并入正式曲库；当前记录的是合集内顺序时间，不是原始直播回放时间。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "collection-title-date",
-          "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/"
-        },
-        {
-          "date": "2026-08-15",
-          "time": "",
-          "end_time": "",
-          "status": "自动识别待人工复核",
-          "artist": "洛天依Official",
-          "replay_id": "BV1vzb26PEpJ",
-          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
-          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
-          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P8 印证 08-15 歌？杂？场亦唱过《蝴蝶》（已在库，08-18 场另有演唱，song_id 67 洛天依Official，温莨词/瞿子千曲，《再生》专辑）。补当日 segment，勿按歌名全局去重。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=8"
-        }
-      ]
-    },
     "シリウスの心臓": {
       "row_key": "シリウスの心臓",
       "song_name": "シリウスの心臓",
@@ -2640,8 +2950,23 @@
       "display_song_name": "アスノヨゾラ哨戒班",
       "artist": "Orangestar / IA",
       "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "Orangestar / IA",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "沿用站内既有记录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=5"
+        },
         {
           "date": "2026-08-18",
           "time": "01:32:58",
@@ -3219,6 +3544,46 @@
         }
       ]
     },
+    "恋苦": {
+      "row_key": "恋苦",
+      "song_name": "恋苦",
+      "display_song_name": "恋苦",
+      "artist": "月犬P / 星尘",
+      "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=2",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-10-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "红磷P / 洛天依",
+          "replay_id": "live:3823cdb9-0609-4496-a75a-330e5f5e01a3",
+          "replay_title": "【小松绿Viridis】混乱水果小杂谈 2026-10-27",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1naxj62Epw/?p=15"
+        },
+        {
+          "date": "2026-08-23",
+          "time": "02:21:13",
+          "end_time": "02:25:38",
+          "status": "清唱、自动识别待人工复核",
+          "artist": "月犬P / 星尘",
+          "replay_id": "BV1758h6FEmv",
+          "replay_title": "【小松绿Viridis】行道树投稿回（2）-2026年08月23日21点场",
+          "replay_url": "https://www.bilibili.com/video/BV1758h6FEmv/",
+          "remark": "来自 2026-08-23 行道树投稿回（2）清唱加演段，歌切合集《【小松绿Viridis】20260823 歌切》分P《恋苦》（心灵火Flame）。萌百核实：月犬P 2022年投稿 Synthesizer V 中文原创，星尘（星尘Infinity）演唱。",
+          "lyric_excerpt": "该唱恋苦了",
+          "song_resolution_method": "song-cut-chapter + web-verify",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=2"
+        }
+      ]
+    },
     "栖凰": {
       "row_key": "栖凰",
       "song_name": "栖凰",
@@ -3266,6 +3631,46 @@
           "song_resolution_method": "danmaku-name-drop + web-verify",
           "replay_date_source": "replay-title",
           "cut_link": "https://www.bilibili.com/video/BV1yw8h6TEBf/"
+        }
+      ]
+    },
+    "光": {
+      "row_key": "光",
+      "song_name": "光",
+      "display_song_name": "光",
+      "artist": "Kide / Ddickky / 星尘",
+      "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=4",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-10-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "牧心",
+          "replay_id": "live:3823cdb9-0609-4496-a75a-330e5f5e01a3",
+          "replay_title": "【小松绿Viridis】混乱水果小杂谈 2026-10-27",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1naxj62Epw/?p=16"
+        },
+        {
+          "date": "2026-08-23",
+          "time": "02:33:30",
+          "end_time": "02:37:40",
+          "status": "清唱、自动识别待人工复核",
+          "artist": "Kide / Ddickky / 星尘",
+          "replay_id": "BV1758h6FEmv",
+          "replay_title": "【小松绿Viridis】行道树投稿回（2）-2026年08月23日21点场",
+          "replay_url": "https://www.bilibili.com/video/BV1758h6FEmv/",
+          "remark": "来自 2026-08-23 行道树投稿回（2）清唱加演段，歌切合集《【小松绿Viridis】20260823 歌切》分P《光》（心灵火Flame，04:10）与忆夏追凉单切（BV1ZH8Y6wEAw，04:21）双重印证。原曲核实：星尘「光」为2021-08-12星尘诞生日5周年曲，作曲/编曲Kide、作词Ddickky（平行四界），原曲BV1K64y1z71C（04:16），歌切时长与原曲吻合；弹幕\"还有《光》\"\"星尘专场吗这是\"（流霰/栖凰/恋苦同为星尘曲）印证。此前误记为ventus/星尘Infinity，本轮修正为Kide/Ddickky/星尘。",
+          "lyric_excerpt": "还有《光》",
+          "song_resolution_method": "song-cut-chapter + web-verify",
+          "replay_date_source": "replay-title",
+          "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=4"
         }
       ]
     },
@@ -3371,166 +3776,6 @@
           "song_resolution_method": "danmaku-name-drop + web-verify",
           "replay_date_source": "replay-title",
           "cut_link": "https://www.bilibili.com/video/BV12o8866EsR/"
-        }
-      ]
-    },
-    "恋苦": {
-      "row_key": "恋苦",
-      "song_name": "恋苦",
-      "display_song_name": "恋苦",
-      "artist": "月犬P / 星尘",
-      "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=2",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-10-27",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "红磷P / 洛天依",
-          "replay_id": "live:3823cdb9-0609-4496-a75a-330e5f5e01a3",
-          "replay_title": "【小松绿Viridis】混乱水果小杂谈 2026-10-27",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1naxj62Epw/?p=15"
-        },
-        {
-          "date": "2026-08-23",
-          "time": "02:21:13",
-          "end_time": "02:25:38",
-          "status": "清唱、自动识别待人工复核",
-          "artist": "月犬P / 星尘",
-          "replay_id": "BV1758h6FEmv",
-          "replay_title": "【小松绿Viridis】行道树投稿回（2）-2026年08月23日21点场",
-          "replay_url": "https://www.bilibili.com/video/BV1758h6FEmv/",
-          "remark": "来自 2026-08-23 行道树投稿回（2）清唱加演段，歌切合集《【小松绿Viridis】20260823 歌切》分P《恋苦》（心灵火Flame）。萌百核实：月犬P 2022年投稿 Synthesizer V 中文原创，星尘（星尘Infinity）演唱。",
-          "lyric_excerpt": "该唱恋苦了",
-          "song_resolution_method": "song-cut-chapter + web-verify",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=2"
-        }
-      ]
-    },
-    "光": {
-      "row_key": "光",
-      "song_name": "光",
-      "display_song_name": "光",
-      "artist": "Kide / Ddickky / 星尘",
-      "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=4",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-10-27",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "牧心",
-          "replay_id": "live:3823cdb9-0609-4496-a75a-330e5f5e01a3",
-          "replay_title": "【小松绿Viridis】混乱水果小杂谈 2026-10-27",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1naxj62Epw/?p=16"
-        },
-        {
-          "date": "2026-08-23",
-          "time": "02:33:30",
-          "end_time": "02:37:40",
-          "status": "清唱、自动识别待人工复核",
-          "artist": "Kide / Ddickky / 星尘",
-          "replay_id": "BV1758h6FEmv",
-          "replay_title": "【小松绿Viridis】行道树投稿回（2）-2026年08月23日21点场",
-          "replay_url": "https://www.bilibili.com/video/BV1758h6FEmv/",
-          "remark": "来自 2026-08-23 行道树投稿回（2）清唱加演段，歌切合集《【小松绿Viridis】20260823 歌切》分P《光》（心灵火Flame，04:10）与忆夏追凉单切（BV1ZH8Y6wEAw，04:21）双重印证。原曲核实：星尘「光」为2021-08-12星尘诞生日5周年曲，作曲/编曲Kide、作词Ddickky（平行四界），原曲BV1K64y1z71C（04:16），歌切时长与原曲吻合；弹幕\"还有《光》\"\"星尘专场吗这是\"（流霰/栖凰/恋苦同为星尘曲）印证。此前误记为ventus/星尘Infinity，本轮修正为Kide/Ddickky/星尘。",
-          "lyric_excerpt": "还有《光》",
-          "song_resolution_method": "song-cut-chapter + web-verify",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1m9886kEMZ/?p=4"
-        }
-      ]
-    },
-    "月巷": {
-      "row_key": "月巷",
-      "song_name": "月巷",
-      "display_song_name": "月巷",
-      "artist": "乐正绫",
-      "cut_link": "https://www.bilibili.com/video/BV1Msg56SEuV/",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-09-27",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "星葵77, 乐正绫",
-          "replay_id": "live:80412b54-3b2e-45b6-b0fc-039908d74e13",
-          "replay_title": "【小松绿Viridis】歌杂吧好像是 2026-09-27",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=6"
-        },
-        {
-          "date": "2026-08-12",
-          "time": "",
-          "end_time": "",
-          "status": "歌切直补、待原始回放定位",
-          "artist": "乐正绫",
-          "replay_id": "BV1Msg56SEuV",
-          "replay_title": "【小松绿Viridis|歌切】月巷 8.12",
-          "replay_url": "https://www.bilibili.com/video/BV1Msg56SEuV/",
-          "remark": "歌切标题《【小松绿Viridis|歌切】月巷 8.12》（UP 银河的鱼，2026-08-12 发布）。vcpedia 核实：《月巷》中文原创歌曲，乐正绫演唱，2024 虚拟歌手贺岁纪单品，另有祈Inory人声本家。按 song-cut-first 规则收录。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-title",
-          "replay_date_source": "cut-title-date",
-          "cut_link": "https://www.bilibili.com/video/BV1Msg56SEuV/"
-        }
-      ]
-    },
-    "青鸟衔风": {
-      "row_key": "青鸟衔风",
-      "song_name": "青鸟衔风",
-      "display_song_name": "青鸟衔风",
-      "artist": "海伊 / 诗岸",
-      "cut_link": "https://www.bilibili.com/video/BV1mwuz62EfH/",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-10-02",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "忘川风华录, 海伊, 诗岸",
-          "replay_id": "live:dc67a9ea-6da7-48f4-bd73-349976e92859",
-          "replay_title": "【小松绿Viridis】久违的唱唱歌 2026-10-02",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=8"
-        },
-        {
-          "date": "2026-08-11",
-          "time": "",
-          "end_time": "",
-          "status": "歌切直补、待原始回放定位",
-          "artist": "海伊 / 诗岸",
-          "replay_id": "BV1mwuz62EfH",
-          "replay_title": "【小松绿Viridis】《青鸟衔风》",
-          "replay_url": "https://www.bilibili.com/video/BV1mwuz62EfH/",
-          "remark": "歌切标题《【小松绿Viridis】《青鸟衔风》》（UP 天生就喜欢笑，简介 20260811）。萌百核实：忘川风华录 2019-12-14 投稿 Synthesizer V 中文原创，海伊与诗岸演唱（慕清明作词、PoKeR 作曲）。按 song-cut-first 规则收录。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-title",
-          "replay_date_source": "cut-title-date",
-          "cut_link": "https://www.bilibili.com/video/BV1mwuz62EfH/"
         }
       ]
     },
@@ -3874,176 +4119,6 @@
         }
       ]
     },
-    "炼金少女日志": {
-      "row_key": "炼金少女日志",
-      "song_name": "炼金少女日志",
-      "display_song_name": "炼金少女日志",
-      "artist": "时之歌Project（泛音堂）/ 言和",
-      "cut_link": "https://www.bilibili.com/video/BV1i8gV6xExv/",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-08-11",
-          "time": "",
-          "end_time": "",
-          "status": "自动识别待人工复核",
-          "artist": "时之歌Project（泛音堂）/ 言和",
-          "replay_id": "BV1ujuB6EE6y",
-          "replay_title": "【直播回放】中v歌回（半场 2026年08月11日18点场",
-          "replay_url": "https://www.bilibili.com/video/BV1ujuB6EE6y/",
-          "remark": "2026-08-29 B站歌切搜索补充：超级绿考子晴川单切（BV1i8gV6xExv，4:17，08-12发布）与《2026-08-11 部分歌切》合集分P4（也许是因为我喜欢）双重印证。萌百核实：时之歌Project（泛音堂）2017-07-15投稿的VOCALOID中文原创曲，言和演唱；另有洛萱人声版。08-11 中v歌回（半场 场次补录。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-title + collection-chapter",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1i8gV6xExv/"
-        }
-      ]
-    },
-    "四重罪孽": {
-      "row_key": "四重罪孽",
-      "song_name": "四重罪孽",
-      "display_song_name": "四重罪孽",
-      "artist": "DELA / 雨狸 / 洛天依、言和、乐正绫",
-      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=6",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-08-15",
-          "time": "",
-          "end_time": "",
-          "status": "自动识别待人工复核",
-          "artist": "DELA / 雨狸 / 洛天依、言和、乐正绫",
-          "replay_id": "BV1vzb26PEpJ",
-          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
-          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
-          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P6 与 也许是因为我喜欢《2026-08-15 歌切》分P6 双重印证，垒下浮云单切（BV1Aqba6uEF8，3:38）佐证。萌百核实：DELA与雨狸合作 2016-03-26 投稿的VOCALOID中文原创曲，洛天依（少女音）、言和（少女音/男声）、乐正绫（少女音）分别演绎泠珞/颜语/零羽。08-15 歌？杂？场次补录。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=6"
-        }
-      ]
-    },
-    "月出": {
-      "row_key": "月出",
-      "song_name": "月出",
-      "display_song_name": "月出",
-      "artist": "双笙（词：温莨 / 曲：徐梦圆）",
-      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=2",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-11-12",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "",
-          "replay_id": "live:ae0c0949-a6ae-4cf3-9e59-7b125cc98118",
-          "replay_title": "【小松绿Viridis】唱唱歌 2026-11-12",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1LRWd6jEqp/?p=13"
-        },
-        {
-          "date": "2026-08-15",
-          "time": "",
-          "end_time": "",
-          "status": "自动识别待人工复核",
-          "artist": "双笙（词：温莨 / 曲：徐梦圆）",
-          "replay_id": "BV1vzb26PEpJ",
-          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
-          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
-          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P2 与 也许是因为我喜欢《2026-08-15 歌切》分P2 双重印证，垒下浮云单切（BV18sba67EZa，4:00，08-17发布）佐证。萌百核实：双笙演唱，作词温莨、作曲/编曲徐梦圆，2016-04-16发行。08-15 歌？杂？场次补录。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=2"
-        }
-      ]
-    },
-    "女孩你为何踮脚尖": {
-      "row_key": "女孩你为何踮脚尖",
-      "song_name": "女孩你为何踮脚尖",
-      "display_song_name": "女孩你为何踮脚尖",
-      "artist": "Ddickky / 墨兰花语 / 洛天依",
-      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=12",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-10-10",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "Ddickky / 墨兰花语 / 洛天依",
-          "replay_id": "live:f2b6d1fe-4426-4669-b761-d4d5823974a0",
-          "replay_title": "【小松绿Viridis】随机的一个唱 2026-10-10",
-          "replay_url": "",
-          "remark": "两份合集（BV1TApG6uEPX 分P04、BV1Qrpj6ZELm 分P04）同曲同序；弹幕 00:38:40 与 00:39:24 两次「绿神来首女孩你为何踮脚尖」。曲目与歌手沿用本站 2026-08-15 的同曲记录（Ddickky / 墨兰花语 / 洛天依，中V、原创（平行四界））。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1TApG6uEPX/?p=4"
-        },
-        {
-          "date": "2026-08-15",
-          "time": "",
-          "end_time": "",
-          "status": "自动识别待人工复核",
-          "artist": "Ddickky / 墨兰花语 / 洛天依",
-          "replay_id": "BV1vzb26PEpJ",
-          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
-          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
-          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P12 与 也许是因为我喜欢《2026-08-15 歌切》分P12 双重印证。萌百核实：秦楼凤吹制作、Ddickky/墨兰花语 2015-04 投稿的VOCALOID中文原创曲（洛天依演唱，平行四界Quadimension 2收录，Youtube传说曲/B站殿堂曲）；另有双笙人声本家。08-15 歌？杂？场次补录。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=12"
-        }
-      ]
-    },
-    "虚拟": {
-      "row_key": "虚拟",
-      "song_name": "虚拟",
-      "display_song_name": "虚拟",
-      "artist": "陈粒",
-      "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=10",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-09-13",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "陈粒",
-          "replay_id": "live:477e9075-4472-49f2-87c5-a1f925fefdb8",
-          "replay_title": "【小松绿Viridis】安静唱唱歌 歌切合集 2026.09.13",
-          "replay_url": "https://www.bilibili.com/video/BV1q9YB6xErK/",
-          "remark": "弹幕 03:15「刚刚唱虚拟的牛劲呢」印证；与 2026-09-03 陈粒《小半》同标注惯例（民谣、流行）",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "song-cut-title",
-          "cut_link": "https://www.bilibili.com/video/BV1q9YB6xErK/?p=19"
-        },
-        {
-          "date": "2026-08-15",
-          "time": "",
-          "end_time": "",
-          "status": "自动识别待人工复核",
-          "artist": "陈粒",
-          "replay_id": "BV1vzb26PEpJ",
-          "replay_title": "【小松绿Viridis】歌？杂？-2026年08月15日20点场",
-          "replay_url": "https://www.bilibili.com/video/BV1vzb26PEpJ/",
-          "remark": "2026-08-29 B站歌切搜索补充：心灵火Flame《20260815 歌切》分P10、也许是因为我喜欢《2026-08-15 歌切》分P10、垒下浮云单切（BV127bv6UEnN，3:19）、祝理安_单切（BV18Xb26sEYg，3:51，08-15 23:45发布）多源印证。判定为陈粒《虚拟》（萌百无同名中V曲目；08-15 歌？杂？场含人声歌如双笙《月出》）。歌手待人工复核。08-15 场次补录。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "replay-title",
-          "cut_link": "https://www.bilibili.com/video/BV1idb16YEjD/?p=10"
-        }
-      ]
-    },
     "初恋日記": {
       "row_key": "初恋日記",
       "song_name": "初恋日記",
@@ -4310,8 +4385,23 @@
       "display_song_name": "有点甜",
       "artist": "汪苏泷 / By2",
       "cut_link": "https://www.bilibili.com/video/BV1ihtf6PEG3/?p=2",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "汪苏泷 / By2",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=14"
+        },
         {
           "date": "2026-09-03",
           "time": "",
@@ -5534,6 +5624,31 @@
         }
       ]
     },
+    "中华铄金娘": {
+      "row_key": "中华铄金娘",
+      "song_name": "中华铄金娘",
+      "display_song_name": "中华铄金娘",
+      "artist": "洛天依Official、Soda纯白",
+      "cut_link": "https://www.bilibili.com/video/BV1ceYE6BEPo/",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-09-08",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、独立歌切复核",
+          "artist": "洛天依Official、Soda纯白",
+          "replay_id": "live:55931362-aac3-4f89-af6b-b7cdc8419791",
+          "replay_title": "【小松绿Viridis】小唱多聊应该是 歌切合集 2026.09.08",
+          "replay_url": "https://www.bilibili.com/video/BV1qfYJ6gEm8/",
+          "remark": "桐人合集第18与第22章同名后重新核对；第22章才是《中华铄金娘》，不属于同日复唱",
+          "lyric_excerpt": "",
+          "song_resolution_method": "standalone-song-cut-title-cross-check",
+          "replay_date_source": "song-cut-title",
+          "cut_link": "https://www.bilibili.com/video/BV1ceYE6BEPo/"
+        }
+      ]
+    },
     "阳山绝": {
       "row_key": "阳山绝",
       "song_name": "阳山绝",
@@ -5751,31 +5866,6 @@
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "song-cut-title",
           "cut_link": "https://www.bilibili.com/video/BV1qfYJ6gEm8/?p=29"
-        }
-      ]
-    },
-    "中华铄金娘": {
-      "row_key": "中华铄金娘",
-      "song_name": "中华铄金娘",
-      "display_song_name": "中华铄金娘",
-      "artist": "洛天依Official、Soda纯白",
-      "cut_link": "https://www.bilibili.com/video/BV1ceYE6BEPo/",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-09-08",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、独立歌切复核",
-          "artist": "洛天依Official、Soda纯白",
-          "replay_id": "live:55931362-aac3-4f89-af6b-b7cdc8419791",
-          "replay_title": "【小松绿Viridis】小唱多聊应该是 歌切合集 2026.09.08",
-          "replay_url": "https://www.bilibili.com/video/BV1qfYJ6gEm8/",
-          "remark": "桐人合集第18与第22章同名后重新核对；第22章才是《中华铄金娘》，不属于同日复唱",
-          "lyric_excerpt": "",
-          "song_resolution_method": "standalone-song-cut-title-cross-check",
-          "replay_date_source": "song-cut-title",
-          "cut_link": "https://www.bilibili.com/video/BV1ceYE6BEPo/"
         }
       ]
     },
@@ -6030,8 +6120,23 @@
       "display_song_name": "情歌",
       "artist": "梁静茹",
       "cut_link": "https://www.bilibili.com/video/BV1q9YB6xErK/?p=10",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "梁静茹",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=23"
+        },
         {
           "date": "2026-10-02",
           "time": "",
@@ -6300,8 +6405,23 @@
       "display_song_name": "死別",
       "artist": "シャノン、GUMI",
       "cut_link": "https://www.bilibili.com/video/BV1q9YB6xErK/?p=20",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "シャノン、GUMI",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "沿用站内既有记录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=9"
+        },
         {
           "date": "2026-09-13",
           "time": "",
@@ -7044,6 +7164,46 @@
         }
       ]
     },
+    "あの夢をなぞって": {
+      "row_key": "あの夢をなぞって",
+      "song_name": "あの夢をなぞって",
+      "display_song_name": "あの夢をなぞって",
+      "artist": "YOASOBI",
+      "cut_link": "https://www.bilibili.com/video/BV1xqhq6hEYX/?p=2",
+      "total_count": 2,
+      "entries": [
+        {
+          "date": "2026-10-02",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "YOASOBI",
+          "replay_id": "live:dc67a9ea-6da7-48f4-bd73-349976e92859",
+          "replay_title": "【小松绿Viridis】久违的唱唱歌 2026-10-02",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=1"
+        },
+        {
+          "date": "2026-09-21",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "YOASOBI",
+          "replay_id": "live:a9f69644-3410-48e4-b8e3-2cde99150275",
+          "replay_title": "【小松绿Viridis】半小时电话 2026-09-21",
+          "replay_url": "",
+          "remark": "电台回结尾清唱，非完整伴奏演唱；证据为同一场次的独立歌切 BV1xqhq6hEYX P2（126s），其描述含「20260921 半小时电话」。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1xqhq6hEYX/?p=2"
+        }
+      ]
+    },
     "嘘月": {
       "row_key": "嘘月",
       "song_name": "嘘月",
@@ -7545,8 +7705,23 @@
       "display_song_name": "月灯りと氷晶核",
       "artist": "一二三 / 初音ミク",
       "cut_link": "https://www.bilibili.com/video/BV1ouhW6GEoD/?p=19",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "一二三 / 初音ミク",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "沿用站内既有记录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=10"
+        },
         {
           "date": "2026-09-23",
           "time": "",
@@ -7561,6 +7736,56 @@
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1ouhW6GEoD/?p=19"
+        }
+      ]
+    },
+    "农夫渔夫": {
+      "row_key": "农夫渔夫",
+      "song_name": "农夫渔夫",
+      "display_song_name": "农夫渔夫",
+      "artist": "大乔小乔",
+      "cut_link": "https://www.bilibili.com/video/BV1suhR6CEpJ/",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-09-26",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "大乔小乔",
+          "replay_id": "live:7cf1f23c-88cf-4334-9c55-a434d299ec2a",
+          "replay_title": "【小松绿Viridis】学歌来袭！ 2026-09-26",
+          "replay_url": "",
+          "remark": "标题为「绿の学歌」，描述明示「小松绿直播学歌回」「【小松绿viridis】2026/9/26」，是当场次的专用歌切。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-title",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1suhR6CEpJ/"
+        }
+      ]
+    },
+    "ハッピーエンド": {
+      "row_key": "ハッピーエンド",
+      "song_name": "ハッピーエンド",
+      "display_song_name": "ハッピーエンド",
+      "artist": "back number",
+      "cut_link": "https://www.bilibili.com/video/BV1VahR6ZEay/",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-09-26",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "back number",
+          "replay_id": "live:7cf1f23c-88cf-4334-9c55-a434d299ec2a",
+          "replay_title": "【小松绿Viridis】学歌来袭！ 2026-09-26",
+          "replay_url": "",
+          "remark": "UP 主自用练歌记录（17:05，含多次尝试，非精剪歌切）。标题中的「痛亲王」是 back number 的中文昵称，「happy end」即《ハッピーエンド》；描述含「20260926 学歌来袭！」。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-title",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VahR6ZEay/"
         }
       ]
     },
@@ -8264,46 +8489,6 @@
         }
       ]
     },
-    "あの夢をなぞって": {
-      "row_key": "あの夢をなぞって",
-      "song_name": "あの夢をなぞって",
-      "display_song_name": "あの夢をなぞって",
-      "artist": "YOASOBI",
-      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=1",
-      "total_count": 2,
-      "entries": [
-        {
-          "date": "2026-10-02",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "YOASOBI",
-          "replay_id": "live:dc67a9ea-6da7-48f4-bd73-349976e92859",
-          "replay_title": "【小松绿Viridis】久违的唱唱歌 2026-10-02",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=1"
-        },
-        {
-          "date": "2026-09-21",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "YOASOBI",
-          "replay_id": "live:a9f69644-3410-48e4-b8e3-2cde99150275",
-          "replay_title": "【小松绿Viridis】半小时电话 2026-09-21",
-          "replay_url": "",
-          "remark": "电台回结尾清唱，非完整伴奏演唱；证据为同一场次的独立歌切 BV1xqhq6hEYX P2（126s），其描述含「20260921 半小时电话」。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1xqhq6hEYX/?p=2"
-        }
-      ]
-    },
     "ダーリン": {
       "row_key": "ダーリン",
       "song_name": "ダーリン",
@@ -8341,6 +8526,56 @@
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=2"
+        }
+      ]
+    },
+    "萤萤微光": {
+      "row_key": "萤萤微光",
+      "song_name": "萤萤微光",
+      "display_song_name": "萤萤微光",
+      "artist": "泠鸢yousa",
+      "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=4",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-10-02",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "泠鸢yousa",
+          "replay_id": "live:f640adb0-fc83-4e93-8088-dec72c50db14",
+          "replay_title": "【小松绿Viridis】这是一个测试2.0 2026-10-02",
+          "replay_url": "",
+          "remark": "泠鸢yousa 为崩坏：星穹铁道「流萤」短片演唱的原创曲（BV1s6421Z7jx，暗猫の祝福 2024-06-20 发布）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=4"
+        }
+      ]
+    },
+    "月が綺麗ねと言われたい!（第一遍）": {
+      "row_key": "月が綺麗ねと言われたい!（第一遍）",
+      "song_name": "月が綺麗ねと言われたい!（第一遍）",
+      "display_song_name": "月が綺麗ねと言われたい!",
+      "artist": "柿崎ユウタ",
+      "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=5",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-10-02",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "柿崎ユウタ",
+          "replay_id": "live:f640adb0-fc83-4e93-8088-dec72c50db14",
+          "replay_title": "【小松绿Viridis】这是一个测试2.0 2026-10-02",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=5"
         }
       ]
     },
@@ -8406,6 +8641,31 @@
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=7"
+        }
+      ]
+    },
+    "月が綺麗ねと言われたい!（第二遍）": {
+      "row_key": "月が綺麗ねと言われたい!（第二遍）",
+      "song_name": "月が綺麗ねと言われたい!（第二遍）",
+      "display_song_name": "月が綺麗ねと言われたい!",
+      "artist": "柿崎ユウタ",
+      "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=7",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-10-02",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "柿崎ユウタ",
+          "replay_id": "live:f640adb0-fc83-4e93-8088-dec72c50db14",
+          "replay_title": "【小松绿Viridis】这是一个测试2.0 2026-10-02",
+          "replay_url": "",
+          "remark": "",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=7"
         }
       ]
     },
@@ -9174,131 +9434,6 @@
         }
       ]
     },
-    "农夫渔夫": {
-      "row_key": "农夫渔夫",
-      "song_name": "农夫渔夫",
-      "display_song_name": "农夫渔夫",
-      "artist": "大乔小乔",
-      "cut_link": "https://www.bilibili.com/video/BV1suhR6CEpJ/",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-09-26",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "大乔小乔",
-          "replay_id": "live:7cf1f23c-88cf-4334-9c55-a434d299ec2a",
-          "replay_title": "【小松绿Viridis】学歌来袭！ 2026-09-26",
-          "replay_url": "",
-          "remark": "标题为「绿の学歌」，描述明示「小松绿直播学歌回」「【小松绿viridis】2026/9/26」，是当场次的专用歌切。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-title",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1suhR6CEpJ/"
-        }
-      ]
-    },
-    "ハッピーエンド": {
-      "row_key": "ハッピーエンド",
-      "song_name": "ハッピーエンド",
-      "display_song_name": "ハッピーエンド",
-      "artist": "back number",
-      "cut_link": "https://www.bilibili.com/video/BV1VahR6ZEay/",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-09-26",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "back number",
-          "replay_id": "live:7cf1f23c-88cf-4334-9c55-a434d299ec2a",
-          "replay_title": "【小松绿Viridis】学歌来袭！ 2026-09-26",
-          "replay_url": "",
-          "remark": "UP 主自用练歌记录（17:05，含多次尝试，非精剪歌切）。标题中的「痛亲王」是 back number 的中文昵称，「happy end」即《ハッピーエンド》；描述含「20260926 学歌来袭！」。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-title",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1VahR6ZEay/"
-        }
-      ]
-    },
-    "萤萤微光": {
-      "row_key": "萤萤微光",
-      "song_name": "萤萤微光",
-      "display_song_name": "萤萤微光",
-      "artist": "泠鸢yousa",
-      "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=4",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-10-02",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "泠鸢yousa",
-          "replay_id": "live:f640adb0-fc83-4e93-8088-dec72c50db14",
-          "replay_title": "【小松绿Viridis】这是一个测试2.0 2026-10-02",
-          "replay_url": "",
-          "remark": "泠鸢yousa 为崩坏：星穹铁道「流萤」短片演唱的原创曲（BV1s6421Z7jx，暗猫の祝福 2024-06-20 发布）。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=4"
-        }
-      ]
-    },
-    "月が綺麗ねと言われたい!（第一遍）": {
-      "row_key": "月が綺麗ねと言われたい!（第一遍）",
-      "song_name": "月が綺麗ねと言われたい!（第一遍）",
-      "display_song_name": "月が綺麗ねと言われたい!",
-      "artist": "柿崎ユウタ",
-      "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=5",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-10-02",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "柿崎ユウタ",
-          "replay_id": "live:f640adb0-fc83-4e93-8088-dec72c50db14",
-          "replay_title": "【小松绿Viridis】这是一个测试2.0 2026-10-02",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=5"
-        }
-      ]
-    },
-    "月が綺麗ねと言われたい!（第二遍）": {
-      "row_key": "月が綺麗ねと言われたい!（第二遍）",
-      "song_name": "月が綺麗ねと言われたい!（第二遍）",
-      "display_song_name": "月が綺麗ねと言われたい!",
-      "artist": "柿崎ユウタ",
-      "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=7",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-10-02",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "柿崎ユウタ",
-          "replay_id": "live:f640adb0-fc83-4e93-8088-dec72c50db14",
-          "replay_title": "【小松绿Viridis】这是一个测试2.0 2026-10-02",
-          "replay_url": "",
-          "remark": "",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1Pxa269EiF/?p=7"
-        }
-      ]
-    },
     "宇宙冷漠": {
       "row_key": "宇宙冷漠",
       "song_name": "宇宙冷漠",
@@ -9495,8 +9630,23 @@
       "display_song_name": "余命3日少女",
       "artist": "プロペリン / VY1",
       "cut_link": "https://www.bilibili.com/video/BV1TApG6uEPX/?p=10",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "プロペリン / VY1",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "沿用站内既有记录。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=11"
+        },
         {
           "date": "2026-10-10",
           "time": "",
@@ -9929,6 +10079,31 @@
         }
       ]
     },
+    "爱情转移": {
+      "row_key": "爱情转移",
+      "song_name": "爱情转移",
+      "display_song_name": "爱情转移",
+      "artist": "陈奕迅",
+      "cut_link": "https://www.bilibili.com/video/BV1UPnV6zEs4/?p=3",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-10-18",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "陈奕迅",
+          "replay_id": "live:d46e5e86-4ef8-4407-8b9b-83e793fae681",
+          "replay_title": "【小松绿Viridis】脑袋空空的。。。 2026-10-18",
+          "replay_url": "",
+          "remark": "桐人今天睡大觉「全自动歌切项目」2026.10.18 歌切合集第 3 分P（章节「03_爱情转移 - 陈奕迅」）。弹幕共 19 条直接出现该歌名。未定位回放时间点。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-compilation-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1UPnV6zEs4/?p=3"
+        }
+      ]
+    },
     "如愿": {
       "row_key": "如愿",
       "song_name": "如愿",
@@ -10016,31 +10191,6 @@
           "song_resolution_method": "song-cut-title + danmaku",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1XonG65EA6/"
-        }
-      ]
-    },
-    "爱情转移": {
-      "row_key": "爱情转移",
-      "song_name": "爱情转移",
-      "display_song_name": "爱情转移",
-      "artist": "陈奕迅",
-      "cut_link": "https://www.bilibili.com/video/BV1UPnV6zEs4/?p=3",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-10-18",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "陈奕迅",
-          "replay_id": "live:d46e5e86-4ef8-4407-8b9b-83e793fae681",
-          "replay_title": "【小松绿Viridis】脑袋空空的。。。 2026-10-18",
-          "replay_url": "",
-          "remark": "桐人今天睡大觉「全自动歌切项目」2026.10.18 歌切合集第 3 分P（章节「03_爱情转移 - 陈奕迅」）。弹幕共 19 条直接出现该歌名。未定位回放时间点。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-compilation-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1UPnV6zEs4/?p=3"
         }
       ]
     },
@@ -10430,8 +10580,23 @@
       "display_song_name": "蓝精灵",
       "artist": "儿歌多多",
       "cut_link": "https://www.bilibili.com/video/BV1d6n66fEgy/?p=7",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "儿歌多多",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=5"
+        },
         {
           "date": "2026-10-21",
           "time": "",
@@ -10455,8 +10620,23 @@
       "display_song_name": "我是一个粉刷匠",
       "artist": "儿歌多多",
       "cut_link": "https://www.bilibili.com/video/BV1d6n66fEgy/?p=8",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "儿歌多多",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=22"
+        },
         {
           "date": "2026-10-21",
           "time": "",
@@ -10804,6 +10984,31 @@
         }
       ]
     },
+    "EMOTION": {
+      "row_key": "EMOTION",
+      "song_name": "EMOTION",
+      "display_song_name": "EMOTION",
+      "artist": "三船栞子（小泉萌香）",
+      "cut_link": "https://www.bilibili.com/video/BV1HUx769Ejg/?p=17",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-10-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切合集复核",
+          "artist": "三船栞子（小泉萌香）",
+          "replay_id": "live:3823cdb9-0609-4496-a75a-330e5f5e01a3",
+          "replay_title": "【小松绿Viridis】混乱水果小杂谈 2026-10-27",
+          "replay_url": "",
+          "remark": "出处核实：LoveLive！虹ヶ咲学園スクールアイドル同好会 2期第7话挿入歌，作词/作曲/编曲 tofubeats，TV size 1:40；桐人版分P时长 3:58。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1HUx769Ejg/?p=17"
+        }
+      ]
+    },
     "哀温ノ詩": {
       "row_key": "哀温ノ詩",
       "song_name": "哀温ノ詩",
@@ -10910,8 +11115,23 @@
       "display_song_name": "群青",
       "artist": "YOASOBI",
       "cut_link": "https://www.bilibili.com/video/BV1naxj62Epw/?p=22",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "YOASOBI",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "沿用站内既有记录（动画「蓝色时期」相关）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=7"
+        },
         {
           "date": "2026-10-27",
           "time": "",
@@ -11026,31 +11246,6 @@
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1naxj62Epw/?p=28"
-        }
-      ]
-    },
-    "EMOTION": {
-      "row_key": "EMOTION",
-      "song_name": "EMOTION",
-      "display_song_name": "EMOTION",
-      "artist": "三船栞子（小泉萌香）",
-      "cut_link": "https://www.bilibili.com/video/BV1HUx769Ejg/?p=17",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-10-27",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切合集复核",
-          "artist": "三船栞子（小泉萌香）",
-          "replay_id": "live:3823cdb9-0609-4496-a75a-330e5f5e01a3",
-          "replay_title": "【小松绿Viridis】混乱水果小杂谈 2026-10-27",
-          "replay_url": "",
-          "remark": "出处核实：LoveLive！虹ヶ咲学園スクールアイドル同好会 2期第7话挿入歌，作词/作曲/编曲 tofubeats，TV size 1:40；桐人版分P时长 3:58。",
-          "lyric_excerpt": "",
-          "song_resolution_method": "song-cut-collection-chapter",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1HUx769Ejg/?p=17"
         }
       ]
     },
@@ -11904,6 +12099,31 @@
         }
       ]
     },
+    "蝴蝶泉边": {
+      "row_key": "蝴蝶泉边",
+      "song_name": "蝴蝶泉边",
+      "display_song_name": "蝴蝶泉边",
+      "artist": "黄雅莉",
+      "cut_link": "https://www.bilibili.com/video/BV1pxWV6TETx/",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-10",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "黄雅莉",
+          "replay_id": "live:9fc7c749-a2c9-4b63-a63e-e75ea8200f22",
+          "replay_title": "【小松绿Viridis】对棉花糖进行一个了结 2026-11-10",
+          "replay_url": "",
+          "remark": "1959 年电影《五朵金花》插曲（季康词、雷振邦曲，原唱李世荣 / 赵履珠）；本场为黄雅莉传唱版演绎。弹幕全程未点名，靠直播期间发布的三支歌切锚定（另两支：BV11hWg6NERq、BV1vfWG69EES）。",
+          "lyric_excerpt": "我唱着妈妈唱着的歌谣 牡丹儿绣在金匾上",
+          "song_resolution_method": "song-cut-title",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1pxWV6TETx/"
+        }
+      ]
+    },
     "山外小楼夜听雨": {
       "row_key": "山外小楼夜听雨",
       "song_name": "山外小楼夜听雨",
@@ -12319,31 +12539,6 @@
         }
       ]
     },
-    "蝴蝶泉边": {
-      "row_key": "蝴蝶泉边",
-      "song_name": "蝴蝶泉边",
-      "display_song_name": "蝴蝶泉边",
-      "artist": "黄雅莉",
-      "cut_link": "https://www.bilibili.com/video/BV1pxWV6TETx/",
-      "total_count": 1,
-      "entries": [
-        {
-          "date": "2026-11-10",
-          "time": "",
-          "end_time": "",
-          "status": "歌回、歌切复核",
-          "artist": "黄雅莉",
-          "replay_id": "live:9fc7c749-a2c9-4b63-a63e-e75ea8200f22",
-          "replay_title": "【小松绿Viridis】对棉花糖进行一个了结 2026-11-10",
-          "replay_url": "",
-          "remark": "1959 年电影《五朵金花》插曲（季康词、雷振邦曲，原唱李世荣 / 赵履珠）；本场为黄雅莉传唱版演绎。弹幕全程未点名，靠直播期间发布的三支歌切锚定（另两支：BV11hWg6NERq、BV1vfWG69EES）。",
-          "lyric_excerpt": "我唱着妈妈唱着的歌谣 牡丹儿绣在金匾上",
-          "song_resolution_method": "song-cut-title",
-          "replay_date_source": "live-api-date",
-          "cut_link": "https://www.bilibili.com/video/BV1pxWV6TETx/"
-        }
-      ]
-    },
     "情绪未响应": {
       "row_key": "情绪未响应",
       "song_name": "情绪未响应",
@@ -12566,6 +12761,606 @@
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1ZbyCz7Ejt/?p=23"
+        }
+      ]
+    },
+    "Mirairo Rider": {
+      "row_key": "Mirairo Rider",
+      "song_name": "Mirairo Rider",
+      "display_song_name": "Mirairo Rider",
+      "artist": "塞壬唱片-MSR",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=1",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "塞壬唱片-MSR",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "明日方舟塞壬唱片 EP；中文/日文两版并存，演唱语言未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=1"
+        }
+      ]
+    },
+    "酸橙色信笺": {
+      "row_key": "酸橙色信笺",
+      "song_name": "酸橙色信笺",
+      "display_song_name": "酸橙色信笺",
+      "artist": "塞壬唱片-MSR",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=2",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "塞壬唱片-MSR",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "明日方舟塞壬唱片 EP 主打，EP 主角予愿安洁莉娜（萌娘百科）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=2"
+        }
+      ]
+    },
+    "歌声与微笑": {
+      "row_key": "歌声与微笑",
+      "song_name": "歌声与微笑",
+      "display_song_name": "歌声与微笑",
+      "artist": "上海小荧星儿童合唱团",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=3",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "上海小荧星儿童合唱团",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "王健词/谷建芬曲，1986 年发行（百度百科、维基）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=3"
+        }
+      ]
+    },
+    "种太阳": {
+      "row_key": "种太阳",
+      "song_name": "种太阳",
+      "display_song_name": "种太阳",
+      "artist": "孙佳星",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=4",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "孙佳星",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "李冰雪词，王赴戎、徐沛东曲，1987 年孙佳星演唱（百度百科）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=4"
+        }
+      ]
+    },
+    "勇气大爆发": {
+      "row_key": "勇气大爆发",
+      "song_name": "勇气大爆发",
+      "display_song_name": "勇气大爆发",
+      "artist": "土豆王国小乐队 / 奶糖乐团",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=6",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "土豆王国小乐队 / 奶糖乐团",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "2021-06-18 发行，桃子老师词、土豆老师曲（百度百科）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=6"
+        }
+      ]
+    },
+    "茉莉花": {
+      "row_key": "茉莉花",
+      "song_name": "茉莉花",
+      "display_song_name": "茉莉花",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=7",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "中国民歌，演唱版本未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=7"
+        }
+      ]
+    },
+    "不怕": {
+      "row_key": "不怕",
+      "song_name": "不怕",
+      "display_song_name": "不怕",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=10",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "原唱未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=10"
+        }
+      ]
+    },
+    "東京フラッシュ": {
+      "row_key": "東京フラッシュ",
+      "song_name": "東京フラッシュ",
+      "display_song_name": "東京フラッシュ",
+      "artist": "Vaundy",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=11",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "Vaundy",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "分P 标注「秒开但是绿四句」，只唱了四句。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=11"
+        }
+      ]
+    },
+    "踏浪": {
+      "row_key": "踏浪",
+      "song_name": "踏浪",
+      "display_song_name": "踏浪",
+      "artist": "沈雁",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=13",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "沈雁",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "1979 年沈雁首唱，庄奴词/左宏元曲（百度百科）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=13"
+        }
+      ]
+    },
+    "心上秋": {
+      "row_key": "心上秋",
+      "song_name": "心上秋",
+      "display_song_name": "心上秋",
+      "artist": "忘川风华录 / 星尘",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=15",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 星尘",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "忘川风华录第七首原创，litterzy 曲、冉语优词、星尘演唱（萌娘百科、百度百科）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=15"
+        }
+      ]
+    },
+    "不可道": {
+      "row_key": "不可道",
+      "song_name": "不可道",
+      "display_song_name": "不可道",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=16",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "国风曲目，原唱未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=16"
+        }
+      ]
+    },
+    "左手右手": {
+      "row_key": "左手右手",
+      "song_name": "左手右手",
+      "display_song_name": "左手右手",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=17",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "儿歌，原唱未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=17"
+        }
+      ]
+    },
+    "开心往前飞": {
+      "row_key": "开心往前飞",
+      "song_name": "开心往前飞",
+      "display_song_name": "开心往前飞",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=18",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "儿歌，出处未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=18"
+        }
+      ]
+    },
+    "所以我选择被人讨厌": {
+      "row_key": "所以我选择被人讨厌",
+      "song_name": "所以我选择被人讨厌",
+      "display_song_name": "所以我选择被人讨厌",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=19",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "曲名照分P，原曲信息未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=19"
+        }
+      ]
+    },
+    "虚拟Paradise": {
+      "row_key": "虚拟Paradise",
+      "song_name": "虚拟Paradise",
+      "display_song_name": "虚拟Paradise",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=20",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "分P 另有「绿四句」一版，合并记在本条；原曲信息未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=20"
+        }
+      ]
+    },
+    "红色高跟鞋": {
+      "row_key": "红色高跟鞋",
+      "song_name": "红色高跟鞋",
+      "display_song_name": "红色高跟鞋",
+      "artist": "蔡健雅",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=24",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "蔡健雅",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "2007 年蔡健雅作品。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=24"
+        }
+      ]
+    },
+    "爱恨的泪": {
+      "row_key": "爱恨的泪",
+      "song_name": "爱恨的泪",
+      "display_song_name": "爱恨的泪",
+      "artist": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=25",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-01",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "",
+          "replay_id": "live:de858682-10c3-4162-9110-fa8f9f16905c",
+          "replay_title": "【小松绿Viridis】小唱一下歌吧 2026-12-01",
+          "replay_url": "",
+          "remark": "曲名照分P，原曲信息未核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=25"
+        }
+      ]
+    },
+    "地獄先生": {
+      "row_key": "地獄先生",
+      "song_name": "地獄先生",
+      "display_song_name": "地獄先生",
+      "artist": "なきそ (NAKISO) / 初音ミク",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=1",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "なきそ (NAKISO) / 初音ミク",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "NAKISO 的初音曲；标题按歌切合集分P采用。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=1"
+        }
+      ]
+    },
+    "歌に形はないけれど": {
+      "row_key": "歌に形はないけれど",
+      "song_name": "歌に形はないけれど",
+      "display_song_name": "歌に形はないけれど",
+      "artist": "doriko / 初音ミク",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=2",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "doriko / 初音ミク",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "doriko 初音经典曲。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=2"
+        }
+      ]
+    },
+    "優しい恋人": {
+      "row_key": "優しい恋人",
+      "song_name": "優しい恋人",
+      "display_song_name": "優しい恋人",
+      "artist": "しまも",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=3",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "しまも",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "しまも（shimamo）作品；原曲信息按分P标题，未逐条核实编曲版本。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=3"
+        }
+      ]
+    },
+    "ロミオとシンデレラ": {
+      "row_key": "ロミオとシンデレラ",
+      "song_name": "ロミオとシンデレラ",
+      "display_song_name": "ロミオとシンデレラ",
+      "artist": "doriko / 初音ミク",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=4",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "doriko / 初音ミク",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "doriko 初音经典曲；本场只唱半首。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=4"
+        }
+      ]
+    },
+    "夜に駆ける": {
+      "row_key": "夜に駆ける",
+      "song_name": "夜に駆ける",
+      "display_song_name": "夜に駆ける",
+      "artist": "YOASOBI",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=6",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "YOASOBI",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "YOASOBI 代表作。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=6"
+        }
+      ]
+    },
+    "离去之原": {
+      "row_key": "离去之原",
+      "song_name": "离去之原",
+      "display_song_name": "离去之原",
+      "artist": "みきとP / 初音ミク",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=12",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "みきとP / 初音ミク",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "即《サリシノハラ》，みきとP 词曲；站内无同名记录，按本家标注。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=12"
+        }
+      ]
+    },
+    "バレリーコ": {
+      "row_key": "バレリーコ",
+      "song_name": "バレリーコ",
+      "display_song_name": "バレリーコ",
+      "artist": "みきとP / GUMI",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=13",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-11-27",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "みきとP / GUMI",
+          "replay_id": "live:29019aee-b703-47fb-9a1c-69b1e6686961",
+          "replay_title": "【小松绿Viridis】杂杂的谈 2026-11-27",
+          "replay_url": "",
+          "remark": "みきとP feat. V3 GUMI（VocaDB 收录）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "live-api-date",
+          "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=13"
         }
       ]
     }

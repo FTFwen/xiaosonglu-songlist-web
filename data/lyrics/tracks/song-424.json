@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "key": "song-424",
+  "songId": 424,
+  "songName": "踏浪",
+  "rowKey": "踏浪",
+  "displaySongName": "踏浪",
+  "artist": "沈雁",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "1979 年沈雁首唱，庄奴词/左宏元曲（百度百科）。",
+  "audio": {
+    "url": "assets/audio/song_423.m4a?v=ecff899a95a8",
+    "sha256": "ecff899a95a8b3970a06c784400e38c4c350ea9fbef41f27fdcc8e7c26359faf"
+  },
+  "retrievedAt": "2026-12-02T04:45:22.603Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E8%B8%8F%E6%B5%AA&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E8%B8%8F%E6%B5%AA%20%E6%B2%88%E9%9B%81&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 5286537,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "宝丽金十周年特辑",
+        "durationMs": 159680,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 519909311,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "沈雁之歌",
+        "durationMs": 170579,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 520461250,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "经典复刻22 沈雁",
+        "durationMs": 165616,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2736682179,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "好歌如林(6)",
+        "durationMs": 169600,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2736350832,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "歌林金唱片(8)",
+        "durationMs": 170546,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 518895439,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "走过岁月6CD传家典藏",
+        "durationMs": 166426,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2736636520,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "流行岁月系列 歌林10年 风儿轻轻吹1979",
+        "durationMs": 165093,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 518904513,
+        "name": "踏浪",
+        "artists": [
+          "沈雁"
+        ],
+        "album": "走过岁月1",
+        "durationMs": 166426,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      }
+    ],
+    "workQuery": {
+      "song_id": 424,
+      "song_name": "踏浪",
+      "show_as_song_name": "",
+      "display_song_name": "踏浪",
+      "artist": "沈雁",
+      "artist_search": "沈雁",
+      "feat_artist": "",
+      "remark": "1979 年沈雁首唱，庄奴词/左宏元曲（百度百科）。",
+      "tone": "",
+      "language": "中文",
+      "type": "民谣、经典、翻唱",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=12",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "踏浪",
+      "key": "song-424",
+      "audio": "assets/audio/song_423.m4a?v=ecff899a95a8"
+    },
+    "sourceId": 5286537,
+    "sourcePath": "sources/5286537.json",
+    "sourceUrl": "https://music.163.com/#/song?id=5286537",
+    "selected": {
+      "id": 5286537,
+      "name": "踏浪",
+      "artists": [
+        "沈雁"
+      ],
+      "album": "宝丽金十周年特辑",
+      "durationMs": 159680,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 36
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

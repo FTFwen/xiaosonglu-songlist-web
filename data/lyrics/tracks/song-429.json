@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "key": "song-429",
+  "songId": 429,
+  "songName": "所以我选择被人讨厌",
+  "rowKey": "所以我选择被人讨厌",
+  "displaySongName": "所以我选择被人讨厌",
+  "artist": "",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "曲名照分P，原曲信息未核实。",
+  "audio": {
+    "url": "assets/audio/song_428.m4a?v=bd1113a118aa",
+    "sha256": "bd1113a118aafee148bcc3513d63705023209e5f0bd101b95e02b3a236866c87"
+  },
+  "retrievedAt": "2026-12-02T04:45:21.918Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%89%80%E4%BB%A5%E6%88%91%E9%80%89%E6%8B%A9%E8%A2%AB%E4%BA%BA%E8%AE%A8%E5%8E%8C&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1494001389,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "Soda纯白",
+          "洛天依Official"
+        ],
+        "album": "现实逃避Project",
+        "durationMs": 248200,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1500530790,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "萤火"
+        ],
+        "album": "所以我选择被人讨厌",
+        "durationMs": 247677,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2095075801,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "苏伊翎"
+        ],
+        "album": "所以我选择被人讨厌",
+        "durationMs": 247111,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1952597020,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "四月"
+        ],
+        "album": "所以我选择被讨厌",
+        "durationMs": 247222,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1847219207,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "梦儿酱啊"
+        ],
+        "album": "梦儿酱的大白嗓",
+        "durationMs": 247248,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1838349010,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "Tsukui",
+          "徵羽摩柯"
+        ],
+        "album": "所以我选择被人讨厌",
+        "durationMs": 245028,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1988151647,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "夏季八畅"
+        ],
+        "album": "夏季八畅",
+        "durationMs": 193422,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2135563258,
+        "name": "所以我选择被人讨厌",
+        "artists": [
+          "归然VIUA"
+        ],
+        "album": "热の翻唱",
+        "durationMs": 248470,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 429,
+      "song_name": "所以我选择被人讨厌",
+      "show_as_song_name": "",
+      "display_song_name": "所以我选择被人讨厌",
+      "artist": "",
+      "artist_search": "",
+      "feat_artist": "",
+      "remark": "曲名照分P，原曲信息未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "待复核",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=18",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "所以我选择被人讨厌",
+      "key": "song-429",
+      "audio": "assets/audio/song_428.m4a?v=bd1113a118aa"
+    },
+    "sourceId": 1494001389,
+    "sourcePath": "sources/1494001389.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1494001389",
+    "selected": {
+      "id": 1494001389,
+      "name": "所以我选择被人讨厌",
+      "artists": [
+        "Soda纯白",
+        "洛天依Official"
+      ],
+      "album": "现实逃避Project",
+      "durationMs": 248200,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 41
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "key": "song-416",
+  "songId": 416,
+  "songName": "Mirairo Rider",
+  "rowKey": "Mirairo Rider",
+  "displaySongName": "Mirairo Rider",
+  "artist": "塞壬唱片-MSR",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "明日方舟塞壬唱片 EP；中文/日文两版并存，演唱语言未核实。",
+  "audio": {
+    "url": "assets/audio/song_415.m4a?v=19aba1b5458b",
+    "sha256": "19aba1b5458b473064750ab397d482a5a50a620fcf36fe6db137c98315cdcd6e"
+  },
+  "retrievedAt": "2026-12-02T04:45:29.513Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=Mirairo%20Rider&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=Mirairo%20Rider%20%E5%A1%9E%E5%A3%AC%E5%94%B1%E7%89%87-MSR&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 3434318434,
+        "name": "Mirairo Rider",
+        "artists": [
+          "语岚Yoran"
+        ],
+        "album": "Mirairo Rider（四语版）",
+        "durationMs": 240672,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3419554360,
+        "name": "Mirairo Rider",
+        "artists": [
+          "柒月"
+        ],
+        "album": "Mirairo Rider",
+        "durationMs": 219506,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3412097065,
+        "name": "Mirairo Rider (Chinese Ver.)",
+        "artists": [
+          "铁痕电台-MSR",
+          "多多poi"
+        ],
+        "album": "Mirairo Rider",
+        "durationMs": 237446,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 3412097066,
+        "name": "Mirairo Rider (Japanese Ver.)",
+        "artists": [
+          "铁痕电台-MSR",
+          "佐々木李子"
+        ],
+        "album": "Mirairo Rider",
+        "durationMs": 237446,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 3412097977,
+        "name": "Mirairo Rider (English Ver.)",
+        "artists": [
+          "铁痕电台-MSR",
+          "Maddie Matsumoto"
+        ],
+        "album": "Mirairo Rider",
+        "durationMs": 237480,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 3412097067,
+        "name": "Mirairo Rider (Korean Ver.)",
+        "artists": [
+          "铁痕电台-MSR",
+          "Jin-ah Kim"
+        ],
+        "album": "Mirairo Rider",
+        "durationMs": 237480,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 3419578352,
+        "name": "Mirairo Rider（梨诺EP三语版）",
+        "artists": [
+          "绮拉_Kirara"
+        ],
+        "album": "甜妹拯救世界",
+        "durationMs": 237446,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 3412097068,
+        "name": "Mirairo Rider (Instrumental)",
+        "artists": [
+          "铁痕电台-MSR"
+        ],
+        "album": "Mirairo Rider",
+        "durationMs": 237446,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 416,
+      "song_name": "Mirairo Rider",
+      "show_as_song_name": "",
+      "display_song_name": "Mirairo Rider",
+      "artist": "塞壬唱片-MSR",
+      "artist_search": "塞壬唱片-MSR",
+      "feat_artist": "",
+      "remark": "明日方舟塞壬唱片 EP；中文/日文两版并存，演唱语言未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "游戏、翻唱、待复核",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=1",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "Mirairo Rider",
+      "key": "song-416",
+      "audio": "assets/audio/song_415.m4a?v=19aba1b5458b"
+    },
+    "sourceId": 3419554360,
+    "sourcePath": "sources/3419554360.json",
+    "sourceUrl": "https://music.163.com/#/song?id=3419554360",
+    "selected": {
+      "id": 3419554360,
+      "name": "Mirairo Rider",
+      "artists": [
+        "柒月"
+      ],
+      "album": "Mirairo Rider",
+      "durationMs": 219506,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 36
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

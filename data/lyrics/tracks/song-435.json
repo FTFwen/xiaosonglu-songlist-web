@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "key": "song-435",
+  "songId": 435,
+  "songName": "優しい恋人",
+  "rowKey": "優しい恋人",
+  "displaySongName": "優しい恋人",
+  "artist": "しまも",
+  "language": "日文",
+  "derivative": false,
+  "edition": "",
+  "remark": "しまも（shimamo）作品；原曲信息按分P标题，未逐条核实编曲版本。",
+  "audio": {
+    "url": "assets/audio/song_434.m4a?v=e4693fb1abc4",
+    "sha256": "e4693fb1abc492b42f3e79e87563673ee5176e1d7768ae9f78975b04ee08cab8"
+  },
+  "retrievedAt": "2026-12-02T05:26:43.465Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%84%AA%E3%81%97%E3%81%84%E6%81%8B%E4%BA%BA&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E5%84%AA%E3%81%97%E3%81%84%E6%81%8B%E4%BA%BA%20%E3%81%97%E3%81%BE%E3%82%82&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2016988838,
+        "name": "優しい恋人",
+        "artists": [
+          "しまも"
+        ],
+        "album": "優しい恋人",
+        "durationMs": 342245,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 3391145955,
+        "name": "優しい恋人",
+        "artists": [
+          "namaradabesa"
+        ],
+        "album": "優しい恋人",
+        "durationMs": 264679,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3452041365,
+        "name": "優しい恋人",
+        "artists": [
+          "Anan"
+        ],
+        "album": "anan翻唱合集",
+        "durationMs": 348497,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3364868665,
+        "name": "優しい恋人",
+        "artists": [
+          "樱羽艾玛の消失"
+        ],
+        "album": "",
+        "durationMs": 342015,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3388411557,
+        "name": "優しい恋人（温柔的恋人） | Ai异世界情绪",
+        "artists": [
+          "藍蓮花丶"
+        ],
+        "album": "Ai异世界情绪",
+        "durationMs": 342245,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 2118146312,
+        "name": "優しい恋人(温柔的恋人）",
+        "artists": [
+          "团团大王"
+        ],
+        "album": "TUANmissU",
+        "durationMs": 116616,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 2677417770,
+        "name": "優しい恋人たち",
+        "artists": [
+          "Ai-BGM"
+        ],
+        "album": "ラウンジに響くサックスの音色",
+        "durationMs": 111400,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 2663045488,
+        "name": "優しい恋人（coverしまも）",
+        "artists": [
+          "りぎ"
+        ],
+        "album": "リぎのうた",
+        "durationMs": 346032,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 435,
+      "song_name": "優しい恋人",
+      "show_as_song_name": "",
+      "display_song_name": "優しい恋人",
+      "artist": "しまも",
+      "artist_search": "しまも",
+      "feat_artist": "",
+      "remark": "しまも（shimamo）作品；原曲信息按分P标题，未逐条核实编曲版本。",
+      "tone": "",
+      "language": "日文",
+      "type": "J-Pop",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=3",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-11-27",
+      "row_key": "優しい恋人",
+      "key": "song-435",
+      "audio": "assets/audio/song_434.m4a?v=e4693fb1abc4"
+    },
+    "sourceId": 2016988838,
+    "sourcePath": "sources/2016988838.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2016988838",
+    "selected": {
+      "id": 2016988838,
+      "name": "優しい恋人",
+      "artists": [
+        "しまも"
+      ],
+      "album": "優しい恋人",
+      "durationMs": 342245,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 60
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 339.749,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-435",
+      "rowKey": "優しい恋人",
+      "audioSha256": "e4693fb1abc492b42f3e79e87563673ee5176e1d7768ae9f78975b04ee08cab8",
+      "sourceId": 2016988838,
+      "sourceSha256": "f41b9081c84e8a2ba6d4573a34e6f9420fd5ab2429bc4b3511d192d180d04de3",
+      "durationSeconds": 339.749354,
+      "humanVerified": false,
+      "evidenceSha256": "9c681eb46e272a9adfb1c99115fd7231e134531d80730896e873f2bcd4a5a6b6",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 0.741,
+          "sourceText": "ごめんねなんて言わないで",
+          "audioStart": 0,
+          "audioEnd": 3.68,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 4.35,
+          "sourceText": "夜の片隅で抱いて",
+          "audioStart": 3.94,
+          "audioEnd": 7.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 7.865,
+          "sourceText": "電話越しの優しい声",
+          "audioStart": 7.2,
+          "audioEnd": 10.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 11.382,
+          "sourceText": "まるで恋人みたい",
+          "audioStart": 10.52,
+          "audioEnd": 14.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 15.178,
+          "sourceText": "本当最低な人ね",
+          "audioStart": 14.32,
+          "audioEnd": 17.96,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 18.692,
+          "sourceText": "だけど大好きな人ね",
+          "audioStart": 17.96,
+          "audioEnd": 21.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 22.208,
+          "sourceText": "あなたなしで育っていくこの恋",
+          "audioStart": 21.6,
+          "audioEnd": 26.98,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 31.475,
+          "sourceText": "優しいその目だけは",
+          "audioStart": 30.06,
+          "audioEnd": 36.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 37.201,
+          "sourceText": "見つめてよほら ねぇ",
+          "audioStart": 36.6,
+          "audioEnd": 44.14,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 45.113,
+          "sourceText": "さよならのキスは私の",
+          "audioStart": 44.86,
+          "audioEnd": 50.48,
+          "similarity": 0.9473684210526315,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 51.139,
+          "sourceText": "また心を弱くするの",
+          "audioStart": 51.08,
+          "audioEnd": 56.2,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 59.433,
+          "sourceText": "最低な言葉だと",
+          "audioStart": 58.260000000000005,
+          "audioEnd": 62.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 63.067,
+          "sourceText": "分かってるけれど",
+          "audioStart": 62.28,
+          "audioEnd": 65.3,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 66.079,
+          "sourceText": "これ以上",
+          "audioStart": 65.3,
+          "audioEnd": 67.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 68.104,
+          "sourceText": "私を悲しませたりはしないでよ",
+          "audioStart": 67.2,
+          "audioEnd": 75.08,
+          "similarity": 0.9629629629629629,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 75.738,
+          "sourceText": "ごめんねなんて言わないで",
+          "audioStart": 75.08,
+          "audioEnd": 78.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 79.502,
+          "sourceText": "夜の片隅で抱いて",
+          "audioStart": 78.94,
+          "audioEnd": 82.38,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 83.017,
+          "sourceText": "私だけに見せる笑顔",
+          "audioStart": 82.38,
+          "audioEnd": 85.14,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 86.531,
+          "sourceText": "まるで恋人みたい",
+          "audioStart": 85.88,
+          "audioEnd": 89.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 90.294,
+          "sourceText": "本当最低な人ね",
+          "audioStart": 89.54,
+          "audioEnd": 93.24,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 93.807,
+          "sourceText": "だけど大好きな人ね",
+          "audioStart": 93.24,
+          "audioEnd": 96.86,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 97.571,
+          "sourceText": "あなたなしで育っていくこの恋",
+          "audioStart": 96.86,
+          "audioEnd": 102.8,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 116.15,
+          "sourceText": "あの日のまま この目だけを",
+          "audioStart": 115.02,
+          "audioEnd": 122.54,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 123.176,
+          "sourceText": "見つめてよほら ねぇ",
+          "audioStart": 122.54,
+          "audioEnd": 126.62,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 131.05,
+          "sourceText": "1人じゃないと言ってたよね",
+          "audioStart": 131.68,
+          "audioEnd": 136.1,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 137.332,
+          "sourceText": "もう強くはなれないよ",
+          "audioStart": 136.1,
+          "audioEnd": 142.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 145.448,
+          "sourceText": "最低な結末と",
+          "audioStart": 144.44000000000003,
+          "audioEnd": 148.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 149.191,
+          "sourceText": "分かってはいるの",
+          "audioStart": 148.56,
+          "audioEnd": 150.82,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 152.209,
+          "sourceText": "\"好き\"って言ってよ 今も",
+          "audioStart": 151.46,
+          "audioEnd": 157.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 158.131,
+          "sourceText": "さよならって言わないで",
+          "audioStart": 157.48,
+          "audioEnd": 161.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 161.9,
+          "sourceText": "夜の片隅で泣いて",
+          "audioStart": 161.29041758241758,
+          "audioEnd": 161.3404175824176,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 165.411,
+          "sourceText": "あなたと見た",
+          "audioStart": 164.84,
+          "audioEnd": 166.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 167.168,
+          "sourceText": "空、風の音、景色",
+          "audioStart": 166.58,
+          "audioEnd": 169.22,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 169.928,
+          "sourceText": "忘れはしない",
+          "audioStart": 169.22,
+          "audioEnd": 171.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 172.687,
+          "sourceText": "君と半分こしたいの",
+          "audioStart": 171.8,
+          "audioEnd": 175.64,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 176.2,
+          "sourceText": "この悲しみも全部",
+          "audioStart": 175.64,
+          "audioEnd": 179.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 179.714,
+          "sourceText": "私だけじゃ抱えきれぬこの恋",
+          "audioStart": 179.06,
+          "audioEnd": 187.8,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 191.615,
+          "sourceText": "あなたと出逢えて芽生えた感情",
+          "audioStart": 190.64,
+          "audioEnd": 194.62,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 195.378,
+          "sourceText": "何度も1人でさよならしたの",
+          "audioStart": 194.62,
+          "audioEnd": 197.8,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 198.893,
+          "sourceText": "笑って、いつも笑ってたよね",
+          "audioStart": 198.2,
+          "audioEnd": 204.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 204.919,
+          "sourceText": "だけどこの気持ち想い全ては痛みに",
+          "audioStart": 204.04,
+          "audioEnd": 208.96,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 209.433,
+          "sourceText": "変わってしまうからもう嫌なんだ",
+          "audioStart": 208.96,
+          "audioEnd": 212.24,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 212.947,
+          "sourceText": "分かって、",
+          "audioStart": 212.71,
+          "audioEnd": 215.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 216.874,
+          "sourceText": "傷ついてもまだ愛おしいんだ",
+          "audioStart": 216.19999999999996,
+          "audioEnd": 223.04,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 260.866,
+          "sourceText": "最後の最後まで",
+          "audioStart": 260,
+          "audioEnd": 263.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 264.376,
+          "sourceText": "優しい人",
+          "audioStart": 263.46,
+          "audioEnd": 266.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 267.394,
+          "sourceText": "ごめんねなんて言わないで",
+          "audioStart": 266.36,
+          "audioEnd": 269.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 270.445,
+          "sourceText": "全て忘れたいよ 愛で",
+          "audioStart": 269.98,
+          "audioEnd": 273.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 274.208,
+          "sourceText": "あなたと見た月夜の空",
+          "audioStart": 273.62,
+          "audioEnd": 276.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 277.723,
+          "sourceText": "泣きたいほどに綺麗",
+          "audioStart": 276.98,
+          "audioEnd": 279.72,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 281.488,
+          "sourceText": "本当最低な人ね",
+          "audioStart": 281.06,
+          "audioEnd": 284.5,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 285.003,
+          "sourceText": "だけど 大好きな人ね",
+          "audioStart": 284.5,
+          "audioEnd": 288.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 289.073,
+          "sourceText": "あなたなしで育ててきたこの恋",
+          "audioStart": 288.22,
+          "audioEnd": 295.24,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 296.096,
+          "sourceText": "あなたなしで育っていくこの恋",
+          "audioStart": 295.24,
+          "audioEnd": 304.5,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

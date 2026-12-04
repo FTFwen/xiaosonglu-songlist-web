@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "key": "song-425",
+  "songId": 425,
+  "songName": "心上秋",
+  "rowKey": "心上秋",
+  "displaySongName": "心上秋",
+  "artist": "忘川风华录 / 星尘",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "忘川风华录第七首原创，litterzy 曲、冉语优词、星尘演唱（萌娘百科、百度百科）。",
+  "audio": {
+    "url": "assets/audio/song_424.m4a?v=b532eb388964",
+    "sha256": "b532eb3889642a8710bc071499ad389ec989e263012ff0281ddaee5ecf702572"
+  },
+  "retrievedAt": "2026-12-02T04:45:23.760Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%BF%83%E4%B8%8A%E7%A7%8B&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E5%BF%83%E4%B8%8A%E7%A7%8B%20%E5%BF%98%E5%B7%9D%E9%A3%8E%E5%8D%8E%E5%BD%95%20%2F%20%E6%98%9F%E5%B0%98&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1328004148,
+        "name": "心上秋",
+        "artists": [
+          "忘川风华录",
+          "星尘"
+        ],
+        "album": "心上秋",
+        "durationMs": 210000,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1330289361,
+        "name": "心上秋",
+        "artists": [
+          "三无Marblue"
+        ],
+        "album": "心上秋（翻自：忘川风华录）",
+        "durationMs": 210000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1328702094,
+        "name": "心上秋",
+        "artists": [
+          "哦漏"
+        ],
+        "album": "心上秋",
+        "durationMs": 210000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1329008727,
+        "name": "心上秋",
+        "artists": [
+          "祖娅纳惜"
+        ],
+        "album": "心上秋",
+        "durationMs": 210128,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2706080548,
+        "name": "心上秋",
+        "artists": [
+          "晨栀"
+        ],
+        "album": "心上秋",
+        "durationMs": 209334,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2110276778,
+        "name": "心上秋",
+        "artists": [
+          "染霜华原创音乐",
+          "馒头妞"
+        ],
+        "album": "心上秋",
+        "durationMs": 207887,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1375254783,
+        "name": "心上秋",
+        "artists": [
+          "茶了了"
+        ],
+        "album": "心上秋",
+        "durationMs": 209488,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 28765210,
+        "name": "心上秋",
+        "artists": [
+          "小W"
+        ],
+        "album": "醉古风",
+        "durationMs": 313124,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 425,
+      "song_name": "心上秋",
+      "show_as_song_name": "",
+      "display_song_name": "心上秋",
+      "artist": "忘川风华录 / 星尘",
+      "artist_search": "忘川风华录 / 星尘",
+      "feat_artist": "",
+      "remark": "忘川风华录第七首原创，litterzy 曲、冉语优词、星尘演唱（萌娘百科、百度百科）。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、国风、中V、翻唱",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=14",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "心上秋",
+      "key": "song-425",
+      "audio": "assets/audio/song_424.m4a?v=b532eb388964"
+    },
+    "sourceId": 1328004148,
+    "sourcePath": "sources/1328004148.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1328004148",
+    "selected": {
+      "id": 1328004148,
+      "name": "心上秋",
+      "artists": [
+        "忘川风华录",
+        "星尘"
+      ],
+      "album": "心上秋",
+      "durationMs": 210000,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 29
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

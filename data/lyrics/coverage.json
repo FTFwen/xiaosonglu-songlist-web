@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T02:23:04.733Z",
-  "expected": 430,
-  "processed": 430,
+  "generatedAt": "2026-12-04T04:30:46.141Z",
+  "expected": 454,
+  "processed": 454,
   "matchCounts": {
-    "candidate_review_required": 62,
-    "matched": 346,
+    "candidate_review_required": 74,
+    "matched": 358,
     "no_timed_lyrics": 3,
     "not_found": 2,
     "version_review_required": 17
   },
   "alignmentCounts": {
-    "anchor_not_found": 61,
+    "anchor_not_found": 60,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 338,
-    "pending_asr": 4,
+    "asr_local_section_candidate": 339,
+    "pending_asr": 28,
     "spotcheck_review_required": 2,
     "unavailable": 7,
     "version_review_required": 17
   },
-  "withAudio": 428,
-  "withTimedSource": 425,
+  "withAudio": 452,
+  "withTimedSource": 449,
   "humanVerified": 0,
   "syncReady": 0,
   "notes": [
@@ -29,7 +29,7 @@
     "Pending, wrong-language and ambiguous versions must never be rendered as verified synchronized lyrics",
     "withTimedSource includes unresolved candidates and version-review sources; use workMatched for accepted work-level matches"
   ],
-  "workMatched": 346,
-  "unresolvedTimedSources": 79,
+  "workMatched": 358,
+  "unresolvedTimedSources": 91,
   "asrConsistentDrafts": 1
 }

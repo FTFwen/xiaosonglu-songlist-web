@@ -8,8 +8,8 @@
   "language": "日文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_87.m4a?v=1f425c4cc7db",
-    "sha256": "1f425c4cc7db2effdc6414d234624db1c942f89dbe76deb87f1a96a5d4776024"
+    "url": "assets/audio/song_87.m4a?v=6255612e19bb",
+    "sha256": "6255612e19bb7958dbbf9fc7bb5e2be9149cd9fa084221f539afae00a0196bae"
   },
   "retrievedAt": "2026-11-16T03:57:39.874Z",
   "match": {
@@ -135,27 +135,9 @@
     "timedLineCount": 54
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-6-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 234.754,
-    "sourceFirstLine": {
-      "t": 9.873,
-      "text": "そこに愛、集った"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 15.18,
-      "endSeconds": 19.58,
-      "similarity": 0.26666666666666666,
-      "recognizedText": "愛の時間のもっと",
-      "meanProbability": 0.722,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false
   },
   "rowKey": "プロポーズ",
   "edition": "",

@@ -11,8 +11,8 @@
   "edition": "",
   "remark": "桐人今天睡大觉「全自动歌切项目」2026.10.21 歌切合集第 7 分P（章节「07_蓝精灵 - 儿歌多多」）。弹幕02:18–02:22 儿歌回簇位置与之吻合。本场括号歌词弹幕为 0，仅以合集章节 + 简介日期确认；未定位回放时间点。",
   "audio": {
-    "url": "assets/audio/song_331.m4a?v=4214a2eec7a7",
-    "sha256": "4214a2eec7a75ab881d5d69ea9e151a0b4c5001d2af9f75781432a797e8db52d"
+    "url": "assets/audio/song_331.m4a?v=9f22c7bb009e",
+    "sha256": "9f22c7bb009eef84c9769a29e12dd002f0d7e28967fcb55a0b17e20e768c7502"
   },
   "retrievedAt": "2026-11-16T04:13:19.282Z",
   "match": {
@@ -159,160 +159,8 @@
     "timedLineCount": 23
   },
   "alignment": {
-    "status": "asr_local_section_candidate",
-    "evidencePath": "evidence/song-332-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 121.023,
-    "sourceFirstLine": {
-      "t": 0.363,
-      "text": "樊竹青-蓝精灵"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 1.54,
-      "endSeconds": 2.12,
-      "similarity": 0,
-      "recognizedText": "我",
-      "meanProbability": 0.019,
-      "tokenPrefixOnly": false
-    },
+    "status": "pending_asr",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
-    "liveSectionAlignment": {
-      "schemaVersion": 1,
-      "method": "whole-live-asr+fuzzy-ordered-sections",
-      "model": "whisper-medium",
-      "alignmentAlgorithmVersion": 3,
-      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
-      "key": "song-332",
-      "rowKey": "蓝精灵",
-      "audioSha256": "4214a2eec7a75ab881d5d69ea9e151a0b4c5001d2af9f75781432a797e8db52d",
-      "sourceId": 233293,
-      "sourceSha256": "3dd1a3f761b05672055daf21ed382992d88dfeef09038f3a338d181ff1389fc4",
-      "durationSeconds": 121.023333,
-      "humanVerified": false,
-      "evidenceSha256": "fb853766dc7bebd327e20ce5d944f9027dfa73c03a587adc92d4f5ee0234ca65",
-      "sections": [
-        {
-          "sourceIndices": [
-            7,
-            8,
-            9,
-            10,
-            11,
-            19,
-            20,
-            21,
-            22,
-            23,
-            24
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "sourceIndex": 7,
-          "sourceTime": 26.64,
-          "sourceText": "他们善良勇敢相互都关心",
-          "audioStart": 30,
-          "audioEnd": 33.26,
-          "similarity": 0.631578947368421,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 8,
-          "sourceTime": 30.315,
-          "sourceText": "欧，可爱的蓝精灵",
-          "audioStart": 34.46,
-          "audioEnd": 35.84,
-          "similarity": 0.7272727272727273,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 9,
-          "sourceTime": 35.464,
-          "sourceText": "可爱的蓝精灵！",
-          "audioStart": 38.62,
-          "audioEnd": 40.36,
-          "similarity": 0.8,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 10,
-          "sourceTime": 39.964,
-          "sourceText": "他们齐心合力开动脑筋斗败了格格巫",
-          "audioStart": 42.72,
-          "audioEnd": 47.32,
-          "similarity": 0.802409638554217,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 11,
-          "sourceTime": 44.464,
-          "sourceText": "他们唱歌跳舞快乐多欢欣",
-          "audioStart": 47.32,
-          "audioEnd": 50.34,
-          "similarity": 0.9523809523809523,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 19,
-          "sourceTime": 87.975,
-          "sourceText": "他们齐心合力开动脑筋斗败了格格巫",
-          "audioStart": 91.04,
-          "audioEnd": 94.68,
-          "similarity": 0.6206896551724138,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 20,
-          "sourceTime": 92.927,
-          "sourceText": "他们唱歌跳舞快乐多欢欣",
-          "audioStart": 96,
-          "audioEnd": 98.82,
-          "similarity": 0.8571428571428571,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 21,
-          "sourceTime": 97.578,
-          "sourceText": "欧，可爱的蓝精灵",
-          "audioStart": 101.12,
-          "audioEnd": 104.34,
-          "similarity": 0.9230769230769231,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 22,
-          "sourceTime": 102.33,
-          "sourceText": "可爱的蓝精灵！",
-          "audioStart": 105.62,
-          "audioEnd": 109.66,
-          "similarity": 1,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 23,
-          "sourceTime": 106.88,
-          "sourceText": "他们齐心合力开动脑筋斗败了格格巫",
-          "audioStart": 109.66,
-          "audioEnd": 113.1,
-          "similarity": 0.6206896551724138,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 24,
-          "sourceTime": 112.531,
-          "sourceText": "他们唱歌跳舞快乐多欢欣",
-          "audioStart": 115.38,
-          "audioEnd": 118.48,
-          "similarity": 0.8571428571428571,
-          "kind": "observed"
-        }
-      ],
-      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
-    }
+    "humanVerified": false
   }
 }

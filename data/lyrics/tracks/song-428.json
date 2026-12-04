@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "key": "song-428",
+  "songId": 428,
+  "songName": "开心往前飞",
+  "rowKey": "开心往前飞",
+  "displaySongName": "开心往前飞",
+  "artist": "",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "儿歌，出处未核实。",
+  "audio": {
+    "url": "assets/audio/song_427.m4a?v=8571f6b74891",
+    "sha256": "8571f6b74891f3c80121ff6b3fa060fb2d6d233284dce63ed1dfc08d91a3b52f"
+  },
+  "retrievedAt": "2026-12-02T04:45:19.379Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%BC%80%E5%BF%83%E5%BE%80%E5%89%8D%E9%A3%9E&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2652380330,
+        "name": "开心往前飞",
+        "artists": [
+          "VIVI"
+        ],
+        "album": "开心往前飞",
+        "durationMs": 77008,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1934644244,
+        "name": "开心往前飞",
+        "artists": [
+          "女老板孟厌男"
+        ],
+        "album": "大人都是神经病",
+        "durationMs": 105280,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1463144512,
+        "name": "开心往前飞",
+        "artists": [
+          "长乐Raku"
+        ],
+        "album": "少女の翻唱",
+        "durationMs": 78546,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3397926309,
+        "name": "开心往前飞",
+        "artists": [
+          "云朵唱儿歌",
+          "番茄OST"
+        ],
+        "album": "开心往前飞",
+        "durationMs": 144000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3389451128,
+        "name": "开心往前飞",
+        "artists": [
+          "DJ金木"
+        ],
+        "album": "开心往前飞",
+        "durationMs": 73195,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1955692046,
+        "name": "开心往前飞",
+        "artists": [
+          "別熬夜"
+        ],
+        "album": "开心超人",
+        "durationMs": 78576,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3341157000,
+        "name": "开心往前飞 原版",
+        "artists": [
+          "音乐"
+        ],
+        "album": "开心超人",
+        "durationMs": 77688,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 2756355628,
+        "name": "开心往前飞 [2010年开心超人OP]",
+        "artists": [
+          "Power Outage Today 今日打烊"
+        ],
+        "album": "朋克摧毁童年！！！",
+        "durationMs": 71316,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 428,
+      "song_name": "开心往前飞",
+      "show_as_song_name": "",
+      "display_song_name": "开心往前飞",
+      "artist": "",
+      "artist_search": "",
+      "feat_artist": "",
+      "remark": "儿歌，出处未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "儿歌、待复核",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=17",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "开心往前飞",
+      "key": "song-428",
+      "audio": "assets/audio/song_427.m4a?v=8571f6b74891"
+    },
+    "sourceId": 2652380330,
+    "sourcePath": "sources/2652380330.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2652380330",
+    "selected": {
+      "id": 2652380330,
+      "name": "开心往前飞",
+      "artists": [
+        "VIVI"
+      ],
+      "album": "开心往前飞",
+      "durationMs": 77008,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 20
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

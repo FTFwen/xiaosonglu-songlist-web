@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "key": "song-423",
+  "songId": 423,
+  "songName": "東京フラッシュ",
+  "rowKey": "東京フラッシュ",
+  "displaySongName": "東京フラッシュ",
+  "artist": "Vaundy",
+  "language": "日文",
+  "derivative": false,
+  "edition": "",
+  "remark": "分P 标注「秒开但是绿四句」，只唱了四句。",
+  "audio": {
+    "url": "assets/audio/song_422.m4a?v=9aa4bf083066",
+    "sha256": "9aa4bf08306689ab0fa5de80b5c5406435fb7edcdb4e3400330b5118e57245f7"
+  },
+  "retrievedAt": "2026-12-02T04:45:15.952Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%9D%B1%E4%BA%AC%E3%83%95%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%9D%B1%E4%BA%AC%E3%83%95%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%20Vaundy&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1442021148,
+        "name": "東京フラッシュ",
+        "artists": [
+          "Vaundy"
+        ],
+        "album": "Tokyo Flash",
+        "durationMs": 258857,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1450926258,
+        "name": "東京フラッシュ",
+        "artists": [
+          "Vaundy"
+        ],
+        "album": "strobo",
+        "durationMs": 258857,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 3395699683,
+        "name": "東京フラッシュ",
+        "artists": [
+          "Rika"
+        ],
+        "album": "Tokyo Flash",
+        "durationMs": 255512,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1894541011,
+        "name": "東京フラッシュ",
+        "artists": [
+          "夹心饼干"
+        ],
+        "album": "（Cover）東京フラッシュ/Vaundy",
+        "durationMs": 260440,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2649017250,
+        "name": "東京フラッシュ",
+        "artists": [
+          "化步"
+        ],
+        "album": "東京フラッシュ - Vaundy covered by 明透",
+        "durationMs": 260088,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2624158615,
+        "name": "東京フラッシュ",
+        "artists": [
+          "烬煊"
+        ],
+        "album": "（cover）Tokyo Flash （东京闪景）/ Vaundy",
+        "durationMs": 258979,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3428250277,
+        "name": "東京フラッシュ (DOME TOUR 2026 ”SILENCE”)",
+        "artists": [
+          "Vaundy"
+        ],
+        "album": "Vaundy DOME TOUR 2026 \"SILENCE\" LIVE SELECTION from TOKYO DOME",
+        "durationMs": 266533,
+        "titleScore": 0.7,
+        "artistMatch": true,
+        "score": 0.76
+      },
+      {
+        "id": 3355975897,
+        "name": "東京フラッシュ／东京闪景",
+        "artists": [
+          "防滑啊"
+        ],
+        "album": "東京フラッシュ／东京闪景",
+        "durationMs": 104693,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 423,
+      "song_name": "東京フラッシュ",
+      "show_as_song_name": "",
+      "display_song_name": "東京フラッシュ",
+      "artist": "Vaundy",
+      "artist_search": "Vaundy",
+      "feat_artist": "",
+      "remark": "分P 标注「秒开但是绿四句」，只唱了四句。",
+      "tone": "",
+      "language": "日文",
+      "type": "J-Pop、翻唱",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=10",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "東京フラッシュ",
+      "key": "song-423",
+      "audio": "assets/audio/song_422.m4a?v=9aa4bf083066"
+    },
+    "sourceId": 1442021148,
+    "sourcePath": "sources/1442021148.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1442021148",
+    "selected": {
+      "id": 1442021148,
+      "name": "東京フラッシュ",
+      "artists": [
+        "Vaundy"
+      ],
+      "album": "Tokyo Flash",
+      "durationMs": 258857,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 61
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

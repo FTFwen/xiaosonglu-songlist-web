@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "key": "song-439",
+  "songId": 439,
+  "songName": "バレリーコ",
+  "rowKey": "バレリーコ",
+  "displaySongName": "バレリーコ",
+  "artist": "みきとP / GUMI",
+  "language": "日文",
+  "derivative": false,
+  "edition": "",
+  "remark": "みきとP feat. V3 GUMI（VocaDB 收录）。",
+  "audio": {
+    "url": "assets/audio/song_438.m4a?v=65f52e354e38",
+    "sha256": "65f52e354e38340993d026f19b86aedcd98e632a3231b4dcec6abf140945bdee"
+  },
+  "retrievedAt": "2026-12-02T05:26:44.797Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E3%83%90%E3%83%AC%E3%83%AA%E3%83%BC%E3%82%B3&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E3%83%90%E3%83%AC%E3%83%AA%E3%83%BC%E3%82%B3%20%E3%81%BF%E3%81%8D%E3%81%A8P%20%2F%20GUMI&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 29719537,
+        "name": "バレリーコ",
+        "artists": [
+          "GUMI",
+          "みきとP"
+        ],
+        "album": "GOOD SCHOOL GIRL (通常盤)",
+        "durationMs": 246400,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 434974556,
+        "name": "バレリーコ",
+        "artists": [
+          "あやぽんず*",
+          "みきとP"
+        ],
+        "album": "ぽんたすてぃっく!",
+        "durationMs": 246013,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 409031941,
+        "name": "バレリーコ",
+        "artists": [
+          "みきとP"
+        ],
+        "album": "MIKIROKU",
+        "durationMs": 247040,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 34228225,
+        "name": "バレリーコ",
+        "artists": [
+          "GUMI"
+        ],
+        "album": "最新热歌慢摇110",
+        "durationMs": 246400,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1818764582,
+        "name": "バレリーコ",
+        "artists": [
+          "みきとP",
+          "GUMI"
+        ],
+        "album": "EXIT TUNES PRESENTS Gumissimo from Megpoid ―10th ANNIVERSARY BEST―",
+        "durationMs": 247986,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1817733951,
+        "name": "バレリーコ",
+        "artists": [
+          "みきとP",
+          "GUMI"
+        ],
+        "album": "SPACE DIVE!! feat. GUMI from Megpoid",
+        "durationMs": 246400,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 40915690,
+        "name": "バレリーコ",
+        "artists": [
+          "鹿乃"
+        ],
+        "album": "メリー",
+        "durationMs": 247720,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 420500883,
+        "name": "バレリーコ",
+        "artists": [
+          "96猫"
+        ],
+        "album": "最新热歌慢摇114",
+        "durationMs": 247797,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 439,
+      "song_name": "バレリーコ",
+      "show_as_song_name": "",
+      "display_song_name": "バレリーコ",
+      "artist": "みきとP / GUMI",
+      "artist_search": "みきとP / GUMI",
+      "feat_artist": "",
+      "remark": "みきとP feat. V3 GUMI（VocaDB 收录）。",
+      "tone": "",
+      "language": "日文",
+      "type": "Vocaloid、J-Pop",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=13",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-11-27",
+      "row_key": "バレリーコ",
+      "key": "song-439",
+      "audio": "assets/audio/song_438.m4a?v=65f52e354e38"
+    },
+    "sourceId": 29719537,
+    "sourcePath": "sources/29719537.json",
+    "sourceUrl": "https://music.163.com/#/song?id=29719537",
+    "selected": {
+      "id": 29719537,
+      "name": "バレリーコ",
+      "artists": [
+        "GUMI",
+        "みきとP"
+      ],
+      "album": "GOOD SCHOOL GIRL (通常盤)",
+      "durationMs": 246400,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 37
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 243.751,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-439",
+      "rowKey": "バレリーコ",
+      "audioSha256": "65f52e354e38340993d026f19b86aedcd98e632a3231b4dcec6abf140945bdee",
+      "sourceId": 29719537,
+      "sourceSha256": "2a1db41ff61e7280f3e64a41064318e56a8efbc8b4694b72e4d6a62eee65b72b",
+      "durationSeconds": 243.750854,
+      "humanVerified": false,
+      "evidenceSha256": "fea720dc65a7fab4ac55060a2416a70673dbd10851dd29092dff9c7cba766787",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            10,
+            11,
+            12,
+            13,
+            20,
+            22,
+            23,
+            26,
+            27,
+            28,
+            29,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 45.19,
+          "sourceText": "ゆらり揺れるジャンパースカート　ひっそり覗くスラックス",
+          "audioStart": 44.48,
+          "audioEnd": 51.18,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 59.64,
+          "sourceText": "ねぇ　ディン・ディン・ダン♪　さあ　踊りましょう",
+          "audioStart": 59.13999999999999,
+          "audioEnd": 62.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 63.1,
+          "sourceText": "じょうずに飛び跳ねて　エッサホイサ",
+          "audioStart": 63.36484210526316,
+          "audioEnd": 63.414842105263155,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 66.29,
+          "sourceText": "劣等感　ほら恥ずかしい　それも人生だ",
+          "audioStart": 67.26,
+          "audioEnd": 71.68,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 72.44,
+          "sourceText": "ねぇ　ディン・ディン・ダン♪　さあ　踊りましょう",
+          "audioStart": 71.68,
+          "audioEnd": 75.58,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 122.31,
+          "sourceText": "教師の言葉も　ひぐらしの声も聞こえない　男女の関係",
+          "audioStart": 124.28,
+          "audioEnd": 129.28,
+          "similarity": 0.6111111111111112,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 133.51,
+          "sourceText": "じょうずに飛び跳ねて　エッサホイサ",
+          "audioStart": 132.74,
+          "audioEnd": 136.32,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 136.72,
+          "sourceText": "劣等感　ほら恥ずかしい　それも人生だ",
+          "audioStart": 137.66,
+          "audioEnd": 142.34,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 159.15,
+          "sourceText": "「･･･もう限界だ」",
+          "audioStart": 158.57999999999998,
+          "audioEnd": 160.06,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 171.94,
+          "sourceText": "もう限界だ",
+          "audioStart": 171.56,
+          "audioEnd": 172.94,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 186.05,
+          "sourceText": "ねぇ　先輩どうして泣いてるの？",
+          "audioStart": 186.98,
+          "audioEnd": 189.08,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 189.53,
+          "sourceText": "一緒に　アン・ドゥ・トロワして",
+          "audioStart": 189.08,
+          "audioEnd": 192.3,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 198.77,
+          "sourceText": "ねぇ　ディン・ディン・ダン♪　さあ　踊りましょう",
+          "audioStart": 198.26,
+          "audioEnd": 201.94,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 202.29,
+          "sourceText": "じょうずに飛び跳ねて　エッサホイサ",
+          "audioStart": 202.54249258160237,
+          "audioEnd": 202.5924925816024,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 205.51,
+          "sourceText": "劣等感　ほら恥ずかしい　それも人生だ",
+          "audioStart": 206.46,
+          "audioEnd": 210.98,
+          "similarity": 0.896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 211.59,
+          "sourceText": "ねぇ　グッバイ　最後に踊りましょう",
+          "audioStart": 211.73482794577686,
+          "audioEnd": 211.78482794577687,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 215.1,
+          "sourceText": "もっともっと激しく　エッサホイサ",
+          "audioStart": 214.78,
+          "audioEnd": 217.98,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

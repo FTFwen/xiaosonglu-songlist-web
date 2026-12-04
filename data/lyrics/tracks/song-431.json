@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "key": "song-431",
+  "songId": 431,
+  "songName": "红色高跟鞋",
+  "rowKey": "红色高跟鞋",
+  "displaySongName": "红色高跟鞋",
+  "artist": "蔡健雅",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2007 年蔡健雅作品。",
+  "audio": {
+    "url": "assets/audio/song_430.m4a?v=c60508c4fc55",
+    "sha256": "c60508c4fc55cb05ae3639d1075a984c4446fb8318e1be26680deb34f7d14546"
+  },
+  "retrievedAt": "2026-12-02T04:45:18.227Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E7%BA%A2%E8%89%B2%E9%AB%98%E8%B7%9F%E9%9E%8B&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E7%BA%A2%E8%89%B2%E9%AB%98%E8%B7%9F%E9%9E%8B%20%E8%94%A1%E5%81%A5%E9%9B%85&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 208902,
+        "name": "红色高跟鞋",
+        "artists": [
+          "蔡健雅"
+        ],
+        "album": "若你碰到他",
+        "durationMs": 206586,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1889435803,
+        "name": "红色高跟鞋",
+        "artists": [
+          "我请你吃葱花饼",
+          "蔡健雅"
+        ],
+        "album": "明晚",
+        "durationMs": 54718,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1917112606,
+        "name": "红色高跟鞋",
+        "artists": [
+          "蔡健雅",
+          "七落"
+        ],
+        "album": "七落的日常哼歌",
+        "durationMs": 29112,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2046829393,
+        "name": "红色高跟鞋",
+        "artists": [
+          "王小伟"
+        ],
+        "album": "红色高跟鞋蔡健雅，红色高跟鞋",
+        "durationMs": 206628,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3397046960,
+        "name": "红色高跟鞋",
+        "artists": [
+          "DJ阿驴"
+        ],
+        "album": "红色高跟鞋",
+        "durationMs": 116610,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2724099810,
+        "name": "红色高跟鞋",
+        "artists": [
+          "田蓓蕾"
+        ],
+        "album": "红色高跟鞋",
+        "durationMs": 208000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3399941008,
+        "name": "红色高跟鞋",
+        "artists": [
+          "DJ阿驴"
+        ],
+        "album": "红色高跟鞋",
+        "durationMs": 116349,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1442536532,
+        "name": "红色高跟鞋",
+        "artists": [
+          "喔喔"
+        ],
+        "album": "红色高跟鞋",
+        "durationMs": 243774,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 431,
+      "song_name": "红色高跟鞋",
+      "show_as_song_name": "",
+      "display_song_name": "红色高跟鞋",
+      "artist": "蔡健雅",
+      "artist_search": "蔡健雅",
+      "feat_artist": "",
+      "remark": "2007 年蔡健雅作品。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、翻唱",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=22",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "红色高跟鞋",
+      "key": "song-431",
+      "audio": "assets/audio/song_430.m4a?v=c60508c4fc55"
+    },
+    "sourceId": 208902,
+    "sourcePath": "sources/208902.json",
+    "sourceUrl": "https://music.163.com/#/song?id=208902",
+    "selected": {
+      "id": 208902,
+      "name": "红色高跟鞋",
+      "artists": [
+        "蔡健雅"
+      ],
+      "album": "若你碰到他",
+      "durationMs": 206586,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 25
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

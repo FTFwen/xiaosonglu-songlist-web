@@ -414,9 +414,9 @@
     "songName": "有点甜",
     "artist": "汪苏泷 / By2",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 165340,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -714,9 +714,9 @@
     "songName": "小幸运",
     "artist": "田馥甄",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 3343236872,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -1014,9 +1014,9 @@
     "songName": "情歌",
     "artist": "梁静茹",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 254059,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -1114,9 +1114,9 @@
     "songName": "死別",
     "artist": "シャノン、GUMI",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 2134872913,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -1574,9 +1574,9 @@
     "songName": "月灯りと氷晶核",
     "artist": "一二三 / 初音ミク",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 1375960068,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -2334,9 +2334,9 @@
     "songName": "余命3日少女",
     "artist": "プロペリン / VY1",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 3339196338,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -2734,9 +2734,9 @@
     "songName": "蓝精灵",
     "artist": "儿歌多多",
     "matchStatus": "candidate_review_required",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 233293,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "candidate_review_required",
     "offsetSeconds": null
   },
   {
@@ -2744,9 +2744,9 @@
     "songName": "我是一个粉刷匠",
     "artist": "儿歌多多",
     "matchStatus": "candidate_review_required",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 1417885728,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "candidate_review_required",
     "offsetSeconds": null
   },
   {
@@ -3660,6 +3660,46 @@
     "offsetSeconds": null
   },
   {
+    "key": "song-416",
+    "songName": "Mirairo Rider",
+    "artist": "塞壬唱片-MSR",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 3419554360,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-417",
+    "songName": "酸橙色信笺",
+    "artist": "塞壬唱片-MSR",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 3410744228,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-418",
+    "songName": "歌声与微笑",
+    "artist": "上海小荧星儿童合唱团",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 395460,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-419",
+    "songName": "种太阳",
+    "artist": "孙佳星",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 5240773,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
     "key": "song-42",
     "songName": "航向你的海岛",
     "artist": "泠鸢yousa",
@@ -3670,6 +3710,106 @@
     "offsetSeconds": null
   },
   {
+    "key": "song-420",
+    "songName": "勇气大爆发",
+    "artist": "土豆王国小乐队 / 奶糖乐团",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 3385618184,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-421",
+    "songName": "茉莉花",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1813555754,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-422",
+    "songName": "不怕",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 27946143,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-423",
+    "songName": "東京フラッシュ",
+    "artist": "Vaundy",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 1442021148,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-424",
+    "songName": "踏浪",
+    "artist": "沈雁",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 5286537,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-425",
+    "songName": "心上秋",
+    "artist": "忘川风华录 / 星尘",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 1328004148,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-426",
+    "songName": "不可道",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 1474489384,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-427",
+    "songName": "左手右手",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 394990,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-428",
+    "songName": "开心往前飞",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 2652380330,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-429",
+    "songName": "所以我选择被人讨厌",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 1494001389,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
     "key": "song-43",
     "songName": "外婆桥",
     "artist": "任然",
@@ -3677,6 +3817,106 @@
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 1393659632,
     "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-430",
+    "songName": "虚拟Paradise",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 2020622866,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-431",
+    "songName": "红色高跟鞋",
+    "artist": "蔡健雅",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 208902,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-432",
+    "songName": "爱恨的泪",
+    "artist": "",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 1847317779,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-433",
+    "songName": "地獄先生",
+    "artist": "なきそ (NAKISO) / 初音ミク",
+    "matchStatus": "candidate_review_required",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 22651158,
+    "reason": "candidate_review_required",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-434",
+    "songName": "歌に形はないけれど",
+    "artist": "doriko / 初音ミク",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 2090102775,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-435",
+    "songName": "優しい恋人",
+    "artist": "しまも",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 2016988838,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-436",
+    "songName": "ロミオとシンデレラ",
+    "artist": "doriko / 初音ミク",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 22635211,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-437",
+    "songName": "夜に駆ける",
+    "artist": "YOASOBI",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1409311773,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-438",
+    "songName": "离去之原",
+    "artist": "みきとP / 初音ミク",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 514765052,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-439",
+    "songName": "バレリーコ",
+    "artist": "みきとP / GUMI",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 29719537,
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -3724,10 +3964,10 @@
     "songName": "雨爱",
     "artist": "杨丞琳",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 316100,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
-    "offsetSeconds": -0.886
+    "reason": "matched",
+    "offsetSeconds": null
   },
   {
     "key": "song-49",
@@ -3814,9 +4054,9 @@
     "songName": "都落ち",
     "artist": "ヨルシカ",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 2036445126,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -3854,9 +4094,9 @@
     "songName": "プロポーズ",
     "artist": "なとり",
     "matchStatus": "matched",
-    "alignmentStatus": "anchor_not_found",
+    "alignmentStatus": "pending_asr",
     "sourceId": 2707202386,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -3954,9 +4194,9 @@
     "songName": "アスノヨゾラ哨戒班",
     "artist": "Orangestar / IA",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 30870173,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {

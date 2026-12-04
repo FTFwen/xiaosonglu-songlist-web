@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "key": "song-422",
+  "songId": 422,
+  "songName": "不怕",
+  "rowKey": "不怕",
+  "displaySongName": "不怕",
+  "artist": "",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "原唱未核实。",
+  "audio": {
+    "url": "assets/audio/song_421.m4a?v=ed4af28f2669",
+    "sha256": "ed4af28f26696c0c1fe5effc6817749c627ff45451060eb49bc8bf8b0ea693d9"
+  },
+  "retrievedAt": "2026-12-02T04:45:15.222Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E4%B8%8D%E6%80%95&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 27946143,
+        "name": "不怕",
+        "artists": [
+          "赵蓓",
+          "赵蕾"
+        ],
+        "album": "热门华语175",
+        "durationMs": 175203,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2042932972,
+        "name": "不怕",
+        "artists": [
+          "铁铁元"
+        ],
+        "album": "不怕",
+        "durationMs": 147040,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3369697057,
+        "name": "不怕",
+        "artists": [
+          "KONI可妮"
+        ],
+        "album": "不怕",
+        "durationMs": 174106,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3368821467,
+        "name": "不怕",
+        "artists": [
+          "林可期"
+        ],
+        "album": "不怕",
+        "durationMs": 192231,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 410801581,
+        "name": "不怕",
+        "artists": [
+          "Sanha"
+        ],
+        "album": "我的奇妙男友 电视剧原声带",
+        "durationMs": 239437,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3370170704,
+        "name": "不怕",
+        "artists": [
+          "郭靖"
+        ],
+        "album": "不怕",
+        "durationMs": 127044,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3384852226,
+        "name": "不怕（《神兵小将》动画片尾曲）",
+        "artists": [
+          "赵蕾",
+          "赵蓓"
+        ],
+        "album": "经典动漫歌曲合辑1",
+        "durationMs": 174419,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 1992762997,
+        "name": "不怕 (CD版)",
+        "artists": [
+          "赵蓓",
+          "赵蕾"
+        ],
+        "album": "不怕 (CD版)",
+        "durationMs": 183797,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 422,
+      "song_name": "不怕",
+      "show_as_song_name": "",
+      "display_song_name": "不怕",
+      "artist": "",
+      "artist_search": "",
+      "feat_artist": "",
+      "remark": "原唱未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "待复核",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=9",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "不怕",
+      "key": "song-422",
+      "audio": "assets/audio/song_421.m4a?v=ed4af28f2669"
+    },
+    "sourceId": 27946143,
+    "sourcePath": "sources/27946143.json",
+    "sourceUrl": "https://music.163.com/#/song?id=27946143",
+    "selected": {
+      "id": 27946143,
+      "name": "不怕",
+      "artists": [
+        "赵蓓",
+        "赵蕾"
+      ],
+      "album": "热门华语175",
+      "durationMs": 175203,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 34
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

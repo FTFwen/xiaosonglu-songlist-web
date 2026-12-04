@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "key": "song-427",
+  "songId": 427,
+  "songName": "左手右手",
+  "rowKey": "左手右手",
+  "displaySongName": "左手右手",
+  "artist": "",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "儿歌，原唱未核实。",
+  "audio": {
+    "url": "assets/audio/song_426.m4a?v=0bf9382b7e1e",
+    "sha256": "0bf9382b7e1e6baef7ccfb13f63a52fc5a6a51230c0818e26a8d63a2c704e204"
+  },
+  "retrievedAt": "2026-12-02T04:45:28.813Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%B7%A6%E6%89%8B%E5%8F%B3%E6%89%8B&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 394990,
+        "name": "左手右手",
+        "artists": [
+          "杨沛宜"
+        ],
+        "album": "喜羊羊与灰太狼之虎虎生威 电影原声大碟",
+        "durationMs": 161840,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2101475798,
+        "name": "左手右手",
+        "artists": [
+          "林怡婕"
+        ],
+        "album": "左手右手",
+        "durationMs": 186491,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3365597832,
+        "name": "左手右手",
+        "artists": [
+          "云朵唱儿歌"
+        ],
+        "album": "云朵在唱中文儿歌",
+        "durationMs": 161862,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2102354573,
+        "name": "左手右手",
+        "artists": [
+          "懒大王"
+        ],
+        "album": "左手右手（懒羊羊版）",
+        "durationMs": 182318,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2102316098,
+        "name": "左手右手",
+        "artists": [
+          "杨胖雨"
+        ],
+        "album": "左手右手",
+        "durationMs": 166708,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2064366373,
+        "name": "左手右手",
+        "artists": [
+          "WAIKIKI614_",
+          "刘Duang昂",
+          "BoMY_啵米",
+          "顾茶鸢",
+          "DKKK_flower"
+        ],
+        "album": "喜羊羊与灰太狼之虎虎生威-左手右手",
+        "durationMs": 161239,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 29561108,
+        "name": "左手右手",
+        "artists": [
+          "林一佳"
+        ],
+        "album": "爸爸给我讲故事",
+        "durationMs": 201760,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2013450781,
+        "name": "左手右手(0.8x)",
+        "artists": [
+          "饱饱不离谱"
+        ],
+        "album": "爱意随风起",
+        "durationMs": 70243,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 427,
+      "song_name": "左手右手",
+      "show_as_song_name": "",
+      "display_song_name": "左手右手",
+      "artist": "",
+      "artist_search": "",
+      "feat_artist": "",
+      "remark": "儿歌，原唱未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "儿歌、待复核",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=16",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "左手右手",
+      "key": "song-427",
+      "audio": "assets/audio/song_426.m4a?v=0bf9382b7e1e"
+    },
+    "sourceId": 394990,
+    "sourcePath": "sources/394990.json",
+    "sourceUrl": "https://music.163.com/#/song?id=394990",
+    "selected": {
+      "id": 394990,
+      "name": "左手右手",
+      "artists": [
+        "杨沛宜"
+      ],
+      "album": "喜羊羊与灰太狼之虎虎生威 电影原声大碟",
+      "durationMs": 161840,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 36
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

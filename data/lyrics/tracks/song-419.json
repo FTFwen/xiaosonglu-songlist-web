@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "key": "song-419",
+  "songId": 419,
+  "songName": "种太阳",
+  "rowKey": "种太阳",
+  "displaySongName": "种太阳",
+  "artist": "孙佳星",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "李冰雪词，王赴戎、徐沛东曲，1987 年孙佳星演唱（百度百科）。",
+  "audio": {
+    "url": "assets/audio/song_418.m4a?v=4830a5e47bc0",
+    "sha256": "4830a5e47bc0855dd3a890853da79784d955462a1ca03e969b21a339a3a632c0"
+  },
+  "retrievedAt": "2026-12-02T04:45:27.074Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E7%A7%8D%E5%A4%AA%E9%98%B3&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E7%A7%8D%E5%A4%AA%E9%98%B3%20%E5%AD%99%E4%BD%B3%E6%98%9F&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1298392080,
+        "name": "种太阳",
+        "artists": [
+          "孙佳星"
+        ],
+        "album": "孙佳星童年金曲（珍藏版）",
+        "durationMs": 122174,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1298511976,
+        "name": "种太阳",
+        "artists": [
+          "孙佳星"
+        ],
+        "album": "歌声伴随您---向改革开放30年致礼（22）",
+        "durationMs": 124186,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 5240773,
+        "name": "种太阳",
+        "artists": [
+          "孙佳星"
+        ],
+        "album": "中华儿歌珍藏集1",
+        "durationMs": 158586,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1417892397,
+        "name": "种太阳",
+        "artists": [
+          "贝乐虎儿歌"
+        ],
+        "album": "贝乐虎儿歌",
+        "durationMs": 91342,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 395468,
+        "name": "种太阳",
+        "artists": [
+          "中央人民广播电台少年广播合唱团"
+        ],
+        "album": "梦幻童年，甜美童歌 50首童年儿歌经典一",
+        "durationMs": 61000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1298401908,
+        "name": "种太阳",
+        "artists": [
+          "群星"
+        ],
+        "album": "少儿金曲---少年儿童电视歌唱大赛节目（2）",
+        "durationMs": 141348,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1914673917,
+        "name": "种太阳",
+        "artists": [
+          "新月合唱团",
+          "章中锦"
+        ],
+        "album": "中华儿歌金曲(1)",
+        "durationMs": 146506,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1323221953,
+        "name": "种太阳",
+        "artists": [
+          "王雪晶"
+        ],
+        "album": "青苹果 I",
+        "durationMs": 151849,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 419,
+      "song_name": "种太阳",
+      "show_as_song_name": "",
+      "display_song_name": "种太阳",
+      "artist": "孙佳星",
+      "artist_search": "孙佳星",
+      "feat_artist": "",
+      "remark": "李冰雪词，王赴戎、徐沛东曲，1987 年孙佳星演唱（百度百科）。",
+      "tone": "",
+      "language": "中文",
+      "type": "儿歌、经典、翻唱",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=4",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "种太阳",
+      "key": "song-419",
+      "audio": "assets/audio/song_418.m4a?v=4830a5e47bc0"
+    },
+    "sourceId": 5240773,
+    "sourcePath": "sources/5240773.json",
+    "sourceUrl": "https://music.163.com/#/song?id=5240773",
+    "selected": {
+      "id": 5240773,
+      "name": "种太阳",
+      "artists": [
+        "孙佳星"
+      ],
+      "album": "中华儿歌珍藏集1",
+      "durationMs": 158586,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 35
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 139.752,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-419",
+      "rowKey": "种太阳",
+      "audioSha256": "4830a5e47bc0855dd3a890853da79784d955462a1ca03e969b21a339a3a632c0",
+      "sourceId": 5240773,
+      "sourceSha256": "5e76ce86a10fc0fbdd19d34a40c2c85110f2a24b991fd2258bc3161baefa9657",
+      "durationSeconds": 139.752479,
+      "humanVerified": false,
+      "evidenceSha256": "966aaf22ffe60086233d33070db01086bdf400e22cbdc7a587f23748c85164bc",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            33,
+            34
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 12.58,
+          "sourceText": "我有一个美丽的愿望",
+          "audioStart": 6.120000000000004,
+          "audioEnd": 10.66,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 15.96,
+          "sourceText": "长大以后能播种太阳",
+          "audioStart": 10.66,
+          "audioEnd": 14.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 19.89,
+          "sourceText": "播种一颗一颗就够了",
+          "audioStart": 14.28,
+          "audioEnd": 18.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 23.27,
+          "sourceText": "会结出许多的许多的太阳",
+          "audioStart": 18.38,
+          "audioEnd": 21.7,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 27.1,
+          "sourceText": "一颗送给送给南极",
+          "audioStart": 21.7,
+          "audioEnd": 25.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 30.99,
+          "sourceText": "一颗送给送给北冰洋",
+          "audioStart": 25.42,
+          "audioEnd": 27.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 35.17,
+          "sourceText": "一颗挂在挂在冬天",
+          "audioStart": 29.04,
+          "audioEnd": 32.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 38.7,
+          "sourceText": "一颗挂在晚上 挂在晚上",
+          "audioStart": 32.84,
+          "audioEnd": 38.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 45.35,
+          "sourceText": "啦啦啦 种太阳",
+          "audioStart": 38.38,
+          "audioEnd": 40.74,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 47.32,
+          "sourceText": "啦啦啦 种太阳",
+          "audioStart": 40.74,
+          "audioEnd": 42.62,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 49.18,
+          "sourceText": "啦啦啦啦 啦啦啦啦",
+          "audioStart": 42.62,
+          "audioEnd": 44.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 51.4,
+          "sourceText": "种太阳",
+          "audioStart": 44.7626273458445,
+          "audioEnd": 44.8126273458445,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 52.91,
+          "sourceText": "到那个时候 世界每个角落",
+          "audioStart": 46.22,
+          "audioEnd": 53.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 59.57,
+          "sourceText": "都会变得 都会变得温暖又明亮",
+          "audioStart": 53.2,
+          "audioEnd": 58.04,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 75.5,
+          "sourceText": "我有一个美丽的愿望",
+          "audioStart": 68.34000000000002,
+          "audioEnd": 71.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 79.68,
+          "sourceText": "长大以后能播种太阳",
+          "audioStart": 71.82,
+          "audioEnd": 75.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 83.81,
+          "sourceText": "播种一颗一颗就够了",
+          "audioStart": 75.46,
+          "audioEnd": 79.18,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 86.33,
+          "sourceText": "会结出许多的许多的太阳",
+          "audioStart": 79.18,
+          "audioEnd": 82.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 91.13,
+          "sourceText": "一颗送给送给南极",
+          "audioStart": 82.84,
+          "audioEnd": 86.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 94.6,
+          "sourceText": "一颗送给送给北冰洋",
+          "audioStart": 86.52,
+          "audioEnd": 90.34,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 98.44,
+          "sourceText": "一颗挂在挂在冬天",
+          "audioStart": 90.34,
+          "audioEnd": 94.1,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 102.07,
+          "sourceText": "一颗挂在晚上 挂在晚上",
+          "audioStart": 94.1,
+          "audioEnd": 99.64,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 108.32,
+          "sourceText": "啦啦啦 种太阳",
+          "audioStart": 99.64,
+          "audioEnd": 101.9,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 110.83,
+          "sourceText": "啦啦啦 种太阳",
+          "audioStart": 101.9,
+          "audioEnd": 103.78,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 112.75,
+          "sourceText": "啦啦啦啦 啦啦啦啦",
+          "audioStart": 103.78,
+          "audioEnd": 105.54,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 114.67,
+          "sourceText": "种太阳",
+          "audioStart": 105.67968253968255,
+          "audioEnd": 105.72968253968254,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 116.53,
+          "sourceText": "到那个时候 世界每个角落",
+          "audioStart": 107.52,
+          "audioEnd": 114.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 123.35,
+          "sourceText": "都会变得 都会变得温暖又明亮",
+          "audioStart": 114.36,
+          "audioEnd": 122.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 139.52,
+          "sourceText": "到那个时候 世界每个角落",
+          "audioStart": 122.34,
+          "audioEnd": 129.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 146.52,
+          "sourceText": "都会变得 都会变得温暖又明亮",
+          "audioStart": 129.16,
+          "audioEnd": 137.64,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

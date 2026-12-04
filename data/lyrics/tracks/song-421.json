@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "key": "song-421",
+  "songId": 421,
+  "songName": "茉莉花",
+  "rowKey": "茉莉花",
+  "displaySongName": "茉莉花",
+  "artist": "",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "中国民歌，演唱版本未核实。",
+  "audio": {
+    "url": "assets/audio/song_420.m4a?v=549e7f7dab31",
+    "sha256": "549e7f7dab31fa641795ae26a609e9d7677c169839c1d98b882bcd7db2b3a784"
+  },
+  "retrievedAt": "2026-12-02T04:45:20.065Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E8%8C%89%E8%8E%89%E8%8A%B1&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1813555754,
+        "name": "茉莉花",
+        "artists": [
+          "贝乐虎儿歌"
+        ],
+        "album": "贝乐虎儿歌之快乐小宝贝",
+        "durationMs": 136512,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 288849,
+        "name": "茉莉花",
+        "artists": [
+          "宋祖英"
+        ],
+        "album": "宋祖英20年金曲",
+        "durationMs": 249640,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2013109760,
+        "name": "茉莉花",
+        "artists": [
+          "银临",
+          "黄诗扶"
+        ],
+        "album": "过隙",
+        "durationMs": 290344,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 343538,
+        "name": "茉莉花",
+        "artists": [
+          "阿里郎"
+        ],
+        "album": "四人五色",
+        "durationMs": 257137,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 344849,
+        "name": "茉莉花",
+        "artists": [
+          "北京天使合唱团"
+        ],
+        "album": "山上孩子",
+        "durationMs": 205333,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2661725232,
+        "name": "茉莉花",
+        "artists": [
+          "KenRobb"
+        ],
+        "album": "此曲只应天上有",
+        "durationMs": 183094,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 282081,
+        "name": "茉莉花",
+        "artists": [
+          "彭丽媛"
+        ],
+        "album": "源媛流长",
+        "durationMs": 280424,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1300423397,
+        "name": "茉莉花",
+        "artists": [
+          "女子十二乐坊"
+        ],
+        "album": "女子十二乐坊魅力音乐会1",
+        "durationMs": 177013,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 421,
+      "song_name": "茉莉花",
+      "show_as_song_name": "",
+      "display_song_name": "茉莉花",
+      "artist": "",
+      "artist_search": "",
+      "feat_artist": "",
+      "remark": "中国民歌，演唱版本未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "民谣、经典、待复核",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=7",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "茉莉花",
+      "key": "song-421",
+      "audio": "assets/audio/song_420.m4a?v=549e7f7dab31"
+    },
+    "sourceId": 1813555754,
+    "sourcePath": "sources/1813555754.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1813555754",
+    "selected": {
+      "id": 1813555754,
+      "name": "茉莉花",
+      "artists": [
+        "贝乐虎儿歌"
+      ],
+      "album": "贝乐虎儿歌之快乐小宝贝",
+      "durationMs": 136512,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 16
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 202.344,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-421",
+      "rowKey": "茉莉花",
+      "audioSha256": "549e7f7dab31fa641795ae26a609e9d7677c169839c1d98b882bcd7db2b3a784",
+      "sourceId": 1813555754,
+      "sourceSha256": "58fb5fb7fc462bbad3043d8d9f87345cd02ee41c47082c2be17cfd4af6cf50cd",
+      "durationSeconds": 202.3435,
+      "humanVerified": false,
+      "evidenceSha256": "607c09966e842decf0f5b89181e763c46fb1d30f8c99a32934c3b429bea59749",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "sourceIndices": [
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 29.26,
+          "sourceText": "好一朵美丽的茉莉花",
+          "audioStart": 46.76,
+          "audioEnd": 53,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 34.35,
+          "sourceText": "好一朵美丽的茉莉花",
+          "audioStart": 53,
+          "audioEnd": 58.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 39.35,
+          "sourceText": "芬芳美丽满枝桠",
+          "audioStart": 58.92,
+          "audioEnd": 64.24,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 44.38,
+          "sourceText": "又香又白人人夸",
+          "audioStart": 65.44,
+          "audioEnd": 70.32,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 49.53,
+          "sourceText": "让我来将你摘下",
+          "audioStart": 71.58,
+          "audioEnd": 77.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 54.44,
+          "sourceText": "送给别人家",
+          "audioStart": 77.64,
+          "audioEnd": 81.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 58.29,
+          "sourceText": "茉莉花呀茉莉花",
+          "audioStart": 81.92,
+          "audioEnd": 88.8,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 97.38,
+          "sourceText": "芬芳美丽满枝桠",
+          "audioStart": 142.82,
+          "audioEnd": 145.82,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 102.43,
+          "sourceText": "又香又白人人夸",
+          "audioStart": 146.92,
+          "audioEnd": 151.36,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 107.6,
+          "sourceText": "让我来将你摘下",
+          "audioStart": 152.58,
+          "audioEnd": 156.14,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 112.64,
+          "sourceText": "送给别人家",
+          "audioStart": 158.04,
+          "audioEnd": 161.08,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 116.4,
+          "sourceText": "茉莉花呀茉莉花",
+          "audioStart": 162.48,
+          "audioEnd": 167.74,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

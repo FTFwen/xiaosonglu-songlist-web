@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "key": "song-430",
+  "songId": 430,
+  "songName": "虚拟Paradise",
+  "rowKey": "虚拟Paradise",
+  "displaySongName": "虚拟Paradise",
+  "artist": "",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "分P 另有「绿四句」一版，合并记在本条；原曲信息未核实。",
+  "audio": {
+    "url": "assets/audio/song_429.m4a?v=ae2adc6f3587",
+    "sha256": "ae2adc6f3587a8cc6598e3d68059e03d4f964aa177cbdb8de8b2099fb1cad559"
+  },
+  "retrievedAt": "2026-12-02T04:45:25.014Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E8%99%9A%E6%8B%9FParadise&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2020622866,
+        "name": "虚拟Paradise",
+        "artists": [
+          "Soda纯白",
+          "洛天依Official"
+        ],
+        "album": "现实逃避Project",
+        "durationMs": 270355,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2064366086,
+        "name": "虚拟paradise",
+        "artists": [
+          "花隐w"
+        ],
+        "album": "花隐2023",
+        "durationMs": 293357,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2606284095,
+        "name": "虚拟Paradise(洛天依ACE版)",
+        "artists": [
+          "洛天依",
+          "小钱同学STudio"
+        ],
+        "album": "虚拟Paradise【HB To 柠】",
+        "durationMs": 266666,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 2020622109,
+        "name": "虚拟Paradise 伴奏",
+        "artists": [
+          "Soda纯白",
+          "洛天依Official"
+        ],
+        "album": "现实逃避Project",
+        "durationMs": 270355,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 2033714090,
+        "name": "虚拟Paradise(AI·洛天依)",
+        "artists": [
+          "雾桥茗",
+          "洛天依"
+        ],
+        "album": "粉蝶",
+        "durationMs": 270368,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 2622988258,
+        "name": "Paradise 神曲",
+        "artists": [
+          "佟浙翰",
+          "King（Neo）",
+          "崔璨（虚拟歌手）"
+        ],
+        "album": "宝藏神曲",
+        "durationMs": 198120,
+        "titleScore": 0,
+        "artistMatch": false,
+        "score": 0
+      },
+      {
+        "id": 29823032,
+        "name": "Fly to Paradise (Main Mix)",
+        "artists": [
+          "Hila Plitmann",
+          "Eric Whitacre Singers",
+          "Will Dawes",
+          "Guy Sigsworth"
+        ],
+        "album": "Eric Whitacre's Virtual Choir 4: Fly to Paradise",
+        "durationMs": 311865,
+        "titleScore": 0,
+        "artistMatch": false,
+        "score": 0
+      },
+      {
+        "id": 2166941921,
+        "name": "落日",
+        "artists": [
+          "遥远的Paradise",
+          "崔璨（虚拟歌手）"
+        ],
+        "album": "落日",
+        "durationMs": 209320,
+        "titleScore": 0,
+        "artistMatch": false,
+        "score": 0
+      }
+    ],
+    "workQuery": {
+      "song_id": 430,
+      "song_name": "虚拟Paradise",
+      "show_as_song_name": "",
+      "display_song_name": "虚拟Paradise",
+      "artist": "",
+      "artist_search": "",
+      "feat_artist": "",
+      "remark": "分P 另有「绿四句」一版，合并记在本条；原曲信息未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "待复核",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=19",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-01",
+      "row_key": "虚拟Paradise",
+      "key": "song-430",
+      "audio": "assets/audio/song_429.m4a?v=ae2adc6f3587"
+    },
+    "sourceId": 2020622866,
+    "sourcePath": "sources/2020622866.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2020622866",
+    "selected": {
+      "id": 2020622866,
+      "name": "虚拟Paradise",
+      "artists": [
+        "Soda纯白",
+        "洛天依Official"
+      ],
+      "album": "现实逃避Project",
+      "durationMs": 270355,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 44
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}
