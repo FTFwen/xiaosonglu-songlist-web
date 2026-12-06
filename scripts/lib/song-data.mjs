@@ -27,6 +27,15 @@ export const TYPE_TAG_ALIASES = Object.freeze({});
 export const AMBIGUOUS_TYPE_TAGS = Object.freeze(['虚拟歌手']);
 export const CUT_KINDS = Object.freeze(['single', 'collection', 'collection-chapter', 'compilation']);
 const TYPE_TAG_SEPARATOR_RE = /[、,，/／|｜]/u;
+export const PLACEHOLDER_TYPE_TAG_RE = /待(?:审核|复核|核实|确认|补|定)|未核实|出处待/u;
+
+export function isPlaceholderTypeTag(tag) {
+  return PLACEHOLDER_TYPE_TAG_RE.test(String(tag ?? '').trim());
+}
+
+export function getPlaceholderTypeTags(value) {
+  return uniqueInOrder(splitTypeTags(value).filter(isPlaceholderTypeTag));
+}
 
 export function splitTypeTags(value) {
   const values = Array.isArray(value) ? value : [value];
@@ -86,6 +95,11 @@ export function validateTypeTagRegistry(registryDocument) {
     errors.push('type_tag_registry.json approvedTags must contain non-empty atomic tags');
   }
   if (new Set(normalizedApproved).size !== normalizedApproved.length) errors.push('type_tag_registry.json approvedTags contains duplicates');
+  for (const tag of normalizedApproved) {
+    if (isPlaceholderTypeTag(tag)) {
+      errors.push(`type_tag_registry.json approvedTags cannot contain placeholder/workflow tag ${tag}`);
+    }
+  }
 
   const approvedSet = new Set(normalizedApproved);
   const logged = new Set();
@@ -123,10 +137,15 @@ export function validateTypeTagRegistry(registryDocument) {
 
 function typeTagErrors(value, label, { approvedTypeTags, blockedTypeTags } = {}) {
   const errors = [];
-  const nonCanonical = getNonCanonicalTypeTags(value, blockedTypeTags);
+  const placeholder = getPlaceholderTypeTags(value);
+  if (placeholder.length) {
+    errors.push(`${label} has placeholder/workflow type tag(s) ${placeholder.join('、')} (leave type empty instead)`);
+  }
+  const placeholderSet = new Set(placeholder);
+  const nonCanonical = getNonCanonicalTypeTags(value, blockedTypeTags).filter(tag => !placeholderSet.has(tag));
   if (nonCanonical.length) errors.push(`${label} has ambiguous/noncanonical type tag(s) ${nonCanonical.join('、')}`);
   const nonCanonicalSet = new Set(nonCanonical);
-  const unknown = getUnknownTypeTags(value, approvedTypeTags).filter(tag => !nonCanonicalSet.has(tag));
+  const unknown = getUnknownTypeTags(value, approvedTypeTags).filter(tag => !placeholderSet.has(tag) && !nonCanonicalSet.has(tag));
   if (unknown.length) errors.push(`${label} has unapproved type tag(s) ${unknown.join('、')}`);
   return errors;
 }
@@ -825,6 +844,10 @@ export function importCuratedBatch({
   const incomingTypeValues = batch.songs.flatMap(song => [song.typeTags, song.type_tags, song.type].filter(hasTypeValue));
   const incomingTypeTags = new Set(batch.songs.flatMap(song => normalizeTypeTags(curatedTypeValue(song))));
   const observedTypeTags = new Set(segments.flatMap(item => normalizeTypeTags(item.type)));
+  const placeholderTypeTags = getPlaceholderTypeTags(incomingTypeValues);
+  if (placeholderTypeTags.length) {
+    throw new Error(`Placeholder/workflow type tag(s) are forbidden: ${placeholderTypeTags.join('、')}（无实际分类意义，请填写真实曲风标签或留空）`);
+  }
   const ambiguousTypeTags = getAmbiguousTypeTags(incomingTypeValues, blockedTypeTags);
   if (ambiguousTypeTags.length) {
     const details = ambiguousTypeTags.map(tag => {

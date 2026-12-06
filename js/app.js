@@ -328,6 +328,8 @@ const INTERNAL_TYPE_LABELS = new Set([
   '歌切补录'
 ]);
 
+const INTERNAL_TYPE_LABEL_RE = /待(?:审核|复核|核实|确认|补|定)|未核实|出处待/;
+
 function splitStatusLabels(text) {
   return String(text || '')
     .split(/[、,，]/)
@@ -346,9 +348,16 @@ function isInternalStatusLabel(label) {
   const text = String(label || '').trim();
   if (!text) return false;
   if (INTERNAL_STATUS_LABELS.has(text)) return true;
-  // 含识歌流水线关键词的一律不展示（自动识别/待复核/回放定位/歌切补录等），
+  // 含识歌流水线关键词的一律不展示（自动识别/待复核/待审核/歌切复核/回放定位/歌切补录等），
   // 这些是内部处理标记，不是给用户看的信息
-  return /自动识别|待人工复核|待复核|回放定位|歌切直补|歌切补录|合集补录/.test(text);
+  return /自动识别|待人工复核|待复核|待审核|歌切.*复核|歌切确认|交叉验证|回放定位|歌切直补|歌切补录|合集补录/.test(text);
+}
+
+function isInternalTypeLabel(label) {
+  const text = String(label || '').trim();
+  if (!text) return false;
+  if (INTERNAL_TYPE_LABELS.has(text)) return true;
+  return INTERNAL_TYPE_LABEL_RE.test(text);
 }
 
 function getVisibleStatusLabels(value) {
@@ -358,7 +367,7 @@ function getVisibleStatusLabels(value) {
 
 function getVisibleTypeLabels(value) {
   return splitTypeLabels(normalizeTypeTags(value))
-    .filter(label => !INTERNAL_TYPE_LABELS.has(label))
+    .filter(label => !isInternalTypeLabel(label))
     .slice(0, 5);
 }
 
@@ -2542,6 +2551,7 @@ function getTopTags(limit = TAG_FILTER_LIMIT) {
   const count = new Map();
   state.allSongs.forEach(song => {
     splitTypeLabels(normalizeTypeTags(song.type || '')).forEach(tag => {
+      if (isInternalTypeLabel(tag)) return;
       count.set(tag, (count.get(tag) || 0) + 1);
     });
   });

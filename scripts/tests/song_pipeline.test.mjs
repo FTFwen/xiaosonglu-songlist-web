@@ -201,13 +201,13 @@ test('new type tags require registry approval after existing tags are checked', 
     cutsDocument: emptyCuts,
     batch: {
       live: { date: '2026-09-09', liveId: 'new-type-test', title: 'test' },
-      songs: [{ songName: '待确认新类别', typeTags: ['待确认类别'], statusLabels: ['歌回'], cut: curatedCut('BV1newtype') }],
+      songs: [{ songName: '新类别测试', typeTags: ['戏腔'], statusLabels: ['歌回'], cut: curatedCut('BV1newtype') }],
     },
   };
   assert.throws(() => importCuratedBatch(args), /Unapproved type tag/u);
-  const approved = importCuratedBatch({ ...args, approvedTypeTags: ['中V', '待确认类别'] });
-  assert.deepEqual(approved.newTypeTags, ['待确认类别']);
-  assert.equal(approved.insertedSegments[0].type, '待确认类别');
+  const approved = importCuratedBatch({ ...args, approvedTypeTags: ['中V', '戏腔'] });
+  assert.deepEqual(approved.newTypeTags, ['戏腔']);
+  assert.equal(approved.insertedSegments[0].type, '戏腔');
 });
 
 test('type tag registry requires a reason for every approved category', () => {
@@ -234,6 +234,63 @@ test('type tag registry requires a reason for every approved category', () => {
 test('checked-in type tag registry covers the current vocabulary', async () => {
   const registry = JSON.parse(await readFile(new URL('../../data/xiaosonglu/type_tag_registry.json', import.meta.url), 'utf8'));
   assert.deepEqual(validateTypeTagRegistry(registry), []);
+});
+
+test('placeholder/workflow type tags are rejected across import, registry, and derived build', () => {
+  for (const badTag of ['待审核', '待复核', '游戏（待复核出处）']) {
+    assert.throws(() => importCuratedBatch({
+      segmentsDocument: { segments: [] },
+      cutsDocument: structuredClone(emptyCuts),
+      batch: {
+        live: { date: '2026-12-06', liveId: `bad-tag-${badTag}`, title: 'test' },
+        songs: [{ songName: '占位标签测试', typeTags: [badTag], statusLabels: ['歌回'], cut: curatedCut('BV1badtag') }],
+      },
+    }), /Placeholder\/workflow type tag\(s\) are forbidden/u);
+  }
+
+  const emptyResult = importCuratedBatch({
+    segmentsDocument: { segments: [] },
+    cutsDocument: structuredClone(emptyCuts),
+    batch: {
+      live: { date: '2026-12-06', liveId: 'empty-type-ok', title: 'test' },
+      songs: [{ songName: '留空类别测试', typeTags: [], statusLabels: ['歌回'], cut: curatedCut('BV1emptytype') }],
+    },
+  });
+  assert.equal(emptyResult.insertedSegments[0].type, '');
+
+  const badRegistry = {
+    schemaVersion: 1,
+    approvedTags: ['流行', '待审核', '待复核'],
+    approvalLog: [{ date: '2026-12-06', tags: ['流行', '待审核', '待复核'], reason: '测试违规白名单' }],
+    blockedTags: {},
+  };
+  const regErrors = validateTypeTagRegistry(badRegistry);
+  assert.ok(regErrors.some(err => /approvedTags cannot contain placeholder\/workflow tag 待审核/u.test(err)));
+  assert.ok(regErrors.some(err => /approvedTags cannot contain placeholder\/workflow tag 待复核/u.test(err)));
+
+  const cleanRegistry = {
+    schemaVersion: 1,
+    approvedTags: ['流行'],
+    approvalLog: [{ date: '2026-12-06', tags: ['流行'], reason: '测试白名单' }],
+    blockedTags: {},
+  };
+  assert.throws(() => buildDerivedData({
+    segmentsDocument: { updatedAt: '2026-12-06T00:00:00.000Z', segments: [segment('2026-12-06', '台账占位标签', { type: '待审核' })] },
+    cutsDocument: structuredClone(emptyCuts),
+    overridesDocument: { bySongName: {} },
+    currentCatalog: { songs: [] },
+    currentCutInfo: { cuts: {} },
+    typeTagRegistryDocument: cleanRegistry,
+  }), /placeholder\/workflow type tag/u);
+
+  assert.throws(() => buildDerivedData({
+    segmentsDocument: { updatedAt: '2026-12-06T00:00:00.000Z', segments: [segment('2026-12-06', '覆盖占位标签', { type: '流行' })] },
+    cutsDocument: structuredClone(emptyCuts),
+    overridesDocument: { bySongName: { '覆盖占位标签': { type_tags: ['待复核'] } } },
+    currentCatalog: { songs: [] },
+    currentCutInfo: { cuts: {} },
+    typeTagRegistryDocument: cleanRegistry,
+  }), /placeholder\/workflow type tag/u);
 });
 
 test('same-name curated chapters require evidence independent from the cut being reviewed', () => {
