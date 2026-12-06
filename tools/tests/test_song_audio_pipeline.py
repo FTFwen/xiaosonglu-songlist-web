@@ -9,8 +9,13 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-INGEST = REPO_ROOT / "tools" / "ingest_song_cut_audio.py"
-SYNC = REPO_ROOT / "tools" / "sync_song_audio_assets.py"
+TOOLS_DIR = REPO_ROOT / "tools"
+INGEST = TOOLS_DIR / "ingest_song_cut_audio.py"
+SYNC = TOOLS_DIR / "sync_song_audio_assets.py"
+
+sys.path.insert(0, str(TOOLS_DIR))
+import download_song_cut_audio as download_tool  # noqa: E402
+import ingest_song_cut_audio as ingest_tool  # noqa: E402
 
 
 def m4a(payload: bytes) -> bytes:
@@ -167,6 +172,66 @@ class SongAudioPipelineTests(unittest.TestCase):
             baseline = json.loads((root / "data/xiaosonglu/audio_asset_baseline.json").read_text(encoding="utf-8"))
             self.assertEqual(baseline["files"]["assets/audio/song_1.m4a"]["sha256"], digest(first))
             self.assertEqual(baseline["files"]["assets/audio/song_2.m4a"]["sha256"], digest(second))
+
+    def test_explicit_bilibili_page_is_preserved_over_segment_index(self) -> None:
+        explicit_url = "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=13&spm_id_from=test#frag"
+        bare_url = "https://www.bilibili.com/video/BV1YQ1vzWEz7/?spm_id_from=test"
+        self.assertEqual(
+            download_tool.download_page_url(explicit_url, 12, "collection"),
+            "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=13",
+        )
+        self.assertEqual(
+            download_tool.download_page_url(bare_url, 12, "collection"),
+            "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=12",
+        )
+        self.assertEqual(
+            ingest_tool.download_source_identity(explicit_url, 12, "collection"),
+            "https://bilibili.com/video/bv1yq1vzwez7?p=13",
+        )
+        self.assertEqual(
+            ingest_tool.download_source_identity(bare_url, 12, "collection"),
+            "https://bilibili.com/video/bv1yq1vzwez7?p=12",
+        )
+
+    def test_rejects_colliding_audio_sha256_across_songs(self) -> None:
+        temporary, root, old_bytes, _ = self.make_replacement_root()
+        self.addCleanup(temporary.cleanup)
+        source_dir = root / "assets" / "audio" / "source" / "live-collide"
+        source_dir.mkdir(parents=True)
+        dup_file = source_dir / "01_dup.m4a"
+        dup_file.write_bytes(old_bytes)
+        cut_url = "https://www.bilibili.com/video/BV1collide/"
+        write_json(source_dir / "_source_manifest.json", {
+            "schemaVersion": 1,
+            "items": {
+                "1": {
+                    "sourceIdentity": "https://bilibili.com/video/bv1collide",
+                    "songKey": "另一首歌",
+                    "file": dup_file.name,
+                    "bytes": len(old_bytes),
+                    "sha256": digest(old_bytes),
+                }
+            },
+        })
+        write_json(root / "data" / "xiaosonglu" / "curated_collide.json", {
+            "live": {"liveId": "live-collide", "date": "2026-09-10"},
+            "songs": [{
+                "segmentIndex": 1,
+                "songName": "另一首歌",
+                "cut": {"url": cut_url, "bvid": "BV1collide", "kind": "single"},
+            }],
+        })
+        result = subprocess.run(
+            [
+                sys.executable, str(INGEST), "--root", str(root),
+                "--curated", "data/xiaosonglu/curated_collide.json",
+                "--source-dir", "assets/audio/source/live-collide",
+            ],
+            text=True, capture_output=True, check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("collides with existing asset", result.stderr)
+        self.assertFalse((root / "assets" / "audio" / "song_2.m4a").exists())
 
 
 if __name__ == "__main__":

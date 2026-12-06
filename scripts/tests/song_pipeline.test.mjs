@@ -63,6 +63,7 @@ test('durable audio baseline exactly matches the published audio index', async (
   assert.equal(indexedPaths.length, audioIndex.count);
   assert.equal(baselinePaths.length, baseline.count);
   assert.deepEqual(indexedPaths, baselinePaths);
+  assert.equal(new Set(Object.values(baseline.files).map(entry => entry.sha256)).size, baseline.count, 'different songs must not share identical audio SHA-256');
   const indexedValues = new Set(Object.values(audioIndex.audios));
   for (const [path, expected] of Object.entries(baseline.files)) {
     assert.match(path, /^assets\/audio\/[A-Za-z0-9][A-Za-z0-9._-]*\.m4a$/);
@@ -372,12 +373,18 @@ test('Bilibili collection cuts point to their exact chapter while standalone cut
   const source = 'https://www.bilibili.com/video/BV1collection/?spm_id_from=test#fragment';
   assert.equal(canonicalizeBilibiliCutUrl(source, 'collection', 18), 'https://www.bilibili.com/video/BV1collection/?p=18');
   assert.equal(canonicalizeBilibiliCutUrl(source, 'collection-chapter', 22), 'https://www.bilibili.com/video/BV1collection/?p=22');
+  assert.equal(canonicalizeBilibiliCutUrl('https://www.bilibili.com/video/BV1collection/?p=13&spm_id_from=test#frag', 'collection', 12), 'https://www.bilibili.com/video/BV1collection/?p=13');
   assert.equal(canonicalizeBilibiliCutUrl('https://www.bilibili.com/video/BV1single/?p=18#stale', 'single', 18), 'https://www.bilibili.com/video/BV1single/');
   const invalidStandalone = {
     clip_date: '2026-09-09', song_name: '错误单集', clip_url: 'https://www.bilibili.com/video/BV1single/?p=18', clip_kind: 'single',
     duplicate_key: '2026-09-09::错误单集', duplicate_status: 'primary',
   };
   assert.match(validateCuts([invalidStandalone])[0], /standalone Bilibili cut must not contain/u);
+  const mismatchedChapterNote = {
+    clip_date: '2026-12-01', song_name: '踏浪', clip_url: 'https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=12', clip_kind: 'collection',
+    duplicate_key: '2026-12-01::踏浪', duplicate_status: 'primary', notes: 'P13',
+  };
+  assert.match(validateCuts([mismatchedChapterNote])[0], /notes \(P13\) disagrees with clip_url chapter \?p=12/u);
 });
 
 test('curated cuts require one canonical nested cut kind', () => {

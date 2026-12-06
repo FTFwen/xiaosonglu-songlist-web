@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import vm from 'node:vm';
-import { buildDerivedData, normalizeLanguageTag, normalizeSongName, typeTagPolicyFromRegistry, validateCuts, validateSegments } from './lib/song-data.mjs';
+import { buildDerivedData, normalizeLanguageTag, normalizeSongName, performanceKey, typeTagPolicyFromRegistry, validateCuts, validateSegments } from './lib/song-data.mjs';
 import { parseArgs, readJson } from './lib/io.mjs';
 
 async function main() {
@@ -65,6 +65,7 @@ async function main() {
   const missingAudio = catalog.songs.filter(song => !audioNames.has(normalizeSongName(song.song_name))).map(song => song.song_name);
   if (missingAudio.length) warnings.push(`songs without local audio: ${missingAudio.join('、')}`);
   const baselineFiles = audioBaseline.files ?? {};
+  const shaOwners = new Map();
   Object.entries(audio.audios ?? {}).forEach(([songName, rawValue]) => {
     const value = String(rawValue ?? '').replaceAll('\\', '/');
     const match = value.match(/^(assets\/audio\/[A-Za-z0-9][A-Za-z0-9._-]*\.m4a)\?v=([0-9a-f]{12,64})$/u);
@@ -80,7 +81,39 @@ async function main() {
     if (match[2] && !String(baseline.sha256 ?? '').toLowerCase().startsWith(match[2].toLowerCase())) {
       errors.push(`audio_index.json cache version for ${songName} does not match adopted SHA-256`);
     }
+    const baselineSha = String(baseline.sha256 ?? '').toLowerCase();
+    const previousOwner = shaOwners.get(baselineSha);
+    if (previousOwner && previousOwner !== songName) {
+      errors.push(`audio_asset_baseline.json shares identical SHA-256 (${baselineSha.slice(0, 12)}) across different songs: ${previousOwner} and ${songName}`);
+    } else if (baselineSha) {
+      shaOwners.set(baselineSha, songName);
+    }
   });
+  const primaryCutsByKey = new Map();
+  for (const cut of cutsDocument.items ?? []) {
+    if ((cut.duplicate_status ?? 'primary') !== 'primary') continue;
+    primaryCutsByKey.set(performanceKey(cut.clip_date, cut.song_name), cut);
+  }
+  const parseBilibiliPart = rawUrl => {
+    try {
+      const parsed = new URL(String(rawUrl ?? ''));
+      const bvid = parsed.pathname.match(/\/video\/(BV[0-9A-Za-z]+)/iu)?.[1]?.toLowerCase() ?? '';
+      const part = parsed.searchParams.get('p');
+      if (!bvid || !part || !/^[1-9]\d*$/u.test(part)) return null;
+      return { bvid, part };
+    } catch {
+      return null;
+    }
+  };
+  for (const segment of segmentsDocument.segments ?? []) {
+    const cut = primaryCutsByKey.get(performanceKey(segment.replay_date, segment.song_name));
+    if (!cut) continue;
+    const segPart = parseBilibiliPart(segment.cut_link);
+    const cutPart = parseBilibiliPart(cut.clip_url);
+    if (segPart && cutPart && segPart.bvid === cutPart.bvid && segPart.part !== cutPart.part) {
+      errors.push(`segment ${segment.replay_date}::${segment.song_name} cut_link (?p=${segPart.part}) disagrees with song_cut_index.json (?p=${cutPart.part})`);
+    }
+  }
   const verificationTargets = audio.verificationTargets;
   if (!Array.isArray(verificationTargets) || verificationTargets.length === 0
     || verificationTargets.some(name => typeof name !== 'string' || !name.trim())

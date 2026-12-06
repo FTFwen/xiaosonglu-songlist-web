@@ -200,9 +200,17 @@ export function validateCuts(items) {
     try {
       const url = new URL(String(item.clip_url ?? ''));
       const isBilibili = ['www.bilibili.com', 'bilibili.com', 'm.bilibili.com'].includes(url.hostname.toLowerCase());
-      if (isBilibili && ['collection', 'collection-chapter'].includes(cutKind)
-        && (!/^\d+$/u.test(url.searchParams.get('p') ?? '') || [...url.searchParams.keys()].some(key => key !== 'p') || url.hash)) {
-        errors.push(`items[${index}] multipart Bilibili cut must use only an exact ?p= chapter selector`);
+      if (isBilibili && ['collection', 'collection-chapter'].includes(cutKind)) {
+        const pValues = url.searchParams.getAll('p');
+        const pValue = pValues[0] ?? '';
+        if (pValues.length !== 1 || !/^[1-9]\d*$/u.test(pValue) || [...url.searchParams.keys()].some(key => key !== 'p') || url.hash) {
+          errors.push(`items[${index}] multipart Bilibili cut must use only an exact ?p= chapter selector`);
+        } else {
+          const noteMatch = String(item.notes ?? '').trim().match(/^P([1-9]\d*)$/iu);
+          if (noteMatch && noteMatch[1] !== pValue) {
+            errors.push(`items[${index}] notes (${item.notes}) disagrees with clip_url chapter ?p=${pValue}`);
+          }
+        }
       }
       if (isBilibili && ['single', 'compilation'].includes(cutKind) && (url.search || url.hash)) {
         errors.push(`items[${index}] standalone Bilibili cut must not contain a query or fragment`);
@@ -624,6 +632,13 @@ export function validateCuratedSameNameSongs(batch, existingSegments = []) {
   return errors;
 }
 
+function explicitBilibiliPage(url) {
+  const values = url.searchParams.getAll('p').map(value => String(value).trim());
+  if (values.length !== 1 || !/^[1-9]\d*$/u.test(values[0])) return null;
+  const parsed = Number(values[0]);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
 export function canonicalizeBilibiliCutUrl(value, kind, segmentIndex) {
   const text = String(value ?? '').trim();
   if (!text) return text;
@@ -632,7 +647,8 @@ export function canonicalizeBilibiliCutUrl(value, kind, segmentIndex) {
     const hostname = url.hostname.toLowerCase();
     const normalizedKind = String(kind ?? '').trim().toLowerCase();
     const isMultipart = ['collection', 'collection-chapter'].includes(normalizedKind);
-    const part = Number(segmentIndex);
+    const explicitPart = explicitBilibiliPage(url);
+    const part = isMultipart ? (explicitPart ?? Number(segmentIndex)) : Number(segmentIndex);
     if (url.protocol !== 'https:'
       || !['www.bilibili.com', 'bilibili.com', 'm.bilibili.com'].includes(hostname)
       || (isMultipart && (!Number.isSafeInteger(part) || part <= 0))) return text;

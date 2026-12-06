@@ -310,13 +310,27 @@ def part_files(source_dir: Path, part: int) -> list[Path]:
     )
 
 
+def explicit_bilibili_page(url: object) -> int | None:
+    try:
+        parsed = urllib.parse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return None
+    values = [value.strip() for value in urllib.parse.parse_qs(parsed.query, keep_blank_values=True).get("p", [])]
+    if len(values) != 1 or not re.fullmatch(r"[1-9]\d*", values[0]):
+        return None
+    page = int(values[0])
+    return page if 0 < page <= 9_007_199_254_740_991 else None
+
+
 def download_page_url(url: str, part: int, kind: str) -> str:
     parsed = urllib.parse.urlsplit(url)
     # The curated URL is public metadata; discard incidental query parameters so a
     # pasted tracking/token parameter can never be forwarded. Only collection
-    # chapters use segmentIndex as Bilibili's page selector; standalone cuts must
-    # stay on their sole video page rather than receiving an invalid ?p=N.
-    query = urllib.parse.urlencode({"p": part}) if kind in MULTIPART_CUT_KINDS else ""
+    # chapters use ?p= as Bilibili's page selector: preserve an explicit ?p=N
+    # already present in the curated URL, and only fall back to segmentIndex when
+    # missing; standalone cuts must stay on their sole video page.
+    target_part = (explicit_bilibili_page(url) or part) if kind in MULTIPART_CUT_KINDS else None
+    query = urllib.parse.urlencode({"p": target_part}) if target_part is not None else ""
     return urllib.parse.urlunsplit(parsed._replace(query=query, fragment=""))
 
 
@@ -563,6 +577,20 @@ def main() -> int:
                 time.sleep(min(60, 5 * (2 ** (attempt - 1))))
         else:
             raise RuntimeError(f"song-cut download failed for part {part} (exit code {last_code})")
+
+    if not args.dry_run:
+        seen_hashes: dict[str, tuple[str, str]] = {}
+        for entry in [*existing, *downloaded]:
+            digest = str(entry.get("sha256") or "")
+            song_name = str(entry.get("song") or "")
+            song_key = normalize_song_name(song_name)
+            owner = seen_hashes.get(digest)
+            if digest and owner and owner[0] != song_key:
+                raise RuntimeError(
+                    f"duplicate audio sha256 across different songs in batch: {song_name} and {owner[1]}"
+                )
+            if digest:
+                seen_hashes[digest] = (song_key, song_name)
 
     print(json.dumps({
         "ok": True,

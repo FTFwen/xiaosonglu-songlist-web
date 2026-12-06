@@ -64,9 +64,22 @@ def normalized_review_url(value: object) -> str:
     return urllib.parse.urlunsplit(("https", host, path, "", ""))
 
 
+def explicit_bilibili_page(url: object) -> int | None:
+    try:
+        parsed = urllib.parse.urlsplit(str(url or "").strip())
+    except ValueError:
+        return None
+    values = [value.strip() for value in urllib.parse.parse_qs(parsed.query, keep_blank_values=True).get("p", [])]
+    if len(values) != 1 or not re.fullmatch(r"[1-9]\d*", values[0]):
+        return None
+    page = int(values[0])
+    return page if 0 < page <= 9_007_199_254_740_991 else None
+
+
 def download_source_identity(url: object, part: int, kind: str) -> str:
     parsed = urllib.parse.urlsplit(str(url or "").strip())
-    query = urllib.parse.urlencode({"p": part}) if kind in MULTIPART_CUT_KINDS else ""
+    target_part = (explicit_bilibili_page(url) or part) if kind in MULTIPART_CUT_KINDS else None
+    query = urllib.parse.urlencode({"p": target_part}) if target_part is not None else ""
     page_url = urllib.parse.urlunsplit(parsed._replace(query=query, fragment=""))
     base = normalized_review_url(page_url)
     return base + (f"?{query}" if query else "")
@@ -383,6 +396,14 @@ def main() -> int:
     used_numbers = [int(match.group(1)) for value in used_paths if (match := ASSET_RE.fullmatch(value))]
     next_number = max(used_numbers or [0]) + 1
     existing_name_by_key = {normalize(name): name for name in audios}
+    hash_owners: dict[str, str] = {}
+    for mapped in audios.values():
+        rel_path = str(mapped).split("?", 1)[0]
+        base_entry = baseline_files.get(rel_path)
+        if isinstance(base_entry, dict):
+            base_hash = str(base_entry.get("sha256") or "").strip().casefold()
+            if base_hash:
+                hash_owners[base_hash] = rel_path
     copied = []
     replaced = []
     recovered = []
@@ -399,6 +420,11 @@ def main() -> int:
                 raise ValueError(f"curated replacement source does not match reviewed hash/size for segment {part}")
             if audio_action == "replace-existing":
                 target_rel = audio_target
+                colliding_target = hash_owners.get(source_hash)
+                if colliding_target and colliding_target != target_rel and colliding_target in used_paths:
+                    raise ValueError(
+                        f"replacement audio for {name!r} collides with existing asset {colliding_target} (sha256={source_hash[:12]})"
+                    )
                 target = path_inside(root, (root / target_rel).resolve(), "replacement audio target")
                 if target.is_symlink():
                     raise ValueError(f"replacement audio target is unsafe: {target_rel}")
@@ -471,6 +497,9 @@ def main() -> int:
                 if index_name not in verification_targets:
                     verification_targets.append(index_name)
                     changed = True
+                if old_hash and hash_owners.get(old_hash) == target_rel:
+                    hash_owners.pop(old_hash, None)
+                hash_owners[final_target_hash] = target_rel
                 replaced.append({
                     "part": part, "song": name, "source": source.name, "target": versioned_target_rel,
                     "status": status, "reason": replacement_reason, "beforeSha256": old_hash,
@@ -501,6 +530,11 @@ def main() -> int:
             while f"assets/audio/song_{next_number}.m4a" in used_paths:
                 next_number += 1
             target_rel = f"assets/audio/song_{next_number}.m4a"
+            colliding_target = hash_owners.get(source_hash)
+            if colliding_target and colliding_target != target_rel and colliding_target in used_paths:
+                raise ValueError(
+                    f"new audio for {name!r} collides with existing asset {colliding_target} (sha256={source_hash[:12]})"
+                )
             target = path_inside(root, (root / target_rel).resolve(), "audio target")
             if target.is_symlink():
                 raise ValueError(f"target is unsafe: {target_rel}")
@@ -530,6 +564,7 @@ def main() -> int:
             audios[name] = versioned_target_rel
             used_paths.add(target_rel)
             existing_name_by_key[key] = name
+            hash_owners[final_target_hash] = target_rel
             result_item = {"part": part, "song": name, "source": source.name, "target": versioned_target_rel, "bytes": target.stat().st_size, "sha256": final_target_hash}
             (recovered if recovered_orphan else copied).append(result_item)
             changed = True
