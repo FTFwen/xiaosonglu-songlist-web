@@ -1954,9 +1954,9 @@
     "songName": "衡山路宛平路",
     "artist": "ChiliChill乐团",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 2617356789,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -3822,11 +3822,11 @@
   {
     "key": "song-430",
     "songName": "虚拟Paradise",
-    "artist": "",
-    "matchStatus": "candidate_review_required",
+    "artist": "Soda纯白 / 洛天依Official",
+    "matchStatus": "matched",
     "alignmentStatus": "pending_asr",
     "sourceId": 2020622866,
-    "reason": "candidate_review_required",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -4020,6 +4020,16 @@
     "offsetSeconds": null
   },
   {
+    "key": "song-449",
+    "songName": "富士山下",
+    "artist": "陈奕迅",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 65766,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
     "key": "song-45",
     "songName": "故梦",
     "artist": "橙翼",
@@ -4027,6 +4037,76 @@
     "alignmentStatus": "anchor_not_found",
     "sourceId": 27506597,
     "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-450",
+    "songName": "Poker Face",
+    "artist": "Lady Gaga",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 21038564,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-451",
+    "songName": "看你在对面阳台看风景",
+    "artist": "Soda纯白 / 乐正绫",
+    "matchStatus": "no_timed_lyrics",
+    "alignmentStatus": "unavailable",
+    "sourceId": 2698165219,
+    "reason": "no_timed_lyrics",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-452",
+    "songName": "无人之岛",
+    "artist": "任然",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 493735012,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-453",
+    "songName": "凉城",
+    "artist": "任然",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 442314991,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-454",
+    "songName": "爱情转移+富士山下",
+    "artist": "陈奕迅",
+    "matchStatus": "no_timed_lyrics",
+    "alignmentStatus": "unavailable",
+    "sourceId": 2138697667,
+    "reason": "no_timed_lyrics",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-455",
+    "songName": "空心",
+    "artist": "光泽",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 435288399,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-456",
+    "songName": "5:20AM",
+    "artist": "刀酱",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 2135426631,
+    "reason": "matched",
     "offsetSeconds": null
   },
   {

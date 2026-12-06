@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "key": "song-452",
+  "songId": 452,
+  "songName": "无人之岛",
+  "rowKey": "无人之岛",
+  "displaySongName": "无人之岛",
+  "artist": "任然",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_451.m4a?v=096743706db9",
+    "sha256": "096743706db98a01b84f26c170f2050d6169409ac11812014c708109b6b7acdb"
+  },
+  "retrievedAt": "2026-12-06T16:14:53.533Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%97%A0%E4%BA%BA%E4%B9%8B%E5%B2%9B&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%97%A0%E4%BA%BA%E4%B9%8B%E5%B2%9B%20%E4%BB%BB%E7%84%B6&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 493735012,
+        "name": "无人之岛",
+        "artists": [
+          "任然"
+        ],
+        "album": "没有发生的爱情",
+        "durationMs": 285234,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 3386724969,
+        "name": "无人之岛",
+        "artists": [
+          "Lie."
+        ],
+        "album": "无人之岛",
+        "durationMs": 191400,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1460939624,
+        "name": "无人之岛",
+        "artists": [
+          "夏艺韩"
+        ],
+        "album": "无人之岛",
+        "durationMs": 235264,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3441834947,
+        "name": "无人之岛",
+        "artists": [
+          "小雪",
+          "DJ冷冰冰"
+        ],
+        "album": "无人之岛",
+        "durationMs": 97309,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3386642241,
+        "name": "无人之岛",
+        "artists": [
+          "阿杰"
+        ],
+        "album": "无人之岛",
+        "durationMs": 194312,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1439333714,
+        "name": "无人之岛",
+        "artists": [
+          "鸣小明"
+        ],
+        "album": "无人之岛",
+        "durationMs": 197180,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3434373968,
+        "name": "无人之岛",
+        "artists": [
+          "温栗"
+        ],
+        "album": "如果云层是天空的一封信（无人之岛男声版）",
+        "durationMs": 143500,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3456799651,
+        "name": "无人之岛",
+        "artists": [
+          "落局外"
+        ],
+        "album": "无人之岛",
+        "durationMs": 16464,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 452,
+      "song_name": "无人之岛",
+      "show_as_song_name": "",
+      "display_song_name": "无人之岛",
+      "artist": "任然",
+      "artist_search": "任然",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、抒情",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=5",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "无人之岛",
+      "key": "song-452",
+      "audio": "assets/audio/song_451.m4a?v=096743706db9"
+    },
+    "sourceId": 493735012,
+    "sourcePath": "sources/493735012.json",
+    "sourceUrl": "https://music.163.com/#/song?id=493735012",
+    "selected": {
+      "id": 493735012,
+      "name": "无人之岛",
+      "artists": [
+        "任然"
+      ],
+      "album": "没有发生的爱情",
+      "durationMs": 285234,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 46
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

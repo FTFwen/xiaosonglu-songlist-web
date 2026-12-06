@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "key": "song-453",
+  "songId": 453,
+  "songName": "凉城",
+  "rowKey": "凉城",
+  "displaySongName": "凉城",
+  "artist": "任然",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-06 歌回新收录（采用 P7 重放完整版；P6「6 凉城（以进错）」合并记入本条），原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_452.m4a?v=da7bdb90f3f0",
+    "sha256": "da7bdb90f3f0269a36a50c04704c0053bd0330ad9d121fa32f306a4c157a6418"
+  },
+  "retrievedAt": "2026-12-06T16:14:52.448Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%87%89%E5%9F%8E&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E5%87%89%E5%9F%8E%20%E4%BB%BB%E7%84%B6&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 442314991,
+        "name": "凉城",
+        "artists": [
+          "任然"
+        ],
+        "album": "后继者",
+        "durationMs": 232003,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 3420824379,
+        "name": "凉城",
+        "artists": [
+          "Viima"
+        ],
+        "album": "百媚生",
+        "durationMs": 113736,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2033910280,
+        "name": "凉城",
+        "artists": [
+          "胡轩扬"
+        ],
+        "album": "凉城",
+        "durationMs": 212880,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2655650652,
+        "name": "凉城",
+        "artists": [
+          "手机代表大会上"
+        ],
+        "album": "会好 迟早",
+        "durationMs": 60000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3367645740,
+        "name": "凉城",
+        "artists": [
+          "宋可熙"
+        ],
+        "album": "猫与咖啡 离开的你",
+        "durationMs": 161399,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3404244148,
+        "name": "凉城",
+        "artists": [
+          "梅林"
+        ],
+        "album": "凉城",
+        "durationMs": 154919,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2754733456,
+        "name": "凉城 (弹唱版)",
+        "artists": [
+          "小小张同学"
+        ],
+        "album": "凉城 (弹唱版)",
+        "durationMs": 196384,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 3336866363,
+        "name": "凉城（粤语版）",
+        "artists": [
+          "小包爱吃包"
+        ],
+        "album": "凉城（粤语版）",
+        "durationMs": 197538,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 453,
+      "song_name": "凉城",
+      "show_as_song_name": "",
+      "display_song_name": "凉城",
+      "artist": "任然",
+      "artist_search": "任然",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录（采用 P7 重放完整版；P6「6 凉城（以进错）」合并记入本条），原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、抒情",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=7",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "凉城",
+      "key": "song-453",
+      "audio": "assets/audio/song_452.m4a?v=da7bdb90f3f0"
+    },
+    "sourceId": 442314991,
+    "sourcePath": "sources/442314991.json",
+    "sourceUrl": "https://music.163.com/#/song?id=442314991",
+    "selected": {
+      "id": 442314991,
+      "name": "凉城",
+      "artists": [
+        "任然"
+      ],
+      "album": "后继者",
+      "durationMs": 232003,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 44
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

@@ -5,20 +5,21 @@
   "songName": "虚拟Paradise",
   "rowKey": "虚拟Paradise",
   "displaySongName": "虚拟Paradise",
-  "artist": "",
+  "artist": "Soda纯白 / 洛天依Official",
   "language": "中文",
   "derivative": false,
   "edition": "",
   "remark": "分P 另有「绿四句」一版，合并记在本条；原曲信息未核实。",
   "audio": {
-    "url": "assets/audio/song_429.m4a?v=a169c5e0ad5b",
-    "sha256": "a169c5e0ad5b866dd96af316d86780ff4c020015e02b4b686170355a0795c889"
+    "url": "assets/audio/song_429.m4a?v=2aae9dd3357f",
+    "sha256": "2aae9dd3357fceef837e05e214663bd64230eafaba048b992b83bf860ecb7ef5"
   },
-  "retrievedAt": "2026-12-02T04:45:25.014Z",
+  "retrievedAt": "2026-12-06T16:14:44.705Z",
   "match": {
-    "status": "candidate_review_required",
+    "status": "matched",
     "queries": [
-      "https://music.163.com/api/search/get?s=%E8%99%9A%E6%8B%9FParadise&type=1&limit=20&offset=0"
+      "https://music.163.com/api/search/get?s=%E8%99%9A%E6%8B%9FParadise&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E8%99%9A%E6%8B%9FParadise%20Soda%E7%BA%AF%E7%99%BD%20%2F%20%E6%B4%9B%E5%A4%A9%E4%BE%9DOfficial&type=1&limit=20&offset=0"
     ],
     "candidates": [
       {
@@ -31,8 +32,8 @@
         "album": "现实逃避Project",
         "durationMs": 270355,
         "titleScore": 1,
-        "artistMatch": false,
-        "score": 0.8
+        "artistMatch": true,
+        "score": 1
       },
       {
         "id": 2064366086,
@@ -56,8 +57,8 @@
         "album": "虚拟Paradise【HB To 柠】",
         "durationMs": 266666,
         "titleScore": 0.7,
-        "artistMatch": false,
-        "score": 0.5599999999999999
+        "artistMatch": true,
+        "score": 0.76
       },
       {
         "id": 2020622109,
@@ -69,8 +70,8 @@
         "album": "现实逃避Project",
         "durationMs": 270355,
         "titleScore": 0.7,
-        "artistMatch": false,
-        "score": 0.5599999999999999
+        "artistMatch": true,
+        "score": 0.76
       },
       {
         "id": 2033714090,
@@ -82,8 +83,8 @@
         "album": "粉蝶",
         "durationMs": 270368,
         "titleScore": 0.7,
-        "artistMatch": false,
-        "score": 0.5599999999999999
+        "artistMatch": true,
+        "score": 0.76
       },
       {
         "id": 2622988258,
@@ -133,23 +134,23 @@
       "song_name": "虚拟Paradise",
       "show_as_song_name": "",
       "display_song_name": "虚拟Paradise",
-      "artist": "",
-      "artist_search": "",
+      "artist": "Soda纯白 / 洛天依Official",
+      "artist_search": "Soda纯白 洛天依",
       "feat_artist": "",
       "remark": "分P 另有「绿四句」一版，合并记在本条；原曲信息未核实。",
       "tone": "",
       "language": "中文",
-      "type": "待复核",
+      "type": "中V、流行",
       "identification": "",
       "display_version": "",
       "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=19",
-      "sing_count": 1,
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=20",
+      "sing_count": 2,
       "status_labels": "歌回、歌切复核",
-      "last_sing_at": "2026-12-01",
+      "last_sing_at": "2026-12-06",
       "row_key": "虚拟Paradise",
       "key": "song-430",
-      "audio": "assets/audio/song_429.m4a?v=ae2adc6f3587"
+      "audio": "assets/audio/song_429.m4a?v=2aae9dd3357f"
     },
     "sourceId": 2020622866,
     "sourcePath": "sources/2020622866.json",
@@ -164,8 +165,8 @@
       "album": "现实逃避Project",
       "durationMs": 270355,
       "titleScore": 1,
-      "artistMatch": false,
-      "score": 0.8
+      "artistMatch": true,
+      "score": 1
     },
     "timedLineCount": 44
   },

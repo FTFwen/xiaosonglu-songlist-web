@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "key": "song-455",
+  "songId": 455,
+  "songName": "空心",
+  "rowKey": "空心",
+  "displaySongName": "空心",
+  "artist": "光泽",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_454.m4a?v=38023a1cf0df",
+    "sha256": "38023a1cf0df0e20f85b7fd2170fd5818f4b4e8f5c60fe19d7fd439628763e4e"
+  },
+  "retrievedAt": "2026-12-06T16:14:51.364Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E7%A9%BA%E5%BF%83&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E7%A9%BA%E5%BF%83%20%E5%85%89%E6%B3%BD&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 435288399,
+        "name": "空心",
+        "artists": [
+          "光泽"
+        ],
+        "album": "光泽",
+        "durationMs": 279002,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1486520495,
+        "name": "空心",
+        "artists": [
+          "光泽"
+        ],
+        "album": "空心",
+        "durationMs": 181705,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2601593120,
+        "name": "空心",
+        "artists": [
+          "侯洋",
+          "光泽"
+        ],
+        "album": "翻唱合集",
+        "durationMs": 280824,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1313412846,
+        "name": "空心",
+        "artists": [
+          "李霖辉"
+        ],
+        "album": "空心",
+        "durationMs": 277224,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3461899330,
+        "name": "空心",
+        "artists": [
+          "悲"
+        ],
+        "album": "无忧无虑",
+        "durationMs": 30116,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3331899537,
+        "name": "空心",
+        "artists": [
+          "小繁"
+        ],
+        "album": "小繁的翻唱",
+        "durationMs": 241879,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3402130796,
+        "name": "空心",
+        "artists": [
+          "婉童"
+        ],
+        "album": "",
+        "durationMs": 278754,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3357330161,
+        "name": "空心",
+        "artists": [
+          "微醺卡带"
+        ],
+        "album": "空心",
+        "durationMs": 269592,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 455,
+      "song_name": "空心",
+      "show_as_song_name": "",
+      "display_song_name": "空心",
+      "artist": "光泽",
+      "artist_search": "光泽",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、抒情",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=9",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "空心",
+      "key": "song-455",
+      "audio": "assets/audio/song_454.m4a?v=38023a1cf0df"
+    },
+    "sourceId": 435288399,
+    "sourcePath": "sources/435288399.json",
+    "sourceUrl": "https://music.163.com/#/song?id=435288399",
+    "selected": {
+      "id": 435288399,
+      "name": "空心",
+      "artists": [
+        "光泽"
+      ],
+      "album": "光泽",
+      "durationMs": 279002,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 38
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

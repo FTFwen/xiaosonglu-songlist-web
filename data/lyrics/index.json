@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T13:09:03.984Z",
-  "expected": 463,
-  "processed": 463,
+  "generatedAt": "2026-12-06T16:14:58.187Z",
+  "expected": 471,
+  "processed": 471,
   "matchCounts": {
-    "candidate_review_required": 74,
-    "matched": 367,
-    "no_timed_lyrics": 3,
+    "candidate_review_required": 73,
+    "matched": 374,
+    "no_timed_lyrics": 5,
     "not_found": 2,
     "version_review_required": 17
   },
   "alignmentCounts": {
     "anchor_not_found": 60,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 334,
-    "pending_asr": 42,
+    "asr_local_section_candidate": 333,
+    "pending_asr": 49,
     "spotcheck_review_required": 2,
-    "unavailable": 7,
+    "unavailable": 9,
     "version_review_required": 17
   },
-  "withAudio": 461,
-  "withTimedSource": 458,
+  "withAudio": 469,
+  "withTimedSource": 464,
   "humanVerified": 0,
   "syncReady": 0,
   "notes": [
@@ -29,11 +29,11 @@
     "Pending, wrong-language and ambiguous versions must never be rendered as verified synchronized lyrics",
     "withTimedSource includes unresolved candidates and version-review sources; use workMatched for accepted work-level matches"
   ],
-  "workMatched": 367,
-  "unresolvedTimedSources": 91,
+  "workMatched": 374,
+  "unresolvedTimedSources": 90,
   "asrConsistentDrafts": 1,
   "scope": "current catalog + built-in derivatives; excludes browser-local imports",
-  "count": 463,
+  "count": 471,
   "tracks": [
     {
       "key": "derivative-1101",
@@ -2001,9 +2001,9 @@
       "songName": "衡山路宛平路",
       "path": "tracks/song-262.json",
       "matchStatus": "matched",
-      "alignmentStatus": "asr_local_section_candidate",
+      "alignmentStatus": "pending_asr",
       "sourceId": 2617356789,
-      "audioSha256": "f64b2d60d7a08da26307b41d3249ddfa5f3f7e2192b185717d4a350362194fe2"
+      "audioSha256": "842f8968f3d126a3de3d6da1446ce8135ca7aa517d39c786767308792430c3ec"
     },
     {
       "key": "song-263",
@@ -3870,10 +3870,10 @@
       "songId": 430,
       "songName": "虚拟Paradise",
       "path": "tracks/song-430.json",
-      "matchStatus": "candidate_review_required",
+      "matchStatus": "matched",
       "alignmentStatus": "pending_asr",
       "sourceId": 2020622866,
-      "audioSha256": "a169c5e0ad5b866dd96af316d86780ff4c020015e02b4b686170355a0795c889"
+      "audioSha256": "2aae9dd3357fceef837e05e214663bd64230eafaba048b992b83bf860ecb7ef5"
     },
     {
       "key": "song-431",
@@ -4066,6 +4066,16 @@
       "audioSha256": "4bcc7fc3bd027a9150533029ff555cbabe6c12e126d0e93c8c53c3cf33467da3"
     },
     {
+      "key": "song-449",
+      "songId": 449,
+      "songName": "富士山下",
+      "path": "tracks/song-449.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 65766,
+      "audioSha256": "84ddf8257f36d9ecda221b674d84c3b97d61acb767c210c77de9ba303f91bdcb"
+    },
+    {
       "key": "song-45",
       "songId": 45,
       "songName": "故梦",
@@ -4074,6 +4084,76 @@
       "alignmentStatus": "anchor_not_found",
       "sourceId": 27506597,
       "audioSha256": "bc2652bbcdd7e8986c84a63f3a58aae29aeed47e3b5f60484f16b83e07236fcf"
+    },
+    {
+      "key": "song-450",
+      "songId": 450,
+      "songName": "Poker Face",
+      "path": "tracks/song-450.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 21038564,
+      "audioSha256": "3b5059689248d7a947bb9e93e7bcb833f56a457a4132d11d5fc54fa201eeb41c"
+    },
+    {
+      "key": "song-451",
+      "songId": 451,
+      "songName": "看你在对面阳台看风景",
+      "path": "tracks/song-451.json",
+      "matchStatus": "no_timed_lyrics",
+      "alignmentStatus": "unavailable",
+      "sourceId": 2698165219,
+      "audioSha256": "9528e5bf669a678e0e40edd8a9389b2c4dd1d38fddae1f91cbf77f77e9f5689f"
+    },
+    {
+      "key": "song-452",
+      "songId": 452,
+      "songName": "无人之岛",
+      "path": "tracks/song-452.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 493735012,
+      "audioSha256": "096743706db98a01b84f26c170f2050d6169409ac11812014c708109b6b7acdb"
+    },
+    {
+      "key": "song-453",
+      "songId": 453,
+      "songName": "凉城",
+      "path": "tracks/song-453.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 442314991,
+      "audioSha256": "da7bdb90f3f0269a36a50c04704c0053bd0330ad9d121fa32f306a4c157a6418"
+    },
+    {
+      "key": "song-454",
+      "songId": 454,
+      "songName": "爱情转移+富士山下",
+      "path": "tracks/song-454.json",
+      "matchStatus": "no_timed_lyrics",
+      "alignmentStatus": "unavailable",
+      "sourceId": 2138697667,
+      "audioSha256": "3be81c19d8a5ceca7aea83871e355f5c93c90d4951e527e9b9c101571a74dbb0"
+    },
+    {
+      "key": "song-455",
+      "songId": 455,
+      "songName": "空心",
+      "path": "tracks/song-455.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 435288399,
+      "audioSha256": "38023a1cf0df0e20f85b7fd2170fd5818f4b4e8f5c60fe19d7fd439628763e4e"
+    },
+    {
+      "key": "song-456",
+      "songId": 456,
+      "songName": "5:20AM",
+      "path": "tracks/song-456.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 2135426631,
+      "audioSha256": "1d7755e5ae50312f0cf46ca9c76e9c9579c5b6b87254507f9f79ed13fa9bf29e"
     },
     {
       "key": "song-46",

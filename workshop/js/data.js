@@ -1,11 +1,11 @@
 // 本文件由 scripts/build_xiaosonglu_song_data.mjs 从 data/xiaosonglu/ 生成，供 file:// 离线回退使用。
-// 生成时间：2026-12-06 21:30:30
+// 生成时间：2026-12-07 00:14:08
 // 数据源：data/xiaosonglu/（song_catalog / history_index / song_details / audio_index / song_cut_info）
 window.XSL_DATA = {
   song_catalog: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T13:30:30.575Z",
+  "generatedAt": "2026-12-06T16:14:07.801Z",
   "source": "local-replay-ingestion",
   "songs": [
     {
@@ -2718,6 +2718,48 @@ window.XSL_DATA = {
       "row_key": "心上秋"
     },
     {
+      "song_id": 262,
+      "song_name": "衡山路宛平路",
+      "show_as_song_name": "",
+      "display_song_name": "衡山路宛平路",
+      "artist": "ChiliChill乐团",
+      "artist_search": "ChiliChill乐团",
+      "feat_artist": "",
+      "remark": "",
+      "tone": "",
+      "language": "中文",
+      "type": "流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=18",
+      "sing_count": 2,
+      "status_labels": "歌回、歌切合集复核",
+      "last_sing_at": "2026-12-06",
+      "row_key": "衡山路宛平路"
+    },
+    {
+      "song_id": 430,
+      "song_name": "虚拟Paradise",
+      "show_as_song_name": "",
+      "display_song_name": "虚拟Paradise",
+      "artist": "Soda纯白 / 洛天依Official",
+      "artist_search": "Soda纯白 洛天依",
+      "feat_artist": "",
+      "remark": "分P 另有「绿四句」一版，合并记在本条；原曲信息未核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "中V、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=20",
+      "sing_count": 2,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-06",
+      "row_key": "虚拟Paradise"
+    },
+    {
       "song_id": 146,
       "song_name": "（区）最终祈愿",
       "show_as_song_name": "",
@@ -4207,27 +4249,6 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切合集复核",
       "last_sing_at": "2026-10-31",
       "row_key": "何日重到苏澜桥"
-    },
-    {
-      "song_id": 262,
-      "song_name": "衡山路宛平路",
-      "show_as_song_name": "",
-      "display_song_name": "衡山路宛平路",
-      "artist": "ChiliChill乐团",
-      "artist_search": "ChiliChill乐团",
-      "feat_artist": "",
-      "remark": "",
-      "tone": "",
-      "language": "中文",
-      "type": "流行",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=18",
-      "sing_count": 1,
-      "status_labels": "歌回、歌切合集复核",
-      "last_sing_at": "2026-10-02",
-      "row_key": "衡山路宛平路"
     },
     {
       "song_id": 323,
@@ -6918,27 +6939,6 @@ window.XSL_DATA = {
       "row_key": "星愿"
     },
     {
-      "song_id": 430,
-      "song_name": "虚拟Paradise",
-      "show_as_song_name": "",
-      "display_song_name": "虚拟Paradise",
-      "artist": "",
-      "artist_search": "",
-      "feat_artist": "",
-      "remark": "分P 另有「绿四句」一版，合并记在本条；原曲信息未核实。",
-      "tone": "",
-      "language": "中文",
-      "type": "",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=20",
-      "sing_count": 1,
-      "status_labels": "歌回、歌切复核",
-      "last_sing_at": "2026-12-01",
-      "row_key": "虚拟Paradise"
-    },
-    {
       "song_id": 210,
       "song_name": "嘘月",
       "show_as_song_name": "",
@@ -9415,18 +9415,186 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切复核",
       "last_sing_at": "2026-12-04",
       "row_key": "左手指月"
+    },
+    {
+      "song_id": 456,
+      "song_name": "5:20AM",
+      "show_as_song_name": "",
+      "display_song_name": "5:20AM",
+      "artist": "刀酱",
+      "artist_search": "刀酱",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回下播 ED 新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=11",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "5:20AM"
+    },
+    {
+      "song_id": 454,
+      "song_name": "爱情转移+富士山下",
+      "show_as_song_name": "",
+      "display_song_name": "爱情转移+富士山下",
+      "artist": "陈奕迅",
+      "artist_search": "陈奕迅",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录（国粤双语串烧/混唱独立条目）。",
+      "tone": "",
+      "language": "中文/粤语",
+      "type": "华语经典、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=8",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "爱情转移+富士山下"
+    },
+    {
+      "song_id": 449,
+      "song_name": "富士山下",
+      "show_as_song_name": "",
+      "display_song_name": "富士山下",
+      "artist": "陈奕迅",
+      "artist_search": "陈奕迅",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "粤语",
+      "type": "华语经典、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=1",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "富士山下"
+    },
+    {
+      "song_id": 451,
+      "song_name": "看你在对面阳台看风景",
+      "show_as_song_name": "",
+      "display_song_name": "看你在对面阳台看风景",
+      "artist": "Soda纯白 / 乐正绫",
+      "artist_search": "Soda纯白 乐正绫",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "中V、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=4",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "看你在对面阳台看风景"
+    },
+    {
+      "song_id": 455,
+      "song_name": "空心",
+      "show_as_song_name": "",
+      "display_song_name": "空心",
+      "artist": "光泽",
+      "artist_search": "光泽",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、抒情",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=9",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "空心"
+    },
+    {
+      "song_id": 453,
+      "song_name": "凉城",
+      "show_as_song_name": "",
+      "display_song_name": "凉城",
+      "artist": "任然",
+      "artist_search": "任然",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录（采用 P7 重放完整版；P6「6 凉城（以进错）」合并记入本条），原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、抒情",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=7",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "凉城"
+    },
+    {
+      "song_id": 452,
+      "song_name": "无人之岛",
+      "show_as_song_name": "",
+      "display_song_name": "无人之岛",
+      "artist": "任然",
+      "artist_search": "任然",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、抒情",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=5",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "无人之岛"
+    },
+    {
+      "song_id": 450,
+      "song_name": "Poker Face",
+      "show_as_song_name": "",
+      "display_song_name": "Poker Face",
+      "artist": "Lady Gaga",
+      "artist_search": "Lady Gaga",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "英文",
+      "type": "流行、经典",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=2",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "Poker Face"
     }
   ]
 },
   history_index: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T13:30:30.575Z",
+  "generatedAt": "2026-12-06T16:14:07.801Z",
   "source": "local-replay-ingestion",
   "latest": {
     "year": "2026",
     "month": "12",
-    "day": "04"
+    "day": "06"
   },
   "dateTree": {
     "2026": {
@@ -9450,6 +9618,7 @@ window.XSL_DATA = {
         "08": 31
       },
       "12": {
+        "06": 10,
         "04": 17,
         "01": 24
       },
@@ -20587,13 +20756,185 @@ window.XSL_DATA = {
         "song_resolution_method": "song-cut-collection-chapter",
         "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=18"
       }
+    ],
+    "2026-12-06": [
+      {
+        "song_name": "富士山下",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "陈奕迅",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "富士山下",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=1"
+      },
+      {
+        "song_name": "Poker Face",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "Lady Gaga",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "Poker Face",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=2"
+      },
+      {
+        "song_name": "虚拟Paradise",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "Soda纯白 / 洛天依Official",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "虚拟Paradise",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=3"
+      },
+      {
+        "song_name": "看你在对面阳台看风景",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "Soda纯白 / 乐正绫",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "看你在对面阳台看风景",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=4"
+      },
+      {
+        "song_name": "无人之岛",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "任然",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "无人之岛",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=5"
+      },
+      {
+        "song_name": "凉城",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "任然",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "凉城",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=7"
+      },
+      {
+        "song_name": "爱情转移+富士山下",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "陈奕迅",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "爱情转移+富士山下",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=8"
+      },
+      {
+        "song_name": "空心",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "光泽",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "空心",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=9"
+      },
+      {
+        "song_name": "衡山路宛平路",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "ChiliChill乐团",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "衡山路宛平路",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=10"
+      },
+      {
+        "song_name": "5:20AM",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "刀酱",
+        "replay_id": "BV1AXCGziE6W",
+        "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+        "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "5:20AM",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=11"
+      }
     ]
   }
 },
   song_details: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T13:30:30.575Z",
+  "generatedAt": "2026-12-06T16:14:07.801Z",
   "source": "local-replay-ingestion",
   "bySongKey": {
     "少女レイ": {
@@ -29487,8 +29828,23 @@ window.XSL_DATA = {
       "display_song_name": "衡山路宛平路",
       "artist": "ChiliChill乐团",
       "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=18",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "ChiliChill乐团",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=10"
+        },
         {
           "date": "2026-10-02",
           "time": "",
@@ -33830,10 +34186,25 @@ window.XSL_DATA = {
       "row_key": "虚拟Paradise",
       "song_name": "虚拟Paradise",
       "display_song_name": "虚拟Paradise",
-      "artist": "",
+      "artist": "Soda纯白 / 洛天依Official",
       "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=20",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "Soda纯白 / 洛天依Official",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "本次为 04:25 完整版演唱，替换 2026-12-01 的 41s 片段音轨并补齐元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=3"
+        },
         {
           "date": "2026-12-01",
           "time": "",
@@ -34300,16 +34671,216 @@ window.XSL_DATA = {
           "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=14"
         }
       ]
+    },
+    "富士山下": {
+      "row_key": "富士山下",
+      "song_name": "富士山下",
+      "display_song_name": "富士山下",
+      "artist": "陈奕迅",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=1",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "陈奕迅",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=1"
+        }
+      ]
+    },
+    "Poker Face": {
+      "row_key": "Poker Face",
+      "song_name": "Poker Face",
+      "display_song_name": "Poker Face",
+      "artist": "Lady Gaga",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=2",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "Lady Gaga",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=2"
+        }
+      ]
+    },
+    "看你在对面阳台看风景": {
+      "row_key": "看你在对面阳台看风景",
+      "song_name": "看你在对面阳台看风景",
+      "display_song_name": "看你在对面阳台看风景",
+      "artist": "Soda纯白 / 乐正绫",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=4",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "Soda纯白 / 乐正绫",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=4"
+        }
+      ]
+    },
+    "无人之岛": {
+      "row_key": "无人之岛",
+      "song_name": "无人之岛",
+      "display_song_name": "无人之岛",
+      "artist": "任然",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=5",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "任然",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=5"
+        }
+      ]
+    },
+    "凉城": {
+      "row_key": "凉城",
+      "song_name": "凉城",
+      "display_song_name": "凉城",
+      "artist": "任然",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=7",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "任然",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回新收录（采用 P7 重放完整版；P6「6 凉城（以进错）」合并记入本条），原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=7"
+        }
+      ]
+    },
+    "爱情转移+富士山下": {
+      "row_key": "爱情转移+富士山下",
+      "song_name": "爱情转移+富士山下",
+      "display_song_name": "爱情转移+富士山下",
+      "artist": "陈奕迅",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=8",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "陈奕迅",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回新收录（国粤双语串烧/混唱独立条目）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=8"
+        }
+      ]
+    },
+    "空心": {
+      "row_key": "空心",
+      "song_name": "空心",
+      "display_song_name": "空心",
+      "artist": "光泽",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=9",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "光泽",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=9"
+        }
+      ]
+    },
+    "5:20AM": {
+      "row_key": "5:20AM",
+      "song_name": "5:20AM",
+      "display_song_name": "5:20AM",
+      "artist": "刀酱",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=11",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-06",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "刀酱",
+          "replay_id": "BV1AXCGziE6W",
+          "replay_title": "【小松绿Viridis】20261206歌切合集 不是行道树果咩",
+          "replay_url": "https://www.bilibili.com/video/BV1AXCGziE6W/",
+          "remark": "2026-12-06 歌回下播 ED 新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=11"
+        }
+      ]
     }
   }
 },
   audio_index: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T13:08:35.883Z",
+  "generatedAt": "2026-12-06T16:14:08.417Z",
   "source": "song-cut-audio-download",
   "description": "每首歌对应的翻唱切片音频（从 B 站歌切/回放下载），供网页在线播放。",
-  "count": 446,
+  "count": 454,
   "audios": {
     "勾指起誓": "assets/audio/song_88.m4a?v=82fb0051bfb2",
     "蝴蝶": "assets/audio/song_25.m4a?v=3887e0dd9f00",
@@ -34570,7 +35141,7 @@ window.XSL_DATA = {
     "桃花诺": "assets/audio/song_258.m4a?v=f13581518e16",
     "贝加尔湖畔": "assets/audio/song_259.m4a?v=6dec1a7f759a",
     "社畜烧酒": "assets/audio/song_260.m4a?v=ca8f17ba39de",
-    "衡山路宛平路": "assets/audio/song_261.m4a?v=f64b2d60d7a0",
+    "衡山路宛平路": "assets/audio/song_261.m4a?v=842f8968f3d1",
     "霞光": "assets/audio/song_262.m4a?v=f1a07b05e27d",
     "Melody": "assets/audio/song_263.m4a?v=11ece0f55923",
     "好了现在可以哭了": "assets/audio/song_264.m4a?v=351ef22e158d",
@@ -34738,7 +35309,7 @@ window.XSL_DATA = {
     "左手右手": "assets/audio/song_426.m4a?v=255cc23c0b8a",
     "开心往前飞": "assets/audio/song_427.m4a?v=fdf5c528cf50",
     "所以我选择被人讨厌": "assets/audio/song_428.m4a?v=f21acbb126fc",
-    "虚拟Paradise": "assets/audio/song_429.m4a?v=a169c5e0ad5b",
+    "虚拟Paradise": "assets/audio/song_429.m4a?v=2aae9dd3357f",
     "红色高跟鞋": "assets/audio/song_430.m4a?v=11f428f1d4a8",
     "爱恨的泪": "assets/audio/song_431.m4a?v=f23194182ff3",
     "地獄先生": "assets/audio/song_432.m4a?v=0dad65b54d78",
@@ -34756,7 +35327,15 @@ window.XSL_DATA = {
     "燕双归": "assets/audio/song_444.m4a?v=80f9f110b35f",
     "竹林间": "assets/audio/song_445.m4a?v=88072ef4879f",
     "妄语人间": "assets/audio/song_446.m4a?v=962d20fb7fd5",
-    "左手指月": "assets/audio/song_447.m4a?v=4bcc7fc3bd02"
+    "左手指月": "assets/audio/song_447.m4a?v=4bcc7fc3bd02",
+    "富士山下": "assets/audio/song_448.m4a?v=84ddf8257f36",
+    "Poker Face": "assets/audio/song_449.m4a?v=3b5059689248",
+    "看你在对面阳台看风景": "assets/audio/song_450.m4a?v=9528e5bf669a",
+    "无人之岛": "assets/audio/song_451.m4a?v=096743706db9",
+    "凉城": "assets/audio/song_452.m4a?v=da7bdb90f3f0",
+    "爱情转移+富士山下": "assets/audio/song_453.m4a?v=3be81c19d8a5",
+    "空心": "assets/audio/song_454.m4a?v=38023a1cf0df",
+    "5:20AM": "assets/audio/song_455.m4a?v=1d7755e5ae50"
   },
   "verificationTargets": [
     "中华墨水娘",
@@ -34857,16 +35436,17 @@ window.XSL_DATA = {
     "栖凰",
     "人间应又雪",
     "我的故事未写完",
-    "为谁而为"
+    "为谁而为",
+    "衡山路宛平路"
   ]
 },
   song_cut_info: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T13:08:35.166Z",
+  "generatedAt": "2026-12-06T16:14:07.801Z",
   "source": "song-cut-title-index",
   "description": "每首歌对应的歌切切片标题（单曲歌切视频标题 / 合集分P标题），供前端歌切链接显示。",
-  "count": 448,
+  "count": 456,
   "cuts": {
     "（区）最终祈愿": {
       "title": "07_（区）最终祈愿 - 平行四界Quadimension, 星尘",
@@ -37107,6 +37687,46 @@ window.XSL_DATA = {
       "title": "13 左手指月",
       "kind": "collection",
       "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=14"
+    },
+    "富士山下": {
+      "title": "1 富士山下",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=1"
+    },
+    "Poker Face": {
+      "title": "2 Poker Face",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=2"
+    },
+    "看你在对面阳台看风景": {
+      "title": "4 看你在对面阳台看风景",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=4"
+    },
+    "无人之岛": {
+      "title": "5 无人之岛",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=5"
+    },
+    "凉城": {
+      "title": "6 凉城（重放）",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=7"
+    },
+    "爱情转移+富士山下": {
+      "title": "7 爱情转移+富士山下",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=8"
+    },
+    "空心": {
+      "title": "8 空心",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=9"
+    },
+    "5:20AM": {
+      "title": "10 5:20AM",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=11"
     }
   }
 }

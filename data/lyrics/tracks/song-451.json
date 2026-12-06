@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "key": "song-451",
+  "songId": 451,
+  "songName": "看你在对面阳台看风景",
+  "rowKey": "看你在对面阳台看风景",
+  "displaySongName": "看你在对面阳台看风景",
+  "artist": "Soda纯白 / 乐正绫",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_450.m4a?v=9528e5bf669a",
+    "sha256": "9528e5bf669a678e0e40edd8a9389b2c4dd1d38fddae1f91cbf77f77e9f5689f"
+  },
+  "retrievedAt": "2026-12-06T16:14:50.309Z",
+  "match": {
+    "status": "no_timed_lyrics",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E7%9C%8B%E4%BD%A0%E5%9C%A8%E5%AF%B9%E9%9D%A2%E9%98%B3%E5%8F%B0%E7%9C%8B%E9%A3%8E%E6%99%AF&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E7%9C%8B%E4%BD%A0%E5%9C%A8%E5%AF%B9%E9%9D%A2%E9%98%B3%E5%8F%B0%E7%9C%8B%E9%A3%8E%E6%99%AF%20Soda%E7%BA%AF%E7%99%BD%20%2F%20%E4%B9%90%E6%AD%A3%E7%BB%AB&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2698165219,
+        "name": "看你在对面阳台看风景",
+        "artists": [
+          "Soda纯白",
+          "乐正绫"
+        ],
+        "album": "看你在对面阳台看风景",
+        "durationMs": 245250,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2698165399,
+        "name": "看你在对面阳台看风景 伴奏",
+        "artists": [
+          "Soda纯白",
+          "乐正绫"
+        ],
+        "album": "看你在对面阳台看风景",
+        "durationMs": 245250,
+        "titleScore": 0.7,
+        "artistMatch": true,
+        "score": 0.76
+      },
+      {
+        "id": 27946132,
+        "name": "关于爱",
+        "artists": [
+          "张振宇"
+        ],
+        "album": "热门华语175",
+        "durationMs": 225000,
+        "titleScore": 0,
+        "artistMatch": false,
+        "score": 0
+      },
+      {
+        "id": 1833793942,
+        "name": "如果你",
+        "artists": [
+          "Nm.了了"
+        ],
+        "album": "椿(女声）",
+        "durationMs": 35228,
+        "titleScore": 0,
+        "artistMatch": false,
+        "score": 0
+      }
+    ],
+    "workQuery": {
+      "song_id": 451,
+      "song_name": "看你在对面阳台看风景",
+      "show_as_song_name": "",
+      "display_song_name": "看你在对面阳台看风景",
+      "artist": "Soda纯白 / 乐正绫",
+      "artist_search": "Soda纯白 乐正绫",
+      "feat_artist": "",
+      "remark": "2026-12-06 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "中V、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=4",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-06",
+      "row_key": "看你在对面阳台看风景",
+      "key": "song-451",
+      "audio": "assets/audio/song_450.m4a?v=9528e5bf669a"
+    },
+    "sourceId": 2698165219,
+    "sourcePath": "sources/2698165219.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2698165219",
+    "selected": {
+      "id": 2698165219,
+      "name": "看你在对面阳台看风景",
+      "artists": [
+        "Soda纯白",
+        "乐正绫"
+      ],
+      "album": "看你在对面阳台看风景",
+      "durationMs": 245250,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 0
+  },
+  "alignment": {
+    "status": "unavailable",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

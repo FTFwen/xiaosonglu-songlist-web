@@ -2,16 +2,16 @@
 
 此目录是网页歌词功能的数据准备。没有修改网页，没有部署。
 
-共 463/463 条；取得带时间戳来源 458 条；有本地音频 461 条；人工确认 0 条。
+共 471/471 条；取得带时间戳来源 464 条；有本地音频 469 条；人工确认 0 条。
 
-其中作品层面对应 367 条；待核验的时间歌词来源 91 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
+其中作品层面对应 374 条；待核验的时间歌词来源 90 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
 首句及中尾机器检查一致的草稿 1 条；人工听审与可确认上线的同步歌词仍为 0 条。
 
 ## 来源匹配统计
 
-- candidate_review_required: 74
-- matched: 367
-- no_timed_lyrics: 3
+- candidate_review_required: 73
+- matched: 374
+- no_timed_lyrics: 5
 - not_found: 2
 - version_review_required: 17
 
@@ -19,10 +19,10 @@
 
 - anchor_not_found: 60
 - asr_consistent_draft: 1
-- asr_local_section_candidate: 334
-- pending_asr: 42
+- asr_local_section_candidate: 333
+- pending_asr: 49
 - spotcheck_review_required: 2
-- unavailable: 7
+- unavailable: 9
 - version_review_required: 17
 
 ## 使用约定
@@ -238,7 +238,7 @@
 |song-26|カタオモイ|[网易云 431259256](https://music.163.com/#/song?id=431259256)|matched|asr_local_section_candidate|—|
 |song-260|贝加尔湖畔|[网易云 109998](https://music.163.com/#/song?id=109998)|matched|asr_local_section_candidate|—|
 |song-261|社畜烧酒|[网易云 1433403010](https://music.163.com/#/song?id=1433403010)|matched|asr_local_section_candidate|—|
-|song-262|衡山路宛平路|[网易云 2617356789](https://music.163.com/#/song?id=2617356789)|matched|asr_local_section_candidate|—|
+|song-262|衡山路宛平路|[网易云 2617356789](https://music.163.com/#/song?id=2617356789)|matched|pending_asr|—|
 |song-263|霞光|[网易云 2027067479](https://music.163.com/#/song?id=2027067479)|matched|asr_local_section_candidate|2.54|
 |song-264|Melody|[网易云 150520](https://music.163.com/#/song?id=150520)|matched|asr_local_section_candidate|—|
 |song-265|好了现在可以哭了|[网易云 2075674757](https://music.163.com/#/song?id=2075674757)|matched|anchor_not_found|—|
@@ -425,7 +425,7 @@
 |song-428|开心往前飞|[网易云 2652380330](https://music.163.com/#/song?id=2652380330)|candidate_review_required|pending_asr|—|
 |song-429|所以我选择被人讨厌|[网易云 1494001389](https://music.163.com/#/song?id=1494001389)|candidate_review_required|pending_asr|—|
 |song-43|外婆桥|[网易云 1393659632](https://music.163.com/#/song?id=1393659632)|matched|asr_local_section_candidate|—|
-|song-430|虚拟Paradise|[网易云 2020622866](https://music.163.com/#/song?id=2020622866)|candidate_review_required|pending_asr|—|
+|song-430|虚拟Paradise|[网易云 2020622866](https://music.163.com/#/song?id=2020622866)|matched|pending_asr|—|
 |song-431|红色高跟鞋|[网易云 208902](https://music.163.com/#/song?id=208902)|matched|pending_asr|—|
 |song-432|爱恨的泪|[网易云 1847317779](https://music.163.com/#/song?id=1847317779)|candidate_review_required|pending_asr|—|
 |song-433|地獄先生|[网易云 22651158](https://music.163.com/#/song?id=22651158)|candidate_review_required|asr_local_section_candidate|—|
@@ -445,7 +445,15 @@
 |song-446|竹林间|[网易云 1376854985](https://music.163.com/#/song?id=1376854985)|matched|pending_asr|—|
 |song-447|妄语人间|[网易云 2031144242](https://music.163.com/#/song?id=2031144242)|matched|pending_asr|—|
 |song-448|左手指月|[网易云 536096151](https://music.163.com/#/song?id=536096151)|matched|pending_asr|—|
+|song-449|富士山下|[网易云 65766](https://music.163.com/#/song?id=65766)|matched|pending_asr|—|
 |song-45|故梦|[网易云 27506597](https://music.163.com/#/song?id=27506597)|matched|anchor_not_found|—|
+|song-450|Poker Face|[网易云 21038564](https://music.163.com/#/song?id=21038564)|matched|pending_asr|—|
+|song-451|看你在对面阳台看风景|[网易云 2698165219](https://music.163.com/#/song?id=2698165219)|no_timed_lyrics|unavailable|—|
+|song-452|无人之岛|[网易云 493735012](https://music.163.com/#/song?id=493735012)|matched|pending_asr|—|
+|song-453|凉城|[网易云 442314991](https://music.163.com/#/song?id=442314991)|matched|pending_asr|—|
+|song-454|爱情转移+富士山下|[网易云 2138697667](https://music.163.com/#/song?id=2138697667)|no_timed_lyrics|unavailable|—|
+|song-455|空心|[网易云 435288399](https://music.163.com/#/song?id=435288399)|matched|pending_asr|—|
+|song-456|5:20AM|[网易云 2135426631](https://music.163.com/#/song?id=2135426631)|matched|pending_asr|—|
 |song-46|山遥路远|[网易云 2040826236](https://music.163.com/#/song?id=2040826236)|candidate_review_required|asr_local_section_candidate|—|
 |song-47|我的悲伤是水做的|[网易云 1439814454](https://music.163.com/#/song?id=1439814454)|matched|pending_asr|—|
 |song-48|雨爱|[网易云 316100](https://music.163.com/#/song?id=316100)|matched|pending_asr|—|
