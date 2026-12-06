@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "key": "song-442",
+  "songId": 442,
+  "songName": "山河令",
+  "rowKey": "山河令",
+  "displaySongName": "山河令",
+  "artist": "忘川风华录 / 星尘",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "分P 另有 P5「山河令（结尾重唱）」，合并记在本条。",
+  "audio": {
+    "url": "assets/audio/song_441.m4a?v=6c76348894a1",
+    "sha256": "6c76348894a1fa25bd49e5e0df1c9a3a9d7d490352e17969c1cf1d76d8d193aa"
+  },
+  "retrievedAt": "2026-12-06T13:08:51.906Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%B1%B1%E6%B2%B3%E4%BB%A4&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E5%B1%B1%E6%B2%B3%E4%BB%A4%20%E5%BF%98%E5%B7%9D%E9%A3%8E%E5%8D%8E%E5%BD%95%20%2F%20%E6%98%9F%E5%B0%98&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1303045183,
+        "name": "山河令",
+        "artists": [
+          "忘川风华录",
+          "星尘"
+        ],
+        "album": "山河令",
+        "durationMs": 220086,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1865204580,
+        "name": "山河令",
+        "artists": [
+          "星尘"
+        ],
+        "album": "山河令",
+        "durationMs": 220086,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1304953534,
+        "name": "山河令",
+        "artists": [
+          "三无Marblue",
+          "茶理理"
+        ],
+        "album": "山河令（Cover 忘川风华录）",
+        "durationMs": 220137,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1316902407,
+        "name": "山河令",
+        "artists": [
+          "五音Jw"
+        ],
+        "album": "山河令",
+        "durationMs": 219820,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1305579825,
+        "name": "山河令",
+        "artists": [
+          "萧忆情Alex"
+        ],
+        "album": "山河令",
+        "durationMs": 220086,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1308007590,
+        "name": "山河令",
+        "artists": [
+          "哦漏",
+          "KBShinya"
+        ],
+        "album": "山河令",
+        "durationMs": 220023,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1336610597,
+        "name": "山河令",
+        "artists": [
+          "兔裹煎蛋卷"
+        ],
+        "album": "忘川风华录",
+        "durationMs": 220261,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1305698706,
+        "name": "山河令(洛天依)",
+        "artists": [
+          "踏云社",
+          "Creuzer",
+          "洛天依"
+        ],
+        "album": "Creuzer的翻调作品1【停更】",
+        "durationMs": 220891,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 442,
+      "song_name": "山河令",
+      "show_as_song_name": "",
+      "display_song_name": "山河令",
+      "artist": "忘川风华录 / 星尘",
+      "artist_search": "忘川风华录 星尘",
+      "feat_artist": "",
+      "remark": "分P 另有 P5「山河令（结尾重唱）」，合并记在本条。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=4",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "山河令",
+      "key": "song-442",
+      "audio": "assets/audio/song_441.m4a?v=6c76348894a1"
+    },
+    "sourceId": 1303045183,
+    "sourcePath": "sources/1303045183.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1303045183",
+    "selected": {
+      "id": 1303045183,
+      "name": "山河令",
+      "artists": [
+        "忘川风华录",
+        "星尘"
+      ],
+      "album": "山河令",
+      "durationMs": 220086,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 41
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

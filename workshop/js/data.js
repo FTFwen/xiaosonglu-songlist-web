@@ -1,13 +1,34 @@
 // 本文件由 scripts/build_xiaosonglu_song_data.mjs 从 data/xiaosonglu/ 生成，供 file:// 离线回退使用。
-// 生成时间：2026-12-06 11:48:39
+// 生成时间：2026-12-06 21:08:35
 // 数据源：data/xiaosonglu/（song_catalog / history_index / song_details / audio_index / song_cut_info）
 window.XSL_DATA = {
   song_catalog: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-02T05:24:17.342Z",
+  "generatedAt": "2026-12-06T13:08:35.166Z",
   "source": "local-replay-ingestion",
   "songs": [
+    {
+      "song_id": 63,
+      "song_name": "世末歌者",
+      "show_as_song_name": "",
+      "display_song_name": "世末歌者",
+      "artist": "乐正绫 / COP",
+      "artist_search": "乐正绫 COP",
+      "feat_artist": "",
+      "remark": "来自 2026-08-18 歌切合集《【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】》的分P《16-世末歌者》。按当前 song-cut-first 策略，将合集章节名直接并入正式曲库；当前记录的是合集内顺序时间，不是原始直播回放时间。",
+      "tone": "",
+      "language": "中文",
+      "type": "中V、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1Pa8V69ECP/",
+      "sing_count": 6,
+      "status_labels": "歌切合集补录、待后续回放时间定位、歌回、歌切直补、歌切合集复核、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "世末歌者"
+    },
     {
       "song_id": 1,
       "song_name": "少女レイ",
@@ -28,27 +49,6 @@ window.XSL_DATA = {
       "status_labels": "歌切直补、待原始回放定位、歌回、自动识别待人工复核、歌切合集复核、歌切复核",
       "last_sing_at": "2026-10-08",
       "row_key": "少女レイ"
-    },
-    {
-      "song_id": 63,
-      "song_name": "世末歌者",
-      "show_as_song_name": "",
-      "display_song_name": "世末歌者",
-      "artist": "乐正绫 / COP",
-      "artist_search": "乐正绫 COP",
-      "feat_artist": "",
-      "remark": "来自 2026-08-18 歌切合集《【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】》的分P《16-世末歌者》。按当前 song-cut-first 策略，将合集章节名直接并入正式曲库；当前记录的是合集内顺序时间，不是原始直播回放时间。",
-      "tone": "",
-      "language": "中文",
-      "type": "中V、流行",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1Pa8V69ECP/",
-      "sing_count": 5,
-      "status_labels": "歌切合集补录、待后续回放时间定位、歌回、歌切直补、歌切合集复核、歌切复核",
-      "last_sing_at": "2026-11-25",
-      "row_key": "世末歌者"
     },
     {
       "song_id": 67,
@@ -616,6 +616,48 @@ window.XSL_DATA = {
       "status_labels": "歌切合集补录、待后续回放时间定位、自动识别待人工复核、歌回、歌切合集复核",
       "last_sing_at": "2026-10-31",
       "row_key": "シリウスの心臓"
+    },
+    {
+      "song_id": 3,
+      "song_name": "人间应又雪",
+      "show_as_song_name": "",
+      "display_song_name": "人间应又雪",
+      "artist": "忘川风华录 / 洛天依Official / 言和",
+      "artist_search": "忘川风华录 洛天依 言和",
+      "feat_artist": "",
+      "remark": "直链页面 title 为【小松绿Viridis/翻唱】《人间应又雪》，meta description 明示日期 2026.08.08 与 UP 主小鸡奇遇記。song_name 归一化为真实曲名“人间应又雪”。",
+      "tone": "",
+      "language": "中文",
+      "type": "中V、国风、古风",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1QAu36GEbM/",
+      "sing_count": 3,
+      "status_labels": "歌切直补、待原始回放定位、歌回、歌切合集复核、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "人间应又雪"
+    },
+    {
+      "song_id": 229,
+      "song_name": "为谁而为",
+      "show_as_song_name": "",
+      "display_song_name": "为谁而为",
+      "artist": "COP, 洛天依Official",
+      "artist_search": "COP, 洛天依Official",
+      "feat_artist": "",
+      "remark": "",
+      "tone": "",
+      "language": "中文",
+      "type": "中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=2",
+      "sing_count": 3,
+      "status_labels": "歌回、歌切合集复核、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "为谁而为"
     },
     {
       "song_id": 103,
@@ -1521,27 +1563,6 @@ window.XSL_DATA = {
       "row_key": "青柠"
     },
     {
-      "song_id": 3,
-      "song_name": "人间应又雪",
-      "show_as_song_name": "",
-      "display_song_name": "人间应又雪",
-      "artist": "忘川风华录 / 洛天依Official / 言和",
-      "artist_search": "忘川风华录 洛天依 言和",
-      "feat_artist": "",
-      "remark": "直链页面 title 为【小松绿Viridis/翻唱】《人间应又雪》，meta description 明示日期 2026.08.08 与 UP 主小鸡奇遇記。song_name 归一化为真实曲名“人间应又雪”。",
-      "tone": "",
-      "language": "中文",
-      "type": "中V、国风、古风",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1QAu36GEbM/",
-      "sing_count": 2,
-      "status_labels": "歌切直补、待原始回放定位、歌回、歌切合集复核",
-      "last_sing_at": "2026-10-02",
-      "row_key": "人间应又雪"
-    },
-    {
       "song_id": 337,
       "song_name": "入秋的第一场雨真让人矫情",
       "show_as_song_name": "",
@@ -1855,27 +1876,6 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切合集复核",
       "last_sing_at": "2026-11-08",
       "row_key": "天文馆的猫"
-    },
-    {
-      "song_id": 229,
-      "song_name": "为谁而为",
-      "show_as_song_name": "",
-      "display_song_name": "为谁而为",
-      "artist": "COP, 洛天依Official",
-      "artist_search": "COP, 洛天依Official",
-      "feat_artist": "",
-      "remark": "",
-      "tone": "",
-      "language": "中文",
-      "type": "中V",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=2",
-      "sing_count": 2,
-      "status_labels": "歌回、歌切合集复核",
-      "last_sing_at": "2026-10-18",
-      "row_key": "为谁而为"
     },
     {
       "song_id": 333,
@@ -2611,6 +2611,111 @@ window.XSL_DATA = {
       "status_labels": "歌切合集补录、多源歌切交叉验证、歌回、歌切复核",
       "last_sing_at": "2026-11-27",
       "row_key": "アスノヨゾラ哨戒班"
+    },
+    {
+      "song_id": 91,
+      "song_name": "多情岸",
+      "show_as_song_name": "",
+      "display_song_name": "多情岸",
+      "artist": "忘川风华录 / 洛天依",
+      "artist_search": "忘川风华录 洛天依 多情岸",
+      "feat_artist": "",
+      "remark": "弹幕02:40:26“多情岸是写曹植的吗”、02:40:36“多情岸，落泪了”；02:42:57“这是天依原唱吧”印证洛天依原唱。百度百科核实：忘川风华录曹植主题曲，洛天依演唱。已找到专门歌切 BV1yw8h6TEBf（华丽失败酱）。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1yw8h6TEBf/",
+      "sing_count": 2,
+      "status_labels": "清唱、自动识别待人工复核、歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "多情岸"
+    },
+    {
+      "song_id": 90,
+      "song_name": "栖凰",
+      "show_as_song_name": "",
+      "display_song_name": "栖凰",
+      "artist": "忘川风华录 / 星尘",
+      "artist_search": "忘川风华录 星尘 栖凰",
+      "feat_artist": "",
+      "remark": "弹幕02:27:01/02:28:25点名“栖凰”，02:31:18“栖凰好听捏”，02:31:42“星尘连着来三首”。百度百科/萌百核实：栖凰为忘川风华录2018年投稿、星尘演唱。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1BN8i66Ej6/",
+      "sing_count": 2,
+      "status_labels": "清唱、自动识别待人工复核、歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "栖凰"
+    },
+    {
+      "song_id": 70,
+      "song_name": "碎梦",
+      "show_as_song_name": "",
+      "display_song_name": "碎梦",
+      "artist": "COP / 乐正绫",
+      "artist_search": "COP 乐正绫",
+      "feat_artist": "",
+      "remark": "来自 2026-08-18 歌切合集《【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】》的分P《24-碎梦》。按当前 song-cut-first 策略，将合集章节名直接并入正式曲库；当前记录的是合集内顺序时间，不是原始直播回放时间。",
+      "tone": "",
+      "language": "中文",
+      "type": "中V、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/",
+      "sing_count": 2,
+      "status_labels": "歌切合集补录、待后续回放时间定位、歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "碎梦"
+    },
+    {
+      "song_id": 249,
+      "song_name": "我的故事未写完",
+      "show_as_song_name": "",
+      "display_song_name": "我的故事未写完",
+      "artist": "泠鸢Yousa",
+      "artist_search": "泠鸢Yousa",
+      "feat_artist": "",
+      "remark": "",
+      "tone": "",
+      "language": "中文",
+      "type": "V圈",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=26",
+      "sing_count": 2,
+      "status_labels": "歌回、歌切合集复核、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "我的故事未写完"
+    },
+    {
+      "song_id": 425,
+      "song_name": "心上秋",
+      "show_as_song_name": "",
+      "display_song_name": "心上秋",
+      "artist": "忘川风华录 / 星尘",
+      "artist_search": "忘川风华录 / 星尘",
+      "feat_artist": "",
+      "remark": "忘川风华录第七首原创，litterzy 曲、冉语优词、星尘演唱（萌娘百科、百度百科）。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、国风、中V、翻唱",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=15",
+      "sing_count": 2,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "心上秋"
     },
     {
       "song_id": 146,
@@ -3661,27 +3766,6 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切合集复核",
       "last_sing_at": "2026-09-23",
       "row_key": "独りんぼエンヴィー"
-    },
-    {
-      "song_id": 91,
-      "song_name": "多情岸",
-      "show_as_song_name": "",
-      "display_song_name": "多情岸",
-      "artist": "忘川风华录 / 洛天依",
-      "artist_search": "忘川风华录 洛天依 多情岸",
-      "feat_artist": "",
-      "remark": "弹幕02:40:26“多情岸是写曹植的吗”、02:40:36“多情岸，落泪了”；02:42:57“这是天依原唱吧”印证洛天依原唱。百度百科核实：忘川风华录曹植主题曲，洛天依演唱。已找到专门歌切 BV1yw8h6TEBf（华丽失败酱）。",
-      "tone": "",
-      "language": "中文",
-      "type": "忘川风华录、古风",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1yw8h6TEBf/",
-      "sing_count": 1,
-      "status_labels": "清唱、自动识别待人工复核",
-      "last_sing_at": "2026-08-23",
-      "row_key": "多情岸"
     },
     {
       "song_id": 84,
@@ -5175,27 +5259,6 @@ window.XSL_DATA = {
       "row_key": "普通朋友（半首）"
     },
     {
-      "song_id": 90,
-      "song_name": "栖凰",
-      "show_as_song_name": "",
-      "display_song_name": "栖凰",
-      "artist": "忘川风华录 / 星尘",
-      "artist_search": "忘川风华录 星尘 栖凰",
-      "feat_artist": "",
-      "remark": "弹幕02:27:01/02:28:25点名“栖凰”，02:31:18“栖凰好听捏”，02:31:42“星尘连着来三首”。百度百科/萌百核实：栖凰为忘川风华录2018年投稿、星尘演唱。",
-      "tone": "",
-      "language": "中文",
-      "type": "忘川风华录、古风",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1BN8i66Ej6/",
-      "sing_count": 1,
-      "status_labels": "清唱、自动识别待人工复核",
-      "last_sing_at": "2026-08-23",
-      "row_key": "栖凰"
-    },
-    {
       "song_id": 295,
       "song_name": "奇妙能力歌",
       "show_as_song_name": "",
@@ -5826,27 +5889,6 @@ window.XSL_DATA = {
       "row_key": "酸橙色信笺"
     },
     {
-      "song_id": 70,
-      "song_name": "碎梦",
-      "show_as_song_name": "",
-      "display_song_name": "碎梦",
-      "artist": "COP / 乐正绫",
-      "artist_search": "COP 乐正绫",
-      "feat_artist": "",
-      "remark": "来自 2026-08-18 歌切合集《【663645TV】神回！我已启动！全力绿来唱完了！8月18日歌切合集【小松绿Viridis】》的分P《24-碎梦》。按当前 song-cut-first 策略，将合集章节名直接并入正式曲库；当前记录的是合集内顺序时间，不是原始直播回放时间。",
-      "tone": "",
-      "language": "中文",
-      "type": "中V、流行",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/",
-      "sing_count": 1,
-      "status_labels": "歌切合集补录、待后续回放时间定位",
-      "last_sing_at": "2026-08-18",
-      "row_key": "碎梦"
-    },
-    {
       "song_id": 62,
       "song_name": "所以我伸出了手",
       "show_as_song_name": "",
@@ -6307,27 +6349,6 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切合集复核",
       "last_sing_at": "2026-09-13",
       "row_key": "我愛你-上海蟹-"
-    },
-    {
-      "song_id": 249,
-      "song_name": "我的故事未写完",
-      "show_as_song_name": "",
-      "display_song_name": "我的故事未写完",
-      "artist": "泠鸢Yousa",
-      "artist_search": "泠鸢Yousa",
-      "feat_artist": "",
-      "remark": "",
-      "tone": "",
-      "language": "中文",
-      "type": "V圈",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=26",
-      "sing_count": 1,
-      "status_labels": "歌回、歌切合集复核",
-      "last_sing_at": "2026-09-27",
-      "row_key": "我的故事未写完"
     },
     {
       "song_id": 248,
@@ -6811,27 +6832,6 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切直补",
       "last_sing_at": "2026-10-18",
       "row_key": "心拍数♯0822"
-    },
-    {
-      "song_id": 425,
-      "song_name": "心上秋",
-      "show_as_song_name": "",
-      "display_song_name": "心上秋",
-      "artist": "忘川风华录 / 星尘",
-      "artist_search": "忘川风华录 / 星尘",
-      "feat_artist": "",
-      "remark": "忘川风华录第七首原创，litterzy 曲、冉语优词、星尘演唱（萌娘百科、百度百科）。",
-      "tone": "",
-      "language": "中文",
-      "type": "忘川风华录、国风、中V、翻唱",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=15",
-      "sing_count": 1,
-      "status_labels": "歌回、歌切复核",
-      "last_sing_at": "2026-12-01",
-      "row_key": "心上秋"
     },
     {
       "song_id": 10,
@@ -9226,18 +9226,207 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切复核",
       "last_sing_at": "2026-11-27",
       "row_key": "ロミオとシンデレラ"
+    },
+    {
+      "song_id": 440,
+      "song_name": "洛阳怀",
+      "show_as_song_name": "",
+      "display_song_name": "洛阳怀",
+      "artist": "忘川风华录 / 洛天依Official",
+      "artist_search": "忘川风华录 洛天依Official",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=2",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "洛阳怀"
+    },
+    {
+      "song_id": 442,
+      "song_name": "山河令",
+      "show_as_song_name": "",
+      "display_song_name": "山河令",
+      "artist": "忘川风华录 / 星尘",
+      "artist_search": "忘川风华录 星尘",
+      "feat_artist": "",
+      "remark": "分P 另有 P5「山河令（结尾重唱）」，合并记在本条。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=4",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "山河令"
+    },
+    {
+      "song_id": 447,
+      "song_name": "妄语人间",
+      "show_as_song_name": "",
+      "display_song_name": "妄语人间",
+      "artist": "忘川风华录",
+      "artist_search": "忘川风华录",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=12",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "妄语人间"
+    },
+    {
+      "song_id": 445,
+      "song_name": "燕双归",
+      "show_as_song_name": "",
+      "display_song_name": "燕双归",
+      "artist": "忘川风华录 / 星尘Minus / 诗岸",
+      "artist_search": "忘川风华录 星尘Minus 诗岸",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=10",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "燕双归"
+    },
+    {
+      "song_id": 444,
+      "song_name": "易安难安",
+      "show_as_song_name": "",
+      "display_song_name": "易安难安",
+      "artist": "忘川风华录 / 赤羽",
+      "artist_search": "忘川风华录 赤羽",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=9",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "易安难安"
+    },
+    {
+      "song_id": 441,
+      "song_name": "易水诀",
+      "show_as_song_name": "",
+      "display_song_name": "易水诀",
+      "artist": "忘川风华录 / 乐正绫 / 洛天依Official",
+      "artist_search": "忘川风华录 乐正绫 洛天依Official",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=3",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "易水诀"
+    },
+    {
+      "song_id": 443,
+      "song_name": "簪花人间",
+      "show_as_song_name": "",
+      "display_song_name": "簪花人间",
+      "artist": "忘川风华录 / 星尘",
+      "artist_search": "忘川风华录 星尘",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=6",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "簪花人间"
+    },
+    {
+      "song_id": 446,
+      "song_name": "竹林间",
+      "show_as_song_name": "",
+      "display_song_name": "竹林间",
+      "artist": "忘川风华录 / 初音ミク",
+      "artist_search": "忘川风华录 初音ミク",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、Vocaloid",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=11",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "竹林间"
+    },
+    {
+      "song_id": 448,
+      "song_name": "左手指月",
+      "show_as_song_name": "",
+      "display_song_name": "左手指月",
+      "artist": "萨顶顶",
+      "artist_search": "萨顶顶",
+      "feat_artist": "",
+      "remark": "2026-12-04 歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "古风、影视、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=14",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "左手指月"
     }
   ]
 },
   history_index: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-02T05:24:17.342Z",
+  "generatedAt": "2026-12-06T13:08:35.166Z",
   "source": "local-replay-ingestion",
   "latest": {
     "year": "2026",
     "month": "12",
-    "day": "01"
+    "day": "04"
   },
   "dateTree": {
     "2026": {
@@ -9261,6 +9450,7 @@ window.XSL_DATA = {
         "08": 31
       },
       "12": {
+        "04": 17,
         "01": 24
       },
       "09": {
@@ -20089,13 +20279,321 @@ window.XSL_DATA = {
         "song_resolution_method": "song-cut-collection-chapter",
         "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=26"
       }
+    ],
+    "2026-12-04": [
+      {
+        "song_name": "多情岸",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 洛天依",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "多情岸",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=1"
+      },
+      {
+        "song_name": "洛阳怀",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 洛天依Official",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "洛阳怀",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=2"
+      },
+      {
+        "song_name": "易水诀",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 乐正绫 / 洛天依Official",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "易水诀",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=3"
+      },
+      {
+        "song_name": "山河令",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 星尘",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "山河令",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=4"
+      },
+      {
+        "song_name": "簪花人间",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 星尘",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "簪花人间",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=6"
+      },
+      {
+        "song_name": "栖凰",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 星尘",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "栖凰",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=7"
+      },
+      {
+        "song_name": "心上秋",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 星尘",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "心上秋",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=8"
+      },
+      {
+        "song_name": "易安难安",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 赤羽",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "易安难安",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=9"
+      },
+      {
+        "song_name": "燕双归",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 星尘Minus / 诗岸",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "燕双归",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=10"
+      },
+      {
+        "song_name": "竹林间",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 初音ミク",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "竹林间",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=11"
+      },
+      {
+        "song_name": "妄语人间",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "妄语人间",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=12"
+      },
+      {
+        "song_name": "人间应又雪",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "忘川风华录 / 洛天依Official / 言和",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "人间应又雪",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=13"
+      },
+      {
+        "song_name": "左手指月",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "萨顶顶",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "左手指月",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=14"
+      },
+      {
+        "song_name": "我的故事未写完",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "泠鸢Yousa",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "我的故事未写完",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=15"
+      },
+      {
+        "song_name": "为谁而为",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "COP, 洛天依Official",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "为谁而为",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=16"
+      },
+      {
+        "song_name": "世末歌者",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "乐正绫 / COP",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "世末歌者",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=17"
+      },
+      {
+        "song_name": "碎梦",
+        "sing_time": "",
+        "statuses": [
+          "歌回",
+          "歌切复核"
+        ],
+        "artist": "COP / 乐正绫",
+        "replay_id": "BV1VDkxzpEar",
+        "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+        "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "碎梦",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=18"
+      }
     ]
   }
 },
   song_details: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-02T05:24:17.342Z",
+  "generatedAt": "2026-12-06T13:08:35.166Z",
   "source": "local-replay-ingestion",
   "bySongKey": {
     "少女レイ": {
@@ -20214,8 +20712,23 @@ window.XSL_DATA = {
       "display_song_name": "人间应又雪",
       "artist": "忘川风华录 / 洛天依Official / 言和",
       "cut_link": "https://www.bilibili.com/video/BV1QAu36GEbM/",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 洛天依Official / 言和",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=13"
+        },
         {
           "date": "2026-10-02",
           "time": "",
@@ -22814,8 +23327,23 @@ window.XSL_DATA = {
       "display_song_name": "世末歌者",
       "artist": "乐正绫 / COP",
       "cut_link": "https://www.bilibili.com/video/BV1Pa8V69ECP/",
-      "total_count": 5,
+      "total_count": 6,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "乐正绫 / COP",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=17"
+        },
         {
           "date": "2026-11-25",
           "time": "",
@@ -23084,8 +23612,23 @@ window.XSL_DATA = {
       "display_song_name": "碎梦",
       "artist": "COP / 乐正绫",
       "cut_link": "https://www.bilibili.com/video/BV1rv8V6DExk/",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "COP / 乐正绫",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "分P 为 64s 特殊 ED 片段，按音轨护栏保留原有完整演唱音轨。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=18"
+        },
         {
           "date": "2026-08-18",
           "time": "01:36:53",
@@ -23684,8 +24227,23 @@ window.XSL_DATA = {
       "display_song_name": "栖凰",
       "artist": "忘川风华录 / 星尘",
       "cut_link": "https://www.bilibili.com/video/BV1BN8i66Ej6/",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 星尘",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=7"
+        },
         {
           "date": "2026-08-23",
           "time": "02:27:01",
@@ -23709,8 +24267,23 @@ window.XSL_DATA = {
       "display_song_name": "多情岸",
       "artist": "忘川风华录 / 洛天依",
       "cut_link": "https://www.bilibili.com/video/BV1yw8h6TEBf/",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 洛天依",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=1"
+        },
         {
           "date": "2026-08-23",
           "time": "02:40:26",
@@ -27889,8 +28462,23 @@ window.XSL_DATA = {
       "display_song_name": "为谁而为",
       "artist": "COP, 洛天依Official",
       "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=2",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "COP, 洛天依Official",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=16"
+        },
         {
           "date": "2026-10-18",
           "time": "",
@@ -28464,8 +29052,23 @@ window.XSL_DATA = {
       "display_song_name": "我的故事未写完",
       "artist": "泠鸢Yousa",
       "cut_link": "https://www.bilibili.com/video/BV1g1ah6REpb/?p=26",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "泠鸢Yousa",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=15"
+        },
         {
           "date": "2026-09-27",
           "time": "",
@@ -33089,8 +33692,23 @@ window.XSL_DATA = {
       "display_song_name": "心上秋",
       "artist": "忘川风华录 / 星尘",
       "cut_link": "https://www.bilibili.com/video/BV1YQ1vzWEz7/?p=15",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 星尘",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "沿用站内既有元数据。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=8"
+        },
         {
           "date": "2026-12-01",
           "time": "",
@@ -33457,16 +34075,241 @@ window.XSL_DATA = {
           "cut_link": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=13"
         }
       ]
+    },
+    "洛阳怀": {
+      "row_key": "洛阳怀",
+      "song_name": "洛阳怀",
+      "display_song_name": "洛阳怀",
+      "artist": "忘川风华录 / 洛天依Official",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=2",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 洛天依Official",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=2"
+        }
+      ]
+    },
+    "易水诀": {
+      "row_key": "易水诀",
+      "song_name": "易水诀",
+      "display_song_name": "易水诀",
+      "artist": "忘川风华录 / 乐正绫 / 洛天依Official",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=3",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 乐正绫 / 洛天依Official",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=3"
+        }
+      ]
+    },
+    "山河令": {
+      "row_key": "山河令",
+      "song_name": "山河令",
+      "display_song_name": "山河令",
+      "artist": "忘川风华录 / 星尘",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=4",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 星尘",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "分P 另有 P5「山河令（结尾重唱）」，合并记在本条。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=4"
+        }
+      ]
+    },
+    "簪花人间": {
+      "row_key": "簪花人间",
+      "song_name": "簪花人间",
+      "display_song_name": "簪花人间",
+      "artist": "忘川风华录 / 星尘",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=6",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 星尘",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=6"
+        }
+      ]
+    },
+    "易安难安": {
+      "row_key": "易安难安",
+      "song_name": "易安难安",
+      "display_song_name": "易安难安",
+      "artist": "忘川风华录 / 赤羽",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=9",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 赤羽",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=9"
+        }
+      ]
+    },
+    "燕双归": {
+      "row_key": "燕双归",
+      "song_name": "燕双归",
+      "display_song_name": "燕双归",
+      "artist": "忘川风华录 / 星尘Minus / 诗岸",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=10",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 星尘Minus / 诗岸",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=10"
+        }
+      ]
+    },
+    "竹林间": {
+      "row_key": "竹林间",
+      "song_name": "竹林间",
+      "display_song_name": "竹林间",
+      "artist": "忘川风华录 / 初音ミク",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=11",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录 / 初音ミク",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=11"
+        }
+      ]
+    },
+    "妄语人间": {
+      "row_key": "妄语人间",
+      "song_name": "妄语人间",
+      "display_song_name": "妄语人间",
+      "artist": "忘川风华录",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=12",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "忘川风华录",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=12"
+        }
+      ]
+    },
+    "左手指月": {
+      "row_key": "左手指月",
+      "song_name": "左手指月",
+      "display_song_name": "左手指月",
+      "artist": "萨顶顶",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=14",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-12-04",
+          "time": "",
+          "end_time": "",
+          "status": "歌回、歌切复核",
+          "artist": "萨顶顶",
+          "replay_id": "BV1VDkxzpEar",
+          "replay_title": "【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录",
+          "replay_url": "https://www.bilibili.com/video/BV1VDkxzpEar/",
+          "remark": "2026-12-04 歌回新收录，原唱已据网易云核实。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=14"
+        }
+      ]
     }
   }
 },
   audio_index: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T03:48:39.538Z",
+  "generatedAt": "2026-12-06T13:08:35.883Z",
   "source": "song-cut-audio-download",
   "description": "每首歌对应的翻唱切片音频（从 B 站歌切/回放下载），供网页在线播放。",
-  "count": 437,
+  "count": 446,
   "audios": {
     "勾指起誓": "assets/audio/song_88.m4a?v=82fb0051bfb2",
     "蝴蝶": "assets/audio/song_25.m4a?v=3887e0dd9f00",
@@ -33494,7 +34337,7 @@ window.XSL_DATA = {
     "第一只小兔子": "assets/audio/song_15.m4a?v=fc9a9da23fbd",
     "东风志": "assets/audio/song_125.m4a?v=b0553d8660f4",
     "都落ち": "assets/audio/song_16.m4a?v=a47cb7415970",
-    "多情岸": "assets/audio/song_91.m4a?v=e6960af7ad1b",
+    "多情岸": "assets/audio/song_91.m4a?v=261c52007228",
     "二人セゾン": "assets/audio/song_17.m4a?v=142302705807",
     "繁华唱遍": "assets/audio/song_18.m4a?v=1221b7cf32e2",
     "風になる": "assets/audio/song_19.m4a?v=91f460e56d82",
@@ -33528,20 +34371,20 @@ window.XSL_DATA = {
     "暖暖": "assets/audio/song_37.m4a?v=56b8c5407847",
     "聘书": "assets/audio/song_39.m4a?v=17def90b703d",
     "泼墨漓江": "assets/audio/song_101.m4a?v=2747094c5cfd",
-    "栖凰": "assets/audio/song_93.m4a?v=ab7e271727a5",
+    "栖凰": "assets/audio/song_93.m4a?v=d85fcab5b224",
     "绮凝盏": "assets/audio/song_109.m4a?v=4ae9e3761808",
     "青鸟衔风": "assets/audio/song_99.m4a?v=72967913fd2b",
     "青柠": "assets/audio/song_40.m4a?v=8e7a326eb860",
     "人间不值得": "assets/audio/song_41.m4a?v=acea472773f6",
     "人间失宠": "assets/audio/song_42.m4a?v=ed2cec242fe0",
-    "人间应又雪": "assets/audio/song_43.m4a?v=851a245bbca0",
+    "人间应又雪": "assets/audio/song_43.m4a?v=b3d4aaf9662e",
     "如果有来生": "assets/audio/song_138.m4a?v=40585b7bbf68",
     "山遥路远": "assets/audio/song_44.m4a?v=d64a84733af0",
     "上山岗": "assets/audio/song_45.m4a?v=e198bb619d11",
     "深夜诗人": "assets/audio/song_130.m4a?v=33f3bbcd5e62",
     "十万个春天": "assets/audio/song_128.m4a?v=fc413ae32b93",
     "世界は恋に落ちている": "assets/audio/song_47.m4a?v=5969631361c2",
-    "世末歌者": "assets/audio/song_48.m4a?v=731d8cb6f223",
+    "世末歌者": "assets/audio/song_48.m4a?v=e33f48dc3832",
     "是风动": "assets/audio/song_110.m4a?v=b2cfe0619080",
     "霜雪千年": "assets/audio/song_49.m4a?v=1747a5e0e2f6",
     "私、アイドル宣言": "assets/audio/song_50.m4a?v=fe01759312a4",
@@ -33694,7 +34537,7 @@ window.XSL_DATA = {
     "少女未遂": "assets/audio/song_225.m4a?v=db05c262bade",
     "しかばねの踊り": "assets/audio/song_226.m4a?v=56d530739388",
     "月灯りと氷晶核": "assets/audio/song_227.m4a?v=ce7625150a78",
-    "为谁而为": "assets/audio/song_228.m4a?v=998f8ec0f914",
+    "为谁而为": "assets/audio/song_228.m4a?v=72152b718f89",
     "凉凉": "assets/audio/song_229.m4a?v=9f0f4faed8ff",
     "大鱼": "assets/audio/song_230.m4a?v=2268d5c57291",
     "∞ TIMEs": "assets/audio/song_231.m4a?v=83d0647ab3b9",
@@ -33714,7 +34557,7 @@ window.XSL_DATA = {
     "承天": "assets/audio/song_245.m4a?v=5a1decde47b7",
     "沸雪煮相思": "assets/audio/song_246.m4a?v=5e59ff04c858",
     "我的心是不夜城": "assets/audio/song_247.m4a?v=60ddbc839b2f",
-    "我的故事未写完": "assets/audio/song_248.m4a?v=21f139089837",
+    "我的故事未写完": "assets/audio/song_248.m4a?v=d46f5d2786f2",
     "巡恋風": "assets/audio/song_249.m4a?v=6dca7ffe3373",
     "月下蝉": "assets/audio/song_250.m4a?v=5bbb8a747d04",
     "Misty Memory (Night Version)": "assets/audio/song_251.m4a?v=2d507474b451",
@@ -33890,7 +34733,7 @@ window.XSL_DATA = {
     "不怕": "assets/audio/song_421.m4a?v=8af480d2e925",
     "東京フラッシュ": "assets/audio/song_422.m4a?v=e1dc08669ea5",
     "踏浪": "assets/audio/song_423.m4a?v=6901a0cf00c2",
-    "心上秋": "assets/audio/song_424.m4a?v=fe576f71c159",
+    "心上秋": "assets/audio/song_424.m4a?v=54d7f9919520",
     "不可道": "assets/audio/song_425.m4a?v=af339074566d",
     "左手右手": "assets/audio/song_426.m4a?v=255cc23c0b8a",
     "开心往前飞": "assets/audio/song_427.m4a?v=fdf5c528cf50",
@@ -33904,7 +34747,16 @@ window.XSL_DATA = {
     "ロミオとシンデレラ": "assets/audio/song_435.m4a?v=02fb0c728d88",
     "夜に駆ける": "assets/audio/song_436.m4a?v=54f52748a6f2",
     "离去之原": "assets/audio/song_437.m4a?v=5be0673aa4c6",
-    "バレリーコ": "assets/audio/song_438.m4a?v=65f52e354e38"
+    "バレリーコ": "assets/audio/song_438.m4a?v=65f52e354e38",
+    "洛阳怀": "assets/audio/song_439.m4a?v=0b3fcfa26e1f",
+    "易水诀": "assets/audio/song_440.m4a?v=6e648d8fca36",
+    "山河令": "assets/audio/song_441.m4a?v=6c76348894a1",
+    "簪花人间": "assets/audio/song_442.m4a?v=80a6e44f09d9",
+    "易安难安": "assets/audio/song_443.m4a?v=e6144dfea3b6",
+    "燕双归": "assets/audio/song_444.m4a?v=80f9f110b35f",
+    "竹林间": "assets/audio/song_445.m4a?v=88072ef4879f",
+    "妄语人间": "assets/audio/song_446.m4a?v=962d20fb7fd5",
+    "左手指月": "assets/audio/song_447.m4a?v=4bcc7fc3bd02"
   },
   "verificationTargets": [
     "中华墨水娘",
@@ -34000,16 +34852,21 @@ window.XSL_DATA = {
     "所以我选择被人讨厌",
     "虚拟Paradise",
     "红色高跟鞋",
-    "爱恨的泪"
+    "爱恨的泪",
+    "多情岸",
+    "栖凰",
+    "人间应又雪",
+    "我的故事未写完",
+    "为谁而为"
   ]
 },
   song_cut_info: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T03:48:39.538Z",
+  "generatedAt": "2026-12-06T13:08:35.166Z",
   "source": "song-cut-title-index",
   "description": "每首歌对应的歌切切片标题（单曲歌切视频标题 / 合集分P标题），供前端歌切链接显示。",
-  "count": 439,
+  "count": 448,
   "cuts": {
     "（区）最终祈愿": {
       "title": "07_（区）最终祈愿 - 平行四界Quadimension, 星尘",
@@ -36205,6 +37062,51 @@ window.XSL_DATA = {
       "title": "バレリーコ",
       "kind": "collection",
       "url": "https://www.bilibili.com/video/BV1rq1AzCEX2/?p=13"
+    },
+    "洛阳怀": {
+      "title": "2 洛阳怀",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=2"
+    },
+    "易水诀": {
+      "title": "3 易水诀",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=3"
+    },
+    "山河令": {
+      "title": "4 山河令",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=4"
+    },
+    "簪花人间": {
+      "title": "5 簪花人间",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=6"
+    },
+    "易安难安": {
+      "title": "8 易安难安",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=9"
+    },
+    "燕双归": {
+      "title": "9 燕双归",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=10"
+    },
+    "竹林间": {
+      "title": "10 竹林间",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=11"
+    },
+    "妄语人间": {
+      "title": "11 妄语人间",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=12"
+    },
+    "左手指月": {
+      "title": "13 左手指月",
+      "kind": "collection",
+      "url": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=14"
     }
   }
 }

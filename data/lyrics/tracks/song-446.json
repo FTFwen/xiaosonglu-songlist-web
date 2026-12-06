@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "key": "song-446",
+  "songId": 446,
+  "songName": "竹林间",
+  "rowKey": "竹林间",
+  "displaySongName": "竹林间",
+  "artist": "忘川风华录 / 初音ミク",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_445.m4a?v=88072ef4879f",
+    "sha256": "88072ef4879f7604c29f23b0213f9fa0d29dc893468d410da7f1e50206b51b9c"
+  },
+  "retrievedAt": "2026-12-06T13:08:59.136Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E7%AB%B9%E6%9E%97%E9%97%B4&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E7%AB%B9%E6%9E%97%E9%97%B4%20%E5%BF%98%E5%B7%9D%E9%A3%8E%E5%8D%8E%E5%BD%95%20%2F%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1376854985,
+        "name": "竹林间",
+        "artists": [
+          "忘川风华录",
+          "初音ミク"
+        ],
+        "album": "竹林间",
+        "durationMs": 202285,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1378064998,
+        "name": "竹林间",
+        "artists": [
+          "三无Marblue"
+        ],
+        "album": "2019翻唱合集",
+        "durationMs": 203903,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1379139251,
+        "name": "竹林间",
+        "artists": [
+          "墨绛"
+        ],
+        "album": "竹林间",
+        "durationMs": 202866,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2080834290,
+        "name": "竹林间",
+        "artists": [
+          "陌玖XG",
+          "忆辰Rebacca"
+        ],
+        "album": "原神填词",
+        "durationMs": 200000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1379341165,
+        "name": "竹林间",
+        "artists": [
+          "星葵77",
+          "乐正绫"
+        ],
+        "album": "竹林间",
+        "durationMs": 205419,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1428432665,
+        "name": "竹林间",
+        "artists": [
+          "流仙",
+          "冽冽"
+        ],
+        "album": "竹林间",
+        "durationMs": 205420,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1377565366,
+        "name": "竹林间",
+        "artists": [
+          "茶了了"
+        ],
+        "album": "竹林间",
+        "durationMs": 205485,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1485581573,
+        "name": "竹林间",
+        "artists": [
+          "青尢"
+        ],
+        "album": "竹林间",
+        "durationMs": 202542,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 446,
+      "song_name": "竹林间",
+      "show_as_song_name": "",
+      "display_song_name": "竹林间",
+      "artist": "忘川风华录 / 初音ミク",
+      "artist_search": "忘川风华录 初音ミク",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、Vocaloid",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=11",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "竹林间",
+      "key": "song-446",
+      "audio": "assets/audio/song_445.m4a?v=88072ef4879f"
+    },
+    "sourceId": 1376854985,
+    "sourcePath": "sources/1376854985.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1376854985",
+    "selected": {
+      "id": 1376854985,
+      "name": "竹林间",
+      "artists": [
+        "忘川风华录",
+        "初音ミク"
+      ],
+      "album": "竹林间",
+      "durationMs": 202285,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 54
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

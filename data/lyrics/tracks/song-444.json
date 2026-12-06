@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "key": "song-444",
+  "songId": 444,
+  "songName": "易安难安",
+  "rowKey": "易安难安",
+  "displaySongName": "易安难安",
+  "artist": "忘川风华录 / 赤羽",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_443.m4a?v=e6144dfea3b6",
+    "sha256": "e6144dfea3b64f34561ada9f271bf3fa85e39d42fe0d287dd1e1677c0fb63f3b"
+  },
+  "retrievedAt": "2026-12-06T13:08:55.628Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%98%93%E5%AE%89%E9%9A%BE%E5%AE%89&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%98%93%E5%AE%89%E9%9A%BE%E5%AE%89%20%E5%BF%98%E5%B7%9D%E9%A3%8E%E5%8D%8E%E5%BD%95%20%2F%20%E8%B5%A4%E7%BE%BD&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1835290997,
+        "name": "易安难安",
+        "artists": [
+          "忘川风华录",
+          "赤羽"
+        ],
+        "album": "易安难安",
+        "durationMs": 239799,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1835638165,
+        "name": "易安难安",
+        "artists": [
+          "祖娅纳惜"
+        ],
+        "album": "易安难安",
+        "durationMs": 236368,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1834463604,
+        "name": "易安难安",
+        "artists": [
+          "茶了了"
+        ],
+        "album": "易安难安",
+        "durationMs": 237237,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1890986705,
+        "name": "易安难安",
+        "artists": [
+          "柒落Seven"
+        ],
+        "album": "易安难安",
+        "durationMs": 239880,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1975210938,
+        "name": "易安难安",
+        "artists": [
+          "兰音Reine"
+        ],
+        "album": "易安难安",
+        "durationMs": 240000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1834715171,
+        "name": "易安难安",
+        "artists": [
+          "应钟Clochette"
+        ],
+        "album": "易安难安",
+        "durationMs": 240500,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1835925982,
+        "name": "易安难安",
+        "artists": [
+          "墨绛"
+        ],
+        "album": "2021年的墨绛",
+        "durationMs": 240000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1836420711,
+        "name": "易安难安",
+        "artists": [
+          "星聿Hoshi"
+        ],
+        "album": "这些那些",
+        "durationMs": 239960,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 444,
+      "song_name": "易安难安",
+      "show_as_song_name": "",
+      "display_song_name": "易安难安",
+      "artist": "忘川风华录 / 赤羽",
+      "artist_search": "忘川风华录 赤羽",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=9",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "易安难安",
+      "key": "song-444",
+      "audio": "assets/audio/song_443.m4a?v=e6144dfea3b6"
+    },
+    "sourceId": 1835290997,
+    "sourcePath": "sources/1835290997.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1835290997",
+    "selected": {
+      "id": 1835290997,
+      "name": "易安难安",
+      "artists": [
+        "忘川风华录",
+        "赤羽"
+      ],
+      "album": "易安难安",
+      "durationMs": 239799,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 53
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

@@ -2,15 +2,15 @@
 
 此目录是网页歌词功能的数据准备。没有修改网页，没有部署。
 
-共 454/454 条；取得带时间戳来源 449 条；有本地音频 452 条；人工确认 0 条。
+共 463/463 条；取得带时间戳来源 458 条；有本地音频 461 条；人工确认 0 条。
 
-其中作品层面对应 358 条；待核验的时间歌词来源 91 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
+其中作品层面对应 367 条；待核验的时间歌词来源 91 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
 首句及中尾机器检查一致的草稿 1 条；人工听审与可确认上线的同步歌词仍为 0 条。
 
 ## 来源匹配统计
 
 - candidate_review_required: 74
-- matched: 358
+- matched: 367
 - no_timed_lyrics: 3
 - not_found: 2
 - version_review_required: 17
@@ -19,8 +19,8 @@
 
 - anchor_not_found: 60
 - asr_consistent_draft: 1
-- asr_local_section_candidate: 339
-- pending_asr: 28
+- asr_local_section_candidate: 334
+- pending_asr: 42
 - spotcheck_review_required: 2
 - unavailable: 7
 - version_review_required: 17
@@ -201,7 +201,7 @@
 |song-226|少女未遂|[网易云 4886807](https://music.163.com/#/song?id=4886807)|matched|asr_local_section_candidate|—|
 |song-227|しかばねの踊り|[网易云 29185031](https://music.163.com/#/song?id=29185031)|matched|asr_local_section_candidate|—|
 |song-228|月灯りと氷晶核|[网易云 1375960068](https://music.163.com/#/song?id=1375960068)|matched|pending_asr|—|
-|song-229|为谁而为|[网易云 1335760301](https://music.163.com/#/song?id=1335760301)|matched|asr_local_section_candidate|—|
+|song-229|为谁而为|[网易云 1335760301](https://music.163.com/#/song?id=1335760301)|matched|pending_asr|—|
 |song-23|踊り子|[网易云 1888864514](https://music.163.com/#/song?id=1888864514)|matched|asr_local_section_candidate|0.211|
 |song-230|凉凉|[网易云 479408220](https://music.163.com/#/song?id=479408220)|matched|asr_local_section_candidate|—|
 |song-231|大鱼|[网易云 3361256119](https://music.163.com/#/song?id=3361256119)|matched|asr_local_section_candidate|24.94|
@@ -223,7 +223,7 @@
 |song-246|承天|[网易云 2664775978](https://music.163.com/#/song?id=2664775978)|matched|asr_local_section_candidate|—|
 |song-247|沸雪煮相思|[网易云 2648538864](https://music.163.com/#/song?id=2648538864)|matched|asr_local_section_candidate|—|
 |song-248|我的心是不夜城|[网易云 2664421401](https://music.163.com/#/song?id=2664421401)|matched|asr_local_section_candidate|—|
-|song-249|我的故事未写完|[网易云 1989729997](https://music.163.com/#/song?id=1989729997)|matched|asr_local_section_candidate|—|
+|song-249|我的故事未写完|[网易云 1989729997](https://music.163.com/#/song?id=1989729997)|matched|pending_asr|—|
 |song-25|三月雨|[网易云 2026740264](https://music.163.com/#/song?id=2026740264)|candidate_review_required|anchor_not_found|—|
 |song-250|巡恋風|[网易云 29103528](https://music.163.com/#/song?id=29103528)|matched|anchor_not_found|—|
 |song-251|月下蝉|[网易云 31421298](https://music.163.com/#/song?id=31421298)|matched|asr_local_section_candidate|—|
@@ -279,7 +279,7 @@
 |song-297|余命3日少女|[网易云 3339196338](https://music.163.com/#/song?id=3339196338)|matched|pending_asr|—|
 |song-298|ドライフラワー|[网易云 1485033549](https://music.163.com/#/song?id=1485033549)|matched|asr_local_section_candidate|—|
 |song-299|采茶纪|[网易云 2115066180](https://music.163.com/#/song?id=2115066180)|matched|asr_local_section_candidate|—|
-|song-3|人间应又雪|[网易云 2103661510](https://music.163.com/#/song?id=2103661510)|matched|asr_local_section_candidate|—|
+|song-3|人间应又雪|[网易云 2103661510](https://music.163.com/#/song?id=2103661510)|matched|pending_asr|—|
 |song-30|春日影|[网易云 2149887904](https://music.163.com/#/song?id=2149887904)|candidate_review_required|asr_local_section_candidate|—|
 |song-300|XY&Z|[网易云 41643682](https://music.163.com/#/song?id=41643682)|matched|asr_local_section_candidate|—|
 |song-301|秘宝|[网易云 1366000915](https://music.163.com/#/song?id=1366000915)|matched|asr_local_section_candidate|—|
@@ -436,6 +436,15 @@
 |song-438|离去之原|[网易云 514765052](https://music.163.com/#/song?id=514765052)|matched|asr_local_section_candidate|—|
 |song-439|バレリーコ|[网易云 29719537](https://music.163.com/#/song?id=29719537)|matched|asr_local_section_candidate|—|
 |song-44|锦鲤抄|[网易云 28188434](https://music.163.com/#/song?id=28188434)|matched|anchor_not_found|—|
+|song-440|洛阳怀|[网易云 864632230](https://music.163.com/#/song?id=864632230)|matched|pending_asr|—|
+|song-441|易水诀|[网易云 1297441601](https://music.163.com/#/song?id=1297441601)|matched|pending_asr|—|
+|song-442|山河令|[网易云 1303045183](https://music.163.com/#/song?id=1303045183)|matched|pending_asr|—|
+|song-443|簪花人间|[网易云 1312664064](https://music.163.com/#/song?id=1312664064)|matched|pending_asr|—|
+|song-444|易安难安|[网易云 1835290997](https://music.163.com/#/song?id=1835290997)|matched|pending_asr|—|
+|song-445|燕双归|[网易云 2613420533](https://music.163.com/#/song?id=2613420533)|matched|pending_asr|—|
+|song-446|竹林间|[网易云 1376854985](https://music.163.com/#/song?id=1376854985)|matched|pending_asr|—|
+|song-447|妄语人间|[网易云 2031144242](https://music.163.com/#/song?id=2031144242)|matched|pending_asr|—|
+|song-448|左手指月|[网易云 536096151](https://music.163.com/#/song?id=536096151)|matched|pending_asr|—|
 |song-45|故梦|[网易云 27506597](https://music.163.com/#/song?id=27506597)|matched|anchor_not_found|—|
 |song-46|山遥路远|[网易云 2040826236](https://music.163.com/#/song?id=2040826236)|candidate_review_required|asr_local_section_candidate|—|
 |song-47|我的悲伤是水做的|[网易云 1439814454](https://music.163.com/#/song?id=1439814454)|matched|pending_asr|—|
@@ -486,8 +495,8 @@
 |song-88|纸星瓶|[网易云 2091419020](https://music.163.com/#/song?id=2091419020)|matched|asr_local_section_candidate|—|
 |song-89|流霰|[网易云 1925101032](https://music.163.com/#/song?id=1925101032)|matched|asr_local_section_candidate|—|
 |song-9|横竖撇点折|[网易云 1831476071](https://music.163.com/#/song?id=1831476071)|matched|anchor_not_found|—|
-|song-90|栖凰|[网易云 1319596898](https://music.163.com/#/song?id=1319596898)|matched|asr_local_section_candidate|—|
-|song-91|多情岸|[网易云 863034934](https://music.163.com/#/song?id=863034934)|candidate_review_required|asr_local_section_candidate|—|
+|song-90|栖凰|[网易云 1319596898](https://music.163.com/#/song?id=1319596898)|matched|pending_asr|—|
+|song-91|多情岸|[网易云 863034934](https://music.163.com/#/song?id=863034934)|candidate_review_required|pending_asr|—|
 |song-92|吹灭小山河|[网易云 1412559986](https://music.163.com/#/song?id=1412559986)|matched|anchor_not_found|—|
 |song-93|夏恋慕|[网易云 1335529596](https://music.163.com/#/song?id=1335529596)|matched|asr_local_section_candidate|1|
 |song-94|夏霞|[网易云 1867150097](https://music.163.com/#/song?id=1867150097)|matched|asr_local_section_candidate|-0.338|

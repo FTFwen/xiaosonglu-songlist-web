@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "key": "song-447",
+  "songId": 447,
+  "songName": "妄语人间",
+  "rowKey": "妄语人间",
+  "displaySongName": "妄语人间",
+  "artist": "忘川风华录",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_446.m4a?v=962d20fb7fd5",
+    "sha256": "962d20fb7fd55987d856204eee3b5c0c7da991ac1461d4f29209b119645f80a1"
+  },
+  "retrievedAt": "2026-12-06T13:08:53.069Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%A6%84%E8%AF%AD%E4%BA%BA%E9%97%B4&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E5%A6%84%E8%AF%AD%E4%BA%BA%E9%97%B4%20%E5%BF%98%E5%B7%9D%E9%A3%8E%E5%8D%8E%E5%BD%95&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2031144242,
+        "name": "妄语人间",
+        "artists": [
+          "忘川风华录"
+        ],
+        "album": "妄语人间",
+        "durationMs": 206872,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2027710788,
+        "name": "妄语人间",
+        "artists": [
+          "茶了了"
+        ],
+        "album": "妄语人间",
+        "durationMs": 211000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2031421197,
+        "name": "妄语人间",
+        "artists": [
+          "兰音Reine"
+        ],
+        "album": "妄语人间【忘川风华录·蒲松龄】",
+        "durationMs": 206853,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2035673856,
+        "name": "妄语人间",
+        "artists": [
+          "RincolF",
+          "长泽陵川"
+        ],
+        "album": "妄语人间",
+        "durationMs": 206871,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2041282748,
+        "name": "妄语人间",
+        "artists": [
+          "星粥Kayuu"
+        ],
+        "album": "妄语人间",
+        "durationMs": 206871,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2029717399,
+        "name": "妄语人间",
+        "artists": [
+          "苡柠YiNing",
+          "离离离盏"
+        ],
+        "album": "妄语人间",
+        "durationMs": 207673,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2028732829,
+        "name": "妄语人间",
+        "artists": [
+          "江陵"
+        ],
+        "album": "妄语人间",
+        "durationMs": 206000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2628037896,
+        "name": "妄语人间",
+        "artists": [
+          "齐栾"
+        ],
+        "album": "齐栾2024翻唱合集",
+        "durationMs": 206800,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 447,
+      "song_name": "妄语人间",
+      "show_as_song_name": "",
+      "display_song_name": "妄语人间",
+      "artist": "忘川风华录",
+      "artist_search": "忘川风华录",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=12",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "妄语人间",
+      "key": "song-447",
+      "audio": "assets/audio/song_446.m4a?v=962d20fb7fd5"
+    },
+    "sourceId": 2031144242,
+    "sourcePath": "sources/2031144242.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2031144242",
+    "selected": {
+      "id": 2031144242,
+      "name": "妄语人间",
+      "artists": [
+        "忘川风华录"
+      ],
+      "album": "妄语人间",
+      "durationMs": 206872,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 45
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

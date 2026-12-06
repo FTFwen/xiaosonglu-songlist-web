@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "key": "song-440",
+  "songId": 440,
+  "songName": "洛阳怀",
+  "rowKey": "洛阳怀",
+  "displaySongName": "洛阳怀",
+  "artist": "忘川风华录 / 洛天依Official",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+  "audio": {
+    "url": "assets/audio/song_439.m4a?v=0b3fcfa26e1f",
+    "sha256": "0b3fcfa26e1f3474893c66e35da664783e71697f32c926e3c8af13fffc1cbf72"
+  },
+  "retrievedAt": "2026-12-06T13:08:50.649Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%B4%9B%E9%98%B3%E6%80%80&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%B4%9B%E9%98%B3%E6%80%80%20%E5%BF%98%E5%B7%9D%E9%A3%8E%E5%8D%8E%E5%BD%95%20%2F%20%E6%B4%9B%E5%A4%A9%E4%BE%9DOfficial&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 864632230,
+        "name": "洛阳怀",
+        "artists": [
+          "忘川风华录",
+          "洛天依Official"
+        ],
+        "album": "洛阳怀",
+        "durationMs": 212583,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1294383828,
+        "name": "洛阳怀",
+        "artists": [
+          "三无Marblue"
+        ],
+        "album": "洛阳怀（翻自：忘川风华录）",
+        "durationMs": 212671,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 864795742,
+        "name": "洛阳怀",
+        "artists": [
+          "萧忆情Alex"
+        ],
+        "album": "洛阳怀",
+        "durationMs": 220153,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1298722445,
+        "name": "洛阳怀",
+        "artists": [
+          "排骨教主"
+        ],
+        "album": "忘川风华录（排骨版）",
+        "durationMs": 214418,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 865995077,
+        "name": "洛阳怀",
+        "artists": [
+          "YUKIri",
+          "Hanser"
+        ],
+        "album": "YKR",
+        "durationMs": 215223,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 865908806,
+        "name": "洛阳怀",
+        "artists": [
+          "哦漏"
+        ],
+        "album": "洛阳怀",
+        "durationMs": 220153,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1370917056,
+        "name": "洛阳怀",
+        "artists": [
+          "冽冽"
+        ],
+        "album": "我想在你眼里撒野奔跑",
+        "durationMs": 221178,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1310733249,
+        "name": "洛阳怀",
+        "artists": [
+          "管莫书"
+        ],
+        "album": "洛阳怀",
+        "durationMs": 221902,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 440,
+      "song_name": "洛阳怀",
+      "show_as_song_name": "",
+      "display_song_name": "洛阳怀",
+      "artist": "忘川风华录 / 洛天依Official",
+      "artist_search": "忘川风华录 洛天依Official",
+      "feat_artist": "",
+      "remark": "2026-12-04 忘川风华录主题歌回新收录，原唱已据网易云核实。",
+      "tone": "",
+      "language": "中文",
+      "type": "忘川风华录、古风、中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1VDkxzpEar/?p=2",
+      "sing_count": 1,
+      "status_labels": "歌回、歌切复核",
+      "last_sing_at": "2026-12-04",
+      "row_key": "洛阳怀",
+      "key": "song-440",
+      "audio": "assets/audio/song_439.m4a?v=0b3fcfa26e1f"
+    },
+    "sourceId": 864632230,
+    "sourcePath": "sources/864632230.json",
+    "sourceUrl": "https://music.163.com/#/song?id=864632230",
+    "selected": {
+      "id": 864632230,
+      "name": "洛阳怀",
+      "artists": [
+        "忘川风华录",
+        "洛天依Official"
+      ],
+      "album": "洛阳怀",
+      "durationMs": 212583,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 30
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

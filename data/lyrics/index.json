@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T03:48:52.465Z",
-  "expected": 454,
-  "processed": 454,
+  "generatedAt": "2026-12-06T13:09:03.984Z",
+  "expected": 463,
+  "processed": 463,
   "matchCounts": {
     "candidate_review_required": 74,
-    "matched": 358,
+    "matched": 367,
     "no_timed_lyrics": 3,
     "not_found": 2,
     "version_review_required": 17
@@ -13,14 +13,14 @@
   "alignmentCounts": {
     "anchor_not_found": 60,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 339,
-    "pending_asr": 28,
+    "asr_local_section_candidate": 334,
+    "pending_asr": 42,
     "spotcheck_review_required": 2,
     "unavailable": 7,
     "version_review_required": 17
   },
-  "withAudio": 452,
-  "withTimedSource": 449,
+  "withAudio": 461,
+  "withTimedSource": 458,
   "humanVerified": 0,
   "syncReady": 0,
   "notes": [
@@ -29,11 +29,11 @@
     "Pending, wrong-language and ambiguous versions must never be rendered as verified synchronized lyrics",
     "withTimedSource includes unresolved candidates and version-review sources; use workMatched for accepted work-level matches"
   ],
-  "workMatched": 358,
+  "workMatched": 367,
   "unresolvedTimedSources": 91,
   "asrConsistentDrafts": 1,
   "scope": "current catalog + built-in derivatives; excludes browser-local imports",
-  "count": 454,
+  "count": 463,
   "tracks": [
     {
       "key": "derivative-1101",
@@ -1631,9 +1631,9 @@
       "songName": "为谁而为",
       "path": "tracks/song-229.json",
       "matchStatus": "matched",
-      "alignmentStatus": "asr_local_section_candidate",
+      "alignmentStatus": "pending_asr",
       "sourceId": 1335760301,
-      "audioSha256": "998f8ec0f914a1a432f3726a7b056ea602bb9ce3d575b304871dac45fada6f57"
+      "audioSha256": "72152b718f893a86cbe2e1794f9aa9caca407c2593bcea1b412d76ba38964f94"
     },
     {
       "key": "song-23",
@@ -1851,9 +1851,9 @@
       "songName": "我的故事未写完",
       "path": "tracks/song-249.json",
       "matchStatus": "matched",
-      "alignmentStatus": "asr_local_section_candidate",
+      "alignmentStatus": "pending_asr",
       "sourceId": 1989729997,
-      "audioSha256": "21f139089837c1fcc32771945f10e2e8d8ddc84ddb25b8b58f9c874af30b8df4"
+      "audioSha256": "d46f5d2786f2d8eafc94ec66dbc1013556efb380e316835b02c527079960571f"
     },
     {
       "key": "song-25",
@@ -2411,9 +2411,9 @@
       "songName": "人间应又雪",
       "path": "tracks/song-3.json",
       "matchStatus": "matched",
-      "alignmentStatus": "asr_local_section_candidate",
+      "alignmentStatus": "pending_asr",
       "sourceId": 2103661510,
-      "audioSha256": "851a245bbca0677aa50e849f3358dde2bcc10e8fa38f37e0d40361149dd3b6db"
+      "audioSha256": "b3d4aaf9662edb3a769a1b42631e77ee932c6432851d55af7a91324a3bb3a507"
     },
     {
       "key": "song-30",
@@ -3813,7 +3813,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "pending_asr",
       "sourceId": 1328004148,
-      "audioSha256": "fe576f71c1590659d792b1e02083212b2b0cb115638777c458418d7c7a9b8c02"
+      "audioSha256": "54d7f99195201d47215685eb10387e0fdbed51c1b30abb6b6c445e2da55da4b1"
     },
     {
       "key": "song-426",
@@ -3974,6 +3974,96 @@
       "alignmentStatus": "anchor_not_found",
       "sourceId": 28188434,
       "audioSha256": "9a19053c7e673cdecfb98f93dc630a5e01dc3994878f0f7a2f3bdfa39f052209"
+    },
+    {
+      "key": "song-440",
+      "songId": 440,
+      "songName": "洛阳怀",
+      "path": "tracks/song-440.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 864632230,
+      "audioSha256": "0b3fcfa26e1f3474893c66e35da664783e71697f32c926e3c8af13fffc1cbf72"
+    },
+    {
+      "key": "song-441",
+      "songId": 441,
+      "songName": "易水诀",
+      "path": "tracks/song-441.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 1297441601,
+      "audioSha256": "6e648d8fca361c50195d975c9ebd9679fd19c6d4adf9cd685dab9ab87d5f17e0"
+    },
+    {
+      "key": "song-442",
+      "songId": 442,
+      "songName": "山河令",
+      "path": "tracks/song-442.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 1303045183,
+      "audioSha256": "6c76348894a1fa25bd49e5e0df1c9a3a9d7d490352e17969c1cf1d76d8d193aa"
+    },
+    {
+      "key": "song-443",
+      "songId": 443,
+      "songName": "簪花人间",
+      "path": "tracks/song-443.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 1312664064,
+      "audioSha256": "80a6e44f09d952cb504b7a88bc09b03ce1d80d4527f45cb5e1ea216f833d8978"
+    },
+    {
+      "key": "song-444",
+      "songId": 444,
+      "songName": "易安难安",
+      "path": "tracks/song-444.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 1835290997,
+      "audioSha256": "e6144dfea3b64f34561ada9f271bf3fa85e39d42fe0d287dd1e1677c0fb63f3b"
+    },
+    {
+      "key": "song-445",
+      "songId": 445,
+      "songName": "燕双归",
+      "path": "tracks/song-445.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 2613420533,
+      "audioSha256": "80f9f110b35f46bdc9e01e1ce36f42e690e6718dcee0733631e5a02aac078451"
+    },
+    {
+      "key": "song-446",
+      "songId": 446,
+      "songName": "竹林间",
+      "path": "tracks/song-446.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 1376854985,
+      "audioSha256": "88072ef4879f7604c29f23b0213f9fa0d29dc893468d410da7f1e50206b51b9c"
+    },
+    {
+      "key": "song-447",
+      "songId": 447,
+      "songName": "妄语人间",
+      "path": "tracks/song-447.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 2031144242,
+      "audioSha256": "962d20fb7fd55987d856204eee3b5c0c7da991ac1461d4f29209b119645f80a1"
+    },
+    {
+      "key": "song-448",
+      "songId": 448,
+      "songName": "左手指月",
+      "path": "tracks/song-448.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 536096151,
+      "audioSha256": "4bcc7fc3bd027a9150533029ff555cbabe6c12e126d0e93c8c53c3cf33467da3"
     },
     {
       "key": "song-45",
@@ -4183,7 +4273,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "pending_asr",
       "sourceId": 429460239,
-      "audioSha256": "731d8cb6f2235dddbcd4f898664b9a3d40a862705f1b02972a9e0fc330af580a"
+      "audioSha256": "e33f48dc38328fa05f92160df802e2f33c8c647b695ab2d646a8411e1aa53f02"
     },
     {
       "key": "song-64",
@@ -4481,9 +4571,9 @@
       "songName": "栖凰",
       "path": "tracks/song-90.json",
       "matchStatus": "matched",
-      "alignmentStatus": "asr_local_section_candidate",
+      "alignmentStatus": "pending_asr",
       "sourceId": 1319596898,
-      "audioSha256": "ab7e271727a53b3aed3b4772d34480a5c102863ad7d4a7782f365b1cd2d3fbf7"
+      "audioSha256": "d85fcab5b22471b568ad48b0bfd580a4c274b29abb6deced6e64bb2e826d3339"
     },
     {
       "key": "song-91",
@@ -4491,9 +4581,9 @@
       "songName": "多情岸",
       "path": "tracks/song-91.json",
       "matchStatus": "candidate_review_required",
-      "alignmentStatus": "asr_local_section_candidate",
+      "alignmentStatus": "pending_asr",
       "sourceId": 863034934,
-      "audioSha256": "e6960af7ad1b8ebae3210cfb165a7d590a4b59bef4c538dbb6fafc9a0faa3334"
+      "audioSha256": "261c520072287fbd2094efe9b05a14b70ae4c52bcc00cd275d6ff2c89c5d431c"
     },
     {
       "key": "song-92",
