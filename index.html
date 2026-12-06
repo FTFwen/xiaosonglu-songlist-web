@@ -2266,14 +2266,17 @@
       color: var(--text-soft);
       width: 34px;
       height: 34px;
+      padding: 0;
       border-radius: 50%;
       cursor: pointer;
       flex-shrink: 0;
       display: inline-grid;
       place-items: center;
       font-size: 14px;
+      line-height: 1;
       transition: all 0.2s var(--ease-elastic);
     }
+    .player-btn .icon { display: block; }
     .player-btn:hover {
       border-color: var(--primary);
       color: var(--primary-dark);
@@ -2332,12 +2335,13 @@
     }
 
     /* 画中画歌词入口：歌名右侧、评分左侧。 */
-    .player-lyrics-pip-btn { flex-shrink: 0; width: 30px; height: 30px; border-color: transparent; background: transparent; }
-    .player-lyrics-pip-btn .icon { width: 21px; height: 21px; fill: none; }
+    .player-lyrics-pip-btn { flex-shrink: 0; border-color: transparent; background: transparent; }
+    .player-lyrics-pip-btn .icon { width: 20px; height: 20px; fill: none; }
     .player-lyrics-pip-btn[aria-pressed="true"] { color: var(--primary-dark); background: var(--primary-soft); border-color: var(--primary); }
     .player-lyrics-pip-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
       .player-bar .player-lyrics-pip-btn { grid-row: 1; grid-column: 8; justify-self: end; }
+      .player-bar .player-lyrics-pip-btn .icon { width: 18px; height: 18px; }
       .player-bar .player-info { padding-right: 38px; }
     }
 
