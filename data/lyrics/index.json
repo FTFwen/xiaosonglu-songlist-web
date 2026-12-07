@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T16:14:58.187Z",
-  "expected": 471,
-  "processed": 471,
+  "generatedAt": "2026-12-07T16:45:06.022Z",
+  "expected": 472,
+  "processed": 472,
   "matchCounts": {
     "candidate_review_required": 73,
-    "matched": 374,
+    "matched": 375,
     "no_timed_lyrics": 5,
     "not_found": 2,
     "version_review_required": 17
@@ -13,14 +13,14 @@
   "alignmentCounts": {
     "anchor_not_found": 60,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 333,
-    "pending_asr": 49,
+    "asr_local_section_candidate": 332,
+    "pending_asr": 52,
     "spotcheck_review_required": 2,
-    "unavailable": 9,
+    "unavailable": 8,
     "version_review_required": 17
   },
-  "withAudio": 469,
-  "withTimedSource": 464,
+  "withAudio": 471,
+  "withTimedSource": 465,
   "humanVerified": 0,
   "syncReady": 0,
   "notes": [
@@ -29,11 +29,11 @@
     "Pending, wrong-language and ambiguous versions must never be rendered as verified synchronized lyrics",
     "withTimedSource includes unresolved candidates and version-review sources; use workMatched for accepted work-level matches"
   ],
-  "workMatched": 374,
+  "workMatched": 375,
   "unresolvedTimedSources": 90,
   "asrConsistentDrafts": 1,
   "scope": "current catalog + built-in derivatives; excludes browser-local imports",
-  "count": 471,
+  "count": 472,
   "tracks": [
     {
       "key": "derivative-1101",
@@ -211,9 +211,9 @@
       "songName": "难过233秒",
       "path": "tracks/song-100.json",
       "matchStatus": "matched",
-      "alignmentStatus": "unavailable",
+      "alignmentStatus": "pending_asr",
       "sourceId": 1857014541,
-      "audioSha256": null
+      "audioSha256": "838521b231524a0258f1505415832af6ba7eeac0e085c836f386418ecba65f3b"
     },
     {
       "key": "song-101",
@@ -1531,9 +1531,9 @@
       "songName": "太聪明",
       "path": "tracks/song-22.json",
       "matchStatus": "matched",
-      "alignmentStatus": "asr_local_section_candidate",
+      "alignmentStatus": "pending_asr",
       "sourceId": 209397,
-      "audioSha256": "2ff7051783a2a6cc7f20371b0fadf951995354bbaf26fe18ed56775ef8b4addd"
+      "audioSha256": "6bcb0cdc205d4c94ca649e128c8e76c846987d1e206bfd097cb43f829bc25b77"
     },
     {
       "key": "song-220",
@@ -4154,6 +4154,16 @@
       "alignmentStatus": "pending_asr",
       "sourceId": 2135426631,
       "audioSha256": "1d7755e5ae50312f0cf46ca9c76e9c9579c5b6b87254507f9f79ed13fa9bf29e"
+    },
+    {
+      "key": "song-457",
+      "songId": 457,
+      "songName": "帝国少女",
+      "path": "tracks/song-457.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 484058976,
+      "audioSha256": "884fbdba2a937f27504c7d31308504f0bab7c53c259dd7a1babf61329ca25ee5"
     },
     {
       "key": "song-46",

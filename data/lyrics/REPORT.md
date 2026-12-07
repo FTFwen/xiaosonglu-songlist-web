@@ -2,15 +2,15 @@
 
 此目录是网页歌词功能的数据准备。没有修改网页，没有部署。
 
-共 471/471 条；取得带时间戳来源 464 条；有本地音频 469 条；人工确认 0 条。
+共 472/472 条；取得带时间戳来源 465 条；有本地音频 471 条；人工确认 0 条。
 
-其中作品层面对应 374 条；待核验的时间歌词来源 90 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
+其中作品层面对应 375 条；待核验的时间歌词来源 90 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
 首句及中尾机器检查一致的草稿 1 条；人工听审与可确认上线的同步歌词仍为 0 条。
 
 ## 来源匹配统计
 
 - candidate_review_required: 73
-- matched: 374
+- matched: 375
 - no_timed_lyrics: 5
 - not_found: 2
 - version_review_required: 17
@@ -19,10 +19,10 @@
 
 - anchor_not_found: 60
 - asr_consistent_draft: 1
-- asr_local_section_candidate: 333
-- pending_asr: 49
+- asr_local_section_candidate: 332
+- pending_asr: 52
 - spotcheck_review_required: 2
-- unavailable: 9
+- unavailable: 8
 - version_review_required: 17
 
 ## 使用约定
@@ -59,7 +59,7 @@
 |derivative-1115|小松绿-マリーの架空世界|[网易云 26440341](https://music.163.com/#/song?id=26440341)|matched|asr_local_section_candidate|—|
 |song-1|少女レイ|[网易云 2068956580](https://music.163.com/#/song?id=2068956580)|matched|anchor_not_found|—|
 |song-10|心愿便利贴|[网易云 4873340](https://music.163.com/#/song?id=4873340)|matched|asr_local_section_candidate|-0.639|
-|song-100|难过233秒|[网易云 1857014541](https://music.163.com/#/song?id=1857014541)|matched|unavailable|—|
+|song-100|难过233秒|[网易云 1857014541](https://music.163.com/#/song?id=1857014541)|matched|pending_asr|—|
 |song-101|想和你迎着台风去看海|[网易云 1979042819](https://music.163.com/#/song?id=1979042819)|matched|asr_local_section_candidate|1.24|
 |song-102|你究竟有几个好妹妹|[网易云 276724](https://music.163.com/#/song?id=276724)|matched|asr_local_section_candidate|—|
 |song-103|阿拉斯加海湾|[网易云 1441758913](https://music.163.com/#/song?id=1441758913)|matched|anchor_not_found|—|
@@ -191,7 +191,7 @@
 |song-217|愛言葉|[网易云 28152549](https://music.163.com/#/song?id=28152549)|matched|asr_local_section_candidate|1.65|
 |song-218|ゴーストルール|[网易云 432486470](https://music.163.com/#/song?id=432486470)|matched|asr_local_section_candidate|—|
 |song-219|独りんぼエンヴィー|[网易云 27515069](https://music.163.com/#/song?id=27515069)|matched|asr_local_section_candidate|—|
-|song-22|太聪明|[网易云 209397](https://music.163.com/#/song?id=209397)|matched|asr_local_section_candidate|—|
+|song-22|太聪明|[网易云 209397](https://music.163.com/#/song?id=209397)|matched|pending_asr|—|
 |song-220|恋愛裁判|[网易云 28953243](https://music.163.com/#/song?id=28953243)|matched|asr_local_section_candidate|—|
 |song-221|歌鳥風月|[网易云 476081907](https://music.163.com/#/song?id=476081907)|matched|asr_local_section_candidate|—|
 |song-222|ECHO|[网易云 29812004](https://music.163.com/#/song?id=29812004)|matched|anchor_not_found|—|
@@ -454,6 +454,7 @@
 |song-454|爱情转移+富士山下|[网易云 2138697667](https://music.163.com/#/song?id=2138697667)|no_timed_lyrics|unavailable|—|
 |song-455|空心|[网易云 435288399](https://music.163.com/#/song?id=435288399)|matched|pending_asr|—|
 |song-456|5:20AM|[网易云 2135426631](https://music.163.com/#/song?id=2135426631)|matched|pending_asr|—|
+|song-457|帝国少女|[网易云 484058976](https://music.163.com/#/song?id=484058976)|matched|pending_asr|—|
 |song-46|山遥路远|[网易云 2040826236](https://music.163.com/#/song?id=2040826236)|candidate_review_required|asr_local_section_candidate|—|
 |song-47|我的悲伤是水做的|[网易云 1439814454](https://music.163.com/#/song?id=1439814454)|matched|pending_asr|—|
 |song-48|雨爱|[网易云 316100](https://music.163.com/#/song?id=316100)|matched|pending_asr|—|

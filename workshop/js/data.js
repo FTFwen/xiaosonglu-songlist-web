@@ -1,11 +1,11 @@
 // 本文件由 scripts/build_xiaosonglu_song_data.mjs 从 data/xiaosonglu/ 生成，供 file:// 离线回退使用。
-// 生成时间：2026-12-07 00:14:08
+// 生成时间：2026-12-08 00:42:15
 // 数据源：data/xiaosonglu/（song_catalog / history_index / song_details / audio_index / song_cut_info）
 window.XSL_DATA = {
   song_catalog: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T16:14:07.801Z",
+  "generatedAt": "2026-12-07T16:41:39.884Z",
   "source": "local-replay-ingestion",
   "songs": [
     {
@@ -660,6 +660,90 @@ window.XSL_DATA = {
       "row_key": "为谁而为"
     },
     {
+      "song_id": 22,
+      "song_name": "太聪明",
+      "show_as_song_name": "",
+      "display_song_name": "太聪明",
+      "artist": "陈绮贞",
+      "artist_search": "陈绮贞",
+      "feat_artist": "",
+      "remark": "来自 2026-08-10 小练歌回放后段。42-45 分钟切片虽然前面仍夹杂设备电流与聊天，但从约 43:15 开始连续命中“总以为谜一般难懂的我”“在你了解了以后”“只是怕爱你的心被你看透”“我开始后悔不应该太聪明的卖弄”等高辨识度句群，与陈绮贞《太聪明》高度重合，可先入库并保留人工复核标签。 按用户放宽后的匹配规则，已补入对应公开歌切：【小松绿Viridis】《太聪明》（BV1FMud6mEuh）。",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、民谣",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1FMud6mEuh/",
+      "sing_count": 3,
+      "status_labels": "歌回、自动识别待人工复核、歌切合集复核",
+      "last_sing_at": "2026-11-10",
+      "row_key": "太聪明"
+    },
+    {
+      "song_id": 258,
+      "song_name": "丑马",
+      "show_as_song_name": "",
+      "display_song_name": "丑马",
+      "artist": "ChiliChill乐团",
+      "artist_search": "ChiliChill乐团",
+      "feat_artist": "",
+      "remark": "",
+      "tone": "",
+      "language": "中文",
+      "type": "流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=9",
+      "sing_count": 3,
+      "status_labels": "歌回、歌切合集复核",
+      "last_sing_at": "2026-11-08",
+      "row_key": "丑马"
+    },
+    {
+      "song_id": 254,
+      "song_name": "あの夢をなぞって",
+      "show_as_song_name": "",
+      "display_song_name": "あの夢をなぞって",
+      "artist": "YOASOBI",
+      "artist_search": "YOASOBI",
+      "feat_artist": "",
+      "remark": "电台回结尾清唱，非完整伴奏演唱；证据为同一场次的独立歌切 BV1xqhq6hEYX P2（126s），其描述含「20260921 半小时电话」。",
+      "tone": "",
+      "language": "日文",
+      "type": "J-Pop",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1xqhq6hEYX/?p=2",
+      "sing_count": 3,
+      "status_labels": "歌回、歌切复核、歌切合集复核",
+      "last_sing_at": "2026-10-02",
+      "row_key": "あの夢をなぞって"
+    },
+    {
+      "song_id": 262,
+      "song_name": "衡山路宛平路",
+      "show_as_song_name": "",
+      "display_song_name": "衡山路宛平路",
+      "artist": "ChiliChill乐团",
+      "artist_search": "ChiliChill乐团",
+      "feat_artist": "",
+      "remark": "",
+      "tone": "",
+      "language": "中文",
+      "type": "流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=18",
+      "sing_count": 3,
+      "status_labels": "歌回、歌切合集复核",
+      "last_sing_at": "2026-12-06",
+      "row_key": "衡山路宛平路"
+    },
+    {
       "song_id": 103,
       "song_name": "阿拉斯加海湾",
       "show_as_song_name": "",
@@ -805,27 +889,6 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切合集复核",
       "last_sing_at": "2026-10-31",
       "row_key": "朝汐"
-    },
-    {
-      "song_id": 258,
-      "song_name": "丑马",
-      "show_as_song_name": "",
-      "display_song_name": "丑马",
-      "artist": "ChiliChill乐团",
-      "artist_search": "ChiliChill乐团",
-      "feat_artist": "",
-      "remark": "",
-      "tone": "",
-      "language": "中文",
-      "type": "流行",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=9",
-      "sing_count": 2,
-      "status_labels": "歌回、歌切合集复核",
-      "last_sing_at": "2026-11-08",
-      "row_key": "丑马"
     },
     {
       "song_id": 92,
@@ -1794,27 +1857,6 @@ window.XSL_DATA = {
       "row_key": "她追逐着月光的尽头"
     },
     {
-      "song_id": 22,
-      "song_name": "太聪明",
-      "show_as_song_name": "",
-      "display_song_name": "太聪明",
-      "artist": "陈绮贞",
-      "artist_search": "陈绮贞",
-      "feat_artist": "",
-      "remark": "来自 2026-08-10 小练歌回放后段。42-45 分钟切片虽然前面仍夹杂设备电流与聊天，但从约 43:15 开始连续命中“总以为谜一般难懂的我”“在你了解了以后”“只是怕爱你的心被你看透”“我开始后悔不应该太聪明的卖弄”等高辨识度句群，与陈绮贞《太聪明》高度重合，可先入库并保留人工复核标签。 按用户放宽后的匹配规则，已补入对应公开歌切：【小松绿Viridis】《太聪明》（BV1FMud6mEuh）。",
-      "tone": "",
-      "language": "中文",
-      "type": "流行、民谣",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1FMud6mEuh/",
-      "sing_count": 2,
-      "status_labels": "歌回、自动识别待人工复核、歌切合集复核",
-      "last_sing_at": "2026-10-02",
-      "row_key": "太聪明"
-    },
-    {
       "song_id": 244,
       "song_name": "叹云兮",
       "show_as_song_name": "",
@@ -2361,27 +2403,6 @@ window.XSL_DATA = {
       "row_key": "YOU & IDOL"
     },
     {
-      "song_id": 254,
-      "song_name": "あの夢をなぞって",
-      "show_as_song_name": "",
-      "display_song_name": "あの夢をなぞって",
-      "artist": "YOASOBI",
-      "artist_search": "YOASOBI",
-      "feat_artist": "",
-      "remark": "电台回结尾清唱，非完整伴奏演唱；证据为同一场次的独立歌切 BV1xqhq6hEYX P2（126s），其描述含「20260921 半小时电话」。",
-      "tone": "",
-      "language": "日文",
-      "type": "J-Pop",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1xqhq6hEYX/?p=2",
-      "sing_count": 2,
-      "status_labels": "歌回、歌切复核、歌切合集复核",
-      "last_sing_at": "2026-10-02",
-      "row_key": "あの夢をなぞって"
-    },
-    {
       "song_id": 223,
       "song_name": "からくりピエロ",
       "show_as_song_name": "",
@@ -2718,27 +2739,6 @@ window.XSL_DATA = {
       "row_key": "心上秋"
     },
     {
-      "song_id": 262,
-      "song_name": "衡山路宛平路",
-      "show_as_song_name": "",
-      "display_song_name": "衡山路宛平路",
-      "artist": "ChiliChill乐团",
-      "artist_search": "ChiliChill乐团",
-      "feat_artist": "",
-      "remark": "",
-      "tone": "",
-      "language": "中文",
-      "type": "流行",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=18",
-      "sing_count": 2,
-      "status_labels": "歌回、歌切合集复核",
-      "last_sing_at": "2026-12-06",
-      "row_key": "衡山路宛平路"
-    },
-    {
       "song_id": 430,
       "song_name": "虚拟Paradise",
       "show_as_song_name": "",
@@ -2758,6 +2758,27 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切复核",
       "last_sing_at": "2026-12-06",
       "row_key": "虚拟Paradise"
+    },
+    {
+      "song_id": 261,
+      "song_name": "社畜烧酒",
+      "show_as_song_name": "",
+      "display_song_name": "社畜烧酒",
+      "artist": "ChiliChill乐团, 洛天依Official",
+      "artist_search": "ChiliChill乐团, 洛天依Official",
+      "feat_artist": "",
+      "remark": "",
+      "tone": "",
+      "language": "中文",
+      "type": "中V",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=17",
+      "sing_count": 2,
+      "status_labels": "歌回、歌切合集复核",
+      "last_sing_at": "2026-10-02",
+      "row_key": "社畜烧酒"
     },
     {
       "song_id": 146,
@@ -5105,7 +5126,7 @@ window.XSL_DATA = {
       "identification": "",
       "display_version": "",
       "search_name": "",
-      "cut_link": "",
+      "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=7",
       "sing_count": 1,
       "status_labels": "歌回、自动识别待人工复核",
       "last_sing_at": "2026-08-29",
@@ -5656,27 +5677,6 @@ window.XSL_DATA = {
       "status_labels": "歌回、歌切合集复核",
       "last_sing_at": "2026-09-23",
       "row_key": "少女未遂"
-    },
-    {
-      "song_id": 261,
-      "song_name": "社畜烧酒",
-      "show_as_song_name": "",
-      "display_song_name": "社畜烧酒",
-      "artist": "ChiliChill乐团, 洛天依Official",
-      "artist_search": "ChiliChill乐团, 洛天依Official",
-      "feat_artist": "",
-      "remark": "",
-      "tone": "",
-      "language": "中文",
-      "type": "中V",
-      "identification": "",
-      "display_version": "",
-      "search_name": "",
-      "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=17",
-      "sing_count": 1,
-      "status_labels": "歌回、歌切合集复核",
-      "last_sing_at": "2026-10-02",
-      "row_key": "社畜烧酒"
     },
     {
       "song_id": 131,
@@ -9583,13 +9583,34 @@ window.XSL_DATA = {
       "status_labels": "歌回",
       "last_sing_at": "2026-12-06",
       "row_key": "Poker Face"
+    },
+    {
+      "song_id": 457,
+      "song_name": "帝国少女",
+      "show_as_song_name": "",
+      "display_song_name": "帝国少女",
+      "artist": "R Sound Design / 初音ミク",
+      "artist_search": "R Sound Design 初音ミク",
+      "feat_artist": "",
+      "remark": "2026-08-10 小练歌补录（Mintolu 单曲投稿 BV1mU1Lz9Ep5）。",
+      "tone": "",
+      "language": "日文",
+      "type": "Vocaloid、J-Pop",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-08-10",
+      "row_key": "帝国少女"
     }
   ]
 },
   history_index: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T16:14:07.801Z",
+  "generatedAt": "2026-12-07T16:41:39.884Z",
   "source": "local-replay-ingestion",
   "latest": {
     "year": "2026",
@@ -9611,7 +9632,7 @@ window.XSL_DATA = {
         "02": 33
       },
       "11": {
-        "10": 11,
+        "10": 12,
         "12": 30,
         "25": 23,
         "27": 13,
@@ -9635,7 +9656,7 @@ window.XSL_DATA = {
         "03": 21
       },
       "08": {
-        "10": 3,
+        "10": 4,
         "11": 16,
         "12": 2,
         "15": 15,
@@ -9643,8 +9664,8 @@ window.XSL_DATA = {
         "20": 20,
         "23": 8,
         "26": 1,
-        "29": 18,
-        "09": 17,
+        "29": 20,
+        "09": 19,
         "08": 3,
         "07": 1
       }
@@ -9835,6 +9856,40 @@ window.XSL_DATA = {
         "lyric_excerpt": "",
         "song_resolution_method": "song-cut-title",
         "cut_link": "https://www.bilibili.com/video/BV1qqum6REJB/"
+      },
+      {
+        "song_name": "あの夢をなぞって",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "YOASOBI",
+        "replay_id": "mintolu-2026-08-09",
+        "replay_title": "2026-08-09 Mintolu 专题合集补录",
+        "replay_url": "https://www.bilibili.com/video/BV1fE11zdEsd/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "あの夢をなぞって",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1fE11zdEsd/?p=1"
+      },
+      {
+        "song_name": "丑马",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "ChiliChill乐团",
+        "replay_id": "mintolu-2026-08-09",
+        "replay_title": "2026-08-09 Mintolu 专题合集补录",
+        "replay_url": "https://www.bilibili.com/video/BV1fE11zdEsd/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "丑马",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=1"
       },
       {
         "song_name": "后来",
@@ -10070,6 +10125,23 @@ window.XSL_DATA = {
         "lyric_excerpt": "",
         "song_resolution_method": "user-supplied",
         "cut_link": "https://www.bilibili.com/video/BV1P6ud6dEkm/"
+      },
+      {
+        "song_name": "帝国少女",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "R Sound Design / 初音ミク",
+        "replay_id": "BV1mU1Lz9Ep5",
+        "replay_title": "【小松绿Viridis/考古】最爱的帝国少女被唱成区样😭我恨。。。",
+        "replay_url": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "帝国少女",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-backfill",
+        "cut_link": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/"
       },
       {
         "song_name": "太聪明",
@@ -11774,6 +11846,40 @@ window.XSL_DATA = {
         "cut_link": "https://www.bilibili.com/video/BV1gm4C65Ey6/?p=14"
       },
       {
+        "song_name": "社畜烧酒",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "ChiliChill乐团, 洛天依Official",
+        "replay_id": "BV1RL4k6jEe8",
+        "replay_title": "【小松绿Viridis】突击的随便唱-2026年08月29日13点场",
+        "replay_url": "https://www.bilibili.com/video/BV1RL4k6jEe8/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "社畜烧酒",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=6"
+      },
+      {
+        "song_name": "衡山路宛平路",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "ChiliChill乐团",
+        "replay_id": "BV1RL4k6jEe8",
+        "replay_title": "【小松绿Viridis】突击的随便唱-2026年08月29日13点场",
+        "replay_url": "https://www.bilibili.com/video/BV1RL4k6jEe8/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "衡山路宛平路",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=8"
+      },
+      {
         "song_name": "难过233秒",
         "sing_time": "00:13:00",
         "statuses": [
@@ -11789,7 +11895,7 @@ window.XSL_DATA = {
         "row_key": "难过233秒",
         "lyric_excerpt": "chilichill的难过233秒",
         "song_resolution_method": "danmaku-evidence",
-        "cut_link": ""
+        "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=7"
       },
       {
         "song_name": "想和你迎着台风去看海",
@@ -18819,6 +18925,23 @@ window.XSL_DATA = {
         "lyric_excerpt": "我唱着妈妈唱着的歌谣 牡丹儿绣在金匾上",
         "song_resolution_method": "song-cut-title",
         "cut_link": "https://www.bilibili.com/video/BV1pxWV6TETx/"
+      },
+      {
+        "song_name": "太聪明",
+        "sing_time": "",
+        "statuses": [
+          "歌回"
+        ],
+        "artist": "陈绮贞",
+        "replay_id": "BV12HW66XEUu",
+        "replay_title": "【小松绿Viridis】『太聪明』翻唱合集（更新至20261110）",
+        "replay_url": "https://www.bilibili.com/video/BV12HW66XEUu/",
+        "start_time": "",
+        "end_time": "",
+        "row_key": "太聪明",
+        "lyric_excerpt": "",
+        "song_resolution_method": "song-cut-collection-chapter",
+        "cut_link": "https://www.bilibili.com/video/BV12HW66XEUu/?p=3"
       }
     ],
     "2026-11-12": [
@@ -20934,7 +21057,7 @@ window.XSL_DATA = {
   song_details: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T16:14:07.801Z",
+  "generatedAt": "2026-12-07T16:41:39.884Z",
   "source": "local-replay-ingestion",
   "bySongKey": {
     "少女レイ": {
@@ -21768,8 +21891,23 @@ window.XSL_DATA = {
       "display_song_name": "太聪明",
       "artist": "陈绮贞",
       "cut_link": "https://www.bilibili.com/video/BV1FMud6mEuh/",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
+        {
+          "date": "2026-11-10",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "陈绮贞",
+          "replay_id": "BV12HW66XEUu",
+          "replay_title": "【小松绿Viridis】『太聪明』翻唱合集（更新至20261110）",
+          "replay_url": "https://www.bilibili.com/video/BV12HW66XEUu/",
+          "remark": "2026-11-10 场补录（Mintolu『太聪明』翻唱合集 P3），并更新为最新完整演唱音轨。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "chapter-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV12HW66XEUu/?p=3"
+        },
         {
           "date": "2026-10-02",
           "time": "",
@@ -24847,7 +24985,7 @@ window.XSL_DATA = {
       "song_name": "难过233秒",
       "display_song_name": "难过233秒",
       "artist": "ChiliChill",
-      "cut_link": "",
+      "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=7",
       "total_count": 1,
       "entries": [
         {
@@ -24863,7 +25001,7 @@ window.XSL_DATA = {
           "lyric_excerpt": "chilichill的难过233秒",
           "song_resolution_method": "danmaku-evidence",
           "replay_date_source": "replay-title",
-          "cut_link": ""
+          "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=7"
         }
       ]
     },
@@ -28178,7 +28316,7 @@ window.XSL_DATA = {
       "display_song_name": "あの夢をなぞって",
       "artist": "YOASOBI",
       "cut_link": "https://www.bilibili.com/video/BV1xqhq6hEYX/?p=2",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
         {
           "date": "2026-10-02",
@@ -28209,6 +28347,21 @@ window.XSL_DATA = {
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1xqhq6hEYX/?p=2"
+        },
+        {
+          "date": "2026-08-09",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "YOASOBI",
+          "replay_id": "mintolu-2026-08-09",
+          "replay_title": "2026-08-09 Mintolu 专题合集补录",
+          "replay_url": "https://www.bilibili.com/video/BV1fE11zdEsd/",
+          "remark": "2026-08-09 场补录（Mintolu YOASOBI 翻唱歌切合集 P1）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "chapter-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV1fE11zdEsd/?p=1"
         }
       ]
     },
@@ -29713,7 +29866,7 @@ window.XSL_DATA = {
       "display_song_name": "丑马",
       "artist": "ChiliChill乐团",
       "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=9",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
         {
           "date": "2026-11-08",
@@ -29744,6 +29897,21 @@ window.XSL_DATA = {
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=9"
+        },
+        {
+          "date": "2026-08-09",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "ChiliChill乐团",
+          "replay_id": "mintolu-2026-08-09",
+          "replay_title": "2026-08-09 Mintolu 专题合集补录",
+          "replay_url": "https://www.bilibili.com/video/BV1fE11zdEsd/",
+          "remark": "2026-08-09 场补录（Mintolu ChiliChill 翻唱合集 P1）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "chapter-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=1"
         }
       ]
     },
@@ -29803,7 +29971,7 @@ window.XSL_DATA = {
       "display_song_name": "社畜烧酒",
       "artist": "ChiliChill乐团, 洛天依Official",
       "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=17",
-      "total_count": 1,
+      "total_count": 2,
       "entries": [
         {
           "date": "2026-10-02",
@@ -29819,6 +29987,21 @@ window.XSL_DATA = {
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=17"
+        },
+        {
+          "date": "2026-08-29",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "ChiliChill乐团, 洛天依Official",
+          "replay_id": "BV1RL4k6jEe8",
+          "replay_title": "【小松绿Viridis】突击的随便唱-2026年08月29日13点场",
+          "replay_url": "https://www.bilibili.com/video/BV1RL4k6jEe8/",
+          "remark": "2026-08-29 场补录（Mintolu ChiliChill 翻唱合集 P6）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "chapter-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=6"
         }
       ]
     },
@@ -29828,7 +30011,7 @@ window.XSL_DATA = {
       "display_song_name": "衡山路宛平路",
       "artist": "ChiliChill乐团",
       "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=18",
-      "total_count": 2,
+      "total_count": 3,
       "entries": [
         {
           "date": "2026-12-06",
@@ -29859,6 +30042,21 @@ window.XSL_DATA = {
           "song_resolution_method": "song-cut-collection-chapter",
           "replay_date_source": "live-api-date",
           "cut_link": "https://www.bilibili.com/video/BV1UkaS6zEk3/?p=18"
+        },
+        {
+          "date": "2026-08-29",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "ChiliChill乐团",
+          "replay_id": "BV1RL4k6jEe8",
+          "replay_title": "【小松绿Viridis】突击的随便唱-2026年08月29日13点场",
+          "replay_url": "https://www.bilibili.com/video/BV1RL4k6jEe8/",
+          "remark": "2026-08-29 场补录（Mintolu ChiliChill 翻唱合集 P8）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-collection-chapter",
+          "replay_date_source": "chapter-title-date",
+          "cut_link": "https://www.bilibili.com/video/BV1Rvsb6MEnd/?p=8"
         }
       ]
     },
@@ -34871,16 +35069,41 @@ window.XSL_DATA = {
           "cut_link": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=11"
         }
       ]
+    },
+    "帝国少女": {
+      "row_key": "帝国少女",
+      "song_name": "帝国少女",
+      "display_song_name": "帝国少女",
+      "artist": "R Sound Design / 初音ミク",
+      "cut_link": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/",
+      "total_count": 1,
+      "entries": [
+        {
+          "date": "2026-08-10",
+          "time": "",
+          "end_time": "",
+          "status": "歌回",
+          "artist": "R Sound Design / 初音ミク",
+          "replay_id": "BV1mU1Lz9Ep5",
+          "replay_title": "【小松绿Viridis/考古】最爱的帝国少女被唱成区样😭我恨。。。",
+          "replay_url": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/",
+          "remark": "2026-08-10 小练歌补录（Mintolu 单曲投稿 BV1mU1Lz9Ep5）。",
+          "lyric_excerpt": "",
+          "song_resolution_method": "song-cut-backfill",
+          "replay_date_source": "description-date",
+          "cut_link": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/"
+        }
+      ]
     }
   }
 },
   audio_index: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T16:14:08.417Z",
+  "generatedAt": "2026-12-07T16:42:15.739Z",
   "source": "song-cut-audio-download",
   "description": "每首歌对应的翻唱切片音频（从 B 站歌切/回放下载），供网页在线播放。",
-  "count": 454,
+  "count": 456,
   "audios": {
     "勾指起誓": "assets/audio/song_88.m4a?v=82fb0051bfb2",
     "蝴蝶": "assets/audio/song_25.m4a?v=3887e0dd9f00",
@@ -34966,7 +35189,7 @@ window.XSL_DATA = {
     "碎梦": "assets/audio/song_54.m4a?v=7f816c36fdd2",
     "所以我伸出了手": "assets/audio/song_55.m4a?v=8570bd0ad1c8",
     "她追逐着月光的尽头": "assets/audio/song_126.m4a?v=91d505caf3ef",
-    "太聪明": "assets/audio/song_56.m4a?v=2ff7051783a2",
+    "太聪明": "assets/audio/song_56.m4a?v=6bcb0cdc205d",
     "棠梨煎雪": "assets/audio/song_57.m4a?v=02f43776bd06",
     "跳楼机": "assets/audio/song_58.m4a?v=6bcf16d586d4",
     "铁花飞 中文版": "assets/audio/song_131.m4a?v=f17fccdeb174",
@@ -35335,7 +35558,9 @@ window.XSL_DATA = {
     "凉城": "assets/audio/song_452.m4a?v=da7bdb90f3f0",
     "爱情转移+富士山下": "assets/audio/song_453.m4a?v=3be81c19d8a5",
     "空心": "assets/audio/song_454.m4a?v=38023a1cf0df",
-    "5:20AM": "assets/audio/song_455.m4a?v=1d7755e5ae50"
+    "5:20AM": "assets/audio/song_455.m4a?v=1d7755e5ae50",
+    "帝国少女": "assets/audio/song_456.m4a?v=884fbdba2a93",
+    "难过233秒": "assets/audio/song_457.m4a?v=838521b23152"
   },
   "verificationTargets": [
     "中华墨水娘",
@@ -35437,16 +35662,17 @@ window.XSL_DATA = {
     "人间应又雪",
     "我的故事未写完",
     "为谁而为",
-    "衡山路宛平路"
+    "衡山路宛平路",
+    "太聪明"
   ]
 },
   song_cut_info: {
   "roomKey": "xiaosonglu",
   "roomId": "1727071052",
-  "generatedAt": "2026-12-06T16:14:07.801Z",
+  "generatedAt": "2026-12-07T16:41:39.884Z",
   "source": "song-cut-title-index",
   "description": "每首歌对应的歌切切片标题（单曲歌切视频标题 / 合集分P标题），供前端歌切链接显示。",
-  "count": 456,
+  "count": 457,
   "cuts": {
     "（区）最终祈愿": {
       "title": "07_（区）最终祈愿 - 平行四界Quadimension, 星尘",
@@ -37727,6 +37953,11 @@ window.XSL_DATA = {
       "title": "10 5:20AM",
       "kind": "collection",
       "url": "https://www.bilibili.com/video/BV1AXCGziE6W/?p=11"
+    },
+    "帝国少女": {
+      "title": "【小松绿Viridis/考古】最爱的帝国少女被唱成区样😭我恨。。。",
+      "kind": "single",
+      "url": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/"
     }
   }
 }

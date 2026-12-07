@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "key": "song-457",
+  "songId": 457,
+  "songName": "帝国少女",
+  "rowKey": "帝国少女",
+  "displaySongName": "帝国少女",
+  "artist": "R Sound Design / 初音ミク",
+  "language": "日文",
+  "derivative": false,
+  "edition": "",
+  "remark": "2026-08-10 小练歌补录（Mintolu 单曲投稿 BV1mU1Lz9Ep5）。",
+  "audio": {
+    "url": "assets/audio/song_456.m4a?v=884fbdba2a93",
+    "sha256": "884fbdba2a937f27504c7d31308504f0bab7c53c259dd7a1babf61329ca25ee5"
+  },
+  "retrievedAt": "2026-12-07T16:45:01.139Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%B8%9D%E5%9B%BD%E5%B0%91%E5%A5%B3&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E5%B8%9D%E5%9B%BD%E5%B0%91%E5%A5%B3%20R%20Sound%20Design%20%2F%20%E5%88%9D%E9%9F%B3%E3%83%9F%E3%82%AF&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 484058976,
+        "name": "帝国少女",
+        "artists": [
+          "初音ミク",
+          "R Sound Design"
+        ],
+        "album": "帝国少女",
+        "durationMs": 254237,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 571059544,
+        "name": "帝国少女",
+        "artists": [
+          "Sou"
+        ],
+        "album": "蒼",
+        "durationMs": 255533,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1463788661,
+        "name": "帝国少女",
+        "artists": [
+          "火西肆"
+        ],
+        "album": "帝国少女",
+        "durationMs": 254303,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2721106891,
+        "name": "帝国少女",
+        "artists": [
+          "化步"
+        ],
+        "album": "帝国少女 - R Sound Design covered by 明透",
+        "durationMs": 252833,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1394429360,
+        "name": "帝国少女",
+        "artists": [
+          "银茉"
+        ],
+        "album": "帝国少女",
+        "durationMs": 254432,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2140275633,
+        "name": "帝国少女",
+        "artists": [
+          "凛奈RINNA"
+        ],
+        "album": "帝国少女",
+        "durationMs": 255057,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 534541563,
+        "name": "帝国少女",
+        "artists": [
+          "赤ティン"
+        ],
+        "album": "最新热歌慢摇110",
+        "durationMs": 255144,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1371378944,
+        "name": "帝国少女",
+        "artists": [
+          "线谱",
+          "帕露"
+        ],
+        "album": "帝国少女",
+        "durationMs": 254458,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 457,
+      "song_name": "帝国少女",
+      "show_as_song_name": "",
+      "display_song_name": "帝国少女",
+      "artist": "R Sound Design / 初音ミク",
+      "artist_search": "R Sound Design 初音ミク",
+      "feat_artist": "",
+      "remark": "2026-08-10 小练歌补录（Mintolu 单曲投稿 BV1mU1Lz9Ep5）。",
+      "tone": "",
+      "language": "日文",
+      "type": "Vocaloid、J-Pop",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1mU1Lz9Ep5/",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-08-10",
+      "row_key": "帝国少女",
+      "key": "song-457",
+      "audio": "assets/audio/song_456.m4a?v=884fbdba2a93"
+    },
+    "sourceId": 484058976,
+    "sourcePath": "sources/484058976.json",
+    "sourceUrl": "https://music.163.com/#/song?id=484058976",
+    "selected": {
+      "id": 484058976,
+      "name": "帝国少女",
+      "artists": [
+        "初音ミク",
+        "R Sound Design"
+      ],
+      "album": "帝国少女",
+      "durationMs": 254237,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 57
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

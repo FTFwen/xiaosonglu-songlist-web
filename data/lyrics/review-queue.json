@@ -174,7 +174,7 @@
     "songName": "难过233秒",
     "artist": "ChiliChill",
     "matchStatus": "matched",
-    "alignmentStatus": "unavailable",
+    "alignmentStatus": "pending_asr",
     "sourceId": 1857014541,
     "reason": "matched",
     "offsetSeconds": null
@@ -1494,9 +1494,9 @@
     "songName": "太聪明",
     "artist": "陈绮贞",
     "matchStatus": "matched",
-    "alignmentStatus": "asr_local_section_candidate",
+    "alignmentStatus": "pending_asr",
     "sourceId": 209397,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -4106,6 +4106,16 @@
     "matchStatus": "matched",
     "alignmentStatus": "pending_asr",
     "sourceId": 2135426631,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-457",
+    "songName": "帝国少女",
+    "artist": "R Sound Design / 初音ミク",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 484058976,
     "reason": "matched",
     "offsetSeconds": null
   },
