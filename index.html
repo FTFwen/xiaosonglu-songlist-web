@@ -1646,8 +1646,8 @@
     .rating-toast {
       position: fixed;
       left: 50%;
-      bottom: 28px;
-      z-index: 9999;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      z-index: 120000;
       transform: translate(-50%, 10px);
       padding: 9px 16px;
       border-radius: var(--radius-md, 12px);
@@ -1662,6 +1662,16 @@
     .rating-toast.is-show {
       opacity: 1;
       transform: translate(-50%, 0);
+    }
+
+    body.has-player .rating-toast {
+      bottom: 92px;
+    }
+
+    @media (max-width: 768px) {
+      body.has-player .rating-toast {
+        bottom: calc(108px + env(safe-area-inset-bottom));
+      }
     }
 
     /* 窄屏：压缩评分显示，避免把「最近/距今」挤换行 */
@@ -2149,8 +2159,9 @@
 
     .toast {
       position: fixed;
-      left: 50%;
-      bottom: 16px;
+      inset: auto auto calc(16px + env(safe-area-inset-bottom)) 50%;
+      margin: 0;
+      border: 0;
       transform: translateX(-50%) translateY(20px);
       background: rgba(28, 34, 68, 0.94);
       color: #fff;
@@ -2159,17 +2170,42 @@
       font-size: 12px;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 80;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 120000;
       max-width: calc(100vw - 24px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.26);
     }
 
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    @starting-style {
+      .toast.show {
+        opacity: 0;
+        transform: translateX(-50%) translateY(20px);
+      }
+    }
+
+    body.has-player .toast {
+      bottom: 92px;
+    }
+
+    @media (max-width: 768px) {
+      body.has-player .toast {
+        bottom: calc(108px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast {
+        transition: none;
+        transform: translateX(-50%);
+      }
     }
 
     /* ===== 回到顶部按钮：滚动后出现，半透明，点击平滑回顶 ===== */
@@ -4294,7 +4330,7 @@
     <div class="modal-body" id="detailBody">正在加载…</div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
   <!-- 回到顶部：滚动后出现，点击平滑回顶 -->
   <button class="back-top" id="backTopBtn" title="回到顶部" aria-label="回到顶部">
@@ -4477,7 +4513,7 @@
   <script src="js/listen-together.js?v=4" defer></script>
   <script src="js/rating.js?v=9" defer></script>
   <script src="js/lyrics-pip.js?v=11" defer></script>
-  <script src="js/app.js?v=115" defer></script>
+  <script src="js/app.js?v=116" defer></script>
   <script src="js/motion.js?v=19" defer></script>
   <script src="js/midautumn-skin.js?v=5" defer></script>
 </body>

@@ -273,10 +273,28 @@ function getSongCutUrl(value) {
 
 function showToast(message, duration = 2200) {
   const toast = dom.toast;
+  if (!toast) return;
   toast.textContent = message;
-  toast.classList.add('show');
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => toast.classList.remove('show'), duration);
+  clearTimeout(showToast._hideTimer);
+  if (typeof toast.showPopover === 'function') {
+    try {
+      if (!toast.matches(':popover-open')) toast.showPopover();
+    } catch (err) {}
+  }
+  toast.classList.add('show');
+  showToast._timer = setTimeout(() => {
+    toast.classList.remove('show');
+    if (typeof toast.hidePopover === 'function') {
+      showToast._hideTimer = setTimeout(() => {
+        if (!toast.classList.contains('show')) {
+          try {
+            if (toast.matches(':popover-open')) toast.hidePopover();
+          } catch (err) {}
+        }
+      }, 260);
+    }
+  }, duration);
 }
 
 function setHeaderStatus(text, cls = '') {
