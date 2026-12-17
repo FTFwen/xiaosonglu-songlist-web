@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_64.m4a?v=76685d4492c6",
-    "sha256": "76685d4492c61418c951eef0571982bde11793cbf6ae0a8619f5705183ffe41e"
+    "url": "assets/audio/song_64.m4a?v=8287777bf39a",
+    "sha256": "8287777bf39aaa1021e4032f254d77b5984017d72ab3248a3d6b9c939219b918"
   },
   "retrievedAt": "2026-11-16T03:57:36.287Z",
   "match": {
@@ -138,27 +138,524 @@
     "timedLineCount": 63
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-27-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 193.237,
-    "sourceFirstLine": {
-      "t": 19.286,
-      "text": "头抬起来"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 24.78,
-      "endSeconds": 26.24,
-      "similarity": 0.0,
-      "recognizedText": "【 詞",
-      "meanProbability": 0.22,
-      "tokenPrefixOnly": false
-    },
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false,
+    "audioDurationSeconds": 185.384,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-27",
+      "rowKey": "下等马",
+      "audioSha256": "8287777bf39aaa1021e4032f254d77b5984017d72ab3248a3d6b9c939219b918",
+      "sourceId": 2709782550,
+      "sourceSha256": "0f1fd416d26b9b021d35e3818393d9696f9f44c0a796317b50047f6e4f7a3af2",
+      "durationSeconds": 185.383771,
+      "humanVerified": false,
+      "evidenceSha256": "b4dd106a59fdce591187822ec9b38fafc7828bd1346ab4fde4efaff0a710b019",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            26,
+            27,
+            28,
+            29,
+            30,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.805,
+          "sourceText": "你表情别太奇怪",
+          "audioStart": 20.64,
+          "audioEnd": 22.78,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 22.893,
+          "sourceText": "无大碍",
+          "audioStart": 22.72680068925905,
+          "audioEnd": 22.77680068925905,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 24.287,
+          "sourceText": "没伤到脑袋",
+          "audioStart": 24.12,
+          "audioEnd": 25.4,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 25.559,
+          "sourceText": "如果我下手太重すみません",
+          "audioStart": 25.4,
+          "audioEnd": 27.06,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 28.317,
+          "sourceText": "习武十载",
+          "audioStart": 28.696363636363635,
+          "audioEnd": 28.746363636363636,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 29.893,
+          "sourceText": "没下山没谈恋爱",
+          "audioStart": 30.58,
+          "audioEnd": 31.98,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 32.103,
+          "sourceText": "吃光后山七八亩菜",
+          "audioStart": 31.98,
+          "audioEnd": 33.86666666666667,
+          "similarity": 0.7846153846153846,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 34.506,
+          "sourceText": "练就这套拳叫",
+          "audioStart": 34.3,
+          "audioEnd": 35.72,
+          "similarity": 0.702439024390244,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 35.86,
+          "sourceText": "“莫以貌取人哉”",
+          "audioStart": 35.72,
+          "audioEnd": 37.82,
+          "similarity": 0.78,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 38.037,
+          "sourceText": "暮色压台",
+          "audioStart": 37.877562499999996,
+          "audioEnd": 37.92756249999999,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 39.193,
+          "sourceText": "擂鼓未衰",
+          "audioStart": 39.023241071428565,
+          "audioEnd": 39.07324107142856,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 40.34,
+          "sourceText": "下一个谁还要来",
+          "audioStart": 40.16,
+          "audioEnd": 42.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 43.687,
+          "sourceText": "别耽误我热蒸屉揭盖",
+          "audioStart": 43.46,
+          "audioEnd": 46.38,
+          "similarity": 0.68,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 46.788,
+          "sourceText": "一身素青纱",
+          "audioStart": 46.64284457478006,
+          "audioEnd": 46.692844574780054,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 48.257,
+          "sourceText": "草柄当头花",
+          "audioStart": 48.150615835777124,
+          "audioEnd": 48.20061583577712,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 50.507,
+          "sourceText": "牵起我下等马",
+          "audioStart": 50.46,
+          "audioEnd": 52.02,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 52.755,
+          "sourceText": "绣花蹄子脏了我来擦",
+          "audioStart": 53.16,
+          "audioEnd": 55.62,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 55.659,
+          "sourceText": "系好铜钱挂",
+          "audioStart": 55.99907058307759,
+          "audioEnd": 56.04907058307759,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 57.317,
+          "sourceText": "鞋底不沾沙",
+          "audioStart": 57.62,
+          "audioEnd": 58.66,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 59.538,
+          "sourceText": "这江湖笑我傻",
+          "audioStart": 59.5,
+          "audioEnd": 60.9,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 61.918,
+          "sourceText": "竟不懂我三分拙劲破天下",
+          "audioStart": 62.38,
+          "audioEnd": 65.5,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 84.66,
+          "sourceText": "哪是天生爱耍帅",
+          "audioStart": 84.7,
+          "audioEnd": 86.7,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 86.838,
+          "sourceText": "祖庙没冒黄金彩",
+          "audioStart": 86.9,
+          "audioEnd": 88.9,
+          "similarity": 0.765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 89.064,
+          "sourceText": "红花油抹任督脉",
+          "audioStart": 88.9,
+          "audioEnd": 91.2,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 91.078,
+          "sourceText": "莫得悠哉",
+          "audioStart": 91.11881355932204,
+          "audioEnd": 91.16881355932203,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 92.132,
+          "sourceText": "春去秋来",
+          "audioStart": 92.28,
+          "audioEnd": 93.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 96.178,
+          "sourceText": "我偏要撞到那南墙之外",
+          "audioStart": 95.86,
+          "audioEnd": 98.26,
+          "similarity": 0.78,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 98.373,
+          "sourceText": "这叫我越战越勇",
+          "audioStart": 98.62,
+          "audioEnd": 101.26,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 101.49,
+          "sourceText": "只是偶然在梦中",
+          "audioStart": 101.26,
+          "audioEnd": 105.14666666666666,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 107.661,
+          "sourceText": "也想闺秀在家",
+          "audioStart": 107.61999999999999,
+          "audioEnd": 109.6,
+          "similarity": 0.8228571428571428,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 109.591,
+          "sourceText": "琴棋书画",
+          "audioStart": 109.6,
+          "audioEnd": 110.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 110.744,
+          "sourceText": "在悬崖看红霞",
+          "audioStart": 110.82,
+          "audioEnd": 112.74,
+          "similarity": 0.7105263157894737,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 112.589,
+          "sourceText": "放支烟花",
+          "audioStart": 112.74,
+          "audioEnd": 117.38,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 117.573,
+          "sourceText": "让风筝带着我",
+          "audioStart": 117.38,
+          "audioEnd": 119.92,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 120.324,
+          "sourceText": "飞到南天外再降落",
+          "audioStart": 119.92,
+          "audioEnd": 122.52,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 130.294,
+          "sourceText": "一身素青纱",
+          "audioStart": 130.22584068237677,
+          "audioEnd": 130.27584068237678,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 131.924,
+          "sourceText": "草柄当头花",
+          "audioStart": 131.91074743385863,
+          "audioEnd": 131.96074743385864,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 134.158,
+          "sourceText": "别惹我下等马",
+          "audioStart": 134.22,
+          "audioEnd": 136.46,
+          "similarity": 0.7312500000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 136.44,
+          "sourceText": "回旋蹄儿送你绣花杀",
+          "audioStart": 136.7266666666667,
+          "audioEnd": 139.3,
+          "similarity": 0.6893617021276596,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 139.349,
+          "sourceText": "系好铜钱挂",
+          "audioStart": 139.4871136210059,
+          "audioEnd": 139.53711362100591,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 141.197,
+          "sourceText": "鞋底不沾沙",
+          "audioStart": 141.24074234964766,
+          "audioEnd": 141.29074234964767,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 143.346,
+          "sourceText": "这江湖人太傻",
+          "audioStart": 143.28,
+          "audioEnd": 145.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 145.549,
+          "sourceText": "竟不懂我三分拙劲破天下",
+          "audioStart": 145.68,
+          "audioEnd": 150.08,
+          "similarity": 0.815625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 152.426,
+          "sourceText": "牵起我下等马",
+          "audioStart": 152.44,
+          "audioEnd": 154.76,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 154.707,
+          "sourceText": "绣花蹄子脏了我来擦",
+          "audioStart": 154.76,
+          "audioEnd": 157.38666666666668,
+          "similarity": 0.6857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 157.679,
+          "sourceText": "系好铜钱挂",
+          "audioStart": 157.73330790670383,
+          "audioEnd": 157.78330790670384,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 159.359,
+          "sourceText": "鞋底不沾沙",
+          "audioStart": 159.41404723485405,
+          "audioEnd": 159.46404723485406,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 161.524,
+          "sourceText": "这江湖笑我傻",
+          "audioStart": 161.58,
+          "audioEnd": 163.74666666666667,
+          "similarity": 0.6387096774193549,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 163.825,
+          "sourceText": "竟不懂我三分拙劲破天下",
+          "audioStart": 163.84,
+          "audioEnd": 168.14,
+          "similarity": 0.815625,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "下等马",
   "edition": "",

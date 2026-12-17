@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T16:45:06.022Z",
-  "expected": 472,
-  "processed": 472,
+  "generatedAt": "2026-12-17T04:17:51.664Z",
+  "expected": 488,
+  "processed": 488,
   "matchCounts": {
-    "candidate_review_required": 73,
-    "matched": 375,
+    "candidate_review_required": 71,
+    "matched": 394,
     "no_timed_lyrics": 5,
-    "not_found": 2,
+    "not_found": 1,
     "version_review_required": 17
   },
   "alignmentCounts": {
-    "anchor_not_found": 60,
+    "anchor_not_found": 55,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 332,
-    "pending_asr": 52,
+    "asr_local_section_candidate": 355,
+    "pending_asr": 51,
     "spotcheck_review_required": 2,
-    "unavailable": 8,
+    "unavailable": 7,
     "version_review_required": 17
   },
-  "withAudio": 471,
-  "withTimedSource": 465,
+  "withAudio": 487,
+  "withTimedSource": 482,
   "humanVerified": 0,
   "syncReady": 0,
   "notes": [
@@ -29,11 +29,11 @@
     "Pending, wrong-language and ambiguous versions must never be rendered as verified synchronized lyrics",
     "withTimedSource includes unresolved candidates and version-review sources; use workMatched for accepted work-level matches"
   ],
-  "workMatched": 375,
-  "unresolvedTimedSources": 90,
+  "workMatched": 394,
+  "unresolvedTimedSources": 88,
   "asrConsistentDrafts": 1,
   "scope": "current catalog + built-in derivatives; excludes browser-local imports",
-  "count": 472,
+  "count": 488,
   "tracks": [
     {
       "key": "derivative-1101",
@@ -191,9 +191,9 @@
       "songName": "少女レイ",
       "path": "tracks/song-1.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2068956580,
-      "audioSha256": "4b153fac38dbf4b130a8fd4386a6cc1b5082ba65fad2660aa64511d076e59dbd"
+      "audioSha256": "ed11122c888b7d04563253d3b56baf0f93a5f3d95a02d073e322174dd153c80e"
     },
     {
       "key": "song-10",
@@ -323,7 +323,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 407764392,
-      "audioSha256": "4c2a8ccc2907107ef4b67241307f5945cb5f9369485b3349c9bb257ab9e09b57"
+      "audioSha256": "5d04ab507faedebcf6a98536e012eec7f9677baf7b558635cee4d61f5e06d38a"
     },
     {
       "key": "song-111",
@@ -1033,7 +1033,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1303296958,
-      "audioSha256": "2c61b58f20cd2749e5a5ba20443733ac26bc74a799e73e67633a47297ff23f5d"
+      "audioSha256": "4be65483f7388fdce563a8c7a20b31976199730d08abd78704e97cd42ceb974f"
     },
     {
       "key": "song-176",
@@ -1143,7 +1143,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 513360721,
-      "audioSha256": "8e2c3b7c9c1753bad126df86c0043252fbaa70d444b556d18e25b3669a23e8d0"
+      "audioSha256": "48c6a8b5cfdc7f1c8f94165a64aa1310d3664fc741df19e2ca165294e42a70c3"
     },
     {
       "key": "song-186",
@@ -1953,17 +1953,17 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1837575277,
-      "audioSha256": "06a64da85d4501fcebf346d19e9ea75ee202ef36fec2614db3369b6535bc77c5"
+      "audioSha256": "98af57b6b87073c613d6e93fb1a7b5d551ee32a6c6b1845254f1f1dc5f1d9bbb"
     },
     {
       "key": "song-259",
       "songId": 259,
       "songName": "桃花诺",
       "path": "tracks/song-259.json",
-      "matchStatus": "candidate_review_required",
+      "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 480579393,
-      "audioSha256": "f13581518e168657f9b53823381d9e0e55dfd6f059582a579c4bcd530fe195e2"
+      "audioSha256": "7d8bcedabfa1eedc8a1d458dc5b5febc11a88bba77651a97c92b204def8eaba0"
     },
     {
       "key": "song-26",
@@ -2063,7 +2063,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2009355588,
-      "audioSha256": "8f61ef68ef2bd0581f6443888f8e43cdcc649b5911c6764670c7d41e952f26b2"
+      "audioSha256": "32407d8f46f19bc800c252fd747545062452a58367f616bc18ca5fb97e1a056d"
     },
     {
       "key": "song-269",
@@ -2081,9 +2081,9 @@
       "songName": "下等马",
       "path": "tracks/song-27.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2709782550,
-      "audioSha256": "76685d4492c61418c951eef0571982bde11793cbf6ae0a8619f5705183ffe41e"
+      "audioSha256": "8287777bf39aaa1021e4032f254d77b5984017d72ab3248a3d6b9c939219b918"
     },
     {
       "key": "song-270",
@@ -2331,9 +2331,9 @@
       "songName": "水叙湖风",
       "path": "tracks/song-292.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1484393801,
-      "audioSha256": "cfbfd14fe1c740e3060c1f99fcdcceb8b2b9835a63e81bfd2ec247124f540207"
+      "audioSha256": "365a45e20c25c40c27860cc0ce2e65e1a1f8a2bb3ecf180a51f8dcd473c2d785"
     },
     {
       "key": "song-293",
@@ -2411,9 +2411,9 @@
       "songName": "人间应又雪",
       "path": "tracks/song-3.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 2103661510,
-      "audioSha256": "b3d4aaf9662edb3a769a1b42631e77ee932c6432851d55af7a91324a3bb3a507"
+      "audioSha256": "51c35d6f41fc9297032688cca8e0b08198c1966ba3c276a59edd4e617283cd15"
     },
     {
       "key": "song-30",
@@ -2563,7 +2563,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1912898097,
-      "audioSha256": "6fed59e137e54fdddd9638fa164a1e0f91a2f800ba3c9346fda34f82b41b323b"
+      "audioSha256": "6d88fe1430cb420b770b8a0ea632b5beeacf4520e222d98efc6f79afd0a2fec4"
     },
     {
       "key": "song-313",
@@ -2811,9 +2811,9 @@
       "songName": "甲乙丙丁",
       "path": "tracks/song-335.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3399839173,
-      "audioSha256": "c9207e1dd995136f71f1fc52e822380db6a2748cca6902c9c474e3ffbd2d0103"
+      "audioSha256": "802cd3d54d802e3ef651d2f8d7803ca8fa160182cd11234d5dba7aa6139c33fa"
     },
     {
       "key": "song-336",
@@ -2861,9 +2861,9 @@
       "songName": "白鸟过河滩",
       "path": "tracks/song-34.json",
       "matchStatus": "matched",
-      "alignmentStatus": "pending_asr",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 3392512962,
-      "audioSha256": "3c86a07bc5e8bcd13d54bed6b4cbed721e26e9d5202f34f0830cbb92c7b72397"
+      "audioSha256": "8d2d36a60104bfd858c2939b819e0bdd93df6d66cfe6fa2c10b5593622207e7b"
     },
     {
       "key": "song-340",
@@ -3081,9 +3081,9 @@
       "songName": "玛德琳娜电塔",
       "path": "tracks/song-36.json",
       "matchStatus": "matched",
-      "alignmentStatus": "anchor_not_found",
+      "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1412991631,
-      "audioSha256": "bf514482617f20698abcd7c8784b900f43810a14746773787397e8aa69898b30"
+      "audioSha256": "aad1bc906b6fd3c82c7fdfd1f4fdeedda2550eff1489401e795dee62c073f0df"
     },
     {
       "key": "song-360",
@@ -3413,7 +3413,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 32628084,
-      "audioSha256": "4e609f6720058b2588893a9fcdd95ce95a411e058a7fec3209b41ad7496e7987"
+      "audioSha256": "f8baf68998d6aea528aab4ae7119dae9cd7688c0af0d2447045543fbb294c0d5"
     },
     {
       "key": "song-390",
@@ -3433,7 +3433,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 32922246,
-      "audioSha256": "606d1e85c493d7c96ee2816cb5d93f4d191960183bdfcf3c64a9a2e21d8b3f3f"
+      "audioSha256": "39dc0a09024422e116510bf64c8cd6b2c8cf45e080cc34ca4e46e56d9214e702"
     },
     {
       "key": "song-392",
@@ -4166,6 +4166,26 @@
       "audioSha256": "884fbdba2a937f27504c7d31308504f0bab7c53c259dd7a1babf61329ca25ee5"
     },
     {
+      "key": "song-458",
+      "songId": 458,
+      "songName": "世界一可愛い私",
+      "path": "tracks/song-458.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 2156579835,
+      "audioSha256": "be9b59f682409344c999ae5e95747cabf4bb2d9bf982a2c49a4f160a4d446116"
+    },
+    {
+      "key": "song-459",
+      "songId": 459,
+      "songName": "ギターと孤独と蒼い惑星",
+      "path": "tracks/song-459.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1991012773,
+      "audioSha256": "e67a7ea761afc2c7ffc7dce90b388aa7a9f617e185a7abb41bf79d24f9a40d18"
+    },
+    {
       "key": "song-46",
       "songId": 46,
       "songName": "山遥路远",
@@ -4176,6 +4196,106 @@
       "audioSha256": "d64a84733af021c1bca8481a72545627e55385541726e028e0d545b84b864ab6"
     },
     {
+      "key": "song-460",
+      "songId": 460,
+      "songName": "星座になれたら",
+      "path": "tracks/song-460.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 2003496380,
+      "audioSha256": "c4843a332ab8706342ca6c8a8881c53eae55c537cdc4f9dd3ffbebb45d4873a5"
+    },
+    {
+      "key": "song-461",
+      "songId": 461,
+      "songName": "No.1",
+      "path": "tracks/song-461.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1416874718,
+      "audioSha256": "9dfbe27bd53520a8321af842b302480e5f1a5439be52bb496f89ead5bacfff99"
+    },
+    {
+      "key": "song-462",
+      "songId": 462,
+      "songName": "祝你生日快乐",
+      "path": "tracks/song-462.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 3357302733,
+      "audioSha256": "d811b840e3260f01ab97c068adfb82fae68dcc4f73db266ddfadab995305158a"
+    },
+    {
+      "key": "song-463",
+      "songId": 463,
+      "songName": "夜空中最亮的星",
+      "path": "tracks/song-463.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 25706282,
+      "audioSha256": "f4d66aeac2bbeceeaadffddae73f36f8465821f58216f809b43f431b7ccda1e2"
+    },
+    {
+      "key": "song-464",
+      "songId": 464,
+      "songName": "时间煮雨",
+      "path": "tracks/song-464.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 26562741,
+      "audioSha256": "c1cf6bda96a50531cf970c7e11bd0c175b23d6f3e50e75c69a62999bc99b9792"
+    },
+    {
+      "key": "song-465",
+      "songId": 465,
+      "songName": "不灵不灵",
+      "path": "tracks/song-465.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1942480392,
+      "audioSha256": "c76faf92013fb751986c94d43fc7cec9575d3a1187400c45007d5283949a14c5"
+    },
+    {
+      "key": "song-466",
+      "songId": 466,
+      "songName": "萱草花",
+      "path": "tracks/song-466.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1822761395,
+      "audioSha256": "353ddc4c3c6195e097098a4ddb20a6e266cf6f25076ef8bd49922e5f48d3f930"
+    },
+    {
+      "key": "song-467",
+      "songId": 467,
+      "songName": "Departures〜あなたにおくるアイの歌〜",
+      "path": "tracks/song-467.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 722928,
+      "audioSha256": "d95d5efe9cbe1028d13a1a4eadc22ebf94a479acf25157781fdc932cbf5de108"
+    },
+    {
+      "key": "song-468",
+      "songId": 468,
+      "songName": "失眠飞行",
+      "path": "tracks/song-468.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1365898499,
+      "audioSha256": "c953fb57797a20c9bb8b488592743c05012d37916b2fcef8e91cecdfd12a67bb"
+    },
+    {
+      "key": "song-469",
+      "songId": 469,
+      "songName": "天使的圈套",
+      "path": "tracks/song-469.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1412258432,
+      "audioSha256": "ada3fe53a8fdbbfec075dc644380bb7566659a4dff85a3fd89b097b41d4056d2"
+    },
+    {
       "key": "song-47",
       "songId": 47,
       "songName": "我的悲伤是水做的",
@@ -4184,6 +4304,46 @@
       "alignmentStatus": "pending_asr",
       "sourceId": 1439814454,
       "audioSha256": "2663dd3c3eb12cab26254b4c034dd41124403237da8db3b900b6c5b3d703334b"
+    },
+    {
+      "key": "song-470",
+      "songId": 470,
+      "songName": "光阴的故事",
+      "path": "tracks/song-470.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 109545,
+      "audioSha256": "3a51c9d3a9063f29e71fc7d3932d6fc87c01394b501746c71348cef6a8d62e10"
+    },
+    {
+      "key": "song-471",
+      "songId": 471,
+      "songName": "山花寻海树",
+      "path": "tracks/song-471.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 2021166639,
+      "audioSha256": "0db775b677f9857a4df1669a25aca27b360d1f93bfb0deaf6742709b7ef814c9"
+    },
+    {
+      "key": "song-472",
+      "songId": 472,
+      "songName": "鱼仔",
+      "path": "tracks/song-472.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 479422898,
+      "audioSha256": "ca52fe66dbca4c2638200cc6094848deea9895d8ae0ff17c0508ca794b661437"
+    },
+    {
+      "key": "song-473",
+      "songId": 473,
+      "songName": "梦与星光的海上",
+      "path": "tracks/song-473.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 524149279,
+      "audioSha256": "01bc182d2a3d13d80c4e854962b0769e992fee9519db7ab0e0b7d13f11fd13b6"
     },
     {
       "key": "song-48",
@@ -4233,7 +4393,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 39443782,
-      "audioSha256": "a2d91d54d658d6fd4272433f2af613b00a12e1a155c96caded6ae11da55ce895"
+      "audioSha256": "2596f38dd3d77acfb593e206e147e428f4e2745b80163b40b634e133be8f9e11"
     },
     {
       "key": "song-52",
@@ -4273,7 +4433,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 26440340,
-      "audioSha256": "6c14d68d2d0868aef46608072d13ab8f7e24db14dd02b9b6b5dc9629659bafc7"
+      "audioSha256": "759f76b7f3f39774e526e951cf11077707253836c4e0079f2ff0828352e4cc36"
     },
     {
       "key": "song-56",
@@ -4483,7 +4643,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 541511317,
-      "audioSha256": "fe01759312a44de180e25ca59d2b721e23fb08a46c8b5e857c1fe1cb8862a086"
+      "audioSha256": "5f1c687adea73e66fd5cd98119e1ea8e296bd81128796d91b253532be16bea14"
     },
     {
       "key": "song-75",
@@ -4500,10 +4660,10 @@
       "songId": 76,
       "songName": "第一只小兔子",
       "path": "tracks/song-76.json",
-      "matchStatus": "not_found",
-      "alignmentStatus": "unavailable",
-      "sourceId": null,
-      "audioSha256": "fc9a9da23fbd733c07c982ac0abec29908db9f943638228b769aff9794cf475e"
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 29716046,
+      "audioSha256": "394bd4ff1cbc43767b21448a3aeeae8f71467b51772e6647577d2baebc6af246"
     },
     {
       "key": "song-77",
@@ -4523,7 +4683,7 @@
       "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1342571624,
-      "audioSha256": "5bf38fe5c826b92d74a62c3f725610788bb729945dc1dd3df096a2b296e268c2"
+      "audioSha256": "2b53466aa490b4390a73bc40eb50969b4ef321e2c5ee83c9cdcd0ab195521481"
     },
     {
       "key": "song-79",
@@ -4600,10 +4760,10 @@
       "songId": 85,
       "songName": "Fly me to the star",
       "path": "tracks/song-85.json",
-      "matchStatus": "candidate_review_required",
+      "matchStatus": "matched",
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 1297747109,
-      "audioSha256": "131633c969314d5100311e10fd830b4ddc0f01aef0e102ad02c9886baa5fa903"
+      "audioSha256": "0730b035392c18cafaa4ce7e5af52a3e14dd394241ac5c7e9723916e90cf2eee"
     },
     {
       "key": "song-86",

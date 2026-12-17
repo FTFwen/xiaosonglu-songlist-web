@@ -11,12 +11,12 @@
   "edition": "",
   "remark": "来自 2026-08-20 偶像歌回。经弹幕歌词交叉验证 + 歌切视频《【小松绿Viridis/歌回】20260820-偶像歌回？欸》分P第15章节确认曲目；时间按歌切分P累计估算，待回放复核。歌手信息来自网易云音乐/萌娘百科检索。",
   "audio": {
-    "url": "assets/audio/song_76.m4a?v=131633c96931",
-    "sha256": "131633c969314d5100311e10fd830b4ddc0f01aef0e102ad02c9886baa5fa903"
+    "url": "assets/audio/song_76.m4a?v=0730b035392c",
+    "sha256": "0730b035392c18cafaa4ce7e5af52a3e14dd394241ac5c7e9723916e90cf2eee"
   },
   "retrievedAt": "2026-11-16T04:13:00.103Z",
   "match": {
-    "status": "candidate_review_required",
+    "status": "matched",
     "queries": [
       "https://music.163.com/api/search/get?s=Fly%20me%20to%20the%20star&type=1&limit=20&offset=0",
       "https://music.163.com/api/search/get?s=Fly%20me%20to%20the%20star%20%E4%B9%9D%E4%B9%9D%E7%BB%84&type=1&limit=20&offset=0"
@@ -160,30 +160,18 @@
       "artistMatch": false,
       "score": 0.8
     },
-    "timedLineCount": 22
+    "timedLineCount": 26,
+    "review": {
+      "reason": "P7 少女歌剧九九组，分角色曲目，日文副歌与章节一致",
+      "evidenceUrl": "https://music.163.com/api/song/lyric?id=1297747109&lv=1&kv=1&tv=-1",
+      "previousSourceId": 1297747109
+    }
   },
   "alignment": {
     "status": "asr_local_section_candidate",
-    "evidencePath": "evidence/song-85-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 191.146,
-    "sourceFirstLine": {
-      "t": 3,
-      "text": "Strings编曲 : 加藤達也"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 17.24,
-      "endSeconds": 17.24,
-      "similarity": 0.14285714285714285,
-      "recognizedText": "曲",
-      "meanProbability": 0.841,
-      "tokenPrefixOnly": false
-    },
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "humanVerified": false,
+    "audioDurationSeconds": 188.541,
     "liveSectionAlignment": {
       "schemaVersion": 1,
       "method": "whole-live-asr+fuzzy-ordered-sections",
@@ -192,12 +180,12 @@
       "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-85",
       "rowKey": "Fly me to the star",
-      "audioSha256": "131633c969314d5100311e10fd830b4ddc0f01aef0e102ad02c9886baa5fa903",
+      "audioSha256": "0730b035392c18cafaa4ce7e5af52a3e14dd394241ac5c7e9723916e90cf2eee",
       "sourceId": 1297747109,
       "sourceSha256": "78128b27212e15bddc62d8044d247355fae390d6be01ec04847bd79f28c5dbda",
-      "durationSeconds": 191.146485,
+      "durationSeconds": 188.541063,
       "humanVerified": false,
-      "evidenceSha256": "3b91770af15c31cff6b1830360d1ee513848ba385e3758ed8de5034fe3f17206",
+      "evidenceSha256": "b7750ce467359c5378f46c5a814abb7a91b6017dbb5f66c027cb33a86b092b07",
       "sections": [
         {
           "sourceIndices": [
@@ -229,8 +217,8 @@
           "sourceIndex": 6,
           "sourceTime": 8.14,
           "sourceText": "【恋】私 ずっとあなたを見てた",
-          "audioStart": 9.36,
-          "audioEnd": 17.76,
+          "audioStart": 8.260000000000005,
+          "audioEnd": 16.04,
           "similarity": 0.9565217391304348,
           "kind": "observed"
         },
@@ -238,35 +226,35 @@
           "sourceIndex": 7,
           "sourceTime": 16.74,
           "sourceText": "【恋】孤独を置いてきたみたい",
-          "audioStart": 17.76,
-          "audioEnd": 24.96,
-          "similarity": 0.6666666666666666,
+          "audioStart": 16.26,
+          "audioEnd": 22.38,
+          "similarity": 0.6956521739130435,
           "kind": "observed"
         },
         {
           "sourceIndex": 8,
           "sourceTime": 23.96,
           "sourceText": "【恋】今宵 月も笑いかける",
-          "audioStart": 24.96,
-          "audioEnd": 32.58,
-          "similarity": 0.9473684210526315,
+          "audioStart": 22.38,
+          "audioEnd": 30.38,
+          "similarity": 0.7777777777777778,
           "kind": "observed"
         },
         {
           "sourceIndex": 9,
           "sourceTime": 31.62,
           "sourceText": "【恋】こっちを向いて",
-          "audioStart": 33.96,
-          "audioEnd": 35.66,
-          "similarity": 0.6666666666666666,
+          "audioStart": 31.04,
+          "audioEnd": 33.78,
+          "similarity": 0.9333333333333333,
           "kind": "observed"
         },
         {
           "sourceIndex": 10,
           "sourceTime": 34.56,
           "sourceText": "【恋】oh, fly me to the star",
-          "audioStart": 35.66,
-          "audioEnd": 40.544,
+          "audioStart": 33.94,
+          "audioEnd": 38.64,
           "similarity": 0.9696969696969697,
           "kind": "observed"
         },
@@ -274,8 +262,8 @@
           "sourceIndex": 11,
           "sourceTime": 54.63,
           "sourceText": "【光】気持ち 伝えることできなくて",
-          "audioStart": 54.96,
-          "audioEnd": 64.12,
+          "audioStart": 53.14,
+          "audioEnd": 61.7,
           "similarity": 0.9629629629629629,
           "kind": "observed"
         },
@@ -283,8 +271,8 @@
           "sourceIndex": 12,
           "sourceTime": 62.82,
           "sourceText": "【光】いろんな人生を浮かべ",
-          "audioStart": 64.12,
-          "audioEnd": 71.36,
+          "audioStart": 62.48,
+          "audioEnd": 69.84,
           "similarity": 0.9523809523809523,
           "kind": "observed"
         },
@@ -292,17 +280,17 @@
           "sourceIndex": 13,
           "sourceTime": 70.4,
           "sourceText": "【光】演じてみるの あなたの気を惹きたいから",
-          "audioStart": 71.36,
-          "audioEnd": 77.3,
-          "similarity": 0.6896551724137931,
+          "audioStart": 69.84,
+          "audioEnd": 79.53999999999999,
+          "similarity": 0.7777777777777778,
           "kind": "observed"
         },
         {
           "sourceIndex": 14,
           "sourceTime": 81.03,
           "sourceText": "【光】oh, fly me to the star",
-          "audioStart": 82.2,
-          "audioEnd": 87,
+          "audioStart": 80.58,
+          "audioEnd": 84.84,
           "similarity": 0.9696969696969697,
           "kind": "observed"
         },
@@ -310,17 +298,17 @@
           "sourceIndex": 15,
           "sourceTime": 101.78,
           "sourceText": "【合】二人の鼓動 重ね合わせて",
-          "audioStart": 103.76,
-          "audioEnd": 110.54,
-          "similarity": 0.5833333333333334,
+          "audioStart": 101.98,
+          "audioEnd": 108.92,
+          "similarity": 0.6956521739130435,
           "kind": "observed"
         },
         {
           "sourceIndex": 16,
           "sourceTime": 116.56,
           "sourceText": "【恋】たまに不安になる だって",
-          "audioStart": 117,
-          "audioEnd": 126.02,
+          "audioStart": 115.05999999999999,
+          "audioEnd": 124.36,
           "similarity": 0.9565217391304348,
           "kind": "observed"
         },
@@ -328,62 +316,62 @@
           "sourceIndex": 17,
           "sourceTime": 125.09,
           "sourceText": "【恋】あなたがいなくなりそうで",
-          "audioStart": 126.02,
-          "audioEnd": 131.94,
-          "similarity": 0.8,
+          "audioStart": 124.36,
+          "audioEnd": 131.88,
+          "similarity": 0.9230769230769231,
           "kind": "observed"
         },
         {
           "sourceIndex": 18,
           "sourceTime": 132.27,
           "sourceText": "【恋】輝く目に 私以外映さないで",
-          "audioStart": 133.6,
-          "audioEnd": 141.22,
-          "similarity": 0.6666666666666666,
+          "audioStart": 131.88,
+          "audioEnd": 142.46,
+          "similarity": 0.7692307692307693,
           "kind": "observed"
         },
         {
           "sourceIndex": 19,
           "sourceTime": 142.98,
           "sourceText": "【恋】oh, fly me to the star",
-          "audioStart": 144.04,
-          "audioEnd": 149.12,
-          "similarity": 0.8235294117647058,
+          "audioStart": 142.46,
+          "audioEnd": 147.04,
+          "similarity": 0.9696969696969697,
           "kind": "observed"
         },
         {
           "sourceIndex": 20,
           "sourceTime": 147.45,
           "sourceText": "【光】明ける夜を 告げた鳥よ",
-          "audioStart": 149.24,
-          "audioEnd": 157.08,
-          "similarity": 0.8421052631578947,
+          "audioStart": 147.04,
+          "audioEnd": 155.38,
+          "similarity": 0.9523809523809523,
           "kind": "observed"
         },
         {
           "sourceIndex": 21,
           "sourceTime": 156.05,
           "sourceText": "【光】時計の針を今 止めて",
-          "audioStart": 157.08,
-          "audioEnd": 164.34,
-          "similarity": 0.631578947368421,
+          "audioStart": 155.38,
+          "audioEnd": 162.62,
+          "similarity": 0.8,
           "kind": "observed"
         },
         {
           "sourceIndex": 22,
           "sourceTime": 163.25,
           "sourceText": "【光】流れ星が そっと朝を滑っていく 零れ落ちて",
-          "audioStart": 164.8,
-          "audioEnd": 175.22,
-          "similarity": 0.6,
+          "audioStart": 162.62,
+          "audioEnd": 173.54,
+          "similarity": 0.7894736842105263,
           "kind": "observed"
         },
         {
           "sourceIndex": 23,
           "sourceTime": 173.94,
           "sourceText": "【光】oh, fly me to the star",
-          "audioStart": 175.22,
-          "audioEnd": 179.856,
+          "audioStart": 173.54,
+          "audioEnd": 178.076,
           "similarity": 0.9696969696969697,
           "kind": "observed"
         },
@@ -391,8 +379,8 @@
           "sourceIndex": 24,
           "sourceTime": 179.36,
           "sourceText": "【合】連れてって",
-          "audioStart": 180.18,
-          "audioEnd": 182.64,
+          "audioStart": 178.4,
+          "audioEnd": 180.9,
           "similarity": 0.9090909090909091,
           "kind": "observed"
         },
@@ -400,8 +388,8 @@
           "sourceIndex": 25,
           "sourceTime": 181.73,
           "sourceText": "【合】oh, fly me to the star",
-          "audioStart": 182.64,
-          "audioEnd": 187.708,
+          "audioStart": 180.9,
+          "audioEnd": 186.1,
           "similarity": 0.9696969696969697,
           "kind": "observed"
         }

@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "key": "song-472",
+  "songId": 472,
+  "songName": "鱼仔",
+  "rowKey": "鱼仔",
+  "displaySongName": "鱼仔",
+  "artist": "卢广仲",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-16 歌切合集 P21（19 鱼仔）",
+  "audio": {
+    "url": "assets/audio/song_472.m4a?v=ca52fe66dbca",
+    "sha256": "ca52fe66dbca4c2638200cc6094848deea9895d8ae0ff17c0508ca794b661437"
+  },
+  "retrievedAt": "2026-12-17T03:49:44.047Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E9%B1%BC%E4%BB%94&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E9%B1%BC%E4%BB%94%20%E5%8D%A2%E5%B9%BF%E4%BB%B2&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 479422898,
+        "name": "鱼仔",
+        "artists": [
+          "卢广仲"
+        ],
+        "album": "鱼仔",
+        "durationMs": 280954,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1306857404,
+        "name": "鱼仔",
+        "artists": [
+          "桃德李Todd Li"
+        ],
+        "album": "鱼仔",
+        "durationMs": 280704,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1422303419,
+        "name": "鱼仔",
+        "artists": [
+          "是你的垚"
+        ],
+        "album": "鱼仔（完整版）",
+        "durationMs": 307317,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2043225749,
+        "name": "鱼仔",
+        "artists": [
+          "琳谊 Ring"
+        ],
+        "album": "在每个角落想念你 Playlist",
+        "durationMs": 226363,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1410850156,
+        "name": "鱼仔 (大人中演唱会 LIVE版)",
+        "artists": [
+          "卢广仲"
+        ],
+        "album": "卢广仲 11周年 大人中演唱会 LIVE",
+        "durationMs": 302948,
+        "titleScore": 0.7,
+        "artistMatch": true,
+        "score": 0.76
+      },
+      {
+        "id": 1854129958,
+        "name": "鱼仔（翻自 卢广仲）",
+        "artists": [
+          "提子",
+          "卢广仲"
+        ],
+        "album": "tizi的",
+        "durationMs": 225301,
+        "titleScore": 0.7,
+        "artistMatch": true,
+        "score": 0.76
+      },
+      {
+        "id": 2008024371,
+        "name": "鱼仔 (钢琴版) [原唱: 卢广仲]",
+        "artists": [
+          "贵族钢琴轻音乐"
+        ],
+        "album": "钢琴 轻音乐 读书背景 国语流行曲",
+        "durationMs": 272955,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 488641840,
+        "name": "快鱼仔",
+        "artists": [
+          "卢广仲"
+        ],
+        "album": "花甲男孩转大人 卢广仲全创作原声带",
+        "durationMs": 233561,
+        "titleScore": 0,
+        "artistMatch": true,
+        "score": 0.2
+      }
+    ],
+    "workQuery": {
+      "song_id": 472,
+      "song_name": "鱼仔",
+      "show_as_song_name": "",
+      "display_song_name": "鱼仔",
+      "artist": "卢广仲",
+      "artist_search": "卢广仲",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-16 歌切合集 P21（19 鱼仔）",
+      "tone": "",
+      "language": "中文",
+      "type": "",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1RGmSzPEPA/?p=21",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-16",
+      "row_key": "鱼仔",
+      "key": "song-472",
+      "audio": "assets/audio/song_472.m4a?v=ca52fe66dbca"
+    },
+    "sourceId": 479422898,
+    "sourcePath": "sources/479422898.json",
+    "sourceUrl": "https://music.163.com/#/song?id=479422898",
+    "selected": {
+      "id": 479422898,
+      "name": "鱼仔",
+      "artists": [
+        "卢广仲"
+      ],
+      "album": "鱼仔",
+      "durationMs": 280954,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 31
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 280.87,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-472",
+      "rowKey": "鱼仔",
+      "audioSha256": "ca52fe66dbca4c2638200cc6094848deea9895d8ae0ff17c0508ca794b661437",
+      "sourceId": 479422898,
+      "sourceSha256": "afbbd6677f086bd421a1662035e13ede83d97055bf9e016302a9af8bad65f4ad",
+      "durationSeconds": 280.870271,
+      "humanVerified": false,
+      "evidenceSha256": "c7118c00fc139dba94dbade58cc1eb82d0403102c77105e0af39e45933da983b",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            30,
+            31,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 28.8,
+          "sourceText": "最近也换了新的工作",
+          "audioStart": 28.5,
+          "audioEnd": 34.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 34.79,
+          "sourceText": "所有的追求   是不是缺少了什么",
+          "audioStart": 34.72,
+          "audioEnd": 43.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 46.25,
+          "sourceText": "想象着生活  风平浪静",
+          "audioStart": 48.52,
+          "audioEnd": 51.699999999999996,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 52.29,
+          "sourceText": "打开了窗户  突然想起",
+          "audioStart": 52.62,
+          "audioEnd": 57.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 57.68,
+          "sourceText": "你在的世界  会不会很靠近水星",
+          "audioStart": 57.82,
+          "audioEnd": 68.26,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 75.17,
+          "sourceText": "我对你      想来想去 想来想去",
+          "audioStart": 75.04,
+          "audioEnd": 80.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 98.59,
+          "sourceText": "我对你    想来想去  想到半暝",
+          "audioStart": 95.44,
+          "audioEnd": 103.42,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 104.22,
+          "sourceText": "希望月光带你回到我身边",
+          "audioStart": 104.64,
+          "audioEnd": 110.52,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 122,
+          "sourceText": "如果我也变成一条鱼",
+          "audioStart": 122.5,
+          "audioEnd": 128.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 127.99,
+          "sourceText": "如果你也变成了氧气",
+          "audioStart": 128.3,
+          "audioEnd": 134.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 133.73,
+          "sourceText": "未来多美好   不想要一个人承受",
+          "audioStart": 134.88,
+          "audioEnd": 142.86,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 144.83,
+          "sourceText": "我需要你 需要你 需要你陪伴我",
+          "audioStart": 145.88,
+          "audioEnd": 152.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 152.77,
+          "sourceText": "好想要你 想要你 想要你陪着我",
+          "audioStart": 152.2,
+          "audioEnd": 159.86,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 171.97,
+          "sourceText": "我对你      想来想去 想来想去",
+          "audioStart": 171.54,
+          "audioEnd": 177.48,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 177.5,
+          "sourceText": "这几年我的打拼跟认真 都是因为你",
+          "audioStart": 177.48,
+          "audioEnd": 183.86,
+          "similarity": 0.6428571428571429,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 188.2,
+          "sourceText": "花在风中  摇来摇去  摇来摇去",
+          "audioStart": 189.1,
+          "audioEnd": 194.92,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 194.97,
+          "sourceText": "我对你    想来想去  想到半暝",
+          "audioStart": 194.92,
+          "audioEnd": 199.88,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 200.81,
+          "sourceText": "希望月光带你回到我身边",
+          "audioStart": 201.11,
+          "audioEnd": 211.18,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 211.82,
+          "sourceText": "我需要你 需要你 需要你陪伴我",
+          "audioStart": 213.54,
+          "audioEnd": 219.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 219.46,
+          "sourceText": "好想要你 想要你 想要你陪着我",
+          "audioStart": 219.36,
+          "audioEnd": 228.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 235.41,
+          "sourceText": "花在风中  摇来摇去  摇来摇去",
+          "audioStart": 235.69,
+          "audioEnd": 241.8,
+          "similarity": 0.7941176470588235,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 241.68,
+          "sourceText": "我对你    想来想去  想到半暝",
+          "audioStart": 241.8,
+          "audioEnd": 246.66,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 259.6,
+          "sourceText": "我相信爱你的心会让我找到你",
+          "audioStart": 259.02,
+          "audioEnd": 269.12,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

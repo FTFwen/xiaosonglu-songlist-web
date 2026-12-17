@@ -11,8 +11,8 @@
   "edition": "",
   "remark": "来自 2026-08-20 偶像歌回。经弹幕歌词交叉验证 + 歌切视频《【小松绿Viridis/歌回】20260820-偶像歌回？欸》分P第8章节确认曲目；时间按歌切分P累计估算，待回放复核。歌手信息来自网易云音乐/萌娘百科检索。",
   "audio": {
-    "url": "assets/audio/song_67.m4a?v=5bf38fe5c826",
-    "sha256": "5bf38fe5c826b92d74a62c3f725610788bb729945dc1dd3df096a2b296e268c2"
+    "url": "assets/audio/song_67.m4a?v=2b53466aa490",
+    "sha256": "2b53466aa490b4390a73bc40eb50969b4ef321e2c5ee83c9cdcd0ab195521481"
   },
   "retrievedAt": "2026-11-16T04:03:33.551Z",
   "match": {
@@ -166,26 +166,9 @@
   },
   "alignment": {
     "status": "asr_local_section_candidate",
-    "evidencePath": "evidence/song-78-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 236.704,
-    "sourceFirstLine": {
-      "t": 17.65,
-      "text": "悄悄的 今晚相遇这里"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 22.72,
-      "endSeconds": 23.76,
-      "similarity": 0,
-      "recognizedText": "【 詞",
-      "meanProbability": 0.189,
-      "tokenPrefixOnly": false
-    },
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "humanVerified": false,
+    "audioDurationSeconds": 234.77,
     "liveSectionAlignment": {
       "schemaVersion": 1,
       "method": "whole-live-asr+fuzzy-ordered-sections",
@@ -194,12 +177,12 @@
       "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
       "key": "song-78",
       "rowKey": "夜蝶",
-      "audioSha256": "5bf38fe5c826b92d74a62c3f725610788bb729945dc1dd3df096a2b296e268c2",
+      "audioSha256": "2b53466aa490b4390a73bc40eb50969b4ef321e2c5ee83c9cdcd0ab195521481",
       "sourceId": 1342571624,
       "sourceSha256": "4dee4a45fbe3d129c231afd6a5386e777d292cabf2e0ac4e35d3f62998fd5d8a",
-      "durationSeconds": 236.704082,
+      "durationSeconds": 234.769667,
       "humanVerified": false,
-      "evidenceSha256": "36d113866ae6ba157de8a271bb4f9366972cf4a6c36817d76696361c494548f8",
+      "evidenceSha256": "b5bd80825e553c2cd8a1f17acb05589c42d5487d74186fead6840badc55b354b",
       "sections": [
         {
           "sourceIndices": [
@@ -214,7 +197,6 @@
             15,
             16,
             17,
-            18,
             19
           ]
         },
@@ -232,17 +214,17 @@
           "sourceIndex": 6,
           "sourceTime": 32.75,
           "sourceText": "Ah 月光在辉映 这般妖娆",
-          "audioStart": 32.36,
-          "audioEnd": 36.34,
-          "similarity": 0.6954545454545454,
+          "audioStart": 32.54,
+          "audioEnd": 37.04,
+          "similarity": 0.6576923076923078,
           "kind": "observed"
         },
         {
           "sourceIndex": 8,
           "sourceTime": 40.35,
           "sourceText": "来到了这里 你有什么目的",
-          "audioStart": 38.54,
-          "audioEnd": 42.42,
+          "audioStart": 38.6,
+          "audioEnd": 42.5,
           "similarity": 1,
           "kind": "observed"
         },
@@ -250,17 +232,17 @@
           "sourceIndex": 9,
           "sourceTime": 44,
           "sourceText": "在这迷人少女花园里",
-          "audioStart": 42.42,
-          "audioEnd": 47.14,
-          "similarity": 1,
+          "audioStart": 42.5,
+          "audioEnd": 47.22,
+          "similarity": 0.5555555555555556,
           "kind": "observed"
         },
         {
           "sourceIndex": 10,
           "sourceTime": 49,
           "sourceText": "黑暗的夜 原来蕴藏这般甜蜜",
-          "audioStart": 47.14,
-          "audioEnd": 51.62,
+          "audioStart": 47.22,
+          "audioEnd": 51.7,
           "similarity": 0.8333333333333334,
           "kind": "observed"
         },
@@ -268,8 +250,8 @@
           "sourceIndex": 11,
           "sourceTime": 53.5,
           "sourceText": "不知 不觉 这危险却已成禁忌",
-          "audioStart": 51.62,
-          "audioEnd": 54.34,
+          "audioStart": 51.7,
+          "audioEnd": 54.4,
           "similarity": 0.9090909090909091,
           "kind": "observed"
         },
@@ -277,8 +259,8 @@
           "sourceIndex": 12,
           "sourceTime": 57.25,
           "sourceText": "一步一步 心跳不息",
-          "audioStart": 55.36,
-          "audioEnd": 57.36,
+          "audioStart": 55.66,
+          "audioEnd": 57.46,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -286,8 +268,8 @@
           "sourceIndex": 13,
           "sourceTime": 59.2,
           "sourceText": "是否愿意 当然愿意",
-          "audioStart": 57.36,
-          "audioEnd": 59.4,
+          "audioStart": 57.46,
+          "audioEnd": 59.48,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -295,8 +277,8 @@
           "sourceIndex": 14,
           "sourceTime": 61.15,
           "sourceText": "充满危险的游戏",
-          "audioStart": 59.78,
-          "audioEnd": 62.92,
+          "audioStart": 59.48,
+          "audioEnd": 63.16,
           "similarity": 1,
           "kind": "observed"
         },
@@ -304,17 +286,17 @@
           "sourceIndex": 15,
           "sourceTime": 64.85,
           "sourceText": "无意间两双对峙的眼睛",
-          "audioStart": 62.92,
-          "audioEnd": 66.74,
-          "similarity": 0.8,
+          "audioStart": 63.16,
+          "audioEnd": 66.84,
+          "similarity": 0.7,
           "kind": "observed"
         },
         {
           "sourceIndex": 16,
           "sourceTime": 68.55,
           "sourceText": "为何 为何 沉默让彼此更坚定",
-          "audioStart": 66.74,
-          "audioEnd": 70.68,
+          "audioStart": 66.84,
+          "audioEnd": 70.82,
           "similarity": 0.9090909090909091,
           "kind": "observed"
         },
@@ -322,44 +304,35 @@
           "sourceIndex": 17,
           "sourceTime": 72.4,
           "sourceText": "伸出的手 向你靠近",
-          "audioStart": 70.68,
-          "audioEnd": 72.5,
-          "similarity": 0.6666666666666666,
-          "kind": "observed"
-        },
-        {
-          "sourceIndex": 18,
-          "sourceTime": 74.5,
-          "sourceText": "交错的情 你我的心",
-          "audioStart": 72.96,
-          "audioEnd": 74.34,
-          "similarity": 0.6666666666666666,
+          "audioStart": 70.82,
+          "audioEnd": 73.04,
+          "similarity": 0.65,
           "kind": "observed"
         },
         {
           "sourceIndex": 19,
           "sourceTime": 76.25,
           "sourceText": "雌雄相辉映 夜空中蝶影",
-          "audioStart": 74.92,
-          "audioEnd": 80.66,
-          "similarity": 0.7875,
+          "audioStart": 74.52,
+          "audioEnd": 81.42,
+          "similarity": 0.8454545454545456,
           "kind": "observed"
         },
         {
           "sourceIndex": 26,
           "sourceTime": 129.03,
           "sourceText": "为何 为何 沉默让彼此更坚定",
-          "audioStart": 202.34,
-          "audioEnd": 206.8,
-          "similarity": 0.9090909090909091,
+          "audioStart": 203.86,
+          "audioEnd": 206.82,
+          "similarity": 0.8,
           "kind": "observed"
         },
         {
           "sourceIndex": 27,
           "sourceTime": 132.88,
           "sourceText": "伸出的手 向你靠近",
-          "audioStart": 206.8,
-          "audioEnd": 208.56,
+          "audioStart": 206.82,
+          "audioEnd": 208.66,
           "similarity": 0.6666666666666666,
           "kind": "observed"
         },
@@ -367,18 +340,18 @@
           "sourceIndex": 28,
           "sourceTime": 134.73,
           "sourceText": "交错的情 你我的心",
-          "audioStart": 208.56,
-          "audioEnd": 210.44,
-          "similarity": 0.6666666666666666,
-          "kind": "observed"
+          "audioStart": 208.62131578947367,
+          "audioEnd": 208.67131578947368,
+          "similarity": null,
+          "kind": "interpolated"
         },
         {
           "sourceIndex": 29,
           "sourceTime": 136.68,
           "sourceText": "雌雄相辉映 夜空中蝶影",
-          "audioStart": 210.44,
-          "audioEnd": 217.74,
-          "similarity": 0.8454545454545456,
+          "audioStart": 210.52,
+          "audioEnd": 217.94,
+          "similarity": 0.7428571428571429,
           "kind": "observed"
         }
       ],

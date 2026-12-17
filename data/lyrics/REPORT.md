@@ -2,27 +2,27 @@
 
 此目录是网页歌词功能的数据准备。没有修改网页，没有部署。
 
-共 472/472 条；取得带时间戳来源 465 条；有本地音频 471 条；人工确认 0 条。
+共 488/488 条；取得带时间戳来源 482 条；有本地音频 487 条；人工确认 0 条。
 
-其中作品层面对应 375 条；待核验的时间歌词来源 90 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
+其中作品层面对应 394 条；待核验的时间歌词来源 88 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
 首句及中尾机器检查一致的草稿 1 条；人工听审与可确认上线的同步歌词仍为 0 条。
 
 ## 来源匹配统计
 
-- candidate_review_required: 73
-- matched: 375
+- candidate_review_required: 71
+- matched: 394
 - no_timed_lyrics: 5
-- not_found: 2
+- not_found: 1
 - version_review_required: 17
 
 ## 音频校准统计
 
-- anchor_not_found: 60
+- anchor_not_found: 55
 - asr_consistent_draft: 1
-- asr_local_section_candidate: 332
-- pending_asr: 52
+- asr_local_section_candidate: 355
+- pending_asr: 51
 - spotcheck_review_required: 2
-- unavailable: 8
+- unavailable: 7
 - version_review_required: 17
 
 ## 使用约定
@@ -57,7 +57,7 @@
 |derivative-1113|小松绿-天狼星的心脏|[网易云 1907751320](https://music.163.com/#/song?id=1907751320)|matched|asr_local_section_candidate|-0.7|
 |derivative-1114|小松绿-茉莉雨|[网易云 1366053680](https://music.163.com/#/song?id=1366053680)|matched|asr_local_section_candidate|—|
 |derivative-1115|小松绿-マリーの架空世界|[网易云 26440341](https://music.163.com/#/song?id=26440341)|matched|asr_local_section_candidate|—|
-|song-1|少女レイ|[网易云 2068956580](https://music.163.com/#/song?id=2068956580)|matched|anchor_not_found|—|
+|song-1|少女レイ|[网易云 2068956580](https://music.163.com/#/song?id=2068956580)|matched|asr_local_section_candidate|—|
 |song-10|心愿便利贴|[网易云 4873340](https://music.163.com/#/song?id=4873340)|matched|asr_local_section_candidate|-0.639|
 |song-100|难过233秒|[网易云 1857014541](https://music.163.com/#/song?id=1857014541)|matched|pending_asr|—|
 |song-101|想和你迎着台风去看海|[网易云 1979042819](https://music.163.com/#/song?id=1979042819)|matched|asr_local_section_candidate|1.24|
@@ -234,7 +234,7 @@
 |song-256|Grown-up's Paradise|[网易云 2148397627](https://music.163.com/#/song?id=2148397627)|matched|asr_local_section_candidate|—|
 |song-257|交织together|[网易云 1838286288](https://music.163.com/#/song?id=1838286288)|matched|asr_local_section_candidate|—|
 |song-258|丑马|[网易云 1837575277](https://music.163.com/#/song?id=1837575277)|matched|asr_local_section_candidate|—|
-|song-259|桃花诺|[网易云 480579393](https://music.163.com/#/song?id=480579393)|candidate_review_required|asr_local_section_candidate|—|
+|song-259|桃花诺|[网易云 480579393](https://music.163.com/#/song?id=480579393)|matched|asr_local_section_candidate|—|
 |song-26|カタオモイ|[网易云 431259256](https://music.163.com/#/song?id=431259256)|matched|asr_local_section_candidate|—|
 |song-260|贝加尔湖畔|[网易云 109998](https://music.163.com/#/song?id=109998)|matched|asr_local_section_candidate|—|
 |song-261|社畜烧酒|[网易云 1433403010](https://music.163.com/#/song?id=1433403010)|matched|asr_local_section_candidate|—|
@@ -246,7 +246,7 @@
 |song-267|达拉崩吧|[网易云 521493845](https://music.163.com/#/song?id=521493845)|matched|asr_local_section_candidate|—|
 |song-268|冬日|[网易云 2009355588](https://music.163.com/#/song?id=2009355588)|matched|asr_local_section_candidate|—|
 |song-269|花园舞曲|[网易云 1409942674](https://music.163.com/#/song?id=1409942674)|matched|asr_local_section_candidate|—|
-|song-27|下等马|[网易云 2709782550](https://music.163.com/#/song?id=2709782550)|matched|anchor_not_found|—|
+|song-27|下等马|[网易云 2709782550](https://music.163.com/#/song?id=2709782550)|matched|asr_local_section_candidate|—|
 |song-270|永恒曲|[网易云 41653009](https://music.163.com/#/song?id=41653009)|candidate_review_required|anchor_not_found|—|
 |song-271|梦乡|[网易云 2059496999](https://music.163.com/#/song?id=2059496999)|version_review_required|version_review_required|—|
 |song-272|春夏秋冬|[网易云 1342571623](https://music.163.com/#/song?id=1342571623)|matched|asr_local_section_candidate|—|
@@ -271,7 +271,7 @@
 |song-29|偏食|[网易云 1841222221](https://music.163.com/#/song?id=1841222221)|matched|asr_local_section_candidate|—|
 |song-290|宇宙冷漠|[网易云 3376649653](https://music.163.com/#/song?id=3376649653)|no_timed_lyrics|unavailable|—|
 |song-291|惊鹊|[网易云 1840749937](https://music.163.com/#/song?id=1840749937)|matched|asr_local_section_candidate|—|
-|song-292|水叙湖风|[网易云 1484393801](https://music.163.com/#/song?id=1484393801)|matched|anchor_not_found|—|
+|song-292|水叙湖风|[网易云 1484393801](https://music.163.com/#/song?id=1484393801)|matched|asr_local_section_candidate|—|
 |song-293|梦境与魔女|[网易云 452093215](https://music.163.com/#/song?id=452093215)|matched|asr_local_section_candidate|—|
 |song-294|易燃易爆炸|[网易云 30431376](https://music.163.com/#/song?id=30431376)|matched|asr_local_section_candidate|—|
 |song-295|奇妙能力歌|[网易云 30431366](https://music.163.com/#/song?id=30431366)|matched|asr_local_section_candidate|—|
@@ -279,7 +279,7 @@
 |song-297|余命3日少女|[网易云 3339196338](https://music.163.com/#/song?id=3339196338)|matched|pending_asr|—|
 |song-298|ドライフラワー|[网易云 1485033549](https://music.163.com/#/song?id=1485033549)|matched|asr_local_section_candidate|—|
 |song-299|采茶纪|[网易云 2115066180](https://music.163.com/#/song?id=2115066180)|matched|asr_local_section_candidate|—|
-|song-3|人间应又雪|[网易云 2103661510](https://music.163.com/#/song?id=2103661510)|matched|pending_asr|—|
+|song-3|人间应又雪|[网易云 2103661510](https://music.163.com/#/song?id=2103661510)|matched|asr_local_section_candidate|—|
 |song-30|春日影|[网易云 2149887904](https://music.163.com/#/song?id=2149887904)|candidate_review_required|asr_local_section_candidate|—|
 |song-300|XY&Z|[网易云 41643682](https://music.163.com/#/song?id=41643682)|matched|asr_local_section_candidate|—|
 |song-301|秘宝|[网易云 1366000915](https://music.163.com/#/song?id=1366000915)|matched|asr_local_section_candidate|—|
@@ -319,12 +319,12 @@
 |song-332|蓝精灵|[网易云 233293](https://music.163.com/#/song?id=233293)|candidate_review_required|pending_asr|—|
 |song-333|我是一个粉刷匠|[网易云 1417885728](https://music.163.com/#/song?id=1417885728)|candidate_review_required|pending_asr|—|
 |song-334|TIAN TIAN|[网易云 2707332868](https://music.163.com/#/song?id=2707332868)|matched|asr_local_section_candidate|—|
-|song-335|甲乙丙丁|[网易云 3399839173](https://music.163.com/#/song?id=3399839173)|matched|anchor_not_found|—|
+|song-335|甲乙丙丁|[网易云 3399839173](https://music.163.com/#/song?id=3399839173)|matched|asr_local_section_candidate|—|
 |song-336|天生反骨的鸵鸟|[网易云 2010607045](https://music.163.com/#/song?id=2010607045)|candidate_review_required|asr_local_section_candidate|—|
 |song-337|入秋的第一场雨真让人矫情|[网易云 1909424935](https://music.163.com/#/song?id=1909424935)|candidate_review_required|asr_local_section_candidate|—|
 |song-338|光与影的对白|[网易云 1963053471](https://music.163.com/#/song?id=1963053471)|matched|asr_local_section_candidate|—|
 |song-339|星降る海|[网易云 3340112782](https://music.163.com/#/song?id=3340112782)|candidate_review_required|asr_local_section_candidate|—|
-|song-34|白鸟过河滩|[网易云 3392512962](https://music.163.com/#/song?id=3392512962)|matched|pending_asr|—|
+|song-34|白鸟过河滩|[网易云 3392512962](https://music.163.com/#/song?id=3392512962)|matched|asr_local_section_candidate|—|
 |song-340|地球最後の告白を|[网易云 26212270](https://music.163.com/#/song?id=26212270)|matched|asr_local_section_candidate|-1|
 |song-341|ぼくのかみさま|[网易云 2652699636](https://music.163.com/#/song?id=2652699636)|candidate_review_required|asr_local_section_candidate|—|
 |song-342|オノマトペ|[网易云 1838030532](https://music.163.com/#/song?id=1838030532)|candidate_review_required|asr_local_section_candidate|—|
@@ -346,7 +346,7 @@
 |song-357|追憶|[网易云 1869161372](https://music.163.com/#/song?id=1869161372)|matched|asr_local_section_candidate|0.5|
 |song-358|不可思議のカルテ|[网易云 1313052943](https://music.163.com/#/song?id=1313052943)|matched|asr_local_section_candidate|0.29|
 |song-359|ちっちゃな私|[网易云 2084302199](https://music.163.com/#/song?id=2084302199)|matched|asr_local_section_candidate|—|
-|song-36|玛德琳娜电塔|[网易云 1412991631](https://music.163.com/#/song?id=1412991631)|matched|anchor_not_found|—|
+|song-36|玛德琳娜电塔|[网易云 1412991631](https://music.163.com/#/song?id=1412991631)|matched|asr_local_section_candidate|—|
 |song-360|また あした|[网易云 28138666](https://music.163.com/#/song?id=28138666)|matched|asr_local_section_candidate|—|
 |song-361|东京不太热|[网易云 1478965386](https://music.163.com/#/song?id=1478965386)|matched|asr_local_section_candidate|—|
 |song-362|普通朋友|[网易云 150623](https://music.163.com/#/song?id=150623)|candidate_review_required|asr_local_section_candidate|—|
@@ -455,17 +455,33 @@
 |song-455|空心|[网易云 435288399](https://music.163.com/#/song?id=435288399)|matched|pending_asr|—|
 |song-456|5:20AM|[网易云 2135426631](https://music.163.com/#/song?id=2135426631)|matched|pending_asr|—|
 |song-457|帝国少女|[网易云 484058976](https://music.163.com/#/song?id=484058976)|matched|pending_asr|—|
+|song-458|世界一可愛い私|[网易云 2156579835](https://music.163.com/#/song?id=2156579835)|matched|asr_local_section_candidate|—|
+|song-459|ギターと孤独と蒼い惑星|[网易云 1991012773](https://music.163.com/#/song?id=1991012773)|matched|asr_local_section_candidate|—|
 |song-46|山遥路远|[网易云 2040826236](https://music.163.com/#/song?id=2040826236)|candidate_review_required|asr_local_section_candidate|—|
+|song-460|星座になれたら|[网易云 2003496380](https://music.163.com/#/song?id=2003496380)|matched|asr_local_section_candidate|—|
+|song-461|No.1|[网易云 1416874718](https://music.163.com/#/song?id=1416874718)|matched|asr_local_section_candidate|—|
+|song-462|祝你生日快乐|[网易云 3357302733](https://music.163.com/#/song?id=3357302733)|matched|pending_asr|—|
+|song-463|夜空中最亮的星|[网易云 25706282](https://music.163.com/#/song?id=25706282)|matched|asr_local_section_candidate|—|
+|song-464|时间煮雨|[网易云 26562741](https://music.163.com/#/song?id=26562741)|matched|asr_local_section_candidate|—|
+|song-465|不灵不灵|[网易云 1942480392](https://music.163.com/#/song?id=1942480392)|matched|asr_local_section_candidate|—|
+|song-466|萱草花|[网易云 1822761395](https://music.163.com/#/song?id=1822761395)|matched|asr_local_section_candidate|—|
+|song-467|Departures〜あなたにおくるアイの歌〜|[网易云 722928](https://music.163.com/#/song?id=722928)|matched|asr_local_section_candidate|—|
+|song-468|失眠飞行|[网易云 1365898499](https://music.163.com/#/song?id=1365898499)|matched|asr_local_section_candidate|—|
+|song-469|天使的圈套|[网易云 1412258432](https://music.163.com/#/song?id=1412258432)|matched|asr_local_section_candidate|—|
 |song-47|我的悲伤是水做的|[网易云 1439814454](https://music.163.com/#/song?id=1439814454)|matched|pending_asr|—|
+|song-470|光阴的故事|[网易云 109545](https://music.163.com/#/song?id=109545)|matched|asr_local_section_candidate|—|
+|song-471|山花寻海树|[网易云 2021166639](https://music.163.com/#/song?id=2021166639)|matched|asr_local_section_candidate|—|
+|song-472|鱼仔|[网易云 479422898](https://music.163.com/#/song?id=479422898)|matched|asr_local_section_candidate|—|
+|song-473|梦与星光的海上|[网易云 524149279](https://music.163.com/#/song?id=524149279)|matched|asr_local_section_candidate|—|
 |song-48|雨爱|[网易云 316100](https://music.163.com/#/song?id=316100)|matched|pending_asr|—|
 |song-49|世界は恋に落ちている|[网易云 28891491](https://music.163.com/#/song?id=28891491)|matched|asr_local_section_candidate|—|
 |song-5|后来|[网易云 254574](https://music.163.com/#/song?id=254574)|matched|asr_local_section_candidate|—|
 |song-50|蜜月アン・ドゥ・トロワ|[网易云 29133426](https://music.163.com/#/song?id=29133426)|matched|asr_local_section_candidate|0.2|
-|song-51|君色に染まる|[网易云 39443782](https://music.163.com/#/song?id=39443782)|matched|asr_local_section_candidate|-1.27|
+|song-51|君色に染まる|[网易云 39443782](https://music.163.com/#/song?id=39443782)|matched|asr_local_section_candidate|—|
 |song-52|爱情讯息|[网易云 233888](https://music.163.com/#/song?id=233888)|matched|asr_local_section_candidate|0.61|
 |song-53|繁华唱遍|[网易云 1831474117](https://music.163.com/#/song?id=1831474117)|matched|asr_local_section_candidate|—|
 |song-54|外婆的澎湖湾|[网易云 140409](https://music.163.com/#/song?id=140409)|matched|asr_local_section_candidate|—|
-|song-55|アヤノの幸福理論|[网易云 26440340](https://music.163.com/#/song?id=26440340)|matched|asr_local_section_candidate|-1.02|
+|song-55|アヤノの幸福理論|[网易云 26440340](https://music.163.com/#/song?id=26440340)|matched|asr_local_section_candidate|—|
 |song-56|都落ち|[网易云 2036445126](https://music.163.com/#/song?id=2036445126)|matched|pending_asr|—|
 |song-57|可愛くてごめん|[网易云 1996929972](https://music.163.com/#/song?id=1996929972)|matched|asr_local_section_candidate|-0.15|
 |song-58|風になる|[网易云 643034](https://music.163.com/#/song?id=643034)|matched|asr_local_section_candidate|—|
@@ -488,7 +504,7 @@
 |song-73|MORE JUMP MORE!|[网易云 1854231422](https://music.163.com/#/song?id=1854231422)|matched|asr_local_section_candidate|0.54|
 |song-74|私、アイドル宣言|[网易云 541511317](https://music.163.com/#/song?id=541511317)|matched|asr_local_section_candidate|—|
 |song-75|おともだち|[网易云 2602239731](https://music.163.com/#/song?id=2602239731)|matched|asr_local_section_candidate|29.178|
-|song-76|第一只小兔子|—|not_found|unavailable|—|
+|song-76|第一只小兔子|[网易云 29716046](https://music.163.com/#/song?id=29716046)|matched|asr_local_section_candidate|—|
 |song-77|大声钻石|[网易云 1927161844](https://music.163.com/#/song?id=1927161844)|version_review_required|version_review_required|—|
 |song-78|夜蝶|[网易云 1342571624](https://music.163.com/#/song?id=1342571624)|matched|asr_local_section_candidate|—|
 |song-79|光景|[网易云 2156579770](https://music.163.com/#/song?id=2156579770)|matched|asr_local_section_candidate|12.897|
@@ -498,7 +514,7 @@
 |song-82|Starlight Prologue|[网易云 1888667282](https://music.163.com/#/song?id=1888667282)|matched|asr_local_section_candidate|—|
 |song-83|アイドル|[网易云 2034742057](https://music.163.com/#/song?id=2034742057)|matched|asr_local_section_candidate|—|
 |song-84|二人セゾン|[网易云 443882735](https://music.163.com/#/song?id=443882735)|candidate_review_required|asr_local_section_candidate|—|
-|song-85|Fly me to the star|[网易云 1297747109](https://music.163.com/#/song?id=1297747109)|candidate_review_required|asr_local_section_candidate|—|
+|song-85|Fly me to the star|[网易云 1297747109](https://music.163.com/#/song?id=1297747109)|matched|asr_local_section_candidate|—|
 |song-86|I LOVE U|[网易云 28830337](https://music.163.com/#/song?id=28830337)|matched|asr_local_section_candidate|0.97|
 |song-87|flos|[网易云 1906952532](https://music.163.com/#/song?id=1906952532)|matched|asr_local_section_candidate|-0.006|
 |song-88|纸星瓶|[网易云 2091419020](https://music.163.com/#/song?id=2091419020)|matched|asr_local_section_candidate|—|

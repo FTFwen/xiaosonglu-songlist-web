@@ -8,8 +8,8 @@
   "language": "日文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_04.m4a?v=4b153fac38db",
-    "sha256": "4b153fac38dbf4b130a8fd4386a6cc1b5082ba65fad2660aa64511d076e59dbd"
+    "url": "assets/audio/song_04.m4a?v=ed11122c888b",
+    "sha256": "ed11122c888b7d04563253d3b56baf0f93a5f3d95a02d073e322174dd153c80e"
   },
   "retrievedAt": "2026-11-16T03:57:34.786Z",
   "match": {
@@ -140,27 +140,304 @@
     "timedLineCount": 29
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-1-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 284.032,
-    "sourceFirstLine": {
-      "t": 24.784,
-      "text": "本能が狂い始める 追い詰められたハツカネズミ"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 40.32,
-      "endSeconds": 40.64,
-      "similarity": 0.09090909090909091,
-      "recognizedText": "め",
-      "meanProbability": 0.977,
-      "tokenPrefixOnly": false
-    },
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "ja",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false,
+    "audioDurationSeconds": 283.537,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-1",
+      "rowKey": "少女レイ",
+      "audioSha256": "ed11122c888b7d04563253d3b56baf0f93a5f3d95a02d073e322174dd153c80e",
+      "sourceId": 2068956580,
+      "sourceSha256": "0610415100b1d91f05dae77988672e536c2649aefdf42ded06a47d4330ab2393",
+      "durationSeconds": 283.536896,
+      "humanVerified": false,
+      "evidenceSha256": "01c241f0d6ac715e12b0184eff18b19eddcd21017e6744f43403d223d1ee4d7c",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 31.004,
+          "sourceText": "今、絶望の淵に立って 踏切へと飛び出した",
+          "audioStart": 28.38,
+          "audioEnd": 34.94,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 37.486,
+          "sourceText": "そう 君は友達 僕の手を掴めよ",
+          "audioStart": 34.94,
+          "audioEnd": 41.019999999999996,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 43.929,
+          "sourceText": "そう 君は独りさ 居場所なんて無いだろ",
+          "audioStart": 41.28,
+          "audioEnd": 47.55,
+          "similarity": 0.6285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 50.371,
+          "sourceText": "二人きりこの儘 愛し合えるさ―。",
+          "audioStart": 47.82,
+          "audioEnd": 54.38,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 57.17,
+          "sourceText": "繰り返す",
+          "audioStart": 54.38,
+          "audioEnd": 55.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 58.342,
+          "sourceText": "フラッシュバック・蝉の声・二度とは帰らぬ君",
+          "audioStart": 55.88,
+          "audioEnd": 62.14,
+          "similarity": 0.7567567567567568,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 64.764,
+          "sourceText": "永遠に千切れてく お揃いのキーホルダー",
+          "audioStart": 63.66,
+          "audioEnd": 68.3,
+          "similarity": 0.7741935483870968,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 71.095,
+          "sourceText": "夏が消し去った 白い肌の少女に",
+          "audioStart": 68.72,
+          "audioEnd": 74.92,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 77.302,
+          "sourceText": "哀しい程 とり憑かれて仕舞いたい",
+          "audioStart": 77.06,
+          "audioEnd": 81.64,
+          "similarity": 0.64,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 96.74,
+          "sourceText": "本性が暴れ始める 九月のスタート 告げるチャイム",
+          "audioStart": 95.04,
+          "audioEnd": 100.46,
+          "similarity": 0.7317073170731707,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 102.925,
+          "sourceText": "次の標的に置かれた花瓶 仕掛けたのは僕だった",
+          "audioStart": 100.78,
+          "audioEnd": 106.34,
+          "similarity": 0.55,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 109.612,
+          "sourceText": "そう 君が悪いんだよ 僕だけを見ててよ",
+          "audioStart": 106.72,
+          "audioEnd": 113.32,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 115.866,
+          "sourceText": "そう 君の苦しみ 助けが欲しいだろ",
+          "audioStart": 113.32,
+          "audioEnd": 119.47999999999999,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 122.312,
+          "sourceText": "溺れてく其の手に そっと口吻kissをした―。",
+          "audioStart": 120.63,
+          "audioEnd": 126.34,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 129.129,
+          "sourceText": "薄笑いの獣たち その心晴れるまで",
+          "audioStart": 127.56,
+          "audioEnd": 134,
+          "similarity": 0.9655172413793104,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 136.722,
+          "sourceText": "爪を突き立てる 不揃いのスカート",
+          "audioStart": 134,
+          "audioEnd": 140.66,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 143.099,
+          "sourceText": "夏の静寂を切り裂くような悲鳴が",
+          "audioStart": 140.66,
+          "audioEnd": 145.74,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 149.484,
+          "sourceText": "谺する教室の窓には青空",
+          "audioStart": 147.86,
+          "audioEnd": 153.54,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 183.493,
+          "sourceText": "そう 君は友達 僕の手を掴めよ",
+          "audioStart": 181.4,
+          "audioEnd": 187.6,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 189.959,
+          "sourceText": "そう 君が居なくちゃ 居場所なんて無いんだよ",
+          "audioStart": 187.6,
+          "audioEnd": 193.88,
+          "similarity": 0.6842105263157895,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 196.29,
+          "sourceText": "透き通った世界で 愛し合えたら―。",
+          "audioStart": 193.88,
+          "audioEnd": 200.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 204.736,
+          "sourceText": "繰り返す",
+          "audioStart": 202.08,
+          "audioEnd": 203.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 206.338,
+          "sourceText": "フラッシュバック・蝉の声・二度とは帰らぬ君",
+          "audioStart": 205.16,
+          "audioEnd": 210.3,
+          "similarity": 0.7333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 212.69,
+          "sourceText": "永遠に千切れてく お揃いのキーホルダー",
+          "audioStart": 210.3,
+          "audioEnd": 216.8,
+          "similarity": 0.9714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 219.07,
+          "sourceText": "夏が消し去った 白い肌の少女に",
+          "audioStart": 216.8,
+          "audioEnd": 222.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 225.313,
+          "sourceText": "哀しい程 とり憑かれて仕舞いたい",
+          "audioStart": 222.95596074460627,
+          "audioEnd": 223.00596074460628,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 231.909,
+          "sourceText": "透明な君は 僕を指差してた―。",
+          "audioStart": 229.46,
+          "audioEnd": 236.56,
+          "similarity": 0.64,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "少女レイ",
   "edition": "",

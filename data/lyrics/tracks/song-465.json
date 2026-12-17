@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "key": "song-465",
+  "songId": 465,
+  "songName": "不灵不灵",
+  "rowKey": "不灵不灵",
+  "displaySongName": "不灵不灵",
+  "artist": "很美味",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-16 歌切合集 P6（不灵不灵）",
+  "audio": {
+    "url": "assets/audio/song_465.m4a?v=c76faf92013f",
+    "sha256": "c76faf92013fb751986c94d43fc7cec9575d3a1187400c45007d5283949a14c5"
+  },
+  "retrievedAt": "2026-12-17T03:49:33.410Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E4%B8%8D%E7%81%B5%E4%B8%8D%E7%81%B5&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E4%B8%8D%E7%81%B5%E4%B8%8D%E7%81%B5%20%E5%BE%88%E7%BE%8E%E5%91%B3&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1942480392,
+        "name": "不灵不灵",
+        "artists": [
+          "很美味"
+        ],
+        "album": "不灵不灵",
+        "durationMs": 155257,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 3458982440,
+        "name": "不灵不灵",
+        "artists": [
+          "小新"
+        ],
+        "album": "小新の翻唱",
+        "durationMs": 152810,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3358730580,
+        "name": "不灵不灵",
+        "artists": [
+          "迅猛龙特蕾莎"
+        ],
+        "album": "不灵不灵",
+        "durationMs": 145360,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3354672147,
+        "name": "不灵不灵",
+        "artists": [
+          "白猫的七更琉璃"
+        ],
+        "album": "白猫",
+        "durationMs": 177336,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3326808405,
+        "name": "不灵不灵",
+        "artists": [
+          "余翊"
+        ],
+        "album": "不灵不灵",
+        "durationMs": 126995,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2603693864,
+        "name": "不灵不灵",
+        "artists": [
+          "椰子猫"
+        ],
+        "album": "istp",
+        "durationMs": 155270,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3338906175,
+        "name": "不灵不灵",
+        "artists": [
+          "kocoo9"
+        ],
+        "album": "恋恋笔记本",
+        "durationMs": 152040,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3325095525,
+        "name": "不灵不灵",
+        "artists": [
+          "凛酱可爱包"
+        ],
+        "album": "抖音最最最热日播合集【140】",
+        "durationMs": 155193,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 465,
+      "song_name": "不灵不灵",
+      "show_as_song_name": "",
+      "display_song_name": "不灵不灵",
+      "artist": "很美味",
+      "artist_search": "很美味",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-16 歌切合集 P6（不灵不灵）",
+      "tone": "",
+      "language": "中文",
+      "type": "",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1RGmSzPEPA/?p=6",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-16",
+      "row_key": "不灵不灵",
+      "key": "song-465",
+      "audio": "assets/audio/song_465.m4a?v=c76faf92013f"
+    },
+    "sourceId": 1942480392,
+    "sourcePath": "sources/1942480392.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1942480392",
+    "selected": {
+      "id": 1942480392,
+      "name": "不灵不灵",
+      "artists": [
+        "很美味"
+      ],
+      "album": "不灵不灵",
+      "durationMs": 155257,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 47
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 29.717,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-465",
+      "rowKey": "不灵不灵",
+      "audioSha256": "c76faf92013fb751986c94d43fc7cec9575d3a1187400c45007d5283949a14c5",
+      "sourceId": 1942480392,
+      "sourceSha256": "6ff3a633173469e298a4dd162e548d14fb4e7712846fdd2688717c9be2b1b07a",
+      "durationSeconds": 29.716875,
+      "humanVerified": false,
+      "evidenceSha256": "5431b9efa91f487de2433a5ce8ff9befc1c281f067508d5e8761501bf4402d79",
+      "sections": [
+        {
+          "sourceIndices": [
+            8,
+            10,
+            12,
+            13,
+            14,
+            16,
+            18
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43.17,
+          "sourceText": "Bling bling在干嘛？",
+          "audioStart": 2.74,
+          "audioEnd": 4.6,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 48.15,
+          "sourceText": "Bling bling想我吗！",
+          "audioStart": 7.7,
+          "audioEnd": 9.76,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 52.41,
+          "sourceText": "Bling是那个那个那个！",
+          "audioStart": 13.135,
+          "audioEnd": 14.66,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 54.99,
+          "sourceText": "“你在做什么？”",
+          "audioStart": 14.66,
+          "audioEnd": 16.46,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 57.21,
+          "sourceText": "“我真的不懂”",
+          "audioStart": 16.46,
+          "audioEnd": 19.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 63,
+          "sourceText": "Bling bling生气了！",
+          "audioStart": 22.58,
+          "audioEnd": 24.58,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 67.95,
+          "sourceText": "Bling bling晚安吧！",
+          "audioStart": 27.52,
+          "audioEnd": 28.84,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

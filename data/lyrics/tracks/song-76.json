@@ -11,12 +11,12 @@
   "edition": "",
   "remark": "来自 2026-08-20 偶像歌回。经弹幕歌词交叉验证 + 歌切视频《【小松绿Viridis/歌回】20260820-偶像歌回？欸》分P第6章节确认曲目；时间按歌切分P累计估算，待回放复核。歌手信息来自网易云音乐/萌娘百科检索。",
   "audio": {
-    "url": "assets/audio/song_15.m4a?v=fc9a9da23fbd",
-    "sha256": "fc9a9da23fbd733c07c982ac0abec29908db9f943638228b769aff9794cf475e"
+    "url": "assets/audio/song_15.m4a?v=394bd4ff1cbc",
+    "sha256": "394bd4ff1cbc43767b21448a3aeeae8f71467b51772e6647577d2baebc6af246"
   },
   "retrievedAt": "2026-11-16T04:12:42.587Z",
   "match": {
-    "status": "not_found",
+    "status": "matched",
     "queries": [
       "https://music.163.com/api/search/get?s=%E7%AC%AC%E4%B8%80%E5%8F%AA%E5%B0%8F%E5%85%94%E5%AD%90&type=1&limit=20&offset=0",
       "https://music.163.com/api/search/get?s=%E7%AC%AC%E4%B8%80%E5%8F%AA%E5%B0%8F%E5%85%94%E5%AD%90%20SNH48%20Team%20NII&type=1&limit=20&offset=0"
@@ -139,11 +139,398 @@
       "status_labels": "歌回、自动识别待人工复核",
       "last_sing_at": "2026-08-20",
       "row_key": "第一只小兔子"
+    },
+    "sourceId": 29716046,
+    "sourcePath": "sources/29716046.json",
+    "sourceUrl": "https://music.163.com/#/song?id=29716046",
+    "selected": {
+      "id": 29716046,
+      "name": "第一只兔子",
+      "artists": [
+        "SNH48"
+      ],
+      "album": "呜吒",
+      "durationMs": 290000,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1,
+      "reviewedWorkIdentity": true
+    },
+    "timedLineCount": 34,
+    "review": {
+      "reason": "P25 第一只兔子与第一只小兔子同曲，SNH48 中文版，现场森林、洞穴段落吻合",
+      "evidenceUrl": "https://music.163.com/api/song/lyric?id=29716046&lv=1&kv=1&tv=-1",
+      "previousSourceId": 29716046
     }
   },
   "alignment": {
-    "status": "unavailable",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 284.284,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-76",
+      "rowKey": "第一只小兔子",
+      "audioSha256": "394bd4ff1cbc43767b21448a3aeeae8f71467b51772e6647577d2baebc6af246",
+      "sourceId": 29716046,
+      "sourceSha256": "d4ff4744aec7093fabcfa570b74f89c9cbfd546b4b594e5e44e9fb971ab4a568",
+      "durationSeconds": 284.283563,
+      "humanVerified": false,
+      "evidenceSha256": "b528625bcc2f8c5b595c8807e05c9fd2adc7bf00dac946cde262105485204a65",
+      "sections": [
+        {
+          "sourceIndices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 0,
+          "sourceTime": 48.53,
+          "sourceText": "我独自走着 某天在森林中见到",
+          "audioStart": 47.87,
+          "audioEnd": 53.48,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 1,
+          "sourceTime": 53.96,
+          "sourceText": "神秘黑暗的洞穴刻画着符号",
+          "audioStart": 54.04,
+          "audioEnd": 59.24,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 2,
+          "sourceTime": 59.88,
+          "sourceText": "不知为何会心跳 都还来不及思考",
+          "audioStart": 59.24,
+          "audioEnd": 64.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 65.18,
+          "sourceText": "就这样迈开了步伐 进入黑暗城堡",
+          "audioStart": 64.92,
+          "audioEnd": 70.46,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 70.6,
+          "sourceText": "即使受伤 也要保持着微笑",
+          "audioStart": 70.46,
+          "audioEnd": 75.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 76.61,
+          "sourceText": "别担心 我鼓足勇气向前奔跑",
+          "audioStart": 75.98,
+          "audioEnd": 82.04,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 83.03,
+          "sourceText": "不要轻易放弃 探寻未知的秘密",
+          "audioStart": 82.04,
+          "audioEnd": 88.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 88.82,
+          "sourceText": "在下一个起点要超越自己",
+          "audioStart": 88.52,
+          "audioEnd": 94.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 94.63,
+          "sourceText": "留下失败的足迹才能勇敢前行",
+          "audioStart": 94.32,
+          "audioEnd": 100.24000000000001,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 101.08,
+          "sourceText": "最初的梦想是成为第一",
+          "audioStart": 100.64,
+          "audioEnd": 105.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 129.94,
+          "sourceText": "有时沉默才是那看不见的咆哮",
+          "audioStart": 129.28,
+          "audioEnd": 133.66,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 135.18,
+          "sourceText": "何必再继续迟疑就这样变老",
+          "audioStart": 134.78,
+          "audioEnd": 140.36,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 140.84,
+          "sourceText": "就算孤独的夜晚",
+          "audioStart": 140.36,
+          "audioEnd": 143.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 143.41,
+          "sourceText": "也会有星星拥抱",
+          "audioStart": 143.18,
+          "audioEnd": 146.34,
+          "similarity": 0.7384615384615385,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 146.77,
+          "sourceText": "在蓝色天空做记号让世界知道",
+          "audioStart": 146.34,
+          "audioEnd": 151.34,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 152.28,
+          "sourceText": "即使受伤也要保持着微笑",
+          "audioStart": 151.34,
+          "audioEnd": 157.42,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 158.13,
+          "sourceText": "别担心",
+          "audioStart": 157.42,
+          "audioEnd": 159.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 159.71,
+          "sourceText": "梦永远不会停止燃烧",
+          "audioStart": 159.28,
+          "audioEnd": 163.96,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 163.72,
+          "sourceText": "不要轻易放弃探寻未知的秘密",
+          "audioStart": 164.56,
+          "audioEnd": 169.9,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 170.53,
+          "sourceText": "在下一个起点要超越自己",
+          "audioStart": 169.9,
+          "audioEnd": 175.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 175.99,
+          "sourceText": "留下失败的足迹才能勇敢前行",
+          "audioStart": 175.74,
+          "audioEnd": 182.12,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 182.38,
+          "sourceText": "最初的梦想是成为第一",
+          "audioStart": 182.12,
+          "audioEnd": 187.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 204.17,
+          "sourceText": "就算是未来的路有很多煎熬",
+          "audioStart": 203.23999999999998,
+          "audioEnd": 209.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 210,
+          "sourceText": "也不要让眼泪欺骗着我们的微笑",
+          "audioStart": 210.08,
+          "audioEnd": 213.2,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 213.35,
+          "sourceText": "总有一天在最高点炫耀",
+          "audioStart": 213.2,
+          "audioEnd": 218.36,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 218.89,
+          "sourceText": "不要轻易放弃 探寻未知的秘密",
+          "audioStart": 218.36,
+          "audioEnd": 224.32,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 224.56,
+          "sourceText": "在下一个起点要超越自己",
+          "audioStart": 224.32,
+          "audioEnd": 230.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 230.21,
+          "sourceText": "留下失败的足迹才能勇敢前进",
+          "audioStart": 230.06,
+          "audioEnd": 236.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 236.41,
+          "sourceText": "一次次不断的努力",
+          "audioStart": 236.14,
+          "audioEnd": 238.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 238.57,
+          "sourceText": "跨越前方所有艰难的阻力",
+          "audioStart": 238.16,
+          "audioEnd": 241.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 241.86,
+          "sourceText": "不要轻易放弃 探寻未知的秘密",
+          "audioStart": 241.56,
+          "audioEnd": 246.02,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 247.42,
+          "sourceText": "在下一个起点要超越自己",
+          "audioStart": 246.96,
+          "audioEnd": 252.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 253.17,
+          "sourceText": "留下失败的足迹才能勇敢前进",
+          "audioStart": 252.92,
+          "audioEnd": 259.22,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 259.57,
+          "sourceText": "最初的梦想是成为第一",
+          "audioStart": 259.22,
+          "audioEnd": 262.36,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   }
 }

@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_43.m4a?v=b3d4aaf9662e",
-    "sha256": "b3d4aaf9662edb3a769a1b42631e77ee932c6432851d55af7a91324a3bb3a507"
+    "url": "assets/audio/song_43.m4a?v=51c35d6f41fc",
+    "sha256": "51c35d6f41fc9297032688cca8e0b08198c1966ba3c276a59edd4e617283cd15"
   },
   "retrievedAt": "2026-11-16T03:58:06.103Z",
   "match": {
@@ -141,9 +141,314 @@
     "timedLineCount": 36
   },
   "alignment": {
-    "status": "pending_asr",
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "humanVerified": false
+    "humanVerified": false,
+    "audioDurationSeconds": 241.682,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-3",
+      "rowKey": "人间应又雪",
+      "audioSha256": "51c35d6f41fc9297032688cca8e0b08198c1966ba3c276a59edd4e617283cd15",
+      "sourceId": 2103661510,
+      "sourceSha256": "8c348908a73cfd45c908e3a9b937e4081ad687ad6463fbdb0c71c95ed0570040",
+      "durationSeconds": 241.681563,
+      "humanVerified": false,
+      "evidenceSha256": "d96d0be00e237be7370a9ba0b68c65089aedf0232b3099467fe482492f145f5f",
+      "sections": [
+        {
+          "sourceIndices": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 14,
+          "sourceTime": 31.44,
+          "sourceText": "灯 一片孤且轻",
+          "audioStart": 29.96,
+          "audioEnd": 36.16,
+          "similarity": 0.7636363636363637,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 37.3,
+          "sourceText": "梦 曾经同酬亦同吟",
+          "audioStart": 36.16,
+          "audioEnd": 42.22,
+          "similarity": 0.7875000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 43.12,
+          "sourceText": "谁 同榜春衫同青",
+          "audioStart": 42.22,
+          "audioEnd": 45.96,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 49.19,
+          "sourceText": "一日看花簪鬓，十年南驿北亭",
+          "audioStart": 47.74,
+          "audioEnd": 51.68,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 55.09,
+          "sourceText": "浪得功名，想来所幸万人中逢君",
+          "audioStart": 53.92,
+          "audioEnd": 59.98,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 61.03,
+          "sourceText": "谪作四海嘉宾 官闲言语轻",
+          "audioStart": 60.44,
+          "audioEnd": 66,
+          "similarity": 0.81,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 67,
+          "sourceText": "独谁却说 意气与我倾",
+          "audioStart": 66,
+          "audioEnd": 69.2,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 72.44,
+          "sourceText": "何以当年天阶曾同行，春风里同饮",
+          "audioStart": 71.32,
+          "audioEnd": 76.7,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 78.48,
+          "sourceText": "如今等闲飘零 茫茫浔江滨",
+          "audioStart": 77.5,
+          "audioEnd": 81.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 84.39,
+          "sourceText": "添酒我且坐听琵琶行，故人多垂病",
+          "audioStart": 83.37333333333333,
+          "audioEnd": 89.16,
+          "similarity": 0.7105263157894737,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 90.23,
+          "sourceText": "触目动心，怆然泪满襟",
+          "audioStart": 89.16,
+          "audioEnd": 93.24,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 120.25,
+          "sourceText": "天 未明桐花已落尽",
+          "audioStart": 119.54,
+          "audioEnd": 125.28,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 126.14,
+          "sourceText": "留 残音与人听",
+          "audioStart": 125.28,
+          "audioEnd": 130.42,
+          "similarity": 0.78,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 131.79,
+          "sourceText": "梦 去年同唱还同韵",
+          "audioStart": 131.16,
+          "audioEnd": 133.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 137.92,
+          "sourceText": "谁 同谪今年同病",
+          "audioStart": 137.06,
+          "audioEnd": 140.74,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 143.97,
+          "sourceText": "旧岁词笔凋零，积年不改顽性",
+          "audioStart": 142.82,
+          "audioEnd": 148.36,
+          "similarity": 0.8347826086956522,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 149.88,
+          "sourceText": "三州四郡，半生奔命，半生为知音",
+          "audioStart": 148.36,
+          "audioEnd": 154.84,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 155.85,
+          "sourceText": "将别不敢回首，雪重冷月明",
+          "audioStart": 155.26,
+          "audioEnd": 160.74,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 161.72,
+          "sourceText": "少年书郎，相顾鬓如星",
+          "audioStart": 160.74,
+          "audioEnd": 165.74,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 167.27,
+          "sourceText": "何以曾经夜深梦闲人，迟迟不梦君",
+          "audioStart": 166.8,
+          "audioEnd": 171.64,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 173.23,
+          "sourceText": "如今病减诗情 睡去未必醒",
+          "audioStart": 172.3,
+          "audioEnd": 177.56,
+          "similarity": 0.8557377049180328,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 179.19,
+          "sourceText": "九百行诗往来频寄信，愈病愈苦吟",
+          "audioStart": 177.56,
+          "audioEnd": 183.52999999999997,
+          "similarity": 0.6845070422535211,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 185.08,
+          "sourceText": "百 年之后，惟恐不能倾",
+          "audioStart": 184.16,
+          "audioEnd": 189.94,
+          "similarity": 0.7411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 191.03,
+          "sourceText": "何以我寄人间久营营，满头雪如醺",
+          "audioStart": 189.94,
+          "audioEnd": 195.16,
+          "similarity": 0.5925925925925926,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 196.89,
+          "sourceText": "三杯再不能饮，万事不经心",
+          "audioStart": 195.98,
+          "audioEnd": 199.2,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 202.89,
+          "sourceText": "顽骨一身倚马看长安，往来客纭纭",
+          "audioStart": 202.34,
+          "audioEnd": 205.22,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 208.86,
+          "sourceText": "黄泉路近，何处再逢君",
+          "audioStart": 207.86,
+          "audioEnd": 213.56,
+          "similarity": 0.726923076923077,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 214.67,
+          "sourceText": "愧字乐天，从来好梦微",
+          "audioStart": 213.56,
+          "audioEnd": 221.5,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "人间应又雪",
   "edition": "",

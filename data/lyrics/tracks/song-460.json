@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "key": "song-460",
+  "songId": 460,
+  "songName": "星座になれたら",
+  "rowKey": "星座になれたら",
+  "displaySongName": "星座になれたら",
+  "artist": "結束バンド",
+  "language": "日文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-08 歌切合集 P8（8 星座になれたら）",
+  "audio": {
+    "url": "assets/audio/song_460.m4a?v=c4843a332ab8",
+    "sha256": "c4843a332ab8706342ca6c8a8881c53eae55c537cdc4f9dd3ffbebb45d4873a5"
+  },
+  "retrievedAt": "2026-12-17T03:49:29.895Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%98%9F%E5%BA%A7%E3%81%AB%E3%81%AA%E3%82%8C%E3%81%9F%E3%82%89&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%98%9F%E5%BA%A7%E3%81%AB%E3%81%AA%E3%82%8C%E3%81%9F%E3%82%89%20%E7%B5%90%E6%9D%9F%E3%83%90%E3%83%B3%E3%83%89&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2003496380,
+        "name": "星座になれたら",
+        "artists": [
+          "結束バンド"
+        ],
+        "album": "星座になれたら",
+        "durationMs": 258173,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2003496926,
+        "name": "星座になれたら",
+        "artists": [
+          "結束バンド"
+        ],
+        "album": "結束バンド",
+        "durationMs": 258173,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2015459565,
+        "name": "星座になれたら",
+        "artists": [
+          "DJ Big Mix"
+        ],
+        "album": "ゴリラ男",
+        "durationMs": 64160,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2050764931,
+        "name": "星座になれたら",
+        "artists": [
+          "橘小只",
+          "柑橘绿律"
+        ],
+        "album": "若能化成星座",
+        "durationMs": 257340,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3336513459,
+        "name": "星座になれたら",
+        "artists": [
+          "麻丘真央"
+        ],
+        "album": "22/7 Cover Song Collection",
+        "durationMs": 256464,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2085028821,
+        "name": "星座になれたら",
+        "artists": [
+          "弦花"
+        ],
+        "album": "飞翔的夏天",
+        "durationMs": 121951,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2074034853,
+        "name": "星座になれたら",
+        "artists": [
+          "花时星音Hoshine"
+        ],
+        "album": "若能化作星座翻唱",
+        "durationMs": 255275,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2022530045,
+        "name": "星座になれたら",
+        "artists": [
+          "綾奈nana"
+        ],
+        "album": "若化作星座",
+        "durationMs": 258165,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 460,
+      "song_name": "星座になれたら",
+      "show_as_song_name": "",
+      "display_song_name": "星座になれたら",
+      "artist": "結束バンド",
+      "artist_search": "結束バンド",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-08 歌切合集 P8（8 星座になれたら）",
+      "tone": "",
+      "language": "日文",
+      "type": "",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1CkCbzEE1a/?p=8",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-08",
+      "row_key": "星座になれたら",
+      "key": "song-460",
+      "audio": "assets/audio/song_460.m4a?v=c4843a332ab8"
+    },
+    "sourceId": 2003496380,
+    "sourcePath": "sources/2003496380.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2003496380",
+    "selected": {
+      "id": 2003496380,
+      "name": "星座になれたら",
+      "artists": [
+        "結束バンド"
+      ],
+      "album": "星座になれたら",
+      "durationMs": 258173,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 37
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 253.649,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-460",
+      "rowKey": "星座になれたら",
+      "audioSha256": "c4843a332ab8706342ca6c8a8881c53eae55c537cdc4f9dd3ffbebb45d4873a5",
+      "sourceId": 2003496380,
+      "sourceSha256": "690fc95d38e0e2081ec370f9629b86f5761a39318148b2fb8d10e826743be0ff",
+      "durationSeconds": 253.649375,
+      "humanVerified": false,
+      "evidenceSha256": "3f6fa877e3954b0965b97c3931916cc71c7b2e262dfcf07819d581f94f83d2ac",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            35,
+            36,
+            37,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.146,
+          "sourceText": "もうすぐ時計は6時",
+          "audioStart": 19.280000000000005,
+          "audioEnd": 21.8,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 24.208,
+          "sourceText": "もうそこに一番星",
+          "audioStart": 23.39589867310012,
+          "audioEnd": 23.44589867310012,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 27.607,
+          "sourceText": "影を踏んで 夜に紛れたくなる帰り道",
+          "audioStart": 26.84,
+          "audioEnd": 34.88,
+          "similarity": 0.8125,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 35.712,
+          "sourceText": "どんなに探してみても",
+          "audioStart": 34.88,
+          "audioEnd": 39.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 39.599,
+          "sourceText": "一つしかない星",
+          "audioStart": 39.22,
+          "audioEnd": 42.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 43.067,
+          "sourceText": "何億光年 離れたところからあんなに輝く",
+          "audioStart": 42.58,
+          "audioEnd": 52.4,
+          "similarity": 0.8823529411764706,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 53.144,
+          "sourceText": "いいな 君は みんなから愛されて",
+          "audioStart": 52.4,
+          "audioEnd": 60.16,
+          "similarity": 0.8148148148148148,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 61.026,
+          "sourceText": "「いいや 僕は ずっと一人きりさ」",
+          "audioStart": 60.16,
+          "audioEnd": 67.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 68.275,
+          "sourceText": "君と集まって星座になれたら",
+          "audioStart": 67.92,
+          "audioEnd": 71.92,
+          "similarity": 0.8461538461538461,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 72.44,
+          "sourceText": "星降る夜 一瞬の願い事",
+          "audioStart": 73.16999999999999,
+          "audioEnd": 76.54,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 77.023,
+          "sourceText": "きらめいて ゆらめいて 震えてるシグナル",
+          "audioStart": 79.75999999999999,
+          "audioEnd": 83.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 84.055,
+          "sourceText": "君と集まって星座になれたら",
+          "audioStart": 83.62,
+          "audioEnd": 87.54,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 87.852,
+          "sourceText": "空見上げて 指を差されるような",
+          "audioStart": 87.54,
+          "audioEnd": 92.38,
+          "similarity": 0.7407407407407407,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 92.673,
+          "sourceText": "つないだ線 解かないで",
+          "audioStart": 92.36155293038193,
+          "audioEnd": 92.41155293038193,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 96.571,
+          "sourceText": "僕がどんなに眩しくても",
+          "audioStart": 96.26,
+          "audioEnd": 101.22,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 107.939,
+          "sourceText": "もうすぐ時計は8時",
+          "audioStart": 108.06,
+          "audioEnd": 111.14,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 111.938,
+          "sourceText": "夜空に満天の星",
+          "audioStart": 111.14,
+          "audioEnd": 113.26,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 115.23,
+          "sourceText": "何億光年 離れたところにはもうないかもしれない",
+          "audioStart": 117.14,
+          "audioEnd": 124.6,
+          "similarity": 0.6842105263157895,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 125.321,
+          "sourceText": "月が綺麗で 泣きそうになるのは",
+          "audioStart": 124.6,
+          "audioEnd": 132.4,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 133.137,
+          "sourceText": "いつの日にか 別れが来るから",
+          "audioStart": 132.4,
+          "audioEnd": 139.98,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 140.576,
+          "sourceText": "君と集まって星座になれたら",
+          "audioStart": 139.98,
+          "audioEnd": 144.16,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 149.302,
+          "sourceText": "消えていく 残像は 真夜中のプリズム",
+          "audioStart": 148.5,
+          "audioEnd": 155.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 156.172,
+          "sourceText": "君と集まって星座になれたら",
+          "audioStart": 155.82,
+          "audioEnd": 159.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 164.857,
+          "sourceText": "変われるかな 夜の淵を",
+          "audioStart": 164.16,
+          "audioEnd": 168.6,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 168.795,
+          "sourceText": "なぞるような こんな僕でも",
+          "audioStart": 169.52,
+          "audioEnd": 173.23,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 188.013,
+          "sourceText": "遥か彼方 僕らは出会ってしまった",
+          "audioStart": 188.26,
+          "audioEnd": 195.24,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 195.792,
+          "sourceText": "カルマだから 何度も出会ってしまうよ",
+          "audioStart": 197.62,
+          "audioEnd": 202.38,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 203.034,
+          "sourceText": "雲の隙間で",
+          "audioStart": 202.38,
+          "audioEnd": 206.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 207.939,
+          "sourceText": "君と集まって星座になれたら",
+          "audioStart": 206.54,
+          "audioEnd": 211.5,
+          "similarity": 0.96,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 216.596,
+          "sourceText": "暗闇を 照らすような 満月じゃなくても",
+          "audioStart": 216.2,
+          "audioEnd": 223.24,
+          "similarity": 0.9142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 223.679,
+          "sourceText": "だから集まって星座になりたい",
+          "audioStart": 223.24,
+          "audioEnd": 226.98,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 227.524,
+          "sourceText": "色とりどりの光 放つような",
+          "audioStart": 226.98,
+          "audioEnd": 231.92,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 236.237,
+          "sourceText": "君がどんなに眩しくても",
+          "audioStart": 235.9,
+          "audioEnd": 241.1,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

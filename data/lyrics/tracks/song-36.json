@@ -8,8 +8,8 @@
   "language": "中文",
   "derivative": false,
   "audio": {
-    "url": "assets/audio/song_33.m4a?v=bf514482617f",
-    "sha256": "bf514482617f20698abcd7c8784b900f43810a14746773787397e8aa69898b30"
+    "url": "assets/audio/song_33.m4a?v=aad1bc906b6f",
+    "sha256": "aad1bc906b6fd3c82c7fdfd1f4fdeedda2550eff1489401e795dee62c073f0df"
   },
   "retrievedAt": "2026-11-16T03:57:46.088Z",
   "match": {
@@ -135,27 +135,474 @@
     "timedLineCount": 44
   },
   "alignment": {
-    "status": "anchor_not_found",
-    "evidencePath": "evidence/song-36-first.json",
-    "method": "whisper-base-first-line-rigid-shift",
-    "humanVerified": false,
-    "audioDurationSeconds": 239.68,
-    "sourceFirstLine": {
-      "t": 30.9,
-      "text": "放学后的街坊 早已华灯初上"
-    },
-    "anchorCandidate": {
-      "audioSeconds": 44.56,
-      "endSeconds": 44.78,
-      "similarity": 0.15384615384615385,
-      "recognizedText": "的",
-      "meanProbability": 0.844,
-      "tokenPrefixOnly": false
-    },
+    "status": "asr_local_section_candidate",
     "offsetSeconds": null,
-    "checks": [],
-    "asrLanguage": "zh",
-    "caveat": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness."
+    "humanVerified": false,
+    "audioDurationSeconds": 228.54,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-36",
+      "rowKey": "玛德琳娜电塔",
+      "audioSha256": "aad1bc906b6fd3c82c7fdfd1f4fdeedda2550eff1489401e795dee62c073f0df",
+      "sourceId": 1412991631,
+      "sourceSha256": "827b3a3b797236162f6441d21e37806f16fee8a56a012f6e5555669bcd45a7cc",
+      "durationSeconds": 228.540438,
+      "humanVerified": false,
+      "evidenceSha256": "4fca4d023980767a1e62cd69a8083ec743fd147d93182d02006b26f0f5f097ae",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 30.9,
+          "sourceText": "放学后的街坊 早已华灯初上",
+          "audioStart": 30,
+          "audioEnd": 32.78,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 34.54,
+          "sourceText": "不愿进入人潮 避开熙熙攘攘",
+          "audioStart": 33.66,
+          "audioEnd": 36.08,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 38.29,
+          "sourceText": "荧幕上的人儿 去向哪个片场",
+          "audioStart": 38.24,
+          "audioEnd": 41.16,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 41.87,
+          "sourceText": "沉浸虚无幻想 跟着音乐清唱",
+          "audioStart": 41.78,
+          "audioEnd": 44.86,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 45.82,
+          "sourceText": "谁得到了奖赏 谁又落入情网",
+          "audioStart": 44.86,
+          "audioEnd": 47.8,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 49.7,
+          "sourceText": "人人幸福安康 只我黯然神伤",
+          "audioStart": 49.06,
+          "audioEnd": 50.94,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 53.2,
+          "sourceText": "若是感到迷茫 跳支舞又何妨",
+          "audioStart": 52.82,
+          "audioEnd": 56.18,
+          "similarity": 0.7967213114754098,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 56.91,
+          "sourceText": "不断叫嚣取闹 脑内微型电场",
+          "audioStart": 56.18,
+          "audioEnd": 59.68,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 60.8,
+          "sourceText": "MAR~ 无需太在意",
+          "audioStart": 61.15,
+          "audioEnd": 63.62,
+          "similarity": 0.8608695652173913,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 64.33,
+          "sourceText": "DAY~ 撕下旧日历",
+          "audioStart": 65.12,
+          "audioEnd": 67.3,
+          "similarity": 0.6545454545454545,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 68.1,
+          "sourceText": "LINE~ 再没有距离",
+          "audioStart": 68.8,
+          "audioEnd": 71.12,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 71.82,
+          "sourceText": "来~ 将这副身体",
+          "audioStart": 71.12,
+          "audioEnd": 74.52,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 76.8,
+          "sourceText": "渐变色的枝桠 生出水母花",
+          "audioStart": 75.72,
+          "audioEnd": 79.54,
+          "similarity": 0.7894736842105263,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 80.45,
+          "sourceText": "糖针形成海洋 人鱼撒着谎",
+          "audioStart": 79.68,
+          "audioEnd": 83.3,
+          "similarity": 0.7838709677419355,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 84,
+          "sourceText": "玛德琳娜电塔 全天候喊话",
+          "audioStart": 83.8,
+          "audioEnd": 85.9,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 87.62,
+          "sourceText": "想象力远胜过魔法",
+          "audioStart": 86.84,
+          "audioEnd": 90.74,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 91.66,
+          "sourceText": "巧克力的蛀牙 最后通向哪",
+          "audioStart": 90.74,
+          "audioEnd": 93.3,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 95.64,
+          "sourceText": "还不熟练轮滑 棒球本垒打",
+          "audioStart": 94.5,
+          "audioEnd": 98.38,
+          "similarity": 0.7016949152542372,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 99.29,
+          "sourceText": "玛德琳娜电塔 全天候喊话",
+          "audioStart": 98.78,
+          "audioEnd": 100.9,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 102.7,
+          "sourceText": "想象力远胜过魔法",
+          "audioStart": 101.78,
+          "audioEnd": 105.56,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 121.85,
+          "sourceText": "谁得到了奖赏 谁又落入情网",
+          "audioStart": 120.56,
+          "audioEnd": 123.78,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 125.63,
+          "sourceText": "人人幸福安康 只我黯然神伤",
+          "audioStart": 124.98,
+          "audioEnd": 127.04,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 129.25,
+          "sourceText": "若是感到迷茫 跳支舞又何妨",
+          "audioStart": 128.34,
+          "audioEnd": 132.04,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 132.94,
+          "sourceText": "不断叫嚣取闹 脑内微型电场",
+          "audioStart": 132.04,
+          "audioEnd": 135.86,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 136.71,
+          "sourceText": "MAR~ 无需太在意",
+          "audioStart": 137.26,
+          "audioEnd": 138.9,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 140.6,
+          "sourceText": "DAY~ 撕下旧日历",
+          "audioStart": 140.94,
+          "audioEnd": 142.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 144.12,
+          "sourceText": "LINE~ 再没有距离",
+          "audioStart": 143.91921787709498,
+          "audioEnd": 143.969217877095,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 147.76,
+          "sourceText": "来~ 将这副身体",
+          "audioStart": 147,
+          "audioEnd": 151.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 152.6,
+          "sourceText": "渐变色的枝桠 生出水母花",
+          "audioStart": 151.72,
+          "audioEnd": 155.46,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 156.37,
+          "sourceText": "糖针形成海洋 人鱼撒着谎",
+          "audioStart": 155.46,
+          "audioEnd": 157.7,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 160.23,
+          "sourceText": "玛德琳娜电塔 全天候喊话",
+          "audioStart": 159.3,
+          "audioEnd": 161.86,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 163.76,
+          "sourceText": "想象力远胜过魔法",
+          "audioStart": 162.82,
+          "audioEnd": 166.64,
+          "similarity": 0.7346938775510204,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 167.74,
+          "sourceText": "巧克力的蛀牙 最后通向哪",
+          "audioStart": 166.64,
+          "audioEnd": 169.18,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 171.32,
+          "sourceText": "还不熟练轮滑 棒球本垒打",
+          "audioStart": 170.36592391304347,
+          "audioEnd": 170.41592391304349,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 175.1,
+          "sourceText": "玛德琳娜电塔 全天候喊话",
+          "audioStart": 174.3,
+          "audioEnd": 176.7,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 178.69,
+          "sourceText": "想象力远胜过魔法",
+          "audioStart": 177.86,
+          "audioEnd": 181.44,
+          "similarity": 0.7875000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 182.6,
+          "sourceText": "不知道在世上 活着的办法",
+          "audioStart": 181.44,
+          "audioEnd": 185.34,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 186.36,
+          "sourceText": "隔壁家的姑娘 昨天也自杀",
+          "audioStart": 185.98,
+          "audioEnd": 189.18,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 190.28,
+          "sourceText": "玛德琳娜电塔 全天候喊话",
+          "audioStart": 189.18,
+          "audioEnd": 191.74,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 193.63,
+          "sourceText": "想象力远胜过魔法",
+          "audioStart": 192.76,
+          "audioEnd": 197.64,
+          "similarity": 0.7875000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 198.6,
+          "sourceText": "枯萎了的梦想 虽不会发芽",
+          "audioStart": 198.52,
+          "audioEnd": 201.48,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 202.45,
+          "sourceText": "做着梦的人啊 总能催眠她",
+          "audioStart": 201.84,
+          "audioEnd": 203.92,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 206.13,
+          "sourceText": "玛德琳娜电塔 全天候喊话",
+          "audioStart": 205.68,
+          "audioEnd": 207.64,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 209.56,
+          "sourceText": "想象力远胜过魔法",
+          "audioStart": 208.78,
+          "audioEnd": 212.64,
+          "similarity": 0.7875000000000001,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
   },
   "rowKey": "玛德琳娜电塔",
   "edition": "",

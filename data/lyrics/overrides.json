@@ -208,5 +208,41 @@
     "status": "matched",
     "evidenceUrl": "https://music.163.com/#/song?id=1906952532",
     "reason": "Reuse the original-artist Flos source from the completed per-audio pilot (audio SHA 25c48adec33de02e0c378195e85dee306fc6a30397ca7a4474e1d1979097f206). Pilot offset -0.006 was unverified and had possible missing lyrics near 246.54s; recompute strict ASR evidence, do not inherit human verification or completeness."
+  },
+  {
+    "key": "song-76",
+    "currentSource": null,
+    "proposedSourceId": 29716046,
+    "evidenceUrl": "https://music.163.com/api/song/lyric?id=29716046&lv=1&kv=1&tv=-1",
+    "reason": "P25 第一只兔子与第一只小兔子同曲，SNH48 中文版，现场森林、洞穴段落吻合",
+    "proposedTitle": "第一只小兔子",
+    "status": "matched"
+  },
+  {
+    "key": "song-462",
+    "currentSource": 3357302733,
+    "proposedSourceId": 3357302733,
+    "evidenceUrl": "https://music.163.com/api/song/lyric?id=3357302733&lv=1&kv=1&tv=-1",
+    "reason": "BV1RGmSzPEPA P1 电话音生日歌，46 秒片段，实唱祝你生日快乐，儿歌版重复句对应。",
+    "proposedTitle": "祝你生日快乐",
+    "status": "matched"
+  },
+  {
+    "key": "song-85",
+    "currentSource": 1297747109,
+    "proposedSourceId": 1297747109,
+    "evidenceUrl": "https://music.163.com/api/song/lyric?id=1297747109&lv=1&kv=1&tv=-1",
+    "reason": "P7 少女歌剧九九组，分角色曲目，日文副歌与章节一致",
+    "proposedTitle": "Fly me to the star",
+    "status": "matched"
+  },
+  {
+    "key": "song-259",
+    "currentSource": 480579393,
+    "proposedSourceId": 480579393,
+    "evidenceUrl": "https://music.163.com/api/song/lyric?id=480579393&lv=1&kv=1&tv=-1",
+    "reason": "BV1RGmSzPEPA P17 桃花诺；曲库艺人 G.M.E邓紫棋 是 G.E.M.邓紫棋的拼写变体。",
+    "proposedTitle": "桃花诺",
+    "status": "matched"
   }
 ]

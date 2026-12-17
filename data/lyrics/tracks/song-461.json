@@ -1,0 +1,846 @@
+{
+  "schemaVersion": 1,
+  "key": "song-461",
+  "songId": 461,
+  "songName": "No.1",
+  "rowKey": "No.1",
+  "displaySongName": "No.1",
+  "artist": "夏川椎菜 / HoneyWorks",
+  "language": "日文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-08 歌切合集 P9（9 No.1）",
+  "audio": {
+    "url": "assets/audio/song_461.m4a?v=9dfbe27bd535",
+    "sha256": "9dfbe27bd53520a8321af842b302480e5f1a5439be52bb496f89ead5bacfff99"
+  },
+  "retrievedAt": "2026-12-17T03:49:31.001Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=No.1&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=No.1%20%E5%A4%8F%E5%B7%9D%E6%A4%8E%E8%8F%9C%20%2F%20HoneyWorks&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1416874718,
+        "name": "No.1",
+        "artists": [
+          "夏川椎菜"
+        ],
+        "album": "好きすぎてやばい。〜告白実行委員会キャラクターソング集〜",
+        "durationMs": 274692,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1868541541,
+        "name": "No.1",
+        "artists": [
+          "夏川椎菜",
+          "HoneyWorks"
+        ],
+        "album": "#名前だけでも覚えてって下さい",
+        "durationMs": 274692,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 36621810,
+        "name": "No.1",
+        "artists": [
+          "西野カナ"
+        ],
+        "album": "Secret Collection 〜GREEN〜",
+        "durationMs": 253746,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 22846999,
+        "name": "NO.1",
+        "artists": [
+          "BoA"
+        ],
+        "album": "NO.1",
+        "durationMs": 193960,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2137297154,
+        "name": "No.1",
+        "artists": [
+          "Tyla",
+          "Tems"
+        ],
+        "album": "TYLA",
+        "durationMs": 147098,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 36103058,
+        "name": "No.1",
+        "artists": [
+          "槇原敬之"
+        ],
+        "album": "No.1",
+        "durationMs": 304229,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 28310816,
+        "name": "No. 1",
+        "artists": [
+          "Speak One",
+          "Fly Project",
+          "Irene"
+        ],
+        "album": "No.1",
+        "durationMs": 186666,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 383940,
+        "name": "No. 1",
+        "artists": [
+          "Twins"
+        ],
+        "album": "Happy Together",
+        "durationMs": 185235,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 461,
+      "song_name": "No.1",
+      "show_as_song_name": "",
+      "display_song_name": "No.1",
+      "artist": "夏川椎菜 / HoneyWorks",
+      "artist_search": "夏川椎菜 / HoneyWorks",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-08 歌切合集 P9（9 No.1）",
+      "tone": "",
+      "language": "日文",
+      "type": "",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1CkCbzEE1a/?p=9",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-08",
+      "row_key": "No.1",
+      "key": "song-461",
+      "audio": "assets/audio/song_461.m4a?v=9dfbe27bd535"
+    },
+    "sourceId": 1416874718,
+    "sourcePath": "sources/1416874718.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1416874718",
+    "selected": {
+      "id": 1416874718,
+      "name": "No.1",
+      "artists": [
+        "夏川椎菜"
+      ],
+      "album": "好きすぎてやばい。〜告白実行委員会キャラクターソング集〜",
+      "durationMs": 274692,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 76
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 270.054,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-461",
+      "rowKey": "No.1",
+      "audioSha256": "9dfbe27bd53520a8321af842b302480e5f1a5439be52bb496f89ead5bacfff99",
+      "sourceId": 1416874718,
+      "sourceSha256": "deeb9ae3525349c46cfe4b6f23af5c4a26638d233e8eb0d667cdc557b185d5f2",
+      "durationSeconds": 270.054438,
+      "humanVerified": false,
+      "evidenceSha256": "0c407ac533ac9d62afcbce675d69bb011f05201c66ef486f334c9ece499c517f",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            19,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            55,
+            56,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 14.344,
+          "sourceText": "ごめん 憧れてた",
+          "audioStart": 13.56,
+          "audioEnd": 16.58,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 17.079,
+          "sourceText": "追いかけてた",
+          "audioStart": 16.96,
+          "audioEnd": 18.18,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 18.806,
+          "sourceText": "いつまでもそうでいたかった",
+          "audioStart": 18.18,
+          "audioEnd": 21.5,
+          "similarity": 0.7857142857142857,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 22.003,
+          "sourceText": "完璧なあなた",
+          "audioStart": 22.62,
+          "audioEnd": 24.14,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 24.668,
+          "sourceText": "嫌になった",
+          "audioStart": 24.82,
+          "audioEnd": 26.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 27.37,
+          "sourceText": "同じように 愛もらって 育ったのに",
+          "audioStart": 26.54,
+          "audioEnd": 31.7,
+          "similarity": 0.6875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 31.96,
+          "sourceText": "いつからか差が開いてた",
+          "audioStart": 31.7,
+          "audioEnd": 33.96,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 35.206,
+          "sourceText": "八つ当たりだってしたかった",
+          "audioStart": 36.44,
+          "audioEnd": 39.64,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 40.109,
+          "sourceText": "ねえ maybe",
+          "audioStart": 39.64,
+          "audioEnd": 40.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 41.52,
+          "sourceText": "神様は試練与えた",
+          "audioStart": 41.02055543687246,
+          "audioEnd": 41.07055543687246,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 44.79,
+          "sourceText": "強くなれよと",
+          "audioStart": 44.22,
+          "audioEnd": 46.82,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 47.188,
+          "sourceText": "うざい",
+          "audioStart": 46.850625566636445,
+          "audioEnd": 46.90062556663644,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 48.134,
+          "sourceText": "平等なんて嘘つき",
+          "audioStart": 47.888395285584764,
+          "audioEnd": 47.93839528558476,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 51.408,
+          "sourceText": "わかってるけど",
+          "audioStart": 51.48,
+          "audioEnd": 53.62,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 54.817,
+          "sourceText": "可愛いとか モテたいとか",
+          "audioStart": 55.099999999999994,
+          "audioEnd": 56.52,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 62.833,
+          "sourceText": "猫かぶり(Nya)",
+          "audioStart": 62.3,
+          "audioEnd": 64.2,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 64.578,
+          "sourceText": "only oneだよ",
+          "audioStart": 64.68,
+          "audioEnd": 66.28,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 66.66,
+          "sourceText": "愛してね☆",
+          "audioStart": 66.28,
+          "audioEnd": 67.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 71.209,
+          "sourceText": "お父さんの大げさな言葉",
+          "audioStart": 70.84,
+          "audioEnd": 74.02,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 74.641,
+          "sourceText": "いじらしく(Hi)",
+          "audioStart": 74.19746701846967,
+          "audioEnd": 74.24746701846966,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 76.136,
+          "sourceText": "猫かぶり(Nya)",
+          "audioStart": 75.66,
+          "audioEnd": 77.54,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 77.965,
+          "sourceText": "私らしく行こう",
+          "audioStart": 78.62,
+          "audioEnd": 79.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 79.931,
+          "sourceText": "暇じゃない人生へ 生きよう",
+          "audioStart": 80.2,
+          "audioEnd": 84.97,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 97.74,
+          "sourceText": "だって 理想言えば",
+          "audioStart": 96.8,
+          "audioEnd": 99.94,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 100.471,
+          "sourceText": "きりがなくて",
+          "audioStart": 99.94,
+          "audioEnd": 101.49,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 102.026,
+          "sourceText": "無いもの全部欲しがって",
+          "audioStart": 101.88,
+          "audioEnd": 104.62,
+          "similarity": 0.7368421052631579,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 105.395,
+          "sourceText": "鏡を見たって",
+          "audioStart": 104.86,
+          "audioEnd": 107.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 108.046,
+          "sourceText": "ため息",
+          "audioStart": 107.66,
+          "audioEnd": 109.76,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 110.582,
+          "sourceText": "あなただって 悩んでいた",
+          "audioStart": 109.76,
+          "audioEnd": 113.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 113.693,
+          "sourceText": "知らなかった",
+          "audioStart": 113.5,
+          "audioEnd": 114.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 115.343,
+          "sourceText": "みんなと同じだと知った",
+          "audioStart": 114.82,
+          "audioEnd": 117.12,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 118.682,
+          "sourceText": "ピンと張った糸 緩んでく",
+          "audioStart": 118.84,
+          "audioEnd": 123.12,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 123.481,
+          "sourceText": "うん maybe",
+          "audioStart": 123.72,
+          "audioEnd": 124.3,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 124.888,
+          "sourceText": "神様は楽しんでる",
+          "audioStart": 124.92503386497707,
+          "audioEnd": 124.97503386497706,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 128.058,
+          "sourceText": "予測できない人を",
+          "audioStart": 127.64,
+          "audioEnd": 131.04,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 131.401,
+          "sourceText": "私はそれ以上に",
+          "audioStart": 131.04,
+          "audioEnd": 134.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 134.717,
+          "sourceText": "楽しんでやるぜ",
+          "audioStart": 134.54,
+          "audioEnd": 137.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 138.193,
+          "sourceText": "勉強とか お仕事とか",
+          "audioStart": 137.66,
+          "audioEnd": 140.76,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 141.316,
+          "sourceText": "諦めないの女の子だし",
+          "audioStart": 140.76,
+          "audioEnd": 143.64,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 144.498,
+          "sourceText": "元気よく(Hi)",
+          "audioStart": 144.18,
+          "audioEnd": 145.78,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 146.11,
+          "sourceText": "愛想よく(Nya)",
+          "audioStart": 145.78,
+          "audioEnd": 147.52,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 147.865,
+          "sourceText": "たまにはクールに",
+          "audioStart": 147.52,
+          "audioEnd": 149.64,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 149.875,
+          "sourceText": "ついてきて",
+          "audioStart": 149.64,
+          "audioEnd": 150.54,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 151.349,
+          "sourceText": "愛した分愛されるの",
+          "audioStart": 152.42,
+          "audioEnd": 154.4,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 168.262,
+          "sourceText": "さらけ出せば 心が叩かれてたんだ",
+          "audioStart": 167.18,
+          "audioEnd": 173.92,
+          "similarity": 0.6896551724137931,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 174.276,
+          "sourceText": "“好きに言ってろ” 痛くない",
+          "audioStart": 173.92,
+          "audioEnd": 181.08,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 202.151,
+          "sourceText": "THANK YOU",
+          "audioStart": 201.8,
+          "audioEnd": 202.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 203.117,
+          "sourceText": "乗っかってやるよ 最後まで",
+          "audioStart": 203.14,
+          "audioEnd": 204.88,
+          "similarity": 0.5555555555555556,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 206.422,
+          "sourceText": "付き合ってもらうよ",
+          "audioStart": 206.52,
+          "audioEnd": 208.98,
+          "similarity": 0.9411764705882353,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 209.847,
+          "sourceText": "雨は止んで 傘を閉じた",
+          "audioStart": 209.36,
+          "audioEnd": 212.52,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 212.951,
+          "sourceText": "今まで見えてなかった景色",
+          "audioStart": 212.52,
+          "audioEnd": 215.86,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 216.28,
+          "sourceText": "透明が 反射して",
+          "audioStart": 215.86,
+          "audioEnd": 218.98,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 219.566,
+          "sourceText": "世界は照らした",
+          "audioStart": 219.44,
+          "audioEnd": 221.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 221.614,
+          "sourceText": "胸踊る",
+          "audioStart": 221.12,
+          "audioEnd": 222.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 223.189,
+          "sourceText": "可愛いとか モテたいとか",
+          "audioStart": 223.44,
+          "audioEnd": 224.86,
+          "similarity": 0.5882352941176471,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 67,
+          "sourceTime": 226.227,
+          "sourceText": "諦めないの女の子だし",
+          "audioStart": 225.74,
+          "audioEnd": 229.18,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 69,
+          "sourceTime": 231.411,
+          "sourceText": "猫かぶり(Nya)",
+          "audioStart": 230.7,
+          "audioEnd": 232.52,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 70,
+          "sourceTime": 233.05,
+          "sourceText": "No. 1でしょう",
+          "audioStart": 232.49360501567398,
+          "audioEnd": 232.543605015674,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 71,
+          "sourceTime": 234.92,
+          "sourceText": "愛してね☆",
+          "audioStart": 234.54,
+          "audioEnd": 235.74,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 72,
+          "sourceTime": 236.539,
+          "sourceText": "生き方は 無限にある",
+          "audioStart": 236.14,
+          "audioEnd": 239.18,
+          "similarity": 0.7058823529411765,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 73,
+          "sourceTime": 239.578,
+          "sourceText": "お父さんの大げさなの言葉",
+          "audioStart": 239.13695094339622,
+          "audioEnd": 239.18695094339623,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 74,
+          "sourceTime": 243.043,
+          "sourceText": "いじらしく(Hi)",
+          "audioStart": 242.55400754716982,
+          "audioEnd": 242.60400754716983,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 75,
+          "sourceTime": 244.489,
+          "sourceText": "猫かぶり(Nya)",
+          "audioStart": 243.98,
+          "audioEnd": 245.88,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 76,
+          "sourceTime": 246.263,
+          "sourceText": "私らしく行こう",
+          "audioStart": 245.88,
+          "audioEnd": 247.92,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 77,
+          "sourceTime": 248.292,
+          "sourceText": "暇じゃない人生へ 生きよう",
+          "audioStart": 248.9,
+          "audioEnd": 253.3,
+          "similarity": 0.8,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

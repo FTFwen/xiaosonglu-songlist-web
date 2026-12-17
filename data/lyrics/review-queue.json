@@ -154,9 +154,9 @@
     "songName": "少女レイ",
     "artist": "みきとP / 初音ミク",
     "matchStatus": "matched",
-    "alignmentStatus": "anchor_not_found",
+    "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 2068956580,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -286,7 +286,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 407764392,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -996,7 +996,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 1303296958,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -1106,7 +1106,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 513360721,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -1913,10 +1913,10 @@
     "key": "song-259",
     "songName": "桃花诺",
     "artist": "G.M.E邓紫棋",
-    "matchStatus": "candidate_review_required",
+    "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 480579393,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "BV1RGmSzPEPA P17 桃花诺；曲库艺人 G.M.E邓紫棋 是 G.E.M.邓紫棋的拼写变体。",
     "offsetSeconds": null
   },
   {
@@ -2016,7 +2016,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 2009355588,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -2034,9 +2034,9 @@
     "songName": "下等马",
     "artist": "ChiliChill乐团 / 洛天依Official",
     "matchStatus": "matched",
-    "alignmentStatus": "anchor_not_found",
+    "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 2709782550,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -2284,9 +2284,9 @@
     "songName": "水叙湖风",
     "artist": "忘川风华录 / 星尘Minus",
     "matchStatus": "matched",
-    "alignmentStatus": "anchor_not_found",
+    "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 1484393801,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -2364,7 +2364,7 @@
     "songName": "人间应又雪",
     "artist": "忘川风华录 / 洛天依Official / 言和",
     "matchStatus": "matched",
-    "alignmentStatus": "pending_asr",
+    "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 2103661510,
     "reason": "matched",
     "offsetSeconds": null
@@ -2516,7 +2516,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 1912898097,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -2764,7 +2764,7 @@
     "songName": "甲乙丙丁",
     "artist": "李佳薇",
     "matchStatus": "matched",
-    "alignmentStatus": "anchor_not_found",
+    "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 3399839173,
     "reason": "Existing search candidates identify 李佳薇 甲乙丙丁 (你我怎么两清), matching catalog artist; current 张学友 / 郑中基 / 许志安 song is unrelated. Live lyric API returns 70 timestamped rows, credits 应晓璃@SoundJoin词曲. Recording alignment remains unverified.",
     "offsetSeconds": null
@@ -2814,7 +2814,7 @@
     "songName": "白鸟过河滩",
     "artist": "ilem / 洛天依Official",
     "matchStatus": "matched",
-    "alignmentStatus": "pending_asr",
+    "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 3392512962,
     "reason": "matched",
     "offsetSeconds": null
@@ -3034,9 +3034,9 @@
     "songName": "玛德琳娜电塔",
     "artist": "Soda纯白 / 洛天依Official",
     "matchStatus": "matched",
-    "alignmentStatus": "anchor_not_found",
+    "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 1412991631,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -3366,7 +3366,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 32628084,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -3386,7 +3386,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 32922246,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -4120,6 +4120,26 @@
     "offsetSeconds": null
   },
   {
+    "key": "song-458",
+    "songName": "世界一可愛い私",
+    "artist": "初星学園",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 2156579835,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-459",
+    "songName": "ギターと孤独と蒼い惑星",
+    "artist": "結束バンド",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1991012773,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
     "key": "song-46",
     "songName": "山遥路远",
     "artist": "ChiliChill乐团 / 乐正绫",
@@ -4130,12 +4150,152 @@
     "offsetSeconds": null
   },
   {
+    "key": "song-460",
+    "songName": "星座になれたら",
+    "artist": "結束バンド",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 2003496380,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-461",
+    "songName": "No.1",
+    "artist": "夏川椎菜 / HoneyWorks",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1416874718,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-462",
+    "songName": "祝你生日快乐",
+    "artist": "传统儿歌",
+    "matchStatus": "matched",
+    "alignmentStatus": "pending_asr",
+    "sourceId": 3357302733,
+    "reason": "BV1RGmSzPEPA P1 电话音生日歌，46 秒片段，实唱祝你生日快乐，儿歌版重复句对应。",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-463",
+    "songName": "夜空中最亮的星",
+    "artist": "逃跑计划",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 25706282,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-464",
+    "songName": "时间煮雨",
+    "artist": "郁可唯",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 26562741,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-465",
+    "songName": "不灵不灵",
+    "artist": "很美味",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1942480392,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-466",
+    "songName": "萱草花",
+    "artist": "张小斐",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1822761395,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-467",
+    "songName": "Departures〜あなたにおくるアイの歌〜",
+    "artist": "EGOIST",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 722928,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-468",
+    "songName": "失眠飞行",
+    "artist": "接个吻，开一枪 / 沈以诚 / 薛明媛",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1365898499,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-469",
+    "songName": "天使的圈套",
+    "artist": "SNH48",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 1412258432,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
     "key": "song-47",
     "songName": "我的悲伤是水做的",
     "artist": "ChiliChill乐团 / 洛天依Official",
     "matchStatus": "matched",
     "alignmentStatus": "pending_asr",
     "sourceId": 1439814454,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-470",
+    "songName": "光阴的故事",
+    "artist": "罗大佑",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 109545,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-471",
+    "songName": "山花寻海树",
+    "artist": "黄诗扶",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 2021166639,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-472",
+    "songName": "鱼仔",
+    "artist": "卢广仲",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 479422898,
+    "reason": "matched",
+    "offsetSeconds": null
+  },
+  {
+    "key": "song-473",
+    "songName": "梦与星光的海上",
+    "artist": "SNH48",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 524149279,
     "reason": "matched",
     "offsetSeconds": null
   },
@@ -4186,8 +4346,8 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 39443782,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
-    "offsetSeconds": -1.27
+    "reason": "matched",
+    "offsetSeconds": null
   },
   {
     "key": "song-52",
@@ -4226,8 +4386,8 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 26440340,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
-    "offsetSeconds": -1.02
+    "reason": "matched",
+    "offsetSeconds": null
   },
   {
     "key": "song-56",
@@ -4436,7 +4596,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 541511317,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -4453,10 +4613,10 @@
     "key": "song-76",
     "songName": "第一只小兔子",
     "artist": "SNH48 Team NII（AKB48 中文版）",
-    "matchStatus": "not_found",
-    "alignmentStatus": "unavailable",
-    "sourceId": null,
-    "reason": "not_found",
+    "matchStatus": "matched",
+    "alignmentStatus": "asr_local_section_candidate",
+    "sourceId": 29716046,
+    "reason": "P25 第一只兔子与第一只小兔子同曲，SNH48 中文版，现场森林、洞穴段落吻合",
     "offsetSeconds": null
   },
   {
@@ -4476,7 +4636,7 @@
     "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 1342571624,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "matched",
     "offsetSeconds": null
   },
   {
@@ -4553,10 +4713,10 @@
     "key": "song-85",
     "songName": "Fly me to the star",
     "artist": "九九组（少女歌剧）",
-    "matchStatus": "candidate_review_required",
+    "matchStatus": "matched",
     "alignmentStatus": "asr_local_section_candidate",
     "sourceId": 1297747109,
-    "reason": "ASR candidate only. No listening confirmation. Uniform offset does not prove lyric edition or completeness.",
+    "reason": "P7 少女歌剧九九组，分角色曲目，日文副歌与章节一致",
     "offsetSeconds": null
   },
   {

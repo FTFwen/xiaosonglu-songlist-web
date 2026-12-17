@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "key": "song-473",
+  "songId": 473,
+  "songName": "梦与星光的海上",
+  "rowKey": "梦与星光的海上",
+  "displaySongName": "梦与星光的海上",
+  "artist": "SNH48",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-16 歌切合集 P24（22 梦与星光的海上）",
+  "audio": {
+    "url": "assets/audio/song_473.m4a?v=01bc182d2a3d",
+    "sha256": "01bc182d2a3d13d80c4e854962b0769e992fee9519db7ab0e0b7d13f11fd13b6"
+  },
+  "retrievedAt": "2026-12-17T03:49:35.713Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%A2%A6%E4%B8%8E%E6%98%9F%E5%85%89%E7%9A%84%E6%B5%B7%E4%B8%8A&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%A2%A6%E4%B8%8E%E6%98%9F%E5%85%89%E7%9A%84%E6%B5%B7%E4%B8%8A%20SNH48&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 524149279,
+        "name": "梦与星光的海上",
+        "artists": [
+          "SNH48"
+        ],
+        "album": "命运的X号 16人版本",
+        "durationMs": 301297,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1990093650,
+        "name": "梦与星光的海上",
+        "artists": [
+          "SNH48 TEAM X"
+        ],
+        "album": "绝无仅有的感动",
+        "durationMs": 305391,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1976459318,
+        "name": "梦与星光的海上",
+        "artists": [
+          "SNH48邵雪聪"
+        ],
+        "album": "2022 SNH48 GROUP年度青春盛典人气类奖项获奖作品音源",
+        "durationMs": 116285,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1479240512,
+        "name": "梦与星光的海上",
+        "artists": [
+          "莫寒"
+        ],
+        "album": "TAKE ME",
+        "durationMs": 306952,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1927289462,
+        "name": "梦与星光的海上",
+        "artists": [
+          "杨媛媛"
+        ],
+        "album": "灯火",
+        "durationMs": 225488,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2098109622,
+        "name": "梦与星光的海上",
+        "artists": [
+          "貔貅"
+        ],
+        "album": "[命运的X号]新人公演",
+        "durationMs": 301061,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3407409359,
+        "name": "梦与星光的海上",
+        "artists": [
+          "一枝清疏"
+        ],
+        "album": "同沐春风",
+        "durationMs": 299220,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1928852329,
+        "name": "梦与星光的海上",
+        "artists": [
+          "悬河大人",
+          "木白"
+        ],
+        "album": "梦与星光的海上",
+        "durationMs": 301520,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 473,
+      "song_name": "梦与星光的海上",
+      "show_as_song_name": "",
+      "display_song_name": "梦与星光的海上",
+      "artist": "SNH48",
+      "artist_search": "SNH48",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-16 歌切合集 P24（22 梦与星光的海上）",
+      "tone": "",
+      "language": "中文",
+      "type": "",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1RGmSzPEPA/?p=24",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-16",
+      "row_key": "梦与星光的海上",
+      "key": "song-473",
+      "audio": "assets/audio/song_473.m4a?v=01bc182d2a3d"
+    },
+    "sourceId": 524149279,
+    "sourcePath": "sources/524149279.json",
+    "sourceUrl": "https://music.163.com/#/song?id=524149279",
+    "selected": {
+      "id": 524149279,
+      "name": "梦与星光的海上",
+      "artists": [
+        "SNH48"
+      ],
+      "album": "命运的X号 16人版本",
+      "durationMs": 301297,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 37
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 290.171,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-473",
+      "rowKey": "梦与星光的海上",
+      "audioSha256": "01bc182d2a3d13d80c4e854962b0769e992fee9519db7ab0e0b7d13f11fd13b6",
+      "sourceId": 524149279,
+      "sourceSha256": "54eb3878353d2d8a0a814c2ce298d6395557c74262587125a32083a211de1ff4",
+      "durationSeconds": 290.171458,
+      "humanVerified": false,
+      "evidenceSha256": "3a514b2d0177bc4c4fcc7ac98676d9a4cb942b81ca53e1393dfa20c5dbf05f53",
+      "sections": [
+        {
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "sourceIndices": [
+            21,
+            22,
+            23,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            34,
+            35,
+            36,
+            37
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 5,
+          "sourceTime": 31.01,
+          "sourceText": "是未知的海港 还是假象",
+          "audioStart": 30,
+          "audioEnd": 36.080000000000005,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 37.64,
+          "sourceText": "命运 像十五岁写的诗句",
+          "audioStart": 37.52,
+          "audioEnd": 43.4,
+          "similarity": 0.631578947368421,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 43.62,
+          "sourceText": "说不尽 向往远方心情",
+          "audioStart": 43.4,
+          "audioEnd": 47.72,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 51.31,
+          "sourceText": "想乘着船远行 想去看海上风景",
+          "audioStart": 51.52,
+          "audioEnd": 56.4,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 56.77,
+          "sourceText": "义无反顾 朝着梦想前进",
+          "audioStart": 56.57359223300971,
+          "audioEnd": 56.62359223300971,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 63.67,
+          "sourceText": "到如今",
+          "audioStart": 62.96,
+          "audioEnd": 64.35,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 67.08,
+          "sourceText": "一无所有 有梦而已",
+          "audioStart": 66.76,
+          "audioEnd": 68.34,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 124.53,
+          "sourceText": "说不尽 如今他在哪里",
+          "audioStart": 126.9,
+          "audioEnd": 130.42000000000002,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 132.33,
+          "sourceText": "我在大海中想起 他在人海中沉溺",
+          "audioStart": 132.02,
+          "audioEnd": 136.54,
+          "similarity": 0.6923076923076923,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 137.42,
+          "sourceText": "他写的信 是否无法投递",
+          "audioStart": 138.8,
+          "audioEnd": 141.48,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 154.32,
+          "sourceText": "如果可以 想问问那年自己",
+          "audioStart": 153.42,
+          "audioEnd": 159.42,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 160.63,
+          "sourceText": "狂风暴雨 浪涛动魄惊心",
+          "audioStart": 159.96,
+          "audioEnd": 165.86,
+          "similarity": 0.87,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 166.19,
+          "sourceText": "如果知道这些当时我到底",
+          "audioStart": 165.86,
+          "audioEnd": 169.06,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 171.23,
+          "sourceText": "去不去",
+          "audioStart": 171.18,
+          "audioEnd": 175.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 204.6,
+          "sourceText": "一无所有 有风而已",
+          "audioStart": 203.92000000000002,
+          "audioEnd": 208.98,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 210.4,
+          "sourceText": "海上的你 请随我再听风吟",
+          "audioStart": 210.22,
+          "audioEnd": 214.84,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 229.3,
+          "sourceText": "一无所有 有梦而已",
+          "audioStart": 228.45999999999998,
+          "audioEnd": 235.08,
+          "similarity": 0.7384615384615385,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 235.15,
+          "sourceText": "所谓传奇 也曾经踽踽独行",
+          "audioStart": 235.08,
+          "audioEnd": 238.54,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 241.36,
+          "sourceText": "把帆扬起 旗帜飘在天际",
+          "audioStart": 241.14677100494237,
+          "audioEnd": 241.19677100494238,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 247.29,
+          "sourceText": "只要我的心跳还不停",
+          "audioStart": 246.94,
+          "audioEnd": 252.3,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}
