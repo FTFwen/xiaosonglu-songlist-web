@@ -33,7 +33,8 @@ test('favorite auto-sync UI and persistence wiring are present', () => {
     assert.match(htmlSource, new RegExp(`id=["']${id}["']`));
     assert.match(appSource, new RegExp(`['"]${id}['"]`));
   }
-  assert.match(htmlSource, /js\/app\.js\?v=114/);
+  const appVerMatch = /js\/app\.js\?v=(\d+)/.exec(htmlSource);
+  assert.ok(appVerMatch && Number(appVerMatch[1]) >= 114, 'index.html js/app.js version must be >= 114');
   assert.doesNotMatch(appSource, /['"]虚拟歌手['"]\s*:\s*['"]中V['"]/u);
   assert.match(appSource, /canonicalTypeForCachedSong/);
   assert.match(appSource, /const FAV_AUTO_SYNC_KEY = 'favorites:autoSyncEnabled'/);
@@ -271,4 +272,132 @@ test('favorite archive API validates and round-trips R2 data', async () => {
 
   response = await api.onRequestGet(context('%2F'));
   assert.equal(response.status, 400);
+});
+
+test('getFavoriteKey distinguishes multi-version songs while keeping legacy display_song_name compatibility', async () => {
+  const sharedSource = await readFile(new URL('js/shared.js', root), 'utf8');
+  const catalogJson = JSON.parse(await readFile(new URL('data/xiaosonglu/song_catalog.json', root), 'utf8'));
+  const resolverBlock = sourceBetween(appSource, 'let _catalogIndexRefAll = null;', 'function syncFavoriteViews');
+  const context = {
+    state: {
+      allSongs: catalogJson.songs,
+      derivativeSongs: [],
+      favoritesMap: {},
+    },
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    `${sharedSource}\n${resolverBlock}\nthis.api = { getFavoriteKey, getLegacyFavoriteKey, resolveSongForFavoriteEntry, getActiveFavoriteMapKey, isSongFavorited };`,
+    context
+  );
+  const { getFavoriteKey, getLegacyFavoriteKey, resolveSongForFavoriteEntry, isSongFavorited } = context.api;
+
+  // 全曲库 457 首必须生成 457 个唯一收藏键（彻底消除 3 组 7 首多版本撞键）
+  const keys = catalogJson.songs.map(song => getFavoriteKey(song));
+  assert.equal(new Set(keys).size, catalogJson.songs.length, 'all 457 songs must have distinct favorite keys');
+
+  const daoguOrig = catalogJson.songs.find(s => s.song_id === 396);
+  const daoguV1 = catalogJson.songs.find(s => s.song_id === 240);
+  const daoguV2 = catalogJson.songs.find(s => s.song_id === 241);
+  assert.notEqual(getFavoriteKey(daoguOrig), getFavoriteKey(daoguV1));
+  assert.notEqual(getFavoriteKey(daoguV1), getFavoriteKey(daoguV2));
+
+  // 仅收藏原版「双笙 - 我的一个道姑朋友」，不会误亮 第一遍 / 第二遍
+  context.state.favoritesMap[getFavoriteKey(daoguOrig)] = {
+    key: getFavoriteKey(daoguOrig),
+    song_id: daoguOrig.song_id,
+    row_key: daoguOrig.row_key,
+    song_name: daoguOrig.song_name,
+    display_song_name: daoguOrig.display_song_name,
+  };
+  assert.equal(isSongFavorited(daoguOrig), true);
+  assert.equal(isSongFavorited(daoguV1), false);
+  assert.equal(isSongFavorited(daoguV2), false);
+
+  // 向下兼容旧存档 `name:<display_song_name>`（如 `name:单相思` -> カタオモイ）
+  const kataomoi = catalogJson.songs.find(s => s.row_key === 'カタオモイ');
+  assert.equal(getLegacyFavoriteKey(kataomoi), 'name:单相思');
+  context.state.favoritesMap['name:单相思'] = { key: 'name:单相思', song_name: '单相思', display_song_name: '单相思' };
+  assert.equal(isSongFavorited(kataomoi), true);
+  assert.equal(resolveSongForFavoriteEntry('name:单相思', context.state.favoritesMap['name:单相思']).song_id, kataomoi.song_id);
+
+  // 旧存档中以 display_song_name 存的具体版本快照，应精准还原到对应版本而非全部版本
+  const legacyV1Snap = {
+    key: 'name:我的一个道姑朋友',
+    song_id: daoguV1.song_id,
+    row_key: daoguV1.row_key,
+    song_name: daoguV1.song_name,
+    display_song_name: daoguV1.display_song_name,
+  };
+  assert.equal(resolveSongForFavoriteEntry('name:我的一个道姑朋友', legacyV1Snap).song_id, daoguV1.song_id);
+
+  // 新旧键并存（name:单相思 + name:カタオモイ）场景：toggleFavoriteBySong 一次取消双键清空，writeFavoriteForSong 清理旧键，renderFavorites 去重
+  const toggleSource = sourceBetween(appSource, 'async function toggleFavoriteBySong', 'function getFavoriteArtistLine');
+  const snapSource = sourceBetween(appSource, 'function favoriteSnapshotFromSong', 'function normalizeFavoriteMap');
+  const toggleCtx = {
+    state: {
+      allSongs: catalogJson.songs,
+      derivativeSongs: [],
+      favoritesMap: {
+        'name:单相思': { key: 'name:单相思', song_name: '单相思', display_song_name: '单相思' },
+        'name:カタオモイ': { key: 'name:カタオモイ', row_key: 'カタオモイ', song_name: 'カタオモイ', display_song_name: '单相思' },
+      },
+    },
+    saveFavorites: async () => {},
+    syncFavoriteViews: () => {},
+  };
+  vm.createContext(toggleCtx);
+  vm.runInContext(
+    `${sharedSource}\n${resolverBlock}\n${snapSource}\n${toggleSource}\nthis.api = { toggleFavoriteBySong, writeFavoriteForSong, getActiveFavoriteMapKeys, isSongFavorited };`,
+    toggleCtx
+  );
+  assert.deepEqual(Array.from(toggleCtx.api.getActiveFavoriteMapKeys(kataomoi)).sort(), ['name:カタオモイ', 'name:单相思']);
+  await toggleCtx.api.toggleFavoriteBySong(kataomoi);
+  assert.equal(toggleCtx.api.isSongFavorited(kataomoi), false, '新旧键并存时点一次取消必须清掉两处键位');
+  assert.equal(Object.keys(toggleCtx.state.favoritesMap).length, 0);
+
+  // 仅有旧键 name:单相思 时，通过 writeFavoriteForSong（如 TXT 导入）写入新键必须同步清掉旧键
+  toggleCtx.state.favoritesMap['name:单相思'] = { key: 'name:单相思', song_name: '单相思', display_song_name: '单相思' };
+  toggleCtx.api.writeFavoriteForSong(kataomoi);
+  assert.deepEqual(Object.keys(toggleCtx.state.favoritesMap), ['name:カタオモイ']);
+
+  // renderFavorites 对新旧键并存按 canonical key 去重
+  const renderFavSource = sourceBetween(appSource, 'function renderFavorites', 'async function clearFavorites');
+  assert.match(renderFavSource, /seenCanonical\.has\(canonical\)/);
+});
+
+test('canonicalTypeForCachedSong uses O(N) lazy Map and only normalizes cached data, not fresh JSON', () => {
+  const block = sourceBetween(appSource, 'function normalizeSongIdentity', '// 拼音检索：');
+  const sharedContext = {
+    window: {
+      XSL_DATA: {
+        song_catalog: {
+          songs: [
+            { song_name: '测试曲', type: '日V' },
+          ],
+        },
+      },
+    },
+    normalizeTypeTags: value => String(value || '').trim(),
+  };
+  vm.createContext(sharedContext);
+  vm.runInContext(`${block}\nthis.canonicalType = canonicalTypeForCachedSong;`, sharedContext);
+  assert.equal(sharedContext.canonicalType({ song_name: '测试曲', type: '虚拟歌手' }), '日V');
+  assert.equal(sharedContext.canonicalType({ song_name: '新歌', type: '古风' }), '古风');
+
+  const loadSongSource = sourceBetween(appSource, 'async function loadSongData', 'function updateSongMetaText');
+  assert.match(loadSongSource, /fromCache \? canonicalTypeForCachedSong\(song\) : normalizeTypeTags\(song\.type \|\| ''\)/);
+  assert.match(loadSongSource, /keepSungSongs\(cached\.songs, \{ fromCache: true \}\)/);
+  assert.match(loadSongSource, /keepSungSongs\(songs \|\| \[\], \{ fromCache: false \}\)/);
+});
+
+test('favorite views stay synced across all mutation exits and conflict resolution re-checks generation after await', () => {
+  assert.match(sourceBetween(appSource, 'async function toggleFavoriteBySong', 'function getFavoriteArtistLine'), /syncFavoriteViews/);
+  assert.match(sourceBetween(appSource, 'async function clearFavorites', 'function validateFavoriteArchiveName'), /syncFavoriteViews\(\)/);
+  assert.match(sourceBetween(appSource, 'async function importFavoritesFromTxt', '// 语言 全选'), /syncFavoriteViews\(\)/);
+  assert.match(appSource, /delete state\.favoritesMap\[key\];\s*await saveFavorites\(\);\s*syncFavoriteViews\(\);/);
+
+  const conflictSource = sourceBetween(appSource, 'async function resolveFavoriteAutoSyncConflict', 'async function retryFavoriteAutoSync');
+  const genChecks = conflictSource.match(/!state\.favAutoSyncEnabled \|\| conflict\.generation !== state\.favAutoSyncGeneration/g) || [];
+  assert.ok(genChecks.length >= 5, `expected >= 5 generation guards in resolveFavoriteAutoSyncConflict, got ${genChecks.length}`);
 });

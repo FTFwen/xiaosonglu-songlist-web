@@ -1,0 +1,701 @@
+/* ==========================================================================
+   Workshop v2 — 02-lighting.css
+   60fps zero-runtime-blur ambient-bleed wallpaper stage, 4-period x weather
+   physical CSS lighting engine (dawn / noon Komorebi / sunset / night),
+   and 1px directional specular rim (.glass-surface::before).
+   ========================================================================== */
+
+@layer layout {
+  /* Layer 0: Isolated Wallpaper Stage (zero layout/paint leak into grid) */
+  .wallpaper-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    contain: strict;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: var(--canvas-base);
+    isolation: isolate;
+  }
+
+  /* Pre-baked 96x54 soft-focus diffuse bleed backdrop: 0 runtime CSS blur once cached */
+  .wallpaper-bleed-bg {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1.06);
+    opacity: 1;
+    transition: opacity 320ms ease, transform 380ms var(--ease-settle, ease-out);
+  }
+
+  /* Cold-start fallback only before bleedLqip finishes baking (JS removes data-cold-blur) */
+  .wallpaper-bleed-bg[data-cold-blur="true"] {
+    filter: blur(24px) saturate(1.18);
+  }
+
+  .wallpaper-stage[data-fit="cover"] .wallpaper-bleed-bg {
+    opacity: 0;
+  }
+
+  /* Subject Layer (real LCP <img>: ambient-bleed default / cover / contain) */
+  .wallpaper-subject {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+    pointer-events: none;
+    transform-origin: center center;
+    transition: opacity 280ms ease, transform 380ms var(--ease-settle, ease-out);
+  }
+
+  /* Smooth GPU-Composited Wallpaper Depth Parallax (driven by damped RAF --parallax-x/y) */
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-edit-mode="true"]):not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]) .wallpaper-stage .wallpaper-subject {
+      transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(1.016);
+      will-change: transform;
+      transition: opacity 280ms ease;
+    }
+
+    html:not([data-edit-mode="true"]):not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]) .wallpaper-stage .wallpaper-bleed-bg {
+      transform: translate3d(
+        calc(var(--parallax-x, 0px) * -0.35),
+        calc(var(--parallax-y, 0px) * -0.35),
+        0
+      ) scale(1.08);
+      will-change: transform;
+      transition: opacity 320ms ease;
+    }
+  }
+
+  html[data-edit-mode="true"] .wallpaper-stage .wallpaper-subject,
+  html[data-motion-paused="true"] .wallpaper-stage .wallpaper-subject,
+  html.motion-paused .wallpaper-stage .wallpaper-subject {
+    transform: none;
+    will-change: auto;
+  }
+
+  html[data-edit-mode="true"] .wallpaper-stage .wallpaper-bleed-bg,
+  html[data-motion-paused="true"] .wallpaper-stage .wallpaper-bleed-bg,
+  html.motion-paused .wallpaper-stage .wallpaper-bleed-bg {
+    transform: scale(1.06);
+    will-change: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wallpaper-stage .wallpaper-subject {
+      transform: none;
+      will-change: auto;
+      transition: opacity 160ms ease;
+    }
+
+    .wallpaper-stage .wallpaper-bleed-bg {
+      transform: scale(1.06);
+      will-change: auto;
+      transition: opacity 160ms ease;
+    }
+  }
+
+  /* Default ambient-bleed right-aligned uncropped portrait with multi-stop cosine feather */
+  .wallpaper-stage:not([data-fit]) .wallpaper-subject,
+  .wallpaper-stage[data-fit="ambient-bleed"] .wallpaper-subject {
+    inset-block: 0;
+    inset-inline-start: auto;
+    inset-inline-end: clamp(2%, 5vw, 8%);
+    inline-size: auto;
+    max-inline-size: 56%;
+    block-size: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    -webkit-mask-image:
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.45) 9%,
+        #000 22%,
+        #000 88%,
+        rgb(0 0 0 / 0.5) 96%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.45) 6.5%,
+        #000 13%
+      );
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.45) 9%,
+        #000 22%,
+        #000 88%,
+        rgb(0 0 0 / 0.5) 96%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(0 0 0 / 0.45) 6.5%,
+        #000 13%
+      );
+    mask-composite: intersect;
+  }
+
+  /* Ambient-bleed center-aligned subject */
+  .wallpaper-stage[data-fit="ambient-bleed"][data-focal="center"] .wallpaper-subject {
+    inset-inline: 0;
+    margin-inline: auto;
+    max-inline-size: 72%;
+    object-position: center center;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / 0.45) 8%,
+      #000 20%,
+      #000 80%,
+      rgb(0 0 0 / 0.45) 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / 0.45) 8%,
+      #000 20%,
+      #000 80%,
+      rgb(0 0 0 / 0.45) 92%,
+      transparent 100%
+    );
+  }
+
+  /* Classic full-bleed cover mode with adjustable vertical focal position */
+  .wallpaper-stage[data-fit="cover"] .wallpaper-subject {
+    inset: 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--wp-cover-pos, center 18%);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* Uncropped framed contain mode over diffuse bleed backdrop */
+  .wallpaper-stage[data-fit="contain"] .wallpaper-subject {
+    inset: 0;
+    margin: auto;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: min(90%, 1440px);
+    max-block-size: 90%;
+    object-fit: contain;
+    object-position: center center;
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-radius: 1rem;
+    box-shadow: 0 24px 64px rgb(12 20 8 / 0.24);
+  }
+
+  /* User-tunable wallpaper dim scrim (--wallpaper-dim: 0..0.45) */
+  .wallpaper-dim-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgb(14 20 12 / var(--wallpaper-dim, 0.08));
+    transition: background-color 240ms ease;
+  }
+
+  /* Layer 1: Unified Physical 4-Period x Weather Optical Lighting Layer */
+  .lighting-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    contain: strict;
+    opacity: var(--light-intensity, 0.72);
+    transition: opacity 420ms ease;
+  }
+
+  .lighting-layer::before,
+  .lighting-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 480ms ease;
+  }
+
+  /* Foreground Interactive Particle & Botanical Sky Canvas
+     Sits cleanly above .desktop-main (z:10) so bursts/notes/trails stay unoccluded,
+     and below .site-dock (z:40), .desktop-topbar (z:50), and top-layer popovers/dialogs. */
+  .lighting-canvas,
+  #lightingCanvas {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: 35;
+    pointer-events: none;
+    display: block;
+    contain: strict;
+  }
+
+  .lighting-canvas[hidden],
+  #lightingCanvas[hidden] {
+    display: none;
+  }
+}
+
+@layer tokens {
+  /* 4-Period Solar/Lunar Direction, Color Temperature & Adaptive Optical Bare-Text Tokens */
+  html[data-time="dawn"],
+  html[data-ambience-time="dawn"] {
+    --light-angle: 135deg;
+    --light-tint: #fde3c4;
+    --bare-halo: rgb(255 246 232 / 0.82);
+  }
+
+  html[data-time="noon"],
+  html[data-ambience-time="noon"] {
+    --light-angle: 180deg;
+    --light-tint: #f8f7de;
+    --bare-halo: rgb(252 253 246 / 0.82);
+  }
+
+  html[data-time="sunset"],
+  html[data-ambience-time="sunset"] {
+    --light-angle: 225deg;
+    --light-tint: #f2be8f;
+    --bare-halo: rgb(255 240 218 / 0.8);
+  }
+
+  html[data-time="night"],
+  html[data-ambience-time="night"],
+  html[data-time="night"] .grid-widget,
+  html[data-ambience-time="night"] .grid-widget {
+    --light-angle: 160deg;
+    --light-tint: #c8d8f0;
+    --bare-ink: #f4f8ee;
+    --bare-ink-muted: #d2dec6;
+    --bare-halo: rgb(8 14 22 / 0.76);
+    --bare-text-shadow:
+      0 2px 18px rgb(6 12 20 / 0.84),
+      0 0 28px rgb(6 12 20 / 0.52),
+      0 1px 2px rgb(4 8 14 / 0.92);
+    --bare-pill-bg: rgb(14 22 30 / 0.46);
+    --bare-pill-border: rgb(216 232 248 / 0.24);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    html[data-time="dawn"] .grid-widget,
+    html[data-ambience-time="dawn"] .grid-widget {
+      --bare-halo: light-dark(rgb(255 246 232 / 0.84), rgb(16 14 10 / 0.76));
+      --bare-text-shadow:
+        0 1px 16px light-dark(rgb(255 245 230 / 0.86), rgb(14 12 8 / 0.78)),
+        0 0 28px light-dark(rgb(255 242 220 / 0.56), rgb(14 12 8 / 0.48)),
+        0 1px 2px light-dark(rgb(255 252 244 / 0.7), rgb(8 8 6 / 0.88));
+    }
+
+    html[data-time="sunset"] .grid-widget,
+    html[data-ambience-time="sunset"] .grid-widget {
+      --bare-halo: light-dark(rgb(255 240 218 / 0.82), rgb(22 12 10 / 0.78));
+      --bare-text-shadow:
+        0 1px 16px light-dark(rgb(255 238 214 / 0.84), rgb(20 10 8 / 0.8)),
+        0 0 28px light-dark(rgb(255 232 202 / 0.54), rgb(20 10 8 / 0.5)),
+        0 1px 2px light-dark(rgb(255 248 236 / 0.68), rgb(12 6 6 / 0.9));
+    }
+  }
+}
+
+@layer components {
+  @keyframes komorebiRaysSway {
+    0% {
+      opacity: 0.64;
+      transform: translate3d(-1.4%, -0.6%, 0) scale(1.045) rotate(-0.55deg);
+    }
+    50% {
+      opacity: 0.94;
+      transform: translate3d(1.6%, 0.9%, 0) scale(1.08) rotate(0.55deg);
+    }
+    100% {
+      opacity: 0.72;
+      transform: translate3d(-0.6%, 0.35%, 0) scale(1.055) rotate(-0.2deg);
+    }
+  }
+
+  @keyframes dawnGlowBreathe {
+    0% {
+      opacity: 0.74;
+      transform: translate3d(-0.8%, -0.5%, 0) scale(1.02);
+    }
+    50% {
+      opacity: 1;
+      transform: translate3d(1%, 0.6%, 0) scale(1.055);
+    }
+    100% {
+      opacity: 0.82;
+      transform: translate3d(-0.3%, 0.25%, 0) scale(1.03);
+    }
+  }
+
+  @keyframes sunsetRayPulse {
+    0% {
+      opacity: 0.76;
+      transform: translate3d(0.9%, -0.4%, 0) scale(1.025);
+    }
+    50% {
+      opacity: 1;
+      transform: translate3d(-1.1%, 0.7%, 0) scale(1.06);
+    }
+    100% {
+      opacity: 0.84;
+      transform: translate3d(0.4%, 0.2%, 0) scale(1.035);
+    }
+  }
+
+  @keyframes nightVeilShimmer {
+    0% {
+      opacity: 0.78;
+      transform: translate3d(0, 0, 0) scale(1.015);
+    }
+    50% {
+      opacity: 0.98;
+      transform: translate3d(-0.7%, 0.45%, 0) scale(1.045);
+    }
+    100% {
+      opacity: 0.84;
+      transform: translate3d(0.5%, -0.25%, 0) scale(1.025);
+    }
+  }
+
+  /* Dawn (05:00-08:30): low oblique peach-gold glow + soft morning sunbeams & lower mist */
+  html[data-time="dawn"] .lighting-layer::before,
+  html[data-ambience-time="dawn"] .lighting-layer::before {
+    inset: -4%;
+    background:
+      radial-gradient(ellipse 68% 58% at 14% 12%, rgb(255 224 182 / 0.46) 0%, rgb(232 184 144 / 0.16) 45%, transparent 74%),
+      linear-gradient(
+        128deg,
+        transparent 8%,
+        rgb(255 236 204 / 0.14) 20%,
+        transparent 31%,
+        rgb(255 228 188 / 0.11) 46%,
+        transparent 60%
+      ),
+      linear-gradient(135deg var(--in-oklab), rgb(255 236 206 / 0.24) 0%, transparent 54%);
+  }
+
+  html[data-time="dawn"] .lighting-layer::after,
+  html[data-ambience-time="dawn"] .lighting-layer::after {
+    background: linear-gradient(
+      to top var(--in-oklab),
+      rgb(244 246 232 / 0.36) 0%,
+      rgb(244 246 232 / 0.11) 28%,
+      transparent 58%
+    );
+  }
+
+  /* Noon (08:30-16:30): Pure CSS Volumetric Komorebi Tyndall Light Rays + Dappled Canopy Bokeh */
+  html:not([data-time]) .lighting-layer::before,
+  html[data-time="noon"] .lighting-layer::before,
+  html[data-ambience-time="noon"] .lighting-layer::before {
+    background:
+      radial-gradient(ellipse 76% 44% at 48% -6%, rgb(255 253 234 / 0.4) 0%, rgb(216 234 178 / 0.12) 48%, transparent 78%),
+      radial-gradient(ellipse 42% 32% at 14% 8%, rgb(255 252 222 / 0.22) 0%, transparent 72%);
+  }
+
+  html:not([data-time]) .lighting-layer::after,
+  html[data-time="noon"] .lighting-layer::after,
+  html[data-ambience-time="noon"] .lighting-layer::after {
+    inset: -6% -8%;
+    transform-origin: 36% 8%;
+    background:
+      /* Soft angled Komorebi Tyndall sunbeam shafts */
+      linear-gradient(
+        118deg,
+        transparent 6%,
+        rgb(255 253 228 / 0.14) 15%,
+        rgb(255 253 228 / 0.04) 20%,
+        transparent 27%,
+        rgb(248 253 218 / 0.12) 38%,
+        transparent 47%,
+        rgb(255 252 224 / 0.11) 61%,
+        rgb(242 252 208 / 0.05) 68%,
+        transparent 76%
+      ),
+      linear-gradient(
+        125deg,
+        transparent 18%,
+        rgb(255 254 236 / 0.1) 26%,
+        transparent 34%,
+        rgb(246 252 214 / 0.09) 52%,
+        transparent 62%
+      ),
+      /* Dappled canopy bokeh pools */
+      radial-gradient(ellipse 26% 18% at 18% 22%, rgb(255 252 224 / 0.3) 0%, transparent 72%),
+      radial-gradient(ellipse 22% 16% at 44% 14%, rgb(246 252 216 / 0.26) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 20% at 72% 28%, rgb(255 250 220 / 0.22) 0%, transparent 74%),
+      radial-gradient(ellipse 20% 15% at 30% 42%, rgb(244 250 214 / 0.18) 0%, transparent 68%),
+      radial-gradient(ellipse 24% 16% at 60% 46%, rgb(255 252 226 / 0.14) 0%, transparent 70%);
+    opacity: 0.78;
+  }
+
+  /* Sunset (16:30-19:30): rich warm amber-apricot golden-hour wash & oblique backlight shafts */
+  html[data-time="sunset"] .lighting-layer::before,
+  html[data-ambience-time="sunset"] .lighting-layer::before {
+    inset: -4%;
+    background:
+      radial-gradient(ellipse 84% 68% at 86% 18%, rgb(255 166 86 / 0.62) 0%, rgb(244 134 76 / 0.34) 44%, rgb(196 102 96 / 0.16) 72%, transparent 92%),
+      linear-gradient(
+        232deg,
+        transparent 6%,
+        rgb(255 204 132 / 0.24) 20%,
+        transparent 32%,
+        rgb(250 176 110 / 0.2) 48%,
+        transparent 62%
+      ),
+      linear-gradient(
+        208deg var(--in-oklab),
+        rgb(255 174 96 / 0.42) 0%,
+        rgb(242 138 88 / 0.3) 45%,
+        rgb(154 88 106 / 0.28) 84%,
+        rgb(92 56 76 / 0.3) 100%
+      );
+  }
+
+  html[data-time="sunset"] .lighting-layer::after,
+  html[data-ambience-time="sunset"] .lighting-layer::after {
+    background:
+      radial-gradient(ellipse 56% 42% at 82% 20%, rgb(255 212 138 / 0.3) 0%, transparent 72%),
+      linear-gradient(
+        to top var(--in-oklab),
+        rgb(96 48 44 / 0.3) 0%,
+        rgb(224 128 80 / 0.18) 38%,
+        transparent 68%
+      );
+  }
+
+  /* Night (19:30-05:00): serene pine-indigo moonlit veil + subtle lunar shimmer */
+  html[data-time="night"] .lighting-layer::before,
+  html[data-ambience-time="night"] .lighting-layer::before {
+    inset: -3%;
+    background:
+      radial-gradient(ellipse 64% 48% at 78% 14%, rgb(194 218 248 / 0.22) 0%, rgb(146 184 226 / 0.08) 42%, transparent 68%),
+      linear-gradient(170deg var(--in-oklab), rgb(10 18 28 / 0.46) 0%, rgb(14 22 18 / 0.56) 100%);
+  }
+
+  html[data-time="night"] .lighting-layer::after,
+  html[data-ambience-time="night"] .lighting-layer::after {
+    background:
+      radial-gradient(ellipse 52% 36% at 76% 18%, rgb(186 218 244 / 0.12) 0%, transparent 66%),
+      radial-gradient(ellipse 80% 50% at 24% 85%, rgb(22 38 30 / 0.28) 0%, transparent 70%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-time]):where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::after,
+    html[data-time="noon"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::after,
+    html[data-ambience-time="noon"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::after {
+      animation: komorebiRaysSway 15s var(--ease-ambient, ease-in-out) infinite alternate;
+    }
+
+    html[data-time="dawn"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before,
+    html[data-ambience-time="dawn"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before {
+      animation: dawnGlowBreathe 14s var(--ease-ambient, ease-in-out) infinite alternate;
+    }
+
+    html[data-time="sunset"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before,
+    html[data-ambience-time="sunset"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before {
+      animation: sunsetRayPulse 16s var(--ease-ambient, ease-in-out) infinite alternate;
+    }
+
+    html[data-time="night"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before,
+    html[data-ambience-time="night"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before {
+      animation: nightVeilShimmer 18s var(--ease-ambient, ease-in-out) infinite alternate;
+    }
+  }
+
+  /* Weather Optical Modulation (clear / cloudy / mist / rain / snow) */
+  html[data-weather="cloudy"] .lighting-layer::after {
+    inset: 0;
+    opacity: 0.28;
+    animation: none;
+  }
+
+  html[data-weather="cloudy"] .lighting-layer::before {
+    inset: 0;
+    animation: none;
+    background:
+      linear-gradient(180deg var(--in-oklab), rgb(176 190 184 / 0.22) 0%, rgb(144 160 154 / 0.1) 52%, transparent 100%);
+  }
+
+  html[data-weather="mist"] .lighting-layer::after {
+    inset: 0;
+    animation: none;
+    opacity: 0.85;
+    background:
+      linear-gradient(to top var(--in-oklab), rgb(236 242 234 / 0.46) 0%, rgb(228 236 228 / 0.22) 38%, transparent 74%);
+  }
+
+  html[data-weather="rain"] .lighting-layer::before {
+    inset: 0;
+    animation: none;
+    background:
+      linear-gradient(180deg var(--in-oklab), rgb(44 68 78 / 0.34) 0%, rgb(34 54 58 / 0.22) 55%, rgb(20 34 38 / 0.28) 100%);
+  }
+
+  html[data-weather="rain"] .lighting-layer::after {
+    inset: 0;
+    opacity: 0.15;
+    animation: none;
+  }
+
+  html[data-weather="snow"] .lighting-layer::before {
+    inset: 0;
+    animation: none;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgb(226 240 252 / 0.28) 0%, transparent 68%),
+      linear-gradient(180deg var(--in-oklab), rgb(184 206 226 / 0.16) 0%, transparent 56%);
+  }
+
+  html[data-weather="snow"] .lighting-layer::after {
+    inset: 0;
+    opacity: 0.22;
+    animation: none;
+  }
+
+  /* WCAG 2.2.2 Explicit Motion Pause Control */
+  html[data-motion-paused="true"] .lighting-layer::before,
+  html[data-motion-paused="true"] .lighting-layer::after,
+  html.motion-paused .lighting-layer::before,
+  html.motion-paused .lighting-layer::after {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lighting-layer::before,
+    .lighting-layer::after {
+      animation: none;
+    }
+  }
+
+  /* Apple Liquid Glass 2.0 x Botanical Conservatory Material System
+     Multi-layered translucent frosted glass: interior top-light sheen, 1px directional
+     specular rim (::before), and pointer-tracked radial specular gleam (::after).
+     Mounted strictly on inner .glass-surface / .widget-surface (never outer .grid-widget). */
+  .glass-surface {
+    position: relative;
+    border-radius: var(--card-radius);
+    background: var(--glass-top-sheen), var(--surface-chrome-bg);
+    backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 24px)) saturate(var(--glass-saturate, 1.38));
+    -webkit-backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 24px)) saturate(var(--glass-saturate, 1.38));
+    box-shadow: var(--glass-inner-glow), var(--shadow-sm);
+    transition:
+      background-color 220ms ease,
+      box-shadow var(--dur-hover, 260ms) var(--ease-settle, ease),
+      transform var(--dur-hover, 260ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
+  }
+
+  .glass-surface.surface-content,
+  .glass-surface[data-surface="content"] {
+    background: var(--glass-top-sheen), var(--surface-content-bg);
+    backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 20px)) saturate(1.32);
+    -webkit-backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 20px)) saturate(1.32);
+  }
+
+  /* 1px Directional Specular Refraction Rim + Pointer-Tracked Border Spotlight */
+  .glass-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--specular-rim);
+    pointer-events: none;
+    z-index: 3;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: opacity 220ms ease;
+  }
+
+  .widget-surface[data-ptr-active="true"]::before {
+    background:
+      radial-gradient(
+        circle 180px at var(--ptr-x, 50%) var(--ptr-y, 50%),
+        var(--ptr-rim-color, rgb(255 255 252 / 0.94)) 0%,
+        color-mix(
+          in oklab,
+          var(--ptr-rim-color, rgb(255 255 252 / 0.94)) 54%,
+          var(--ptr-caustic-accent, rgb(214 240 176 / 0.16))
+        ) 36%,
+        transparent 72%
+      ),
+      var(--specular-rim);
+  }
+
+  /* Pointer-Tracked Soft Surface Caustic Specular Gleam (sits cleanly behind widget content) */
+  .widget-surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    background:
+      radial-gradient(
+        circle 260px at var(--ptr-x, 50%) var(--ptr-y, 50%),
+        var(--ptr-gleam-color, rgb(255 254 244 / 0.36)) 0%,
+        var(--ptr-caustic-accent, rgb(214 240 176 / 0.16)) 42%,
+        transparent 72%
+      ),
+      radial-gradient(
+        circle 116px at var(--ptr-x, 50%) var(--ptr-y, 50%),
+        rgb(255 255 250 / 0.22) 0%,
+        transparent 68%
+      );
+    transition: opacity 280ms var(--ease-caustic, ease);
+  }
+
+  .widget-surface > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html:not([data-motion-paused="true"]):not(.motion-paused) .widget-surface[data-ptr-active="true"]::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :where(html:not([data-edit-mode="true"]):not([data-motion-paused="true"]):not(.motion-paused)) .grid-widget:where(:not(.is-dragging)):hover > .widget-surface {
+        transform: translateY(-2px);
+        box-shadow: var(--glass-inner-glow), var(--shadow-md);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .widget-surface::after {
+      display: none;
+    }
+
+    .widget-surface[data-ptr-active="true"]::before {
+      background: var(--specular-rim);
+    }
+  }
+
+  html[data-motion-paused="true"] .widget-surface::after,
+  html.motion-paused .widget-surface::after {
+    opacity: 0;
+  }
+
+  html[data-motion-paused="true"] .widget-surface[data-ptr-active="true"]::before,
+  html.motion-paused .widget-surface[data-ptr-active="true"]::before {
+    background: var(--specular-rim);
+  }
+}

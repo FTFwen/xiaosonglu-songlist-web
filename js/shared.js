@@ -46,7 +46,7 @@ const BILIBILI_ROOM_RE = /^https:\/\/live\.bilibili\.com\/(\d+)/i;
 
 // Keep legacy/localStorage data on the same language tag vocabulary as the
 // generated ledger. Delimiters are preserved for composite labels.
-const LANGUAGE_TAG_ALIASES = Object.freeze({ '日语': '日文' });
+const LANGUAGE_TAG_ALIASES = Object.freeze({ '日语': '日文', '英语': '英文' });
 const LANGUAGE_SEPARATOR_RE = /([、,，/／|｜])/u;
 function normalizeLanguageTag(value) {
   const text = String(value ?? '').trim();
@@ -132,34 +132,43 @@ function getStorageKeys(roomKey) {
 }
 
 function normalizeRoomSong(raw, index) {
-  const songId = raw.song_id != null && raw.song_id !== '' ? Number(raw.song_id) : index + 1;
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const songId = src.song_id != null && src.song_id !== '' ? Number(src.song_id) : index + 1;
   return {
     song_id: Number.isFinite(songId) ? songId : index + 1,
-    song_name: raw.song_name || raw.display_song_name || raw.row_key || '',
-    display_song_name: raw.display_song_name || raw.song_name || raw.row_key || '',
-    artist: raw.artist || '',
-    artist_search: raw.artist_search || '',
-    feat_artist: raw.feat_artist || '',
-    remark: raw.remark || '',
-    tone: raw.tone === undefined ? '' : raw.tone,
-    language: normalizeLanguageTag(raw.language || ''),
-    type: normalizeTypeTags(raw.type || ''),
-    identification: raw.identification || '',
-    display_version: raw.display_version || '',
-    search_name: raw.search_name || '',
-    cut_link: raw.cut_link || '',
-    sing_count: raw.sing_count == null || raw.sing_count === '' ? 0 : Number(raw.sing_count),
-    status_labels: raw.status_labels || '',
-    last_sing_at: raw.last_sing_at || '',
-    row_key: raw.row_key || raw.song_name || raw.display_song_name || String(songId)
+    song_name: src.song_name || src.display_song_name || src.row_key || '',
+    display_song_name: src.display_song_name || src.song_name || src.row_key || '',
+    artist: src.artist || '',
+    artist_search: src.artist_search || '',
+    feat_artist: src.feat_artist || '',
+    remark: src.remark || '',
+    tone: src.tone === undefined ? '' : src.tone,
+    language: normalizeLanguageTag(src.language || ''),
+    type: normalizeTypeTags(src.type || ''),
+    identification: src.identification || '',
+    display_version: src.display_version || '',
+    search_name: src.search_name || '',
+    cut_link: src.cut_link || '',
+    sing_count: src.sing_count == null || src.sing_count === '' ? 0 : Number(src.sing_count),
+    status_labels: src.status_labels || '',
+    last_sing_at: src.last_sing_at || '',
+    row_key: src.row_key || src.song_name || src.display_song_name || String(songId)
   };
 }
 
 function getFavoriteKey(song) {
   if (!song) return '';
-  // 中意存档跨直播间通用：用「歌名」做全局键（同一首歌在不同房间的 song_id 不同）
-  const name = String(song.display_song_name || song.song_name || song.row_key || '').trim();
+  // 中意存档跨直播间通用：优先使用稳定的唯一曲目键（row_key / song_name），避免多版本同名歌撞键
+  const name = String(song.row_key || song.song_name || song.display_song_name || '').trim();
   return name ? `name:${name}` : '';
+}
+
+function getLegacyFavoriteKey(song) {
+  if (!song) return '';
+  const displayName = String(song.display_song_name || '').trim();
+  if (!displayName) return '';
+  const legacyKey = `name:${displayName}`;
+  return legacyKey !== getFavoriteKey(song) ? legacyKey : '';
 }
 
 function isLockedSong(song) {

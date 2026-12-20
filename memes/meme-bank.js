@@ -86,6 +86,7 @@
         return;
       }
       report('已复制正文，正在更新计数…');
+      globalThis.window?.XSLFestivalSkin?.celebrateCopy?.({ message: '已复制烂梗正文', anchor: button, doc: view.doc });
       try {
         const { copies } = await request({ action: 'copy', id: entry.id });
         if (!validCopies(copies)) throw new Error('invalid_response');

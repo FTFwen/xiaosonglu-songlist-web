@@ -17,7 +17,6 @@ import vm from 'node:vm';
 
 const root = new URL('../../', import.meta.url);
 const appSource = await readFile(new URL('js/app.js', root), 'utf8');
-const workshopSource = await readFile(new URL('workshop/js/app.js', root), 'utf8');
 
 function sourceBetween(source, startText, endText) {
   const start = source.indexOf(startText);
@@ -46,7 +45,7 @@ function buildContext(source, { withLibrary }) {
     document: { createElement: () => ({}), head: { appendChild: () => {} } },
   };
   vm.createContext(context);
-  vm.runInContext(`${segment}\n${normalizeSource}\nthis.api = { getSongPinyin, pinyinCache, normalizePinyinForMatch };`, context);
+  vm.runInContext(`${segment}\n${normalizeSource}\nthis.api = { getSongPinyin, pinyinCache, normalizePinyinForMatch, canUsePinyinFallback, loadPinyinPro };`, context);
   return context.api;
 }
 
@@ -79,10 +78,93 @@ test('日文假名不会截断后续匹配（去噪后才能命中）', () => {
   assert.ok(normalized.includes('shaonv'), '去噪后仍能匹配到汉字部分');
 });
 
-test('主站与 workshop 两处实现都带上了这两个修复', () => {
-  for (const [name, source] of [['js/app.js', appSource], ['workshop/js/app.js', workshopSource]]) {
-    assert.match(source, /if \(!window\.pinyinPro\) return \{ full: '', initials: '' \};/, `${name} 缺少「库不可用不落缓存」的保护`);
-    assert.match(source, /function normalizePinyinForMatch/, `${name} 缺少匹配去噪函数`);
-    assert.match(source, /applySongFilters\(\);/, `${name} 的 loadPinyinPro 应在库就绪后补一次重算`);
-  }
+test('主站实现带上了这两个修复（workshop 已迁移至零依赖 Intl.Collator 拼音索引）', () => {
+  assert.match(appSource, /if \(!window\.pinyinPro\) return \{ full: '', initials: '' \};/, 'js/app.js 缺少「库不可用不落缓存」的保护');
+  assert.match(appSource, /function normalizePinyinForMatch/, 'js/app.js 缺少匹配去噪函数');
+  assert.match(appSource, /applySongFilters\(\);/, 'js/app.js 的 loadPinyinPro 应在库就绪后补一次重算');
+});
+
+test('中英/数字混输绝不剥离汉字走拼音回退，避免「a完全不存在的歌名」误命中全库', () => {
+  const api = buildContext(appSource, { withLibrary: true });
+  assert.equal(api.canUsePinyinFallback('a完全不存在的歌名'), false);
+  assert.equal(api.canUsePinyinFallback('1完全不存在的歌名'), false);
+  assert.equal(api.canUsePinyinFallback('Soda纯白'), false);
+  assert.equal(api.canUsePinyinFallback('少女レイ'), false);
+  assert.equal(api.canUsePinyinFallback('shaonv'), true);
+  assert.equal(api.canUsePinyinFallback('smgz'), true);
+  assert.equal(api.canUsePinyinFallback("xi'an"), true);
+  assert.equal(api.canUsePinyinFallback('!!!'), false);
+});
+
+test('拼音索引按 song / artist / mixed 严格隔离，且英文首字母不因前导空格丢失', () => {
+  const segment = sourceBetween(appSource, 'const pinyinCache = new Map();', 'function applySongFilters()');
+  const context = {
+    window: {
+      pinyinPro: {
+        pinyin: (text) => {
+          const map = { 白: 'bai', 鸟: 'niao', 过: 'guo', 河: 'he', 滩: 'tan', 世: 'shi', 末: 'mo', 歌: 'ge', 者: 'zhe', 纯: 'chun', 白2: 'bai' };
+          // 模拟 pinyin-pro nonZh:'consecutive'：连续非汉字合并为单项（可能带前导空格）
+          const out = [];
+          let buf = '';
+          for (const ch of String(text)) {
+            if (map[ch]) {
+              if (buf) { out.push(buf); buf = ''; }
+              out.push(map[ch]);
+            } else {
+              buf += ch;
+            }
+          }
+          if (buf) out.push(buf);
+          return out;
+        },
+      },
+    },
+    document: { createElement: () => ({}), head: { appendChild: () => {} } },
+  };
+  vm.createContext(context);
+  vm.runInContext(`${segment}\nthis.api = { getSongPinyin, normalizePinyinForMatch };`, context);
+
+  const track = { row_key: '白鸟过河滩', display_song_name: '白鸟过河滩', artist: 'ilem' };
+  const songOnly = context.api.getSongPinyin(track, 'song');
+  const artistOnly = context.api.getSongPinyin(track, 'artist');
+  const mixed = context.api.getSongPinyin(track, 'mixed');
+
+  assert.equal(songOnly.full.includes('bainiaoguohetan'), true);
+  assert.equal(songOnly.full.includes('ilem'), false, '歌名模式不得混入歌手拼音');
+  assert.equal(artistOnly.full.includes('ilem'), true);
+  assert.equal(artistOnly.full.includes('bainiao'), false, '歌手模式不得混入歌名拼音');
+  assert.equal(mixed.initials.includes('bnghti'), true, '英文歌手首字母 i 不得丢失');
+});
+
+test('loadPinyinPro 加载失败后清空 Promise 允许断网恢复重试，且脚本路径带版本号', async () => {
+  const segment = sourceBetween(appSource, 'const pinyinCache = new Map();', 'function applySongFilters()');
+  const scripts = [];
+  const context = {
+    window: {},
+    dom: { searchInput: { value: '' } },
+    applySongFilters: () => {},
+    document: {
+      createElement: () => {
+        const el = { src: '', removed: false, remove() { this.removed = true; } };
+        scripts.push(el);
+        return el;
+      },
+      head: { appendChild: () => {} },
+    },
+  };
+  vm.createContext(context);
+  vm.runInContext(`${segment}\nthis.load = loadPinyinPro;`, context);
+
+  const first = context.load();
+  assert.equal(scripts.length, 1);
+  assert.match(scripts[0].src, /js\/pinyin-pro\.js\?v=\d+/, 'pinyin-pro 路径必须带 ?v= 版本号');
+  scripts[0].onerror();
+  await first;
+  assert.equal(scripts[0].removed, true);
+
+  // 失败后再次调用必须重新发起加载，而不是永远复用失败的 Promise
+  const second = context.load();
+  assert.equal(scripts.length, 2, 'onerror 后应清空 pinyinLoadPromise 允许重试');
+  scripts[1].onload();
+  await second;
 });

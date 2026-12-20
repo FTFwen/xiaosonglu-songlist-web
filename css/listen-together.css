@@ -1,6 +1,8 @@
 /* 一起听歌：播放栏入口（桌面端圆形图标按钮，外观继承 .player-btn） */
 .listen-together-launch .icon { width: 16px; height: 16px; }
-.listen-together-launch.active {
+/* 提高特异性，避免在 index.html 内联 <style> 的 .player-btn.active 后加载时被覆盖 */
+.player-bar .player-btn.listen-together-launch.active,
+#listenTogetherLaunch.active {
   color: #3f4d1e;
   background: rgba(185, 205, 108, .42);
   border-color: rgba(101, 119, 49, .45);
@@ -98,10 +100,28 @@
 .listen-room-code { display: block; font-size: 24px; line-height: 1; letter-spacing: .12em; }
 .listen-together-meta { display: flex; gap: 8px; flex-wrap: wrap; }
 .listen-together-meta span { padding: 5px 9px; border-radius: 999px; background: rgba(118, 130, 73, .1); font-size: 12px; }
-.listen-together-status { min-height: 20px; margin: 0; color: var(--muted, #777b69); font-size: 13px; line-height: 1.5; }
-.listen-together-status[data-state="synced"] { color: #567026; }
-.listen-together-status[data-state="error"], .listen-together-status[data-state="offline"] { color: #985a4a; }
-.listen-together-status[data-state="blocked"] { color: #8a681e; }
+.listen-together-status {
+  min-height: 20px;
+  margin: 0 0 13px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(118, 130, 73, .08);
+  color: var(--muted, #777b69);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.listen-together-status[data-state="synced"] {
+  background: rgba(86, 112, 38, .1);
+  color: #567026;
+}
+.listen-together-status[data-state="error"], .listen-together-status[data-state="offline"] {
+  background: rgba(152, 90, 74, .11);
+  color: #985a4a;
+}
+.listen-together-status[data-state="blocked"] {
+  background: rgba(138, 104, 30, .12);
+  color: #8a681e;
+}
 .listen-together-actions { display: flex; justify-content: flex-end; gap: 9px; flex-wrap: wrap; }
 body.listen-together-open { overflow: hidden; }
 @media (max-width: 768px) {
@@ -109,4 +129,8 @@ body.listen-together-open { overflow: hidden; }
   .listen-together-dialog { border-radius: 22px 22px 14px 14px; padding: 18px; }
   .listen-room-code { font-size: 22px; }
   .listen-together-launch { min-width: 38px; padding: 0 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listen-fab-desktop { transition: none; }
+  .listen-fab-desktop:active { transform: none; }
 }

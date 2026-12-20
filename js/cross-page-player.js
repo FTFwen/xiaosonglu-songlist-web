@@ -119,8 +119,55 @@
   }
 
   function favoriteKey(item) {
-    const name = String(item && (item.display_song_name || item.song_name || item.row_key) || '').trim();
+    if (!item) return '';
+    // 与 js/shared.js getFavoriteKey 保持一致：优先使用唯一曲目键（row_key / song_name），避免多版本同名歌撞键
+    const name = String(item.row_key || item.song_name || item.display_song_name || '').trim();
     return name ? `name:${name}` : '';
+  }
+
+  function legacyFavoriteKey(item) {
+    if (!item) return '';
+    const displayName = String(item.display_song_name || '').trim();
+    if (!displayName) return '';
+    const legacyKey = `name:${displayName}`;
+    return legacyKey !== favoriteKey(item) ? legacyKey : '';
+  }
+
+  function favoriteEntryBelongsTo(entry, item, isLegacySlot = false) {
+    if (!entry || typeof entry !== 'object' || !item) return false;
+    const itemKey = favoriteKey(item);
+    if (!itemKey) return false;
+    const entryCanonical = favoriteKey(entry);
+    if (entryCanonical && entryCanonical === itemKey) return true;
+
+    const entryRow = String(entry.row_key || '').trim();
+    const entrySongName = String(entry.song_name || '').trim();
+    const itemRow = String(item.row_key || '').trim();
+    const itemSongName = String(item.song_name || '').trim();
+    const itemDisplay = String(item.display_song_name || '').trim();
+
+    if (entryRow && entryRow !== itemRow && entryRow !== itemSongName) return false;
+    if (entrySongName && entrySongName !== itemSongName && entrySongName !== itemRow) {
+      if (!isLegacySlot || entrySongName !== itemDisplay) return false;
+    }
+    if (entry.song_id != null && item.song_id != null) {
+      return String(entry.song_id) === String(item.song_id);
+    }
+    return true;
+  }
+
+  function activeFavoriteKeys(favorites, item) {
+    if (!favorites || typeof favorites !== 'object' || !item) return [];
+    const keys = [];
+    const canonical = favoriteKey(item);
+    if (canonical && favorites[canonical] && favoriteEntryBelongsTo(favorites[canonical], item, false)) {
+      keys.push(canonical);
+    }
+    const legacy = legacyFavoriteKey(item);
+    if (legacy && favorites[legacy] && favoriteEntryBelongsTo(favorites[legacy], item, true)) {
+      keys.push(legacy);
+    }
+    return keys;
   }
 
   function readFavorites() {
@@ -189,6 +236,7 @@
   let resumeBlocked = false;
   let loadFailed = false;
   let fallbackTime = Math.max(0, Number(saved.currentTime) || 0);
+  let fallbackDuration = Number.isFinite(saved.duration) && saved.duration > 0 ? Number(saved.duration) : 0;
   let playRequestId = 0;
   let loadRequestId = 0;
   let networkRetryAttempted = false;
@@ -295,7 +343,7 @@
   function renderFavorite() {
     const item = currentItem();
     const key = favoriteKey(item);
-    const active = !!key && !!readFavorites()[key];
+    const active = !!key && activeFavoriteKeys(readFavorites(), item).length > 0;
     const favoriteContent = `<span class="xsp-desktop-glyph" aria-hidden="true">${active ? '♥' : '♡'}</span>${playerIcon(active ? 'heart-fill' : 'heart', 'xsp-mobile-only')}`;
     setHtml('favoriteIcon', dom.favorite, favoriteContent);
     dom.favorite.classList.toggle('is-active', active);
@@ -315,6 +363,7 @@
     const paused = audio.paused;
     const controlLabel = paused ? '播放' : '暂停';
     const blocked = resumeBlocked || loadFailed;
+    const hasMobileStatus = !!(noticeText || loadFailed || resumeBlocked);
     setText('name', dom.name, item.display_song_name || item.song_name || '未命名');
     setText('artist', dom.artist, item.artist || '');
     setHtml('toggleIcon', dom.toggle, playbackIcon(paused));
@@ -328,13 +377,17 @@
       rendered.blocked = blocked;
       player.classList.toggle('is-resume-blocked', blocked);
     }
+    if (rendered.mobileStatus !== hasMobileStatus) {
+      rendered.mobileStatus = hasMobileStatus;
+      player.classList.toggle('has-mobile-status', hasMobileStatus);
+    }
     renderMode();
     renderFavorite();
   }
 
   function renderProgress() {
     const time = currentTime();
-    const duration = Number.isFinite(audio.duration) ? audio.duration : (Number(saved.duration) || 0);
+    const duration = Number.isFinite(audio.duration) ? audio.duration : fallbackDuration;
     const currentLabel = formatTime(time);
     const durationLabel = formatTime(duration);
     const max = String(Math.max(1, duration));
@@ -371,7 +424,7 @@
       queue,
       index,
       currentTime: currentTime(),
-      duration: Number.isFinite(audio.duration) ? audio.duration : (Number(saved.duration) || 0),
+      duration: Number.isFinite(audio.duration) ? audio.duration : fallbackDuration,
       volume: audio.volume,
       wantedPlaying: desiredPlaying && !audio.ended,
       playMode,
@@ -384,25 +437,36 @@
     try { sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(payload)); } catch (error) { /* ignore */ }
   }
 
+  function claimCrossPageAudio() {
+    window.dispatchEvent(new CustomEvent('xsl:audio-claim', { detail: { source: 'cross-page-player' } }));
+  }
+
   async function attemptPlay() {
     const requestId = ++playRequestId;
     const requestedSrc = audio.src;
     desiredPlaying = true;
     loadFailed = false;
+    claimCrossPageAudio();
     try {
       await audio.play();
       if (requestId !== playRequestId || audio.src !== requestedSrc) return;
       resumeBlocked = false;
     } catch (error) {
-      if (requestId !== playRequestId || audio.src !== requestedSrc || error && error.name === 'AbortError') return;
+      if (requestId !== playRequestId || audio.src !== requestedSrc || (error && error.name === 'AbortError')) return;
       desiredPlaying = false;
-      resumeBlocked = true;
-      console.info('[跨页续播] 自动播放未能启动，等待用户点击播放。', error && error.name);
+      if (error && error.name === 'NotAllowedError') {
+        resumeBlocked = true;
+        console.info('[跨页续播] 自动播放未能启动，等待用户点击播放。', error.name);
+      } else {
+        resumeBlocked = false;
+        loadFailed = true;
+        console.warn('[跨页续播] 音频播放失败。', error && error.name);
+      }
     }
     render();
   }
 
-  function loadAt(nextIndex, shouldPlay, startAt = 0) {
+  function loadAt(nextIndex, shouldPlay, startAt = 0, keepFallbackDuration = false) {
     index = (nextIndex + queue.length) % queue.length;
     const item = currentItem();
     if (!item) return;
@@ -414,12 +478,14 @@
     loadFailed = false;
     desiredPlaying = shouldPlay;
     fallbackTime = Math.max(0, Number(startAt) || 0);
+    if (!keepFallbackDuration) fallbackDuration = 0;
     networkRetryAttempted = false;
     audio.src = item.src;
     const requestedSrc = audio.src;
     audio.addEventListener('loadedmetadata', () => {
       if (loadId !== loadRequestId || audio.src !== requestedSrc || currentItem() !== item) return;
       const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+      if (duration > 0) fallbackDuration = duration;
       audio.currentTime = duration > 0 ? Math.min(fallbackTime, Math.max(0, duration - 0.15)) : fallbackTime;
       fallbackTime = audio.currentTime;
       render();
@@ -443,6 +509,10 @@
   dom.prev.addEventListener('click', () => playAdjacent(-1));
   dom.next.addEventListener('click', () => playAdjacent(1));
   dom.toggle.addEventListener('click', () => {
+    if (loadFailed) {
+      loadAt(index, true, fallbackTime, true);
+      return;
+    }
     if (audio.paused) attemptPlay();
     else {
       playRequestId += 1;
@@ -462,9 +532,20 @@
     const key = favoriteKey(item);
     if (!item || !key) return;
     const favorites = readFavorites();
-    const removing = !!favorites[key];
-    if (removing) delete favorites[key];
-    else favorites[key] = favoriteSnapshot(item, key);
+    const matchedKeys = activeFavoriteKeys(favorites, item);
+    const removing = matchedKeys.length > 0;
+    if (removing) {
+      matchedKeys.forEach(matchedKey => { delete favorites[matchedKey]; });
+    } else {
+      // 若精确键位被旧存档中的另一版本占用，先将旧条目无损迁到它自己的唯一键位
+      if (favorites[key] && !favoriteEntryBelongsTo(favorites[key], item, false)) {
+        const displacedKey = favoriteKey(favorites[key]);
+        if (displacedKey && displacedKey !== key && !favorites[displacedKey]) {
+          favorites[displacedKey] = { ...favorites[key], key: displacedKey };
+        }
+      }
+      favorites[key] = favoriteSnapshot(item, key);
+    }
     if (!writeFavorites(favorites)) {
       showNotice('中意清单保存失败');
       return;
@@ -489,14 +570,21 @@
   audio.addEventListener('play', () => {
     desiredPlaying = true;
     resumeBlocked = false;
+    loadFailed = false;
+    claimCrossPageAudio();
     renderState();
   });
   audio.addEventListener('pause', renderState);
   audio.addEventListener('timeupdate', () => {
-    fallbackTime = audio.currentTime;
+    if (audio.readyState >= 1 && Number.isFinite(audio.currentTime)) {
+      fallbackTime = audio.currentTime;
+    }
     renderProgress();
   });
-  audio.addEventListener('durationchange', renderProgress);
+  audio.addEventListener('durationchange', () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) fallbackDuration = audio.duration;
+    renderProgress();
+  });
   audio.addEventListener('ended', () => {
     desiredPlaying = false;
     if (playMode === 'single') loadAt(index, true, 0);
@@ -510,8 +598,21 @@
     if (!networkRetryAttempted && isOnline && mediaError &&
         mediaError.code === networkErrorCode && failedSrc.includes('/assets/audio/')) {
       networkRetryAttempted = true;
+      const retryLoadId = loadRequestId;
+      const retryItem = currentItem();
+      const retryTime = currentTime();
+      fallbackTime = retryTime;
       window.setTimeout(() => {
-        if (audio.src !== failedSrc || audio.error !== mediaError) return;
+        if (loadRequestId !== retryLoadId || audio.src !== failedSrc || audio.error !== mediaError) return;
+        fallbackTime = retryTime;
+        audio.addEventListener('loadedmetadata', () => {
+          if (loadRequestId !== retryLoadId || audio.src !== failedSrc || currentItem() !== retryItem) return;
+          const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+          if (duration > 0) fallbackDuration = duration;
+          audio.currentTime = duration > 0 ? Math.min(retryTime, Math.max(0, duration - 0.15)) : retryTime;
+          fallbackTime = audio.currentTime;
+          render();
+        }, { once: true });
         audio.src = failedSrc;
         if (desiredPlaying) attemptPlay();
         else render();
@@ -525,20 +626,78 @@
     render();
   });
 
+  function pauseForExternalAudio(event) {
+    if (event && event.detail && event.detail.source === 'cross-page-player') return;
+    playRequestId += 1;
+    desiredPlaying = false;
+    resumeBlocked = false;
+    if (!audio.paused) audio.pause();
+    renderState();
+  }
+  window.addEventListener('xsl:audio-claim', pauseForExternalAudio);
+  window.addEventListener('xsl:stop-all-audio', pauseForExternalAudio);
+
   window.addEventListener('storage', event => {
     if (event.key === FAVORITES_KEY) renderFavorite();
   });
   window.addEventListener('favorites:shared:changed', renderFavorite);
 
+  window.addEventListener('pagehide', () => {
+    playRequestId += 1;
+    desiredPlaying = false;
+    if (!audio.paused) audio.pause();
+    renderState();
+  });
+
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    const nextHandoff = consumeHandoff();
+    if (nextHandoff) {
+      let nextQueue = (Array.isArray(nextHandoff.queue) ? nextHandoff.queue : []).map(safeItem).filter(Boolean);
+      const nextSong = safeItem(nextHandoff.song);
+      if (!nextQueue.length && nextSong) nextQueue = [nextSong];
+      if (nextQueue.length) {
+        queue = nextQueue;
+        index = Math.min(Math.max(Number(nextHandoff.index) || 0, 0), queue.length - 1);
+        if (nextSong) {
+          const matched = queue.findIndex(item => String(item.song_id) === String(nextSong.song_id) || item.src === nextSong.src);
+          if (matched >= 0) index = matched;
+        }
+        playMode = PLAY_MODE_MAP[nextHandoff.playMode] ? nextHandoff.playMode : playMode;
+        if (Number.isFinite(nextHandoff.volume)) {
+          audio.volume = Math.min(1, Math.max(0, nextHandoff.volume));
+          dom.volume.value = String(Math.round(audio.volume * 100));
+          dom.volume.setAttribute('aria-valuetext', `${Math.round(audio.volume * 100)}%`);
+        }
+        fallbackDuration = Number.isFinite(nextHandoff.duration) && nextHandoff.duration > 0 ? Number(nextHandoff.duration) : 0;
+        const nextPlaying = nextHandoff.wantedPlaying === true;
+        const baseTime = Math.max(0, Number(nextHandoff.currentTime) || 0);
+        const nextElapsed = nextPlaying ? Math.max(0, (Date.now() - nextHandoff.createdAt) / 1000) : 0;
+        loadAt(index, nextPlaying, baseTime + nextElapsed, true);
+        return;
+      }
+    }
+    desiredPlaying = !audio.paused && !audio.ended;
+    render();
+  });
+
   document.addEventListener('click', event => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest && event.target.closest('a[href]');
     if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    const rawHref = (link.getAttribute('href') || '').trim();
+    if (!rawHref || rawHref.startsWith('#')) return;
+    try {
+      const targetUrl = new URL(link.href, window.location.href);
+      if (targetUrl.hash && targetUrl.pathname === window.location.pathname && targetUrl.search === window.location.search) return;
+    } catch (error) {
+      return;
+    }
     const destination = normalizeDestination(link.href);
-    if (!destination || destination === hostDestination && link.getAttribute('href') === '#') return;
+    if (!destination) return;
     writeHandoff(destination);
-  }, { capture: true });
+  });
 
   const elapsed = desiredPlaying ? Math.max(0, (Date.now() - saved.createdAt) / 1000) : 0;
-  loadAt(index, desiredPlaying, fallbackTime + elapsed);
+  loadAt(index, desiredPlaying, fallbackTime + elapsed, true);
 })();

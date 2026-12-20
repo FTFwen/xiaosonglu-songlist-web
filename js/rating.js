@@ -15,7 +15,9 @@
   const STAR_COUNT = 5;
   const SCORE_PER_STAR = 2;
   const MAX_KEYS_PER_REQUEST = 64;
+  const MAX_CACHE_ENTRIES = 2000;
   const MAX_SUBMIT_RETRIES = 3;
+  const REQUEST_TIMEOUT_MS = 15000;
   const OBSERVER_ROOT_MARGIN = '320px';
   const POPOVER_GAP = 6;
   const POPOVER_MARGIN = 10;
@@ -24,15 +26,17 @@
   const HINT_OFFLINE = '离线预览不评分';
   const HINT_SAVING = '保存中…';
 
-  const entryCache = new Map();  // songKey -> { average, count, own, identified, loaded, pending, error }
-  const inflight = new Map();    // requestKey -> Promise
-  const submitQueue = new Map(); // songKey -> Promise
-  const tracked = new WeakSet(); // 已交给 IntersectionObserver 的卡片
+  const entryCache = new Map();        // songKey -> { average, count, own, identified, loaded, pending, error, submitError }
+  const inflight = new Map();          // requestKey -> Promise
+  const submitQueue = new Map();       // songKey -> Promise
+  const submitPendingCount = new Map(); // songKey -> number
+  let tracked = new WeakSet();         // 已交给 IntersectionObserver 的卡片
 
   let observer = null;
   let offline = false;
   let flushScheduled = false;
-  let popover = null;            // { el, card, songKey, preview, busy, identified, error, lastFocus }
+  let popover = null;                  // { id, submitToken, el, anchor, songKey, preview, busy, error, lastFocus }
+  let popoverSeq = 0;
 
   const VISITOR_STORAGE_KEY = 'xsl.rating.visitor.v1';
 
@@ -79,11 +83,18 @@
       + body + '</svg>';
   }
 
+  function starState(score, starIndex) {
+    const got = (Number(score) || 0) - starIndex * SCORE_PER_STAR;
+    if (got <= 0) return 'empty';
+    if (got >= SCORE_PER_STAR) return 'full';
+    return 'half';
+  }
+
   // 每颗星按得分取三种状态：0 分空星、满 2 分满星、1 分半星（共用同一套路径，所以一定对得齐）。
   function starIconMarkup(score, starIndex) {
-    const got = (Number(score) || 0) - starIndex * SCORE_PER_STAR;
-    if (got <= 0) return starSvg('<path d="' + STAR_FULL_PATH + '"></path>', 'is-empty');
-    if (got >= SCORE_PER_STAR) return starSvg('<path d="' + STAR_FULL_PATH + '"></path>', 'is-full');
+    const state = starState(score, starIndex);
+    if (state === 'empty') return starSvg('<path d="' + STAR_FULL_PATH + '"></path>', 'is-empty');
+    if (state === 'full') return starSvg('<path d="' + STAR_FULL_PATH + '"></path>', 'is-full');
     return starSvg('<path d="' + STAR_LEFT_PATH + '"></path><path d="' + STAR_RIGHT_PATH + '"></path>', 'is-half');
   }
 
@@ -91,6 +102,28 @@
   // label 为空就不画标签（弹窗里不需要）；卡片和播放栏都传「均分 / 我的」。
   function paintStars(container, score, pickable, label) {
     if (!container) return;
+    if (pickable && !label) {
+      const existing = container.querySelectorAll('.rating-star.is-pick');
+      if (existing.length === STAR_COUNT) {
+        for (let i = 0; i < STAR_COUNT; i++) {
+          const btn = existing[i];
+          const on = (Number(score) || 0) > i * SCORE_PER_STAR;
+          const state = starState(score, i);
+          btn.classList.toggle('is-on', on);
+          if (btn.dataset.starState !== state) {
+            btn.dataset.starState = state;
+            const oldSvg = btn.querySelector('.rating-star-shape');
+            if (oldSvg) {
+              const holder = document.createElement('span');
+              holder.innerHTML = starIconMarkup(score, i);
+              const nextSvg = holder.firstChild;
+              if (nextSvg) oldSvg.replaceWith(nextSvg);
+            }
+          }
+        }
+        return;
+      }
+    }
     let html = label ? '<span class="rating-label">' + label + '</span>' : '';
     for (let i = 0; i < STAR_COUNT; i++) {
       const on = (Number(score) || 0) > i * SCORE_PER_STAR ? ' is-on' : '';
@@ -100,9 +133,11 @@
       }
       const halfScore = i * SCORE_PER_STAR + 1;
       const fullScore = (i + 1) * SCORE_PER_STAR;
+      const state = starState(score, i);
       html += '<button type="button" class="rating-star is-pick' + on + '"'
         + ' data-rating-half="' + halfScore + '" data-rating-full="' + fullScore + '"'
-        + ' aria-label="' + halfScore + ' 分">'
+        + ' data-star-state="' + state + '"'
+        + ' aria-label="' + halfScore + ' 或 ' + fullScore + ' 分">'
         + '<span class="rating-star-hit half" data-rating-half="' + halfScore + '" aria-hidden="true"></span>'
         + '<span class="rating-star-hit full" data-rating-full="' + fullScore + '" aria-hidden="true"></span>'
         + starIconMarkup(score, i)
@@ -113,6 +148,10 @@
 
   /* ---------- 缓存 ---------- */
 
+  function normalizeSongKey(value) {
+    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  }
+
   function cacheEntry(songKey, patch) {
     const next = Object.assign({
       average: 0,
@@ -122,9 +161,10 @@
       loaded: false,
       pending: false,
       error: '',
+      submitError: '',
     }, entryCache.get(songKey) || {}, patch || {});
     entryCache.set(songKey, next);
-    if (entryCache.size > 400) {
+    if (entryCache.size > MAX_CACHE_ENTRIES) {
       const oldest = entryCache.keys().next().value;
       if (oldest !== undefined && oldest !== songKey) entryCache.delete(oldest);
     }
@@ -162,14 +202,21 @@
       .replace('<span class="rating-avg-text">读取中…</span>', '<span class="rating-avg-text"></span>');
   }
 
-  // 评分控件的挂载点：卡片是 [data-rating-host] 子元素；播放栏本身就是 data-rating-root。
+  // 评分控件的挂载点：卡片内部有 [data-rating-host] 子元素；播放栏 #playerRatingHost 自身就是 [data-rating-host]。
   function ratingRootOf(el) {
-    const child = el.querySelector('[data-rating-host]');
-    if (child) {
-      if (!child.querySelector('[data-rating-root]')) child.innerHTML = cardMarkup();
-      return child.querySelector('[data-rating-root]');
+    if (!el) return null;
+    const host = el.hasAttribute && el.hasAttribute('data-rating-host')
+      ? el
+      : el.querySelector('[data-rating-host]');
+    if (host) {
+      let root = host.querySelector('[data-rating-root]');
+      if (!root) {
+        host.innerHTML = cardMarkup();
+        root = host.querySelector('[data-rating-root]');
+      }
+      return root;
     }
-    if (el.hasAttribute('data-rating-root')) return el;
+    if (el.hasAttribute && el.hasAttribute('data-rating-root')) return el;
     return null;
   }
 
@@ -183,6 +230,8 @@
     if (!el.isConnected) return;
     const songKey = songKeyOfCard(el);
     const entry = entryCache.get(songKey) || cacheEntry(songKey, offline ? { loaded: true, error: HINT_OFFLINE } : {});
+    const root = el.hasAttribute && el.hasAttribute('data-rating-root') ? el : el.querySelector('[data-rating-root]');
+    if (root) root.classList.remove('is-idle');
     const averageLine = el.querySelector('[data-rating-average]');
     const ownBtn = el.querySelector('[data-rating-open]');
     if (!averageLine || !ownBtn) return;
@@ -219,7 +268,7 @@
     ownBtn.classList.toggle('is-locked', !pickable);
     ownBtn.disabled = !pickable;
     ownBtn.title = pickable
-      ? (own > 0 ? '点击修改我的评分' : '点击给小松绿打分')
+      ? (entry.submitError || (own > 0 ? '点击修改我的评分' : '点击给小松绿打分'))
       : (offline ? HINT_OFFLINE : entry.error ? entry.error : HINT_UNIDENTIFIED);
     // 打分中显示省略号（两处都一样，播放栏更短）
     if (entry.pending) ownText.textContent = '…';
@@ -273,6 +322,15 @@
 
   /* ---------- 数据获取 ---------- */
 
+  function fetchWithTimeout(url, options, timeoutMs) {
+    const ms = timeoutMs || REQUEST_TIMEOUT_MS;
+    if (typeof AbortController === 'undefined') return fetch(url, options);
+    const controller = new AbortController();
+    const timer = setTimeout(function () { controller.abort(); }, ms);
+    const opts = Object.assign({}, options || {}, { signal: controller.signal });
+    return fetch(url, opts).finally(function () { clearTimeout(timer); });
+  }
+
   function applyPayload(payload) {
     const items = payload && payload.items && typeof payload.items === 'object' ? payload.items : null;
     const identified = payload ? payload.identified !== false : true;
@@ -286,7 +344,7 @@
         own: Number(item.own) || 0,
         identified: identified,
         loaded: true,
-        pending: false,
+        pending: (submitPendingCount.get(songKey) || 0) > 0,
         error: '',
       });
       renderAllForKey(songKey);
@@ -302,13 +360,21 @@
     keys.forEach(function (key) { url.searchParams.append('key', key); });
     const promise = (async function () {
       const token = ratingVisitorToken();
-      const response = await fetch(url.toString(), {
+      const response = await fetchWithTimeout(url.toString(), {
         cache: 'no-store',
         headers: token ? { 'x-rating-visitor': token } : {},
       });
       if (!response.ok) throw new Error('http ' + response.status);
       const payload = await response.json();
       applyPayload(payload);
+      const identified = payload ? payload.identified !== false : true;
+      keys.forEach(function (songKey) {
+        const cur = entryCache.get(songKey);
+        if (!cur || !cur.loaded) {
+          cacheEntry(songKey, { identified: identified, loaded: true, error: '' });
+          renderAllForKey(songKey);
+        }
+      });
       return payload;
     })();
     inflight.set(requestKey, promise);
@@ -322,26 +388,74 @@
      分片之间限制并发，避免一瞬间打出十几个请求。 */
   const ALL_BUCKET_CONCURRENCY = 3;
   let allLoadPromise = null;
+  let allLoadInflightKeys = new Set();
 
   function allRatingKeys() {
     const keys = [];
+    const seen = new Set();
     document.querySelectorAll('.song-item[data-rating-key]').forEach(function (el) {
       const songKey = songKeyOfCard(el);
-      if (songKey) keys.push(songKey);
+      if (songKey && !seen.has(songKey)) {
+        seen.add(songKey);
+        keys.push(songKey);
+      }
     });
     return keys;
   }
 
-  // force=true 时重新拉取（例如用户改完分想重新按评分排序）。
-  // 成功后必须**保住**这个 Promise 的缓存：调用方（按评分排序）会在数据到齐后重排，
-  // 重排又会调用 loadAll，如果此时缓存被清空就会「拉取 → 重排 → 又拉取」无限循环。
-  function loadAll(force) {
-    if (!force && allLoadPromise) return allLoadPromise;
-    if (offline) { allLoadPromise = Promise.resolve(0); return allLoadPromise; }
+  // 支持 loadAll(keys, force) / loadAll(force) 两种调用方式：
+  // 优先接收 app.js 传入的全量歌单 keys，未传时回退扫描 DOM；
+  // 仅按未加载差集补拉（已加载的直接复用缓存），部分/全部失败时允许后续重试。
+  function loadAll(explicitKeysOrForce, forceFlag) {
+    if (offline) return Promise.resolve(0);
 
-    const keys = allRatingKeys();
+    let explicitKeys = null;
+    let force = false;
+    if (Array.isArray(explicitKeysOrForce)) {
+      explicitKeys = explicitKeysOrForce;
+      force = forceFlag === true;
+    } else if (explicitKeysOrForce && typeof explicitKeysOrForce === 'object' && Array.isArray(explicitKeysOrForce.keys)) {
+      explicitKeys = explicitKeysOrForce.keys;
+      force = explicitKeysOrForce.force === true || forceFlag === true;
+    } else {
+      force = explicitKeysOrForce === true;
+    }
+
+    const rawKeys = explicitKeys ? explicitKeys : allRatingKeys();
+    const keys = [];
+    const seen = new Set();
+    rawKeys.forEach(function (raw) {
+      const songKey = normalizeSongKey(raw);
+      if (songKey && !seen.has(songKey)) {
+        seen.add(songKey);
+        keys.push(songKey);
+      }
+    });
+
+    const missing = force
+      ? keys
+      : keys.filter(function (songKey) {
+        const entry = entryCache.get(songKey);
+        return !entry || !entry.loaded || !!entry.error;
+      });
+
+    if (!missing.length) {
+      return allLoadPromise ? allLoadPromise.then(function () { return 0; }, function () { return 0; }) : Promise.resolve(0);
+    }
+
+    if (!force && allLoadPromise && missing.every(function (k) { return allLoadInflightKeys.has(k); })) {
+      return allLoadPromise;
+    }
+
+    const toFetch = force
+      ? missing
+      : missing.filter(function (k) { return !allLoadInflightKeys.has(k); });
+    const prevPromise = allLoadPromise;
+
+    if (!toFetch.length) return prevPromise || Promise.resolve(0);
+
     const byBucket = new Map();
-    keys.forEach(function (songKey) {
+    toFetch.forEach(function (songKey) {
       const bucket = ratingBucketOf(songKey);
       if (!byBucket.has(bucket)) byBucket.set(bucket, []);
       byBucket.get(bucket).push(songKey);
@@ -354,9 +468,12 @@
       }
     });
 
+    toFetch.forEach(function (k) { allLoadInflightKeys.add(k); });
+
     const promise = (async function () {
       let index = 0;
       let loaded = 0;
+      let failed = false;
       async function worker() {
         while (index < tasks.length) {
           const chunk = tasks[index];
@@ -365,9 +482,11 @@
             await fetchKeys(chunk);
             loaded += chunk.length;
           } catch (error) {
-            // 单块失败不阻断整体：这一批按 0 分处理，排序会把它放到最后
+            failed = true;
+            // 单块失败不阻断整体，但保留 loaded: false 以便后续重试或重连恢复
             chunk.forEach(function (songKey) {
-              cacheEntry(songKey, { loaded: true, error: '评分暂时读不到' });
+              cacheEntry(songKey, { loaded: false, error: '评分暂时读不到' });
+              renderAllForKey(songKey);
             });
           }
         }
@@ -375,26 +494,31 @@
       const workers = [];
       for (let i = 0; i < Math.min(ALL_BUCKET_CONCURRENCY, tasks.length); i += 1) workers.push(worker());
       await Promise.all(workers);
+      if (prevPromise) {
+        try { await prevPromise; } catch (error) { /* ignore */ }
+      }
+      if (failed && allLoadPromise === promise) allLoadPromise = null;
       return loaded;
     })();
 
     allLoadPromise = promise;
-    // 只在失败时放开重试；成功的结果一直留着复用
-    promise.catch(function () {
+    const cleanup = function () {
+      toFetch.forEach(function (k) { allLoadInflightKeys.delete(k); });
       if (allLoadPromise === promise) allLoadPromise = null;
-    });
+    };
+    promise.then(cleanup, cleanup);
     return promise;
   }
 
   // 同步读取某首歌的均分（必须先 await loadAll()，否则可能拿到 0）
   function averageOf(songKey) {
-    const entry = entryCache.get(String(songKey || '').trim());
+    const entry = entryCache.get(normalizeSongKey(songKey));
     if (!entry || !entry.loaded || !Number(entry.count)) return 0;
     return Number(entry.average) || 0;
   }
 
   function countOf(songKey) {
-    const entry = entryCache.get(String(songKey || '').trim());
+    const entry = entryCache.get(normalizeSongKey(songKey));
     return entry && entry.loaded ? Number(entry.count) || 0 : 0;
   }
 
@@ -421,7 +545,7 @@
         const chunk = keys.slice(i, i + MAX_KEYS_PER_REQUEST);
         fetchKeys(chunk).catch(function () {
           chunk.forEach(function (songKey) {
-            cacheEntry(songKey, { loaded: true, error: '平均分暂时读不到' });
+            cacheEntry(songKey, { loaded: false, error: '平均分暂时读不到' });
             renderAllForKey(songKey);
           });
         });
@@ -442,16 +566,26 @@
   function submitErrorText(status, payload) {
     const code = payload && payload.error ? String(payload.error) : '';
     if (status === 429) return '点得有点快，等一下再打分呀';
-    if (code === 'cannot identify client ip') return '这次认不出你，换个网络再试试';
+    if (code === 'cannot identify client ip' || code === 'invalid or missing rating visitor') {
+      return '这次认不出你，换个网络再试试';
+    }
+    if (status === 507 || status === 413 || code === 'store is full') {
+      return '评分存储空间已满，请稍后再试';
+    }
+    if ((status === 400 || status === 404) && (code === 'invalid key' || code === 'unknown song' || code === 'song not found' || status === 404)) {
+      return '这首歌暂时不能评分';
+    }
     return '打分没保存上，请再试一次';
   }
 
-  // 服务端的「多人同时打分」冲突是暂时性的，客户端再补两次：
-  // 明细已经落盘时重试等价于幂等补偿，不会重复计数。
+  // 仅对瞬态 CAS 冲突（409 busy/conflict）与临时 5xx（500/502/503/504）重试；
+  // 4xx（含 400/403/404/413/429）与 507 立即返回不重试。
   function isRetryable(status, payload) {
-    if (status !== 409) return true; // 网络类失败也值得重试
-    const code = payload && payload.error ? String(payload.error) : '';
-    return code.indexOf('busy') >= 0 || code.indexOf('conflict') >= 0;
+    if (status === 409) {
+      const code = payload && payload.error ? String(payload.error) : '';
+      return code.indexOf('busy') >= 0 || code.indexOf('conflict') >= 0;
+    }
+    return status === 500 || status === 502 || status === 503 || status === 504;
   }
 
   function delay(ms) {
@@ -463,14 +597,19 @@
     if (!token) return { ok: false, retryable: false, message: HINT_UNIDENTIFIED };
     let response;
     try {
-      response = await fetch(API_BASE, {
+      response = await fetchWithTimeout(API_BASE, {
         method: 'PUT',
         cache: 'no-store',
         headers: { 'content-type': 'application/json', 'x-rating-visitor': token },
         body: JSON.stringify({ key: songKey, score: score, confirmRemove: confirmRemove === true }),
       });
     } catch (error) {
-      return { ok: false, retryable: true, message: '网络不太好，打分没保存上' };
+      const isTimeout = error && error.name === 'AbortError';
+      return {
+        ok: false,
+        retryable: true,
+        message: isTimeout ? '请求超时，打分没保存上' : '网络不太好，打分没保存上',
+      };
     }
     let payload = null;
     try { payload = await response.json(); } catch (error) { payload = null; }
@@ -497,20 +636,25 @@
 
   // 同一首歌的提交串行化：连着点星星时按顺序落库，不会互相覆盖。
   function applyScore(songKey, score, confirmRemove) {
-    cacheEntry(songKey, { pending: true, error: '' });
+    submitPendingCount.set(songKey, (submitPendingCount.get(songKey) || 0) + 1);
+    cacheEntry(songKey, { pending: true, submitError: '' });
     renderAllForKey(songKey);
     const previous = submitQueue.get(songKey) || Promise.resolve();
     const run = function () { return putScore(songKey, score, confirmRemove); };
     const task = previous.then(run, run);
     submitQueue.set(songKey, task.catch(function () {}));
     return task.then(function (result) {
+      const remaining = Math.max(0, (submitPendingCount.get(songKey) || 1) - 1);
+      if (remaining === 0) submitPendingCount.delete(songKey);
+      else submitPendingCount.set(songKey, remaining);
       if (result.ok) {
         cacheEntry(songKey, {
           average: result.average, count: result.count, own: result.own,
-          loaded: true, pending: false, error: '',
+          loaded: true, pending: remaining > 0, error: '', submitError: '',
         });
       } else {
-        cacheEntry(songKey, { pending: false, error: result.message });
+        // 提交错误单独记录在 submitError，不覆盖卡片全站均分与拉取错误字段
+        cacheEntry(songKey, { pending: remaining > 0, submitError: result.message });
       }
       renderAllForKey(songKey);
       return result;
@@ -556,8 +700,17 @@
   function openPopover(anchor) {
     if (!anchor || !anchor.isConnected || offline) return;
     const songKey = songKeyOfCard(anchor);
-    const entry = entryCache.get(songKey);
+    if (!songKey) return;
+    let entry = entryCache.get(songKey);
+    const needsFetch = !entry || !entry.loaded || !!entry.error;
+    if (!entry) entry = cacheEntry(songKey, {});
     if (!canRate(entry)) return;
+    if (needsFetch) {
+      fetchKeys([songKey]).catch(function () {
+        cacheEntry(songKey, { loaded: false, error: '平均分暂时读不到' });
+        renderAllForKey(songKey);
+      });
+    }
 
     closePopover(true);
     const el = document.createElement('div');
@@ -566,6 +719,8 @@
     document.body.appendChild(el);
 
     popover = {
+      id: ++popoverSeq,
+      submitToken: 0,
       el: el,
       anchor: anchor,
       songKey: songKey,
@@ -596,8 +751,10 @@
     if (title) title.textContent = songNameOfCard(popover.anchor) || popover.songKey;
 
     const starsWrap = el.querySelector('[data-rating-pop-stars]');
-    if (!popover.busy) paintStars(starsWrap, shown, true);
-    else starsWrap.classList.add('is-busy');
+    if (starsWrap) {
+      starsWrap.classList.toggle('is-busy', popover.busy);
+      if (!popover.busy) paintStars(starsWrap, shown, true);
+    }
     el.classList.toggle('is-busy', popover.busy);
 
     const value = el.querySelector('[data-rating-pop-value]');
@@ -671,21 +828,34 @@
     syncPopover();
   }
 
+  function keyboardStarScore(star) {
+    const half = Number(star.getAttribute('data-rating-half')) || 0;
+    const full = Number(star.getAttribute('data-rating-full')) || 0;
+    if (popover && (popover.preview === half || popover.preview === full)) return popover.preview;
+    return (popover && popover.preview > 0) ? popover.preview : full;
+  }
+
   function submitFromPopover(score, confirmRemove) {
     if (!popover || popover.busy) return;
-    const songKey = popover.songKey;
-    popover.busy = true;
-    popover.error = '';
-    popover.preview = 0;
+    const activePopover = popover;
+    const token = ++activePopover.submitToken;
+    const songKey = activePopover.songKey;
+    activePopover.busy = true;
+    activePopover.error = '';
+    activePopover.preview = 0;
     syncPopover();
     applyScore(songKey, score, confirmRemove).then(function (result) {
-      if (!popover || popover.songKey !== songKey) return;
-      popover.busy = false;
+      if (popover !== activePopover || activePopover.submitToken !== token) {
+        if (result.ok) showToast(score > 0 ? '已记录 ' + score + ' 分' : '已清除评分');
+        else if (result.message) showToast(result.message);
+        return;
+      }
+      activePopover.busy = false;
       if (result.ok) {
         closePopover(true);
         showToast(score > 0 ? '已记录 ' + score + ' 分' : '已清除评分');
       } else {
-        popover.error = result.message;
+        activePopover.error = result.message;
         syncPopover();
       }
     });
@@ -724,7 +894,7 @@
       if (star) {
         event.preventDefault();
         event.stopPropagation();
-        const score = popoverStarScore(star, event);
+        const score = event.detail === 0 ? keyboardStarScore(star) : popoverStarScore(star, event);
         if (score) submitFromPopover(score, false);
         return;
       }
@@ -803,6 +973,22 @@
       const next = Math.max(1, Math.min(10, current + (event.key === 'ArrowRight' ? 1 : -1)));
       event.preventDefault();
       previewPopover(next);
+      const stars = popover.el.querySelectorAll('.rating-pop-stars .rating-star.is-pick');
+      const targetStar = stars[Math.floor((next - 1) / SCORE_PER_STAR)];
+      if (targetStar && document.activeElement !== targetStar && typeof targetStar.focus === 'function') {
+        try { targetStar.focus({ preventScroll: true }); } catch (error) { targetStar.focus(); }
+      }
+      return;
+    }
+    if ((event.key === 'Enter' || event.key === ' ') && !popover.busy) {
+      const activeEl = document.activeElement;
+      const star = activeEl && activeEl.closest ? activeEl.closest('.rating-pop-stars .rating-star.is-pick') : null;
+      if (star && popover.el.contains(star)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const score = keyboardStarScore(star);
+        if (score) submitFromPopover(score, false);
+      }
     }
   }
 
@@ -869,11 +1055,18 @@
       host.setAttribute('data-rating-compact', '');
       // 播放栏只显示当前这一首，不需要等滚动，直接标成已加载
       host.dataset.ratingLoaded = '1';
-      // 播放栏本身就是容器（卡片是内部有 [data-rating-host] 子元素），所以这里显式挂载
-      if (!ratingRootOf(host)) host.innerHTML = cardMarkup();
+      // 必须在 renderCard(host) 之前判断缓存，避免占位项写入后让拉取变成死代码
+      const existing = entryCache.get(key);
+      const needsFetch = !offline && (!existing || !existing.loaded || !!existing.error);
+      const root = ratingRootOf(host);
+      if (root) root.classList.remove('is-idle');
       renderCard(host);
-      const entry = entryCache.get(key);
-      if (!entry) fetchKeys([key]).catch(function () {});
+      if (needsFetch) {
+        fetchKeys([key]).catch(function () {
+          cacheEntry(key, { loaded: false, error: '平均分暂时读不到' });
+          renderAllForKey(key);
+        });
+      }
     } else {
       host.removeAttribute('data-rating-key');
       host.removeAttribute('data-rating-name');
@@ -903,10 +1096,38 @@
     }
 
     window.addEventListener('online', function () {
-      document.querySelectorAll('.song-item[data-rating-loaded]').forEach(function (el) {
-        delete el.dataset.ratingLoaded;
-        delete el.dataset.ratingVisible;
+      entryCache.forEach(function (entry, songKey) {
+        if (entry && (entry.error || !entry.loaded)) {
+          entryCache.set(songKey, Object.assign({}, entry, { loaded: false, error: '' }));
+        }
       });
+      allLoadPromise = null;
+      allLoadInflightKeys.clear();
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      tracked = new WeakSet();
+      document.querySelectorAll('.song-item[data-rating-key]').forEach(function (el) {
+        const songKey = songKeyOfCard(el);
+        const entry = songKey ? entryCache.get(songKey) : null;
+        if (!entry || !entry.loaded) {
+          delete el.dataset.ratingLoaded;
+          delete el.dataset.ratingVisible;
+        }
+      });
+      const playerHost = playerRatingEl();
+      if (playerHost) {
+        const playerKey = songKeyOfCard(playerHost);
+        const playerEntry = playerKey ? entryCache.get(playerKey) : null;
+        if (playerKey && (!playerEntry || !playerEntry.loaded)) {
+          renderCard(playerHost);
+          fetchKeys([playerKey]).catch(function () {
+            cacheEntry(playerKey, { loaded: false, error: '平均分暂时读不到' });
+            renderAllForKey(playerKey);
+          });
+        }
+      }
       scan();
     });
 
@@ -942,6 +1163,7 @@
       averageOf: averageOf,
       countOf: countOf,
     };
+    window.XSLRating = window.__XSL_RATING;
   }
 
   // file:// 离线预览时接口不可用，直接退回只读展示，避免一直转圈。

@@ -21,6 +21,50 @@ const DETAIL_WRITE_ATTEMPTS = 8;
 const AGG_WRITE_ATTEMPTS = 8;
 const RETRY_BASE_MS = 60;
 const RETRY_MAX_MS = 800;
+const CATALOG_CACHE_TTL_MS = 60 * 1000;
+const UNSAFE_KEYS = new Set(['__proto__', 'prototype', 'constructor']);
+
+// 与 js/app.js 中 DERIVATIVE_TRACKS 保持同步的 15 首内置二创曲目评分键。
+export const DERIVATIVE_SONG_KEYS = new Set([
+  '小松绿-云烟成雨',
+  '小松绿-单相思',
+  '小松绿-江南',
+  '小松绿-群青',
+  '小松绿-雨爱',
+  '小松绿-不问天',
+  '小松绿-世末积雨云',
+  '小松绿-失落沙洲',
+  '小松绿-春天的芭蕾',
+  '小松绿-梦境与魔女',
+  '小松绿-神曼波',
+  '小松绿-心墙',
+  '小松绿-天狼星的心脏',
+  '小松绿-茉莉雨',
+  '小松绿-マリーの架空世界',
+]);
+
+export class RatingStorageError extends Error {
+  constructor(status, code, message) {
+    super(message || code);
+    this.name = 'RatingStorageError';
+    this.status = status;
+    this.code = code;
+  }
+}
+
+function isUnsafeKey(key) {
+  return UNSAFE_KEYS.has(key);
+}
+
+function toNullProtoDict(source) {
+  const out = Object.create(null);
+  if (!source || typeof source !== 'object' || Array.isArray(source)) return out;
+  for (const key of Object.keys(source)) {
+    if (isUnsafeKey(key)) continue;
+    out[key] = source[key];
+  }
+  return out;
+}
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -52,10 +96,53 @@ export function bucketOf(songKey) {
 export function normalizeSongKey(raw) {
   const text = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
   if (!text) return '';
+  if (isUnsafeKey(text)) return '';
   if ([...text].length > MAX_KEY_LENGTH) return '';
   if (new TextEncoder().encode(text).byteLength > MAX_KEY_BYTES) return '';
   if (/[\u0000-\u001f\u007f]/.test(text)) return '';
   return text;
+}
+
+const catalogCache = new WeakMap();
+
+// 从 env.ASSETS 校验 songKey 是否属于真实曲库或 15 首内置二创；
+// 在无 env.ASSETS 的单元测试环境中优雅放行。
+export async function validateSongKeyInCatalog(context, songKey) {
+  const assets = context && context.env && context.env.ASSETS;
+  if (typeof assets?.fetch !== 'function') {
+    return { ok: true, skipped: true };
+  }
+  if (DERIVATIVE_SONG_KEYS.has(songKey)) {
+    return { ok: true };
+  }
+  const now = Date.now();
+  let cached = catalogCache.get(assets);
+  if (!cached || now >= cached.expiresAt) {
+    let data;
+    try {
+      const url = new URL('/data/xiaosonglu/song_catalog.json', context.request.url);
+      const res = await assets.fetch(new Request(url, { headers: { accept: 'application/json' } }));
+      if (!res.ok) return { ok: false, status: 503, error: 'catalog unavailable' };
+      data = await res.json();
+    } catch (error) {
+      return { ok: false, status: 503, error: 'catalog unavailable' };
+    }
+    if (!data || typeof data !== 'object' || !Array.isArray(data.songs)) {
+      return { ok: false, status: 503, error: 'catalog invalid' };
+    }
+    const keys = new Set(DERIVATIVE_SONG_KEYS);
+    for (const song of data.songs) {
+      if (!song || typeof song !== 'object') continue;
+      for (const field of [song.display_song_name, song.song_name, song.row_key]) {
+        const normalized = normalizeSongKey(field);
+        if (normalized) keys.add(normalized);
+      }
+    }
+    cached = { keys, expiresAt: now + CATALOG_CACHE_TTL_MS };
+    catalogCache.set(assets, cached);
+  }
+  if (cached.keys.has(songKey)) return { ok: true };
+  return { ok: false, status: 404, error: 'unknown song' };
 }
 
 // 评分接受 1-10 的任意整数分（半颗星就是 1 分），0 表示撤销。
@@ -107,9 +194,10 @@ function normalizeDistribution(raw) {
 
 // 访客自己的评分只回给他本人，同一分片里其他人的明细不下发。
 export function ownScoreOf(details, clientId, songKey) {
-  if (!details || !clientId) return 0;
+  if (!details || !clientId || !songKey || isUnsafeKey(clientId) || isUnsafeKey(songKey)) return 0;
+  if (!Object.prototype.hasOwnProperty.call(details, clientId)) return 0;
   const own = details[clientId];
-  if (!own || typeof own !== 'object') return 0;
+  if (!own || typeof own !== 'object' || !Object.prototype.hasOwnProperty.call(own, songKey)) return 0;
   const record = own[songKey];
   if (!record || typeof record !== 'object') return 0;
   const score = Number(record.score);
@@ -118,20 +206,37 @@ export function ownScoreOf(details, clientId, songKey) {
 
 // 一次 get 同时拿到「快照」和它的 ETag：二者必须来自同一个版本，
 // 否则会出现「读旧快照 → 中途别人写入 → head 取到新 ETag → 条件写入通过并覆盖别人」的丢失更新。
+// 流读取或 JSON 解析失败时必须抛结构化 503 错误，绝不返回 { data: null, etag } 触发清库覆写。
 async function readShard(env, key) {
-  const object = await env.xsl_buttons.get(key);
+  const bucket = env && env.xsl_buttons;
+  if (typeof bucket?.get !== 'function' || typeof bucket?.put !== 'function') {
+    throw new RatingStorageError(503, 'storage_unavailable', 'rating storage unavailable');
+  }
+  let object;
+  try {
+    object = await bucket.get(key);
+  } catch (error) {
+    throw new RatingStorageError(503, 'storage_unavailable', 'rating storage unavailable');
+  }
   if (!object) return { data: null, etag: '' };
   const etag = etagOf(object);
-  try {
-    const parsed = JSON.parse(await object.text());
-    return { data: parsed && typeof parsed === 'object' ? parsed : null, etag };
-  } catch (error) {
-    return { data: null, etag };
+  if (!etag) {
+    throw new RatingStorageError(503, 'storage_unavailable', 'rating shard missing etag');
   }
+  let parsed;
+  try {
+    parsed = JSON.parse(await object.text());
+  } catch (error) {
+    throw new RatingStorageError(503, 'shard_corrupt', 'rating shard is corrupted');
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new RatingStorageError(503, 'shard_corrupt', 'rating shard has invalid structure');
+  }
+  return { data: parsed, etag };
 }
 
 function songsOf(shard) {
-  return shard && shard.songs && typeof shard.songs === 'object' ? shard.songs : {};
+  return toNullProtoDict(shard && shard.songs);
 }
 
 function byteLengthOf(text) {
@@ -139,7 +244,29 @@ function byteLengthOf(text) {
 }
 
 function detailsOf(shard) {
-  return shard && shard.details && typeof shard.details === 'object' ? shard.details : {};
+  return toNullProtoDict(shard && shard.details);
+}
+
+function computeSongAggregate(details, songKey) {
+  let total = 0;
+  let count = 0;
+  const distribution = Object.create(null);
+  if (details && typeof details === 'object' && !isUnsafeKey(songKey)) {
+    for (const owner of Object.keys(details)) {
+      if (isUnsafeKey(owner)) continue;
+      const own = details[owner];
+      if (!own || typeof own !== 'object' || !Object.prototype.hasOwnProperty.call(own, songKey)) continue;
+      const record = own[songKey];
+      if (!record || typeof record !== 'object') continue;
+      const score = Number(record.score);
+      if (!Number.isInteger(score) || score < 1 || score > 10) continue;
+      total += score;
+      count += 1;
+      const key = String(score);
+      distribution[key] = (distribution[key] || 0) + 1;
+    }
+  }
+  return { total, count, distribution };
 }
 
 function etagOf(metadata) {
@@ -156,16 +283,24 @@ function bareEtag(value) {
 
 async function putJson(env, key, payload, onlyIf) {
   const body = JSON.stringify(payload);
-  if (byteLengthOf(body) > MAX_SHARD_BYTES) return null;
-  return env.xsl_buttons.put(key, body, {
-    httpMetadata: { contentType: 'application/json' },
-    ...(onlyIf ? { onlyIf } : {}),
-  });
+  if (byteLengthOf(body) > MAX_SHARD_BYTES) {
+    return { ok: false, full: true };
+  }
+  let written;
+  try {
+    written = await env.xsl_buttons.put(key, body, {
+      httpMetadata: { contentType: 'application/json' },
+      ...(onlyIf ? { onlyIf } : {}),
+    });
+  } catch (error) {
+    throw new RatingStorageError(503, 'storage_unavailable', 'rating storage unavailable');
+  }
+  if (!written) return { ok: false, conflict: true };
+  return { ok: true, object: written };
 }
 
 // 通用「读-改-写」：每次都按当前 ETag 做条件写入，冲突就重读重试。
-// 无条件写入会让并发请求互相覆盖（8 个人同时评分只剩 1 个人的记录），所以一律走条件写入。
-// 返回 { payload } 表示成功（null 表示放弃），返回 { conflict: true } 表示重试次数用尽。
+// 分片超出 MAX_SHARD_BYTES 时立即返回 { full: true }，绝不空转重试。
 async function writeShard(env, key, attempts, build) {
   for (let attempt = 0; attempt < attempts; attempt++) {
     // 指数退避 + 抖动：几个请求同时撞车后错开重试时机，避免一直踩在同一拍上。
@@ -174,14 +309,15 @@ async function writeShard(env, key, attempts, build) {
       await sleep(backoff + Math.floor(Math.random() * RETRY_BASE_MS));
     }
     const shard = await readShard(env, key);
-    const next = build(shard.data);
+    const next = await build(shard.data);
     if (!next) return { payload: null };
     // 用与快照同源的 ETag 做条件写入；对象不存在时用 create-only，避免并发创建互相覆盖。
     const onlyIf = shard.etag
       ? { etagMatches: bareEtag(shard.etag) }
       : { etagDoesNotMatch: '*' };
-    const written = await putJson(env, key, next.payload, onlyIf);
-    if (written) return next;
+    const result = await putJson(env, key, next.payload, onlyIf);
+    if (result.ok) return next;
+    if (result.full) return { full: true };
   }
   return { conflict: true };
 }
@@ -190,74 +326,104 @@ function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// 顺序固定为「先明细、后聚合」：明细写成功而聚合最终没跟上时返回失败让访客重试，
-// 重试时 delta 归零，聚合会被自然补偿。
+// 顺序固定为「先明细、后权威重算聚合」：
+// 每次写入 agg-<bucket>.json 时，先读 agg 快照，再读最新的 user-<bucket>.json，
+// 由当前桶全部访客明细权威重算目标 songKey 的 total/count/distribution。
+// 由于先读 agg 再读 user 且受 agg ETag CAS 保护，旧快照永不可能覆盖新快照，
+// 失败后重试也完全幂等，绝不出现漏计、重复扣减或误删他人聚合。
 export async function applyRating(context, songKey, clientId, score) {
   const { env } = context;
+  if (!songKey || isUnsafeKey(songKey)) {
+    return { ok: false, status: 400, code: 'invalid_key', error: 'invalid key' };
+  }
   const bucket = bucketOf(songKey);
   const detailKey = `${USER_PREFIX}${bucket}.json`;
   const aggKey = `${AGG_PREFIX}${bucket}.json`;
   const now = new Date().toISOString();
   const owner = clientId || `anon:${bucket}`;
+  if (isUnsafeKey(owner)) {
+    return { ok: false, status: 400, code: 'invalid_visitor', error: 'invalid visitor' };
+  }
 
-  // 第一次构建时顺手记下这位访客原先的评分，聚合需要用它算 delta。
-  let previous = 0;
-  const detail = await writeShard(env, detailKey, DETAIL_WRITE_ATTEMPTS, function (shard) {
-    const details = { ...detailsOf(shard) };
-    const own = details[owner] && typeof details[owner] === 'object' ? { ...details[owner] } : {};
-    previous = ownScoreOf({ [owner]: own }, owner, songKey);
-    if (score > 0) own[songKey] = { score, at: now };
-    else delete own[songKey];
-    if (Object.keys(own).length) details[owner] = own;
-    else delete details[owner];
-    return { payload: { v: STORAGE_VERSION, details, updatedAt: now } };
-  });
-  if (detail.conflict) return { ok: false, error: 'rating write conflict, please retry' };
-  if (!detail.payload) return { ok: false, error: 'rating store is full for this shard' };
+  try {
+    let previous = 0;
+    const detail = await writeShard(env, detailKey, DETAIL_WRITE_ATTEMPTS, function (shard) {
+      const details = detailsOf(shard);
+      const own = toNullProtoDict(details[owner]);
+      previous = ownScoreOf({ [owner]: own }, owner, songKey);
+      if (score > 0) own[songKey] = { score, at: now };
+      else delete own[songKey];
+      if (Object.keys(own).length) details[owner] = own;
+      else delete details[owner];
+      return { payload: { v: STORAGE_VERSION, details, updatedAt: now } };
+    });
+    if (detail.full) return { ok: false, status: 507, code: 'shard_full', error: 'rating store is full for this shard' };
+    if (detail.conflict) return { ok: false, status: 409, code: 'conflict', error: 'rating write conflict, please retry' };
+    if (!detail.payload) return { ok: false, status: 503, code: 'storage_unavailable', error: 'rating storage unavailable' };
 
-  let aggregate = null;
-  const agg = await writeShard(env, aggKey, AGG_WRITE_ATTEMPTS, function (shard) {
-    const songs = { ...songsOf(shard) };
-    const rawEntry = songs[songKey] && typeof songs[songKey] === 'object' ? songs[songKey] : {};
-    const distribution = { ...(rawEntry.distribution && typeof rawEntry.distribution === 'object' ? rawEntry.distribution : {}) };
-    const total = (Number(rawEntry.total) || 0) - previous + score;
-    const count = (Number(rawEntry.count) || 0) + (previous > 0 ? 0 : 1) - (score > 0 ? 0 : 1);
-    if (previous > 0) {
-      const key = String(previous);
-      const left = (Number(distribution[key]) || 0) - 1;
-      if (left > 0) distribution[key] = left;
-      else delete distribution[key];
+    let aggregate = null;
+    const agg = await writeShard(env, aggKey, AGG_WRITE_ATTEMPTS, async function (shard) {
+      const songs = songsOf(shard);
+      // 必须在读取 agg 之后再读取最新 user 分片，保证任何成功 CAS 的聚合都基于不早于它的明细版本。
+      const latestDetail = await readShard(env, detailKey);
+      const computed = computeSongAggregate(detailsOf(latestDetail.data), songKey);
+      if (computed.total > 0 && computed.count > 0) {
+        songs[songKey] = {
+          total: computed.total,
+          count: computed.count,
+          distribution: computed.distribution,
+          updatedAt: now,
+        };
+      } else {
+        delete songs[songKey];
+      }
+      aggregate = aggregateEntry(songs[songKey]);
+      return { payload: { v: STORAGE_VERSION, songs, updatedAt: now }, aggregate };
+    });
+    if (agg.full) return { ok: false, status: 507, code: 'shard_full', error: 'rating store is full for this shard' };
+    if (agg.conflict) return { ok: false, status: 409, code: 'busy', error: 'rating is busy, please retry' };
+    if (!agg.payload) return { ok: false, status: 503, code: 'storage_unavailable', error: 'rating storage unavailable' };
+
+    return { ok: true, bucket, score, previous, aggregate: agg.aggregate || aggregate };
+  } catch (error) {
+    if (error instanceof RatingStorageError) {
+      return { ok: false, status: error.status, code: error.code, error: error.message };
     }
-    if (score > 0) distribution[String(score)] = (Number(distribution[String(score)]) || 0) + 1;
-    if (total > 0 && count > 0) songs[songKey] = { total, count, distribution, updatedAt: now };
-    else delete songs[songKey];
-    aggregate = aggregateEntry(songs[songKey]);
-    return { payload: { v: STORAGE_VERSION, songs, updatedAt: now }, aggregate };
-  });
-  if (agg.conflict) return { ok: false, error: 'rating is busy, please retry' };
-  if (!agg.payload) return { ok: false, error: 'rating store is full for this shard' };
-
-  return { ok: true, bucket, score, previous, aggregate: agg.aggregate || aggregate };
+    return { ok: false, status: 503, code: 'storage_unavailable', error: 'rating storage unavailable' };
+  }
 }
 
-// 批量读：同一分片里的多首歌只读一对文件，前端一次请求就能铺满整屏卡片。
+// 批量读：按 bucketOf(k) 自动分组并行读各分片，同一分片只读一对文件，跨分片也能准确返回各自均分。
 export async function readRatings(context, songKeys, clientId) {
   const { env } = context;
-  if (!songKeys.length) return {};
-  const bucket = bucketOf(songKeys[0]);
-  const [aggShard, detailShard] = await Promise.all([
-    readShard(env, `${AGG_PREFIX}${bucket}.json`),
-    clientId ? readShard(env, `${USER_PREFIX}${bucket}.json`) : Promise.resolve({ data: null, etag: '' }),
-  ]);
-  const songs = songsOf(aggShard.data);
-  const details = detailsOf(detailShard.data);
-  const result = {};
+  const result = Object.create(null);
+  if (!songKeys.length) return result;
+  const byBucket = new Map();
   for (const songKey of songKeys) {
-    result[songKey] = {
-      bucket,
-      average: aggregateEntry(songs[songKey]),
-      own: clientId ? ownScoreOf(details, clientId, songKey) : 0,
-    };
+    if (!songKey || isUnsafeKey(songKey)) continue;
+    const bucket = bucketOf(songKey);
+    let list = byBucket.get(bucket);
+    if (!list) {
+      list = [];
+      byBucket.set(bucket, list);
+    }
+    list.push(songKey);
   }
+  await Promise.all(Array.from(byBucket.entries(), async ([bucket, keys]) => {
+    const [aggShard, detailShard] = await Promise.all([
+      readShard(env, `${AGG_PREFIX}${bucket}.json`),
+      clientId ? readShard(env, `${USER_PREFIX}${bucket}.json`) : Promise.resolve({ data: null, etag: '' }),
+    ]);
+    const songs = songsOf(aggShard.data);
+    const details = detailsOf(detailShard.data);
+    for (const songKey of keys) {
+      const entry = Object.prototype.hasOwnProperty.call(songs, songKey) ? songs[songKey] : undefined;
+      result[songKey] = {
+        bucket,
+        average: aggregateEntry(entry),
+        own: clientId ? ownScoreOf(details, clientId, songKey) : 0,
+      };
+    }
+  }));
   return result;
 }

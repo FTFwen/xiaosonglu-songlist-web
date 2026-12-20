@@ -7,7 +7,7 @@ const root = new URL('../../', import.meta.url);
 const appSource = await readFile(new URL('js/app.js', root), 'utf8');
 const htmlSource = await readFile(new URL('index.html', root), 'utf8');
 const headersSource = await readFile(new URL('_headers', root), 'utf8');
-const workshopSource = await readFile(new URL('workshop/js/start.js', root), 'utf8');
+const workshopSource = await readFile(new URL('workshop/js/core/audio-hub.js', root), 'utf8');
 const workshopHtmlSource = await readFile(new URL('workshop/index.html', root), 'utf8');
 
 function sourceBetween(source, startText, endText) {
@@ -773,8 +773,8 @@ assert.match(appSource, /\^\[0-9a-f\]\{12,64\}\$\/i\.test\(suppliedVersion\)/);
 assert.match(workshopSource, /\^\[0-9a-f\]\{12,64\}\$\/i\.test\(suppliedVersion\)/);
   assert.match(workshopSource, /audio_index\.json\?v=\$\{AUDIO_ASSET_VERSION\}/);
   assert.match(workshopSource, /url\.searchParams\.set\('v', AUDIO_ASSET_VERSION\)/);
-  assert.equal((workshopSource.match(/playerState\.audio\.src = audioAbs\(/g) || []).length, 4);
-  assert.match(workshopHtmlSource, /js\/start\.js\?v=18/);
+  assert.match(workshopSource, /const absUrl = audioAbs\(/);
+  assert.match(workshopHtmlSource, /js\/main\.js\?v=\d+/);
 });
 
 test('mobile media-query cascade gives only the playing card a glass state and clears sticky hover', () => {
@@ -794,8 +794,328 @@ test('mobile media-query cascade gives only the playing card a glass state and c
     assert.match(css, /\.song-item\.now-playing,[\s\S]*?background: rgba\(244, 246, 232, 0\.38\) !important;[\s\S]*?backdrop-filter: blur\(10px\) saturate\(1\.18\) !important;/);
     assert.match(css, /\.playing-bars[\s\S]*?display: none !important;/);
   }
-  assert.match(htmlSource, /js\/data\.js\?v=31/);
-  assert.match(htmlSource, /js\/app\.js\?v=114/);
-  assert.match(workshopHtmlSource, /js\/data\.js\?v=32/);
-  assert.match(workshopHtmlSource, /js\/start\.js\?v=18/);
+  const dataVer = /js\/data\.js\?v=(\d+)/.exec(htmlSource);
+  assert.ok(dataVer && Number(dataVer[1]) >= 31, 'index.html js/data.js version must be >= 31');
+  const appVer = /js\/app\.js\?v=(\d+)/.exec(htmlSource);
+  assert.ok(appVer && Number(appVer[1]) >= 114, 'index.html js/app.js version must be >= 114');
+  assert.doesNotMatch(workshopHtmlSource, /src="js\/data\.js/);
+  assert.match(workshopHtmlSource, /js\/main\.js\?v=\d+/);
+});
+
+test('loadListenRoomTrack cleans up listeners, resolves superseded when replaced or aborted, and never plays after leave', async () => {
+  const loadBlock = sourceBetween(appSource, 'let listenRoomLoadToken = 0;', 'function initListenTogether');
+  const listeners = new Map();
+  let playCalls = 0;
+  let pauseCalls = 0;
+  let memberActive = true;
+  const audio = {
+    src: '',
+    duration: 120,
+    currentTime: 0,
+    paused: true,
+    load() {},
+    play() { playCalls += 1; return Promise.resolve(); },
+    pause() { pauseCalls += 1; this.paused = true; },
+    addEventListener(type, fn) {
+      if (!listeners.has(type)) listeners.set(type, new Set());
+      listeners.get(type).add(fn);
+    },
+    removeEventListener(type, fn) {
+      if (listeners.has(type)) listeners.get(type).delete(fn);
+    },
+    emit(type) {
+      for (const fn of Array.from(listeners.get(type) || [])) fn();
+    },
+  };
+  const player = {
+    audio,
+    queue: [],
+    index: -1,
+    playMode: 'list',
+    shuffleOrder: null,
+    shufflePos: 0,
+    playRequestId: 0,
+    wantedPlaying: false,
+    playing: false,
+    get current() { return this.queue[this.index] || null; },
+  };
+  const songs = [
+    { song_id: 1, row_key: 'A', song_name: 'A', display_song_name: 'A' },
+    { song_id: 2, row_key: 'B', song_name: 'B', display_song_name: 'B' },
+  ];
+  const context = {
+    window: { XSLListenTogether: { isMember: () => memberActive } },
+    state: { playlist: [] },
+    player,
+    PLAY_MODE_MAP: { list: {}, random: {}, single: {} },
+    findSongForListenRoom: track => songs.find(s => s.song_id === track.songId) || null,
+    audioUrlOf: song => `https://viridis.love/assets/audio/song_${song.song_id}.m4a`,
+    snapshotOf: song => ({ ...song }),
+    updatePlayerUI: () => {},
+    Promise,
+    Error,
+    Number,
+    Math,
+  };
+  vm.createContext(context);
+  vm.runInContext(`${loadBlock}\nthis.load = loadListenRoomTrack;`, context);
+
+  // 场景 1：快速切歌取代第一首 -> 第一首立即 resolve({ superseded: true }) 且不泄漏监听器
+  const firstPromise = context.load({ songId: 1, rowKey: 'A' }, 10, true, 'list');
+  assert.equal(listeners.get('loadedmetadata').size, 1);
+  assert.equal(listeners.get('error').size, 1);
+
+  const secondPromise = context.load({ songId: 2, rowKey: 'B' }, 20, true, 'list');
+  const firstResult = await firstPromise;
+  assert.equal(firstResult.superseded, true, 'superseded track load must resolve instead of hanging');
+  assert.equal(listeners.get('loadedmetadata').size, 1, 'old loadedmetadata listener must be removed');
+  assert.equal(listeners.get('error').size, 1, 'old error listener must be removed');
+
+  audio.emit('loadedmetadata');
+  const secondResult = await secondPromise;
+  assert.equal(secondResult.autoplayBlocked, false);
+  assert.equal(listeners.get('loadedmetadata').size, 0, 'settled load must clean up loadedmetadata listener');
+  assert.equal(listeners.get('error').size, 0, 'settled load must clean up error listener');
+  assert.equal(playCalls, 1);
+
+  // 场景 2：退房/signal.abort 后立即取消且后续 loadedmetadata 绝不触发 play()
+  const ac = new AbortController();
+  const thirdPromise = context.load({ songId: 1, rowKey: 'A' }, 5, true, 'list', { signal: ac.signal });
+  memberActive = false;
+  ac.abort();
+  const thirdResult = await thirdPromise;
+  assert.equal(thirdResult.superseded, true);
+  assert.equal(thirdResult.aborted, true);
+  audio.emit('loadedmetadata');
+  assert.equal(playCalls, 1, 'aborted/left-room track must never call play()');
+  assert.ok(pauseCalls >= 1);
+});
+
+test('listen-room member guards block queue/playback mutations, silence auto-next, and guard timer finish', () => {
+  const memberHelper = sourceBetween(appSource, 'function listenRoomIsMember', 'function playSongAt');
+  const clearSource = sourceBetween(appSource, 'function removeFromPlaylist', 'let playlistRenderSignature');
+  const playNextSource = sourceBetween(appSource, 'function playNext(', 'function playPrev');
+  const timerFinishSource = sourceBetween(appSource, 'function onTimerFinished', 'function isPlayAborted');
+  const toasts = [];
+  const state = { playlist: [{ song_id: 1 }, { song_id: 2 }] };
+  const player = {
+    queue: state.playlist,
+    index: 0,
+    playMode: 'list',
+    shuffleOrder: [0, 1],
+    shufflePos: 0,
+    wantedPlaying: true,
+    playing: true,
+    audio: { paused: false, removeAttribute() { throw new Error('must not clear src as member'); } },
+  };
+  const context = {
+    window: {
+      XSLListenTogether: {
+        isMember: () => true,
+        isApplyingRemote: () => false,
+      },
+    },
+    state,
+    player,
+    showToast: msg => toasts.push(msg),
+    stopTimer: () => {},
+    pauseAudioPlayback: () => false,
+    savePlaylist: () => {},
+    renderPlaylist: () => {},
+    updatePlayerUI: () => {},
+    playSongAt: () => true,
+    listenRoomPublish: () => {},
+    buildShuffleOrder: () => {},
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    `${memberHelper}\n${clearSource}\n${playNextSource}\n${timerFinishSource}\nthis.api = { removeFromPlaylist, clearPlaylist, playNext, onTimerFinished };`,
+    context
+  );
+
+  assert.equal(context.api.clearPlaylist(), false);
+  assert.equal(state.playlist.length, 2, 'member clearPlaylist must not wipe playlist');
+  assert.equal(context.api.removeFromPlaylist(0), false);
+  assert.equal(state.playlist.length, 2, 'member removeFromPlaylist must not mutate playlist');
+
+  toasts.length = 0;
+  assert.equal(context.api.playNext(true), false);
+  assert.equal(toasts.length, 0, 'auto playNext(true) in member mode must silently wait without toast');
+
+  assert.equal(context.api.playNext(false), false);
+  assert.match(toasts.at(-1), /播放由房主控制/);
+
+  context.api.onTimerFinished();
+  assert.doesNotMatch(toasts.at(-1), /已暂停播放/, 'timer finish in member mode must not falsely claim playback paused');
+});
+
+test('core P1/P2 regressions: resetSongFilters favoritesOnly, non-HTTPS clipboard, local getDaysAgo, timer 0:0 close, Esc and popover', async () => {
+  // P1-10: resetSongFilters 重置 state.favoritesOnly，syncFilterSummary 包含 favoritesOnly 芯片
+  const resetSource = sourceBetween(appSource, 'function resetSongFilters', 'function syncSearchModeButtons');
+  assert.match(resetSource, /state\.favoritesOnly = false;/);
+  const summarySource = sourceBetween(appSource, 'function syncFilterSummary', 'function selectSong');
+  assert.match(summarySource, /if \(state\.favoritesOnly\)/);
+
+  // P2-4: 非 HTTPS 无 navigator.clipboard 不抛同步 TypeError
+  const copyBlock = sourceBetween(appSource, 'function copyToClipboard', '// ---- 存储：');
+  const copyCtx = {
+    navigator: {},
+    document: {
+      activeElement: null,
+      createElement: () => ({ style: {}, setAttribute() {}, select() {} }),
+      body: { appendChild() {}, removeChild() {} },
+      execCommand: () => true,
+    },
+    Promise,
+    String,
+  };
+  vm.createContext(copyCtx);
+  vm.runInContext(`${copyBlock}\nthis.copy = copyToClipboard;`, copyCtx);
+  assert.equal(await copyCtx.copy('点歌 勾指起誓'), true);
+
+  // P2-7: getDaysAgo 本地解析 YYYY-MM-DD 且不返回负数
+  const daysBlock = sourceBetween(appSource, 'function getDaysAgo', 'function formatLastSing');
+  const daysCtx = { Date, Number, Math, String };
+  vm.createContext(daysCtx);
+  vm.runInContext(`${daysBlock}\nthis.daysAgo = getDaysAgo;`, daysCtx);
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const futureDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+  const futureStr = `${futureDate.getFullYear()}-${String(futureDate.getMonth() + 1).padStart(2, '0')}-${String(futureDate.getDate()).padStart(2, '0')}`;
+  assert.equal(daysCtx.daysAgo(todayStr), 0);
+  assert.equal(daysCtx.daysAgo(futureStr), 0, 'future/timezone-skewed date must clamp to 0 instead of -1');
+
+  // P2-6: 睡眠定时 <60s 允许 0:0 关闭且基于 endAt 倒计时
+  const timerSource = sourceBetween(appSource, 'const timerState = {', 'function isPlayAborted');
+  assert.match(timerSource, /endAt:/);
+  assert.match(timerSource, /if \(sec <= 0\)\s*\{\s*if \(timerState\.running\) startTimer\(0\);/);
+
+  // P1-9 & P1-15: 定时弹层外部点击放行 playerTimerPopover，且统一 Escape 覆盖所有弹层与面板
+  assert.match(appSource, /const insidePopover = dom\.playerTimerPopover\.contains\(e\.target\);/);
+  for (const id of ['playerTimerPopover', 'songlistPanel', 'songlistPickerOverlay', 'thanksOverlay', 'favUploadOverlay', 'favLoadOverlay', 'songlistDialogOverlay']) {
+    assert.match(appSource, new RegExp(`dom\\.${id}[\\s\\S]*Escape|Escape[\\s\\S]*dom\\.${id}`));
+  }
+
+  // P1-17: 按评分排序传入全量 keys 给 loadAll 并使用 ratingSortEpoch
+  const filterSource = sourceBetween(appSource, 'function applySongFilters()', 'function compareSongs');
+  assert.match(filterSource, /ratingApi\.loadAll\(keys\)/);
+  assert.match(filterSource, /state\.ratingSortEpoch/);
+
+  // P2-8: restoreCrossPageHandoff 按 saved.song 重定位且排在 initListenTogether 之后
+  const initSource = sourceBetween(appSource, 'async function init()', 'init().catch');
+  assert.ok(initSource.indexOf('initListenTogether();') < initSource.indexOf('restoreCrossPageHandoff();'));
+  assert.doesNotMatch(appSource.slice(appSource.indexOf('init().catch')), /if \(!dom\.headerStatus\) return;/);
+
+  // P2-9: live-status.js 使用同源相对路径、后台跳轮询并保留上次有效标题
+  const liveStatusSource = await readFile(new URL('js/live-status.js', root), 'utf8');
+  assert.match(liveStatusSource, /'\/api\/live-status'/);
+  assert.match(liveStatusSource, /if \(document\.hidden\) return;/);
+  assert.match(liveStatusSource, /lastValidTitle \|\| '稍后会自动重试'/);
+
+  // #53-1: #songlistNewName keydown 不再重复处理 Escape（防止连关 dialog + panel 两层）
+  const songlistInputKeydown = sourceBetween(appSource, "dom.songlistNewName.addEventListener('keydown'", 'dom.songlistBodyWrap.addEventListener');
+  assert.doesNotMatch(songlistInputKeydown, /Escape/);
+});
+
+test('applyRemoteSnapshot same-track pauses audio if aborted mid-play and error handler skips 800ms retry for listen-room members', async () => {
+  // #53-3: applyRemoteSnapshot 同曲分支 play() resolve 时若已 abort，必须立即暂停并返回 aborted
+  const initListenSource = sourceBetween(appSource, 'function initListenTogether', '// 画中画只读取当前播放器');
+  let capturedAdapter = null;
+  let pauseCalls = 0;
+  let uiUpdates = 0;
+  const playDef = deferred();
+  const audio = {
+    paused: true,
+    ended: false,
+    duration: 180,
+    currentTime: 5,
+    play() { this.paused = false; return playDef.promise; },
+    pause() { pauseCalls += 1; this.paused = true; },
+  };
+  const player = {
+    audio,
+    current: { song_id: 1, row_key: 'A', song_name: 'A' },
+    playMode: 'list',
+    wantedPlaying: false,
+    playing: false,
+  };
+  const listenCtx = {
+    window: {
+      XSL_LISTEN_ENDPOINT: '',
+      XSLListenTogether: {
+        init(opts) { capturedAdapter = opts.adapter; },
+      },
+    },
+    player,
+    PLAY_MODE_MAP: { list: {}, random: {}, single: {} },
+    showToast: () => {},
+    listenRoomTrackSnapshot: () => ({ songId: 1, rowKey: 'A', assetVersion: 'abcdef123456' }),
+    cancelPendingListenRoomLoad: () => {},
+    loadListenRoomTrack: () => { throw new Error('should stay on same-track path'); },
+    updatePlayerUI: () => { uiUpdates += 1; },
+    Number,
+    Math,
+  };
+  vm.createContext(listenCtx);
+  vm.runInContext(`${initListenSource}\ninitListenTogether();`, listenCtx);
+
+  const ac = new AbortController();
+  const pending = capturedAdapter.applyRemoteSnapshot({
+    track: { songId: 1, rowKey: 'A', assetVersion: 'abcdef123456' },
+    targetPositionSeconds: 30,
+    playing: true,
+    playMode: 'list',
+  }, { signal: ac.signal });
+  ac.abort();
+  playDef.resolve();
+  const res = await pending;
+  assert.equal(res.superseded, true);
+  assert.equal(res.aborted, true);
+  assert.equal(pauseCalls, 1, 'same-track play resolving after abort must immediately pause');
+  assert.equal(audio.paused, true);
+  assert.equal(player.playing, false);
+  assert.ok(uiUpdates >= 1);
+
+  // #53-4: 一起听成员遇 MEDIA_ERR_NETWORK 时不触发全局 800ms 重试也不误弹提示
+  const listenersSource = sourceBetween(appSource, "player.audio.addEventListener('ended'", 'let songRenderToken');
+  const handlers = {};
+  const errAudio = {
+    src: 'https://viridis.love/assets/audio/song_1.m4a',
+    error: { code: 2 },
+    paused: true,
+    ended: false,
+    duration: 0,
+    currentTime: 0,
+    addEventListener(name, fn) { handlers[name] = fn; },
+  };
+  const errPlayer = { audio: errAudio, playRequestId: 0, wantedPlaying: true, playing: false, audioRetryAttempted: false };
+  const errToasts = [];
+  let scheduledTimers = 0;
+  const errCtx = {
+    window: {
+      XSLListenTogether: { isMember: () => true },
+      setTimeout: () => { scheduledTimers += 1; },
+    },
+    navigator: { onLine: true },
+    MediaError: { MEDIA_ERR_NETWORK: 2 },
+    player: errPlayer,
+    updatePlayerUI: () => {},
+    playNext: () => {},
+    showToast: msg => errToasts.push(msg),
+    requestAudioPlayback: () => { throw new Error('must not retry as member'); },
+    formatAudioTime: () => '00:00',
+    dom: { playerTimeDur: {}, playerSeek: {}, playerTimeCur: {} },
+    renderedPlayerDuration: '',
+    renderedPlayerSeekMax: '',
+    renderedPlayerTime: '',
+    seekDragging: false,
+    Number,
+    Math,
+    String,
+  };
+  vm.createContext(errCtx);
+  vm.runInContext(listenersSource, errCtx);
+  handlers.error();
+  assert.equal(scheduledTimers, 0, 'member network error must not schedule 800ms local retry');
+  assert.equal(errToasts.length, 0, 'member network error must not show spurious local retry/failure toast');
 });

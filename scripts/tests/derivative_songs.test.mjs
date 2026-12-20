@@ -315,3 +315,26 @@ test('二创音频目录有独立的 Content-Type，且 app.js 引用带版本�
   assert.match(headersSource, /\/assets\/audio\/\*\s*\n\s*Content-Type: audio\/mp4/, '_headers 缺少 /assets/audio/* 的 audio/mp4');
   assert.match(htmlSource, /js\/app\.js\?v=\d+/, 'index.html 引用 app.js 时必须带 ?v= 版本号');
 });
+
+test('escHtml 保留数字 0，且二创模式参与搜索/收藏筛选并统计二创总数', () => {
+  const escBlock = sourceBetween(appSource, 'function escHtml', 'function safeHttpUrl');
+  const ctx = evaluate(`${escBlock}\nglobalThis.__esc = escHtml;`);
+  assert.equal(ctx.__esc(0), '0', 'escHtml(0) 不得把数字 0 转成空串导致二创卡片次数丢失');
+  assert.equal(ctx.__esc(''), '');
+  assert.equal(ctx.__esc(null), '');
+
+  const filterBlock = sourceBetween(appSource, 'function applySongFilters()', 'function compareSongs');
+  assert.match(
+    filterBlock,
+    /const isDerivativeMode = !!state\.songFilters\.derivativeOnly;\s*let rows = isDerivativeMode \? state\.derivativeSongs\.slice\(\) : state\.allSongs\.slice\(\);/,
+    'applySongFilters 必须先确定二创/普通数据源，再统一走搜索和筛选'
+  );
+  assert.doesNotMatch(
+    filterBlock,
+    /if \(state\.songFilters\.derivativeOnly\)\s*\{\s*rows = state\.derivativeSongs\.slice\(\);/,
+    '不得在筛选末尾用全量 derivativeSongs 覆写 rows'
+  );
+
+  const metaBlock = sourceBetween(appSource, 'function updateSongMetaText', 'function normalizeSongIdentity');
+  assert.match(metaBlock, /state\.songFilters\.derivativeOnly[\s\S]*state\.derivativeSongs\.length/);
+});

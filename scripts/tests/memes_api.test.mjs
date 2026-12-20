@@ -149,3 +149,44 @@ test('rejects oversized catalog and stored state without overwriting R2', async 
   assert.equal(stored.bucket.body(key), oversized);
   assert.equal(stored.bucket.counters.writes, 1);
 });
+
+test('allows proxied https://www.viridis.love origin, protects copy counts when submissions hit cap, and rate-limits by IP', async () => {
+  const { post, bucket } = fixture();
+  const target = 'https://xsl-songlist.pages.dev/api/memes';
+
+  // www.viridis.love 反代 Origin 放行
+  const wwwRes = await post(copy(seed.id), { target, sent: 'https://www.viridis.love' });
+  assert.equal((await success(wwwRes)).copies, 1);
+
+  // 投稿体积触顶（介于 submissionStateLimit=3.75MB 与 stateLimit=4MB 之间）时，新投稿被拒 503 storage_full，但 copy 计数不受锁死仍返回 200
+  const largeSubmissions = [];
+  for (let i = 0; i < 662; i++) {
+    largeSubmissions.push({
+      id: 1_000_000 + i,
+      date: '2026-12-18',
+      tags: ['Live'],
+      text: `槽${i}_` + '绿'.repeat(1980),
+    });
+  }
+  await bucket.put(key, JSON.stringify({ version: 1, submissions: largeSubmissions, copies: {} }));
+  const fullSubmit = await post(submit('新投稿_' + '绿'.repeat(1900)));
+  await checkError(fullSubmit, 503, 'storage_full');
+  const copyStillWorks = await post(copy(seed.id));
+  assert.equal((await success(copyStillWorks)).copies, 1);
+
+  // IP 写限流：同 IP 连续投稿超过 10 次触发 429 rate_limited
+  const fresh = fixture();
+  const spamIp = '198.51.100.88';
+  const postWithIp = (value) => fresh.handle(new Request(endpoint, {
+    method: 'POST',
+    headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': spamIp },
+    body: JSON.stringify(value),
+  }));
+  for (let i = 0; i < 10; i++) {
+    const r = await postWithIp(submit(`限流测试投稿 ${i}`));
+    assert.equal(r.status, 201);
+  }
+  const limited = await postWithIp(submit('限流测试投稿 11'));
+  await checkError(limited, 429, 'rate_limited');
+  assert.ok(Number(limited.headers.get('retry-after')) >= 1);
+});

@@ -281,6 +281,39 @@ body.cross-page-host-buttons.has-cross-page-song-player .edit-float {
     white-space: nowrap;
     border: 0;
   }
+  .cross-page-song-player.has-mobile-status .xsp-info,
+  .cross-page-song-player.is-resume-blocked .xsp-info {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .cross-page-song-player.has-mobile-status .xsp-kicker,
+  .cross-page-song-player.is-resume-blocked .xsp-kicker {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 1px 6px;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: rgba(138,154,78,0.16);
+    color: #55642a;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+  .cross-page-song-player.is-resume-blocked .xsp-kicker {
+    background: rgba(177,109,61,0.16);
+    color: #9f5929;
+  }
+  .cross-page-song-player.has-mobile-status .xsp-name,
+  .cross-page-song-player.is-resume-blocked .xsp-name {
+    min-width: 0;
+    flex: 1;
+  }
   .cross-page-song-player .xsp-artist,
   .cross-page-song-player .xsp-progress > span,
   .cross-page-song-player .xsp-volume {
@@ -382,5 +415,18 @@ body.cross-page-host-buttons.has-cross-page-song-player .edit-float {
 @media (min-width: 721px) {
   body.cross-page-host-24.has-cross-page-song-player .game-stage {
     width: min(100vw, calc((86svh - 88px) * 1.7768), 1672px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cross-page-song-player .xsp-favorite.is-active {
+    animation: none;
+  }
+  .cross-page-song-player button {
+    transition: none;
+  }
+  .cross-page-song-player button:hover,
+  .cross-page-song-player .xsp-toggle:hover {
+    transform: none;
   }
 }

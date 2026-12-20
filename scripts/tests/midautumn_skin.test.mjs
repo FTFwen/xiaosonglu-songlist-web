@@ -5,6 +5,11 @@ import path from 'node:path';
 
 const REPO_ROOT = path.resolve('.');
 
+function versionAtLeast(html, asset, minimum) {
+  const match = new RegExp(`${asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=(\\d+)`).exec(html);
+  return match ? Number(match[1]) >= minimum : false;
+}
+
 test('1. 验证歌单与按钮墙正确集成中秋节日皮肤与切换小按钮', () => {
   const rootIndex = fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8');
   assert.ok(rootIndex.includes('css/midautumn-skin.css?v='), '歌单 index.html 必须引入 css/midautumn-skin.css 且带有版本号');
@@ -34,13 +39,17 @@ test('1b. 手机端整站不启用中秋皮肤（三处入口都已屏蔽）', (
     );
     assert.match(
       html,
-      /matchMedia\('\(max-width: 768px\)'\)\.matches\)\s*return;/,
+      /matchMedia\('\(max-width: 768px\)(?:,\s*\(hover: none\) and \(pointer: coarse\))?'\)\.matches\)\s*return;/,
       `${page} 的防闪烁脚本必须在最前面拦住手机端（否则首屏会闪出皮肤）`,
     );
   }
 
   const skinJs = fs.readFileSync(path.join(REPO_ROOT, 'js/midautumn-skin.js'), 'utf8');
   assert.match(skinJs, /function isMobileViewport\(\)/, 'midautumn-skin.js 需要 isMobileViewport 判断');
+  assert.ok(
+    skinJs.includes('(max-width: 768px), (hover: none) and (pointer: coarse)'),
+    'midautumn-skin.js 应统一手机端与粗指针触屏平板门控',
+  );
   assert.match(
     skinJs,
     /function getActiveSkinId\(\)\s*\{\s*if \(isMobileViewport\(\)\) return 'default';/,
@@ -52,10 +61,11 @@ test('1b. 手机端整站不启用中秋皮肤（三处入口都已屏蔽）', (
   );
 
   const css = fs.readFileSync(path.join(REPO_ROOT, 'css/midautumn-skin.css'), 'utf8');
-  const mobileBlock = /@media \(max-width: 768px\) \{[\s\S]*?\n\}/.exec(css);
+  const mobileBlock = /@media \(max-width: 768px\)(?:,\s*\(hover: none\) and \(pointer: coarse\))? \{[\s\S]*?\n\}/.exec(css);
   assert.ok(mobileBlock, '找不到 midautumn-skin.css 的手机端媒体查询');
   assert.match(mobileBlock[0], /#festivalSkinBtn/, '手机端应隐藏桌面入口，避免露出');
   assert.match(mobileBlock[0], /\.mobile-skin-btn/, '手机端也应隐藏手机入口（兜底）');
+  assert.match(mobileBlock[0], /\.skin-popover-menu/, '手机端应兜底隐藏 .skin-popover-menu');
   assert.ok(
     !/\.mobile-skin-btn \{[^}]*display: inline-flex/.test(css),
     '手机端不应再把 .mobile-skin-btn 显示出来',
@@ -89,20 +99,18 @@ test('2. 验证全站中秋美术素材完整性与有效性', () => {
   }
 });
 
-test('3. 验证本地 Three.js 库文件 (Workshop 3D 依赖)', () => {
+test('3. 验证废弃 Three.js 死资产已从 Workshop 清理', () => {
   const threePath = path.join(REPO_ROOT, 'workshop/js/lib/three.min.js');
-  assert.ok(fs.existsSync(threePath), 'workshop/js/lib/three.min.js 必须存在');
-  const stat = fs.statSync(threePath);
-  assert.ok(stat.size > 300000, `three.min.js 必须为有效的三维引擎打包文件 (大小: ${stat.size}B)`);
+  assert.ok(!fs.existsSync(threePath), '废弃 603KB workshop/js/lib/three.min.js 应已彻底清理');
 });
 
 test('4. 验证 workshop/index.html 样式与脚本正确引入并完成缓存穿透递增', () => {
   const html = fs.readFileSync(path.join(REPO_ROOT, 'workshop/index.html'), 'utf8');
 
-  assert.ok(html.includes('css/midautumn-skin.css?v=3') || html.includes('css/midautumn-skin.css?v=4') || html.includes('css/midautumn-skin.css?v=5'), '必须引入 css/midautumn-skin.css?v=3 或更高版本');
-  assert.ok(html.includes('js/midautumn-skin.js?v=3') || html.includes('js/midautumn-skin.js?v=4') || html.includes('js/midautumn-skin.js?v=5') || html.includes('js/midautumn-skin.js?v=6'), '必须引入 js/midautumn-skin.js?v=3 或更高版本');
-  assert.ok(html.includes('css/weather-ambience.css?v=11'), 'css/weather-ambience.css 版本号应递增至 11');
-  assert.ok(html.includes('js/weather-ambience.js?v=6') || html.includes('js/weather-ambience.js?v=7'), 'js/weather-ambience.js 版本号应递增至 6 或 7');
+  assert.ok(versionAtLeast(html, 'css/midautumn-skin.css', 3), '必须引入 css/midautumn-skin.css?v=3 或更高版本');
+  assert.ok(versionAtLeast(html, 'js/midautumn-skin.js', 3), '必须引入 js/midautumn-skin.js?v=3 或更高版本');
+  assert.ok(versionAtLeast(html, 'css/02-lighting.css', 1), 'css/02-lighting.css 版本号应不低于 v=1');
+  assert.ok(versionAtLeast(html, 'js/main.js', 1), 'js/main.js 版本号应不低于 v=1');
   assert.ok(html.includes('data-midautumn-skin'), 'head 中应包含防闪烁的早期 data-midautumn-skin 注入逻辑');
 });
 
@@ -178,13 +186,15 @@ test('5. 验证中秋农历节气判定与双轨控制逻辑', () => {
   assert.equal(resolveSkinState('auto', new Date('2026-09-17')), false, 'auto模式八月初七不激活');
 });
 
-test('6. 验证 weather-ambience.js 光影面板集成中秋开关', () => {
-  const js = fs.readFileSync(path.join(REPO_ROOT, 'workshop/js/weather-ambience.js'), 'utf8');
+test('6. 验证 workshop 光影面板与 skin-bridge.js 集成中秋开关', () => {
+  const html = fs.readFileSync(path.join(REPO_ROOT, 'workshop/index.html'), 'utf8');
+  const js = fs.readFileSync(path.join(REPO_ROOT, 'workshop/js/lighting/skin-bridge.js'), 'utf8');
 
-  assert.ok(js.includes('id="midautumnSkinToggle"'), '光影弹窗中必须包含 midautumnSkinToggle 开关');
-  assert.ok(js.includes('id="midautumnStatusTag"'), '光影弹窗中必须包含 midautumnStatusTag 状态标签');
-  assert.ok(js.includes('midautumnToggle.addEventListener'), '必须绑定 midautumnToggle 事件监听');
-  assert.ok(js.includes('window.MidAutumnSkin.isEnabled()'), 'updateTopbarUI 必须联动 MidAutumnSkin 状态');
+  assert.ok(html.includes('id="midautumnSkinToggle"'), '光影面板中必须包含 midautumnSkinToggle 开关');
+  assert.ok(html.includes('id="midautumnStatusTag"'), '光影面板中必须包含 midautumnStatusTag 状态标签');
+  assert.ok(js.includes("getElementById('midautumnSkinToggle')"), 'skin-bridge.js 必须绑定 midautumnSkinToggle');
+  assert.ok(js.includes("midToggle.addEventListener('change'"), 'skin-bridge.js 必须监听 midautumnSkinToggle 切换事件');
+  assert.ok(js.includes('window.XSLFestivalSkin') && js.includes('window.MidAutumnSkin'), 'skin-bridge.js 必须联动 XSLFestivalSkin / MidAutumnSkin 状态');
 });
 
 test('7. 验证 midautumn-skin.css 样式系统完备性 (包含歌单与按钮墙沉浸夜景定制)', () => {
@@ -232,10 +242,6 @@ test('9. 验证中秋皮肤 V3 优化点：桂花枝与玉兔对角错落分离�
 
   // 验证各页面均已完成静态资源版本递增。v=3 是当初的最低要求，
   // 之后每次改皮肤都会继续往后 bump，所以这里只判断「不小于 3」而不是写死具体值。
-  const versionAtLeast = (html, asset, minimum) => {
-    const match = new RegExp(`${asset.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\?v=(\\d+)`).exec(html);
-    return match ? Number(match[1]) >= minimum : false;
-  };
   for (const [name, html] of [
     ['主站 index.html', fs.readFileSync(path.join(REPO_ROOT, 'index.html'), 'utf8')],
     ['按钮墙 buttons/index.html', fs.readFileSync(path.join(REPO_ROOT, 'buttons/index.html'), 'utf8')],
@@ -274,4 +280,59 @@ test('10. 验证全站中秋前后六天节气配置与兜底区间一致性', (
       `${f} 必须包含 2030 年中秋前后六天兜底区间`
     );
   }
+});
+
+test('11. 验证中秋 P0-3 暗色变量特异性、弹窗/中意/定时夜景补齐、右枝对称锚定、减动效完整停帧与装饰图无障碍', () => {
+  const css = fs.readFileSync(path.join(REPO_ROOT, 'css/midautumn-skin.css'), 'utf8');
+  const js = fs.readFileSync(path.join(REPO_ROOT, 'js/midautumn-skin.js'), 'utf8');
+
+  // P0-3: 变量选择器特异性 (0,3,0) 压过 :root.theme-xiaosonglu
+  assert.ok(
+    css.includes(':root.theme-xiaosonglu[data-skin="midautumn"]'),
+    'midautumn-skin.css 变量选择器必须包含 :root.theme-xiaosonglu[data-skin="midautumn"]',
+  );
+  assert.ok(css.includes('html[data-skin="midautumn"] body::before'), '中秋激活态必须屏蔽 body::before 防人物底图穿透');
+
+  // P0-3: .fav-item 与弹窗/抽屉/睡眠定时夜景样式完备
+  for (const sel of [
+    '.fav-item',
+    '.fav-item-name',
+    '#playerTimerBtn',
+    '.player-timer-btn',
+    '.modal',
+    '.dialog',
+    '.picker-panel',
+    '.songlist-panel',
+    '.playlist-panel',
+    '.timer-popover',
+    '.filter-card',
+    '#filterDrawerTitle',
+  ]) {
+    assert.ok(css.includes(sel), `midautumn-skin.css 必须覆盖 ${sel} 暗色夜景样式`);
+  }
+
+  // P1-5: 右侧桂枝对称锚定不翻出视口
+  const rightBranchMatch = /\.midautumn-side-branch-right\s*\{([^}]*)\}/.exec(css);
+  assert.ok(rightBranchMatch, '必须存在 .midautumn-side-branch-right 规则');
+  assert.match(rightBranchMatch[1], /transform-origin:\s*top left/, '右侧桂枝 transform-origin 必须为 top left 配合 translateX(100%) scaleX(-1)');
+  assert.match(rightBranchMatch[1], /transform:\s*translateX\(100%\)\s*scaleX\(-1\)/, '右侧桂枝必须用 translateX(100%) scaleX(-1) 精确镜像锚定右缘');
+
+  // P1-15: 补齐减动效漏停的 6 处无限动画
+  const reducedCss = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'));
+  for (const animSel of [
+    '.midautumn-celestial-moon .moon-disk',
+    '.midautumn-celestial-moon .moon-halo',
+    '.midautumn-celestial-moon .moon-wisp',
+    '.midautumn-side-branch-left',
+    '.midautumn-side-branch-right',
+    '.midautumn-fireflies',
+  ]) {
+    assert.ok(reducedCss.includes(animSel), `midautumn-skin.css 减动效必须停止 ${animSel}`);
+  }
+
+  // P2-14: 中秋顶栏装饰图 aria-hidden + 空 alt，且切回 default 清理 data-ambience-time="night"
+  assert.match(js, /ornament\.setAttribute\('aria-hidden',\s*'true'\)/, '中秋顶栏装饰容器必须带 aria-hidden="true"');
+  assert.match(js, /rabbit\.webp" alt="" aria-hidden="true"/, '中秋玉兔装饰图必须空 alt 且 aria-hidden="true"');
+  assert.match(js, /branch\.webp" alt="" aria-hidden="true"/, '中秋桂枝装饰图必须空 alt 且 aria-hidden="true"');
+  assert.match(js, /reducedMq\.addEventListener\('change'/, 'midautumn-skin.js 必须动态监听 prefers-reduced-motion 变更');
 });

@@ -467,22 +467,32 @@ Remove-Item -LiteralPath $archivePath -Force
 # contract so scheduled deployments carry reviewed tag policy and cache-safe
 # canonicalization without requiring a Git commit.
 $overlayRelativePaths = @(
+    '_headers',
     'index.html',
     '24xsl\index.html',
     'buttons\index.html',
+    'memes\index.html',
+    'memes\meme-bank.js',
+    'memes\meme-bank.css',
     'workshop\index.html',
-    'js\app.js',
-    'js\lyrics-pip.js',
+    'workshop\_headers',
+    'workshop\assets\xiaosonglu-kuaile-subset.woff2',
+    'css\christmas-skin.css',
+    'css\cross-page-player.css',
+    'css\midautumn-skin.css',
+    'css\motion.css',
     'css\lyrics-pip.css',
-    'functions\api\lyrics\offset.js',
+    'css\listen-together.css',
+    'js\app.js',
+    'js\live-status.js',
+    'js\lyrics-pip.js',
+    'js\midautumn-skin.js',
+    'js\motion.js',
     'js\cross-page-player.js',
     'js\shared.js',
     'js\listen-together.js',
-    'css\listen-together.css',
     'js\rating.js',
-    'workshop\js\app.js',
-    'workshop\js\shared.js',
-    'workshop\js\start.js',
+    'workshop\js\main.js',
     'data\xiaosonglu\audio_index.json',
     'data\xiaosonglu\history_index.json',
     'data\xiaosonglu\replay_song_segments.json',
@@ -505,12 +515,46 @@ $overlayRelativePaths = @(
     'functions\api\data.js',
     'functions\api\live-status.js',
     'functions\api\login.js',
+    'functions\api\lyrics\offset.js',
+    'functions\api\memes.js',
     'functions\api\audio\[id].js',
     'functions\api\fav\[name].js',
     'functions\api\rating\song.js',
     'buttons\buttons.js'
 )
+$overlayedSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
 $overlayed = @()
+# Sync skin assets and workshop CSS/JS subtrees cleanly so new/renamed files are always staged
+# and deleted legacy files do not survive from HEAD.
+$overlaySubtrees = @(
+    'assets\christmas',
+    'workshop\assets\christmas',
+    'workshop\css',
+    'workshop\js'
+)
+foreach ($subtree in $overlaySubtrees) {
+    $sourceDir = Join-Path $rootPath $subtree
+    if (-not (Test-Path -LiteralPath $sourceDir -PathType Container)) { throw "Required deployment overlay directory is missing: $subtree" }
+    $sourceDirItem = Get-Item -LiteralPath $sourceDir
+    if (($sourceDirItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+        throw "Deployment overlay directory must not be a link or reparse point: $subtree"
+    }
+    $destDir = Join-Path $stagePath $subtree
+    if (Test-Path -LiteralPath $destDir) { Remove-Item -LiteralPath $destDir -Recurse -Force }
+    New-Item -ItemType Directory -Path $destDir -Force | Out-Null
+    foreach ($file in @(Get-ChildItem -LiteralPath $sourceDir -Recurse -File)) {
+        if (($file.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+            throw "Deployment overlay file must not be a link or reparse point: $($file.FullName)"
+        }
+        $relative = $file.FullName.Substring($rootPath.Length + 1)
+        $destination = Join-Path $stagePath $relative
+        $parent = Split-Path -Parent $destination
+        if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+        Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+        $normalized = $relative.Replace('\', '/')
+        if ($overlayedSet.Add($normalized)) { $overlayed += $normalized }
+    }
+}
 foreach ($relative in $overlayRelativePaths) {
     $source = Join-Path $rootPath $relative
     if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Required deployment overlay is missing: $relative" }
@@ -518,7 +562,8 @@ foreach ($relative in $overlayRelativePaths) {
     $parent = Split-Path -Parent $destination
     if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
     Copy-Item -LiteralPath $source -Destination $destination -Force
-    $overlayed += $relative.Replace('\', '/')
+    $normalized = $relative.Replace('\', '/')
+    if ($overlayedSet.Add($normalized)) { $overlayed += $normalized }
 }
 foreach ($relative in $audioRelativePaths) {
     $source = Join-Path $rootPath $relative
@@ -526,7 +571,8 @@ foreach ($relative in $audioRelativePaths) {
     $parent = Split-Path -Parent $destination
     if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
     Copy-Item -LiteralPath $source -Destination $destination -Force
-    $overlayed += $relative.Replace('\', '/')
+    $normalized = $relative.Replace('\', '/')
+    if ($overlayedSet.Add($normalized)) { $overlayed += $normalized }
 }
 
 # Validate the assembled immutable stage, so a concurrent daily build cannot yield a
@@ -557,16 +603,18 @@ if ($LASTEXITCODE -ne 0) { throw 'Final staged lyrics validation failed; refusin
 & $nodeCommand $lyricsStageHelper "--stage=$stagePath" '--prune-evidence' | Out-Host
 if ($LASTEXITCODE -ne 0) { throw 'Removing transient staged lyrics evidence failed; refusing deployment.' }
 
-# Defense in depth: downloaded videos and transient review files can never enter the stage.
+# Defense in depth: downloaded videos, internal docs and transient review files can never enter the stage.
 $blockedDirectories = @(
     'assets\video', 'assets\videos', 'data\xiaosonglu\videos',
-    'scripts', 'xsl-web-tools', 'tools', 'workers'
+    'docs', 'scripts', 'xsl-web-tools', 'tools', 'workers'
 )
 foreach ($relative in $blockedDirectories) {
     $candidate = Join-Path $stagePath $relative
     if (Test-Path -LiteralPath $candidate) { Remove-Item -LiteralPath $candidate -Recurse -Force }
 }
 $blockedFiles = @(
+    'GEMINI.md',
+    'README.md',
     'data\xiaosonglu\audio_asset_baseline.json',
     'data\xiaosonglu\ingestion_state.json',
     'data\xiaosonglu\remote_baseline_manifest.json'
@@ -608,6 +656,55 @@ foreach ($relative in $audioRelativePaths) {
     $stagedAudioCount++
 }
 
+# Preflight check: parse local CSS/JS references from staged HTML entry points and confirm
+# every referenced asset exists in the stage and matches the current workspace bytes.
+function Assert-StagedHtmlLocalAssets {
+    param(
+        [Parameter(Mandatory = $true)][string]$StageRoot,
+        [Parameter(Mandatory = $true)][string]$WorkspaceRoot,
+        [Parameter(Mandatory = $true)][string[]]$HtmlRelativePaths
+    )
+    $resolvedStageRoot = [System.IO.Path]::GetFullPath($StageRoot).TrimEnd('\') + '\'
+    $assetPattern = '(?i)<(?:link|script)\b[^>]*?\b(?:href|src)\s*=\s*["'']([^"''<>]+\.(?:css|js)(?:\?[^"''<>]*)?)["'']'
+    foreach ($htmlRel in $HtmlRelativePaths) {
+        $htmlFile = Join-Path $StageRoot $htmlRel.Replace('/', '\')
+        if (-not (Test-Path -LiteralPath $htmlFile -PathType Leaf)) {
+            throw "Final stage is missing HTML entry point: $htmlRel"
+        }
+        $htmlContent = Get-Content -LiteralPath $htmlFile -Raw -Encoding UTF8
+        $htmlDir = Split-Path -Parent $htmlFile
+        $assetMatches = [regex]::Matches($htmlContent, $assetPattern)
+        foreach ($m in $assetMatches) {
+            $rawRef = $m.Groups[1].Value.Trim()
+            if ($rawRef -match '^(?i)(?:https?:|//|data:|blob:)') { continue }
+            $cleanRef = ($rawRef.Split('?')[0].Split('#')[0]).Trim()
+            if ([string]::IsNullOrWhiteSpace($cleanRef)) { continue }
+            $candidatePath = if ($cleanRef.StartsWith('/')) {
+                Join-Path $StageRoot ($cleanRef.TrimStart('/').Replace('/', '\'))
+            } else {
+                Join-Path $htmlDir ($cleanRef.Replace('/', '\'))
+            }
+            $fullCandidate = [System.IO.Path]::GetFullPath($candidatePath)
+            if (-not $fullCandidate.StartsWith($resolvedStageRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+                throw "HTML '$htmlRel' references local asset outside deployment stage: $rawRef"
+            }
+            $assetRel = $fullCandidate.Substring($resolvedStageRoot.Length).Replace('\', '/')
+            if (-not (Test-Path -LiteralPath $fullCandidate -PathType Leaf)) {
+                throw "Final stage is missing local CSS/JS asset referenced by '$htmlRel': $assetRel"
+            }
+            $workspaceCandidate = Join-Path $WorkspaceRoot $assetRel.Replace('/', '\')
+            if (Test-Path -LiteralPath $workspaceCandidate -PathType Leaf) {
+                $stagedHash = (Get-FileHash -LiteralPath $fullCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
+                $workspaceHash = (Get-FileHash -LiteralPath $workspaceCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
+                if ($stagedHash -ne $workspaceHash) {
+                    throw "Final stage has stale local CSS/JS asset referenced by '$htmlRel': $assetRel (working tree differs from staged copy)."
+                }
+            }
+        }
+    }
+}
+Assert-StagedHtmlLocalAssets -StageRoot $stagePath -WorkspaceRoot $rootPath -HtmlRelativePaths @('index.html', 'buttons/index.html', '24xsl/index.html', 'memes/index.html', 'workshop/index.html')
+
 $expectedStaticHashes = @{}
 foreach ($relative in @(
     'index.html',
@@ -619,22 +716,40 @@ foreach ($relative in @(
     'memes/meme-bank.css',
     'memes/seed.json',
     'memes/danmaku-stats.json',
+    'css/christmas-skin.css',
+    'css/cross-page-player.css',
+    'css/midautumn-skin.css',
+    'css/motion.css',
+    'css/listen-together.css',
+    'css/lyrics-pip.css',
     'js/app.js',
+    'js/live-status.js',
+    'js/midautumn-skin.js',
+    'js/motion.js',
     'js/cross-page-player.js',
     'js/shared.js',
     'js/listen-together.js',
-    'css/listen-together.css',
     'js/rating.js',
+    'js/lyrics-pip.js',
     'js/data.js',
+    'assets/christmas/avatar_hat.webp',
+    'assets/christmas/bg.webp',
+    'assets/christmas/hearth_ornament.webp',
+    'assets/christmas/pine_bough.webp',
     'workshop/index.html',
-    'workshop/js/app.js',
-    'workshop/js/shared.js',
-    'workshop/js/start.js',
+    'workshop/css/00-layers.css',
+    'workshop/css/01-tokens.css',
+    'workshop/css/02-lighting.css',
+    'workshop/css/03-grid.css',
+    'workshop/css/04-components.css',
+    'workshop/css/christmas-skin.css',
+    'workshop/css/midautumn-skin.css',
+    'workshop/js/midautumn-skin.js',
+    'workshop/js/core/app.js',
+    'workshop/js/main.js',
     'workshop/js/data.js',
     'data/lyrics/index.json',
     'data/lyrics/coverage.json',
-    'js/lyrics-pip.js',
-    'css/lyrics-pip.css',
     'data/xiaosonglu/audio_index.json',
     'data/xiaosonglu/history_index.json',
     'data/xiaosonglu/replay_song_segments.json',

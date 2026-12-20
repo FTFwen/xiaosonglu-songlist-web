@@ -86,7 +86,7 @@ test('cross-page favorite snapshots use the shared songlist storage and same-pag
     CustomEvent: FakeCustomEvent,
     console: { warn() {} },
   };
-  vm.runInNewContext(`const FAVORITES_KEY = 'favorites:shared';\n${helperSource}\nthis.favoriteKey = favoriteKey; this.favoriteSnapshot = favoriteSnapshot; this.readFavorites = readFavorites; this.writeFavorites = writeFavorites;`, context);
+  vm.runInNewContext(`const FAVORITES_KEY = 'favorites:shared';\n${helperSource}\nthis.favoriteKey = favoriteKey; this.legacyFavoriteKey = legacyFavoriteKey; this.favoriteEntryBelongsTo = favoriteEntryBelongsTo; this.activeFavoriteKeys = activeFavoriteKeys; this.favoriteSnapshot = favoriteSnapshot; this.readFavorites = readFavorites; this.writeFavorites = writeFavorites;`, context);
 
   const song = { song_id: 7, row_key: '测试歌曲', song_name: '测试歌曲', display_song_name: '测试歌曲', artist: '小松绿' };
   const key = context.favoriteKey(song);
@@ -102,21 +102,51 @@ test('cross-page favorite snapshots use the shared songlist storage and same-pag
   assert.equal(events[0].type, 'favorites:shared:changed');
   assert.equal(events[0].detail[key].song_id, 7);
 
+  // 对齐 shared.js P1-13：不同 row_key 与多版本同名歌使用唯一键且兼容旧键无撞键
+  const aliasSong = { song_id: 101, row_key: 'カタオモイ', song_name: 'カタオモイ', display_song_name: '单相思', artist: 'Aimer' };
+  assert.equal(context.favoriteKey(aliasSong), 'name:カタオモイ');
+  assert.equal(context.legacyFavoriteKey(aliasSong), 'name:单相思');
+  assert.deepEqual(
+    Array.from(context.activeFavoriteKeys({ 'name:单相思': { key: 'name:单相思', song_id: 101, row_key: 'カタオモイ', song_name: 'カタオモイ', display_song_name: '单相思' } }, aliasSong)),
+    ['name:单相思'],
+  );
+  assert.deepEqual(
+    Array.from(context.activeFavoriteKeys({
+      'name:カタオモイ': context.favoriteSnapshot(aliasSong, 'name:カタオモイ'),
+      'name:单相思': { key: 'name:单相思', song_id: null, row_key: '', song_name: '单相思', display_song_name: '单相思', importedManual: true },
+    }, aliasSong)),
+    ['name:カタオモイ', 'name:单相思'],
+  );
+
+  const versionA = { song_id: 396, row_key: '同名曲', song_name: '同名曲', display_song_name: '同名曲', artist: '' };
+  const versionB = { song_id: 241, row_key: '同名曲（双笙）', song_name: '同名曲（双笙）', display_song_name: '同名曲', artist: '双笙' };
+  const legacyBMap = { 'name:同名曲': { key: 'name:同名曲', song_id: 241, row_key: '同名曲（双笙）', song_name: '同名曲（双笙）', display_song_name: '同名曲' } };
+  assert.deepEqual(Array.from(context.activeFavoriteKeys(legacyBMap, versionB)), ['name:同名曲']);
+  assert.deepEqual(Array.from(context.activeFavoriteKeys(legacyBMap, versionA)), []);
+  assert.match(crossPageSource, /favorites\[displacedKey\] = \{ \.\.\.favorites\[key\], key: displacedKey \};/);
+
   assert.match(crossPageSource, /dom\.favorite\.addEventListener\('click',[\s\S]*writeFavorites\(favorites\)/);
   assert.match(crossPageSource, /window\.addEventListener\('storage',[\s\S]*FAVORITES_KEY/);
 });
 
+function assertAssetVersionAtLeast(source, pattern, minVersion, label) {
+  const match = source.match(pattern);
+  assert.ok(match, `missing versioned asset: ${label}`);
+  const version = Number(match[1]);
+  assert.ok(Number.isFinite(version) && version >= minVersion, `${label} version ${match[1]} must be >= ${minVersion}`);
+}
+
 test('both destinations use the bumped assets and mobile layout matches the songlist player', () => {
-  assert.match(mainHtml, /js\/app\.js\?v=114/);
-  assert.match(buttonsHtml, /cross-page-player\.js\?v=8/);
-  assert.match(gameHtml, /cross-page-player\.js\?v=8/);
+  assertAssetVersionAtLeast(mainHtml, /js\/app\.js\?v=(\d+)/, 114, 'js/app.js');
+  assertAssetVersionAtLeast(buttonsHtml, /cross-page-player\.js\?v=(\d+)/, 8, 'buttons cross-page-player.js');
+  assertAssetVersionAtLeast(gameHtml, /cross-page-player\.js\?v=(\d+)/, 8, '24xsl cross-page-player.js');
   assert.match(crossPageSource, /const AUDIO_ASSET_VERSION = '4';/);
-  assert.match(buttonsHtml, /buttons\.js\?v=34/);
+  assertAssetVersionAtLeast(buttonsHtml, /buttons\.js\?v=(\d+)/, 34, 'buttons.js');
   assert.doesNotMatch(buttonsSource, /DEFAULT_ADMINS|isKnownAdmin|登录成功（离线模式/);
-  assert.match(gameHtml, /\.\.\/js\/data\.js\?v=31/);
+  assertAssetVersionAtLeast(gameHtml, /\.\.\/js\/data\.js\?v=(\d+)/, 31, '24xsl data.js');
   for (const source of [buttonsHtml, gameHtml]) {
-    assert.match(source, /cross-page-player\.css\?v=5/);
-    assert.match(source, /cross-page-player\.js\?v=8/);
+    assertAssetVersionAtLeast(source, /cross-page-player\.css\?v=(\d+)/, 5, 'cross-page-player.css');
+    assertAssetVersionAtLeast(source, /cross-page-player\.js\?v=(\d+)/, 8, 'cross-page-player.js');
   }
 
   const mobileCss = sourceBetween(crossPageCss, '@media (max-width: 768px)', '/* 24 点横屏');
@@ -139,4 +169,25 @@ test('both destinations use the bumped assets and mobile layout matches the song
   assert.match(mobileCss, /body\.has-cross-page-song-player \{\s*padding-bottom: 88px;/);
   assert.match(crossPageCss, /@media \(min-width: 721px\)[\s\S]*86svh - 88px/);
   assert.doesNotMatch(mobileCss, /"volume volume/);
+  // P1-25: 移动端存在续播拦截/加载失败/提示文案时显式展示 .xsp-kicker，且遵守 prefers-reduced-motion
+  assert.match(mobileCss, /\.cross-page-song-player\.has-mobile-status \.xsp-kicker/);
+  assert.match(mobileCss, /\.cross-page-song-player\.is-resume-blocked \.xsp-kicker/);
+  assert.match(crossPageCss, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test('cross-page player arbitrates audio with buttons wall, recovers from loadFailed, and guards handoff/BFCache', () => {
+  assert.match(crossPageSource, /new CustomEvent\('xsl:audio-claim', \{ detail: \{ source: 'cross-page-player' \} \}\)/);
+  assert.match(crossPageSource, /window\.addEventListener\('xsl:audio-claim', pauseForExternalAudio\)/);
+  assert.match(crossPageSource, /window\.addEventListener\('xsl:stop-all-audio', pauseForExternalAudio\)/);
+  assert.match(buttonsSource, /new CustomEvent\('xsl:audio-claim', \{ detail: \{ source: 'buttons' \} \}\)/);
+  assert.match(buttonsSource, /new CustomEvent\('xsl:stop-all-audio', \{ detail: \{ source: 'buttons' \} \}\)/);
+  assert.match(buttonsSource, /window\.addEventListener\('xsl:audio-claim'/);
+
+  assert.match(crossPageSource, /if \(loadFailed\) \{\s*loadAt\(index, true, fallbackTime, true\);/);
+  assert.match(crossPageSource, /error && error\.name === 'NotAllowedError'/);
+  assert.match(crossPageSource, /if \(!keepFallbackDuration\) fallbackDuration = 0;/);
+  assert.match(crossPageSource, /event\.defaultPrevented/);
+  assert.match(crossPageSource, /rawHref\.startsWith\('#'\)/);
+  assert.match(crossPageSource, /window\.addEventListener\('pageshow'/);
+  assert.match(crossPageSource, /window\.addEventListener\('pagehide'/);
 });

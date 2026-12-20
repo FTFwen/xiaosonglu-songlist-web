@@ -145,7 +145,8 @@
         sync();
       });
       ui = { title, artist, state, timing, minus, plus, offset, upload, sharedStatus, sharedRetry, volume, volumeValue,
-        viewport, list, retry, previous, toggle, next, favorite, playing: null, liked: null };
+        viewport, list, retry, previous, toggle, next, favorite, playing: null, liked: null,
+        titleText: null, artistText: null, docTitle: null, volumeStr: null, volumeLabel: null };
       listen(doc, 'keydown', event => {
         if (event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
         if (event.target.closest && event.target.closest('button,input,textarea,select,[contenteditable="true"],a[href]')) return;
@@ -458,6 +459,7 @@
     function sync() {
       if (!ui || !pip || pip.closed) return;
       const playing = !audio.paused && !audio.ended;
+      if (playing) startFrame(); else stopFrame();
       if (playing !== ui.playing) {
         ui.playing = playing; icon(ui.toggle, playing ? 'pause' : 'play');
         ui.toggle.setAttribute('aria-label', playing ? '暂停' : '播放');
@@ -470,9 +472,14 @@
         ui.favorite.setAttribute('aria-label', liked ? '取消收藏' : '收藏');
       }
       const volume = Math.round(Math.max(0, Math.min(1, Number.isFinite(audio.volume) ? audio.volume : 0.8)) * 100);
-      ui.volume.value = String(volume);
-      ui.volumeValue.textContent = audio.muted ? '静音' : volume + '%';
-      for (const name of ['previous', 'toggle', 'next', 'favorite']) ui[name].disabled = !track || typeof options[name] !== 'function';
+      const volumeStr = String(volume);
+      if (ui.volumeStr !== volumeStr) { ui.volumeStr = volumeStr; ui.volume.value = volumeStr; }
+      const volumeLabel = audio.muted ? '静音' : volume + '%';
+      if (ui.volumeLabel !== volumeLabel) { ui.volumeLabel = volumeLabel; ui.volumeValue.textContent = volumeLabel; }
+      for (const name of ['previous', 'toggle', 'next', 'favorite']) {
+        const disabled = !track || typeof options[name] !== 'function';
+        if (ui[name].disabled !== disabled) ui[name].disabled = disabled;
+      }
       if (loadState !== 'ready') return;
       const local = localActive(), affine = affineTimeline();
       if (local || affine) updateTiming();
@@ -507,21 +514,36 @@
       try { selected = snapshot(); } catch (_) { return; }
       const nextIdentity = keyOf(selected);
       track = selected;
-      ui.title.textContent = selected?.name || '还没有选歌';
-      ui.artist.textContent = selected?.artist || '';
-      pip.document.title = selected?.name ? selected.name + ' · 歌词' : '小松绿 · 歌词';
+      const nextTitle = selected?.name || '还没有选歌';
+      const nextArtist = selected?.artist || '';
+      const nextDocTitle = selected?.name ? selected.name + ' · 歌词' : '小松绿 · 歌词';
+      if (ui.titleText !== nextTitle) { ui.titleText = nextTitle; ui.title.textContent = nextTitle; }
+      if (ui.artistText !== nextArtist) { ui.artistText = nextArtist; ui.artist.textContent = nextArtist; }
+      if (ui.docTitle !== nextDocTitle) { ui.docTitle = nextDocTitle; pip.document.title = nextDocTitle; }
       if (nextIdentity !== identity) { identity = nextIdentity; load(selected); }
       sync();
     }
+    function stopFrame() {
+      if (raf !== null && pip) pip.cancelAnimationFrame(raf);
+      raf = null;
+    }
+    function startFrame() {
+      if (!pip || pip.closed || raf !== null) return;
+      if (audio.paused || audio.ended) return;
+      raf = pip.requestAnimationFrame(frame);
+    }
     function frame() {
+      raf = null;
       if (!pip || pip.closed) return;
-      refresh(); raf = pip.requestAnimationFrame(frame);
+      refresh();
+      startFrame();
     }
     function cleanup() {
       ++generation;
+      opening = false;
       if (controller) controller.abort(); controller = null;
       if (timer !== null) host.clearInterval(timer); timer = null;
-      if (raf !== null && pip) pip.cancelAnimationFrame(raf); raf = null;
+      stopFrame();
       while (removers.length) removers.pop()();
       pip = null; ui = null; identity = null; track = null;
       lines = []; sourceLines = []; localAlignment = null; nodes = []; pressed(false);
@@ -547,24 +569,27 @@
         request = host.documentPictureInPicture.requestWindow({ width: 440, height: 580 });
       } catch (error) { opening = false; notify('无法打开画中画歌词：' + error.message); return; }
       Promise.resolve(request).then(window => {
-        opening = false;
+        if (generation === ticket) opening = false;
         if (disposed || generation !== ticket) { window.close(); return; }
         pip = window;
         try {
           build(); pressed(true);
           listen(pip, 'pagehide', cleanup, { once: true });
           for (const name of ['timeupdate', 'play', 'pause', 'seeking', 'seeked', 'ended', 'loadedmetadata', 'ratechange', 'emptied', 'volumechange']) listen(audio, name, refresh);
-          refresh(); timer = host.setInterval(refresh, 250); raf = pip.requestAnimationFrame(frame);
+          refresh(); timer = host.setInterval(refresh, 250);
         } catch (error) { close(); notify('画中画歌词初始化失败：' + error.message); }
-      }, error => { opening = false; if (!disposed) notify('无法打开画中画歌词：' + (error.message || '请求被浏览器拒绝')); });
+      }, error => {
+        if (generation === ticket) opening = false;
+        if (!disposed && generation === ticket) notify('无法打开画中画歌词：' + (error.message || '请求被浏览器拒绝'));
+      });
     }
     function dispose() {
       disposed = true; close(); button.removeEventListener('click', click);
-      host.removeEventListener('pagehide', dispose);
+      host.removeEventListener('pagehide', close);
       if (instances.get(button) === dispose) instances.delete(button);
     }
     button.addEventListener('click', click);
-    host.addEventListener('pagehide', dispose, { once: true });
+    host.addEventListener('pagehide', close);
     instances.set(button, dispose);
     return { refresh, close };
   }

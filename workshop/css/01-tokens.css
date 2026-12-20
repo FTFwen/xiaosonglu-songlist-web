@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Workshop v2 — 01-tokens.css
+   Apple Liquid Glass 2.0 x Botanical Conservatory design tokens:
+   - Brand olive (#8a9a4e) & cream (#f4f6e8) palette
+   - oklab color-mix (avoiding Chromium 565837690 oklch neutral pink shift)
+   - Multi-layered Liquid Glass surfaces (--surface-bar-bg, --surface-chrome-bg,
+     --surface-content-bg), top-light sheen, specular rim & pointer gleam
+   - Physics-based easing tokens (cubic-bezier fallbacks + linear() springs)
+   - Local 3x2 zone data-tone="light"|"dark" overrides
+   - Three-tier .badge-adaptive contrast protection
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+    --in-oklab: ;
+
+    /* Tier 1: Brand Seed Palette */
+    --seed-hue: 108;
+    --seed-chroma: 0.095;
+    --brand-olive: #8a9a4e;
+    --brand-olive-deep: #566727;
+    --brand-cream: #f4f6e8;
+    --brand-cream-warm: #fdf7d8;
+    --brand-peach: #e8b890;
+
+    /* Tier 2: Semantic Base Colors (safe pre-light-dark defaults, WCAG AAA ink) */
+    --ink-primary: #15200d;
+    --ink-secondary: #37422a;
+    --ink-muted: #525d43;
+    --canvas-base: #f4f6e8;
+
+    --accent: #6c7f33;
+    --accent-strong: #4d5e1e;
+    --accent-on: #ffffff;
+    --accent-soft: rgb(138 154 78 / 0.16);
+    --accent-hover: #3e4d17;
+
+    --danger: #b83b3b;
+    --danger-soft: rgb(184 59 59 / 0.14);
+    --success: #34713f;
+    --warning: #a36c12;
+
+    /* Dynamic Lighting Engine Variables */
+    --light-angle: 145deg;
+    --light-tint: #f8f2d8;
+    --light-intensity: 0.72;
+    --wallpaper-dim: 0.08;
+
+    /* Liquid Glass 2.0 & User Appearance Slider Tokens (Airy Clear Sky Defaults) */
+    --glass-blur: 18px;
+    --glass-saturate: 1.38;
+    --card-opacity: 0.62;
+    --card-radius: 24px;
+    --grid-gap: 16px;
+    --stage-inset-y: 134px;
+    --zone-busyness: 0;
+
+    /* Tier 0 Bare-on-Wallpaper Adaptive Optical Typography Tokens */
+    --bare-ink: #131f0c;
+    --bare-ink-muted: #24331a;
+    --bare-halo: rgb(252 253 246 / 0.8);
+    --bare-text-shadow:
+      0 1px 16px rgb(252 253 246 / 0.84),
+      0 0 28px rgb(252 253 246 / 0.52),
+      0 1px 2px rgb(255 255 250 / 0.68);
+    --bare-pill-bg: rgb(255 255 251 / 0.36);
+    --bare-pill-border: rgb(255 255 252 / 0.56);
+
+    /* Surface Colors (3-Tier Liquid Glass pre-color-mix / pre-light-dark fallbacks) */
+    --surface-bar-bg: rgb(252 253 248 / 0.68);
+    --surface-clear-bg: rgb(252 253 247 / 0.52);
+    --surface-pill-bg: rgb(255 255 251 / 0.7);
+    --surface-chrome-bg: rgb(251 252 246 / 0.6);
+    --surface-content-bg: rgb(250 251 244 / 0.66);
+    --surface-elevated: rgb(255 255 251 / 0.94);
+    --surface-subtle: rgb(22 32 13 / 0.055);
+    --surface-hover: rgb(22 32 13 / 0.095);
+    --surface-input: rgb(255 255 255 / 0.78);
+    --border-hairline: rgb(22 32 13 / 0.1);
+    --border-strong: rgb(22 32 13 / 0.19);
+    --scrollbar-thumb: rgb(86 103 39 / 0.28);
+
+    /* Liquid Glass Specular Rim, Top-Light Sheen & Pointer-Tracked Gleam */
+    --glass-top-sheen: linear-gradient(
+      180deg,
+      rgb(255 255 250 / 0.52) 0%,
+      rgb(255 255 250 / 0.16) 28%,
+      transparent 56%
+    );
+    --glass-inner-glow:
+      inset 0 1px 0 rgb(255 255 255 / 0.78),
+      inset 0 -1px 0 rgb(22 32 13 / 0.045);
+    --specular-rim: linear-gradient(
+      var(--light-angle) var(--in-oklab),
+      rgb(255 253 240 / 0.86) 0%,
+      rgb(22 32 13 / 0.1) 48%,
+      rgb(255 253 240 / 0.38) 100%
+    );
+    --ptr-gleam-color: rgb(255 254 244 / 0.36);
+    --ptr-caustic-accent: rgb(214 240 176 / 0.16);
+    --ptr-rim-color: rgb(255 255 252 / 0.94);
+    --focus-aurora-sage: rgb(122 146 58 / 0.28);
+    --focus-aurora-gold: rgb(232 204 124 / 0.22);
+    --radio-halo-sage: rgb(124 152 60 / 0.34);
+    --radio-halo-gold: rgb(236 206 122 / 0.3);
+
+    /* Layered Soft Buoyant Depth Shadows */
+    --shadow-xs: 0 1px 3px rgb(16 24 10 / 0.05);
+    --shadow-sm:
+      0 8px 24px rgb(16 24 10 / 0.075),
+      0 1px 3px rgb(16 24 10 / 0.04);
+    --shadow-md:
+      0 14px 36px rgb(16 24 10 / 0.115),
+      0 3px 9px rgb(16 24 10 / 0.055);
+    --shadow-lg:
+      0 24px 60px rgb(12 20 8 / 0.18),
+      0 6px 16px rgb(12 20 8 / 0.075);
+
+    /* Spacing & Radii */
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: var(--card-radius);
+    --radius-pill: 999px;
+
+    /* Physics-Based Motion Curves (cubic-bezier fallbacks upgraded below with linear()) */
+    --ease-press: cubic-bezier(0.2, 0, 0, 1);
+    --ease-ambient: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-spring-snappy: cubic-bezier(0.22, 1.28, 0.36, 1);
+    --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.45, 0.64, 1);
+    --ease-caustic: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    --dur-press: 110ms;
+    --dur-tactile: 240ms;
+    --dur-hover: 260ms;
+    --dur-settle: 320ms;
+    --dur-spring: 360ms;
+    --dur-enter: 480ms;
+    --dur-sheen: 680ms;
+
+    /* Typography Stack */
+    --font-display: 'Xiaosonglu KuaiLe', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+    --font-sans: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+
+    /* Bookmark Monogram Low-Saturation Forest Palettes (6 buckets) */
+    --mono-0: linear-gradient(135deg, #687933 0%, #4e5e22 100%);
+    --mono-1: linear-gradient(135deg, #4f7a65 0%, #375c4b 100%);
+    --mono-2: linear-gradient(135deg, #8b6f47 0%, #6b5332 100%);
+    --mono-3: linear-gradient(135deg, #5c758c 0%, #41586e 100%);
+    --mono-4: linear-gradient(135deg, #8a6470 0%, #6b4954 100%);
+    --mono-5: linear-gradient(135deg, #6b7f52 0%, #4f6239 100%);
+  }
+
+  /* Progressive physics-based linear() springs & tactile bounces */
+  @supports (animation-timing-function: linear(0, 1)) {
+    :root {
+      --ease-spring: linear(
+        0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%,
+        0.938 16.7%, 1.017, 1.036 22.5%, 1.028 28%, 1.004 38%, 0.999 54%, 1
+      );
+      --ease-spring-snappy: linear(
+        0, 0.014, 0.056 2.3%, 0.224 5.2%, 0.684 11.4%, 0.946 16.4%,
+        1.032 21.8%, 1.041 25.4%, 1.018 33.2%, 0.998 46.5%, 1.001 66%, 1
+      );
+      --ease-settle: linear(
+        0, 0.008, 0.032 2%, 0.129 4.5%, 0.432 10.5%, 0.675 16.5%,
+        0.824 23%, 0.912 31%, 0.961 41%, 0.985 53%, 0.996 70%, 1
+      );
+      --ease-bounce: linear(
+        0, 0.18 8%, 0.62 18%, 1.09 30%, 1.12 36%, 0.97 52%, 1.02 68%, 0.995 84%, 1
+      );
+    }
+  }
+
+  /* Progressive gradient interpolation space guard */
+  @supports (background: linear-gradient(in oklab, red, blue)) {
+    :root {
+      --in-oklab: in oklab;
+    }
+  }
+
+  /* Progressive oklch seed accent (clamped chroma, oklab for neutral mixing) */
+  @supports (color: oklch(0.62 0.095 108)) {
+    :root {
+      --accent: oklch(0.62 var(--seed-chroma) var(--seed-hue));
+      --accent-strong: oklch(0.47 var(--seed-chroma) var(--seed-hue));
+      --light-tint: color-mix(in oklab, #fff8dc 70%, var(--brand-olive));
+      --accent-soft: color-mix(in oklab, var(--accent) 18%, var(--canvas-base));
+      --accent-hover: color-mix(in oklab, var(--accent) 88%, black);
+    }
+  }
+
+  /* Progressive light-dark() + oklab Liquid Glass 2.0 formulas & WCAG AAA contrast */
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --ink-primary: light-dark(#15200d, #f0f5e6);
+      --ink-secondary: light-dark(#37422a, #c2ccb0);
+      --ink-muted: light-dark(#525d43, #9aa688);
+      --canvas-base: light-dark(#f4f6e8, #121810);
+      --accent: light-dark(#6c7f33, #b2c677);
+      --accent-strong: light-dark(#4a5b1d, #c9dc90);
+      --accent-on: light-dark(#ffffff, #10190a);
+      --accent-soft: color-mix(in oklab, var(--accent) 18%, var(--canvas-base));
+      --accent-hover: light-dark(#3a4915, #daf0a6);
+      --danger: light-dark(#b83b3b, #f29090);
+      --danger-soft: light-dark(rgb(184 59 59 / 0.12), rgb(242 144 144 / 0.18));
+      --success: light-dark(#336d3d, #7fd18b);
+      --warning: light-dark(#9a6510, #f0c05a);
+
+      /* Tier 0 Bare-on-Wallpaper Optical Text Tokens (Adaptive Light/Dark) */
+      --bare-ink: light-dark(#131f0c, #f6faf0);
+      --bare-ink-muted: light-dark(#24331a, #dce6cf);
+      --bare-halo: light-dark(rgb(252 253 246 / 0.8), rgb(10 16 10 / 0.74));
+      --bare-text-shadow:
+        0 1px 16px light-dark(rgb(252 253 246 / 0.84), rgb(8 14 8 / 0.78)),
+        0 0 28px light-dark(rgb(252 253 246 / 0.54), rgb(8 14 8 / 0.48)),
+        0 1px 2px light-dark(rgb(255 255 250 / 0.68), rgb(6 10 6 / 0.88));
+      --bare-pill-bg: color-mix(
+        in oklab,
+        light-dark(#ffffff, #141e12) 34%,
+        transparent
+      );
+      --bare-pill-border: light-dark(rgb(255 255 252 / 0.56), rgb(237 244 226 / 0.22));
+
+      /* 3-Tier Airy Liquid Glass Surfaces (Whisper Chrome / Clear Pill / Frosted Island) */
+      --surface-bar-bg: color-mix(
+        in oklab,
+        light-dark(#fcfdf8, #141d12) 68%,
+        transparent
+      );
+      --surface-clear-bg: color-mix(
+        in oklab,
+        light-dark(#fcfdf8, #151f14)
+          calc(max(var(--card-opacity) * 0.78, 0.48 + var(--zone-busyness, 0) * 0.16) * 100%),
+        transparent
+      );
+      --surface-pill-bg: color-mix(
+        in oklab,
+        light-dark(#ffffff, #172115)
+          calc(max(var(--card-opacity) * 1.08, 0.68 + var(--zone-busyness, 0) * 0.14) * 100%),
+        transparent
+      );
+      --surface-chrome-bg: color-mix(
+        in oklab,
+        light-dark(#fbfcf6, #162014)
+          calc(max(var(--card-opacity) * 0.94, 0.56 + var(--zone-busyness, 0) * 0.18) * 100%),
+        transparent
+      );
+      --surface-content-bg: color-mix(
+        in oklab,
+        light-dark(#fafbf4, #151e13)
+          calc(max(var(--card-opacity) * 1.04, 0.64 + var(--zone-busyness, 0) * 0.18) * 100%),
+        transparent
+      );
+      --surface-elevated: color-mix(
+        in oklab,
+        light-dark(#ffffff, #1e281b) 94%,
+        transparent
+      );
+      --surface-subtle: light-dark(rgb(22 32 13 / 0.055), rgb(237 242 226 / 0.075));
+      --surface-hover: light-dark(rgb(22 32 13 / 0.1), rgb(237 242 226 / 0.14));
+      --surface-input: light-dark(rgb(255 255 255 / 0.8), rgb(14 20 12 / 0.66));
+      --border-hairline: light-dark(rgb(22 32 13 / 0.11), rgb(237 242 226 / 0.14));
+      --border-strong: light-dark(rgb(22 32 13 / 0.22), rgb(237 242 226 / 0.26));
+      --scrollbar-thumb: light-dark(rgb(86 103 39 / 0.3), rgb(206 218 178 / 0.3));
+
+      --glass-top-sheen: linear-gradient(
+        180deg,
+        light-dark(rgb(255 255 248 / 0.48), rgb(245 252 232 / 0.14)) 0%,
+        light-dark(rgb(255 255 248 / 0.14), rgb(245 252 232 / 0.03)) 30%,
+        transparent 58%
+      );
+      --glass-inner-glow:
+        inset 0 1px 0 light-dark(rgb(255 255 255 / 0.76), rgb(245 252 232 / 0.18)),
+        inset 0 -1px 0 light-dark(rgb(22 32 13 / 0.05), rgb(0 0 0 / 0.36));
+      --specular-rim: linear-gradient(
+        var(--light-angle) var(--in-oklab),
+        color-mix(in oklab, var(--light-tint) 82%, transparent) 0%,
+        color-mix(in oklab, var(--ink-primary) 11%, transparent) 48%,
+        color-mix(in oklab, var(--light-tint) 34%, transparent) 100%
+      );
+      --ptr-gleam-color: light-dark(rgb(255 254 244 / 0.38), rgb(218 242 178 / 0.24));
+      --ptr-caustic-accent: light-dark(rgb(214 240 176 / 0.16), rgb(164 214 148 / 0.14));
+      --ptr-rim-color: light-dark(rgb(255 255 252 / 0.95), rgb(236 248 202 / 0.72));
+      --focus-aurora-sage: light-dark(rgb(122 146 58 / 0.28), rgb(178 198 119 / 0.3));
+      --focus-aurora-gold: light-dark(rgb(232 204 124 / 0.24), rgb(238 214 138 / 0.22));
+      --radio-halo-sage: light-dark(rgb(124 152 60 / 0.34), rgb(168 204 114 / 0.36));
+      --radio-halo-gold: light-dark(rgb(236 206 122 / 0.3), rgb(242 214 132 / 0.28));
+    }
+  }
+
+  /* Adaptive wallpaper seed hue accents across both light & dark polarity (>= 4.5:1 AA) */
+  @supports (color: light-dark(oklch(0.45 0.095 108), oklch(0.84 0.095 108))) {
+    :root {
+      --accent: light-dark(
+        oklch(0.58 var(--seed-chroma) var(--seed-hue)),
+        oklch(0.79 var(--seed-chroma) var(--seed-hue))
+      );
+      --accent-strong: light-dark(
+        oklch(0.45 var(--seed-chroma) var(--seed-hue)),
+        oklch(0.84 var(--seed-chroma) var(--seed-hue))
+      );
+      --accent-hover: light-dark(
+        color-mix(in oklab, oklch(0.45 var(--seed-chroma) var(--seed-hue)) 88%, black),
+        color-mix(in oklab, oklch(0.84 var(--seed-chroma) var(--seed-hue)) 88%, white)
+      );
+    }
+  }
+
+  /* Daylight default polarity on bright backdrops (avoids dark cards over bright sky on dark OS) */
+  html:not([data-backdrop-tone="dark"]):not([data-time="night"]):not([data-skin="midautumn"]),
+  html[data-backdrop-tone="light"],
+  html[data-time="dawn"]:not([data-backdrop-tone="dark"]),
+  html[data-time="noon"]:not([data-backdrop-tone="dark"]),
+  html[data-time="sunset"]:not([data-backdrop-tone="dark"]) {
+    color-scheme: light;
+  }
+
+  html[data-backdrop-tone="dark"],
+  html[data-time="night"] {
+    color-scheme: dark;
+  }
+
+  /* Non-light-dark() fallback for dark backdrop / night mode */
+  @supports not (color: light-dark(white, black)) {
+    html[data-backdrop-tone="dark"],
+    html[data-time="night"],
+    [data-tone="dark"] {
+      --ink-primary: #f0f5e6;
+      --ink-secondary: #c2ccb0;
+      --ink-muted: #9aa688;
+      --canvas-base: #121810;
+      --accent: #b2c677;
+      --accent-strong: #c9dc90;
+      --accent-on: #10190a;
+      --accent-soft: rgb(178 198 119 / 0.18);
+      --accent-hover: #daf0a6;
+      --bare-ink: #f6faf0;
+      --bare-ink-muted: #dce6cf;
+      --bare-halo: rgb(10 16 10 / 0.74);
+      --bare-text-shadow:
+        0 2px 16px rgb(8 14 8 / 0.78),
+        0 0 28px rgb(8 14 8 / 0.48),
+        0 1px 2px rgb(6 10 6 / 0.88);
+      --bare-pill-bg: rgb(20 30 18 / 0.42);
+      --bare-pill-border: rgb(237 244 226 / 0.22);
+      --surface-bar-bg: rgb(20 29 18 / 0.72);
+      --surface-clear-bg: rgb(21 31 20 / 0.56);
+      --surface-pill-bg: rgb(23 33 21 / 0.74);
+      --surface-chrome-bg: rgb(22 32 20 / 0.62);
+      --surface-content-bg: rgb(21 30 19 / 0.68);
+      --surface-elevated: rgb(30 40 27 / 0.94);
+      --surface-subtle: rgb(237 242 226 / 0.08);
+      --surface-hover: rgb(237 242 226 / 0.14);
+      --surface-input: rgb(14 20 12 / 0.66);
+      --border-hairline: rgb(237 242 226 / 0.14);
+      --border-strong: rgb(237 242 226 / 0.26);
+      --glass-top-sheen: linear-gradient(180deg, rgb(245 252 232 / 0.14) 0%, transparent 56%);
+      --glass-inner-glow: inset 0 1px 0 rgb(245 252 232 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.36);
+      --ptr-gleam-color: rgb(218 242 178 / 0.24);
+      --ptr-caustic-accent: rgb(164 214 148 / 0.14);
+      --ptr-rim-color: rgb(236 248 202 / 0.72);
+      --focus-aurora-sage: rgb(178 198 119 / 0.3);
+      --focus-aurora-gold: rgb(238 214 138 / 0.22);
+      --radio-halo-sage: rgb(168 204 114 / 0.36);
+      --radio-halo-gold: rgb(242 214 132 / 0.28);
+    }
+  }
+
+  /* Local 3x2 Spatial Zone Tone & Busyness Re-evaluation
+     Re-declare computed surface & accent tokens on .grid-widget & [data-tone] so each card
+     resolves its own local --zone-busyness and local color-scheme instead of inheriting :root's snapshot! */
+  [data-tone="light"] {
+    color-scheme: light;
+  }
+
+  [data-tone="dark"] {
+    color-scheme: dark;
+  }
+
+  .grid-widget,
+  [data-tone="light"],
+  [data-tone="dark"] {
+    color: var(--ink-primary);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    .grid-widget,
+    [data-tone="light"],
+    [data-tone="dark"] {
+      --ink-primary: light-dark(#15200d, #f0f5e6);
+      --ink-secondary: light-dark(#37422a, #c2ccb0);
+      --ink-muted: light-dark(#525d43, #9aa688);
+      --canvas-base: light-dark(#f4f6e8, #121810);
+      --accent: light-dark(#6c7f33, #b2c677);
+      --accent-strong: light-dark(#4a5b1d, #c9dc90);
+      --accent-on: light-dark(#ffffff, #10190a);
+      --accent-soft: color-mix(in oklab, var(--accent) 18%, var(--canvas-base));
+      --accent-hover: light-dark(#3a4915, #daf0a6);
+      --bare-ink: light-dark(#131f0c, #f6faf0);
+      --bare-ink-muted: light-dark(#24331a, #dce6cf);
+      --bare-halo: light-dark(rgb(252 253 246 / 0.8), rgb(10 16 10 / 0.74));
+      --bare-text-shadow:
+        0 1px 16px light-dark(rgb(252 253 246 / 0.84), rgb(8 14 8 / 0.78)),
+        0 0 28px light-dark(rgb(252 253 246 / 0.54), rgb(8 14 8 / 0.48)),
+        0 1px 2px light-dark(rgb(255 255 250 / 0.68), rgb(6 10 6 / 0.88));
+      --bare-pill-bg: color-mix(
+        in oklab,
+        light-dark(#ffffff, #141e12) 34%,
+        transparent
+      );
+      --bare-pill-border: light-dark(rgb(255 255 252 / 0.56), rgb(237 244 226 / 0.22));
+      --surface-clear-bg: color-mix(
+        in oklab,
+        light-dark(#fcfdf8, #151f14)
+          calc(max(var(--card-opacity) * 0.78, 0.48 + var(--zone-busyness, 0) * 0.16) * 100%),
+        transparent
+      );
+      --surface-pill-bg: color-mix(
+        in oklab,
+        light-dark(#ffffff, #172115)
+          calc(max(var(--card-opacity) * 1.08, 0.68 + var(--zone-busyness, 0) * 0.14) * 100%),
+        transparent
+      );
+      --surface-chrome-bg: color-mix(
+        in oklab,
+        light-dark(#fbfcf6, #162014)
+          calc(max(var(--card-opacity) * 0.94, 0.56 + var(--zone-busyness, 0) * 0.18) * 100%),
+        transparent
+      );
+      --surface-content-bg: color-mix(
+        in oklab,
+        light-dark(#fafbf4, #151e13)
+          calc(max(var(--card-opacity) * 1.04, 0.64 + var(--zone-busyness, 0) * 0.18) * 100%),
+        transparent
+      );
+      --surface-elevated: color-mix(
+        in oklab,
+        light-dark(#ffffff, #1e281b) 94%,
+        transparent
+      );
+      --surface-subtle: light-dark(rgb(22 32 13 / 0.055), rgb(237 242 226 / 0.075));
+      --surface-hover: light-dark(rgb(22 32 13 / 0.1), rgb(237 242 226 / 0.14));
+      --surface-input: light-dark(rgb(255 255 255 / 0.8), rgb(14 20 12 / 0.66));
+      --border-hairline: light-dark(rgb(22 32 13 / 0.11), rgb(237 242 226 / 0.14));
+      --border-strong: light-dark(rgb(22 32 13 / 0.22), rgb(237 242 226 / 0.26));
+      --glass-top-sheen: linear-gradient(
+        180deg,
+        light-dark(rgb(255 255 248 / 0.48), rgb(245 252 232 / 0.14)) 0%,
+        light-dark(rgb(255 255 248 / 0.14), rgb(245 252 232 / 0.03)) 30%,
+        transparent 58%
+      );
+      --glass-inner-glow:
+        inset 0 1px 0 light-dark(rgb(255 255 255 / 0.76), rgb(245 252 232 / 0.18)),
+        inset 0 -1px 0 light-dark(rgb(22 32 13 / 0.05), rgb(0 0 0 / 0.36));
+      --specular-rim: linear-gradient(
+        var(--light-angle) var(--in-oklab),
+        color-mix(in oklab, var(--light-tint) 82%, transparent) 0%,
+        color-mix(in oklab, var(--ink-primary) 11%, transparent) 48%,
+        color-mix(in oklab, var(--light-tint) 34%, transparent) 100%
+      );
+      --ptr-gleam-color: light-dark(rgb(255 254 244 / 0.38), rgb(218 242 178 / 0.24));
+      --ptr-caustic-accent: light-dark(rgb(214 240 176 / 0.16), rgb(164 214 148 / 0.14));
+      --ptr-rim-color: light-dark(rgb(255 255 252 / 0.95), rgb(236 248 202 / 0.72));
+      --focus-aurora-sage: light-dark(rgb(122 146 58 / 0.28), rgb(178 198 119 / 0.3));
+      --focus-aurora-gold: light-dark(rgb(232 204 124 / 0.24), rgb(238 214 138 / 0.22));
+      --radio-halo-sage: light-dark(rgb(124 152 60 / 0.34), rgb(168 204 114 / 0.36));
+      --radio-halo-gold: light-dark(rgb(236 206 122 / 0.3), rgb(242 214 132 / 0.28));
+    }
+  }
+
+  @supports (color: light-dark(oklch(0.45 0.095 108), oklch(0.84 0.095 108))) {
+    .grid-widget,
+    [data-tone="light"],
+    [data-tone="dark"] {
+      --accent: light-dark(
+        oklch(0.58 var(--seed-chroma) var(--seed-hue)),
+        oklch(0.79 var(--seed-chroma) var(--seed-hue))
+      );
+      --accent-strong: light-dark(
+        oklch(0.45 var(--seed-chroma) var(--seed-hue)),
+        oklch(0.84 var(--seed-chroma) var(--seed-hue))
+      );
+      --accent-soft: color-mix(in oklab, var(--accent) 18%, var(--canvas-base));
+      --accent-hover: light-dark(
+        color-mix(in oklab, oklch(0.45 var(--seed-chroma) var(--seed-hue)) 88%, black),
+        color-mix(in oklab, oklch(0.84 var(--seed-chroma) var(--seed-hue)) 88%, white)
+      );
+    }
+  }
+}
+
+@layer components {
+  /* Three-tier dynamic badge contrast protection (safe against IACVT in pre-2026 browsers) */
+  .badge-adaptive {
+    background-color: var(--badge-bg, var(--accent-strong));
+    color: var(--accent-on, #ffffff);
+  }
+
+  @supports (color: color(from red xyz x y z)) and (opacity: sign(1)) {
+    .badge-adaptive {
+      --wcag-y-threshold: 0.17913;
+      --y: max(0, sign(var(--wcag-y-threshold) - y));
+      color: color(
+        from var(--badge-bg, var(--accent-strong)) xyz
+        calc(var(--y) * 0.9505)
+        var(--y)
+        calc(var(--y) * 1.089)
+      );
+    }
+  }
+
+  @supports (color: contrast-color(red)) {
+    .badge-adaptive {
+      color: contrast-color(var(--badge-bg, var(--accent-strong)));
+    }
+  }
+}

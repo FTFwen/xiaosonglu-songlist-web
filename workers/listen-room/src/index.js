@@ -13,6 +13,9 @@ import {
 
 const ROOM_KEY = 'room';
 const ALARM_KIND_KEY = 'alarmKind';
+const PENDING_HOST_TTL_MS = 10 * 1000;
+const MAX_PENDING_HOST_OVERFLOW = 2;
+const RATE_LIMIT_MS = 100;
 const DEFAULT_ALLOWED_ORIGINS = ['https://viridis.love', 'https://www.viridis.love', 'https://xsl-songlist.pages.dev'];
 
 function allowedOrigins(env) {
@@ -111,7 +114,15 @@ export default {
       proxyUrl.pathname = `/connect/${roomCode}`;
       proxyUrl.search = '';
       proxyUrl.searchParams.set('role', role);
-      return env.LISTEN_ROOMS.getByName(roomCode).fetch(new Request(proxyUrl, request));
+      const forwardHeaders = new Headers(request.headers);
+      const queryHostToken = url.searchParams.get('hostToken');
+      if (role === 'host' && queryHostToken && !forwardHeaders.has('x-host-token')) {
+        forwardHeaders.set('x-host-token', queryHostToken);
+      }
+      return env.LISTEN_ROOMS.getByName(roomCode).fetch(new Request(proxyUrl, {
+        method: request.method,
+        headers: forwardHeaders,
+      }));
     }
     return jsonResponse({ ok: false, error: 'not_found' }, 404, cors);
   },
@@ -165,15 +176,60 @@ export class ListenRoom {
       if (room) await this.closeRoom('expired');
       return jsonResponse({ ok: false, error: 'room_not_found' }, 404);
     }
-    if (this.ctx.getWebSockets().length >= MAX_CONNECTIONS) return jsonResponse({ ok: false, error: 'room_full' }, 429);
     const role = url.searchParams.get('role') === 'host' ? 'host' : 'member';
-    room.lastActivityAt = now;
-    await this.ctx.storage.put(ROOM_KEY, room);
-    await this.scheduleAlarm(room, now);
+    // 清理超时的未认证 pending-host 连接，避免占满握手槽位。
+    const pruned = new Set();
+    for (const existing of this.ctx.getWebSockets()) {
+      const existingAttachment = existing.deserializeAttachment() || {};
+      if (existingAttachment.role === 'pending-host' && now - Number(existingAttachment.joinedAt || 0) >= PENDING_HOST_TTL_MS) {
+        pruned.add(existing);
+        try { existing.close(4003, 'host auth timeout'); } catch (_) { /* ignore */ }
+      }
+    }
+    const activeSockets = this.ctx.getWebSockets().filter(existing => {
+      if (pruned.has(existing)) return false;
+      const existingRole = (existing.deserializeAttachment() || {}).role;
+      return existingRole !== 'replaced-host';
+    });
+
+    if (role === 'host') {
+      const providedToken = String(request.headers.get('x-host-token') || url.searchParams.get('hostToken') || '').trim();
+      if (providedToken) {
+        if (!/^[0-9a-f]{64}$/.test(providedToken)) {
+          return jsonResponse({ ok: false, error: 'invalid_host_token' }, 403);
+        }
+        const candidateHash = await sha256(providedToken);
+        if (!constantTimeEqual(candidateHash, room.hostTokenHash)) {
+          return jsonResponse({ ok: false, error: 'invalid_host_token' }, 403);
+        }
+        // 携带有效 hostToken 的房主重连/替换豁免满员检查。
+      } else if (activeSockets.length >= MAX_CONNECTIONS) {
+        // 标准浏览器 WS 握手在首帧 hello 携带 hostToken：允许有限个 pending-host 临时握手槽位，
+        // 认证失败将在 webSocketMessage 立刻 4003 断开，成功则替换旧房主或恢复房主连接。
+        const pendingHosts = activeSockets.filter(existing => (existing.deserializeAttachment() || {}).role === 'pending-host');
+        if (pendingHosts.length >= MAX_PENDING_HOST_OVERFLOW) {
+          return jsonResponse({ ok: false, error: 'room_full' }, 429);
+        }
+      }
+    } else if (activeSockets.length >= MAX_CONNECTIONS) {
+      return jsonResponse({ ok: false, error: 'room_full' }, 429);
+    }
+
+    // 仅成员建连刷新活跃时间与闹钟；未认证 pending-host 在 hello 通过前不得改写房间存储或闹钟。
+    if (role === 'member') {
+      room.lastActivityAt = now;
+      await this.ctx.storage.put(ROOM_KEY, room);
+      await this.scheduleAlarm(room, now);
+    }
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
     this.ctx.acceptWebSocket(server);
-    server.serializeAttachment({ role: role === 'host' ? 'pending-host' : 'member', joinedAt: now, lastMessageAt: 0 });
+    server.serializeAttachment({
+      role: role === 'host' ? 'pending-host' : 'member',
+      joinedAt: now,
+      lastPingAt: 0,
+      lastControlAt: 0,
+    });
     if (role === 'member') {
       safeSend(server, { type: 'ready', role, roomCode, maxConnections: MAX_CONNECTIONS, serverNowMs: now });
       safeSend(server, { type: 'snapshot', state: publicSnapshot(room, now) });
@@ -195,14 +251,8 @@ export class ListenRoom {
       safeSend(socket, { type: 'error', code: 'invalid_message', message: '消息格式不正确。' });
       return;
     }
-    const attachment = socket.deserializeAttachment() || { role: 'member', lastMessageAt: 0 };
+    const attachment = socket.deserializeAttachment() || { role: 'member', lastPingAt: 0, lastControlAt: 0 };
     const now = Date.now();
-    if (now - Number(attachment.lastMessageAt || 0) < 100) {
-      safeSend(socket, { type: 'error', code: 'rate_limited', message: '操作太快啦，请稍后再试。' });
-      return;
-    }
-    attachment.lastMessageAt = now;
-    socket.serializeAttachment(attachment);
     if (attachment.role === 'pending-host') {
       if (message.type !== 'hello' || !/^[0-9a-f]{64}$/.test(String(message.hostToken || ''))) {
         safeSend(socket, { type: 'error', code: 'host_token_required', message: '缺少房主凭证。' });
@@ -216,16 +266,19 @@ export class ListenRoom {
         try { socket.close(4003, 'invalid host token'); } catch (_) { /* ignore */ }
         return;
       }
+      // 先将新连接标为 host，再将旧房主标为 replaced-host 后关闭，避免 webSocketClose 误判房主离线并误设 30s 关房闹钟。
+      attachment.role = 'host';
+      socket.serializeAttachment(attachment);
       for (const other of this.ctx.getWebSockets()) {
         if (other === socket) continue;
         const otherAttachment = other.deserializeAttachment() || {};
         if (otherAttachment.role === 'host') {
+          otherAttachment.role = 'replaced-host';
+          other.serializeAttachment(otherAttachment);
           safeSend(other, { type: 'error', code: 'host_replaced', message: '房主已在另一处重新连接。' });
           try { other.close(4001, 'host replaced'); } catch (_) { /* ignore */ }
         }
       }
-      attachment.role = 'host';
-      socket.serializeAttachment(attachment);
       room.hostDisconnectedAt = null;
       room.lastActivityAt = now;
       await this.ctx.storage.put(ROOM_KEY, room);
@@ -235,14 +288,44 @@ export class ListenRoom {
       this.broadcastPresence();
       return;
     }
-    if (message.type === 'ping') {
-      safeSend(socket, { type: 'pong', clientSentAtMs: Number(message.clientSentAtMs) || 0, serverNowMs: now });
-      return;
-    }
+    // leave / close 为终结生命周期指令，不受播放控制或 ping 限流阻挡。
     if (message.type === 'leave') {
       try { socket.close(1000, 'left room'); } catch (_) { /* ignore */ }
       return;
     }
+    if (message.type === 'close') {
+      if (attachment.role !== 'host') {
+        safeSend(socket, { type: 'error', code: 'host_only', message: '只有房主可以控制播放。' });
+        return;
+      }
+      const room = await this.ctx.storage.get(ROOM_KEY);
+      if (!room || this.expired(room, now)) {
+        safeSend(socket, { type: 'room_closed', reason: 'expired' });
+        try { socket.close(4004, 'room expired'); } catch (_) { /* ignore */ }
+        return;
+      }
+      await this.closeRoom('host_closed');
+      return;
+    }
+    // ping 独立限流，避免每 15s 与 heartbeat / 首帧 hello 撞 100ms 限流。
+    if (message.type === 'ping') {
+      if (now - Number(attachment.lastPingAt || 0) < RATE_LIMIT_MS) {
+        safeSend(socket, { type: 'error', code: 'rate_limited', message: '操作太快啦，请稍后再试。' });
+        return;
+      }
+      attachment.lastPingAt = now;
+      socket.serializeAttachment(attachment);
+      safeSend(socket, { type: 'pong', clientSentAtMs: Number(message.clientSentAtMs) || 0, serverNowMs: now });
+      return;
+    }
+    // 其余播放控制/同步消息走独立控制限流桶。
+    const lastControlAt = Number(attachment.lastControlAt ?? attachment.lastMessageAt ?? 0);
+    if (now - lastControlAt < RATE_LIMIT_MS) {
+      safeSend(socket, { type: 'error', code: 'rate_limited', message: '操作太快啦，请稍后再试。' });
+      return;
+    }
+    attachment.lastControlAt = now;
+    socket.serializeAttachment(attachment);
     if (message.type === 'resync') {
       // 成员同步失败（如加载音频出错）后的主动恢复请求：单独下发当前快照。
       // force 标记让客户端绕过已消费的 revision 重新应用同一份状态。
@@ -255,7 +338,7 @@ export class ListenRoom {
       safeSend(socket, { type: 'snapshot', state: publicSnapshot(room, now), force: true });
       return;
     }
-    if (attachment.role !== 'host' || !['state', 'heartbeat', 'close'].includes(message.type)) {
+    if (attachment.role !== 'host' || !['state', 'heartbeat'].includes(message.type)) {
       safeSend(socket, { type: 'error', code: 'host_only', message: '只有房主可以控制播放。' });
       return;
     }
@@ -263,10 +346,6 @@ export class ListenRoom {
     if (!room || this.expired(room, now)) {
       safeSend(socket, { type: 'room_closed', reason: 'expired' });
       try { socket.close(4004, 'room expired'); } catch (_) { /* ignore */ }
-      return;
-    }
-    if (message.type === 'close') {
-      await this.closeRoom('host_closed');
       return;
     }
     const playback = normalizePlaybackState(message.state);
@@ -286,16 +365,23 @@ export class ListenRoom {
   async webSocketClose(socket, code, reason) {
     const attachment = socket.deserializeAttachment() || {};
     if (attachment.role === 'host') {
-      const room = await this.ctx.storage.get(ROOM_KEY);
-      if (room) {
-        room.hostDisconnectedAt = Date.now();
-        await this.ctx.storage.put(ROOM_KEY, room);
-        await this.ctx.storage.put(ALARM_KIND_KEY, 'host-grace');
-        await this.ctx.storage.setAlarm(room.hostDisconnectedAt + HOST_GRACE_MS);
-        this.broadcast({ type: 'presence', memberCount: this.memberCount(), hostConnected: false });
+      const hasOtherActiveHost = this.ctx.getWebSockets().some(
+        other => other !== socket && (other.deserializeAttachment() || {}).role === 'host'
+      );
+      if (!hasOtherActiveHost) {
+        const room = await this.ctx.storage.get(ROOM_KEY);
+        if (room) {
+          room.hostDisconnectedAt = Date.now();
+          await this.ctx.storage.put(ROOM_KEY, room);
+          await this.ctx.storage.put(ALARM_KIND_KEY, 'host-grace');
+          await this.ctx.storage.setAlarm(room.hostDisconnectedAt + HOST_GRACE_MS);
+          this.broadcast({ type: 'presence', memberCount: this.memberCount(socket), hostConnected: false });
+        }
+      } else {
+        this.broadcastPresence(socket);
       }
-    } else {
-      this.broadcastPresence();
+    } else if (attachment.role === 'member') {
+      this.broadcastPresence(socket);
     }
     try { socket.close(code, reason); } catch (_) { /* runtime may already have closed */ }
   }
@@ -326,18 +412,33 @@ export class ListenRoom {
 
   async scheduleAlarm(room, now) {
     const idleAt = Number(room.lastActivityAt || now) + IDLE_TTL_MS;
-    const alarmAt = Math.min(idleAt, Number(room.absoluteExpiresAt || now + MAX_TTL_MS));
+    const expiryAt = Math.min(idleAt, Number(room.absoluteExpiresAt || now + MAX_TTL_MS));
+    const hostConnected = this.ctx.getWebSockets().some(
+      socket => (socket.deserializeAttachment() || {}).role === 'host'
+    );
+    if (!hostConnected && room.hostDisconnectedAt) {
+      const graceAt = Number(room.hostDisconnectedAt) + HOST_GRACE_MS;
+      if (graceAt <= expiryAt) {
+        await this.ctx.storage.put(ALARM_KIND_KEY, 'host-grace');
+        await this.ctx.storage.setAlarm(graceAt);
+        return;
+      }
+    }
     await this.ctx.storage.put(ALARM_KIND_KEY, 'expiry');
-    await this.ctx.storage.setAlarm(alarmAt);
+    await this.ctx.storage.setAlarm(expiryAt);
   }
 
-  memberCount() {
-    return this.ctx.getWebSockets().filter(socket => (socket.deserializeAttachment() || {}).role !== 'host').length;
+  memberCount(excludeSocket = null) {
+    return this.ctx.getWebSockets().filter(
+      socket => socket !== excludeSocket && (socket.deserializeAttachment() || {}).role === 'member'
+    ).length;
   }
 
-  broadcastPresence() {
-    const hostConnected = this.ctx.getWebSockets().some(socket => (socket.deserializeAttachment() || {}).role === 'host');
-    this.broadcast({ type: 'presence', memberCount: this.memberCount(), hostConnected });
+  broadcastPresence(excludeSocket = null) {
+    const hostConnected = this.ctx.getWebSockets().some(
+      socket => socket !== excludeSocket && (socket.deserializeAttachment() || {}).role === 'host'
+    );
+    this.broadcast({ type: 'presence', memberCount: this.memberCount(excludeSocket), hostConnected });
   }
 
   broadcast(message) {

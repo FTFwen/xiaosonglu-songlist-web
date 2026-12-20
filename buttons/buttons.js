@@ -336,8 +336,13 @@
     pbOverlay.title = `重叠播放：${overlayOn ? '开' : '关'}（开=点击磁帖可同时播放多个音频）`;
     // 图标用 HTML 里的绿色音符 🎵，这里只切换 class/title
   }
+  function claimButtonsAudio() {
+    window.dispatchEvent(new CustomEvent('xsl:audio-claim', { detail: { source: 'buttons' } }));
+  }
+
   // 重叠播放时用于叠加播放的 Audio 实例
   function makeOverlayAudio(url, btn) {
+    claimButtonsAudio();
     const a = new Audio(url);
     a.volume = 1;
     // 每个叠加音频按自己的时长播放；单曲循环时各自重播
@@ -370,6 +375,7 @@
     pbTime.textContent = '0.0 / 0.0s';
     setPlayerLoading(false);
     updatePlayerUI(true);
+    window.dispatchEvent(new CustomEvent('xsl:stop-all-audio', { detail: { source: 'buttons' } }));
   }
 
   // 顺序播放：找当前按钮在它所属分类里的下一个有音频的磁帖
@@ -410,6 +416,7 @@
     if (overlayOn) {
       const playOverlay = url => {
         if (!url) { toast(`「${btn.name}」还没有音频`); return; }
+        claimButtonsAudio();
         const a = new Audio(url); a.volume = 1;
         a.addEventListener('ended', () => {
           if (overlayOn && playMode === 'single') { a.currentTime = 0; a.play().catch(() => {}); }
@@ -432,7 +439,11 @@
       return;
     }
     // 非重叠：使用主播放器
-    const resume = () => { if (audioPlayer.readyState >= 1) audioPlayer.currentTime = 0; audioPlayer.play().then(() => showPlayer(btn)).catch(onFail); };
+    const resume = () => {
+      claimButtonsAudio();
+      if (audioPlayer.readyState >= 1) audioPlayer.currentTime = 0;
+      audioPlayer.play().then(() => showPlayer(btn)).catch(onFail);
+    };
     if (btn.idb) {
       currentBtn = btn;
       setPlayerLoading(true);
@@ -456,8 +467,10 @@
 
   // 播放条事件
   pbPlay.addEventListener('click', () => {
-    if (audioPlayer.paused) audioPlayer.play().catch(() => {});
-    else audioPlayer.pause();
+    if (audioPlayer.paused) {
+      claimButtonsAudio();
+      audioPlayer.play().catch(() => {});
+    } else audioPlayer.pause();
   });
   pbStop.addEventListener('click', stopAllAudio);
   // 播放模式三态：播放一次 → 顺序 → 单曲循环 → 播放一次
@@ -499,8 +512,21 @@
       }
     }
   });
-  audioPlayer.addEventListener('play', () => updatePlayerStateUI());
+  audioPlayer.addEventListener('play', () => {
+    claimButtonsAudio();
+    updatePlayerStateUI();
+  });
   audioPlayer.addEventListener('pause', () => updatePlayerStateUI());
+  window.addEventListener('xsl:audio-claim', event => {
+    if (event && event.detail && event.detail.source === 'buttons') return;
+    if (!audioPlayer.paused) audioPlayer.pause();
+    if (overlayAudios.length) {
+      overlayAudios.forEach(a => { try { a.pause(); a.currentTime = 0; } catch (e) {} });
+      overlayAudios = [];
+    }
+    document.querySelectorAll('.sound-btn.playing').forEach(c => c.classList.remove('playing'));
+    updatePlayerStateUI();
+  });
   audioPlayer.addEventListener('ended', () => {
     updatePlayerUI(true);
     document.querySelectorAll('.sound-btn.playing').forEach(c => c.classList.remove('playing'));

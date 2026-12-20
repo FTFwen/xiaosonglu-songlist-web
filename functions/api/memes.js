@@ -3,13 +3,47 @@ const methods = 'GET, POST, OPTIONS';
 const limit = 32 * 1024;
 const catalogLimit = 1024 * 1024;
 const stateLimit = 4 * 1024 * 1024;
+const copyHeadroomBytes = 256 * 1024;
+const submissionStateLimit = stateLimit - copyHeadroomBytes;
 const maxCatalogRows = 512;
 const maxSubmissions = 5000;
 const encoder = new TextEncoder();
 const firstId = 1_000_000;
+const submitWindowMs = 10 * 60 * 1000;
+const submitMaxPerIp = 10;
+const copyWindowMs = 60 * 1000;
+const copyMaxPerIp = 60;
+const maxRateLimitEntries = 5000;
+
+const submitWritesByIp = new Map();
+const copyWritesByIp = new Map();
 
 class ApiError extends Error {
-  constructor(status, code) { super(code); this.status = status; }
+  constructor(status, code, headers = {}) { super(code); this.status = status; this.headers = headers; }
+}
+
+function checkIpRateLimit(request, actionType) {
+  const ip = String(request.headers.get('CF-Connecting-IP') || '').trim();
+  if (!ip) return;
+  const isSubmit = actionType === 'submit';
+  const map = isSubmit ? submitWritesByIp : copyWritesByIp;
+  const windowMs = isSubmit ? submitWindowMs : copyWindowMs;
+  const maxPerIp = isSubmit ? submitMaxPerIp : copyMaxPerIp;
+  const now = Date.now();
+  const prev = map.get(ip) || [];
+  const active = prev.filter(ts => now - ts < windowMs);
+  if (active.length >= maxPerIp) {
+    const retryAfterSec = Math.max(1, Math.ceil((active[0] + windowMs - now) / 1000));
+    if (map.has(ip)) map.delete(ip);
+    map.set(ip, active);
+    throw new ApiError(429, 'rate_limited', { 'retry-after': String(retryAfterSec) });
+  }
+  active.push(now);
+  if (map.has(ip)) map.delete(ip);
+  map.set(ip, active);
+  while (map.size > maxRateLimitEntries) {
+    map.delete(map.keys().next().value);
+  }
 }
 
 const normalize = value => value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
@@ -132,7 +166,8 @@ function mutate(seed, state, action) {
     state.copies[action.id] = copies;
     return { status: 200, copies };
   }
-  if (rows.some(row => normalize(row.text) === normalize(action.text))) throw new ApiError(409, 'duplicate_text');
+  const normalizedActionText = normalize(action.text);
+  if (rows.some(row => normalize(row.text) === normalizedActionText)) throw new ApiError(409, 'duplicate_text');
   if (state.submissions.length >= maxSubmissions) throw new ApiError(503, 'storage_full');
   const labels = new Map();
   let id = firstId;
@@ -156,7 +191,8 @@ export async function onRequest({ request, env }) {
     const url = new URL(request.url);
     const target = url.origin;
     // The production reverse proxy rewrites Host and preserves the browser Origin.
-    const proxied = sent === 'https://viridis.love' && target === 'https://xsl-songlist.pages.dev';
+    const proxied = (sent === 'https://viridis.love' || sent === 'https://www.viridis.love')
+      && target === 'https://xsl-songlist.pages.dev';
     if (sent !== null && sent !== target && !proxied) throw new ApiError(403, 'forbidden_origin');
     origin = sent || '';
     const method = request.method;
@@ -166,6 +202,7 @@ export async function onRequest({ request, env }) {
     if (method !== 'GET' && method !== 'POST') throw new ApiError(405, 'method_not_allowed');
     if (method === 'POST' && !origin) throw new ApiError(403, 'forbidden_origin');
     const action = method === 'POST' ? actionOf(await parseBody(request)) : null;
+    if (action) checkIpRateLimit(request, action.type);
     const bucket = env?.xsl_buttons;
     if (typeof bucket?.get !== 'function' || typeof bucket?.put !== 'function') throw new ApiError(503, 'storage_unavailable');
     if (!action && url.searchParams.get('view') === 'counts') {
@@ -183,7 +220,8 @@ export async function onRequest({ request, env }) {
       const { state, etag } = attempt === 0 ? initial : await readState(bucket);
       const { status, ...result } = mutate(seed, state, action);
       const serialized = JSON.stringify(state);
-      if (encoder.encode(serialized).byteLength > stateLimit) throw new ApiError(503, 'storage_full');
+      const maxSerializedBytes = action.type === 'submit' ? submissionStateLimit : stateLimit;
+      if (encoder.encode(serialized).byteLength > maxSerializedBytes) throw new ApiError(503, 'storage_full');
       const saved = await bucket.put(key, serialized, {
         onlyIf: etag ? { etagMatches: etag } : { etagDoesNotMatch: '*' },
         httpMetadata: { contentType: 'application/json', cacheControl: 'no-store' },
@@ -194,6 +232,6 @@ export async function onRequest({ request, env }) {
   } catch (error) {
     const status = error instanceof ApiError ? error.status : 503;
     return response(status, { ok: false, error: error instanceof ApiError ? error.message : 'service_unavailable' },
-      origin, status === 405 ? { allow: methods } : {});
+      origin, { ...(status === 405 ? { allow: methods } : {}), ...(error instanceof ApiError ? error.headers : {}) });
   }
 }

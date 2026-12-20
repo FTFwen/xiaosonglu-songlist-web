@@ -220,7 +220,7 @@
 }
 
 .ambient-melody-note {
-  position: absolute;
+  position: fixed;
   pointer-events: none;
   font-size: 16px;
   color: var(--primary, #8a9a4e);
@@ -342,7 +342,7 @@
 .song-item:hover .song-play-btn,
 .favorite-item:hover .song-play-btn {
   transform: scale(1.08) !important;
-  box-shadow: 0 4px 12px rgba(122, 136, 70, 0.22) !important;
+  box-shadow: 0 4px 12px rgba(122, 136, 70, 0.22);
 }
 
 .song-item:hover .song-vinyl-wrap,
@@ -482,7 +482,7 @@
 .song-play-btn:hover,
 .player-btn:hover {
   transform: scale(1.1) !important;
-  box-shadow: 0 4px 14px rgba(122, 136, 70, 0.22) !important;
+  box-shadow: 0 4px 14px rgba(122, 136, 70, 0.22);
 }
 
 .song-play-btn:active,
@@ -493,7 +493,7 @@
 
 .player-btn.primary:hover {
   transform: scale(1.18) !important;
-  box-shadow: 0 6px 22px rgba(138, 154, 78, 0.4) !important;
+  box-shadow: 0 6px 22px rgba(138, 154, 78, 0.4);
 }
 .player-btn.primary:active {
   transform: scale(0.88) !important;
@@ -684,13 +684,13 @@
   position: fixed;
   right: 26px;
   bottom: 106px;
-  z-index: 998;
+  z-index: 45;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   pointer-events: none;
   user-select: none;
-  font-family: 'Xiaosonglu KuaiLe', 'Microsoft YaHei', sans-serif;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
   transition: transform 0.4s var(--ease-spring-sticker), opacity 0.3s ease;
 }
 
@@ -700,7 +700,7 @@
     bottom: 242px; /* 完美悬浮于右下角 .mobile-fabs 浮动按钮列 (74px ~ 232px) 之上，绝不遮挡播放和歌单 */
   }
   .scrapbook-companion.companion-folded {
-    transform: translateX(calc(100% - 24px));
+    transform: translateX(calc(100% - 26px));
   }
   .companion-pet {
     width: 42px;
@@ -718,10 +718,10 @@
     right: -2px;
   }
   .companion-toggle-btn {
-    width: 16px;
-    height: 16px;
-    font-size: 8px;
-    left: -9px;
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+    left: -14px;
   }
   .companion-bubble {
     max-width: min(240px, calc(100vw - 36px));
@@ -834,14 +834,32 @@
   50% { transform: rotate(14deg); }
 }
 
-/* 折叠小把手按钮 */
+/* 圣诞皮肤桌宠徽章与伴侣暖金点缀 */
+html[data-skin="christmas"] .companion-pet {
+  overflow: visible;
+  background: linear-gradient(135deg, #fbf9f5 0%, #f4efe6 100%);
+  border-color: #f2dc9b;
+  box-shadow: 0 4px 16px rgba(19, 40, 29, 0.34), 0 0 0 2px rgba(212, 175, 55, 0.36);
+}
+
+html[data-skin="christmas"] .companion-pet img {
+  border-radius: 50%;
+}
+
+html[data-skin="christmas"] .companion-badge {
+  background: linear-gradient(135deg, #fbf9f5 0%, #f4efe6 100%);
+  border-color: #d4af37;
+  box-shadow: 0 2px 8px rgba(158, 42, 43, 0.28), 0 0 0 1.5px rgba(212, 175, 55, 0.32);
+}
+
+/* 折叠小把手按钮（>= 24x24px 满足无障碍触控热区标准） */
 .companion-toggle-btn {
   position: absolute;
   top: 50%;
-  left: -14px;
+  left: -15px;
   transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: #ffffff;
   border: 1.5px solid rgba(138, 154, 78, 0.45);
@@ -854,11 +872,20 @@
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s ease, background 0.2s ease;
   z-index: 3;
+  padding: 0;
 }
 
 .companion-toggle-btn:hover {
   background: #f4f7e4;
-  transform: translateY(-50%) scale(1.15);
+  transform: translateY(-50%) scale(1.12);
+}
+
+.companion-pet:focus-visible,
+.companion-toggle-btn:focus-visible,
+.companion-action-btn:focus-visible,
+.fortune-btn:focus-visible {
+  outline: 2px solid #8a9a4e;
+  outline-offset: 2px;
 }
 
 /* 漫画手账风对话气泡 (Comic Scrapbook Speech Bubble) */
@@ -998,7 +1025,7 @@
   border: 2px solid rgba(138, 154, 78, 0.3);
   transform: scale(0.85) rotate(-2deg);
   transition: transform 0.4s var(--ease-spring-sticker);
-  font-family: 'Xiaosonglu KuaiLe', 'Microsoft YaHei', sans-serif;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
   text-align: center;
 }
 
@@ -1332,6 +1359,21 @@
   animation: water-ripple-expand 0.48s cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
 }
 
+/* 圣诞皮肤点击暖香槟金霜环变体 */
+html[data-skin="christmas"] .click-water-ripple {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(212, 175, 55, 0.72);
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 232, 0.48) 0%,
+    rgba(242, 220, 155, 0.24) 45%,
+    rgba(212, 175, 55, 0.08) 72%,
+    transparent 88%
+  );
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.36), inset 0 0 4px rgba(255, 250, 240, 0.55);
+}
+
 @keyframes water-ripple-expand {
   0% {
     transform: translate(-50%, -50%) scale(0.2);
@@ -1440,12 +1482,15 @@
   position: absolute;
   top: -8px;
   right: -6px;
+  left: auto;
+  bottom: auto;
   width: 20px;
   height: 20px;
   border-radius: 50%;
   background: linear-gradient(135deg, #8a9a4e, #6f7d3d);
   color: #fff;
   font-size: 11px;
+  opacity: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1465,7 +1510,7 @@
   pointer-events: none;
   user-select: none;
   z-index: 99999;
-  font-family: 'Xiaosonglu KuaiLe', 'Microsoft YaHei', sans-serif;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
   font-size: 14px;
   font-weight: 700;
   color: #5c6a30;
@@ -1550,31 +1595,113 @@
 }
 
 /* ==========================================================================
-   23. 无障碍保障 (Reduced Motion Override)
+   23. 无障碍保障 (Reduced Motion Override — 精细停用动效，不采用全局极短时长覆写)
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
   }
 
   #ambientBreezeCanvas,
   #ambientAuroraBg,
+  #dappledSunlight,
   .aurora-orb,
   .cursor-dust,
-  .banner-icon img,
-  .song-item.now-playing,
-  .sound-btn.playing,
-  .song-vinyl-wrap.spinning .song-vinyl,
-  .playing-bars .bar,
-  .banner-main h1 {
+  .ambient-melody-note,
+  .motion-spark-particle,
+  .click-water-ripple,
+  .sound-shockwave,
+  .sound-shockwave-ring,
+  .floating-sound-bubble,
+  #festivalSkinCanvas,
+  #festivalCursorCanvas {
     animation: none !important;
     display: none !important;
+  }
+
+  .title-icon,
+  .banner-icon img,
+  .header-brand .logo,
+  .brand-lockup .cat-mark,
+  .banner-main h1,
+  .header-brand h1,
+  .tab-emoji,
+  .empty-icon-cute,
+  .song-vinyl-wrap.spinning::before,
+  .song-vinyl-wrap.spinning::after,
+  .vinyl-wrapper:has(.vinyl-disc.playing)::before,
+  .vinyl-wrapper.playing::before,
+  .vinyl-wrapper:has(.vinyl-disc.playing)::after,
+  .vinyl-wrapper.playing::after,
+  .song-vinyl-wrap.spinning .song-vinyl,
+  .song-vinyl-wrap.spinning .vinyl-core,
+  .song-item.now-playing,
+  .song-item.now-playing::before,
+  .song-play-btn.playing,
+  .song-next-btn.anim-pop,
+  .sound-btn.playing,
+  .sound-btn.playing::after,
+  .sound-btn.btn-punched,
+  .playing-bars .bar,
+  .player-audio-spectrum .spectrum-bar,
+  .favorite-star.active,
+  .favorite-star.anim-pop,
+  #playerFavBtn.active,
+  .modal.active,
+  .admin-panel .admin-card,
+  .timer-popover.active,
+  .site-tabs .site-tab,
+  .companion-pet,
+  .companion-pet.pet-bouncing,
+  .companion-badge,
+  .player-timer-btn.running,
+  .mobile-fab.timer-running,
+  #playerBar.audio-loading #pbName {
+    animation: none !important;
+  }
+
+  .song-item,
+  .history-item,
+  .favorite-item,
+  .sound-btn,
+  .bookmark-item,
+  .song-play-btn,
+  .player-btn,
+  .badge,
+  .player-bar,
+  .overlay,
+  .modal,
+  .admin-card,
+  .timer-popover,
+  .site-tab,
+  .cards-container .card-item,
+  .operator-btn,
+  .action-btn,
+  .scrapbook-companion,
+  .companion-pet,
+  .companion-pet img,
+  .companion-toggle-btn,
+  .companion-bubble,
+  .fortune-modal-backdrop,
+  .fortune-card,
+  .washi-tape,
+  .cat-badge {
+    transition-duration: 0s !important;
+  }
+
+  .fortune-modal-backdrop.active .fortune-card,
+  .companion-bubble.show {
+    transform: none;
+    opacity: 1;
+  }
+
+  .song-item.motion-tilt-active,
+  .history-item.motion-tilt-active,
+  .favorite-item.motion-tilt-active,
+  .sound-btn.motion-tilt-active,
+  .bookmark-item.motion-tilt-active {
+    transform: none !important;
   }
 }
 
@@ -1595,27 +1722,32 @@
    手机 GPU 较弱，关闭高开销的无限循环动画（背景光球/微风/光斑/播放器频谱/呼吸等）
    并显著降低 backdrop-filter 模糊，只保留必要入场与按压反馈。 */
 @media (max-width: 768px) {
-  /* 关闭背景光球 / 风吹 / 光斑 / header 微光等常驻循环动画 */
+  /* 关闭背景光球 / 风吹 / 光斑 / header 微光 / 桌宠等常驻循环动画 */
   .aurora-orb,
   #ambientAuroraBg,
   #ambientBreezeCanvas,
+  #dappledSunlight,
   .banner-icon img,
+  .header-brand .logo,
+  .brand-lockup .cat-mark,
   .banner-main h1,
-  .header-shimmer,
-  .dappled-light,
-  .sound-btn-playing-glow,
+  .header-brand h1,
+  .tab-emoji,
+  .site-tabs .site-tab,
   .sound-btn.playing,
+  .sound-btn.playing::after,
   .player-audio-spectrum .spectrum-bar,
   .song-vinyl-wrap.spinning .song-vinyl,
+  .song-vinyl-wrap.spinning .vinyl-core,
   .playing-bars .bar,
-  .companion-idle-float,
-  .badge-sprout-sway,
-  .mascot-joy-jump,
-  .float-note-msg,
+  .companion-pet,
+  .companion-badge,
+  .ambient-melody-note,
   /* 主站歌曲卡播放动效：手机端全关 */
   .song-play-btn.playing,
   .favorite-star.anim-pop,
   .song-item.now-playing,
+  .song-item.now-playing::before,
   .vinyl-core,
   .song-vinyl-wrap,
   /* 唱片四周扩散的波纹声波环（伪元素），手机端关闭 */

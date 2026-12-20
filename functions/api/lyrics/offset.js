@@ -3,9 +3,34 @@ const MAX_BODY_BYTES = 4096;
 const WRITE_ATTEMPTS = 12;
 const KEY_PATTERN = /^(song|derivative)-([1-9]\d{0,14})$/;
 const HASH_PATTERN = /^[a-f0-9]{64}$/;
+const IP_WINDOW_MS = 60 * 1000;
+const IP_MAX_WRITES_PER_WINDOW = 20;
+const MAX_RATE_LIMIT_ENTRIES = 5000;
+
+const recentIpWrites = new Map();
 
 class ApiError extends Error {
-  constructor(status, code) { super(code); this.status = status; }
+  constructor(status, code, headers = {}) { super(code); this.status = status; this.headers = headers; }
+}
+
+function checkIpWriteLimit(request) {
+  const ip = String(request.headers.get('CF-Connecting-IP') || '').trim();
+  if (!ip) return;
+  const now = Date.now();
+  const prev = recentIpWrites.get(ip) || [];
+  const active = prev.filter(ts => now - ts < IP_WINDOW_MS);
+  if (active.length >= IP_MAX_WRITES_PER_WINDOW) {
+    const retryAfterSec = Math.max(1, Math.ceil((active[0] + IP_WINDOW_MS - now) / 1000));
+    if (recentIpWrites.has(ip)) recentIpWrites.delete(ip);
+    recentIpWrites.set(ip, active);
+    throw new ApiError(429, 'rate_limited', { 'retry-after': String(retryAfterSec) });
+  }
+  active.push(now);
+  if (recentIpWrites.has(ip)) recentIpWrites.delete(ip);
+  recentIpWrites.set(ip, active);
+  while (recentIpWrites.size > MAX_RATE_LIMIT_ENTRIES) {
+    recentIpWrites.delete(recentIpWrites.keys().next().value);
+  }
 }
 
 function allowedOrigin(request) {
@@ -15,7 +40,7 @@ function allowedOrigin(request) {
   try { parsed = new URL(origin); } catch { throw new ApiError(403, 'forbidden_origin'); }
   if (parsed.origin !== origin) throw new ApiError(403, 'forbidden_origin');
   if (origin === new URL(request.url).origin || [
-    'https://viridis.love', 'https://xsl-songlist.pages.dev', 'https://workshop.viridis.love',
+    'https://viridis.love', 'https://www.viridis.love', 'https://xsl-songlist.pages.dev', 'https://workshop.viridis.love',
   ].includes(origin) || /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.xsl-songlist\.pages\.dev$/.test(origin)) return origin;
   throw new ApiError(403, 'forbidden_origin');
 }
@@ -177,6 +202,7 @@ export async function onRequest(context) {
     if (!body && url.searchParams.getAll('key').length !== 1) throw new ApiError(400, 'invalid_key');
     if (body && (!validRowKey(body.rowKey) || typeof body.audioSha256 !== 'string' || !HASH_PATTERN.test(body.audioSha256) ||
         !validSource(body.sourceId) || !validOffset(body.offsetSeconds))) throw new ApiError(400, 'invalid_payload');
+    if (body) checkIpWriteLimit(context.request);
     const canonical = await canonicalOf(context, key);
     if (body) {
       if (body.rowKey !== canonical.rowKey || body.audioSha256 !== canonical.audioSha256 || body.sourceId !== canonical.sourceId) {
@@ -189,6 +215,6 @@ export async function onRequest(context) {
     return response({ ok: true, record: currentRecord(stored.record, canonical) }, 200, origin);
   } catch (error) {
     return response({ ok: false, error: error instanceof ApiError ? error.message : 'service_unavailable' },
-      error instanceof ApiError ? error.status : 503, origin);
+      error instanceof ApiError ? error.status : 503, origin, error instanceof ApiError ? error.headers : {});
   }
 }

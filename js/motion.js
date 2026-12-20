@@ -48,6 +48,7 @@
     if (prefersReducedMotion() || useLiteMotion() || document.getElementById('ambientAuroraBg')) return;
     const auroraWrap = document.createElement('div');
     auroraWrap.id = 'ambientAuroraBg';
+    auroraWrap.setAttribute('aria-hidden', 'true');
     auroraWrap.innerHTML = `
       <div class="aurora-orb aurora-orb-1"></div>
       <div class="aurora-orb aurora-orb-2"></div>
@@ -146,8 +147,10 @@
     window.addEventListener('resize', updateActiveRect, { passive: true });
 
     document.addEventListener('mousemove', function (e) {
-      if (scrolling) return;
-      const card = e.target.closest('.song-item, .sound-btn, .history-item, .favorite-item, .operator-btn, .action-btn, .bookmark-item');
+      if (scrolling || prefersReducedMotion() || useLiteMotion()) return;
+      const card = e.target && e.target.closest
+        ? e.target.closest('.song-item, .sound-btn, .history-item, .favorite-item, .operator-btn, .action-btn, .bookmark-item, .masthead ~ main .card, .masthead ~ section .card')
+        : null;
 
       if (!card) {
         clearActive();
@@ -203,7 +206,8 @@
     const MICRO_SPARKLES = ['✦', '⋆', '·'];
 
     document.addEventListener('mousemove', function (e) {
-      if (scrolling) return;
+      if (scrolling || document.documentElement.dataset.skin === 'christmas') return;
+      if (prefersReducedMotion() || useLiteMotion()) return;
       const now = performance.now();
       if (now - lastTime < 32) return; // 约 30fps，保持连贯柔和而不产生视觉堆叠
 
@@ -265,28 +269,17 @@
      4. 非触发式全站自然微生态背景画布 (Ambient Flora & Melody Breeze Canvas)
      ========================================================================== */
   function initAmbientBreezeCanvas() {
-    // 常驻 canvas 每帧运行；窄屏与触屏设备直接使用轻量模式。
-    if (prefersReducedMotion() || useLiteMotion()) return;
-
-    let canvas = document.getElementById('ambientBreezeCanvas');
-    if (!canvas) {
-      canvas = document.createElement('canvas');
-      canvas.id = 'ambientBreezeCanvas';
-      document.body.prepend(canvas);
-    }
-
-    const ctx = canvas.getContext('2d');
+    let canvas = null;
+    let ctx = null;
     let width = 0;
     let height = 0;
     let isPaused = false;
     let animId = null;
-
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
+    let particles = [];
+    let time = 0;
+    let mouseX = -1000;
+    let mouseY = -1000;
+    let mouseBound = false;
 
     // 丰富的粒子元素：落叶、松针、音乐符号、萤火虫光斑、晨露气泡
     const MOTIFS = [
@@ -300,18 +293,6 @@
       { color: '#b5d58f', type: 'dewdrop', size: 4 },
       { color: '#f4ce62', type: 'firefly', size: 3.5 }
     ];
-    const isMobileDevice = window.innerWidth <= 768;
-    const PARTICLE_COUNT = isMobileDevice 
-      ? 10 
-      : Math.min(30, Math.max(16, Math.floor(window.innerWidth / 50)));
-    const particles = [];
-
-    // 全局微风扰动
-    let mouseX = -1000, mouseY = -1000;
-    window.addEventListener('mousemove', e => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    }, { passive: true });
 
     class AmbientParticle {
       constructor(isInitial = false) {
@@ -367,7 +348,7 @@
       }
 
       draw() {
-        if (this.opacity <= 0) return;
+        if (this.opacity <= 0 || !ctx) return;
         ctx.save();
         ctx.globalAlpha = this.opacity;
         ctx.translate(this.x, this.y);
@@ -401,14 +382,64 @@
       }
     }
 
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      particles.push(new AmbientParticle(true));
+    function resize() {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      if (ctx && typeof ctx.setTransform === 'function') {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     }
 
-    let time = 0;
+    function ensureCanvasAndParticles() {
+      if (!canvas) {
+        canvas = document.getElementById('ambientBreezeCanvas');
+        if (!canvas) {
+          canvas = document.createElement('canvas');
+          canvas.id = 'ambientBreezeCanvas';
+          canvas.setAttribute('aria-hidden', 'true');
+          document.body.prepend(canvas);
+        }
+        ctx = canvas.getContext('2d');
+      }
+      resize();
+      if (!particles.length) {
+        const count = Math.min(30, Math.max(16, Math.floor(window.innerWidth / 50)));
+        for (let i = 0; i < count; i++) {
+          particles.push(new AmbientParticle(true));
+        }
+      }
+      if (!mouseBound) {
+        mouseBound = true;
+        window.addEventListener('mousemove', e => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        }, { passive: true });
+      }
+    }
+
+    function stopBreeze(hideCanvas = false) {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      if (ctx) {
+        ctx.clearRect(0, 0, width, height);
+      }
+      if (hideCanvas && canvas) {
+        canvas.style.display = 'none';
+      }
+    }
+
     function render() {
       animId = null;
-      if (isPaused || scrolling) return;
+      if (isPaused || scrolling || document.documentElement.dataset.skin) return;
+      if (prefersReducedMotion() || useLiteMotion() || !ctx) return;
       ctx.clearRect(0, 0, width, height);
       time++;
 
@@ -420,21 +451,70 @@
       animId = requestAnimationFrame(render);
     }
 
+    function syncBreezeState() {
+      if (prefersReducedMotion() || useLiteMotion() || document.documentElement.dataset.skin) {
+        stopBreeze(true);
+        return;
+      }
+      ensureCanvasAndParticles();
+      if (canvas) {
+        canvas.style.display = '';
+      }
+      if (!isPaused && !document.hidden && !scrolling && !document.documentElement.dataset.skin && animId === null) {
+        render();
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (prefersReducedMotion() || useLiteMotion()) {
+        stopBreeze(true);
+      } else {
+        syncBreezeState();
+      }
+    }, { passive: true });
+
+    try {
+      const reducedMq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reducedMq && typeof reducedMq.addEventListener === 'function') {
+        reducedMq.addEventListener('change', syncBreezeState);
+      }
+    } catch (e) {}
+
+    try {
+      const mobileMq = window.matchMedia && window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)');
+      if (mobileMq && typeof mobileMq.addEventListener === 'function') {
+        mobileMq.addEventListener('change', syncBreezeState);
+      }
+    } catch (e) {}
+
     document.addEventListener('motion-scroll-idle', () => {
-      if (!isPaused && !document.hidden && animId === null) render();
+      if (!isPaused && !document.hidden && !document.documentElement.dataset.skin && !prefersReducedMotion() && !useLiteMotion() && animId === null) {
+        syncBreezeState();
+      }
+    });
+
+    window.addEventListener('xsl-skin-changed', () => {
+      if (document.documentElement.dataset.skin) {
+        stopBreeze(false);
+      } else {
+        syncBreezeState();
+      }
     });
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         isPaused = true;
-        if (animId) cancelAnimationFrame(animId);
+        if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
       } else {
         isPaused = false;
-        render();
+        syncBreezeState();
       }
     });
 
-    render();
+    syncBreezeState();
   }
 
   /* ==========================================================================
@@ -446,19 +526,25 @@
 
     const NOTES = ['♪', '♫', '♬', '♩', '🍃', '✨'];
     const COLORS = ['#8a9a4e', '#6f7d3d', '#e8b890', '#b57d1c', '#f4ce62'];
+    const XMAS_NOTES = ['❄', '✦', '★', '🎄', '♪'];
+    const XMAS_COLORS = ['#d4af37', '#f2dc9b', '#fff5dc', '#9e2a2b', '#c9a227'];
 
     setInterval(() => {
+      if (document.hidden || scrolling || prefersReducedMotion() || useLiteMotion()) return;
       const isPlaying = document.querySelector('.song-item.now-playing, .sound-btn.playing, .song-vinyl-wrap.spinning');
-      if (!isPlaying || document.hidden) return;
+      if (!isPlaying) return;
 
       const playerBar = document.getElementById('playerBar');
       if (!playerBar || playerBar.style.display === 'none' || playerBar.classList.contains('motion-hidden')) return;
 
       const rect = playerBar.getBoundingClientRect();
       const note = document.createElement('span');
+      const isChristmas = document.documentElement.dataset.skin === 'christmas';
+      const activeNotes = isChristmas ? XMAS_NOTES : NOTES;
+      const activeColors = isChristmas ? XMAS_COLORS : COLORS;
       note.className = 'ambient-melody-note';
-      note.textContent = NOTES[Math.floor(Math.random() * NOTES.length)];
-      note.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+      note.textContent = activeNotes[Math.floor(Math.random() * activeNotes.length)];
+      note.style.color = activeColors[Math.floor(Math.random() * activeColors.length)];
 
       const spawnX = rect.left + Math.random() * (rect.width - 50) + 25;
       const spawnY = rect.top + 6;
@@ -476,9 +562,15 @@
      ========================================================================== */
   const PASTEL_COLORS = ['#8a9a4e', '#e8b890', '#f4ce62', '#e06c75', '#747f54', '#b5d58f'];
   const SYMBOLS = ['★', '✦', '♥', '🌸', '✨', '🍃'];
+  const XMAS_STAMP_COLORS = ['#d4af37', '#f2dc9b', '#fff5dc', '#9e2a2b', '#c9a227', '#e8d5a3'];
+  const XMAS_STAMP_SYMBOLS = ['❄', '✦', '★', '🎄'];
 
   function createStampBurst(x, y, count = 12) {
     if (prefersReducedMotion()) return;
+
+    const isChristmas = document.documentElement.dataset.skin === 'christmas';
+    const activeColors = isChristmas ? XMAS_STAMP_COLORS : PASTEL_COLORS;
+    const activeSymbols = isChristmas ? XMAS_STAMP_SYMBOLS : SYMBOLS;
 
     for (let i = 0; i < count; i++) {
       const particle = document.createElement('span');
@@ -486,15 +578,17 @@
 
       const isText = Math.random() > 0.4;
       if (isText) {
-        particle.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+        particle.textContent = activeSymbols[Math.floor(Math.random() * activeSymbols.length)];
         particle.style.fontSize = `${Math.floor(Math.random() * 8) + 11}px`;
-        particle.style.color = PASTEL_COLORS[Math.floor(Math.random() * PASTEL_COLORS.length)];
+        particle.style.color = activeColors[Math.floor(Math.random() * activeColors.length)];
       } else {
         const size = Math.floor(Math.random() * 6) + 4;
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
-        particle.style.backgroundColor = PASTEL_COLORS[Math.floor(Math.random() * PASTEL_COLORS.length)];
-        particle.style.boxShadow = `0 1px 4px rgba(0,0,0,0.1)`;
+        particle.style.backgroundColor = activeColors[Math.floor(Math.random() * activeColors.length)];
+        particle.style.boxShadow = isChristmas
+          ? '0 0 6px rgba(212, 175, 55, 0.5)'
+          : '0 1px 4px rgba(0,0,0,0.1)';
       }
 
       particle.style.left = `${x}px`;
@@ -577,11 +671,14 @@
     }
   }
 
-  // 资源路径自动适配（支持主站与 buttons/、24xsl/、calc/ 子目录）
+  // 资源路径自动适配（支持主站与 buttons/、memes/、24xsl/、calc/ 子目录）
   function getAssetPath(filename) {
-    const isSubdir = window.location.pathname.includes('/buttons/') || 
-                     window.location.pathname.includes('/24xsl/') || 
-                     window.location.pathname.includes('/calc/');
+    const pathname = window.location.pathname || '';
+    const isSubdir = pathname.includes('/buttons/') ||
+                     pathname.includes('/memes/') ||
+                     pathname.endsWith('/memes') ||
+                     pathname.includes('/24xsl/') ||
+                     pathname.includes('/calc/');
     return isSubdir ? `../assets/${filename}` : `assets/${filename}`;
   }
 
@@ -589,7 +686,7 @@
      9. 灵动手账桌宠伴侣系统 (Scrapbook Companion Pet & Chat Bubble)
      ========================================================================== */
   function initScrapbookCompanion() {
-    if (prefersReducedMotion()) return;
+    // 减动效模式下保留静态无动画桌宠与「今日好运歌签」功能入口，确保功能可达
     if (document.getElementById('scrapbookCompanion')) return;
 
     const avatarUrl = getAssetPath('xiaosonglu-bubble.png');
@@ -607,18 +704,18 @@
     }
 
     companion.innerHTML = `
-      <div class="companion-bubble" id="companionBubble">
-        <p class="companion-bubble-text" id="companionBubbleText">今天也要像向日葵一样灿烂生长哦！🌻</p>
+      <div class="companion-bubble" id="companionBubble" role="region" aria-label="桌宠对话气泡">
+        <p class="companion-bubble-text" id="companionBubbleText" aria-live="polite">今天也要像向日葵一样灿烂生长哦！🌻</p>
         <div class="companion-bubble-actions">
-          <button class="companion-action-btn primary" id="companionFortuneBtn">🎯 抽今日好运歌签</button>
-          <button class="companion-action-btn" id="companionCloseBubbleBtn">知道啦</button>
+          <button type="button" class="companion-action-btn primary" id="companionFortuneBtn">🎯 抽今日好运歌签</button>
+          <button type="button" class="companion-action-btn" id="companionCloseBubbleBtn">知道啦</button>
         </div>
       </div>
       <div class="companion-pet-wrap" id="companionPetWrap">
-        <button class="companion-toggle-btn" id="companionToggleBtn" title="${isFolded ? '展开桌宠伴侣' : '收起桌宠伴侣'}">${isFolded ? '▶' : '◀'}</button>
-        <div class="companion-pet" id="companionPet" title="戳戳我，抽取今日幸运好歌！">
-          <img src="${avatarUrl}" alt="小松绿桌宠">
-          <div class="companion-badge">🌱</div>
+        <button type="button" class="companion-toggle-btn" id="companionToggleBtn" title="${isFolded ? '展开桌宠伴侣' : '收起桌宠伴侣'}" aria-label="${isFolded ? '展开桌宠伴侣' : '收起桌宠伴侣'}" aria-expanded="${String(!isFolded)}">${isFolded ? '▶' : '◀'}</button>
+        <div class="companion-pet" id="companionPet" role="button" tabindex="0" title="戳戳我，抽取今日幸运好歌！" aria-label="戳戳小松绿桌宠，抽取今日幸运好歌" aria-expanded="false">
+          <img src="${avatarUrl}" alt="" aria-hidden="true">
+          <div class="companion-badge" aria-hidden="true">🌱</div>
         </div>
       </div>
     `;
@@ -651,15 +748,56 @@
       '音乐是世界上最好的魔法，能把阴天变成晴空！🌈'
     ];
 
+    // 圣诞冬夜常用字问候语（严格避开生僻字，保护站酷快乐体子集不回退撕裂）
+    const XMAS_QUOTES = [
+      '雪夜好冷，来松林小屋边听歌边暖暖手吧~ 🎄',
+      '窗外飘着小雪，今天也要开开心心听歌哦！❄️',
+      '小松树挂满暖暖的星灯，祝你冬夜好心情！✨',
+      '冬天的风轻轻吹，听一首温柔的歌放松一下吧~ 🎵',
+      '雪花落在松枝上，接住今晚的一份小幸运！🌟',
+      '戳我一下，送你一张冬夜好运歌签吧！🎯',
+      '主站歌单按【空格键】可以快捷播放或暂停哦！🎶',
+      '喜欢这首歌的话，记得点亮小红心收藏起来呀！💖'
+    ];
+
+    function syncCompanionSkinBadge() {
+      const badgeEl = companion.querySelector('.companion-badge');
+      if (!badgeEl) return;
+      if (document.documentElement.dataset.skin === 'christmas') {
+        badgeEl.textContent = '🎄';
+        badgeEl.setAttribute('aria-label', '圣诞树');
+      } else if (badgeEl.textContent === '🎄') {
+        badgeEl.textContent = '🌱';
+        badgeEl.removeAttribute('aria-label');
+      }
+    }
+
+    syncCompanionSkinBadge();
+    if (document.documentElement.dataset.skin === 'christmas') {
+      bubbleText.textContent = XMAS_QUOTES[0];
+    }
+
     let bubbleTimer = null;
 
     function showBubble(text) {
       if (bubbleTimer) clearTimeout(bubbleTimer);
-      bubbleText.textContent = text || QUOTES[Math.floor(Math.random() * QUOTES.length)];
+      const pool = document.documentElement.dataset.skin === 'christmas' ? XMAS_QUOTES : QUOTES;
+      bubbleText.textContent = text || pool[Math.floor(Math.random() * pool.length)];
       bubble.classList.add('show');
+      pet.setAttribute('aria-expanded', 'true');
       bubbleTimer = setTimeout(() => {
         bubble.classList.remove('show');
+        pet.setAttribute('aria-expanded', 'false');
       }, 7000);
+    }
+
+    function hideBubble() {
+      if (bubbleTimer) {
+        clearTimeout(bubbleTimer);
+        bubbleTimer = null;
+      }
+      bubble.classList.remove('show');
+      pet.setAttribute('aria-expanded', 'false');
     }
 
     pet.addEventListener('click', function (e) {
@@ -670,43 +808,56 @@
         companion.classList.remove('companion-folded');
         toggleBtn.textContent = '◀';
         toggleBtn.title = '收起桌宠伴侣';
+        toggleBtn.setAttribute('aria-label', '收起桌宠伴侣');
+        toggleBtn.setAttribute('aria-expanded', 'true');
         sessionStorage.setItem('xsl_companion_folded', 'false');
       }
 
-      // 果冻弹性跳跃
-      pet.classList.remove('pet-bouncing');
-      void pet.offsetWidth;
-      pet.classList.add('pet-bouncing');
+      // 果冻弹性跳跃与星光爆发（仅非减动效态播放）
+      if (!prefersReducedMotion()) {
+        pet.classList.remove('pet-bouncing');
+        void pet.offsetWidth;
+        pet.classList.add('pet-bouncing');
 
-      // 伴侣周围爆出微粒
-      const rect = pet.getBoundingClientRect();
-      createStampBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 7);
+        const rect = pet.getBoundingClientRect();
+        createStampBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 7);
+      }
 
       // 显示随机治愈气泡
       showBubble();
+    });
+
+    pet.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        pet.click();
+      }
     });
 
     toggleBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       const willFold = !companion.classList.contains('companion-folded');
       companion.classList.toggle('companion-folded', willFold);
+      const label = willFold ? '展开桌宠伴侣' : '收起桌宠伴侣';
       toggleBtn.textContent = willFold ? '▶' : '◀';
-      toggleBtn.title = willFold ? '展开桌宠伴侣' : '收起桌宠伴侣';
+      toggleBtn.title = label;
+      toggleBtn.setAttribute('aria-label', label);
+      toggleBtn.setAttribute('aria-expanded', String(!willFold));
       sessionStorage.setItem('xsl_companion_folded', String(willFold));
       if (willFold) {
-        bubble.classList.remove('show');
+        hideBubble();
       }
     });
 
     fortuneBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      bubble.classList.remove('show');
+      hideBubble();
       openFortuneCard();
     });
 
     closeBubbleBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      bubble.classList.remove('show');
+      hideBubble();
     });
 
     // ===== 桌宠伴侣可拖动（整个按钮含中间图标都支持拖动，用 pointer capture 保证快速拖动跟手） =====
@@ -716,6 +867,9 @@
       let dragC = null;
       let activePointer = null;
       petWrap.addEventListener('pointerdown', function (e) {
+        // 放行收起/展开按钮，避免 pointer capture 劫持其原生 click 或误触发 pet.click()
+        if (e.target && e.target.closest && e.target.closest('#companionToggleBtn')) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
         const r = companion.getBoundingClientRect();
         const vw = window.innerWidth, vh = window.innerHeight;
         dragC = { sx: e.clientX, sy: e.clientY, sr: vw - r.right, sb: vh - r.bottom, moved: false };
@@ -767,15 +921,29 @@
       if (bubble.classList.contains('show')) return;
       if (performance.now() - lastUserAction > 28000) {
         lastUserAction = performance.now();
-        showBubble('在森林树荫下坐一会儿吧，听首歌放松一下~ 🍃');
+        showBubble(
+          document.documentElement.dataset.skin === 'christmas'
+            ? '雪夜安静下来啦，坐进暖屋听首歌放松一下吧~ 🎄'
+            : '在森林树荫下坐一会儿吧，听首歌放松一下~ 🍃'
+        );
       }
     }, 15000);
+
+    // ===== 监听节日皮肤切换联动 =====
+    window.addEventListener('xsl-skin-changed', syncCompanionSkinBadge);
 
     // ===== 监听时空光影系统联动 (Weather Ambience Linkage) =====
     window.addEventListener('xsl-ambience-changed', function (e) {
       if (!e.detail) return;
-      const { time, weather, quote } = e.detail;
       const badgeEl = companion.querySelector('.companion-badge');
+      if (document.documentElement.dataset.skin === 'christmas') {
+        if (badgeEl) {
+          badgeEl.textContent = '🎄';
+          badgeEl.setAttribute('aria-label', '圣诞树');
+        }
+        return;
+      }
+      const { time, weather, quote } = e.detail;
       if (badgeEl) {
         if (weather === 'rain') {
           badgeEl.textContent = '🌧️';
@@ -809,19 +977,36 @@
     { name: '同桌的你', artist: '纯真叙旧 · 经典民谣', quote: '“谁娶了多愁善感的你，谁安慰爱哭的你。时光慢些走，留住记忆的温度。”', good: '联系好友 💌', mood: '温情常伴 🎈' }
   ];
 
+  let fortuneOpenerEl = null;
+
+  function closeFortuneCard(restoreFocus = true) {
+    const modal = document.getElementById('fortuneModalBackdrop');
+    if (!modal || !modal.classList.contains('active')) return;
+    modal.classList.remove('active');
+    const opener = fortuneOpenerEl;
+    fortuneOpenerEl = null;
+    if (restoreFocus && opener && opener.isConnected && typeof opener.focus === 'function') {
+      opener.focus({ preventScroll: true });
+    }
+  }
+
   function openFortuneCard() {
+    fortuneOpenerEl = document.activeElement && document.activeElement !== document.body
+      ? document.activeElement
+      : document.getElementById('companionPet');
+
     let modal = document.getElementById('fortuneModalBackdrop');
     if (!modal) {
       modal = document.createElement('div');
       modal.className = 'fortune-modal-backdrop';
       modal.id = 'fortuneModalBackdrop';
       modal.innerHTML = `
-        <div class="fortune-card" id="fortuneCardInner">
-          <div class="fortune-tape"></div>
+        <div class="fortune-card" id="fortuneCardInner" role="dialog" aria-modal="true" aria-labelledby="fortuneDialogTitle">
+          <div class="fortune-tape" aria-hidden="true"></div>
           <div class="fortune-header">
-            <span>🍀</span>
-            <span>今日歌签 · 运势大吉</span>
-            <span>✨</span>
+            <span aria-hidden="true">🍀</span>
+            <span id="fortuneDialogTitle">今日歌签 · 运势大吉</span>
+            <span aria-hidden="true">✨</span>
           </div>
           <div class="fortune-song-name" id="fortuneSongName">--</div>
           <div class="fortune-song-artist" id="fortuneSongArtist">--</div>
@@ -832,8 +1017,8 @@
             <div class="fortune-meta-item">契合心情<strong id="fortuneMood">--</strong></div>
           </div>
           <div class="fortune-btn-row">
-            <button class="fortune-btn cancel" id="fortuneCloseBtn">收下手账签</button>
-            <button class="fortune-btn play" id="fortunePlayBtn">▶ 立即播放这首</button>
+            <button type="button" class="fortune-btn cancel" id="fortuneCloseBtn">收下手账签</button>
+            <button type="button" class="fortune-btn play" id="fortunePlayBtn">▶ 立即播放这首</button>
           </div>
         </div>
       `;
@@ -841,9 +1026,17 @@
 
       modal.addEventListener('click', function (e) {
         if (e.target === modal || e.target.id === 'fortuneCloseBtn') {
-          modal.classList.remove('active');
+          closeFortuneCard(true);
         }
       });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeFortuneCard(true);
+        }
+      }, true);
     }
 
     // 随机拣一项（按页面：按钮墙→按钮；歌单页→歌曲；其它→歌单数据里的歌）
@@ -886,20 +1079,22 @@
 
     const playBtn = document.getElementById('fortunePlayBtn');
     playBtn.onclick = function () {
-      modal.classList.remove('active');
+      closeFortuneCard(false);
       createStampBurst(window.innerWidth / 2, window.innerHeight / 2, 16);
+      const scrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
+      const clickDelay = prefersReducedMotion() ? 0 : 300;
 
       // 按钮墙：直接点击抽中的那枚按钮（播放对应按钮）
       if (chosenBtn) {
-        chosenBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => chosenBtn.click(), 300);
+        chosenBtn.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
+        setTimeout(() => chosenBtn.click(), clickDelay);
         return;
       }
       // 歌单页：点击抽中歌曲卡的播放按钮（播放对应歌曲）
       if (chosenSong) {
-        chosenSong.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        chosenSong.scrollIntoView({ behavior: scrollBehavior, block: 'center' });
         const playButton = chosenSong.querySelector('.song-play-btn') || chosenSong.querySelector('.sound-btn');
-        setTimeout(() => playButton && playButton.click(), 300);
+        setTimeout(() => playButton && playButton.click(), clickDelay);
         return;
       }
       // 数据歌（工作台本地播 / 24点等跳转歌单自动播放）
@@ -917,14 +1112,17 @@
 
     modal.classList.add('active');
     createStampBurst(window.innerWidth / 2, window.innerHeight / 2, 8);
+    if (playBtn && typeof playBtn.focus === 'function') {
+      playBtn.focus({ preventScroll: true });
+    }
   }
 
   /* ==========================================================================
      11. 播放器麦浪音频律动频谱 (Fluid Music Spectrum in Player Bar)
      ========================================================================== */
   function initPlayerSpectrum() {
-    // 手机端频谱本就隐藏，避免仍每 400ms 查询播放状态。
-    if (useLiteMotion()) return;
+    // 手机端与减动效模式下频谱不运行，避免后台与无障碍场景空转查询。
+    if (prefersReducedMotion() || useLiteMotion()) return;
     const playerBar = document.getElementById('playerBar');
     if (!playerBar) return;
 
@@ -933,6 +1131,7 @@
       spectrum = document.createElement('div');
       spectrum.className = 'player-audio-spectrum';
       spectrum.id = 'playerAudioSpectrum';
+      spectrum.setAttribute('aria-hidden', 'true');
       spectrum.title = '音乐律动麦浪频谱';
       for (let i = 0; i < 7; i++) {
         const bar = document.createElement('span');
@@ -949,8 +1148,13 @@
       }
     }
 
-    // 监听播放状态（兼容主站与按钮墙顶部播放器）
+    // 监听播放状态（后台标签、减动效或缩窗移动端时跳过 DOM 查询）
     setInterval(() => {
+      if (document.hidden) return;
+      if (prefersReducedMotion() || useLiteMotion()) {
+        spectrum.classList.remove('active');
+        return;
+      }
       const isPlaying = !!document.querySelector('.song-item.now-playing, .sound-btn.playing, .song-vinyl-wrap.spinning') ||
                         !!document.querySelector('#playerToggleBtn use[href*="pause"], #pbPlayBtn use[href*="pause"]');
       if (isPlaying) {
@@ -968,14 +1172,19 @@
     const targets = document.querySelectorAll('.header, .tabs, .banner, .player-card');
     targets.forEach(target => {
       if (target.querySelector('.washi-tape')) return;
-      target.style.position = target.style.position || 'relative';
+      // 仅对 static 元素补 position: relative，绝不破坏 .tabs / .player-card 的 position: sticky
+      if (getComputedStyle(target).position === 'static') {
+        target.style.position = 'relative';
+      }
 
       const tapeTR = document.createElement('span');
       tapeTR.className = 'washi-tape washi-tape-top-right';
+      tapeTR.setAttribute('aria-hidden', 'true');
       target.appendChild(tapeTR);
 
       const tapeTL = document.createElement('span');
       tapeTL.className = 'washi-tape washi-tape-top-left';
+      tapeTL.setAttribute('aria-hidden', 'true');
       target.appendChild(tapeTL);
     });
   }
@@ -989,6 +1198,7 @@
 
     let lastRippleTime = 0;
     document.addEventListener('pointerdown', function (e) {
+      if (prefersReducedMotion() || useLiteMotion()) return;
       const now = performance.now();
       if (now - lastRippleTime < 70) return;
       lastRippleTime = now;
@@ -1010,14 +1220,9 @@
      14. 语音按钮墙极致互动特效系统 (Soundboard Enhanced FX System)
      ========================================================================== */
   function initButtonShockwaves() {
-    // 浮动拟声词与弹跳文案
-    const POPUP_TEXTS = [
-      '+1 🎵', '好耶！✨', '再来一次~ 🌰', '太魔性啦！🔥', 
-      '松绿发声！🌱', '🎶 滴！', '元气 +10 💖', '冲！⚡', 
-      '绝了！🌟', '哈哈哈哈 🍃', '又听了一遍！✨', '循环播放 🔁'
-    ];
-
     document.addEventListener('click', function (e) {
+      if (prefersReducedMotion()) return;
+
       // 1. 点击分类徽章盖章下压特效
       const catBadge = e.target.closest('.cat-badge');
       if (catBadge) {
@@ -1031,10 +1236,6 @@
       if (!btn) return;
       // 轻量模式：跳过点击播放的下压/声浪动效，按钮播放功能不受影响。
       if (useLiteMotion()) return;
-
-      const rect = btn.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
 
       // 机械下压回弹形变
       btn.classList.remove('btn-punched');
@@ -1054,33 +1255,52 @@
       // （已移除：上浮文字泡泡与散落微粒，保留按钮下压+声浪光环）
     }, { passive: true });
 
-    // 3. 随机播放老虎机/轮盘快速扫光动效 (Roulette Sweep Animation)
+    // 3. 随机播放轮盘温和扫光动效（遵守 WCAG 2.3.1 <=3次/秒 闪烁红线与减动效静默）
     const randomBtn = document.getElementById('pbRandomBtn');
     if (randomBtn) {
+      let sweepTimer = null;
       randomBtn.addEventListener('click', function () {
+        if (prefersReducedMotion() || useLiteMotion()) return;
         const allBtns = Array.from(document.querySelectorAll('.sound-btn'));
         if (allBtns.length < 2) return;
 
+        if (sweepTimer) {
+          clearInterval(sweepTimer);
+          sweepTimer = null;
+        }
+        allBtns.forEach(b => b.classList.remove('roulette-sweep'));
+
         let sweeps = 0;
-        const maxSweeps = 7;
-        const interval = setInterval(() => {
+        const maxSweeps = 3;
+        let lastTarget = null;
+        sweepTimer = setInterval(() => {
+          if (prefersReducedMotion()) {
+            clearInterval(sweepTimer);
+            sweepTimer = null;
+            allBtns.forEach(b => b.classList.remove('roulette-sweep'));
+            return;
+          }
           allBtns.forEach(b => b.classList.remove('roulette-sweep'));
           const luckyIdx = Math.floor(Math.random() * allBtns.length);
           const targetBtn = allBtns[luckyIdx];
+          lastTarget = targetBtn;
           if (targetBtn) targetBtn.classList.add('roulette-sweep');
           sweeps++;
 
           if (sweeps >= maxSweeps) {
-            clearInterval(interval);
+            clearInterval(sweepTimer);
+            sweepTimer = null;
             setTimeout(() => {
-              if (targetBtn) {
-                targetBtn.classList.remove('roulette-sweep');
-                const rect = targetBtn.getBoundingClientRect();
-                createStampBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+              if (lastTarget) {
+                lastTarget.classList.remove('roulette-sweep');
+                if (!prefersReducedMotion()) {
+                  const rect = lastTarget.getBoundingClientRect();
+                  createStampBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+                }
               }
-            }, 300);
+            }, 260);
           }
-        }, 60);
+        }, 360);
       });
     }
   }
@@ -1094,6 +1314,7 @@
 
     const layer = document.createElement('div');
     layer.id = 'dappledSunlight';
+    layer.setAttribute('aria-hidden', 'true');
     document.body.prepend(layer);
   }
 

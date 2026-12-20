@@ -14,23 +14,26 @@
   --midautumn-glass-border: rgba(255, 214, 102, 0.32);
 }
 
-/* ===== 核心变量覆写 (在中秋皮肤启用时生效) ===== */
+/* ===== 核心变量覆写 (在中秋皮肤启用时生效，特异性 (0,3,0) 稳压 :root.theme-xiaosonglu) ===== */
+:root.theme-xiaosonglu[data-skin="midautumn"],
+:root.theme-xiaosonglu[data-midautumn-skin="true"],
 html[data-skin="midautumn"],
 html[data-midautumn-skin="true"] {
   color-scheme: dark;
   --bg: #090e1a;
-  --surface: rgba(16, 25, 43, 0.76);
-  --surface-soft: rgba(22, 34, 58, 0.68);
-  --surface-hover: rgba(28, 44, 76, 0.88);
-  --line: rgba(255, 215, 120, 0.18);
-  --line-strong: rgba(255, 215, 120, 0.38);
+  --surface: rgba(16, 25, 43, 0.82);
+  --surface-soft: rgba(22, 34, 58, 0.78);
+  --surface-hover: rgba(28, 44, 76, 0.9);
+  --line: rgba(255, 215, 120, 0.22);
+  --line-strong: rgba(255, 215, 120, 0.42);
   --text: #fffdf5;
   --text-soft: #d8dfeb;
-  --text-muted: #94a3b8;
+  --text-muted: #a9b8cf;
+  --muted: #b8c6db;
   --primary: #e5b85c;
-  --primary-dark: #c49638;
-  --primary-soft: rgba(229, 184, 92, 0.18);
-  --primary-light: rgba(245, 218, 145, 0.12);
+  --primary-dark: #f2ca6b;
+  --primary-soft: rgba(229, 184, 92, 0.2);
+  --primary-light: rgba(245, 218, 145, 0.14);
   --primary-glow: rgba(229, 184, 92, 0.4);
   --cream: #fff4d0;
   --peach: #f5c49f;
@@ -40,7 +43,7 @@ html[data-midautumn-skin="true"] {
   --shadow-lg: 0 20px 50px rgba(0, 5, 15, 0.68);
 }
 
-/* 全局背景夜色基调 */
+/* 全局背景夜色基调，并屏蔽默认日间人物底图穿透 */
 html[data-skin="midautumn"] body,
 html[data-midautumn-skin="true"] body {
   background:
@@ -53,7 +56,15 @@ html[data-midautumn-skin="true"] body {
   background-attachment: fixed !important;
 }
 
-/* 隐藏日间阳光与绿色极光层，避免昼夜冲突 */
+html[data-skin="midautumn"] body::before,
+html[data-midautumn-skin="true"] body::before {
+  display: none !important;
+}
+
+/* 隐藏日间阳光、绿色极光层与默认微风画布，避免昼夜与双画布冲突 */
+html[data-skin] #ambientBreezeCanvas {
+  display: none !important;
+}
 html[data-skin="midautumn"] #ambientAuroraBg,
 html[data-skin="midautumn"] #dappledSunlight {
   display: none !important;
@@ -161,15 +172,15 @@ html[data-skin="midautumn"] #dappledSunlight {
 
 .midautumn-side-branch-right {
   position: absolute;
-  top: -20px;
-  right: -30px;
+  top: -12px;
+  right: -20px;
   width: clamp(160px, 18vw, 290px);
   height: clamp(200px, 22vw, 340px);
-  background: url('../assets/midautumn/branch.webp') top right / contain no-repeat;
-  transform: scaleX(-1);
+  background: url('../assets/midautumn/branch.webp') top left / contain no-repeat;
+  transform: translateX(100%) scaleX(-1);
   opacity: 0.38;
   filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.75));
-  transform-origin: top right;
+  transform-origin: top left;
   animation: midautumnBranchRightSway 12s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -180,8 +191,8 @@ html[data-skin="midautumn"] #dappledSunlight {
 }
 
 @keyframes midautumnBranchRightSway {
-  0% { transform: scaleX(-1) rotate(0deg); }
-  100% { transform: scaleX(-1) rotate(-2.5deg); }
+  0% { transform: translateX(100%) scaleX(-1) rotate(0deg) scale(1); }
+  100% { transform: translateX(100%) scaleX(-1) rotate(2.5deg) scale(1.02); }
 }
 
 /* 4. 璀璨星芒与细密星尘层 */
@@ -437,9 +448,9 @@ html[data-skin="midautumn"] .banner h1 {
   100% { transform: rotate(-3deg) translateY(3px) scale(1.01); }
 }
 
-/* 歌单操作区自适应宽度，避免三行折叠 */
+/* 歌单操作区自适应宽度，避免三行折叠（仅限主站 .header，不挤压烂梗库 .masthead） */
 @media (min-width: 769px) {
-  .header-actions:has(.skin-switch-btn) {
+  .header .header-actions:has(.skin-switch-btn) {
     max-width: 220px;
   }
 }
@@ -504,36 +515,110 @@ html[data-skin="midautumn"] .card,
 html[data-skin="midautumn"] .admin-card,
 html[data-skin="midautumn"] .history-toolbar,
 html[data-skin="midautumn"] .favorites-toolbar,
-html[data-skin="midautumn"] .filter-card {
-  background: rgba(16, 25, 44, 0.76) !important;
+html[data-skin="midautumn"] .filter-card,
+html[data-skin="midautumn"] .filter-card.filter-drawer,
+html[data-skin="midautumn"] .empty-card,
+html[data-skin="midautumn"] .fav-import-card {
+  background: rgba(16, 25, 44, 0.86) !important;
   backdrop-filter: blur(16px) saturate(1.3) !important;
   -webkit-backdrop-filter: blur(16px) saturate(1.3) !important;
-  border: 1px solid rgba(255, 214, 102, 0.24) !important;
-  box-shadow: 0 10px 30px rgba(0, 5, 15, 0.45) !important;
+  border: 1px solid rgba(255, 214, 102, 0.28) !important;
+  box-shadow: 0 10px 30px rgba(0, 5, 15, 0.5) !important;
+  color: #fffdf5 !important;
 }
 
-html[data-skin="midautumn"] .search-input {
-  background: rgba(10, 16, 28, 0.75) !important;
-  border: 1.5px solid rgba(255, 214, 102, 0.28) !important;
-  color: #ffffff !important;
+html[data-skin="midautumn"] #filterDrawerTitle,
+html[data-skin="midautumn"] .drawer-header h3,
+html[data-skin="midautumn"] .filter-card h3,
+html[data-skin="midautumn"] .favorites-toolbar h3,
+html[data-skin="midautumn"] .history-toolbar h3,
+html[data-skin="midautumn"] .empty-title,
+html[data-skin="midautumn"] .fav-import-title,
+html[data-skin="midautumn"] .fav-current-name {
+  color: #fff4d0 !important;
 }
-html[data-skin="midautumn"] .search-input:focus {
+
+html[data-skin="midautumn"] .filter-label,
+html[data-skin="midautumn"] .subtle-title,
+html[data-skin="midautumn"] .filter-chk,
+html[data-skin="midautumn"] .meta-text,
+html[data-skin="midautumn"] .fav-auto-sync,
+html[data-skin="midautumn"] .fav-sync-status,
+html[data-skin="midautumn"] .fav-list-hd-count,
+html[data-skin="midautumn"] .fav-import-help {
+  color: #d8dfeb !important;
+}
+
+html[data-skin="midautumn"] .drawer-close-btn {
+  background: rgba(22, 34, 58, 0.85) !important;
+  border-color: rgba(255, 214, 102, 0.3) !important;
+  color: #fffdf5 !important;
+}
+html[data-skin="midautumn"] .drawer-close-btn:hover {
+  background: rgba(34, 52, 88, 0.95) !important;
+  border-color: #ffd666 !important;
+  color: #ffd666 !important;
+}
+
+html[data-skin="midautumn"] .search-input,
+html[data-skin="midautumn"] .small-input,
+html[data-skin="midautumn"] .small-select,
+html[data-skin="midautumn"] .history-select,
+html[data-skin="midautumn"] .dialog-input,
+html[data-skin="midautumn"] .fav-import-textarea {
+  color-scheme: dark;
+  background: rgba(10, 16, 28, 0.86) !important;
+  border: 1.5px solid rgba(255, 214, 102, 0.3) !important;
+  color: #fffdf5 !important;
+}
+html[data-skin="midautumn"] .search-input::placeholder,
+html[data-skin="midautumn"] .small-input::placeholder,
+html[data-skin="midautumn"] .dialog-input::placeholder,
+html[data-skin="midautumn"] .fav-import-textarea::placeholder {
+  color: #9fb0c9 !important;
+}
+html[data-skin="midautumn"] .search-input:focus,
+html[data-skin="midautumn"] .small-input:focus,
+html[data-skin="midautumn"] .small-select:focus,
+html[data-skin="midautumn"] .history-select:focus,
+html[data-skin="midautumn"] .dialog-input:focus,
+html[data-skin="midautumn"] .fav-import-textarea:focus {
   border-color: #ffd666 !important;
   box-shadow: 0 0 16px rgba(255, 214, 102, 0.35) !important;
 }
-html[data-skin="midautumn"] .tool-btn {
-  background: rgba(22, 34, 58, 0.7) !important;
-  border: 1px solid rgba(255, 214, 102, 0.25) !important;
+html[data-skin="midautumn"] .tool-btn,
+html[data-skin="midautumn"] .filter-chip,
+html[data-skin="midautumn"] .favorite-toggle,
+html[data-skin="midautumn"] .page-btn,
+html[data-skin="midautumn"] .action-btn {
+  background: rgba(22, 34, 58, 0.78) !important;
+  border: 1px solid rgba(255, 214, 102, 0.28) !important;
   color: #fffdf5 !important;
 }
-html[data-skin="midautumn"] .tool-btn:hover {
-  background: rgba(34, 52, 88, 0.9) !important;
-  border-color: rgba(255, 214, 102, 0.55) !important;
+html[data-skin="midautumn"] .tool-btn:hover,
+html[data-skin="midautumn"] .filter-chip:hover,
+html[data-skin="midautumn"] .favorite-toggle:hover,
+html[data-skin="midautumn"] .page-btn:hover,
+html[data-skin="midautumn"] .action-btn:hover {
+  background: rgba(34, 52, 88, 0.92) !important;
+  border-color: rgba(255, 214, 102, 0.6) !important;
+  color: #fff4d0 !important;
   box-shadow: 0 2px 10px rgba(229, 184, 92, 0.25) !important;
 }
-html[data-skin="midautumn"] .tool-btn.primary {
-  background: linear-gradient(135deg, #d4a338 0%, #b58320 100%) !important;
-  color: #fff !important;
+html[data-skin="midautumn"] .tool-btn.active,
+html[data-skin="midautumn"] .filter-chip.active,
+html[data-skin="midautumn"] .favorite-toggle.active,
+html[data-skin="midautumn"] .page-btn.active {
+  background: rgba(212, 163, 56, 0.32) !important;
+  border-color: #ffd666 !important;
+  color: #fff4d0 !important;
+}
+html[data-skin="midautumn"] .tool-btn.primary,
+html[data-skin="midautumn"] .page-btn.primary,
+html[data-skin="midautumn"] .action-btn.primary {
+  background: linear-gradient(135deg, #ffd666 0%, #d4a338 100%) !important;
+  color: #1a1303 !important;
+  font-weight: 700;
   border-color: #ffd666 !important;
   box-shadow: 0 2px 12px rgba(212, 163, 56, 0.4) !important;
 }
@@ -544,28 +629,31 @@ html[data-skin="midautumn"] .sticky-toolbar .search-mode-btn.active {
   color: #ffeaa7 !important;
 }
 
-/* 歌曲卡片与条目深色琉璃夜景定制 */
+/* 歌曲卡片与条目深色琉璃夜景定制（同步覆盖 .fav-item 与兼容 .favorite-item） */
 html[data-skin="midautumn"] .song-item,
 html[data-skin="midautumn"] .history-item,
-html[data-skin="midautumn"] .favorite-item {
-  background: linear-gradient(135deg, rgba(16, 25, 43, 0.78) 0%, rgba(22, 34, 58, 0.72) 100%) !important;
-  border: 1.5px solid rgba(255, 214, 102, 0.25) !important;
+html[data-skin="midautumn"] .favorite-item,
+html[data-skin="midautumn"] .fav-item {
+  background: linear-gradient(135deg, rgba(16, 25, 43, 0.82) 0%, rgba(22, 34, 58, 0.78) 100%) !important;
+  border: 1.5px solid rgba(255, 214, 102, 0.28) !important;
   box-shadow: inset 0 1px 0 rgba(255, 235, 160, 0.15), 0 6px 20px rgba(0, 5, 15, 0.45) !important;
   color: #fffdf5 !important;
 }
 
 html[data-skin="midautumn"] .song-item:hover,
 html[data-skin="midautumn"] .history-item:hover,
-html[data-skin="midautumn"] .favorite-item:hover {
-  background: linear-gradient(135deg, rgba(24, 38, 64, 0.88) 0%, rgba(32, 48, 80, 0.82) 100%) !important;
-  border-color: rgba(255, 214, 102, 0.55) !important;
+html[data-skin="midautumn"] .favorite-item:hover,
+html[data-skin="midautumn"] .fav-item:hover {
+  background: linear-gradient(135deg, rgba(24, 38, 64, 0.9) 0%, rgba(32, 48, 80, 0.86) 100%) !important;
+  border-color: rgba(255, 214, 102, 0.58) !important;
   box-shadow: inset 0 1px 0 rgba(255, 235, 160, 0.28), 0 12px 32px rgba(0, 6, 18, 0.55), 0 0 14px rgba(255, 214, 102, 0.2) !important;
 }
 
 html[data-skin="midautumn"] .song-item.selected,
 html[data-skin="midautumn"] .history-item.selected,
-html[data-skin="midautumn"] .favorite-item.selected {
-  background: linear-gradient(135deg, rgba(34, 50, 82, 0.9) 0%, rgba(42, 60, 98, 0.85) 100%) !important;
+html[data-skin="midautumn"] .favorite-item.selected,
+html[data-skin="midautumn"] .fav-item.selected {
+  background: linear-gradient(135deg, rgba(34, 50, 82, 0.92) 0%, rgba(42, 60, 98, 0.88) 100%) !important;
   border-color: #ffd666 !important;
   box-shadow: 0 8px 24px rgba(255, 214, 102, 0.22) !important;
 }
@@ -576,8 +664,208 @@ html[data-skin="midautumn"] .song-item.now-playing {
   box-shadow: 0 10px 30px rgba(0, 6, 18, 0.6), 0 0 18px rgba(255, 214, 102, 0.45), 0 0 0 1.5px rgba(255, 214, 102, 0.5) !important;
 }
 
-html[data-skin="midautumn"] .song-name-text {
+html[data-skin="midautumn"] .song-name,
+html[data-skin="midautumn"] .history-name,
+html[data-skin="midautumn"] .favorite-name,
+html[data-skin="midautumn"] .song-name-text,
+html[data-skin="midautumn"] .fav-item-name {
   color: #fff4d0 !important;
+}
+
+html[data-skin="midautumn"] .song-sub,
+html[data-skin="midautumn"] .history-sub,
+html[data-skin="midautumn"] .favorite-sub,
+html[data-skin="midautumn"] .fav-item-meta,
+html[data-skin="midautumn"] .song-cut-inline,
+html[data-skin="midautumn"] .muted {
+  color: #d8dfeb !important;
+}
+
+html[data-skin="midautumn"] .song-cut-row a,
+html[data-skin="midautumn"] .song-cut-inline a,
+html[data-skin="midautumn"] .fav-item-days {
+  color: #ffd666 !important;
+}
+
+html[data-skin="midautumn"] .fav-item-remove {
+  background: rgba(255, 214, 102, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+html[data-skin="midautumn"] .fav-item-remove:hover {
+  background: rgba(224, 108, 117, 0.28) !important;
+  color: #ffb4b9 !important;
+}
+
+html[data-skin="midautumn"] .fav-empty {
+  background: rgba(16, 25, 43, 0.78) !important;
+  border-color: rgba(255, 214, 102, 0.32) !important;
+  color: #d8dfeb !important;
+}
+
+html[data-skin="midautumn"] .badge {
+  background: rgba(28, 44, 76, 0.82) !important;
+  border-color: rgba(255, 214, 102, 0.28) !important;
+  color: #e6edf7 !important;
+}
+html[data-skin="midautumn"] .badge.count {
+  background: rgba(229, 184, 92, 0.22) !important;
+  border-color: rgba(255, 214, 102, 0.45) !important;
+  color: #ffeaa7 !important;
+}
+
+html[data-skin="midautumn"] .song-play-btn,
+html[data-skin="midautumn"] .songlist-add-btn {
+  background: rgba(22, 34, 58, 0.85) !important;
+  border-color: rgba(255, 214, 102, 0.35) !important;
+  color: #ffd666 !important;
+}
+html[data-skin="midautumn"] .song-play-btn:hover,
+html[data-skin="midautumn"] .songlist-add-btn:hover {
+  background: rgba(34, 52, 88, 0.95) !important;
+  border-color: #ffd666 !important;
+  color: #fffdf5 !important;
+}
+html[data-skin="midautumn"] .songlist-add-btn.in-some,
+html[data-skin="midautumn"] .songlist-play-btn {
+  background: linear-gradient(135deg, #ffd666 0%, #d4a338 100%) !important;
+  border-color: #ffd666 !important;
+  color: #1a1303 !important;
+}
+
+/* 弹窗、歌单/播放列表面板、选择器与定时浮层夜景暗色定制 */
+html[data-skin="midautumn"] .modal,
+html[data-skin="midautumn"] .dialog,
+html[data-skin="midautumn"] .picker-panel,
+html[data-skin="midautumn"] .songlist-panel,
+html[data-skin="midautumn"] .playlist-panel,
+html[data-skin="midautumn"] .timer-popover,
+html[data-skin="midautumn"] .action-panel {
+  color-scheme: dark;
+  background: rgba(13, 21, 38, 0.94) !important;
+  backdrop-filter: blur(18px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.35) !important;
+  border: 1.5px solid rgba(255, 214, 102, 0.34) !important;
+  box-shadow: 0 18px 48px rgba(0, 5, 18, 0.65), 0 0 20px rgba(229, 184, 92, 0.14) !important;
+  color: #fffdf5 !important;
+}
+
+html[data-skin="midautumn"] .modal-head,
+html[data-skin="midautumn"] .picker-head,
+html[data-skin="midautumn"] .picker-foot,
+html[data-skin="midautumn"] .songlist-head,
+html[data-skin="midautumn"] .songlist-detail-head,
+html[data-skin="midautumn"] .playlist-head,
+html[data-skin="midautumn"] .playlist-hint {
+  background: rgba(18, 28, 50, 0.85) !important;
+  border-color: rgba(255, 214, 102, 0.22) !important;
+  color: #d8dfeb !important;
+}
+
+html[data-skin="midautumn"] .modal-title,
+html[data-skin="midautumn"] .dialog-title,
+html[data-skin="midautumn"] .picker-title,
+html[data-skin="midautumn"] .songlist-title,
+html[data-skin="midautumn"] .songlist-detail-name,
+html[data-skin="midautumn"] .playlist-title,
+html[data-skin="midautumn"] .selected-name,
+html[data-skin="midautumn"] .timer-col .timer-value {
+  color: #fff4d0 !important;
+}
+
+html[data-skin="midautumn"] .modal-sub,
+html[data-skin="midautumn"] .modal-body,
+html[data-skin="midautumn"] .dialog-body,
+html[data-skin="midautumn"] .dialog-help,
+html[data-skin="midautumn"] .dialog-hint,
+html[data-skin="midautumn"] .picker-song,
+html[data-skin="midautumn"] .picker-item-count,
+html[data-skin="midautumn"] .songlist-item-count,
+html[data-skin="midautumn"] .songlist-detail-count,
+html[data-skin="midautumn"] .songlist-song-artist,
+html[data-skin="midautumn"] .songlist-empty,
+html[data-skin="midautumn"] .playlist-count,
+html[data-skin="midautumn"] .playlist-item-artist,
+html[data-skin="midautumn"] .playlist-item-idx,
+html[data-skin="midautumn"] .playlist-empty,
+html[data-skin="midautumn"] .timer-popover-title,
+html[data-skin="midautumn"] .timer-col-label,
+html[data-skin="midautumn"] .timer-colon {
+  color: #d8dfeb !important;
+}
+
+html[data-skin="midautumn"] .modal-close {
+  background: rgba(28, 44, 76, 0.85) !important;
+  color: #fffdf5 !important;
+}
+html[data-skin="midautumn"] .modal-close:hover {
+  background: rgba(42, 64, 108, 0.95) !important;
+  color: #ffd666 !important;
+}
+
+html[data-skin="midautumn"] .modal-body table {
+  background: rgba(16, 25, 43, 0.85) !important;
+  color: #fffdf5 !important;
+}
+html[data-skin="midautumn"] .modal-body th {
+  background: rgba(24, 38, 64, 0.95) !important;
+  color: #fff4d0 !important;
+  border-color: rgba(255, 214, 102, 0.24) !important;
+}
+html[data-skin="midautumn"] .modal-body td {
+  color: #d8dfeb !important;
+  border-color: rgba(255, 214, 102, 0.18) !important;
+}
+
+html[data-skin="midautumn"] .picker-item,
+html[data-skin="midautumn"] .songlist-item,
+html[data-skin="midautumn"] .songlist-song,
+html[data-skin="midautumn"] .playlist-item {
+  background: rgba(20, 32, 56, 0.82) !important;
+  border-color: rgba(255, 214, 102, 0.22) !important;
+  color: #fffdf5 !important;
+}
+html[data-skin="midautumn"] .picker-item:hover,
+html[data-skin="midautumn"] .songlist-item:hover,
+html[data-skin="midautumn"] .songlist-song:hover,
+html[data-skin="midautumn"] .playlist-item:hover {
+  background: rgba(30, 46, 78, 0.92) !important;
+  border-color: rgba(255, 214, 102, 0.52) !important;
+}
+html[data-skin="midautumn"] .picker-item.checked,
+html[data-skin="midautumn"] .songlist-song.playing,
+html[data-skin="midautumn"] .playlist-item.playing {
+  background: rgba(229, 184, 92, 0.22) !important;
+  border-color: #ffd666 !important;
+}
+html[data-skin="midautumn"] .picker-item-check {
+  background: rgba(12, 20, 36, 0.9) !important;
+  border-color: rgba(255, 214, 102, 0.45) !important;
+}
+html[data-skin="midautumn"] .picker-item.checked .picker-item-check {
+  background: #ffd666 !important;
+  border-color: #ffd666 !important;
+  color: #1a1303 !important;
+}
+html[data-skin="midautumn"] .picker-item-name,
+html[data-skin="midautumn"] .songlist-item-name,
+html[data-skin="midautumn"] .songlist-song-name,
+html[data-skin="midautumn"] .playlist-item-name {
+  color: #fff4d0 !important;
+}
+html[data-skin="midautumn"] .songlist-item-icon {
+  background: rgba(229, 184, 92, 0.2) !important;
+  color: #ffd666 !important;
+}
+html[data-skin="midautumn"] .playlist-empty {
+  background: rgba(16, 25, 43, 0.72) !important;
+  border-color: rgba(255, 214, 102, 0.28) !important;
+}
+html[data-skin="midautumn"] .timer-col .timer-arrow {
+  color: #ffd666 !important;
+}
+html[data-skin="midautumn"] .timer-col .timer-arrow:hover {
+  background: rgba(229, 184, 92, 0.22) !important;
+  color: #fffdf5 !important;
 }
 
 html[data-skin="midautumn"] .song-vinyl-wrap {
@@ -612,17 +900,32 @@ html[data-skin="midautumn"] .player-bar {
   color: #fffdf5 !important;
 }
 
-html[data-skin="midautumn"] .player-btn {
-  background: rgba(22, 34, 58, 0.8) !important;
-  border-color: rgba(255, 214, 102, 0.3) !important;
+html[data-skin="midautumn"] .player-btn,
+html[data-skin="midautumn"] .player-timer-btn,
+html[data-skin="midautumn"] #playerTimerBtn {
+  background: rgba(22, 34, 58, 0.85) !important;
+  border-color: rgba(255, 214, 102, 0.32) !important;
   color: #ffd666 !important;
 }
 
-html[data-skin="midautumn"] .player-btn:hover {
+html[data-skin="midautumn"] .player-btn:hover,
+html[data-skin="midautumn"] .player-timer-btn:hover,
+html[data-skin="midautumn"] .player-timer-btn.active,
+html[data-skin="midautumn"] #playerTimerBtn:hover,
+html[data-skin="midautumn"] #playerTimerBtn.active {
   background: rgba(34, 52, 88, 0.95) !important;
   border-color: #ffd666 !important;
   color: #ffffff !important;
   box-shadow: 0 0 10px rgba(255, 214, 102, 0.4) !important;
+}
+
+:root.theme-xiaosonglu[data-skin="midautumn"] .player-timer-btn.running,
+html[data-skin="midautumn"] .player-timer-btn.running,
+html[data-skin="midautumn"] #playerTimerBtn.running {
+  background: linear-gradient(135deg, #ffd666 0%, #d4a338 100%) !important;
+  border-color: #ffd666 !important;
+  color: #1a1303 !important;
+  box-shadow: 0 0 0 3px rgba(255, 214, 102, 0.28), 0 0 14px rgba(255, 214, 102, 0.45) !important;
 }
 
 html[data-skin="midautumn"] .player-btn.primary,
@@ -678,6 +981,9 @@ html[data-skin="midautumn"] input[type=range].player-range::-moz-range-thumb {
 
 html[data-skin="midautumn"] .player-name {
   color: #fff4d0 !important;
+}
+html[data-skin="midautumn"] .player-artist {
+  color: #d8dfeb !important;
 }
 
 /* ===== 按钮墙置顶播放器卡片文字可读性与操作按钮优化 ===== */
@@ -859,12 +1165,16 @@ html[data-skin="midautumn"] .skin-switch-btn {
 }
 
 /* 响应式按钮显隐与布局隔离 */
-/* 手机端整站不启用节日皮肤：桌面入口与手机入口都不显示。
+/* 手机端及粗指针平板整站不启用节日皮肤：桌面入口、弹层与氛围层统一屏蔽。
    （JS 侧也已整体屏蔽，这里是对残留按钮或手动写入偏好的兜底。） */
-@media (max-width: 768px) {
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
   #festivalSkinBtn,
   .mobile-skin-btn,
-  #mobileFestivalSkinBtn {
+  #mobileFestivalSkinBtn,
+  .skin-popover-menu,
+  .midautumn-bg-backdrop,
+  .midautumn-header-ornament,
+  #festivalSkinCanvas {
     display: none !important;
   }
 }
@@ -880,6 +1190,8 @@ html[data-skin="midautumn"] .skin-switch-btn {
   position: fixed;
   z-index: 10000;
   width: 290px;
+  max-height: calc(100vh - 20px);
+  overflow-y: auto;
   padding: 14px;
   border-radius: 18px;
   background: rgba(13, 20, 36, 0.94);
@@ -893,6 +1205,12 @@ html[data-skin="midautumn"] .skin-switch-btn {
   transform: translateY(-8px) scale(0.96);
   pointer-events: none;
   transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.skin-switch-btn:focus-visible,
+.skin-option-item:focus-visible,
+.skin-popover-close:focus-visible {
+  outline: 2px solid #ffd666;
+  outline-offset: 2px;
 }
 .skin-popover-menu.open {
   opacity: 1;
@@ -995,6 +1313,71 @@ html[data-skin="midautumn"] .skin-switch-btn {
   text-align: center;
 }
 
+/* 节日动效独立胶囊开关（圣诞：景深飘雪 / 鼠标灵动） */
+.skin-motion-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 214, 102, 0.18);
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+}
+.skin-motion-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 7px;
+  letter-spacing: 0.02em;
+}
+.skin-motion-toggles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.skin-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 214, 102, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+}
+.skin-motion-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 214, 102, 0.5);
+  color: #fffdf5;
+}
+.skin-motion-toggle:active {
+  transform: scale(0.97);
+}
+.skin-motion-toggle:focus-visible {
+  outline: 2px solid #f2dc9b;
+  outline-offset: 2px;
+}
+.skin-motion-toggle[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(181, 142, 34, 0.36) 100%);
+  border-color: #d4af37;
+  color: #fff8e1;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.24);
+}
+.skin-motion-toggle[aria-pressed="false"] {
+  opacity: 0.72;
+}
+.skin-motion-toggle-icon {
+  font-size: 13px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* ===== 桂花雨全屏 Canvas ===== */
 #festivalSkinCanvas {
   position: fixed;
@@ -1070,12 +1453,22 @@ html[data-midautumn-skin="true"] .hero-search-card > *:not(.midautumn-hero-canva
   50% { transform: translateY(-4px); }
 }
 
-/* 动效无障碍降级 */
+/* 动效无障碍降级：完整停用全部装饰与无限循环动画 */
 @media (prefers-reduced-motion: reduce) {
   #festivalSkinCanvas,
   .midautumn-clouds,
   .midautumn-starfield,
-  .midautumn-water-waves { display: none !important; }
+  .midautumn-water-waves,
+  .midautumn-fireflies {
+    display: none !important;
+    animation: none !important;
+  }
+  .midautumn-celestial-moon .moon-disk,
+  .midautumn-celestial-moon .moon-halo,
+  .midautumn-celestial-moon .moon-wisp,
+  .midautumn-side-branch-left,
+  .midautumn-side-branch-right,
+  .midautumn-fireflies .firefly,
   .midautumn-header-ornament .ornament-rabbit,
   .midautumn-header-ornament .ornament-branch,
   html[data-skin="midautumn"] .header::before,
@@ -1083,7 +1476,14 @@ html[data-midautumn-skin="true"] .hero-search-card > *:not(.midautumn-hero-canva
   html[data-skin="midautumn"] .header::after,
   html[data-skin="midautumn"] .banner::after,
   html[data-skin="midautumn"] .sound-btn.playing,
+  html[data-skin="midautumn"] .sound-btn:active,
   .midautumn-hero-badge {
     animation: none !important;
+  }
+  .skin-popover-menu,
+  .skin-option-item,
+  .skin-motion-toggle,
+  .skin-switch-btn {
+    transition: none !important;
   }
 }

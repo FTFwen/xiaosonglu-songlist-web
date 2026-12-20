@@ -505,7 +505,12 @@ function assertClean(h, pip, oldNodes) {
 for (const method of ['close', 'pagehide']) test(`${method} removes PiP listeners/timers and reopening installs exactly one set`, async t => {
   const h = harness(t), pip = await h.open(), oldNodes = descendants(pip.document.body);
   for (const event of audioEvents) assert.equal(h.audio.listenerCount(event), 1, event);
-  assert.equal(h.intervals.size, 1); assert.equal([...h.intervals.values()][0].delay, 250); assert.equal(pip.frames.size, 1);
+  assert.equal(h.intervals.size, 1); assert.equal([...h.intervals.values()][0].delay, 250);
+  // 暂停态不空转 60fps rAF，仅在播放态运行
+  assert.equal(pip.frames.size, 0);
+  h.audio.paused = false; h.audio.emit('play'); assert.equal(pip.frames.size, 1);
+  h.audio.paused = true; h.audio.emit('pause'); assert.equal(pip.frames.size, 0);
+  h.audio.paused = false; h.audio.emit('play'); assert.equal(pip.frames.size, 1);
   if (method === 'close') h.api.close(); else pip.close();
   assertClean(h, pip, oldNodes); assert.equal(pip.closeCalls, 1);
   const fetchCount = h.fetches.length;
@@ -519,23 +524,39 @@ for (const method of ['close', 'pagehide']) test(`${method} removes PiP listener
   assert.equal(h.calls.toggle, 0, 'old controls remain inert after reopening');
 });
 
-test('host pagehide disposes button and pending opening cannot resurrect a window', async t => {
-  const opening = deferred(), h = harness(t, { requestWindow: () => opening.promise });
+test('host pagehide closes pending opening without disposing button for BFCache restore', async t => {
+  const opening = deferred();
+  let useDeferred = true;
+  const h = harness(t, { requestWindow: () => {
+    if (useDeferred) return opening.promise;
+    const w = new PipWindow(); h.windows.push(w); return Promise.resolve(w);
+  } });
   h.click(); assert.equal(h.requests.length, 1); h.host.emit('pagehide');
-  assert.equal(h.button.listenerCount('click'), 0); assert.equal(h.host.listenerCount('pagehide'), 0);
-  const pip = new PipWindow(); opening.resolve(pip); await settle();
-  assert.equal(pip.closed, true); assert.equal(pip.closeCalls, 1); assert.equal(h.fetches.length, 0);
-  h.click(); assert.equal(h.requests.length, 1); assert.equal(h.button.getAttribute('aria-pressed'), 'false');
+  // BFCache 返回后仍需保持按钮可点且 pagehide 监听持续有效
+  assert.equal(h.button.listenerCount('click'), 1); assert.equal(h.host.listenerCount('pagehide'), 1);
+  const stalePip = new PipWindow(); opening.resolve(stalePip); await settle();
+  assert.equal(stalePip.closed, true); assert.equal(stalePip.closeCalls, 1); assert.equal(h.fetches.length, 0);
+  // 模拟从 BFCache 返回后再次点击按钮，仍能正常打开画中画
+  useDeferred = false;
+  const restoredPip = await h.open();
+  assert.equal(h.requests.length, 2);
+  assert.equal(restoredPip.closed, false);
+  assert.equal(h.button.getAttribute('aria-pressed'), 'true');
 });
 
-test('host pagehide closes an open window and reinitializing the same button replaces the old instance', async t => {
+test('host pagehide closes an open window while preserving BFCache reuse, and reinitializing replaces old instance', async t => {
   const h = harness(t), pip = await h.open(), oldNodes = descendants(pip.document.body);
   const replacement = h.host.XSLLyricsPip.init(h.options);
   assert.equal(pip.closed, true); assertClean(h, pip, oldNodes);
   assert.equal(h.button.listenerCount('click'), 1); assert.equal(h.host.listenerCount('pagehide'), 1);
   const reopened = await h.open(); h.host.emit('pagehide');
   assert.equal(reopened.closed, true); assertClean(h, reopened, descendants(reopened.document.body));
-  assert.equal(h.button.listenerCount('click'), 0); assert.equal(h.host.totalListeners, 0);
+  // pagehide 仅 close 不销毁按钮监听，BFCache 返回后可再次打开且再次 pagehide 仍能关闭
+  assert.equal(h.button.listenerCount('click'), 1); assert.equal(h.host.listenerCount('pagehide'), 1);
+  const afterBfcache = await h.open();
+  assert.equal(afterBfcache.closed, false);
+  h.host.emit('pagehide');
+  assert.equal(afterBfcache.closed, true); assertClean(h, afterBfcache, descendants(afterBfcache.document.body));
   replacement.close();
 });
 

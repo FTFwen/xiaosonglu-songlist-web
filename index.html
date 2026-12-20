@@ -2,60 +2,78 @@
 <html lang="zh-CN" class="theme-xiaosonglu">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
   <title>小松绿歌单</title>
-  <link rel="stylesheet" href="css/midautumn-skin.css?v=4">
   <script>
     (function() {
       try {
-        // 手机端整站不启用节日皮肤：不设 data-skin，也不加载皮肤效果。
+        // 手机端与粗指针触屏设备整站不启用节日皮肤：不设 data-skin，也不加载皮肤效果。
         // 这段在 <head> 里最先执行，决定首屏是否已经带上皮肤，所以判断必须放在最前面。
-        if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) return;
-        const pref = localStorage.getItem('xsl_festival_skin_pref') || localStorage.getItem('xsl_midautumn_skin_pref');
-        let isMid = (pref === 'midautumn' || pref === 'on');
-        if (!pref || pref === 'auto') {
-          try {
-            const fmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'numeric', day: 'numeric' });
-            const parts = fmt.formatToParts(new Date());
-            const mp = parts.find(p => p.type === 'month');
-            const dp = parts.find(p => p.type === 'day');
-            if (mp && dp) {
-              const lm = parseInt(mp.value, 10), ld = parseInt(dp.value, 10);
-              if (lm === 8 && ld >= 13 && ld <= 18) isMid = true;
-            }
-          } catch(e) {}
-          if (!isMid) {
+        if (window.matchMedia && window.matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches) return;
+        const rawPref = localStorage.getItem('xsl_festival_skin_pref');
+        const legacyPref = rawPref ? null : localStorage.getItem('xsl_midautumn_skin_pref');
+        const pref = rawPref || (legacyPref === 'on' ? 'midautumn' : legacyPref === 'off' ? 'default' : '');
+        if (pref === 'default' || pref === 'off') return;
+        let skin = '';
+        if (pref === 'christmas') {
+          skin = 'christmas';
+        } else if (pref === 'midautumn' || pref === 'on') {
+          skin = 'midautumn';
+        } else if (!pref || pref === 'auto') {
+          // 仅空值与 auto 走节气自动判定，其余未知非法偏好与 js/midautumn-skin.js 统一回退 default
+          const now = new Date();
+          if (now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 28) {
+            skin = 'christmas';
+          } else {
+            let isMid = false;
             try {
-              const now = new Date();
-              const y = now.getFullYear();
-              const intervals = {
-                2024: [[9, 15], [9, 20]],
-                2025: [[10, 4], [10, 9]],
-                2026: [[9, 23], [9, 28]],
-                2027: [[9, 13], [9, 18]],
-                2028: [[10, 1], [10, 6]],
-                2029: [[9, 20], [9, 25]],
-                2030: [[9, 10], [9, 15]]
-              };
-              if (intervals[y]) {
-                const [[m1, d1], [m2, d2]] = intervals[y];
-                const start = new Date(y, m1 - 1, d1);
-                const end = new Date(y, m2 - 1, d2, 23, 59, 59);
-                if (now >= start && now <= end) isMid = true;
+              const fmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'numeric', day: 'numeric' });
+              const parts = fmt.formatToParts(now);
+              const mp = parts.find(p => p.type === 'month');
+              const dp = parts.find(p => p.type === 'day');
+              if (mp && dp) {
+                const lm = parseInt(mp.value, 10), ld = parseInt(dp.value, 10);
+                if (lm === 8 && ld >= 13 && ld <= 18) isMid = true;
               }
             } catch(e) {}
+            if (!isMid) {
+              try {
+                const y = now.getFullYear();
+                const intervals = {
+                  2024: [[9, 15], [9, 20]],
+                  2025: [[10, 4], [10, 9]],
+                  2026: [[9, 23], [9, 28]],
+                  2027: [[9, 13], [9, 18]],
+                  2028: [[10, 1], [10, 6]],
+                  2029: [[9, 20], [9, 25]],
+                  2030: [[9, 10], [9, 15]]
+                };
+                if (intervals[y]) {
+                  const [[m1, d1], [m2, d2]] = intervals[y];
+                  const start = new Date(y, m1 - 1, d1);
+                  const end = new Date(y, m2 - 1, d2, 23, 59, 59);
+                  if (now >= start && now <= end) isMid = true;
+                }
+              } catch(e) {}
+            }
+            if (isMid) skin = 'midautumn';
           }
         }
-        if (isMid && pref !== 'default' && pref !== 'off') {
-          document.documentElement.setAttribute('data-skin', 'midautumn');
+        if (skin) {
+          document.documentElement.setAttribute('data-skin', skin);
+          if (skin === 'midautumn') {
+            const metaCs = document.querySelector('meta[name="color-scheme"]');
+            if (metaCs) metaCs.content = 'dark';
+          }
         }
       } catch(e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/motion.css?v=19">
-  <link rel="stylesheet" href="css/listen-together.css?v=4">
+  <link rel="stylesheet" href="css/motion.css?v=21">
+  <link rel="stylesheet" href="css/listen-together.css?v=5">
   <style>
     /* 标题可爱字体：站酷快乐体（ZCOOL KuaiLe），仅子集化保留标题所需字形 */
     @font-face {
@@ -128,6 +146,10 @@
 
     * { box-sizing: border-box; }
 
+    html {
+      scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -149,7 +171,7 @@
       box-shadow: none;
       position: relative;
       z-index: 1;
-      padding-bottom: 90px;
+      padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
     }
 
     .header {
@@ -178,7 +200,7 @@
       position: fixed;
       left: 0;
       top: 90px;
-      z-index: 9999;
+      z-index: 40;
       display: flex;
       flex-direction: column;
       gap: 18px;
@@ -189,9 +211,28 @@
         opacity: 0.88;
         transition: transform 0.25s var(--ease-elastic), opacity 0.2s ease;
       }
-      .site-tabs:hover {
+      .site-tabs:hover,
+      .site-tabs:focus-within {
         transform: translateX(0);
         opacity: 1;
+      }
+    }
+    /* 窄屏桌面（769px~1260px）：进一步收回左缘仅露极细书签耳，避免遮挡搜索模式与「高级筛选」按钮 */
+    @media (min-width: 769px) and (max-width: 1260px) {
+      .site-tabs {
+        transform: translateX(calc(-100% + 14px));
+        opacity: 0.72;
+      }
+      .site-tabs:hover,
+      .site-tabs:focus-within {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-tabs,
+      .site-tab {
+        transition: none;
       }
     }
     .site-tab {
@@ -473,7 +514,7 @@
       width: auto;
     }
 
-    .ghost-btn, .small-input, .small-select, .history-select {
+    .small-input, .small-select, .history-select {
       border: 1px solid rgba(255,255,255,0.3);
       outline: none;
       border-radius: 10px;
@@ -481,6 +522,7 @@
     }
 
     .ghost-btn {
+      font-size: 12px;
       padding: 7px 11px;
       background: rgba(253, 247, 216, 0.18);
       color: #fffef2;
@@ -490,6 +532,31 @@
       transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    .ghost-btn:focus-visible,
+    .thanks-btn:focus-visible,
+    .header-nav a:focus-visible {
+      outline: 2px solid #fffef2;
+      outline-offset: 2px;
+    }
+
+    .site-tab:focus-visible,
+    .tab-btn:focus-visible,
+    .tool-btn:focus-visible,
+    .search-mode-btn:focus-visible,
+    .player-btn:focus-visible,
+    .player-timer-btn:focus-visible,
+    .mobile-fab:focus-visible,
+    .back-top:focus-visible,
+    .drawer-close-btn:focus-visible,
+    .modal-close:focus-visible,
+    .clear-btn:focus-visible,
+    .timer-arrow:focus-visible,
+    .rating-pop-close:focus-visible,
+    .fav-item-remove:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .ghost-btn:hover {
@@ -1498,7 +1565,7 @@
     /* ===== 打分面板（弹窗，fixed 层挂在 body 上） ===== */
     .rating-pop-layer {
       position: fixed;
-      z-index: 9500;
+      z-index: 12000;
       opacity: 0;
       transform: translateY(-4px);
       transition: opacity 0.17s ease, transform 0.17s var(--ease-elastic, ease);
@@ -1546,15 +1613,17 @@
 
     .rating-pop-close {
       flex-shrink: 0;
-      width: 20px;
-      height: 20px;
+      width: 26px;
+      height: 26px;
       padding: 0;
       border: 0;
       border-radius: 50%;
       background: transparent;
       color: var(--text-soft);
-      font-size: 15px;
+      font-size: 16px;
       line-height: 1;
+      display: inline-grid;
+      place-items: center;
       cursor: pointer;
     }
 
@@ -1847,15 +1916,15 @@
       top: 8px;
       right: 8px;
       flex-shrink: 0;
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border: none;
       border-radius: 50%;
       background: #eceff1;
       color: #90a4ae;
       cursor: pointer;
-      font-size: 11px;
-      line-height: 22px;
+      font-size: 12px;
+      line-height: 26px;
       text-align: center;
       padding: 0;
     }
@@ -2241,10 +2310,27 @@
     .back-top:active { transform: translateX(-50%) scale(0.94); }
     /* 有播放器时上移，避免遮挡播放器栏 */
     body.has-player .back-top { bottom: 84px; }
-    /* 手机端：避开右下角悬浮气泡（歌单/播放列表/睡眠定时），保持中下居中 */
+    /* 手机端：移至左侧避开右下 4 枚横向悬浮气泡，避免 360~390px 碰撞 */
     @media (max-width: 768px) {
-      .back-top { bottom: 74px; }
-      body.has-player .back-top { bottom: 82px; }
+      .back-top {
+        left: max(12px, env(safe-area-inset-left));
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        transform: translateY(8px);
+      }
+      .back-top.show {
+        transform: translateY(0);
+      }
+      .back-top:active {
+        transform: scale(0.94);
+      }
+      body.has-player .back-top {
+        bottom: calc(100px + env(safe-area-inset-bottom));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .back-top {
+        transition: none;
+      }
     }
 
     @media (max-width: 640px) {
@@ -2463,10 +2549,13 @@
       height: 4px;
       border-radius: 999px;
       background: var(--line-strong);
-      outline: none;
       cursor: pointer;
       flex: 1;
       min-width: 60px;
+    }
+    input[type=range].player-range:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 4px;
     }
     input[type=range].player-range::-webkit-slider-thumb {
       -webkit-appearance: none;
@@ -2540,18 +2629,18 @@
       0%, 100% { box-shadow: 0 0 0 3px rgba(91, 110, 225, 0.16); }
       50% { box-shadow: 0 0 0 5px rgba(91, 110, 225, 0.28); }
     }
-    /* 时间选择浮层 */
+    /* 时间选择浮层（挂载在 body 直接子节点，彻底脱离播放栏层叠上下文与隐藏门控） */
     .timer-popover {
-      position: absolute;
-      bottom: 44px;
-      right: 0;
-      width: 190px;
+      position: fixed;
+      bottom: 76px;
+      right: 16px;
+      width: 196px;
       background: #fff;
       border: 1px solid var(--line);
       border-radius: 14px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
       padding: 12px;
-      z-index: 60;
+      z-index: 10050;
       display: none;
       flex-direction: column;
       gap: 8px;
@@ -2572,7 +2661,11 @@
       cursor: pointer;
       font-size: 12px;
       line-height: 1;
-      padding: 2px 6px;
+      min-width: 28px;
+      min-height: 24px;
+      padding: 4px 8px;
+      display: inline-grid;
+      place-items: center;
       border-radius: 6px;
     }
     .timer-col .timer-arrow:hover { background: var(--primary-soft); color: var(--primary-dark); }
@@ -3095,12 +3188,54 @@
     .action-panel { bottom: 0; }
     body.has-player .action-panel { bottom: 52px; }
 
-    @media (max-width: 720px) {
-      .player-bar { padding: 6px 10px; gap: 6px; }
-      .player-artist { display: none; }
-      .player-volume { display: none; }
-      .player-time .dur-only { display: none; }
-      .player-timer-btn { width: 30px; height: 30px; }
+    /* 窄屏桌面（769px~980px）：收紧播放栏控件间距与音量条，确保歌名信息与所有子项不挤压不右溢 */
+    @media (min-width: 769px) and (max-width: 980px) {
+      .player-bar {
+        width: min(960px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+        padding: 8px 14px;
+        gap: 6px;
+        overflow: visible;
+      }
+      .player-btn,
+      .player-timer-btn {
+        width: 30px;
+        height: 30px;
+      }
+      .player-btn.primary {
+        width: 36px;
+        height: 36px;
+      }
+      .player-info {
+        flex: 1 1 110px;
+        min-width: 110px;
+      }
+      .player-rating-host {
+        min-width: 86px;
+        margin-right: 0;
+      }
+      .player-rating-host .rating-label {
+        display: none;
+      }
+      .player-progress {
+        flex: 1.3 1 112px;
+        min-width: 112px;
+        gap: 5px;
+      }
+      .player-progress input[type=range].player-range {
+        min-width: 40px;
+      }
+      .player-volume {
+        gap: 4px;
+      }
+      .player-volume input[type=range].player-range {
+        flex: 0 0 42px;
+        min-width: 42px;
+        width: 42px;
+      }
+      .player-bar .player-audio-spectrum {
+        display: none !important;
+      }
     }
 
     /* 工具栏带图标的按钮：图标与文字垂直居中对齐 */
@@ -3152,13 +3287,11 @@
       .playlist-panel { display: none !important; }
       .mobile-fabs { display: flex; }
 
-      /* 三个悬浮按钮（歌单 / 播放列表 / 睡眠定时）：整体上移避开播放器栏 */
-      .mobile-fabs { bottom: 74px; }
+      /* 三个悬浮按钮（歌单 / 播放列表 / 睡眠定时）：整体上移并留出底部安全区 */
+      .mobile-fabs { bottom: calc(74px + env(safe-area-inset-bottom)); }
 
       /* 手机端：播放器栏内的月亮按钮与右下悬浮列重复，隐藏按钮本身。
-         定时弹层改为屏幕内居中卡片。
-         注意：播放栏的 backdrop-filter 会让 fixed 弹层以播放栏为包含块定位，
-         手机端播放栏本就近乎不透明，这里关掉模糊让弹层回到屏幕坐标系。 */
+         定时弹层挂载在 body 下，手机端固定居中悬浮显示。 */
       .player-timer-btn { display: none; }
       html body .player-bar {
         backdrop-filter: none !important;
@@ -3166,12 +3299,13 @@
       }
       .timer-popover {
         position: fixed;
-        left: 50%;
-        right: auto;
+        top: auto !important;
+        left: 50% !important;
+        right: auto !important;
         transform: translateX(-50%);
         bottom: calc(140px + env(safe-area-inset-bottom));
         width: min(300px, calc(100vw - 32px));
-        z-index: 21000;
+        z-index: 10050;
         padding: 16px 16px 14px;
         border-radius: 18px;
         box-shadow: 0 18px 50px rgba(45, 55, 22, .28);
@@ -3605,11 +3739,11 @@
 
       /* 手机播放器：一行歌曲信息 + 一行核心控制，去掉重复定时入口和装饰频谱。 */
       body.has-player {
-        padding-bottom: 88px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom));
       }
 
       body.has-player .back-top {
-        bottom: 94px;
+        bottom: calc(100px + env(safe-area-inset-bottom));
       }
 
       /* 右侧三个入口收成横向小工具条，避免与播放器相撞，也不再纵向遮住多张歌曲卡片。 */
@@ -3685,8 +3819,8 @@
       .player-bar .player-info {
         width: 100%;
         min-width: 0;
-        /* 网格内边距已交给轨道，信息行自己补回左右留白 */
-        padding: 0 10px;
+        /* 网格内边距已交给轨道，左侧留 10px，右侧留 38px 避开行 1 列 8 的歌词画中画按钮 */
+        padding: 0 38px 0 10px;
       }
 
       .player-bar .player-name {
@@ -3707,7 +3841,12 @@
       .player-bar .player-progress {
         min-width: 0;
         gap: 0;
-        padding: 0 10px;
+        padding: 0 4px;
+      }
+
+      .player-bar input[type=range].player-range {
+        min-width: 0;
+        width: 100%;
       }
 
       /* 手机端评分：和播放 / 上一首 / 下一首 同处第 2 行，占第 5-6 列（56+48=104px），
@@ -3954,16 +4093,16 @@
       }
     }
 
-    /* 手机横屏 / 粗指针平板只继承性能降级，不改变原有桌面布局。 */
+    /* 手机横屏 / 粗指针平板只继承性能降级，不改变原有桌面布局；节日皮肤激活时不覆盖底图。 */
     @media (min-width: 769px) and (hover: none) and (pointer: coarse) {
-      html {
+      html:not([data-skin="christmas"]):not([data-skin="midautumn"]) {
         background: #edf2d8 !important;
       }
-      body {
+      html:not([data-skin="christmas"]):not([data-skin="midautumn"]) body {
         background: linear-gradient(160deg, #f2f5e2 0%, #e7eecd 48%, #dbe5b8 100%) !important;
         background-attachment: scroll !important;
       }
-      body::before {
+      html:not([data-skin="christmas"]):not([data-skin="midautumn"]) body::before {
         content: '';
         position: fixed;
         z-index: 0;
@@ -4062,6 +4201,8 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="css/midautumn-skin.css?v=6">
+  <link rel="stylesheet" href="css/christmas-skin.css?v=2">
   <script>window.APP_BASE_URL = "./";</script>
 </head>
 <body>
@@ -4098,19 +4239,19 @@
     <symbol id="icon-music" viewBox="0 0 1024 1024"><path d="M768.496 359.12L648.224 572a128 128 0 1 1-1.648-92.288l90.784-160.656A295.2 295.2 0 0 0 520 224C356.512 224 224 356.512 224 520S356.512 816 520 816C683.472 816 816 683.472 816 520c0-59.328-17.44-114.56-47.504-160.88zM600.272 562.352l-0.272-0.144 1.648-2.912a80 80 0 1 0-1.376 3.072zM864 520C864 709.984 709.984 864 520 864S176 709.984 176 520 330.016 176 520 176 864 330.016 864 520z"/></symbol>
     <symbol id="icon-playlist" viewBox="0 0 1024 1024"><path d="M791.272727 328.610909q34.443636 0 56.785455 24.203636t22.341818 58.647273v163.84q0 67.956364-6.516364 109.847273-9.309091 53.992727-33.512727 89.367273-26.996364 40.029091-76.334545 59.578181-53.992727 22.341818-138.705455 22.341819-71.68 0-118.225454-13.963637-40.029091-13.032727-74.472728-40.96-8.378182-4.654545-14.894545-12.101818L175.941818 560.407273q-18.618182-18.618182-21.410909-43.752728-3.723636-21.410909 5.585455-43.752727 7.447273-20.48 21.876363-34.443636t35.84-20.014546q21.410909-6.050909 43.752728-0.930909t38.167272 20.014546l50.269091 50.269091V168.494545q0-33.512727 24.203637-57.716363t58.181818-24.203637Q466.385455 86.574545 489.658182 110.312727t23.272727 58.181818v83.781819q17.687273-10.24 39.098182-10.24 26.065455 0 46.545454 15.36t28.858182 40.494545q20.48-12.101818 43.752728-12.101818 26.996364 0 47.476363 15.36t28.858182 40.494545q19.549091-13.032727 41.890909-13.032727h1.861818z m35.374546 87.505455q0-13.963636-5.585455-23.272728-4.654545-7.447273-13.032727-11.170909-5.585455-2.792727-13.032727-3.723636l-5.585455-0.930909q-16.756364 0-27.461818 11.636363T751.243636 416.116364v90.298181q0 8.378182-6.050909 14.894546t-15.36 6.516364q-9.309091 0-15.36-6.516364t-6.050909-14.894546V376.087273q0-15.825455-10.24-26.065455-7.447273-7.447273-18.618182-10.24l-10.24-1.861818q-16.756364 0-26.996363 11.170909t-10.24 26.996364v99.607272h-0.930909l0.930909 4.654546q0 9.309091-6.516364 15.36t-15.36 6.050909q-8.843636 0-15.36-6.050909t-6.516364-15.36V333.265455q0-17.687273-10.24-27.927273-6.516364-7.447273-18.618181-10.24l-9.309091-0.930909q-15.825455 0-26.530909 11.170909T512.930909 333.265455v107.985454h-0.930909l0.930909 4.654546q0 8.378182-6.516364 14.894545t-15.36 6.516364q-8.843636 0-15.36-6.516364t-6.516363-14.894545V177.803636q0-16.756364-10.24-27.927272t-26.530909-11.170909Q416.116364 138.705455 404.945455 149.876364t-11.17091 27.927272v414.254546L274.618182 474.763636q-11.170909-12.101818-29.789091-11.636363t-30.72 13.032727Q202.007273 488.727273 200.610909 505.483636t12.567273 29.789091l218.763636 217.832728q31.650909 30.72 73.541818 45.614545 44.683636 14.894545 109.847273 14.894545 76.334545 0 121.949091-18.618181 41.890909-17.687273 63.301818-51.2 17.687273-28.858182 23.272727-75.403637 2.792727-28.858182 2.792728-93.090909V416.116364zM317.44 291.374545q-25.134545-23.272727-39.563636-55.38909T263.447273 167.563636q0-45.614545 22.341818-84.247272T346.763636 22.341818Q385.396364 0 431.010909 0t84.247273 22.341818q38.632727 22.341818 61.44 60.974546T599.505455 167.563636q0 22.341818-6.516364 45.614546-16.756364-16.756364-40.029091-17.687273 2.792727-13.963636 2.792727-27.927273 0-33.512727-16.756363-62.370909t-45.149091-45.614545q-28.392727-16.756364-62.370909-16.756364T368.64 59.578182q-28.858182 16.756364-45.614545 45.614545t-16.756364 62.370909q0 26.996364 11.170909 51.2v72.610909z"/></symbol>
   </svg>
-  <div class="site-tabs">
+  <nav class="site-tabs" aria-label="站点导航">
     <a class="site-tab" href="https://workshop.viridis.love/"><svg class="icon" aria-hidden="true"><use href="#icon-home"></use></svg> 首页</a>
-    <a class="site-tab active" href="./"><svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg> 歌单</a>
+    <a class="site-tab active" href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg> 歌单</a>
     <a class="site-tab" href="/buttons/"><svg class="icon" aria-hidden="true"><use href="#icon-playlist"></use></svg> 按钮墙</a>
     <a class="site-tab" href="/memes/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4V4zm2 2v11l2-2h10V6H6zm2 2h8v2H8zm0 4h5v1H8z"/></svg> 烂梗库</a>
-    <a class="site-tab" href="/24xsl/"><img src="assets/24xsl-title.webp" alt="24点"></a>
-    <a class="site-tab" href="https://viridis.website" target="_blank" rel="noopener"><span class="tab-emoji">🌻</span> 标本馆</a>
-  </div>
+    <a class="site-tab" href="/24xsl/"><img src="assets/24xsl-title.webp" alt="24点" width="198" height="88"></a>
+    <a class="site-tab" href="https://viridis.website" target="_blank" rel="noopener"><span class="tab-emoji" aria-hidden="true">🌻</span> 标本馆</a>
+  </nav>
   <div class="app">
     <header class="header">
       <div class="header-top">
         <div class="title-wrap">
-          <div class="title-icon"><img src="assets/xiaosonglu-logo.png?v=2" alt="小松绿" class="title-logo"></div>
+          <div class="title-icon"><img src="assets/xiaosonglu-logo.png?v=2" alt="小松绿" class="title-logo" width="162" height="162"></div>
           <div class="title-main">
             <h1>小松绿歌单</h1>
             <div class="header-live-status is-loading" data-live-status aria-live="polite">
@@ -4124,40 +4265,40 @@
             </label>
           </div>
         </div>
-        <div class="header-nav">
-          <a class="active" href="./"><svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg> 歌单</a>
+        <nav class="header-nav" aria-label="页面导航">
+          <a class="active" href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg> 歌单</a>
           <a href="/buttons/"><svg class="icon" aria-hidden="true"><use href="#icon-playlist"></use></svg> 按钮墙</a>
-          <a class="icon-only" href="/24xsl/" title="24点"><img src="assets/24xsl-title.webp" alt="24点"></a>
-        </div>
+          <a class="icon-only" href="/24xsl/" title="24点"><img src="assets/24xsl-title.webp" alt="24点" width="198" height="88"></a>
+        </nav>
         <div class="header-actions">
-          <button class="skin-switch-btn" id="festivalSkinBtn" type="button" title="节日皮肤切换"><span class="skin-switch-icon" aria-hidden="true">🥮</span><span class="skin-switch-label">中秋</span><span class="skin-switch-badge">限定</span></button>
-          <button class="ghost-btn" id="refreshBtn" title="刷新歌单数据"><svg class="icon" aria-hidden="true"><use href="#icon-reload"></use></svg></button>
-          <a class="ghost-btn" href="assets/downloads/songlist-assistant-v1.6.0.zip" download="直播间歌单助手-v1.6.0.zip" title="下载直播间歌单助手插件安装包（.zip）"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></a>
-          <button class="thanks-btn" id="thanksBtn">致谢名单</button>
+          <button class="skin-switch-btn" id="festivalSkinBtn" type="button" title="节日皮肤切换" aria-haspopup="menu" aria-expanded="false"><span class="skin-switch-icon" aria-hidden="true">🌿</span><span class="skin-switch-label">皮肤</span><span class="skin-switch-badge">常态</span></button>
+          <button class="ghost-btn" id="refreshBtn" type="button" title="刷新歌单数据" aria-label="刷新歌单数据"><svg class="icon" aria-hidden="true"><use href="#icon-reload"></use></svg></button>
+          <a class="ghost-btn" href="assets/downloads/songlist-assistant-v1.6.0.zip" download="直播间歌单助手-v1.6.0.zip" title="下载直播间歌单助手插件安装包（.zip）" aria-label="下载直播间歌单助手插件安装包"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></a>
+          <button class="thanks-btn" id="thanksBtn" type="button">致谢名单</button>
         </div>
       </div>
     </header>
 
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="songs">总览</button>
-      <button class="tab-btn" data-tab="history">历史</button>
-      <button class="tab-btn" data-tab="favorites">中意</button>
+    <div class="tabs" role="tablist" aria-label="歌单视图">
+      <button class="tab-btn active" type="button" role="tab" id="tabBtn-songs" aria-selected="true" aria-controls="tab-songs" data-tab="songs">总览</button>
+      <button class="tab-btn" type="button" role="tab" id="tabBtn-history" aria-selected="false" aria-controls="tab-history" data-tab="history">历史</button>
+      <button class="tab-btn" type="button" role="tab" id="tabBtn-favorites" aria-selected="false" aria-controls="tab-favorites" data-tab="favorites">中意</button>
     </div>
 
     <main class="main">
-      <section class="tab-panel active" id="tab-songs">
+      <section class="tab-panel active" id="tab-songs" role="tabpanel" aria-labelledby="tabBtn-songs">
         <div class="section-scroll">
           <div class="sticky-toolbar">
           <div class="card controls-card">
             <div class="search-row">
               <div class="search-mode-row">
-                <button class="search-mode-btn active" data-mode="mixed">综合</button>
-                <button class="search-mode-btn" data-mode="song">歌名</button>
-                <button class="search-mode-btn" data-mode="artist">歌手</button>
+                <button class="search-mode-btn active" type="button" data-mode="mixed">综合</button>
+                <button class="search-mode-btn" type="button" data-mode="song">歌名</button>
+                <button class="search-mode-btn" type="button" data-mode="artist">歌手</button>
               </div>
               <div class="search-input-wrap">
-                <input class="search-input" id="searchInput" placeholder="检索歌名/歌手/版本…" autocomplete="off">
-                <button class="clear-btn" id="clearSearchBtn" title="清空"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+                <input class="search-input" id="searchInput" type="text" placeholder="检索歌名/歌手/版本…" aria-label="搜索歌名、歌手或版本" autocomplete="off">
+                <button class="clear-btn" id="clearSearchBtn" type="button" title="清空" aria-label="清空搜索"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
               </div>
             </div>
             <div class="song-tools-row" style="margin-top:6px;">
@@ -4181,13 +4322,13 @@
           <div class="card filter-card filter-drawer" id="filterCard" role="dialog" aria-modal="true" aria-labelledby="filterDrawerTitle" style="display:none;">
             <div class="drawer-header">
               <h3 id="filterDrawerTitle">🌻 高级筛选</h3>
-              <button class="drawer-close-btn" id="closeFilterDrawerBtn" title="关闭筛选"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+              <button class="drawer-close-btn" id="closeFilterDrawerBtn" type="button" title="关闭筛选" aria-label="关闭高级筛选"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
             </div>
             <div class="drawer-scroll">
             <div class="filter-grid">
               <div class="filter-field">
-                <span class="filter-label">排序方式</span>
-                <select class="small-select" id="sortFieldSelect">
+                <label class="filter-label" for="sortFieldSelect">排序方式</label>
+                <select class="small-select" id="sortFieldSelect" aria-label="排序方式">
                   <option value="last_sing_at">最近演唱</option>
                   <option value="sing_count">演唱次数</option>
                   <option value="rating">评分</option>
@@ -4196,8 +4337,8 @@
                 </select>
               </div>
               <div class="filter-field">
-                <span class="filter-label">排序方向</span>
-                <select class="small-select" id="sortDirSelect">
+                <label class="filter-label" for="sortDirSelect">排序方向</label>
+                <select class="small-select" id="sortDirSelect" aria-label="排序方向">
                   <option value="desc">降序</option>
                   <option value="asc">升序</option>
                 </select>
@@ -4243,22 +4384,22 @@
         </div>
       </section>
 
-      <section class="tab-panel" id="tab-history">
+      <section class="tab-panel" id="tab-history" role="tabpanel" aria-labelledby="tabBtn-history">
         <div class="section-scroll">
           <div class="sticky-toolbar">
           <div class="card history-toolbar">
             <div class="history-head">
               <h3>历史每日歌曲</h3>
               <div class="history-pagination">
-                <button class="page-btn" id="historyPrevBtn">上一页</button>
+                <button class="page-btn" id="historyPrevBtn" type="button">上一页</button>
                 <span class="muted" id="historyPageInfo">第 1 / 1 页</span>
-                <button class="page-btn" id="historyNextBtn">下一页</button>
+                <button class="page-btn" id="historyNextBtn" type="button">下一页</button>
               </div>
             </div>
             <div class="history-row" style="margin-top:6px;">
-              <select class="history-select" id="historyYearSelect"></select>
-              <select class="history-select" id="historyMonthSelect"></select>
-              <select class="history-select" id="historyDaySelect"></select>
+              <select class="history-select" id="historyYearSelect" aria-label="选择年份"></select>
+              <select class="history-select" id="historyMonthSelect" aria-label="选择月份"></select>
+              <select class="history-select" id="historyDaySelect" aria-label="选择日期"></select>
             </div>
             <div class="meta-text" id="historyMetaText">还没有加载历史数据。</div>
           </div>
@@ -4267,7 +4408,7 @@
         </div>
       </section>
 
-      <section class="tab-panel" id="tab-favorites">
+      <section class="tab-panel" id="tab-favorites" role="tabpanel" aria-labelledby="tabBtn-favorites">
         <div class="section-scroll">
           <div class="card favorites-toolbar">
             <div class="fav-toolbar-head">
@@ -4293,7 +4434,7 @@
               <button class="tool-btn" id="favoritesImportFileBtn"><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg> 导入本地存档</button>
               <button class="tool-btn danger" id="favoritesClearBtn">清空</button>
             </div>
-            <input type="file" id="favoritesImportFileInput" accept=".txt,text/plain" style="display:none">
+            <input type="file" id="favoritesImportFileInput" accept=".txt,text/plain" aria-label="选择本地中意清单文件" style="display:none">
             <div class="meta-text" id="favoritesMetaText">还没有收藏歌曲。</div>
           </div>
           <div class="fav-shell">
@@ -4319,13 +4460,13 @@
   </div>
 
   <div class="overlay" id="detailOverlay"></div>
-  <div class="modal" id="detailModal">
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="modal-head">
       <div>
         <h3 class="modal-title" id="detailTitle">演唱详情</h3>
         <p class="modal-sub" id="detailSub">正在加载…</p>
       </div>
-      <button class="modal-close" id="detailCloseBtn"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      <button class="modal-close" id="detailCloseBtn" type="button" title="关闭详情" aria-label="关闭演唱详情"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
     </div>
     <div class="modal-body" id="detailBody">正在加载…</div>
   </div>
@@ -4333,14 +4474,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
   <!-- 回到顶部：滚动后出现，点击平滑回顶 -->
-  <button class="back-top" id="backTopBtn" title="回到顶部" aria-label="回到顶部">
+  <button class="back-top" id="backTopBtn" type="button" title="回到顶部" aria-label="回到顶部">
     <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg>
   </button>
 
   <div class="player-bar" id="playerBar" style="display:none;">
-    <button class="player-btn" id="playerPrevBtn" title="上一首"><svg class="icon" aria-hidden="true"><use href="#icon-step-backward"></use></svg></button>
-    <button class="player-btn primary" id="playerToggleBtn" title="播放 / 暂停"><svg class="icon" aria-hidden="true"><use href="#icon-caret-right"></use></svg></button>
-    <button class="player-btn" id="playerNextBtn" title="下一首"><svg class="icon" aria-hidden="true"><use href="#icon-step-forward"></use></svg></button>
+    <button class="player-btn" id="playerPrevBtn" type="button" title="上一首" aria-label="上一首"><svg class="icon" aria-hidden="true"><use href="#icon-step-backward"></use></svg></button>
+    <button class="player-btn primary" id="playerToggleBtn" type="button" title="播放 / 暂停" aria-label="播放 / 暂停"><svg class="icon" aria-hidden="true"><use href="#icon-caret-right"></use></svg></button>
+    <button class="player-btn" id="playerNextBtn" type="button" title="下一首" aria-label="下一首"><svg class="icon" aria-hidden="true"><use href="#icon-step-forward"></use></svg></button>
     <div class="player-info">
       <div class="player-name" id="playerSongName">未选择歌曲</div>
       <div class="player-artist" id="playerSongArtist"></div>
@@ -4349,97 +4490,99 @@
     <div class="player-rating-host" id="playerRatingHost" data-rating-host></div>
     <div class="player-progress">
       <span class="player-time" id="playerTimeCur">00:00</span>
-      <input type="range" class="player-range" id="playerSeek" min="0" max="1000" value="0" step="1">
+      <input type="range" class="player-range" id="playerSeek" min="0" max="1000" value="0" step="1" aria-label="播放进度">
       <span class="player-time"><span id="playerTimeDur">00:00</span></span>
     </div>
-    <button class="player-btn" id="playerShuffleBtn" title="播放模式：歌单循环（按顺序播放，播完循环整个播放列表），点击切换" style="display:none;"><svg class="icon" aria-hidden="true"><use href="#icon-redo"></use></svg></button>
-    <button class="player-btn" id="playerFavBtn" title="收藏到中意清单"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
+    <button class="player-btn" id="playerShuffleBtn" type="button" title="播放模式：歌单循环（按顺序播放，播完循环整个播放列表），点击切换" aria-label="切换播放模式" style="display:none;"><svg class="icon" aria-hidden="true"><use href="#icon-redo"></use></svg></button>
+    <button class="player-btn" id="playerFavBtn" type="button" title="收藏到中意清单" aria-label="收藏到中意清单"><svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg></button>
     <div class="player-timer-wrap" id="playerTimerWrap">
-      <button class="player-timer-btn" id="playerTimerBtn" title="睡眠定时：设置倒计时，结束后自动暂停">
+      <button class="player-timer-btn" id="playerTimerBtn" type="button" title="睡眠定时：设置倒计时，结束后自动暂停" aria-label="睡眠定时">
         <svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg>
       </button>
-      <div class="timer-popover" id="playerTimerPopover">
-        <div class="timer-popover-title" id="playerTimerPopTitle">睡眠定时</div>
-        <div class="timer-picker">
-          <div class="timer-col">
-            <button class="timer-arrow" data-timer-arrow="h" data-dir="1">▲</button>
-            <div class="timer-value" data-timer-value="h" id="timerValH">0</div>
-            <button class="timer-arrow" data-timer-arrow="h" data-dir="-1">▼</button>
-            <div class="timer-col-label">时</div>
-          </div>
-          <div class="timer-colon">:</div>
-          <div class="timer-col">
-            <button class="timer-arrow" data-timer-arrow="m" data-dir="1">▲</button>
-            <div class="timer-value" data-timer-value="m" id="timerValM">0</div>
-            <button class="timer-arrow" data-timer-arrow="m" data-dir="-1">▼</button>
-            <div class="timer-col-label">分</div>
-          </div>
-        </div>
-        <div class="timer-popover-foot">
-          <button class="tool-btn" id="timerCancelBtn">取消</button>
-          <button class="tool-btn primary" id="timerStartBtn">开始计时</button>
-        </div>
-      </div>
     </div>
     <div class="player-volume">
-      <span title="音量"><svg class="icon" aria-hidden="true"><use href="#icon-sound"></use></svg></span>
-      <input type="range" class="player-range" id="playerVolume" min="0" max="100" value="80">
+      <span title="音量" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#icon-sound"></use></svg></span>
+      <input type="range" class="player-range" id="playerVolume" min="0" max="100" value="80" aria-label="音量">
     </div>
   </div>
 
-  <div class="playlist-panel" id="playlistPanel">
+  <!-- 睡眠定时浮层：独立挂载在 body 下，确保桌面与移动端均脱离播放栏隐藏/层叠上下文 -->
+  <div class="timer-popover" id="playerTimerPopover" role="dialog" aria-modal="false" aria-labelledby="playerTimerPopTitle">
+    <div class="timer-popover-title" id="playerTimerPopTitle">睡眠定时</div>
+    <div class="timer-picker">
+      <div class="timer-col">
+        <button class="timer-arrow" type="button" data-timer-arrow="h" data-dir="1" aria-label="增加小时">▲</button>
+        <div class="timer-value" data-timer-value="h" id="timerValH">0</div>
+        <button class="timer-arrow" type="button" data-timer-arrow="h" data-dir="-1" aria-label="减少小时">▼</button>
+        <div class="timer-col-label">时</div>
+      </div>
+      <div class="timer-colon" aria-hidden="true">:</div>
+      <div class="timer-col">
+        <button class="timer-arrow" type="button" data-timer-arrow="m" data-dir="1" aria-label="增加分钟">▲</button>
+        <div class="timer-value" data-timer-value="m" id="timerValM">0</div>
+        <button class="timer-arrow" type="button" data-timer-arrow="m" data-dir="-1" aria-label="减少分钟">▼</button>
+        <div class="timer-col-label">分</div>
+      </div>
+    </div>
+    <div class="timer-popover-foot">
+      <button class="tool-btn" id="timerCancelBtn" type="button">取消</button>
+      <button class="tool-btn primary" id="timerStartBtn" type="button">开始计时</button>
+    </div>
+  </div>
+
+  <div class="playlist-panel" id="playlistPanel" role="region" aria-labelledby="playlistPanelTitle">
     <div class="playlist-head">
-      <span class="playlist-title">播放列表</span>
+      <span class="playlist-title" id="playlistPanelTitle">播放列表</span>
       <span class="playlist-count" id="playlistCountText">0 首</span>
       <div class="playlist-actions">
-        <button class="tool-btn" id="playlistClearBtn">清空</button>
-        <button class="drawer-close-btn" id="playlistCloseBtn" title="收起播放列表" style="width:26px;height:26px;font-size:12px;"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        <button class="tool-btn" id="playlistClearBtn" type="button">清空</button>
+        <button class="drawer-close-btn" id="playlistCloseBtn" type="button" title="收起播放列表" aria-label="收起播放列表" style="width:26px;height:26px;font-size:12px;"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
       </div>
     </div>
     <div class="playlist-list" id="playlistListWrap"></div>
     <div class="playlist-hint">点击歌曲卡片即可加入播放列表并开始播放</div>
   </div>
 
-  <div class="songlist-panel" id="songlistPanel">
+  <div class="songlist-panel" id="songlistPanel" role="region" aria-labelledby="songlistPanelTitle">
     <div class="songlist-head">
-      <span class="songlist-title">我的歌单</span>
+      <span class="songlist-title" id="songlistPanelTitle">我的歌单</span>
       <div class="songlist-actions">
-        <button class="tool-btn" id="songlistNewBtn"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> 新建</button>
-        <button class="drawer-close-btn" id="songlistCloseBtn" title="收起歌单" style="width:26px;height:26px;font-size:12px;"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        <button class="tool-btn" id="songlistNewBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> 新建</button>
+        <button class="drawer-close-btn" id="songlistCloseBtn" type="button" title="收起歌单" aria-label="收起我的歌单" style="width:26px;height:26px;font-size:12px;"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
       </div>
     </div>
     <div class="songlist-body" id="songlistBodyWrap"></div>
   </div>
 
   <div class="dialog-overlay" id="songlistDialogOverlay">
-    <div class="dialog">
-      <div class="dialog-title">新建歌单</div>
-      <input class="dialog-input" id="songlistNewName" placeholder="给歌单起个名字…" maxlength="20">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="songlistDialogTitle">
+      <div class="dialog-title" id="songlistDialogTitle">新建歌单</div>
+      <input class="dialog-input" id="songlistNewName" placeholder="给歌单起个名字…" aria-label="歌单名称" maxlength="20">
       <div class="dialog-actions">
-        <button class="tool-btn" id="songlistDialogCancel">取消</button>
-        <button class="tool-btn primary" id="songlistDialogOk">创建</button>
+        <button class="tool-btn" id="songlistDialogCancel" type="button">取消</button>
+        <button class="tool-btn primary" id="songlistDialogOk" type="button">创建</button>
       </div>
     </div>
   </div>
 
   <div class="dialog-overlay" id="favUploadOverlay">
-    <div class="dialog">
-      <div class="dialog-title">上传中意清单存档</div>
-      <input class="dialog-input" id="favUploadName" placeholder="输入清单名…" maxlength="30">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="favUploadTitle">
+      <div class="dialog-title" id="favUploadTitle">上传中意清单存档</div>
+      <input class="dialog-input" id="favUploadName" placeholder="输入清单名…" aria-label="上传的中意清单存档名" maxlength="30">
       <div class="dialog-actions">
-        <button class="tool-btn" id="favUploadCancel">取消</button>
-        <button class="tool-btn primary" id="favUploadOk">上传</button>
+        <button class="tool-btn" id="favUploadCancel" type="button">取消</button>
+        <button class="tool-btn primary" id="favUploadOk" type="button">上传</button>
       </div>
     </div>
   </div>
 
   <div class="dialog-overlay" id="favLoadOverlay">
-    <div class="dialog">
-      <div class="dialog-title">导入中意清单存档</div>
-      <input class="dialog-input" id="favLoadName" placeholder="输入清单名…" maxlength="30">
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="favLoadTitle">
+      <div class="dialog-title" id="favLoadTitle">导入中意清单存档</div>
+      <input class="dialog-input" id="favLoadName" placeholder="输入清单名…" aria-label="导入的中意清单存档名" maxlength="30">
       <div class="dialog-actions">
-        <button class="tool-btn" id="favLoadCancel">取消</button>
-        <button class="tool-btn primary" id="favLoadOk">导入</button>
+        <button class="tool-btn" id="favLoadCancel" type="button">取消</button>
+        <button class="tool-btn primary" id="favLoadOk" type="button">导入</button>
       </div>
     </div>
   </div>
@@ -4448,12 +4591,12 @@
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="favAutoSyncSetupTitle">
       <div class="dialog-title" id="favAutoSyncSetupTitle">开启中意存档自动同步</div>
       <p class="dialog-help">还没有正在使用的线上存档。输入存档名后，可以读取已有存档，也可以用当前本地中意清单新建一份。</p>
-      <input class="dialog-input" id="favAutoSyncSetupName" placeholder="输入存档名…" maxlength="30" autocomplete="off">
+      <input class="dialog-input" id="favAutoSyncSetupName" placeholder="输入存档名…" aria-label="自动同步存档名" maxlength="30" autocomplete="off">
       <div class="dialog-hint" id="favAutoSyncSetupHint" aria-live="polite"></div>
       <div class="dialog-actions wrap">
-        <button class="tool-btn" id="favAutoSyncSetupCancel">取消</button>
-        <button class="tool-btn" id="favAutoSyncSetupLoad">读取已有</button>
-        <button class="tool-btn primary" id="favAutoSyncSetupCreate">新建并同步</button>
+        <button class="tool-btn" id="favAutoSyncSetupCancel" type="button">取消</button>
+        <button class="tool-btn" id="favAutoSyncSetupLoad" type="button">读取已有</button>
+        <button class="tool-btn primary" id="favAutoSyncSetupCreate" type="button">新建并同步</button>
       </div>
     </div>
   </div>
@@ -4464,16 +4607,16 @@
       <p class="dialog-help" id="favAutoSyncConflictText">本地存档与线上存档内容不同，请选择要保留的版本。</p>
       <div class="dialog-hint" id="favAutoSyncConflictHint" aria-live="polite"></div>
       <div class="dialog-actions wrap">
-        <button class="tool-btn" id="favAutoSyncConflictCancel">取消同步</button>
-        <button class="tool-btn" id="favAutoSyncUseRemote">使用线上存档</button>
-        <button class="tool-btn primary" id="favAutoSyncKeepLocal">保留本地并更新线上</button>
+        <button class="tool-btn" id="favAutoSyncConflictCancel" type="button">取消同步</button>
+        <button class="tool-btn" id="favAutoSyncUseRemote" type="button">使用线上存档</button>
+        <button class="tool-btn primary" id="favAutoSyncKeepLocal" type="button">保留本地并更新线上</button>
       </div>
     </div>
   </div>
 
   <div class="dialog-overlay" id="thanksOverlay">
-    <div class="dialog">
-      <div class="dialog-title">致谢名单</div>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="thanksDialogTitle">
+      <div class="dialog-title" id="thanksDialogTitle">致谢名单</div>
       <div class="dialog-body">
         <p>感谢以下朋友的大力支持：</p>
         <p>奶糖小家家、梦晓云提供的背景图</p>
@@ -4482,39 +4625,39 @@
         <p>小松绿提供的精彩献唱（）</p>
       </div>
       <div class="dialog-actions">
-        <button class="tool-btn" id="thanksCloseBtn">关闭</button>
+        <button class="tool-btn" id="thanksCloseBtn" type="button">关闭</button>
       </div>
     </div>
   </div>
 
   <div class="picker-overlay" id="songlistPickerOverlay">
-    <div class="picker-panel">
+    <div class="picker-panel" role="dialog" aria-modal="true" aria-labelledby="pickerDialogTitle">
       <div class="picker-head">
-        <span class="picker-title">加入歌单</span>
+        <span class="picker-title" id="pickerDialogTitle">加入歌单</span>
         <span class="picker-song" id="pickerSongName"></span>
       </div>
       <div class="picker-body" id="pickerBody"></div>
       <div class="picker-foot">
-        <button class="tool-btn" id="pickerCloseBtn">关闭</button>
+        <button class="tool-btn" id="pickerCloseBtn" type="button">关闭</button>
       </div>
     </div>
   </div>
 
   <!-- 手机端悬浮气泡（歌单 / 播放列表 / 睡眠定时 收起入口） -->
   <div class="mobile-fabs" id="mobileFabs">
-    <button class="mobile-fab" id="songlistFab" title="我的歌单"><svg class="icon" aria-hidden="true"><use href="#icon-folder-add"></use></svg></button>
-    <button class="mobile-fab" id="playlistFab" title="播放列表"><svg class="icon" aria-hidden="true"><use href="#icon-sound"></use></svg></button>
-    <button class="mobile-fab" id="mobileTimerFab" title="睡眠定时：设置倒计时，结束后自动暂停"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg></button>
+    <button class="mobile-fab" id="songlistFab" type="button" title="我的歌单" aria-label="我的歌单"><svg class="icon" aria-hidden="true"><use href="#icon-folder-add"></use></svg></button>
+    <button class="mobile-fab" id="playlistFab" type="button" title="播放列表" aria-label="播放列表"><svg class="icon" aria-hidden="true"><use href="#icon-sound"></use></svg></button>
+    <button class="mobile-fab" id="mobileTimerFab" type="button" title="睡眠定时：设置倒计时，结束后自动暂停" aria-label="睡眠定时"><svg class="icon" aria-hidden="true"><use href="#icon-moon"></use></svg></button>
   </div>
 
-  <script src="js/live-status.js?v=1" defer></script>
-  <script src="js/shared.js?v=28" defer></script>
+  <script src="js/live-status.js?v=2" defer></script>
+  <script src="js/shared.js?v=29" defer></script>
   <script src="js/data.js?v=34" defer></script>
-  <script src="js/listen-together.js?v=4" defer></script>
-  <script src="js/rating.js?v=9" defer></script>
-  <script src="js/lyrics-pip.js?v=11" defer></script>
-  <script src="js/app.js?v=116" defer></script>
-  <script src="js/motion.js?v=19" defer></script>
-  <script src="js/midautumn-skin.js?v=5" defer></script>
+  <script src="js/listen-together.js?v=5" defer></script>
+  <script src="js/rating.js?v=10" defer></script>
+  <script src="js/lyrics-pip.js?v=12" defer></script>
+  <script src="js/app.js?v=118" defer></script>
+  <script src="js/motion.js?v=21" defer></script>
+  <script src="js/midautumn-skin.js?v=7" defer></script>
 </body>
 </html>

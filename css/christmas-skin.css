@@ -1,0 +1,1476 @@
+/* ==========================================================================
+   Christmas Festival Skin Stylesheet (圣诞·雪松暖冬 节日皮肤)
+   适用范围：歌单主站 (index.html)、按钮墙 (/buttons)、烂梗库 (/memes) + 跨页续播条
+   加载顺序：位于各页内联 <style> 与 cross-page-player.css 之后
+   设计理念：外夜内暖 · 北欧深雪松壁炉夜幕 + 护眼暖奶油羊皮浅底 + 香槟金桥梁描边
+   ========================================================================== */
+
+:root {
+  --xmas-cedar-deep: #13281d;
+  --xmas-cedar-mid: #1b3b2b;
+  --xmas-cedar-rich: #1e4230;
+  --xmas-cedar-soft: #27523c;
+  --xmas-hearth-glow: rgba(255, 214, 148, 0.16);
+  --xmas-parchment: #fbf9f5;
+  --xmas-parchment-soft: #f4efe6;
+  --xmas-parchment-hover: #fffdf9;
+  --xmas-ink: #233329;
+  --xmas-ink-soft: #5a6b5e;
+  --xmas-gold: #d4af37;
+  --xmas-gold-light: #f2dc9b;
+  --xmas-gold-deep: #a98318;
+  --xmas-gold-line: rgba(212, 175, 55, 0.36);
+  --xmas-gold-strong: rgba(212, 175, 55, 0.64);
+  --xmas-berry: #9e2a2b;
+  --xmas-berry-soft: #fdf2f2;
+  --xmas-sans: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ===== 1. 核心语义令牌（外夜内暖：严守 color-scheme: light 保护原生表单与下拉框） ===== */
+html[data-skin="christmas"]:not(.memes-pip) {
+  color-scheme: light;
+  --bg: #13281d;
+  --surface: #fbf9f5;
+  --surface-soft: #f4efe6;
+  --surface-hover: #fffdf9;
+  --line: rgba(212, 175, 55, 0.34);
+  --line-strong: rgba(181, 142, 34, 0.56);
+  --text: #233329;
+  --text-soft: #5a6b5e;
+  --muted: #5a6b5e;
+  --primary: #1e4230;
+  --primary-dark: #153122;
+  --primary-soft: #f5eedb;
+  --primary-light: #faf5e8;
+  --primary-glow: rgba(212, 175, 55, 0.45);
+  --danger: #9e2a2b;
+  --danger-soft: #fdf2f2;
+  --warning: #b5831a;
+  --warning-soft: #fcf4df;
+  --cream: #fff6e0;
+  --peach: #d4af37;
+  --shadow-xs: 0 2px 6px rgba(13, 31, 22, 0.14);
+  --shadow-sm: 0 6px 18px rgba(13, 31, 22, 0.2);
+  --shadow: 0 12px 34px rgba(13, 31, 22, 0.28);
+  --shadow-lg: 0 18px 46px rgba(10, 24, 17, 0.36);
+}
+
+/* 隐藏日间极光/阳光层、默认微风画布与原站绿尘（由圣诞画布互斥接管） */
+html[data-skin="christmas"]:not(.memes-pip) #ambientAuroraBg,
+html[data-skin="christmas"]:not(.memes-pip) #dappledSunlight,
+html[data-skin="christmas"]:not(.memes-pip) #ambientBreezeCanvas,
+html[data-skin="christmas"]:not(.memes-pip) .cursor-dust {
+  display: none !important;
+}
+
+/* 外层深雪松夜幕底色，并隐藏默认日间人物底图防穿透 */
+html[data-skin="christmas"]:not(.memes-pip),
+html[data-skin="christmas"]:not(.memes-pip) body {
+  background:
+    radial-gradient(ellipse 72% 46% at 68% 12%, rgba(255, 214, 148, 0.16) 0%, rgba(212, 175, 55, 0.06) 40%, transparent 72%),
+    radial-gradient(circle at 18% 32%, rgba(36, 78, 57, 0.32) 0%, transparent 56%),
+    linear-gradient(172deg, #13281d 0%, #1b3b2b 42%, #152f22 76%, #102319 100%) !important;
+  background-color: #13281d !important;
+  background-attachment: fixed !important;
+  color: var(--xmas-ink);
+}
+
+html[data-skin="christmas"]:not(.memes-pip) body::before {
+  display: none !important;
+}
+
+/* 画布视差层级：背景飘雪位于主内容容器之下；前景星尘尾迹轻盈绘于非交互层，在卡片区也清晰可见 */
+html[data-skin="christmas"]:not(.memes-pip) #festivalSkinCanvas {
+  z-index: 1;
+}
+html[data-skin="christmas"]:not(.memes-pip) #festivalCursorCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 42;
+  display: block;
+}
+html[data-skin="christmas"]:not(.memes-pip) body:not(.filter-drawer-open) .app,
+html[data-skin="christmas"]:not(.memes-pip) main.layout {
+  position: relative;
+  z-index: 2;
+}
+html[data-skin="christmas"]:not(.memes-pip) .site-tabs {
+  z-index: 40;
+}
+
+/* ===== 2. 外层雪松冬夜沉浸氛围层（远景木屋 + 壁炉双谐波暖光 + 两侧覆雪松枝） ===== */
+.christmas-bg-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+}
+
+.christmas-scenic-art {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/christmas/bg.webp?v=1') center bottom / cover no-repeat;
+  opacity: 0.42;
+  mask-image: radial-gradient(ellipse 94% 90% at 54% 44%, black 42%, rgba(0, 0, 0, 0.48) 78%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 94% 90% at 54% 44%, black 42%, rgba(0, 0, 0, 0.48) 78%, transparent 100%);
+}
+
+/* 木屋壁炉双谐波暖光呼吸（慢底浪 5.3s + 中频气流 1.9s，仅动画 opacity 0.80~1.0） */
+.christmas-hearth-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.christmas-hearth-glow .hearth-wave-slow,
+.christmas-hearth-glow .hearth-wave-mid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+.christmas-hearth-glow .hearth-wave-slow {
+  background:
+    radial-gradient(ellipse 52% 40% at 68% 30%, rgba(255, 236, 208, 0.2) 0%, rgba(255, 214, 148, 0.1) 42%, transparent 74%),
+    radial-gradient(ellipse 70% 34% at 50% 6%, rgba(255, 214, 148, 0.14) 0%, transparent 72%);
+  animation: xmasHearthBreatheSlow 5.3s ease-in-out infinite alternate;
+}
+.christmas-hearth-glow .hearth-wave-mid {
+  background:
+    radial-gradient(circle 340px at 70% 34%, rgba(255, 224, 168, 0.16) 0%, rgba(212, 175, 55, 0.06) 48%, transparent 76%);
+  animation: xmasHearthBreatheMid 1.9s ease-in-out infinite alternate;
+}
+
+@keyframes xmasHearthBreatheSlow {
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+@keyframes xmasHearthBreatheMid {
+  0% { opacity: 0.82; }
+  100% { opacity: 1; }
+}
+
+/* 冬夜星穹细芒 */
+.christmas-starfield {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background-image:
+    radial-gradient(1.4px 1.4px at 110px 64px, #fff8e6, transparent),
+    radial-gradient(1.8px 1.8px at 290px 128px, #f2dc9b, transparent),
+    radial-gradient(1.4px 1.4px at 480px 52px, #ffffff, transparent),
+    radial-gradient(1.6px 1.6px at 720px 104px, #fff6df, transparent),
+    radial-gradient(1.8px 1.8px at 960px 76px, #f2dc9b, transparent),
+    radial-gradient(1.4px 1.4px at 1210px 140px, #ffffff, transparent),
+    radial-gradient(1px 1px at 180px 180px, rgba(255, 248, 230, 0.72), transparent),
+    radial-gradient(1px 1px at 640px 210px, rgba(242, 220, 155, 0.65), transparent),
+    radial-gradient(1px 1px at 1080px 190px, rgba(255, 248, 230, 0.7), transparent);
+  background-size: 1440px 420px;
+  opacity: 0.72;
+}
+
+/* 两侧覆雪雪松框景（互质周期 11.3s / 13.7s 负重慢摇，根部锚点锁死，克制 1.2°~2.0°） */
+.christmas-side-bough-left,
+.christmas-side-bough-right {
+  position: absolute;
+  top: -12px;
+  width: clamp(185px, 21vw, 330px);
+  height: clamp(120px, 14vw, 220px);
+  background: url('../assets/christmas/pine_bough.webp?v=1') top left / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(8, 20, 14, 0.55));
+}
+.christmas-side-bough-left {
+  left: -16px;
+  opacity: 0.76;
+  transform-origin: 4% 4%;
+  animation: xmasBoughLeftSway 11.3s ease-in-out infinite alternate;
+}
+.christmas-side-bough-right {
+  right: -16px;
+  opacity: 0.64;
+  transform-origin: 4% 4%;
+  transform: translateX(92%) scaleX(-1);
+  animation: xmasBoughRightSway 13.7s ease-in-out infinite alternate;
+}
+
+@keyframes xmasBoughLeftSway {
+  0% { transform: rotate(0deg); }
+  55% { transform: rotate(1.35deg) translateY(1.5px); }
+  100% { transform: rotate(2deg) translateY(2px); }
+}
+@keyframes xmasBoughRightSway {
+  0% { transform: translateX(92%) scaleX(-1) rotate(0deg); }
+  55% { transform: translateX(92%) scaleX(-1) rotate(1.2deg) translateY(1px); }
+  100% { transform: translateX(92%) scaleX(-1) rotate(1.85deg) translateY(2px); }
+}
+
+/* ===== 3. 三端顶栏（.header / .banner / .masthead）：雪松夜幕 + 串灯 + 摆件 + 圣诞帽 ===== */
+html[data-skin="christmas"]:not(.memes-pip) .header,
+html[data-skin="christmas"]:not(.memes-pip) .banner,
+html[data-skin="christmas"]:not(.memes-pip) .masthead {
+  background:
+    linear-gradient(92deg, rgba(14, 32, 23, 0.92) 0%, rgba(19, 40, 29, 0.74) 36%, rgba(27, 59, 43, 0.44) 64%, rgba(16, 36, 26, 0.82) 100%),
+    radial-gradient(circle at 72% 36%, rgba(255, 224, 166, 0.24) 0%, rgba(212, 175, 55, 0.08) 38%, transparent 66%),
+    url('../assets/christmas/bg.webp?v=1') center 34% / cover no-repeat !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.48) !important;
+  box-shadow:
+    0 18px 42px rgba(9, 22, 15, 0.5),
+    0 0 28px rgba(212, 175, 55, 0.14),
+    inset 0 1px 0 rgba(255, 245, 218, 0.34),
+    inset 0 -1px 0 rgba(212, 175, 55, 0.22) !important;
+  position: relative;
+  overflow: visible;
+  z-index: 32;
+  color: #fbf9f5;
+}
+
+/* 确保标题与操作按钮层级稳居装饰层之上 */
+html[data-skin="christmas"]:not(.memes-pip) .header > .header-top,
+html[data-skin="christmas"]:not(.memes-pip) .banner > .banner-top,
+html[data-skin="christmas"]:not(.memes-pip) .masthead > .brand,
+html[data-skin="christmas"]:not(.memes-pip) .masthead > .header-actions {
+  position: relative;
+  z-index: 3;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .header h1,
+html[data-skin="christmas"]:not(.memes-pip) .banner h1,
+html[data-skin="christmas"]:not(.memes-pip) .masthead h1 {
+  color: #fffdf6 !important;
+  text-shadow: 0 2px 12px rgba(10, 24, 17, 0.72), 0 0 20px rgba(242, 220, 155, 0.38) !important;
+}
+
+/* 顶栏内按钮暖金玻璃质感 */
+html[data-skin="christmas"]:not(.memes-pip) .header .ghost-btn,
+html[data-skin="christmas"]:not(.memes-pip) .header .thanks-btn,
+html[data-skin="christmas"]:not(.memes-pip) .banner .admin-login-btn,
+html[data-skin="christmas"]:not(.memes-pip) .masthead .header-actions .action {
+  background: rgba(251, 249, 245, 0.14);
+  border-color: rgba(242, 220, 155, 0.42);
+  color: #fffdf6;
+}
+html[data-skin="christmas"]:not(.memes-pip) .header .ghost-btn:hover,
+html[data-skin="christmas"]:not(.memes-pip) .header .thanks-btn:hover,
+html[data-skin="christmas"]:not(.memes-pip) .banner .admin-login-btn:hover,
+html[data-skin="christmas"]:not(.memes-pip) .masthead .header-actions .action:hover {
+  background: rgba(242, 220, 155, 0.24);
+  border-color: var(--xmas-gold-light);
+  color: #ffffff;
+}
+
+/* 顶栏装饰容器（裁切在圆角内，不遮挡串灯与头像帽） */
+.christmas-header-ornament {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.christmas-header-ornament .ornament-pine-bough {
+  position: absolute;
+  top: -10px;
+  left: 215px;
+  height: 74px;
+  width: auto;
+  opacity: 0.9;
+  filter: drop-shadow(0 4px 12px rgba(9, 22, 15, 0.6));
+  transform-origin: 10% 0%;
+  animation: xmasHeaderBoughSway 7.9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* 右下角壁炉松果小雪人摆件（<=960px 隐藏，85% 安静 + 15% 偶发弹簧微动） */
+.christmas-header-ornament .ornament-hearth {
+  position: absolute;
+  bottom: -2px;
+  right: 226px;
+  height: 58px;
+  width: auto;
+  opacity: 0.96;
+  filter: drop-shadow(0 4px 12px rgba(9, 22, 15, 0.58)) drop-shadow(0 0 12px rgba(255, 224, 166, 0.28));
+  transform-origin: center bottom;
+  animation: xmasOccasionalHearth 11.5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-timing-function: linear(0, 0.09 2%, 0.34 5%, 0.88 12%, 1.12 18%, 1.04 26%, 0.98 36%, 1.01 50%, 1);
+  pointer-events: none;
+}
+.banner .christmas-header-ornament .ornament-hearth,
+.masthead .christmas-header-ornament .ornament-hearth {
+  right: 260px;
+}
+
+@media (max-width: 960px) {
+  .christmas-header-ornament .ornament-hearth,
+  .christmas-header-ornament .ornament-pine-bough {
+    display: none;
+  }
+}
+
+@keyframes xmasHeaderBoughSway {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-1.7deg) translateY(1.5px); }
+}
+
+@keyframes xmasOccasionalHearth {
+  0%, 84%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  88% { transform: translateY(-2.5px) rotate(-2.4deg) scale(1.03, 0.98); }
+  92% { transform: translateY(0) rotate(1.8deg) scale(0.99, 1.02); }
+  96% { transform: translateY(-1.2px) rotate(-0.8deg) scale(1.01); }
+}
+
+/* 三端头像斜戴羊羔绒迷你圣诞帽（85% 安静 + 15% 偶发微动，仅 transform） */
+html[data-skin="christmas"]:not(.memes-pip) .title-icon,
+html[data-skin="christmas"]:not(.memes-pip) .masthead .brand {
+  position: relative;
+  overflow: visible;
+}
+html[data-skin="christmas"]:not(.memes-pip) .banner-icon {
+  position: relative;
+  overflow: visible !important;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .title-icon::after,
+html[data-skin="christmas"]:not(.memes-pip) .banner-icon::after,
+html[data-skin="christmas"]:not(.memes-pip) .masthead .brand::after {
+  content: '';
+  position: absolute;
+  top: -15px;
+  right: -13px;
+  width: 38px;
+  height: 38px;
+  background: url('../assets/christmas/avatar_hat.webp?v=1') center / contain no-repeat;
+  pointer-events: none;
+  z-index: 6;
+  transform-origin: 42% 78%;
+  filter: drop-shadow(0 3px 6px rgba(10, 24, 17, 0.45));
+  animation: xmasHatOccasionalWiggle 10.7s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation-timing-function: linear(0, 0.08 2%, 0.35 6%, 0.92 13%, 1.14 20%, 1.03 30%, 0.98 42%, 1.01 58%, 1);
+}
+/* 烂梗库 .brand 包含 52x52 img 与 h1，锚定 left: 26px 精准落于头像右上角 */
+html[data-skin="christmas"]:not(.memes-pip) .masthead .brand::after {
+  right: auto;
+  left: 26px;
+}
+
+@keyframes xmasHatOccasionalWiggle {
+  0%, 84%, 100% { transform: rotate(0deg) translateY(0); }
+  88% { transform: rotate(7deg) translateY(-1.5px); }
+  92% { transform: rotate(-4deg) translateY(0.5px); }
+  96% { transform: rotate(2.2deg) translateY(-0.5px); }
+}
+
+/* ===== 4. 顶栏下沿纯 CSS 慢呼吸暖金四色串灯（改造自 @tobyj MIT，支持阻尼单摆） ===== */
+.christmas-lightrope {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -15px;
+  height: 20px;
+  margin: 0;
+  padding: 0 6px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* 细柔暗松绿灯线 */
+.christmas-lightrope::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  height: 8px;
+  border-top: 1.5px solid rgba(15, 34, 24, 0.72);
+  border-radius: 50% / 100% 100% 0 0;
+  pointer-events: none;
+}
+
+.christmas-bulb {
+  --bulb-color: #f5d27a;
+  --bulb-glow: rgba(245, 210, 122, 0.85);
+  --swing-deg: 0deg;
+  --glow-boost: 1;
+  position: relative;
+  width: 10px;
+  height: 17px;
+  flex: 0 0 auto;
+  transform-origin: top center;
+  transform: rotate(var(--swing-deg, 0deg));
+  will-change: transform;
+}
+
+.christmas-bulb:nth-child(4n + 1) {
+  --bulb-color: #f5d27a;
+  --bulb-glow: rgba(245, 210, 122, 0.88);
+}
+.christmas-bulb:nth-child(4n + 2) {
+  --bulb-color: #f0a854;
+  --bulb-glow: rgba(240, 168, 84, 0.82);
+}
+.christmas-bulb:nth-child(4n + 3) {
+  --bulb-color: #cf5253;
+  --bulb-glow: rgba(207, 82, 83, 0.8);
+}
+.christmas-bulb:nth-child(4n + 4) {
+  --bulb-color: #fff3d4;
+  --bulb-glow: rgba(255, 243, 212, 0.88);
+}
+
+.christmas-bulb .bulb-cap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 1px 1px;
+  background: #2b3c31;
+  box-shadow: inset 0 1px 0 rgba(242, 220, 155, 0.4);
+}
+
+.christmas-bulb .bulb-halo {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bulb-glow) 0%, transparent 70%);
+  transform: translateX(-50%) scale(var(--glow-boost, 1));
+  opacity: min(1, calc(0.56 * var(--glow-boost, 1)));
+  pointer-events: none;
+}
+
+.christmas-bulb .bulb-body {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 8px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  background: var(--bulb-color);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.14);
+}
+
+/* 仅对伪元素 opacity 做合成器慢呼吸动画（3.2s ~ 4.8s 互质错峰） */
+.christmas-bulb .bulb-body::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: radial-gradient(circle at 42% 38%, #ffffff 0%, var(--bulb-color) 48%, transparent 78%);
+  opacity: 0.85;
+  animation: xmasBulbBreath 3.6s ease-in-out infinite alternate;
+}
+.christmas-bulb:nth-child(4n + 1) .bulb-body::after { animation-duration: 3.2s; animation-delay: -0.4s; }
+.christmas-bulb:nth-child(4n + 2) .bulb-body::after { animation-duration: 3.9s; animation-delay: -1.3s; }
+.christmas-bulb:nth-child(4n + 3) .bulb-body::after { animation-duration: 4.3s; animation-delay: -2.1s; }
+.christmas-bulb:nth-child(4n + 4) .bulb-body::after { animation-duration: 4.8s; animation-delay: -0.9s; }
+
+@keyframes xmasBulbBreath {
+  0% { opacity: 0.42; }
+  100% { opacity: 0.98; }
+}
+
+/* ===== 5. 大卡片顶沿 6~8px 薄积雪与错峰星芒微闪 ✦ + 圣诞 Tartan 格纹和纸胶带 ===== */
+html[data-skin="christmas"]:not(.memes-pip) .controls-card,
+html[data-skin="christmas"]:not(.memes-pip) .feature .card {
+  position: relative;
+  overflow: visible;
+}
+/* 保留按钮墙 .player-card 的 position: sticky 吸顶能力，仅开放 overflow 显示顶沿积雪与星芒 */
+html[data-skin="christmas"]:not(.memes-pip) .player-card {
+  overflow: visible;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .controls-card::before,
+html[data-skin="christmas"]:not(.memes-pip) .player-card::before,
+html[data-skin="christmas"]:not(.memes-pip) .feature .card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 10px;
+  right: 10px;
+  height: 9px;
+  border-radius: 999px 999px 4px 4px;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 15% 7px at 10% 34%, #ffffff 0%, #f7fafc 74%, transparent 100%),
+    radial-gradient(ellipse 19% 9px at 26% 24%, #ffffff 0%, #f5f9fc 78%, transparent 100%),
+    radial-gradient(ellipse 16% 7.5px at 44% 32%, #ffffff 0%, #f7fafc 76%, transparent 100%),
+    radial-gradient(ellipse 20% 9px at 63% 22%, #ffffff 0%, #f5f9fc 78%, transparent 100%),
+    radial-gradient(ellipse 17% 8px at 82% 30%, #ffffff 0%, #f6fafc 76%, transparent 100%),
+    radial-gradient(ellipse 12% 6.5px at 94% 38%, #ffffff 0%, #f7fafc 72%, transparent 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 249, 252, 0.68) 48%, rgba(232, 240, 246, 0) 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  filter: drop-shadow(0 1.5px 2.5px rgba(19, 40, 29, 0.13));
+}
+
+.christmas-snow-glints {
+  position: absolute;
+  top: -8px;
+  left: 16px;
+  right: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 6;
+}
+.christmas-snow-glints .snow-glint {
+  position: absolute;
+  top: 0;
+  font-size: 9px;
+  line-height: 1;
+  color: #f2dc9b;
+  text-shadow: 0 0 6px rgba(212, 175, 55, 0.75), 0 0 2px #ffffff;
+  opacity: 0;
+  transform: scale(0.65);
+  animation: xmasSnowGlint 5.7s ease-in-out infinite;
+}
+.christmas-snow-glints .g1 { left: 8%; animation-duration: 4.1s; animation-delay: -0.6s; }
+.christmas-snow-glints .g2 { left: 26%; animation-duration: 5.7s; animation-delay: -2.1s; }
+.christmas-snow-glints .g3 { left: 47%; animation-duration: 6.9s; animation-delay: -1.4s; }
+.christmas-snow-glints .g4 { left: 66%; animation-duration: 5.3s; animation-delay: -3.2s; }
+.christmas-snow-glints .g5 { left: 82%; animation-duration: 7.3s; animation-delay: -0.9s; }
+.christmas-snow-glints .g6 { left: 93%; animation-duration: 4.7s; animation-delay: -2.7s; }
+
+@keyframes xmasSnowGlint {
+  0%, 72%, 100% { opacity: 0.08; transform: scale(0.65) rotate(0deg); }
+  84% { opacity: 0.95; transform: scale(1.12) rotate(18deg); }
+  92% { opacity: 0.35; transform: scale(0.85) rotate(32deg); }
+}
+
+/* Lea Verou (MIT) 风格圣诞红绿金 Tartan 苏格兰格纹和纸胶带 */
+html[data-skin="christmas"]:not(.memes-pip) .washi-tape,
+html[data-skin="christmas"]:not(.memes-pip) .washi-tape-top-left,
+html[data-skin="christmas"]:not(.memes-pip) .washi-tape-top-right,
+html[data-skin="christmas"]:not(.memes-pip) .fortune-tape {
+  background-color: rgba(27, 59, 43, 0.84);
+  background-image:
+    repeating-linear-gradient(transparent 0 11px, rgba(212, 175, 55, 0.72) 11px 12.5px, transparent 12.5px 24px),
+    repeating-linear-gradient(90deg, transparent 0 11px, rgba(212, 175, 55, 0.72) 11px 12.5px, transparent 12.5px 24px),
+    repeating-linear-gradient(transparent 0 5px, rgba(158, 42, 43, 0.54) 5px 10px, transparent 10px 24px),
+    repeating-linear-gradient(90deg, transparent 0 5px, rgba(158, 42, 43, 0.54) 5px 10px, transparent 10px 24px),
+    repeating-linear-gradient(transparent 0 2px, rgba(251, 249, 245, 0.16) 2px 4px);
+  box-shadow: 0 2px 6px rgba(10, 24, 17, 0.28);
+  opacity: 0.92;
+}
+
+/* ===== 6. 内层暖奶油羊皮卡片体系（#FBF9F5 / #F4EFE6，深松墨字 #233329 / #5A6B5E） ===== */
+
+/* 左侧站点书签页签（isolation: isolate + ::before z-index: -1 防止遮挡裸文本节点） */
+html[data-skin="christmas"]:not(.memes-pip) .site-tab {
+  isolation: isolate;
+  color: var(--xmas-ink);
+  filter: drop-shadow(0 3px 8px rgba(8, 20, 14, 0.32));
+}
+html[data-skin="christmas"]:not(.memes-pip) .site-tab:hover {
+  color: #153122;
+}
+html[data-skin="christmas"]:not(.memes-pip) .site-tab::before {
+  z-index: -1 !important;
+  background: rgba(251, 249, 245, 0.94);
+}
+html[data-skin="christmas"]:not(.memes-pip) .site-tab:hover::before {
+  background: #fffdf9;
+}
+html[data-skin="christmas"]:not(.memes-pip) .site-tab.active,
+html[data-skin="christmas"]:not(.memes-pip) .site-tab[aria-current] {
+  color: #153122;
+  font-weight: 800;
+}
+html[data-skin="christmas"]:not(.memes-pip) .site-tab.active::before,
+html[data-skin="christmas"]:not(.memes-pip) .site-tab[aria-current]::before {
+  background: linear-gradient(135deg, #f6e7be, #ebd18a);
+}
+
+/* 主站顶部选项卡与置顶工具栏（增大上间距并避让顶栏串灯，移除冲突上沿胶带） */
+html[data-skin="christmas"]:not(.memes-pip) .tabs {
+  margin-top: 24px;
+  background: rgba(251, 249, 245, 0.94);
+  border-color: rgba(212, 175, 55, 0.48);
+  box-shadow: 0 10px 26px rgba(9, 22, 15, 0.34);
+}
+html[data-skin="christmas"]:not(.memes-pip) .tabs > .washi-tape,
+html[data-skin="christmas"]:not(.memes-pip) .player-card > .washi-tape {
+  display: none;
+}
+html[data-skin="christmas"]:not(.memes-pip) .tab-btn {
+  color: #3a4f41;
+}
+html[data-skin="christmas"]:not(.memes-pip) .tab-btn:hover {
+  color: var(--xmas-ink);
+  background: rgba(212, 175, 55, 0.14);
+}
+html[data-skin="christmas"]:not(.memes-pip) .tab-btn.active {
+  background: linear-gradient(135deg, #1e4230 0%, #2a5840 100%);
+  color: #fffdf6;
+  box-shadow: 0 4px 14px rgba(19, 40, 29, 0.36), inset 0 0 0 1px rgba(242, 220, 155, 0.45);
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .sticky-toolbar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+/* 通用暖奶油羊皮容器（显式 color-scheme: light 保护表单与下拉框） */
+html[data-skin="christmas"]:not(.memes-pip) .controls-card,
+html[data-skin="christmas"]:not(.memes-pip) .sticky-toolbar .controls-card,
+html[data-skin="christmas"]:not(.memes-pip) .card,
+html[data-skin="christmas"]:not(.memes-pip) .history-toolbar,
+html[data-skin="christmas"]:not(.memes-pip) .favorites-toolbar,
+html[data-skin="christmas"]:not(.memes-pip) .filter-card,
+html[data-skin="christmas"]:not(.memes-pip) .filter-card.filter-drawer,
+html[data-skin="christmas"]:not(.memes-pip) .empty-card,
+html[data-skin="christmas"]:not(.memes-pip) .modal,
+html[data-skin="christmas"]:not(.memes-pip) .fav-import-card,
+html[data-skin="christmas"]:not(.memes-pip) .dialog,
+html[data-skin="christmas"]:not(.memes-pip) .picker-panel,
+html[data-skin="christmas"]:not(.memes-pip) .rating-pop,
+html[data-skin="christmas"]:not(.memes-pip) .songlist-panel,
+html[data-skin="christmas"]:not(.memes-pip) .playlist-panel,
+html[data-skin="christmas"]:not(.memes-pip) .action-panel,
+html[data-skin="christmas"]:not(.memes-pip) .timer-popover,
+html[data-skin="christmas"]:not(.memes-pip) .admin-panel .admin-card,
+html[data-skin="christmas"]:not(.memes-pip) .filters,
+html[data-skin="christmas"]:not(.memes-pip) #submission-dialog,
+html[data-skin="christmas"]:not(.memes-pip) .fortune-card {
+  color-scheme: light;
+  background: #fbf9f5 !important;
+  color: var(--xmas-ink);
+  border: 1.5px solid rgba(212, 175, 55, 0.42) !important;
+  box-shadow: 0 12px 32px rgba(10, 24, 17, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 原生表单控件显式浅色保护 */
+html[data-skin="christmas"]:not(.memes-pip) input,
+html[data-skin="christmas"]:not(.memes-pip) select,
+html[data-skin="christmas"]:not(.memes-pip) textarea,
+html[data-skin="christmas"]:not(.memes-pip) .search-input,
+html[data-skin="christmas"]:not(.memes-pip) .small-input,
+html[data-skin="christmas"]:not(.memes-pip) .small-select,
+html[data-skin="christmas"]:not(.memes-pip) .history-select,
+html[data-skin="christmas"]:not(.memes-pip) .dialog-input,
+html[data-skin="christmas"]:not(.memes-pip) .admin-input,
+html[data-skin="christmas"]:not(.memes-pip) .admin-textarea {
+  color-scheme: light;
+  background: #ffffff !important;
+  color: var(--xmas-ink) !important;
+  border-color: rgba(181, 142, 34, 0.42);
+}
+html[data-skin="christmas"]:not(.memes-pip) .search-input:focus,
+html[data-skin="christmas"]:not(.memes-pip) .small-input:focus,
+html[data-skin="christmas"]:not(.memes-pip) .small-select:focus,
+html[data-skin="christmas"]:not(.memes-pip) .history-select:focus,
+html[data-skin="christmas"]:not(.memes-pip) .filters input:focus,
+html[data-skin="christmas"]:not(.memes-pip) .filters select:focus {
+  border-color: var(--xmas-gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.24);
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .search-row .search-mode-row {
+  background: var(--xmas-parchment-soft);
+  border-color: rgba(212, 175, 55, 0.34);
+}
+html[data-skin="christmas"]:not(.memes-pip) .sticky-toolbar .search-mode-btn.active {
+  background: #ffffff !important;
+  color: var(--xmas-cedar-rich) !important;
+  box-shadow: 0 2px 6px rgba(19, 40, 29, 0.14), inset 0 0 0 1px rgba(212, 175, 55, 0.45) !important;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .tool-btn,
+html[data-skin="christmas"]:not(.memes-pip) .filter-chip,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-toggle,
+html[data-skin="christmas"]:not(.memes-pip) .page-btn,
+html[data-skin="christmas"]:not(.memes-pip) .action-btn {
+  background: var(--xmas-parchment-soft);
+  border-color: rgba(181, 142, 34, 0.36);
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .tool-btn:hover,
+html[data-skin="christmas"]:not(.memes-pip) .filter-chip:hover,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-toggle:hover,
+html[data-skin="christmas"]:not(.memes-pip) .page-btn:hover,
+html[data-skin="christmas"]:not(.memes-pip) .action-btn:hover {
+  background: #f5eedb;
+  border-color: var(--xmas-gold);
+  color: var(--xmas-cedar-rich);
+}
+html[data-skin="christmas"]:not(.memes-pip) .tool-btn.active,
+html[data-skin="christmas"]:not(.memes-pip) .filter-chip.active,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-toggle.active,
+html[data-skin="christmas"]:not(.memes-pip) .page-btn.active {
+  background: #f5e9c8;
+  border-color: var(--xmas-gold);
+  color: #153122;
+}
+html[data-skin="christmas"]:not(.memes-pip) .tool-btn.primary,
+html[data-skin="christmas"]:not(.memes-pip) .page-btn.primary,
+html[data-skin="christmas"]:not(.memes-pip) .action-btn.primary {
+  background: linear-gradient(135deg, #1e4230 0%, #2a5840 100%);
+  border-color: rgba(212, 175, 55, 0.72);
+  color: #fffdf6;
+}
+html[data-skin="christmas"]:not(.memes-pip) .tool-btn.primary:hover,
+html[data-skin="christmas"]:not(.memes-pip) .page-btn.primary:hover,
+html[data-skin="christmas"]:not(.memes-pip) .action-btn.primary:hover {
+  background: linear-gradient(135deg, #163324 0%, #224b36 100%);
+  border-color: var(--xmas-gold-light);
+}
+
+/* 4000+ 歌曲卡片：护眼暖奶油羊皮浅底 + 严格零 backdrop-filter 守护滚动性能 */
+html[data-skin="christmas"]:not(.memes-pip) .song-item,
+html[data-skin="christmas"]:not(.memes-pip) .history-item,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-item {
+  color-scheme: light;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(135deg, #fbf9f5 0%, #f4efe6 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.34) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px rgba(10, 24, 17, 0.22) !important;
+  color: var(--xmas-ink) !important;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .song-item:hover,
+html[data-skin="christmas"]:not(.memes-pip) .history-item:hover,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-item:hover {
+  background: linear-gradient(135deg, #fffdf9 0%, #f7f1e5 100%) !important;
+  border-color: rgba(212, 175, 55, 0.72) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 28px rgba(10, 24, 17, 0.3), 0 0 14px rgba(212, 175, 55, 0.18) !important;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .song-item.selected,
+html[data-skin="christmas"]:not(.memes-pip) .history-item.selected,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-item.selected {
+  background: linear-gradient(135deg, #fdf8ec 0%, #f5ebd4 100%) !important;
+  border-color: var(--xmas-gold) !important;
+  box-shadow: 0 10px 26px rgba(10, 24, 17, 0.26), 0 0 0 1.5px rgba(212, 175, 55, 0.42) !important;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .song-item.now-playing {
+  background: linear-gradient(135deg, #fef9ee 0%, #f6ebd1 100%) !important;
+  border-color: var(--xmas-gold) !important;
+  box-shadow: 0 10px 28px rgba(10, 24, 17, 0.3), 0 0 0 2px rgba(212, 175, 55, 0.55) !important;
+  animation: xmasNowPlayingBreath 2.6s ease-in-out infinite !important;
+}
+
+@keyframes xmasNowPlayingBreath {
+  0%, 100% {
+    box-shadow: 0 8px 24px rgba(10, 24, 17, 0.28), 0 0 0 1.5px rgba(212, 175, 55, 0.48);
+    border-color: rgba(212, 175, 55, 0.72) !important;
+  }
+  50% {
+    box-shadow: 0 12px 30px rgba(10, 24, 17, 0.34), 0 0 0 2.5px rgba(212, 175, 55, 0.8), 0 0 16px rgba(242, 220, 155, 0.34);
+    border-color: var(--xmas-gold) !important;
+  }
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .song-name-text {
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .song-sub,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-sub,
+html[data-skin="christmas"]:not(.memes-pip) .history-sub,
+html[data-skin="christmas"]:not(.memes-pip) .muted,
+html[data-skin="christmas"]:not(.memes-pip) .song-cut-inline {
+  color: var(--xmas-ink-soft);
+}
+html[data-skin="christmas"]:not(.memes-pip) .song-vinyl-wrap {
+  background: linear-gradient(135deg, #f4efe6, #e7decb);
+  border-color: rgba(212, 175, 55, 0.45);
+}
+html[data-skin="christmas"]:not(.memes-pip) .vinyl-core {
+  background: var(--xmas-gold-light);
+  border-color: var(--xmas-berry);
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .song-play-btn {
+  background: linear-gradient(135deg, #1e4230, #2b5a42);
+  border-color: rgba(212, 175, 55, 0.55);
+  color: #fffdf6;
+}
+html[data-skin="christmas"]:not(.memes-pip) .song-play-btn:hover,
+html[data-skin="christmas"]:not(.memes-pip) .song-item:hover .song-play-btn,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-item:hover .song-play-btn {
+  background: linear-gradient(135deg, #173425, #234c37);
+  border-color: var(--xmas-gold);
+  box-shadow: 0 5px 14px rgba(212, 175, 55, 0.36);
+}
+html[data-skin="christmas"]:not(.memes-pip) .song-play-btn.playing {
+  background: linear-gradient(135deg, #9e2a2b, #b63637);
+  border-color: var(--xmas-gold-light);
+  box-shadow: 0 4px 14px rgba(158, 42, 43, 0.4);
+}
+html[data-skin="christmas"]:not(.memes-pip) .badge {
+  background: var(--xmas-parchment-soft);
+  color: #364b3e;
+  border-color: rgba(212, 175, 55, 0.3);
+}
+html[data-skin="christmas"]:not(.memes-pip) .badge.count {
+  background: #fbf2da;
+  color: #7d5b10;
+  border-color: rgba(212, 175, 55, 0.55);
+}
+html[data-skin="christmas"]:not(.memes-pip) .fav-list-hd .subtle-title {
+  color: #f4ebd8;
+  text-shadow: 0 1px 4px rgba(9, 22, 15, 0.55);
+}
+html[data-skin="christmas"]:not(.memes-pip) .fav-list-hd-count {
+  color: #e2d9c5;
+}
+html[data-skin="christmas"]:not(.memes-pip) .fav-empty {
+  background: #fbf9f5;
+  border-color: rgba(212, 175, 55, 0.48);
+  color: #3d4f43;
+}
+html[data-skin="christmas"]:not(.memes-pip) .fav-item,
+html[data-skin="christmas"]:not(.memes-pip) .songlist-item,
+html[data-skin="christmas"]:not(.memes-pip) .songlist-song,
+html[data-skin="christmas"]:not(.memes-pip) .playlist-item {
+  background: #f4efe6 !important;
+  border-color: rgba(212, 175, 55, 0.34);
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .fav-item-meta {
+  color: var(--xmas-ink-soft);
+}
+html[data-skin="christmas"]:not(.memes-pip) .songlist-detail-head,
+html[data-skin="christmas"]:not(.memes-pip) .songlist-head,
+html[data-skin="christmas"]:not(.memes-pip) .playlist-head {
+  background: #f4efe6 !important;
+}
+html[data-skin="christmas"]:not(.memes-pip) .back-top {
+  background: rgba(251, 249, 245, 0.94);
+  border-color: var(--xmas-gold);
+  color: var(--xmas-cedar-rich);
+  box-shadow: 0 6px 18px rgba(10, 24, 17, 0.34);
+}
+
+/* ===== 7. 按钮墙暖羊皮卡片定制（严格守护 .sound-btn.playing::after 音符角标） ===== */
+html[data-skin="christmas"]:not(.memes-pip) .cat-title {
+  color: #fbf9f5;
+  text-shadow: 0 2px 10px rgba(9, 22, 15, 0.65);
+}
+html[data-skin="christmas"]:not(.memes-pip) .cat-count {
+  color: #d8e5dc;
+}
+html[data-skin="christmas"]:not(.memes-pip) .cat-badge {
+  background: linear-gradient(135deg, #9e2a2b 0%, #7d1f20 100%);
+  border: 1.5px solid rgba(242, 220, 155, 0.65);
+  color: #fffdf6;
+  box-shadow: 0 4px 12px rgba(9, 22, 15, 0.42);
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .player-card {
+  color-scheme: light;
+  background: linear-gradient(135deg, #fbf9f5 0%, #f4efe6 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.52) !important;
+  box-shadow: 0 14px 36px rgba(9, 22, 15, 0.38), inset 0 1px 0 #ffffff !important;
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-label {
+  color: var(--xmas-berry);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-dot {
+  background: var(--xmas-gold);
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.72);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-name {
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-time {
+  color: var(--xmas-ink-soft);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-progress-wrap {
+  background: rgba(212, 175, 55, 0.22);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-progress {
+  background: linear-gradient(90deg, var(--xmas-gold) 0%, var(--xmas-berry) 100%);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-play {
+  background: linear-gradient(135deg, #1e4230 0%, #2a5840 100%);
+  color: #fffdf6;
+  box-shadow: 0 4px 12px rgba(19, 40, 29, 0.34);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-stop,
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-random-text {
+  background: #ffffff;
+  border-color: rgba(181, 142, 34, 0.42);
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-random-text:hover,
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-mode.single,
+html[data-skin="christmas"]:not(.memes-pip) .player-card #pbOverlayBtn.single {
+  background: #f5ebd4;
+  border-color: var(--xmas-gold);
+  color: var(--xmas-cedar-rich);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-card .pc-vol input[type="range"] {
+  accent-color: var(--xmas-gold-deep);
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn {
+  background: linear-gradient(135deg, #fbf9f5 0%, #f4efe6 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.36) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 16px rgba(9, 22, 15, 0.24) !important;
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn:hover {
+  background: linear-gradient(135deg, #fffdf9 0%, #f7f1e5 100%) !important;
+  border-color: var(--xmas-gold) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px rgba(9, 22, 15, 0.32), 0 0 12px rgba(212, 175, 55, 0.24) !important;
+}
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn.playing {
+  background: linear-gradient(135deg, #fef9ee 0%, #f6ebd1 100%) !important;
+  border-color: var(--xmas-gold) !important;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5), 0 8px 24px rgba(9, 22, 15, 0.32) !important;
+  animation: xmasNowPlayingBreath 2.2s ease-in-out infinite !important;
+}
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn.playing::after {
+  top: -8px;
+  right: -6px;
+  left: auto;
+  bottom: auto;
+  opacity: 1;
+  background: linear-gradient(135deg, #9e2a2b 0%, #b83738 100%);
+  border: 1px solid var(--xmas-gold-light);
+  color: #fffdf6;
+}
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn .sb-dur,
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn .sb-desc {
+  color: var(--xmas-ink-soft);
+}
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn .bar {
+  background: linear-gradient(90deg, var(--xmas-gold), var(--xmas-berry));
+}
+
+/* ===== 8. 烂梗库暖羊皮卡片定制（PiP 画中画小窗自动隔离） ===== */
+html[data-skin="christmas"]:not(.memes-pip) .section-head h2 {
+  color: #fbf9f5;
+  text-shadow: 0 2px 10px rgba(9, 22, 15, 0.65);
+}
+html[data-skin="christmas"]:not(.memes-pip) .count {
+  background: #fbf9f5;
+  border-color: rgba(212, 175, 55, 0.48);
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .feedback {
+  color: #e4ede7;
+}
+html[data-skin="christmas"]:not(.memes-pip) .masthead ~ section .card,
+html[data-skin="christmas"]:not(.memes-pip) .masthead ~ main .card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --tx: 0px;
+  --ty: 0px;
+  --tz: 0px;
+  --sc: 1;
+  --glare-opacity: 0;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  position: relative;
+  color-scheme: light;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(135deg, #fbf9f5 0%, #f4efe6 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.36) !important;
+  color: var(--xmas-ink);
+  will-change: auto;
+  transform-style: flat;
+  transform-origin: center center;
+}
+html[data-skin="christmas"]:not(.memes-pip) .feature .card {
+  background: linear-gradient(135deg, #fffdf8 0%, #f6ebd2 100%) !important;
+  border-color: rgba(212, 175, 55, 0.68) !important;
+}
+html[data-skin="christmas"]:not(.memes-pip) .masthead ~ section .card.motion-tilt-active,
+html[data-skin="christmas"]:not(.memes-pip) .masthead ~ main .card.motion-tilt-active {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transform: perspective(1000px)
+             translateX(var(--tx, 0px))
+             translateY(var(--ty, 0px))
+             translateZ(var(--tz, 0px))
+             rotateX(var(--rx, 0deg))
+             rotateY(var(--ry, 0deg))
+             scale(var(--sc, 1));
+}
+html[data-skin="christmas"]:not(.memes-pip) .tag,
+html[data-skin="christmas"]:not(.memes-pip) .copy-label,
+html[data-skin="christmas"]:not(.memes-pip) .section-head .action {
+  background: var(--xmas-parchment-soft);
+  border-color: rgba(181, 142, 34, 0.4);
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .tag:hover,
+html[data-skin="christmas"]:not(.memes-pip) .copy-label:hover,
+html[data-skin="christmas"]:not(.memes-pip) .section-head .action:hover {
+  background: #f5e9c8;
+  border-color: var(--xmas-gold);
+  color: #153122;
+}
+html[data-skin="christmas"]:not(.memes-pip) .tag[aria-pressed="true"],
+html[data-skin="christmas"]:not(.memes-pip) #selected-tags .tag:not(.tag-clear) {
+  background: #f5e9c8;
+  border-color: var(--xmas-gold);
+  color: #153122;
+}
+html[data-skin="christmas"]:not(.memes-pip) .action.primary {
+  background: linear-gradient(135deg, #1e4230 0%, #2a5840 100%);
+  border-color: var(--xmas-gold);
+  color: #fffdf6;
+}
+html[data-skin="christmas"]:not(.memes-pip) .empty,
+html[data-skin="christmas"]:not(.memes-pip) .load-state {
+  background: #fbf9f5;
+  color: var(--xmas-ink);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+/* ===== 9. 壁炉香槟金边缘追光（复用 --glare-x / --glare-y / --glare-opacity，避让 .sound-btn.playing::after） ===== */
+html[data-skin="christmas"]:not(.memes-pip) .song-item::after,
+html[data-skin="christmas"]:not(.memes-pip) .history-item::after,
+html[data-skin="christmas"]:not(.memes-pip) .favorite-item::after,
+html[data-skin="christmas"]:not(.memes-pip) .sound-btn:not(.playing)::after,
+html[data-skin="christmas"]:not(.memes-pip) .masthead ~ section .card::after,
+html[data-skin="christmas"]:not(.memes-pip) .masthead ~ main .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle 185px at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(242, 220, 155, 0.24) 0%,
+      rgba(212, 175, 55, 0.1) 42%,
+      transparent 72%
+    );
+  box-shadow: inset 0 0 0 1.5px rgba(212, 175, 55, calc(var(--glare-opacity, 0) * 0.52));
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 0.24s ease;
+  z-index: 5;
+}
+
+/* ===== 10. 主站播放器 #playerBar 与跨页续播条 .cross-page-song-player（零改 cross-page-player.css） ===== */
+html[data-skin="christmas"]:not(.memes-pip) #playerBar.player-bar,
+html[data-skin="christmas"]:not(.memes-pip) .player-bar {
+  color-scheme: light;
+  background: rgba(251, 249, 245, 0.96);
+  border: 1.5px solid rgba(212, 175, 55, 0.56);
+  box-shadow: 0 16px 42px rgba(9, 22, 15, 0.42), 0 0 18px rgba(212, 175, 55, 0.18);
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-name {
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-artist,
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-time {
+  color: var(--xmas-ink-soft);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-btn,
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-timer-btn {
+  background: #ffffff;
+  border-color: rgba(181, 142, 34, 0.42);
+  color: var(--xmas-cedar-rich);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-btn:hover,
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-timer-btn:hover {
+  background: #f5ebd4;
+  border-color: var(--xmas-gold);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-btn.primary {
+  background: linear-gradient(135deg, #1e4230 0%, #2a5840 100%);
+  border: 1px solid rgba(242, 220, 155, 0.55);
+  color: #fffdf6;
+  box-shadow: 0 4px 14px rgba(19, 40, 29, 0.36);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .player-btn.primary:hover {
+  border-color: var(--xmas-gold-light);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.42);
+}
+html[data-skin="christmas"]:not(.memes-pip) .player-bar .spectrum-bar {
+  background: linear-gradient(to top, var(--xmas-cedar-rich), var(--xmas-gold));
+}
+
+/* 跨页续播条雪松暖金覆写 */
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player {
+  color-scheme: light;
+  background: rgba(251, 249, 245, 0.97);
+  border: 1.5px solid rgba(212, 175, 55, 0.56);
+  color: var(--xmas-ink);
+  box-shadow: 0 12px 34px rgba(9, 22, 15, 0.4), 0 0 16px rgba(212, 175, 55, 0.16);
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player button {
+  background: #ffffff;
+  border-color: rgba(181, 142, 34, 0.42);
+  color: var(--xmas-cedar-rich);
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player button:hover {
+  background: #f5ebd4;
+  border-color: var(--xmas-gold);
+  color: #153122;
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-toggle {
+  background: linear-gradient(135deg, #1e4230 0%, #2a5840 100%);
+  border-color: rgba(242, 220, 155, 0.6);
+  color: #fffdf6;
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-favorite.is-active {
+  background: var(--xmas-berry-soft);
+  border-color: rgba(158, 42, 43, 0.42);
+  color: var(--xmas-berry);
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-kicker {
+  color: var(--xmas-berry);
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-name {
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-artist,
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-progress,
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-volume {
+  color: var(--xmas-ink-soft);
+}
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-volume-input {
+  accent-color: var(--xmas-gold-deep);
+}
+
+/* Bootstrap Icons (MIT) snow2 Data-URI 六角雪花滑块（#playerSeek + .xsp-seek） */
+html[data-skin="christmas"]:not(.memes-pip) #playerSeek,
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.5), rgba(30, 66, 48, 0.28));
+  accent-color: var(--xmas-gold-deep);
+}
+
+html[data-skin="christmas"]:not(.memes-pip) #playerSeek::-webkit-slider-thumb,
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--xmas-gold);
+  background: #fbf9f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231B3B2B'%3E%3Cpath d='M8 16a.5.5 0 0 1-.5-.5v-1.293l-.646.647a.5.5 0 0 1-.707-.708L7.5 12.793v-1.086l-.646.647a.5.5 0 0 1-.707-.708L7.5 10.293V8.866l-1.236.713-.495 1.85a.5.5 0 1 1-.966-.26l.237-.882-.94.542-.496 1.85a.5.5 0 1 1-.966-.26l.237-.882-1.12.646a.5.5 0 0 1-.5-.866l1.12-.646-.884-.237a.5.5 0 1 1 .26-.966l1.848.495.94-.542-.882-.237a.5.5 0 1 1 .258-.966l1.85.495L7 8l-1.236-.713-1.849.495a.5.5 0 1 1-.258-.966l.883-.237-.94-.542-1.85.495a.5.5 0 0 1-.258-.966l.883-.237-1.12-.646a.5.5 0 1 1 .5-.866l1.12.646-.237-.883a.5.5 0 0 1 .966-.258l.495 1.849.94.542-.236-.883a.5.5 0 0 1 .966-.258l.495 1.849 1.236.713V5.707L6.147 4.354a.5.5 0 1 1 .707-.708l.646.647V3.207L6.147 1.854a.5.5 0 1 1 .707-.708l.646.647V.5a.5.5 0 0 1 1 0v1.293l.647-.647a.5.5 0 1 1 .707.708L8.5 3.207v1.086l.647-.647a.5.5 0 1 1 .707.708L8.5 5.707v1.427l1.236-.713.495-1.85a.5.5 0 1 1 .966.26l-.236.882.94-.542.495-1.85a.5.5 0 1 1 .966.26l-.236.882 1.12-.646a.5.5 0 0 1 .5.866l-1.12.646.883.237a.5.5 0 1 1-.26.966l-1.848-.495-.94.542.883.237a.5.5 0 1 1-.26.966l-1.848-.495L9 8l1.236.713 1.849-.495a.5.5 0 0 1 .259.966l-.883.237.94.542 1.849-.495a.5.5 0 0 1 .259.966l-.883.237 1.12.646a.5.5 0 0 1-.5.866l-1.12-.646.236.883a.5.5 0 1 1-.966.258l-.495-1.849-.94-.542.236.883a.5.5 0 0 1-.966.258L9.736 9.58 8.5 8.866v1.427l1.354 1.353a.5.5 0 0 1-.707.708l-.647-.647v1.086l1.354 1.353a.5.5 0 0 1-.707.708l-.647-.647V15.5a.5.5 0 0 1-.5.5'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
+  box-shadow: 0 2px 6px rgba(13, 31, 22, 0.28), 0 0 8px rgba(212, 175, 55, 0.45);
+  cursor: pointer;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) #playerSeek::-moz-range-thumb,
+html[data-skin="christmas"]:not(.memes-pip) .cross-page-song-player .xsp-seek::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--xmas-gold);
+  background: #fbf9f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%231B3B2B'%3E%3Cpath d='M8 16a.5.5 0 0 1-.5-.5v-1.293l-.646.647a.5.5 0 0 1-.707-.708L7.5 12.793v-1.086l-.646.647a.5.5 0 0 1-.707-.708L7.5 10.293V8.866l-1.236.713-.495 1.85a.5.5 0 1 1-.966-.26l.237-.882-.94.542-.496 1.85a.5.5 0 1 1-.966-.26l.237-.882-1.12.646a.5.5 0 0 1-.5-.866l1.12-.646-.884-.237a.5.5 0 1 1 .26-.966l1.848.495.94-.542-.882-.237a.5.5 0 1 1 .258-.966l1.85.495L7 8l-1.236-.713-1.849.495a.5.5 0 1 1-.258-.966l.883-.237-.94-.542-1.85.495a.5.5 0 0 1-.258-.966l.883-.237-1.12-.646a.5.5 0 1 1 .5-.866l1.12.646-.237-.883a.5.5 0 0 1 .966-.258l.495 1.849.94.542-.236-.883a.5.5 0 0 1 .966-.258l.495 1.849 1.236.713V5.707L6.147 4.354a.5.5 0 1 1 .707-.708l.646.647V3.207L6.147 1.854a.5.5 0 1 1 .707-.708l.646.647V.5a.5.5 0 0 1 1 0v1.293l.647-.647a.5.5 0 1 1 .707.708L8.5 3.207v1.086l.647-.647a.5.5 0 1 1 .707.708L8.5 5.707v1.427l1.236-.713.495-1.85a.5.5 0 1 1 .966.26l-.236.882.94-.542.495-1.85a.5.5 0 1 1 .966.26l-.236.882 1.12-.646a.5.5 0 0 1 .5.866l-1.12.646.883.237a.5.5 0 1 1-.26.966l-1.848-.495-.94.542.883.237a.5.5 0 1 1-.26.966l-1.848-.495L9 8l1.236.713 1.849-.495a.5.5 0 0 1 .259.966l-.883.237.94.542 1.849-.495a.5.5 0 0 1 .259.966l-.883.237 1.12.646a.5.5 0 0 1-.5.866l-1.12-.646.236.883a.5.5 0 1 1-.966.258l-.495-1.849-.94-.542.236.883a.5.5 0 0 1-.966.258L9.736 9.58 8.5 8.866v1.427l1.354 1.353a.5.5 0 0 1-.707.708l-.647-.647v1.086l1.354 1.353a.5.5 0 0 1-.707.708l-.647-.647V15.5a.5.5 0 0 1-.5.5'/%3E%3C/svg%3E") center / 13px 13px no-repeat;
+  box-shadow: 0 2px 6px rgba(13, 31, 22, 0.28), 0 0 8px rgba(212, 175, 55, 0.45);
+  cursor: pointer;
+}
+
+/* ===== 11. 顶栏切换按钮与弹出面板（圣诞雪松暖金配色） ===== */
+html[data-skin="christmas"]:not(.memes-pip) .skin-switch-btn {
+  background: linear-gradient(135deg, rgba(27, 59, 43, 0.88) 0%, rgba(19, 40, 29, 0.94) 100%);
+  border-color: var(--xmas-gold);
+  color: #fff6df;
+  box-shadow: 0 4px 14px rgba(9, 22, 15, 0.36), 0 0 12px rgba(212, 175, 55, 0.26);
+  font-family: var(--xmas-sans);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-switch-btn:hover {
+  background: linear-gradient(135deg, rgba(35, 76, 55, 0.94) 0%, rgba(22, 48, 34, 0.98) 100%);
+  border-color: var(--xmas-gold-light);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(9, 22, 15, 0.45), 0 0 16px rgba(242, 220, 155, 0.36);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-switch-btn .skin-switch-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--xmas-gold-light);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-switch-btn .skin-switch-badge {
+  background: rgba(158, 42, 43, 0.46);
+  border-color: rgba(242, 220, 155, 0.56);
+  color: #fff3d4;
+}
+
+html[data-skin="christmas"]:not(.memes-pip) .skin-popover-menu {
+  background: rgba(16, 36, 26, 0.96);
+  border-color: rgba(212, 175, 55, 0.48);
+  box-shadow: 0 18px 46px rgba(7, 18, 12, 0.65), 0 0 24px rgba(212, 175, 55, 0.16);
+  font-family: var(--xmas-sans);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-popover-title {
+  color: var(--xmas-gold-light);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-option-item {
+  background: rgba(27, 59, 43, 0.56);
+  border-color: rgba(212, 175, 55, 0.22);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-option-item:hover {
+  background: rgba(38, 80, 58, 0.78);
+  border-color: rgba(242, 220, 155, 0.54);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-option-item.active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.26) 0%, rgba(158, 42, 43, 0.28) 100%);
+  border-color: var(--xmas-gold);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.24);
+}
+html[data-skin="christmas"]:not(.memes-pip) .skin-option-badge {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: rgba(242, 220, 155, 0.48);
+  color: var(--xmas-gold-light);
+}
+
+/* ===== 12. 桌宠扁平矢量圣诞树徽章与暖炉气泡 ===== */
+html[data-skin="christmas"]:not(.memes-pip) .companion-pet {
+  overflow: visible;
+}
+html[data-skin="christmas"]:not(.memes-pip) .companion-pet img {
+  border-radius: 50%;
+}
+html[data-skin="christmas"]:not(.memes-pip) .companion-badge {
+  font-size: 0;
+  color: transparent;
+  background: #fbf9f5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='10.2' y='18.2' width='3.6' height='3.8' rx='1' fill='%237A4B2A'/%3E%3Cpath d='M12 3.2 6.8 10h2.5L5.2 15h3.1L4.2 19.2h15.6L15.7 15h3.1l-4.1-5h2.5Z' fill='%231E5C3E'/%3E%3Ccircle cx='12' cy='2.6' r='1.6' fill='%23D4AF37'/%3E%3Ccircle cx='9.6' cy='12.5' r='1.05' fill='%239E2A2B'/%3E%3Ccircle cx='14.4' cy='16.4' r='1.05' fill='%23D4AF37'/%3E%3Ccircle cx='13.8' cy='10.6' r='0.95' fill='%23F2DC9B'/%3E%3Ccircle cx='9.2' cy='16.8' r='0.95' fill='%23FBF9F5'/%3E%3C/svg%3E") center / 17px 17px no-repeat;
+  border-color: var(--xmas-gold);
+}
+html[data-skin="christmas"]:not(.memes-pip) .companion-bubble {
+  background: rgba(251, 249, 245, 0.97);
+  border-color: rgba(212, 175, 55, 0.56);
+  color: var(--xmas-ink);
+  box-shadow: 0 12px 30px rgba(9, 22, 15, 0.34);
+}
+html[data-skin="christmas"]:not(.memes-pip) .companion-bubble-text {
+  color: var(--xmas-ink);
+}
+html[data-skin="christmas"]:not(.memes-pip) .companion-bubble::after {
+  border-color: rgba(251, 249, 245, 0.97) transparent transparent transparent;
+}
+html[data-skin="christmas"]:not(.memes-pip) .companion-bubble::before {
+  border-color: rgba(212, 175, 55, 0.56) transparent transparent transparent;
+}
+html[data-skin="christmas"]:not(.memes-pip) .companion-action-btn.primary {
+  background: linear-gradient(135deg, #1e4230, #2a5840);
+}
+
+/* ===== 13. 点歌与烂梗复制彩蛋：「圣诞袜信笺」Top Layer Toast + 星尘粒子容器 ===== */
+.xsl-festival-toast {
+  position: fixed;
+  inset: auto auto calc(22px + env(safe-area-inset-bottom)) 50%;
+  margin: 0;
+  border: 0;
+  transform: translateX(-50%) translateY(18px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 120000;
+  max-width: min(460px, calc(100vw - 24px));
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), display 0.24s, overlay 0.24s;
+  transition-behavior: allow-discrete;
+}
+
+@supports not selector(:popover-open) {
+  .xsl-festival-toast[popover]:not(.show) {
+    display: none;
+  }
+}
+
+.xsl-festival-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+body.has-player .xsl-festival-toast {
+  bottom: 92px;
+}
+
+@starting-style {
+  .xsl-festival-toast.show {
+    opacity: 0;
+    transform: translateX(-50%) translateY(18px);
+  }
+}
+
+/* 羊皮金边圣诞袜信笺样式（严格使用系统无衬线字体防快乐体子集回退撕裂；仅在打开态启用 inline-flex 防破坏 popover 隐藏） */
+html[data-skin="christmas"] .toast.is-christmas-letter,
+html[data-skin="christmas"] .xsl-festival-toast.is-christmas-letter {
+  background: linear-gradient(135deg, #fffdf8 0%, #f7efe0 100%);
+  color: var(--xmas-ink);
+  border: 1.5px solid var(--xmas-gold);
+  border-radius: 14px;
+  padding: 9px 16px 9px 12px;
+  font-family: var(--xmas-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 0 0 3px #fbf9f5,
+    inset 0 0 0 4px rgba(212, 175, 55, 0.42),
+    0 14px 36px rgba(9, 22, 15, 0.44),
+    0 0 18px rgba(212, 175, 55, 0.24);
+}
+
+html[data-skin="christmas"] .toast.is-christmas-letter:is(:popover-open, .show),
+html[data-skin="christmas"] .xsl-festival-toast.is-christmas-letter:is(:popover-open, .show) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast.is-christmas-letter .xmas-letter-badge,
+.xsl-festival-toast.is-christmas-letter .xmas-letter-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--xmas-berry-soft);
+  border: 1px solid rgba(158, 42, 43, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast.is-christmas-letter .xmas-letter-text,
+.xsl-festival-toast.is-christmas-letter .xmas-letter-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Top Layer 星尘粒子容器 */
+#xslChristmasBurstLayer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 120001;
+}
+#xslChristmasBurstLayer:not(:popover-open) {
+  pointer-events: none;
+}
+.xmas-copy-particle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.55));
+}
+
+/* ===== 14. 滚动冻结（4000+ 长歌单保帧） ===== */
+html.motion-scrolling .christmas-side-bough-left,
+html.motion-scrolling .christmas-side-bough-right,
+html.motion-scrolling .christmas-hearth-glow .hearth-wave-slow,
+html.motion-scrolling .christmas-hearth-glow .hearth-wave-mid,
+html.motion-scrolling .christmas-header-ornament .ornament-pine-bough,
+html.motion-scrolling .christmas-header-ornament .ornament-hearth,
+html.motion-scrolling .christmas-bulb .bulb-body::after,
+html.motion-scrolling .christmas-snow-glints .snow-glint,
+html.motion-scrolling .title-icon::after,
+html.motion-scrolling .banner-icon::after,
+html.motion-scrolling .masthead .brand::after {
+  animation-play-state: paused !important;
+}
+
+/* ===== 15. 移动端 <=768px 与粗指针平板严密屏蔽（延续仅桌面精细指针启用） ===== */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .christmas-bg-backdrop,
+  .christmas-header-ornament,
+  .christmas-lightrope,
+  .christmas-snow-glints,
+  #festivalSkinCanvas,
+  #festivalCursorCanvas,
+  #festivalSkinBtn,
+  .skin-popover-menu,
+  #xslChristmasBurstLayer {
+    display: none !important;
+  }
+  html[data-skin="christmas"] .title-icon::after,
+  html[data-skin="christmas"] .banner-icon::after,
+  html[data-skin="christmas"] .masthead .brand::after,
+  html[data-skin="christmas"] .controls-card::before,
+  html[data-skin="christmas"] .player-card::before,
+  html[data-skin="christmas"] .feature .card::before {
+    display: none !important;
+  }
+}
+
+/* ===== 16. 无障碍减动效：0 RAF + 保留串灯 0.85 温暖常亮终态与静态雪松装饰 ===== */
+@media (prefers-reduced-motion: reduce) {
+  #festivalSkinCanvas,
+  #festivalCursorCanvas,
+  .christmas-snow-glints {
+    display: none !important;
+  }
+
+  .christmas-side-bough-left,
+  .christmas-side-bough-right,
+  .christmas-hearth-glow .hearth-wave-slow,
+  .christmas-hearth-glow .hearth-wave-mid,
+  .christmas-header-ornament .ornament-pine-bough,
+  .christmas-header-ornament .ornament-hearth,
+  html[data-skin="christmas"] .title-icon::after,
+  html[data-skin="christmas"] .banner-icon::after,
+  html[data-skin="christmas"] .masthead .brand::after,
+  html[data-skin="christmas"] .song-item.now-playing,
+  html[data-skin="christmas"] .sound-btn.playing {
+    animation: none !important;
+  }
+
+  .christmas-bulb {
+    transform: none !important;
+  }
+  .christmas-bulb .bulb-body::after {
+    animation: none !important;
+    opacity: 0.85 !important;
+  }
+  .christmas-bulb .bulb-halo {
+    opacity: 0.56 !important;
+    transform: translateX(-50%) scale(1) !important;
+  }
+
+  .xsl-festival-toast {
+    transition: none !important;
+    transform: translateX(-50%) !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

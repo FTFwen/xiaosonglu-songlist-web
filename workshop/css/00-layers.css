@@ -1,0 +1,458 @@
+/* ==========================================================================
+   Workshop v2 — 00-layers.css
+   Explicit Cascade Layer order, subset display font, accessible reset,
+   rem typography, dual-halo focus ring, mobile gate notice, and a11y utilities.
+   100% of rules are enclosed inside @layer blocks (0 unlayered rules).
+   ========================================================================== */
+
+@layer reset, tokens, layout, components, skin, utilities;
+
+@layer reset {
+  @font-face {
+    font-family: 'Xiaosonglu KuaiLe';
+    src: url('../assets/xiaosonglu-kuaile-subset.woff2?v=4') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 100%;
+    min-block-size: 100dvh;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    font-family: var(--font-sans, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--ink-primary, #16200d);
+    background-color: var(--canvas-base, #f4f6e8);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  ul[role="list"],
+  ol[role="list"] {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    min-block-size: 1.5rem;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img,
+  picture,
+  svg,
+  canvas {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  time,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cross-polarity dual-halo focus indicator (WCAG 2.4.7 & 1.4.11 >= 3:1 over any backdrop) */
+  :focus-visible {
+    outline: 2px solid #16200d;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgb(251 252 245 / 0.92);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :focus-visible {
+      outline-color: light-dark(#16200d, #f4f6e8);
+      box-shadow: 0 0 0 4px light-dark(rgb(251 252 245 / 0.92), rgb(20 26 17 / 0.92));
+    }
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Subtle custom scrollbar without transitioning scrollbar-color */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb, rgb(104 121 51 / 0.32)) transparent;
+  }
+}
+
+@layer layout {
+  /* Skip Link (first focusable control for keyboard & screen-reader users) */
+  .skip-link {
+    position: fixed;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 200;
+    padding: 0.625rem 1rem;
+    min-block-size: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--canvas-base, #f4f6e8);
+    color: var(--ink-primary, #16200d);
+    border: 1.5px solid var(--brand-olive-deep, #566727);
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgb(22 32 13 / 0.18);
+    transform: translateY(-200%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* PC Desktop-Only Gate visibility toggle (mirrors <style id="boot-critical">) */
+  html[data-viewport="mobile-gate"] .desktop-shell {
+    display: none;
+  }
+
+  html:not([data-viewport="mobile-gate"]) .mobile-gate-card {
+    display: none;
+  }
+
+  /* Mobile <=768px & narrow touch-screen graceful notice card
+     Lives in 00-layers.css so phones skip desktop CSS (< 35 KB) while staying polished */
+  .mobile-gate-card {
+    min-block-size: 100dvh;
+    inline-size: 100%;
+    padding: 1.5rem 1.25rem;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(ellipse 90% 65% at 80% 12%, rgb(232 184 144 / 0.24) 0%, transparent 62%),
+      radial-gradient(ellipse 80% 60% at 15% 88%, rgb(138 154 78 / 0.22) 0%, transparent 65%),
+      linear-gradient(165deg, #f8faef 0%, #eef2dd 55%, #f4f6e8 100%);
+    color: #16200d;
+  }
+
+  .mobile-gate-panel {
+    inline-size: min(100%, 26rem);
+    padding: 2rem 1.5rem 1.75rem;
+    border-radius: 1.5rem;
+    background: rgb(251 252 245 / 0.92);
+    border: 1px solid rgb(138 154 78 / 0.28);
+    box-shadow:
+      0 18px 44px rgb(34 48 20 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .mobile-gate-avatar {
+    inline-size: 5rem;
+    block-size: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2.5px solid rgb(138 154 78 / 0.45);
+    box-shadow: 0 8px 20px rgb(86 103 39 / 0.18);
+    background: #f4f6e8;
+  }
+
+  .mobile-gate-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgb(138 154 78 / 0.14);
+    border: 1px solid rgb(138 154 78 / 0.3);
+    color: #46551e;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .mobile-gate-title {
+    font-family: var(--font-display, 'Xiaosonglu KuaiLe', 'PingFang SC', 'Microsoft YaHei UI', sans-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #1e2a13;
+    letter-spacing: 0.02em;
+  }
+
+  .mobile-gate-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #3d4630;
+    max-inline-size: 28ch;
+  }
+
+  .mobile-gate-cta {
+    inline-size: 100%;
+    min-block-size: 3rem;
+    padding: 0.75rem 1.25rem;
+    margin-block-start: 0.25rem;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #5d6f2a 0%, #4b5b20 100%);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgb(75 91 32 / 0.26);
+    transition: transform 110ms cubic-bezier(0.2, 0, 0, 1), background-color 160ms ease;
+  }
+
+  .mobile-gate-cta:active {
+    transform: scale(0.98);
+  }
+
+  .mobile-gate-links {
+    inline-size: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .mobile-gate-link {
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.5rem;
+    border-radius: 0.875rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    background: rgb(138 154 78 / 0.1);
+    border: 1px solid rgb(138 154 78 / 0.24);
+    color: #2c3818;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition: transform 110ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms ease;
+  }
+
+  .mobile-gate-link:active {
+    transform: scale(0.97);
+  }
+
+  .mobile-gate-footnote {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: #5c664d;
+    margin-block-start: 0.25rem;
+  }
+}
+
+@layer utilities {
+  .visually-hidden,
+  .sr-only {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  [hidden] {
+    display: none;
+  }
+
+  .font-display {
+    font-family: var(--font-display, 'Xiaosonglu KuaiLe', 'PingFang SC', 'Microsoft YaHei UI', sans-serif);
+    font-weight: 400;
+  }
+
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-nowrap {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .icon-svg {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    fill: currentColor;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+
+  /* Reduced Transparency: degrade glass to high-contrast solid soft paper / pine surfaces */
+  @media (prefers-reduced-transparency: reduce) {
+    :root,
+    .grid-widget,
+    [data-tone="light"],
+    [data-tone="dark"] {
+      --glass-blur: 0px;
+      --surface-bar-bg: #f8f9f0;
+      --surface-chrome-bg: #f8f9f0;
+      --surface-content-bg: #fbfcf6;
+      --surface-elevated: #ffffff;
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root,
+      .grid-widget,
+      [data-tone="light"],
+      [data-tone="dark"] {
+        --surface-bar-bg: light-dark(#f8f9f0, #192116);
+        --surface-chrome-bg: light-dark(#f8f9f0, #192116);
+        --surface-content-bg: light-dark(#fbfcf6, #151c12);
+        --surface-elevated: light-dark(#ffffff, #1e271a);
+      }
+    }
+
+    .widget-surface,
+    .glass-surface,
+    .glass-card,
+    .topbar-capsule,
+    .edit-mode-bar,
+    .site-dock,
+    .smart-search-bar,
+    .popover-panel,
+    .atmosphere-popover,
+    .widget-context-menu,
+    dialog,
+    .global-toast {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .smart-search-bar {
+      background: var(--surface-elevated);
+    }
+
+    .widget-surface::after {
+      opacity: 0;
+    }
+  }
+
+  /* Forced Colors Mode (Windows High Contrast): system keywords & clean semantic borders */
+  @media (forced-colors: active) {
+    .wallpaper-stage,
+    .lighting-layer,
+    #lightingCanvas,
+    #festivalSkinCanvas,
+    .midautumn-bg-backdrop,
+    .christmas-bg-backdrop,
+    .glass-surface::before,
+    .widget-surface::after,
+    .art-stage-backdrop,
+    .edit-grid-overlay {
+      display: none;
+    }
+
+    .widget-surface,
+    .glass-surface,
+    .glass-card,
+    .topbar-capsule,
+    .edit-mode-bar,
+    .site-dock,
+    .smart-search-bar,
+    .popover-panel,
+    .atmosphere-popover,
+    .widget-context-menu,
+    dialog,
+    .global-toast,
+    .mobile-gate-panel,
+    .empty-canvas-card {
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid ButtonBorder;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    button,
+    a.btn,
+    .topbar-btn,
+    .dock-item,
+    .bookmark-tile,
+    .bm-tile,
+    .mobile-gate-cta,
+    .mobile-gate-link {
+      border: 1px solid ButtonBorder;
+    }
+
+    :focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    .is-active,
+    .active,
+    [aria-current="page"],
+    [aria-selected="true"] {
+      border-color: Highlight;
+      outline: 2px solid Highlight;
+    }
+  }
+}

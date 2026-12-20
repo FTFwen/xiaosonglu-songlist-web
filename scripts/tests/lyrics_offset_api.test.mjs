@@ -385,3 +385,26 @@ test('concurrent uploads CAS retry; the last successful R2 write is the sole lat
   assert.deepEqual((await f.call()).result, { ok: true, record: latest });
   assert.ok(results.some(result => result.result.record.offsetSeconds === latest.offsetSeconds));
 });
+
+test('allows https://www.viridis.love origin and enforces per-IP write rate limit', async () => {
+  const f = fixture();
+  const wwwPut = await f.call('PUT', payload({ offsetSeconds: 0.5 }), {
+    headers: { origin: 'https://www.viridis.love' },
+  });
+  assert.equal(wwwPut.status, 200);
+  assert.equal(wwwPut.response.headers.get('access-control-allow-origin'), 'https://www.viridis.love');
+
+  const spamIp = '198.51.100.120';
+  for (let i = 0; i < 20; i++) {
+    const res = await f.call('PUT', payload({ offsetSeconds: i * 0.1 }), {
+      headers: { 'CF-Connecting-IP': spamIp },
+    });
+    assert.equal(res.status, 200);
+  }
+  const blocked = await f.call('PUT', payload({ offsetSeconds: 3 }), {
+    headers: { 'CF-Connecting-IP': spamIp },
+  });
+  assert.equal(blocked.status, 429);
+  assert.deepEqual(blocked.result, { ok: false, error: 'rate_limited' });
+  assert.ok(Number(blocked.response.headers.get('retry-after')) >= 1);
+});
