@@ -456,7 +456,7 @@ $archivePath = Join-Path $wranglerRoot 'deploy-head.tar'
 # Project policy: clear all Wrangler cache before every deployment preparation.
 if (Test-Path -LiteralPath $wranglerRoot) { Remove-Item -LiteralPath $wranglerRoot -Recurse -Force }
 New-Item -ItemType Directory -Path $stagePath -Force | Out-Null
-& $git.Source -C $rootPath archive --format=tar $head -o $archivePath
+& $git.Source -C $rootPath -c core.autocrlf=false archive --format=tar $head -o $archivePath
 if ($LASTEXITCODE -ne 0) { throw 'git archive failed.' }
 & tar -xf $archivePath -C $stagePath
 if ($LASTEXITCODE -ne 0) { throw 'Extracting deployment baseline failed.' }
