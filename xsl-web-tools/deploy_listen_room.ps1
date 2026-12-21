@@ -10,6 +10,7 @@ $ErrorActionPreference = 'Stop'
 # default expression, so the root has to be resolved here in the script body.
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 $rootPath = (Resolve-Path $Root).Path
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
 $configPath = Join-Path $rootPath 'workers\listen-room\wrangler.toml'
 if (-not (Test-Path -LiteralPath $configPath -PathType Leaf)) { throw 'listen-room wrangler.toml is missing.' }
 
@@ -48,6 +49,7 @@ try {
         Remove-Item Env:CLOUDFLARE_API_TOKEN -ErrorAction SilentlyContinue
         Remove-Item Env:CLOUDFLARE_ACCOUNT_ID -ErrorAction SilentlyContinue
     }
+    $null = Assert-DeploymentGitCurrent -Root $rootPath -ExpectedCommit $head
     & $wranglerCommand.Source @wranglerPrefix 'deploy' '--config' $configPath | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'listen-room Worker deployment failed.' }
     [ordered]@{ status = 'deployed'; commitHash = $head; config = $configPath } | ConvertTo-Json -Depth 4

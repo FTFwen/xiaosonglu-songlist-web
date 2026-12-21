@@ -8,6 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 $rootPath = (Resolve-Path $Root).Path
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
 Set-Location $rootPath
 $logPath = Join-Path $rootPath 'tools\weekly\sync.log'
 function Write-SyncLog([string]$Message) {
@@ -46,6 +47,7 @@ function Invoke-Captured {
 
 try {
     Write-SyncLog '=== 周表同步开始 ==='
+    $null = Assert-DeploymentGitCurrent -Root $rootPath
     $fetch = Invoke-Captured -CommandLine ('node "{0}"' -f (Join-Path $rootPath 'tools\weekly\fetch-weekly.mjs'))
     $fetchText = $fetch.Text
     Write-SyncLog (($fetchText | Out-String).Trim())
@@ -70,9 +72,12 @@ try {
     git add -- workshop/assets/weekly workshop/data/weekly
     if ($LASTEXITCODE -ne 0) { throw "git add 失败 exit=$LASTEXITCODE" }
     git commit -m "周表自动更新：$title"
+    if ($LASTEXITCODE -ne 0) { throw "git commit failed: $LASTEXITCODE" }
     git push origin main
     if ($LASTEXITCODE -ne 0) { throw "git push 失败 exit=$LASTEXITCODE（本地提交已保留，下次部署前需先解决）" }
     Write-SyncLog "已提交推送：周表自动更新：$title"
+
+    $releaseCommit = Assert-DeploymentGitCurrent -Root $rootPath
 
     # 部署主站
     $main = Invoke-Captured -CommandLine ('powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "{0}" -Deploy -AllowOAuth' -f (Join-Path $rootPath 'xsl-web-tools\deploy_web.ps1'))
@@ -81,6 +86,7 @@ try {
 
     # 部署 workshop 独立项目
     Remove-Item Env:CLOUDFLARE_ACCOUNT_ID -ErrorAction SilentlyContinue
+    $null = Assert-DeploymentGitCurrent -Root $rootPath -ExpectedCommit $releaseCommit
     $ws = Invoke-Captured -CommandLine 'npx wrangler pages deploy workshop --project-name=xsl-workshop --commit-dirty=true'
     Write-SyncLog ("workshop 部署输出（尾部）: " + (($ws.Text -split "`r?`n" | Select-Object -Last 3) -join ' '))
     if ($ws.Text -notmatch 'Deployment complete') { throw "workshop 项目部署未确认成功 exit=$($ws.ExitCode)" }

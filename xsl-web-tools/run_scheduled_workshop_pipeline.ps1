@@ -40,6 +40,7 @@ $ErrorActionPreference = 'Stop'
 # expression, so the root has to be resolved here in the script body.
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 $rootPath = (Resolve-Path $Root).Path
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
 Set-Location $rootPath
 
 $directoryPath = Join-Path $rootPath $Directory
@@ -207,6 +208,7 @@ try {
     }
 
     if ($status -ne 'skipped-lock-held') {
+        $releaseCommit = Assert-DeploymentGitCurrent -Root $rootPath
         # Mirror the canonical data first so the published snapshot can never lag the sources.
         $syncScript = Join-Path $PSScriptRoot 'sync_workspace_data.ps1'
         $apply = Invoke-Captured -CommandLine (('powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0} -Root "{1}" -Apply' -f (Quote-Executable $syncScript), $rootPath))
@@ -303,6 +305,7 @@ try {
                         $uploadAttempts = $attempt
                         $attemptStartedAt = [DateTime]::UtcNow
                         Write-RunLog "--- wrangler attempt $attempt/$DeployAttempts ---"
+                        $null = Assert-DeploymentGitCurrent -Root $rootPath -ExpectedCommit $releaseCommit
                         $result = Invoke-Captured -CommandLine $deployCommandLine
                         $failed = $result.Text -notmatch 'Deployment complete'
                         if (-not $failed -and $result.Text -match 'Failed to upload files|ENOENT|expired jwt|Invalid account ID') { $failed = $true }
@@ -339,24 +342,6 @@ try {
                             $status = 'deployed'
                             $exitCode = 0
                             Write-RunLog "online verification passed after $($verification.attempts) attempt(s); pagesUrl=$pagesUrl"
-                            # viridis.love/workshop serves the same mirror files from the ECS, so refresh
-                            # its text copy too; otherwise the main domain keeps yesterday's workshop data.
-                            # The workspace deploy lock is still held here, so this cannot race a main deploy.
-                            $mirrorScript = Join-Path $PSScriptRoot 'sync_ecs_mirror.ps1'
-                            if (Test-Path -LiteralPath $mirrorScript -PathType Leaf) {
-                                Write-RunLog '--- ECS mirror text refresh ---'
-                                try {
-                                    $mirrorResult = Invoke-Captured -CommandLine (('powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File {0} -Root "{1}" -SkipAssets' -f (Quote-Executable $mirrorScript), $rootPath))
-                                    foreach ($line in ($mirrorResult.Text -split "`r?`n")) {
-                                        if ($line.Trim()) { Write-RunLog $line.Trim() }
-                                    }
-                                    if ($mirrorResult.ExitCode -ne 0) {
-                                        Write-RunLog "WARNING: ECS mirror refresh failed with exit code $($mirrorResult.ExitCode)"
-                                    }
-                                } catch {
-                                    Write-RunLog "WARNING: ECS mirror refresh threw: $($_.Exception.Message)"
-                                }
-                            }
                         } else {
                             $errorSummary = "online verification failed: $($verification.reason)"
                             Write-RunLog "ERROR: $errorSummary"

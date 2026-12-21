@@ -7,6 +7,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 $rootPath = (Resolve-Path -LiteralPath $Root).Path
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
 $git = (Get-Command git -ErrorAction Stop).Source
 $node = (Get-Command node -ErrorAction Stop).Source
 $payload = @('memes/seed.json', 'memes/danmaku-stats.json')
@@ -47,12 +48,23 @@ try {
         & $git commit --only -m 'Update live meme archive and danmaku counts' -- @payload
         if ($LASTEXITCODE -ne 0) { throw 'Could not commit generated meme data.' }
     }
-    # A prior run may have committed locally and stopped before deploy or push.
+    # Keep the release pending across push or deployment failures. The marker
+    # lives in Git metadata so staging cleanup cannot discard it.
+    $pendingRelease = & $git rev-parse --git-path xsl-memes-pending-release
+    if ($LASTEXITCODE -ne 0 -or -not $pendingRelease) { throw 'Could not locate the pending meme release marker.' }
     $ahead = & $git rev-list --count origin/main..HEAD
     if ($LASTEXITCODE -ne 0) { throw 'Could not compare release branch with GitHub.' }
-    if ([int]$ahead -eq 0) { Write-Output 'No live meme release changes.'; return }
+    if ([int]$ahead -gt 0) {
+        Set-Content -LiteralPath $pendingRelease -Value 'pending' -Encoding ASCII
+        & $git push origin main
+        if ($LASTEXITCODE -ne 0) { throw 'Git push failed; the meme release is still pending.' }
+    } elseif (-not (Test-Path -LiteralPath $pendingRelease -PathType Leaf)) {
+        Write-Output 'No live meme release changes.'
+        return
+    }
+    $releaseCommit = Assert-DeploymentGitCurrent -Root $rootPath
 
-    $deployOutput = & powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'deploy_web.ps1') -Root $rootPath -Deploy -AllowOAuth -VerifyBaseUrl 'https://viridis.love'
+    $deployOutput = & powershell.exe -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'deploy_web.ps1') -Root $rootPath -Deploy -Force -AllowOAuth -VerifyBaseUrl 'https://viridis.love'
     $deployExit = $LASTEXITCODE
     $deployOutput | Write-Output
     if ($deployExit -ne 0) { throw 'Website deployment failed.' }
@@ -60,12 +72,10 @@ try {
     $summaryStart = [Array]::LastIndexOf([string[]]$deployOutput, '{')
     if ($summaryStart -lt 0) { throw 'The deployment summary is missing.' }
     $result = ($deployOutput[$summaryStart..($deployOutput.Count - 1)] -join "`n") | ConvertFrom-Json
-    $head = & $git rev-parse HEAD
-    if ($LASTEXITCODE -ne 0 -or $result.commitHash -ne $head -or -not $result.onlineVerification.ok -or -not $result.ecsMirror.ok) {
+    if ($result.commitHash -ne $releaseCommit -or -not $result.onlineVerification.ok -or -not $result.ecsMirror.ok) {
         throw 'The deploy result does not confirm that this release is online.'
     }
-    & $git push origin main
-    if ($LASTEXITCODE -ne 0) { throw 'Website deployed, but Git push failed.' }
+    Remove-Item -LiteralPath $pendingRelease
 } finally {
     Pop-Location
     $lock.Dispose()

@@ -81,6 +81,9 @@ if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 if (-not (Test-Path (Join-Path $Root 'index.html'))) { throw "Root does not look like the site workspace: $Root" }
 if (-not (Test-Path $KeyPath)) { throw "SSH key not found: $KeyPath" }
 
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
+$releaseCommit = Get-EcsStageCommit -Root $Root
+$null = Assert-DeploymentGitCurrent -Root $Root -ExpectedCommit $releaseCommit
 $stage = Join-Path $Root '.wrangler\deploy-stage'
 if (-not (Test-Path (Join-Path $stage 'index.html'))) {
     Write-Step "deploy stage missing ($stage). Run deploy_web.ps1 first."
@@ -188,6 +191,8 @@ echo "swapped $FILE_COUNT files into $DEST"
         exit 3
     }
 
+    if ((Get-EcsStageCommit -Root $Root) -ne $releaseCommit) { throw 'Deployment blocked: ECS stage changed while preparing the site archive.' }
+    $null = Assert-DeploymentGitCurrent -Root $Root -ExpectedCommit $releaseCommit
     $swapResult = Invoke-Native -FilePath $sshExe -Arguments (@($sshArgs) + @($sshTarget, "sed -i 's/\r$//' $burstRemote; bash $burstRemote '$remoteArchive' '$RemoteRoot'"))
     $swapExit = $swapResult.ExitCode
     ($swapResult.Output -split "`r?`n") | Where-Object { $_ -ne '' } | ForEach-Object { Write-Step "remote: $_" }

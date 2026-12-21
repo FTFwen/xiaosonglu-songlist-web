@@ -37,6 +37,8 @@ $rootPath = (Resolve-Path $Root).Path
 $verificationHelpersPath = Join-Path $PSScriptRoot 'deploy_verification_helpers.ps1'
 if (-not (Test-Path -LiteralPath $verificationHelpersPath -PathType Leaf)) { throw 'Deployment verification helpers are missing.' }
 . $verificationHelpersPath
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
+$releaseCommit = if ($Deploy) { Assert-DeploymentGitCurrent -Root $rootPath }
 $clashValuesPresent = @($ClashController, $ClashProxyGroup, $ClashProxyChoice) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
 $manageClashRoute = $clashValuesPresent.Count -gt 0
 if ($manageClashRoute -and $clashValuesPresent.Count -ne 3) {
@@ -110,7 +112,7 @@ trap {
         $script:deployLockStream = $null
     }
     Write-Host ('DEPLOY FAILED: ' + $_.Exception.Message)
-    throw
+    throw $_
 }
 try {
     $script:deployLockStream = [System.IO.File]::Open(
@@ -445,6 +447,7 @@ foreach ($relative in $audioRelativePaths) {
 $git = Get-Command git -ErrorAction Stop
 $head = (& $git.Source -C $rootPath rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $head) { throw 'Cannot resolve Git HEAD.' }
+if ($Deploy -and $head -ne $releaseCommit) { throw 'Deployment blocked: Git HEAD changed during preparation.' }
 $workingTreeStatus = @(& $git.Source -C $rootPath status --porcelain --untracked-files=all)
 
 $wranglerRoot = Join-Path $rootPath '.wrangler'
@@ -453,7 +456,7 @@ $archivePath = Join-Path $wranglerRoot 'deploy-head.tar'
 # Project policy: clear all Wrangler cache before every deployment preparation.
 if (Test-Path -LiteralPath $wranglerRoot) { Remove-Item -LiteralPath $wranglerRoot -Recurse -Force }
 New-Item -ItemType Directory -Path $stagePath -Force | Out-Null
-& $git.Source -C $rootPath archive --format=tar HEAD -o $archivePath
+& $git.Source -C $rootPath archive --format=tar $head -o $archivePath
 if ($LASTEXITCODE -ne 0) { throw 'git archive failed.' }
 & tar -xf $archivePath -C $stagePath
 if ($LASTEXITCODE -ne 0) { throw 'Extracting deployment baseline failed.' }
@@ -694,6 +697,7 @@ foreach ($file in $stageFiles) {
 $manifestPath = Join-Path $wranglerRoot 'deploy-manifest.txt'
 [System.IO.File]::WriteAllLines($manifestPath, $manifestLines, (New-Object System.Text.UTF8Encoding($false)))
 $contentHash = (Get-FileHash -LiteralPath $manifestPath -Algorithm SHA256).Hash.ToLowerInvariant()
+Set-Content -LiteralPath (Join-Path $wranglerRoot 'deploy-stage.commit') -Value $head -Encoding ASCII
 $statePath = Join-Path $rootPath 'data\xiaosonglu\_deploy_state.json'
 $rawAccountId = [string]$env:CLOUDFLARE_ACCOUNT_ID
 $accountIdLooksValid = -not [string]::IsNullOrWhiteSpace($rawAccountId) -and $rawAccountId -match '^[A-Za-z0-9_-]+$' -and $rawAccountId.Length -ge 16
@@ -792,6 +796,7 @@ if ($Deploy) {
                 $cleanUpload = $attempt % 2 -eq 0
                 $attemptArguments = @() + $baseArguments
                 if ($cleanUpload) { $attemptArguments += '--skip-caching' }
+                $null = Assert-DeploymentGitCurrent -Root $rootPath -ExpectedCommit $head
                 $attemptOutput = @(& $wranglerCommand.Source @attemptArguments 2>&1 | ForEach-Object { $_.ToString() })
                 $processExitCode = $LASTEXITCODE
                 # Wrangler 4.130.0 can report an async upload rejection while leaving the
@@ -927,6 +932,10 @@ if (-not $SkipEcsMirror -and $mirrorWorthwhile -and $ecsMirror -eq $null) {
             $deploymentOutput += "WARNING: ECS mirror refresh threw: $($_.Exception.Message)"
         }
     }
+}
+if (-not $SkipEcsMirror -and $mirrorWorthwhile -and -not $ecsMirror.ok) {
+    $status = 'deployment-failed'
+    $operationFailed = $true
 }
 
 $result = [ordered]@{

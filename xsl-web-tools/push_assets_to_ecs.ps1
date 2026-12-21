@@ -58,12 +58,13 @@ $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
 if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
+$Root = (Resolve-Path -LiteralPath $Root).Path
 if (-not $SshKey) { $SshKey = Join-Path $env:USERPROFILE '.ssh\viridis_aliyun' }
 if (-not $Destination) { $Destination = '/var/www/viridis-site/' + ($RelativePath -replace '\\', '/') }
 
-if (-not $SourcePath) {
-    $SourcePath = Join-Path $Root (Join-Path '.wrangler\deploy-stage' $RelativePath)
-}
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
+$stage = Join-Path $Root '.wrangler\deploy-stage'
+if (-not $SourcePath) { $SourcePath = Join-Path $stage $RelativePath }
 if (-not (Test-Path -LiteralPath $SourcePath)) {
     throw "source subtree not found: $SourcePath (run deploy_web.ps1 once to populate the stage)"
 }
@@ -80,6 +81,10 @@ function Write-Step { param([string]$Message) Write-Host "[push-assets] $Message
 $sshArgs = @('-i', $SshKey, '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=accept-new')
 
 $sourceFull = (Resolve-Path -LiteralPath $SourcePath).Path.TrimEnd('\')
+$stageFull = [IO.Path]::GetFullPath($stage).TrimEnd('\')
+$usesStage = $sourceFull -eq $stageFull -or $sourceFull.StartsWith($stageFull + '\', [StringComparison]::OrdinalIgnoreCase)
+$stageCommit = if ($usesStage) { Get-EcsStageCommit -Root $Root }
+$releaseCommit = Assert-DeploymentGitCurrent -Root $Root -ExpectedCommit $stageCommit
 $files = @(Get-ChildItem -LiteralPath $sourceFull -Recurse -File | Sort-Object FullName)
 if ($ExcludeUnder) {
     $excludePrefix = ($ExcludeUnder -replace '\\', '/').Trim('/') + '/'
@@ -199,6 +204,8 @@ try {
 
     # --- extract remotely ---
     $extract = "set -e; cd '$Destination'; for f in '$remoteStage'/*.tar; do tar -xf `"`$f`" -C '$Destination'; done; rm -rf '$remoteStage'; find '$Destination' -type f | wc -l"
+    if ($usesStage -and (Get-EcsStageCommit -Root $Root) -ne $releaseCommit) { throw 'Deployment blocked: ECS stage changed while preparing assets.' }
+    $null = Assert-DeploymentGitCurrent -Root $Root -ExpectedCommit $releaseCommit
     $remoteCount = (& $sshExe @sshArgs $Target $extract | Select-Object -Last 1)
     if ($LASTEXITCODE -ne 0) { throw "remote extraction failed" }
     Write-Step "remote file count: $remoteCount"

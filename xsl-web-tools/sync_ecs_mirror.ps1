@@ -47,6 +47,9 @@ if (-not $Root) { $Root = Split-Path -Parent $PSScriptRoot }
 if (-not $SshKey) { $SshKey = Join-Path $env:USERPROFILE '.ssh\viridis_aliyun' }
 
 $powershellPath = (Get-Command powershell.exe -ErrorAction Stop).Source
+. (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
+$releaseCommit = Get-EcsStageCommit -Root $Root
+$null = Assert-DeploymentGitCurrent -Root $Root -ExpectedCommit $releaseCommit
 $stage = Join-Path $Root '.wrangler\deploy-stage'
 if (-not (Test-Path -LiteralPath $stage)) {
     throw "deploy stage missing: $stage (run deploy_web.ps1 once to populate it)"
@@ -59,6 +62,7 @@ function Invoke-Phase {
     Write-Step "--- $Name ---"
     $callArgs = @('-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', $Script) + $Arguments
     for ($attempt = 1; $attempt -le $Attempts; $attempt++) {
+        if ((Get-EcsStageCommit -Root $Root) -ne $releaseCommit) { throw 'Deployment blocked: ECS stage changed during mirror refresh.' }
         & $powershellPath @callArgs | Out-Host
         if ($LASTEXITCODE -eq 0) {
             Write-Step "$Name ok"
