@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "https://viridis.love/data/xiaosonglu/",
-  "capturedAt": "2026-12-04T04:30:41Z",
+  "capturedAt": "2026-12-21T04:30:37Z",
   "dedupePolicy": {
     "transport": "Use ETag/Last-Modified conditional GET; HTTP 304 skips payload download.",
     "content": "Compare canonical JSON SHA-256 before writing; formatting and line-ending changes do not trigger rewrites.",
@@ -11,81 +11,81 @@
   "files": {
     "song_catalog.json": {
       "url": "https://viridis.love/data/xiaosonglu/song_catalog.json",
-      "etag": "\"6b0fab81-566cd\"",
-      "lastModified": "Wed, 02 Dec 2026 05:24:17 GMT",
-      "contentSha256": "474917db2f93ba6ea8bd75dad51da77f51d15088856003eb9f0252ecdf00494a",
-      "remoteByteSha256": "857b9106c27bf1159e667c8e842ede587c3033b71e0682c2ec77d91211cb1015",
-      "bytes": 353997,
-      "versionTimestamp": "2026-12-02T05:24:17.342Z",
-      "recordCount": 439
+      "etag": "\"6b235bbe-5c3fb\"",
+      "lastModified": "Thu, 17 Dec 2026 03:49:18 GMT",
+      "contentSha256": "0e0372708c0693a0451e765d0502499af1322ba792bf18569c8f8d4014543c83",
+      "remoteByteSha256": "c35aca9ad6032363c1def8b20a7a56d20c38dec0368a97ba0ec20a03233f5abf",
+      "bytes": 377851,
+      "versionTimestamp": "2026-12-17T03:49:18.607Z",
+      "recordCount": 473
     },
     "history_index.json": {
       "url": "https://viridis.love/data/xiaosonglu/history_index.json",
-      "etag": "\"6b0fab81-60d02\"",
-      "lastModified": "Wed, 02 Dec 2026 05:24:17 GMT",
-      "contentSha256": "3aae01d38b3a93d5d1aa249c9724ff370c58bd89ba220374140e997f97e3119d",
-      "remoteByteSha256": "e0d5a6d417a01b72f367a9197a7cc8c4f58d4a4e3a57b0da86c1823c4b7f218a",
-      "bytes": 396546,
-      "versionTimestamp": "2026-12-02T05:24:17.342Z",
-      "recordCount": 598
+      "etag": "\"6b235bbe-6bbcc\"",
+      "lastModified": "Thu, 17 Dec 2026 03:49:18 GMT",
+      "contentSha256": "dea8d499159176039b898605049bb0565771cdb200300ed65526892a2cae9cce",
+      "remoteByteSha256": "fbda7cb2e32f8a6cd86d5930dfb7ab1c18e4b09a319a1facc7663802e8bd7e10",
+      "bytes": 441292,
+      "versionTimestamp": "2026-12-17T03:49:18.607Z",
+      "recordCount": 669
     },
     "song_details.json": {
       "url": "https://viridis.love/data/xiaosonglu/song_details.json",
-      "etag": "\"6b0fab81-9306b\"",
-      "lastModified": "Wed, 02 Dec 2026 05:24:17 GMT",
-      "contentSha256": "83726ee8c33d9949de87bbaccd42832d5123fe1b839c75c4186530b9dbb9f5d0",
-      "remoteByteSha256": "2a58a0c6311a8df9bc23c13a5de2a8f61f98c0841b4adf4650ce3c9944ac4cab",
-      "bytes": 602219,
-      "versionTimestamp": "2026-12-02T05:24:17.342Z"
+      "etag": "\"6b235bbe-a18b9\"",
+      "lastModified": "Thu, 17 Dec 2026 03:49:18 GMT",
+      "contentSha256": "e450dc684a1bf5c7117dc4846a1c6c37c043b41990ab9c8c6c5244d4f7a7bdf5",
+      "remoteByteSha256": "ba946b90a1ef074a7a57c7b329579b16dd2d43094a59620dec289cd5f2eceaad",
+      "bytes": 661689,
+      "versionTimestamp": "2026-12-17T03:49:18.607Z"
     },
     "replay_song_segments.json": {
       "url": "https://viridis.love/data/xiaosonglu/replay_song_segments.json",
-      "etag": "\"6b0fab81-c7410\"",
-      "lastModified": "Wed, 02 Dec 2026 05:24:17 GMT",
-      "contentSha256": "9e4841a432ad2f1d3f8dab77c7f49ab2ca733e7a56f0b1af11f0f7b56182e8a1",
-      "remoteByteSha256": "4963a34952b661d1522ed11b649412ba1ad9c0874cdb2ab4d4c3d6207e7f3a9f",
-      "bytes": 816144,
-      "versionTimestamp": "2026-12-02T05:24:17.342Z",
-      "recordCount": 598
+      "etag": "\"6b235bbe-db056\"",
+      "lastModified": "Thu, 17 Dec 2026 03:49:18 GMT",
+      "contentSha256": "108d5c532ea1c9d40555e18686c6fcb1f0ed396b40e380630da36305646237bb",
+      "remoteByteSha256": "4064d9b2470dbc738f431b6895092e7625c4416801f40508552653984cfd7dfa",
+      "bytes": 897110,
+      "versionTimestamp": "2026-12-17T03:49:18.607Z",
+      "recordCount": 669
     },
     "song_cut_index.json": {
       "url": "https://viridis.love/data/xiaosonglu/song_cut_index.json",
-      "etag": "\"6b0fab81-7f5de\"",
-      "lastModified": "Wed, 02 Dec 2026 05:24:17 GMT",
-      "contentSha256": "8374effd3b36781cdf0144bd1e442cb1651d516b40e32dbb805feac7fe9cdd7a",
-      "remoteByteSha256": "6950df04b701d8ae53be016c37e7bdb0deac678d457b0c4acb1a8d2889eab86b",
-      "bytes": 521694,
-      "versionTimestamp": "2026-12-02T05:24:17.342Z",
-      "recordCount": 632
+      "etag": "\"6b235bbe-8c094\"",
+      "lastModified": "Thu, 17 Dec 2026 03:49:18 GMT",
+      "contentSha256": "bc1aa8183335bad247790ef21fd21ecc59da776cb7fd1d56b079f37402381201",
+      "remoteByteSha256": "4346633fdb4c4a179ae2aa1eba5c73b8400906409358ed01a30a9e793d2394ab",
+      "bytes": 573588,
+      "versionTimestamp": "2026-12-17T03:49:18.607Z",
+      "recordCount": 704
     },
     "song_cut_info.json": {
       "url": "https://viridis.love/data/xiaosonglu/song_cut_info.json",
-      "etag": "\"6b0fab81-12887\"",
-      "lastModified": "Wed, 02 Dec 2026 05:24:17 GMT",
-      "contentSha256": "36af3254c9bd8f4ae3a0d0c774237ef8878c4a0f0cd5a94833921bc323ca38f8",
-      "remoteByteSha256": "5c097f1f96f6356915cc6fd085b32590beb65db1c93a83bdcbcecf635ea2cb52",
-      "bytes": 75911,
-      "versionTimestamp": "2026-12-02T05:24:17.342Z",
-      "recordCount": 439
+      "etag": "\"6b235bbe-13e06\"",
+      "lastModified": "Thu, 17 Dec 2026 03:49:18 GMT",
+      "contentSha256": "f7c4c47550e4a1473945abcc10272d9a47cac3eb79c162a57ab16e7a2b7ddf00",
+      "remoteByteSha256": "152bf452281ed2a5298531f2d26f72728c8479ec77a376f9f184c0a5582fc628",
+      "bytes": 81414,
+      "versionTimestamp": "2026-12-17T03:49:18.607Z",
+      "recordCount": 473
     },
     "song_metadata_overrides.json": {
       "url": "https://viridis.love/data/xiaosonglu/song_metadata_overrides.json",
-      "etag": "\"6ae45b2f-3551\"",
-      "lastModified": "Fri, 30 Oct 2026 08:54:07 GMT",
-      "contentSha256": "9a3f2c34531d02ea086e888c8b53a1ba424f76f8420a90215c7b19d71f016656",
-      "remoteByteSha256": "33258d78ef74aa574fcbdde5e7b24353daa439eeb50634c57a991f68e9d421d6",
-      "bytes": 13649,
-      "versionTimestamp": "2026-10-22"
+      "etag": "\"6b1612dc-38c6\"",
+      "lastModified": "Mon, 07 Dec 2026 01:58:52 GMT",
+      "contentSha256": "830ae9650577e661b31ab6bfd61d4898f2b6b870e7ba2ab3a4bd20f514c8a745",
+      "remoteByteSha256": "692a8329fa266b2407ec36865ed2df0cd1a94bebb1c66207a9529a305c363d00",
+      "bytes": 14534,
+      "versionTimestamp": "2026-12-06"
     },
     "audio_index.json": {
       "url": "https://viridis.love/data/xiaosonglu/audio_index.json",
-      "etag": "\"6b10f088-7731\"",
-      "lastModified": "Thu, 03 Dec 2026 04:31:04 GMT",
-      "contentSha256": "1efd14100c583f47514227c55329d1b7e6f4e90b896c538f59ba63fedb78dbe5",
-      "remoteByteSha256": "41f5eb94af941ba457da3b65b555b382688f2bae26b4e78863add7d90c5628fb",
-      "bytes": 30513,
-      "versionTimestamp": "2026-12-03T04:31:04.133Z",
-      "recordCount": 437
+      "etag": "\"6b235d00-8375\"",
+      "lastModified": "Thu, 17 Dec 2026 03:54:40 GMT",
+      "contentSha256": "98c5325946ad3e08b406e6daea41bf6861a39b890dbe9df9ae2e48adad7d3e8e",
+      "remoteByteSha256": "8dc90198f2f7f1855f83a3c572993459c702c378c45af2f5930393cfe8a0a666",
+      "bytes": 33653,
+      "versionTimestamp": "2026-12-17T03:54:40.007Z",
+      "recordCount": 472
     }
   }
 }
