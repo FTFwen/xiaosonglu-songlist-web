@@ -530,7 +530,8 @@ $overlaySubtrees = @(
     'assets\christmas',
     'workshop\assets\christmas',
     'workshop\css',
-    'workshop\js'
+    'workshop\js',
+    'djxsl'
 )
 foreach ($subtree in $overlaySubtrees) {
     $sourceDir = Join-Path $rootPath $subtree
@@ -697,13 +698,19 @@ function Assert-StagedHtmlLocalAssets {
                 $stagedHash = (Get-FileHash -LiteralPath $fullCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
                 $workspaceHash = (Get-FileHash -LiteralPath $workspaceCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
                 if ($stagedHash -ne $workspaceHash) {
-                    throw "Final stage has stale local CSS/JS asset referenced by '$htmlRel': $assetRel (working tree differs from staged copy)."
+                    # git archive uses core.autocrlf=false (LF) while Windows checkouts may have CRLF.
+                    # Ignore pure CRLF/LF differences so real content edits are still rejected.
+                    $stagedText = [System.IO.File]::ReadAllText($fullCandidate, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
+                    $workspaceText = [System.IO.File]::ReadAllText($workspaceCandidate, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
+                    if ($stagedText -ne $workspaceText) {
+                        throw "Final stage has stale local CSS/JS asset referenced by '$htmlRel': $assetRel (working tree differs from staged copy)."
+                    }
                 }
             }
         }
     }
 }
-Assert-StagedHtmlLocalAssets -StageRoot $stagePath -WorkspaceRoot $rootPath -HtmlRelativePaths @('index.html', 'buttons/index.html', '24xsl/index.html', 'memes/index.html', 'workshop/index.html')
+Assert-StagedHtmlLocalAssets -StageRoot $stagePath -WorkspaceRoot $rootPath -HtmlRelativePaths @('index.html', 'buttons/index.html', '24xsl/index.html', 'memes/index.html', 'workshop/index.html', 'djxsl/index.html')
 
 $expectedStaticHashes = @{}
 foreach ($relative in @(
@@ -763,7 +770,15 @@ foreach ($relative in @(
     'workshop/data/xiaosonglu/history_index.json',
     'workshop/data/xiaosonglu/song_catalog.json',
     'workshop/data/xiaosonglu/song_cut_info.json',
-    'workshop/data/xiaosonglu/song_details.json'
+    'workshop/data/xiaosonglu/song_details.json',
+    'djxsl/index.html',
+    'djxsl/style.css',
+    'djxsl/js/main.js',
+    'djxsl/js/chart-schema.js',
+    'djxsl/js/game-engine.js',
+    'djxsl/js/chart-editor.js',
+    'djxsl/charts/song-437-yoru-ni-kakeru.json',
+    'djxsl/data/audio-metrics.json'
 )) {
     $staged = Join-Path $stagePath $relative.Replace('/', '\')
     if (-not (Test-Path -LiteralPath $staged -PathType Leaf)) { throw "Final stage is missing verification payload: $relative" }
