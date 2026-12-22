@@ -245,7 +245,10 @@ const state = {
   songlistView: { type: 'list' },
   // 「按评分排序」需要先批量拉回全量评分再重排，用单调序号防止并发/过期回写
   ratingSortLoading: false,
-  ratingSortEpoch: 0
+  ratingSortEpoch: 0,
+  djxslPlayableIds: new Set(),
+  djxslPlayableKeys: new Set(),
+  djxslManifestLoaded: false
 };
 
 const dom = {};
@@ -1018,6 +1021,108 @@ function compareSongs(a, b, field, dir) {
   return 0;
 }
 
+let djxslManifestIds = new Set();
+let djxslManifestKeys = new Set();
+
+function scanDjxslDraftStorage() {
+  const ids = new Set();
+  if (typeof localStorage === 'undefined' || !localStorage) return ids;
+  try {
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      const match = /^djxsl:draft:(\d+)$/.exec(key);
+      if (!match) continue;
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.notes) && parsed.notes.length > 0) {
+        const songId = Number(match[1]);
+        if (Number.isFinite(songId) && songId >= 0) ids.add(songId);
+      }
+    }
+  } catch (e) {}
+  return ids;
+}
+
+function rebuildDjxslPlayableSets() {
+  if (typeof state === 'undefined' || !state) return false;
+  const prevIds = state.djxslPlayableIds instanceof Set ? state.djxslPlayableIds : new Set();
+  const prevKeys = state.djxslPlayableKeys instanceof Set ? state.djxslPlayableKeys : new Set();
+  const nextIds = new Set(djxslManifestIds);
+  scanDjxslDraftStorage().forEach(id => nextIds.add(id));
+  const nextKeys = new Set(djxslManifestKeys);
+  let changed = nextIds.size !== prevIds.size || nextKeys.size !== prevKeys.size;
+  if (!changed) {
+    for (const id of nextIds) {
+      if (!prevIds.has(id)) { changed = true; break; }
+    }
+  }
+  if (!changed) {
+    for (const k of nextKeys) {
+      if (!prevKeys.has(k)) { changed = true; break; }
+    }
+  }
+  state.djxslPlayableIds = nextIds;
+  state.djxslPlayableKeys = nextKeys;
+  return changed;
+}
+
+async function loadDjxslPlayableManifest() {
+  rebuildDjxslPlayableSets();
+  try {
+    if (typeof fetch !== 'function') {
+      state.djxslManifestLoaded = true;
+      return;
+    }
+    const response = await fetch('djxsl/charts/index.json');
+    if (response && response.ok) {
+      const data = await response.json();
+      const charts = Array.isArray(data && data.charts) ? data.charts : [];
+      const ids = new Set();
+      const keys = new Set();
+      charts.forEach(chart => {
+        if (!chart || typeof chart !== 'object') return;
+        const songId = Number(chart.songId);
+        if (Number.isFinite(songId) && songId >= 0) ids.add(songId);
+        [chart.rowKey, chart.songName, chart.displaySongName].forEach(val => {
+          const text = String(val || '').trim();
+          if (text) keys.add(text);
+        });
+      });
+      djxslManifestIds = ids;
+      djxslManifestKeys = keys;
+    }
+  } catch (e) {
+    // 兼容 file:// 或无清单环境，静默降级
+  } finally {
+    rebuildDjxslPlayableSets();
+    if (typeof state !== 'undefined' && state) {
+      state.djxslManifestLoaded = true;
+      if (state.allSongs && state.allSongs.length) {
+        renderSongs();
+        renderFavorites();
+      }
+    }
+  }
+}
+
+function isSongDjxslPlayable(song) {
+  if (!song || song.derivative || song.custom) return false;
+  const songId = Number(song.song_id);
+  if (!Number.isFinite(songId) || songId < 0) return false;
+  if (typeof state === 'undefined' || !state) return false;
+  if (state.djxslPlayableIds && state.djxslPlayableIds.has(songId)) return true;
+  if (state.djxslPlayableKeys && state.djxslPlayableKeys.size) {
+    const candidates = [song.row_key, song.song_name, song.display_song_name];
+    for (let i = 0; i < candidates.length; i += 1) {
+      const text = String(candidates[i] || '').trim();
+      if (text && state.djxslPlayableKeys.has(text)) return true;
+    }
+  }
+  return false;
+}
+
 function getSongCardHtml(song) {
   const favoriteKey = getFavoriteKey(song);
   const favoriteActive = isSongFavorited(song);
@@ -1062,12 +1167,22 @@ function getSongCardHtml(song) {
   const playNextHtml = audioUrl
     ? `<button class="song-next-btn${isNextUp ? ' next-up' : ''}" data-play-next="${song.song_id}" title="${isNextUp ? '已经在播放列表的下一首' : '下一首播放：插到当前播放歌曲的下一位'}">${iconSvg('step-forward')}<span>下一首播放</span></button>`
     : '';
+  const djxslPlayable = isSongDjxslPlayable(song);
+  const djxslBadgeHtml = djxslPlayable
+    ? '<span class="djxsl-deco-badge" title="支持 DJ.xsl 音游游玩"><svg class="djxsl-deco-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v7.6a2.2 2.2 0 1 1-1.2-1.96V5.1l7.4-1.8v6.2a2.2 2.2 0 1 1-1.2-1.96V4.9L5.5 6.1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>音游</span>'
+    : '';
+  const djxslBtnHtml = djxslPlayable
+    ? `<a class="song-djxsl-btn" href="${escHtml(`djxsl/?song=${encodeURIComponent(song.song_id)}&key=${encodeURIComponent(song.row_key || song.song_name || '')}&play=1`)}" data-djxsl-link="${escHtml(song.song_id)}" title="跳转到 DJ.xsl 打歌"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2l8.3 4.8-8.3 4.8V3.2z" fill="currentColor"/></svg><span>去打歌</span></a>`
+    : '';
+  const subActionsHtml = (playNextHtml || djxslBtnHtml)
+    ? `<div class="song-sub-actions">${playNextHtml}${djxslBtnHtml}</div>`
+    : '';
   // 评分键用歌名：跨房间、跨数据重建都稳定（song_id 会随收录顺序浮动）；
   // 具体星级与交互由 js/rating.js 挂载，这里只留一个锚点。
   const ratingKey = String(song.display_song_name || song.song_name || song.row_key || '').trim();
 
   return `
-    <div class="song-item${isNowPlaying ? ' now-playing' : ''}${state.selectedSong && state.selectedSong.song_id === song.song_id ? ' selected' : ''}" data-song-id="${song.song_id}"${ratingKey ? ` data-rating-key="${escHtml(ratingKey)}" data-rating-name="${escHtml(song.display_song_name || song.song_name || ratingKey)}"` : ''}>
+    <div class="song-item${isNowPlaying ? ' now-playing' : ''}${state.selectedSong && state.selectedSong.song_id === song.song_id ? ' selected' : ''}${djxslPlayable ? ' djxsl-playable' : ''}" data-song-id="${song.song_id}"${ratingKey ? ` data-rating-key="${escHtml(ratingKey)}" data-rating-name="${escHtml(song.display_song_name || song.song_name || ratingKey)}"` : ''}>
       <div class="song-top">
         <div class="song-vinyl-wrap${isNowPlaying && !mobileLiteMode ? ' spinning' : ''}" data-play-song="${song.song_id}" title="${audioUrl ? (isNowPlaying ? '暂停' : '点击播放') : '暂无试听音频'}">
           <div class="song-vinyl">
@@ -1077,6 +1192,7 @@ function getSongCardHtml(song) {
         <div class="song-main">
           <div class="song-name-row">
             <span class="song-name-text">${escHtml(song.display_song_name || song.song_name || '')}</span>
+            ${djxslBadgeHtml}
             ${waveHtml}
           </div>
           <div class="song-sub">${escHtml(artistLine || '歌手未填写')}</div>
@@ -1087,7 +1203,7 @@ function getSongCardHtml(song) {
             ${songlistAddHtml}
             <button class="favorite-star${favoriteActive ? ' active' : ''}" data-favorite-key="${escHtml(favoriteKey)}" ${canFavoriteSong(song) ? '' : 'disabled'} title="${favoriteActive ? '取消中意' : '加入中意'}">${iconSvg(favoriteActive ? 'heart-fill' : 'heart')}</button>
           </div>
-          ${playNextHtml}
+          ${subActionsHtml}
         </div>
       </div>
       <div class="badge-wrap">
@@ -3166,6 +3282,34 @@ function normalizeFavoriteMap(raw) {
     if (key === '__proto__' || key === 'prototype' || key === 'constructor') return;
     const item = raw[key];
     if (!item || typeof item !== 'object' || Array.isArray(item)) return;
+    if (key.startsWith('djxsl:')) {
+      if (!key.trim() || key.length > 200 || /[\u0000-\u001f\u007f]/.test(key)) return;
+      const clean = {};
+      const fields = Object.keys(item);
+      let count = 0;
+      for (let i = 0; i < fields.length && count < 40; i += 1) {
+        const field = fields[i];
+        if (!field || field.length > 64 || field === '__proto__' || field === 'prototype' || field === 'constructor') continue;
+        if (/[\u0000-\u001f\u007f]/.test(field)) continue;
+        const val = item[field];
+        if (val === null || typeof val === 'boolean') {
+          clean[field] = val;
+          count += 1;
+        } else if (typeof val === 'number') {
+          if (Number.isFinite(val)) {
+            clean[field] = val;
+            count += 1;
+          }
+        } else if (typeof val === 'string') {
+          if (val.length <= 2000) {
+            clean[field] = val;
+            count += 1;
+          }
+        }
+      }
+      out[key] = clean;
+      return;
+    }
     out[key] = {
       key,
       song_id: item.song_id ?? null,
@@ -3191,13 +3335,15 @@ function normalizeFavoriteMap(raw) {
 }
 
 function hydrateFavoriteList() {
-  state.favoriteList = Object.values(state.favoritesMap).map(snapshot => {
-    const liveSong = snapshot && snapshot.key ? resolveSongForFavoriteEntry(snapshot.key, snapshot) : null;
-    if (liveSong) {
-      return favoriteSnapshotFromSong(liveSong, { key: snapshot.key, importedManual: !!snapshot.importedManual });
-    }
-    return { ...snapshot };
-  }).filter(item => item && item.key);
+  state.favoriteList = Object.entries(state.favoritesMap)
+    .filter(([mapKey, snapshot]) => !String(mapKey).startsWith('djxsl:') && snapshot && !String(snapshot.key || '').startsWith('djxsl:'))
+    .map(([, snapshot]) => {
+      const liveSong = snapshot && snapshot.key ? resolveSongForFavoriteEntry(snapshot.key, snapshot) : null;
+      if (liveSong) {
+        return favoriteSnapshotFromSong(liveSong, { key: snapshot.key, importedManual: !!snapshot.importedManual });
+      }
+      return { ...snapshot };
+    }).filter(item => item && item.key);
 }
 
 async function loadFavorites() {
@@ -3359,6 +3505,7 @@ function renderFavorites() {
           ${statuses.length ? `<div class="fav-item-status" style="margin-top:8px;">${statuses.map(item => `<span class="badge status">${escHtml(item)}</span>`).join('')}</div>` : ''}
           <div class="fav-item-actions">
             ${song.song_name || song.display_song_name ? `<button class="tool-btn" data-favorite-copy-key="${escHtml(song.key)}">复制歌名</button>` : ''}
+            ${isSongDjxslPlayable(song) ? `<a class="tool-btn song-djxsl-fav-btn" href="${escHtml(`djxsl/?song=${encodeURIComponent(song.song_id)}&key=${encodeURIComponent(song.row_key || song.song_name || '')}&play=1`)}" data-djxsl-link="${escHtml(song.song_id)}" title="跳转到 DJ.xsl 打歌">去打歌</a>` : ''}
           </div>
         </div>
         <button class="fav-item-remove" data-favorite-remove-key="${escHtml(song.key)}" title="移除">${iconSvg('close')}</button>
@@ -3373,7 +3520,13 @@ async function clearFavorites() {
     return;
   }
   if (!window.confirm(`确定清空 ${state.favoriteList.length} 首中意歌曲吗？`)) return;
-  state.favoritesMap = {};
+  const preserved = {};
+  Object.keys(state.favoritesMap || {}).forEach(key => {
+    if (String(key).startsWith('djxsl:')) {
+      preserved[key] = state.favoritesMap[key];
+    }
+  });
+  state.favoritesMap = preserved;
   await saveFavorites();
   syncFavoriteViews();
   showToast('已清空中意清单');
@@ -3401,7 +3554,81 @@ function favoriteMapSignature(raw) {
 }
 
 function favoriteMapCount(raw) {
-  return Object.keys(normalizeFavoriteMap(raw)).length;
+  return Object.keys(normalizeFavoriteMap(raw)).filter(key => !key.startsWith('djxsl:')).length;
+}
+
+if (typeof window !== 'undefined') {
+  const sortDjxslScores = list => list.sort(
+    (a, b) => (Number(b.bestScore ?? b.score ?? 0) - Number(a.bestScore ?? a.score ?? 0))
+      || (Number(b.bestRate ?? b.rate ?? 0) - Number(a.bestRate ?? a.rate ?? 0))
+  );
+  const getAllDjxslScores = () => {
+    const list = [];
+    const map = (typeof state !== 'undefined' && state && state.favoritesMap) ? state.favoritesMap : {};
+    Object.keys(map).forEach(key => {
+      if (String(key).startsWith('djxsl:score:') && map[key] && typeof map[key] === 'object' && !Array.isArray(map[key])) {
+        list.push({ key, ...map[key] });
+      }
+    });
+    return sortDjxslScores(list);
+  };
+  const getDjxslSongScores = songOrId => {
+    const all = getAllDjxslScores();
+    let targetId = NaN;
+    const targetKeys = new Set();
+    if (songOrId && typeof songOrId === 'object') {
+      const id = Number(songOrId.song_id ?? songOrId.songId);
+      if (Number.isFinite(id) && id > 0) targetId = id;
+      [songOrId.row_key, songOrId.rowKey, songOrId.song_name, songOrId.songName, songOrId.display_song_name, songOrId.displaySongName].forEach(val => {
+        const text = String(val || '').trim();
+        if (text) targetKeys.add(text);
+      });
+    } else if (typeof songOrId === 'number' && Number.isFinite(songOrId) && songOrId > 0) {
+      targetId = songOrId;
+    } else if (typeof songOrId === 'string') {
+      const trimmed = songOrId.trim();
+      if (trimmed) {
+        if (/^\d+$/.test(trimmed) && Number(trimmed) > 0) targetId = Number(trimmed);
+        targetKeys.add(trimmed);
+      }
+    }
+    const matches = all.filter(entry => {
+      const key = String(entry.key || '');
+      const entryId = Number(entry.songId ?? entry.song_id);
+      const idMatch = Number.isFinite(targetId) && targetId > 0 && Number.isFinite(entryId) && entryId > 0 && entryId === targetId;
+      let keyMatch = false;
+      if (!idMatch && targetKeys.size) {
+        const entryCandidates = [entry.rowKey, entry.row_key, entry.songKey, entry.songName, entry.song_name, entry.displaySongName, entry.display_song_name];
+        for (let i = 0; i < entryCandidates.length; i += 1) {
+          const text = String(entryCandidates[i] || '').trim();
+          if (text && targetKeys.has(text)) { keyMatch = true; break; }
+        }
+        if (!keyMatch) {
+          for (const tk of targetKeys) {
+            if (key === `djxsl:score:${tk}` || key.startsWith(`djxsl:score:${tk}:`)) {
+              keyMatch = true;
+              break;
+            }
+          }
+        }
+      }
+      return idMatch || keyMatch;
+    });
+    return sortDjxslScores(matches);
+  };
+  const getBestDjxslSongScore = (songOrId, mode = null) => {
+    let list = getDjxslSongScores(songOrId);
+    if (mode !== null && mode !== undefined && String(mode).trim() !== '') {
+      const targetMode = String(mode).trim().toUpperCase();
+      list = list.filter(entry => String(entry.mode || '').trim().toUpperCase() === targetMode);
+    }
+    return list.length ? list[0] : null;
+  };
+  window.XSL_DJXSL_ARCHIVE = {
+    getSongScores: getDjxslSongScores,
+    getBestSongScore: getBestDjxslSongScore,
+    getAllScores: getAllDjxslScores
+  };
 }
 
 function hasUnsyncedFavoriteChanges() {
@@ -4782,6 +5009,13 @@ async function handleSongListClick(event) {
     return;
   }
 
+  if (target.closest('[data-djxsl-link]')) {
+    if (typeof pauseAudioPlayback === 'function' && typeof player !== 'undefined' && player && player.playing) {
+      pauseAudioPlayback();
+    }
+    return;
+  }
+
   if (target.closest('[data-song-cut-link]')) return;
 
   // 未知的交互控件不应冒泡成整张卡片的播放操作。
@@ -5141,6 +5375,14 @@ function bindEvents() {
       positionTimerPopover();
     }
   }, { passive: true });
+  window.addEventListener('storage', event => {
+    if (event && typeof event.key === 'string' && event.key.startsWith('djxsl:draft:')) {
+      if (rebuildDjxslPlayableSets() && state.allSongs && state.allSongs.length) {
+        renderSongs();
+        renderFavorites();
+      }
+    }
+  });
   // 打开一起听入口前先收起睡眠定时弹层，避免浮层叠加
   document.addEventListener('click', e => {
     if (!dom.playerTimerPopover || !dom.playerTimerPopover.classList.contains('show')) return;
@@ -5393,6 +5635,12 @@ function bindEvents() {
   dom.thanksOverlay.addEventListener('click', event => { if (event.target === dom.thanksOverlay) dom.thanksOverlay.classList.remove('show'); });
 
   dom.favoritesListWrap.addEventListener('click', async event => {
+    if (event.target && event.target.closest && event.target.closest('[data-djxsl-link]')) {
+      if (typeof pauseAudioPlayback === 'function' && typeof player !== 'undefined' && player && player.playing) {
+        pauseAudioPlayback();
+      }
+      return;
+    }
     const removeBtn = event.target.closest('[data-favorite-remove-key]');
     if (removeBtn) {
       const key = removeBtn.dataset.favoriteRemoveKey;
@@ -5810,6 +6058,7 @@ async function init() {
   loadDerivativeSongs(); // 加载本地二创歌曲（勾选"只看二创"时显示）
   // 音频索引与歌曲/历史数据并行加载，缩短首屏等待
   const audioIndexPromise = loadAudioIndex();
+  void loadDjxslPlayableManifest();
   await initRoom(false);
   loadPlaylist();
   renderPlaylist();

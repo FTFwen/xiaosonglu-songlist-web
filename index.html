@@ -1159,6 +1159,155 @@
     .song-next-btn.anim-pop {
       animation: heartPop 0.45s var(--ease-elastic);
     }
+    /* ===== DJ.xsl 可打歌卡片装饰与跳转按钮 ===== */
+    .song-item.djxsl-playable {
+      border-color: rgba(166, 152, 72, 0.44) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 252, 236, 0.85), 0 5px 18px rgba(102, 114, 46, 0.11) !important;
+    }
+    .song-item.djxsl-playable::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 11px;
+      bottom: 11px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, #98ae4d 0%, #d9bf57 50%, #869844 100%);
+      box-shadow: 1px 0 8px rgba(212, 186, 78, 0.35);
+      pointer-events: none;
+    }
+    .song-item.djxsl-playable:not(.now-playing):hover {
+      border-color: rgba(186, 164, 68, 0.72) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 253, 242, 0.95), 0 14px 34px rgba(108, 118, 44, 0.18) !important;
+    }
+    .song-item.djxsl-playable .song-vinyl-wrap {
+      border-color: rgba(196, 172, 72, 0.62);
+      box-shadow: 0 0 0 2px rgba(214, 190, 88, 0.24), 0 4px 12px rgba(108, 116, 46, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    }
+    .song-item.djxsl-playable:hover .song-vinyl-wrap {
+      box-shadow: 0 0 0 3px rgba(214, 190, 88, 0.36), 0 6px 16px rgba(108, 116, 46, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.98);
+    }
+    .djxsl-deco-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(182, 158, 64, 0.45);
+      background: linear-gradient(135deg, rgba(252, 245, 206, 0.92), rgba(235, 240, 202, 0.88));
+      color: #5b6322;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .djxsl-deco-icon {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+    .song-sub-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .song-djxsl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(154, 146, 62, 0.5);
+      background: linear-gradient(135deg, rgba(252, 247, 214, 0.94), rgba(226, 236, 192, 0.9));
+      color: #46531c;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 4px rgba(108, 116, 46, 0.12);
+      transition: transform 0.2s var(--ease-elastic), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+    .song-djxsl-btn .icon {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+    .song-djxsl-btn:hover {
+      border-color: rgba(164, 146, 52, 0.82);
+      background: linear-gradient(135deg, rgba(255, 250, 224, 0.98), rgba(232, 242, 198, 0.96));
+      color: #2f3a10;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 4px 10px rgba(132, 128, 44, 0.2);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .song-djxsl-btn:hover {
+        transform: translateY(-1px);
+      }
+      .song-djxsl-btn:active {
+        transform: scale(0.94);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .song-djxsl-btn,
+      .song-item.djxsl-playable,
+      .song-item.djxsl-playable .song-vinyl-wrap {
+        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease !important;
+      }
+      .song-djxsl-btn:hover,
+      .song-djxsl-btn:active {
+        transform: none !important;
+      }
+    }
+    .song-djxsl-fav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      border-color: rgba(154, 146, 62, 0.48) !important;
+      background: linear-gradient(135deg, rgba(252, 247, 214, 0.92), rgba(226, 236, 192, 0.88)) !important;
+      color: #46531c !important;
+      font-weight: 700;
+    }
+    .song-djxsl-fav-btn:hover {
+      border-color: rgba(164, 146, 52, 0.8) !important;
+      background: linear-gradient(135deg, rgba(255, 250, 224, 0.98), rgba(232, 242, 198, 0.96)) !important;
+      color: #2f3a10 !important;
+    }
+    @media (min-width: 769px) {
+      .song-item.djxsl-playable:not(.now-playing) {
+        background-image: linear-gradient(122deg, rgba(252, 246, 214, 0.52) 0%, rgba(240, 246, 226, 0.72) 48%, rgba(228, 240, 206, 0.68) 100%) !important;
+      }
+      .song-item.djxsl-playable:not(.now-playing):hover {
+        background-image: linear-gradient(122deg, rgba(255, 250, 224, 0.68) 0%, rgba(244, 249, 232, 0.82) 48%, rgba(233, 244, 212, 0.78) 100%) !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .song-sub-actions {
+        gap: 5px;
+      }
+      .song-djxsl-btn {
+        height: 24px;
+        padding: 0 8px;
+        font-size: 11px;
+      }
+      .song-item.djxsl-playable {
+        box-shadow: none !important;
+      }
+      .song-item.djxsl-playable::before {
+        width: 3px;
+        top: 10px;
+        bottom: 10px;
+        box-shadow: none;
+      }
+    }
     .song-name-row {
       display: flex;
       align-items: center;
@@ -4656,7 +4805,7 @@
   <script src="js/listen-together.js?v=5" defer></script>
   <script src="js/rating.js?v=10" defer></script>
   <script src="js/lyrics-pip.js?v=12" defer></script>
-  <script src="js/app.js?v=118" defer></script>
+  <script src="js/app.js?v=120" defer></script>
   <script src="js/motion.js?v=21" defer></script>
   <script src="js/midautumn-skin.js?v=7" defer></script>
 </body>

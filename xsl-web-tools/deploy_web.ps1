@@ -777,7 +777,13 @@ foreach ($relative in @(
     'djxsl/js/chart-schema.js',
     'djxsl/js/game-engine.js',
     'djxsl/js/chart-editor.js',
+    'djxsl/js/audio-preloader.js',
+    'djxsl/js/archive-store.js',
+    'djxsl/charts/index.json',
+    'djxsl/charts/song-358-fukashigi-no-karte.json',
     'djxsl/charts/song-437-yoru-ni-kakeru.json',
+    'djxsl/charts/song-460-seiza-ni-naretara.json',
+    'djxsl/charts/song-463-ye-kong-zhong-zui-liang-de-xing.json',
     'djxsl/data/audio-metrics.json'
 )) {
     $staged = Join-Path $stagePath $relative.Replace('/', '\')

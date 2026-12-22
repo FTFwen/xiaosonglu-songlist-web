@@ -7,7 +7,7 @@ import {
   normalizeChart,
   resolveAudioUrl,
   snapTimeMs,
-} from './chart-schema.js?v=2';
+} from './chart-schema.js?v=5';
 
 const SECTION_COLORS = {
   intro: 'rgba(111, 183, 240, 0.14)',
@@ -19,9 +19,10 @@ const SECTION_COLORS = {
 };
 
 export class ChartEditor {
-  constructor({ canvas, onChartChange, onStatus, onTimeUpdate }) {
+  constructor({ canvas, preloader = null, onChartChange, onStatus, onTimeUpdate } = {}) {
     this.canvas = canvas;
     this.ctx = canvas ? canvas.getContext('2d') : null;
+    this.preloader = preloader || null;
     this.onChartChange = onChartChange || (() => {});
     this.onStatus = onStatus || (() => {});
     this.onTimeUpdate = onTimeUpdate || (() => {});
@@ -55,6 +56,30 @@ export class ChartEditor {
     this.bindEvents();
   }
 
+  setAudioPreloader(preloader) {
+    this.preloader = preloader || null;
+  }
+
+  setMode(mode) {
+    if (!this.chart) return;
+    const nextMode = mode === '6B' ? '6B' : '4B';
+    if (this.chart.mode === nextMode) return;
+    this.pushHistory();
+    this.chart = normalizeChart({ ...this.chart, mode: nextMode });
+    this.onChartChange(this.chart);
+    this.render();
+    this.onStatus(`已切换为 ${nextMode} 模式`);
+  }
+
+  setLevel(level) {
+    if (!this.chart) return;
+    const parsed = Math.round(Number(level));
+    const nextLevel = Number.isFinite(parsed) ? Math.max(1, Math.min(15, parsed)) : this.chart.level;
+    this.chart.level = nextLevel;
+    this.onChartChange(this.chart);
+    this.render();
+  }
+
   ensureAudioContext() {
     if (!this.audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -67,15 +92,25 @@ export class ChartEditor {
 
   pushHistory() {
     if (!this.chart) return;
-    this.history.push(JSON.stringify(this.chart.notes));
+    this.history.push(JSON.stringify({ mode: this.chart.mode, notes: this.chart.notes }));
     if (this.history.length > 50) this.history.shift();
     this.redoStack = [];
   }
 
+  _applyHistorySnapshot(raw) {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      this.chart.notes = parsed;
+    } else if (parsed && typeof parsed === 'object') {
+      this.chart.mode = parsed.mode === '6B' ? '6B' : '4B';
+      this.chart.notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+    }
+  }
+
   undo() {
     if (!this.chart || !this.history.length) return;
-    this.redoStack.push(JSON.stringify(this.chart.notes));
-    this.chart.notes = JSON.parse(this.history.pop());
+    this.redoStack.push(JSON.stringify({ mode: this.chart.mode, notes: this.chart.notes }));
+    this._applyHistorySnapshot(this.history.pop());
     this.onChartChange(this.chart);
     this.render();
     this.onStatus('已撤销');
@@ -83,8 +118,8 @@ export class ChartEditor {
 
   redo() {
     if (!this.chart || !this.redoStack.length) return;
-    this.history.push(JSON.stringify(this.chart.notes));
-    this.chart.notes = JSON.parse(this.redoStack.pop());
+    this.history.push(JSON.stringify({ mode: this.chart.mode, notes: this.chart.notes }));
+    this._applyHistorySnapshot(this.redoStack.pop());
     this.onChartChange(this.chart);
     this.render();
     this.onStatus('已重做');
@@ -114,10 +149,23 @@ export class ChartEditor {
     this.waveformPeaks = null;
     try {
       this.ensureAudioContext();
-      const resp = await fetch(resolved);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const arr = await resp.arrayBuffer();
-      this.audioBuffer = await this.audioCtx.decodeAudioData(arr.slice(0));
+      let buffer = null;
+      if (this.preloader && typeof this.preloader.preload === 'function') {
+        const entry = await this.preloader.preload(rawUrl, { audioCtx: this.audioCtx });
+        if (this.loadedAudioUrl !== resolved) return null;
+        if (entry?.audioBuffer) {
+          buffer = entry.audioBuffer;
+        } else {
+          throw new Error('音频无法解码为波形');
+        }
+      } else {
+        const resp = await fetch(resolved);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const arr = await resp.arrayBuffer();
+        buffer = await this.audioCtx.decodeAudioData(arr.slice(0));
+        if (this.loadedAudioUrl !== resolved) return null;
+      }
+      this.audioBuffer = buffer;
       if (this.chart) {
         this.chart.durationMs = Math.round(this.audioBuffer.duration * 1000);
       }
@@ -399,6 +447,19 @@ export class ChartEditor {
       const snapped = snapTimeMs(rawMs, this.chart.bpm, this.chart.offsetMs, this.snapDiv);
       if (snapped < 0 || snapped > this.chart.durationMs) return;
 
+      // 防重叠：禁止新音符落入同轨已有 Hold 的 [timeMs - 35, endMs + 35] 区间或与同轨音符过近
+      const conflict = this.chart.notes.some((n) => {
+        if (n.lane !== lane) return false;
+        if (n.type === 'hold') {
+          return snapped >= n.timeMs - 35 && snapped <= n.endMs + 35;
+        }
+        return Math.abs(snapped - n.timeMs) < 35;
+      });
+      if (conflict) {
+        this.onStatus('此处与同轨音符间隔过近或与长按重叠');
+        return;
+      }
+
       this.pushHistory();
       const isSide = lane === 'L' || lane === 'R';
       const note = {
@@ -422,14 +483,27 @@ export class ChartEditor {
       const geo = this.getGeometry(rect.width, rect.height);
       const rawMs = this.timeFromY(y, geo);
       const snapped = snapTimeMs(rawMs, this.chart.bpm, this.chart.offsetMs, this.snapDiv);
-      if (snapped > this.dragNote.timeMs + 80) {
+
+      // 限制 Hold endMs 不得越过同轨下一颗音符 timeMs - 35
+      let maxEndMs = this.chart.durationMs;
+      for (const n of this.chart.notes) {
+        if (n === this.dragNote || n.lane !== this.dragNote.lane) continue;
+        if (n.timeMs > this.dragNote.timeMs) {
+          maxEndMs = Math.min(maxEndMs, n.timeMs - 35);
+        }
+      }
+      const clampedEnd = Math.min(maxEndMs, snapped);
+
+      if (clampedEnd > this.dragNote.timeMs + 80) {
         this.dragNote.type = 'hold';
-        this.dragNote.endMs = Math.min(this.chart.durationMs, snapped);
+        this.dragNote.endMs = clampedEnd;
         this.onChartChange(this.chart);
         this.render();
-      } else {
+      } else if (this.dragNote.type === 'hold') {
         this.dragNote.type = 'tap';
         delete this.dragNote.endMs;
+        this.onChartChange(this.chart);
+        this.render();
       }
     };
 
@@ -456,6 +530,8 @@ export class ChartEditor {
 
   destroy() {
     this.stop();
+    if (!this.canvas || !this._eventsBound) return;
+    this._eventsBound = false;
     this.canvas.removeEventListener('contextmenu', this._onContextMenu);
     this.canvas.removeEventListener('pointerdown', this._onPointerDown);
     window.removeEventListener('pointermove', this._onPointerMove);
@@ -465,6 +541,7 @@ export class ChartEditor {
   }
 
   render() {
+    if (!this.canvas || !this.ctx) return;
     const rect = this.canvas.parentElement?.getBoundingClientRect();
     if (!rect || rect.width < 10 || rect.height < 10) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);

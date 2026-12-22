@@ -216,6 +216,86 @@ export async function loadMainCatalogAndFilter() {
   };
 }
 
+export function canonicalSongKeyOf(songOrChart) {
+  return String(
+    songOrChart?.row_key ||
+    songOrChart?.rowKey ||
+    songOrChart?.song_name ||
+    songOrChart?.songName ||
+    songOrChart?.display_song_name ||
+    songOrChart?.displaySongName ||
+    ''
+  ).trim();
+}
+
+export async function loadChartManifest(url = 'charts/index.json') {
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (err) {
+    throw new Error(`无法加载谱面索引（网络异常）：${url}`);
+  }
+  if (!res.ok) {
+    throw new Error(`无法加载谱面索引（HTTP ${res.status}）：${url}`);
+  }
+  let payload;
+  try {
+    payload = await res.json();
+  } catch {
+    throw new Error(`谱面索引 JSON 解析失败：${url}`);
+  }
+  const charts = Array.isArray(payload?.charts) ? payload.charts : [];
+  const bySongId = new Map();
+  const bySongKey = new Map();
+  for (const meta of charts) {
+    if (!meta || typeof meta !== 'object') continue;
+    const songId = Number(meta.songId);
+    if (Number.isFinite(songId) && songId > 0) {
+      let idList = bySongId.get(songId);
+      if (!idList) {
+        idList = [];
+        bySongId.set(songId, idList);
+      }
+      idList.push(meta);
+    }
+    const key = canonicalSongKeyOf(meta);
+    if (key) {
+      let keyList = bySongKey.get(key);
+      if (!keyList) {
+        keyList = [];
+        bySongKey.set(key, keyList);
+      }
+      keyList.push(meta);
+    }
+  }
+  return { charts, bySongId, bySongKey };
+}
+
+export function computeChartDensity(chart, bucketCount = 36) {
+  const count = Math.max(1, Math.round(Number(bucketCount) || 36));
+  const durationMs = Math.max(1000, Number(chart?.durationMs) || 180000);
+  const durationSec = durationMs / 1000;
+  const notes = Array.isArray(chart?.notes) ? chart.notes : [];
+  const bucketMs = durationMs / count;
+  const bucketSec = bucketMs / 1000;
+  const bucketCounts = new Array(count).fill(0);
+  for (const n of notes) {
+    const t = Number(n?.timeMs);
+    if (!Number.isFinite(t)) continue;
+    const idx = Math.max(0, Math.min(count - 1, Math.floor(t / bucketMs)));
+    bucketCounts[idx] += 1;
+  }
+  const bins = bucketCounts.map((c) => Math.round((c / bucketSec) * 100) / 100);
+  const peakNps = bins.reduce((max, v) => (v > max ? v : max), 0);
+  const avgNps = Math.round((notes.length / durationSec) * 100) / 100;
+  return {
+    durationSec: Math.round(durationSec * 100) / 100,
+    avgNps,
+    peakNps,
+    bins,
+  };
+}
+
 export function downloadChartJson(chart) {
   const clean = normalizeChart(chart);
   const blob = new Blob([JSON.stringify(clean, null, 2) + '\n'], { type: 'application/json;charset=utf-8' });

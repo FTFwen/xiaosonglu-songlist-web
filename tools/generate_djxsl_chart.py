@@ -26,8 +26,9 @@ import tempfile
 import wave
 from pathlib import Path
 
-DEFAULT_FFMPEG = Path(r"E:\tool\UVR5\Ultimate Vocal Remover\ffmpeg.exe")
 REPO_ROOT = Path(__file__).resolve().parent.parent
+LOCAL_FFMPEG = REPO_ROOT / "tools" / "ffmpeg" / "ffmpeg.exe"
+DEFAULT_FFMPEG = Path(r"E:\tool\UVR5\Ultimate Vocal Remover\ffmpeg.exe")
 
 
 def find_ffmpeg(explicit: str | None) -> Path:
@@ -36,6 +37,8 @@ def find_ffmpeg(explicit: str | None) -> Path:
         if p.is_file():
             return p
         raise FileNotFoundError(f"指定的 ffmpeg 不存在: {p}")
+    if LOCAL_FFMPEG.is_file():
+        return LOCAL_FFMPEG
     if DEFAULT_FFMPEG.is_file():
         return DEFAULT_FFMPEG
     return Path("ffmpeg")
@@ -324,9 +327,15 @@ def build_sections(rms: list[float], hop_ms: float, bpm: float, offset_ms: float
         window_avg(rms, hop_ms, offset_ms + b * bar_ms, offset_ms + (b + 1) * bar_ms)
         for b in range(n_bars)
     ]
-    p30 = percentile(bar_energies, 0.30)
-    p62 = percentile(bar_energies, 0.62)
-    p78 = percentile(bar_energies, 0.78)
+    # 3 小节滑动均值平滑能量包络，减少相邻小节瞬态尖峰引发的段落抖动
+    smoothed_energies = [
+        sum(bar_energies[max(0, b - 1) : min(n_bars, b + 2)])
+        / (min(n_bars, b + 2) - max(0, b - 1))
+        for b in range(n_bars)
+    ]
+    p30 = percentile(smoothed_energies, 0.30)
+    p62 = percentile(smoothed_energies, 0.62)
+    p78 = percentile(smoothed_energies, 0.78)
 
     def label_bar(bar_idx: int, e: float) -> str:
         frac = bar_idx / max(1, n_bars)
@@ -342,34 +351,74 @@ def build_sections(rms: list[float], hop_ms: float, bpm: float, offset_ms: float
             return "bridge"
         return "verse"
 
-    labels = [label_bar(b, bar_energies[b]) for b in range(n_bars)]
-    # 合并为连续段落区间，过滤单小节抖动
+    labels = [label_bar(b, smoothed_energies[b]) for b in range(n_bars)]
+    # 合并孤立单小节抖动
     smoothed = list(labels)
     for b in range(1, n_bars - 1):
         if smoothed[b - 1] == smoothed[b + 1] and smoothed[b] != smoothed[b - 1]:
             smoothed[b] = smoothed[b - 1]
 
-    sections = []
+    # 构建连续段落区间 [label, start_bar_idx, end_bar_idx_exclusive]
+    runs: list[list] = []
     cur_label = smoothed[0]
     cur_start = 0
     for b in range(1, n_bars):
         if smoothed[b] != cur_label:
-            sections.append({
-                "label": cur_label,
-                "startMs": int(round(offset_ms + cur_start * bar_ms)),
-                "endMs": int(round(offset_ms + b * bar_ms)),
-                "startBar": cur_start + 1,
-                "endBar": b,
-            })
+            runs.append([cur_label, cur_start, b])
             cur_label = smoothed[b]
             cur_start = b
-    sections.append({
-        "label": cur_label,
-        "startMs": int(round(offset_ms + cur_start * bar_ms)),
-        "endMs": duration_ms,
-        "startBar": cur_start + 1,
-        "endBar": n_bars,
-    })
+    runs.append([cur_label, cur_start, n_bars])
+
+    # 最短段落跨度合并（至少 4 小节），消除零碎 chorus / pre-chorus 切换
+    min_bars = 4
+
+    def run_avg_energy(r: list) -> float:
+        seg = smoothed_energies[r[1] : r[2]]
+        return sum(seg) / len(seg) if seg else 0.0
+
+    def coalesce_runs(items: list[list]) -> list[list]:
+        merged: list[list] = []
+        for r in items:
+            if merged and merged[-1][0] == r[0]:
+                merged[-1][2] = r[2]
+            else:
+                merged.append(r)
+        return merged
+
+    while len(runs) > 1:
+        short_idx = min(
+            (i for i, r in enumerate(runs) if (r[2] - r[1]) < min_bars),
+            key=lambda i: (runs[i][2] - runs[i][1], i),
+            default=-1,
+        )
+        if short_idx < 0:
+            break
+        cur = runs[short_idx]
+        if short_idx == 0:
+            merge_to = 1
+        elif short_idx == len(runs) - 1:
+            merge_to = short_idx - 1
+        else:
+            e_cur = run_avg_energy(cur)
+            e_prev = run_avg_energy(runs[short_idx - 1])
+            e_next = run_avg_energy(runs[short_idx + 1])
+            merge_to = short_idx - 1 if abs(e_cur - e_prev) <= abs(e_cur - e_next) else short_idx + 1
+        if merge_to < short_idx:
+            runs[merge_to][2] = cur[2]
+        else:
+            runs[merge_to][1] = cur[1]
+        runs.pop(short_idx)
+        runs = coalesce_runs(runs)
+
+    sections = []
+    for idx, (label, start_b, end_b) in enumerate(runs):
+        sections.append({
+            "label": label,
+            "startMs": int(round(offset_ms + start_b * bar_ms)),
+            "endMs": duration_ms if idx == len(runs) - 1 else int(round(offset_ms + end_b * bar_ms)),
+            "startBar": start_b + 1,
+            "endBar": end_b,
+        })
     return sections
 
 
@@ -666,7 +715,8 @@ def export_audio_metrics(root: Path, out_path: Path) -> dict:
         "files": files,
     }
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    with out_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     return {"ok": True, "out": str(out_path), "count": len(files)}
 
 
@@ -730,7 +780,8 @@ def main() -> None:
 
     out_path = (root / args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(chart, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    with out_path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(chart, ensure_ascii=False, indent=2) + "\n")
 
     print(json.dumps({
         "ok": True,

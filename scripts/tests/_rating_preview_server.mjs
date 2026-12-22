@@ -10,6 +10,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { onRequestGet, onRequestPut } from '../../functions/api/rating/song.js';
+import {
+  onRequestGet as onFavGet,
+  onRequestPut as onFavPut,
+  onRequestOptions as onFavOptions,
+} from '../../functions/api/fav/[name].js';
 import { createTestBucket } from './_test-r2.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -29,6 +34,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.woff2': 'font/woff2',
   '.m4a': 'audio/mp4',
+  '.mp3': 'audio/mpeg',
 };
 
 async function handleRating(request, response, url) {
@@ -53,6 +59,35 @@ async function handleRating(request, response, url) {
   response.end(text);
 }
 
+async function handleFav(request, response, url) {
+  // 保持 pathname 原始编码交给 archiveNameOf，避免双重解码
+  const rawName = url.pathname.slice('/api/fav/'.length);
+  const ip = url.searchParams.get('ip') || '203.0.113.7';
+  const headers = new Headers(request.headers);
+  headers.set('CF-Connecting-IP', ip);
+  const method = request.method;
+  const rawBody = ['GET', 'HEAD', 'OPTIONS'].includes(method) ? '' : await readBody(request);
+  const proxied = new Request(url.toString(), {
+    method,
+    headers,
+    body: rawBody && rawBody.length ? rawBody : undefined,
+    duplex: 'half',
+  });
+  const context = { request: proxied, env, params: { name: rawName } };
+  const result = method === 'OPTIONS'
+    ? await onFavOptions(context)
+    : method === 'PUT'
+      ? await onFavPut(context)
+      : await onFavGet(context);
+  const text = result.body ? await result.text() : '';
+  if (process.env.LOG_REQUESTS) {
+    console.log(`[fav] ${method} ${rawName} => ${result.status}`);
+  }
+  const respHeaders = Object.fromEntries(result.headers.entries());
+  response.writeHead(result.status, respHeaders);
+  response.end(text);
+}
+
 function readBody(request) {
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -67,6 +102,7 @@ const server = http.createServer(async (request, response) => {
     const url = new URL(request.url, `http://127.0.0.1:${PORT}`);
     if (process.env.LOG_REQUESTS) console.log(`[req] ${request.method} ${url.pathname}`);
     if (url.pathname === '/api/rating/song') return await handleRating(request, response, url);
+    if (url.pathname.startsWith('/api/fav/')) return await handleFav(request, response, url);
     if (url.pathname === '/__rating-store') {
       response.writeHead(200, { 'content-type': 'application/json' });
       return response.end(JSON.stringify({
@@ -93,15 +129,26 @@ const server = http.createServer(async (request, response) => {
       response.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'content-length': buffer.length, 'cache-control': 'no-store' });
       return response.end(buffer);
     }
-    const target = path.resolve(ROOT, relative);
-    if (!target.startsWith(ROOT) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+    let target = path.resolve(ROOT, relative);
+    if (!target.startsWith(ROOT) || !fs.existsSync(target)) {
       response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
       return response.end('not found');
     }
+    if (fs.statSync(target).isDirectory()) {
+      if (!url.pathname.endsWith('/')) {
+        response.writeHead(302, { location: `${url.pathname}/${url.search}`, 'cache-control': 'no-store' });
+        return response.end();
+      }
+      target = path.join(target, 'index.html');
+      if (!fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+        response.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+        return response.end('not found');
+      }
+    }
     const type = MIME[path.extname(target).toLowerCase()] || 'application/octet-stream';
-    if (relative === 'index.html') {
+    if (relative === 'index.html' || path.basename(target).toLowerCase() === 'index.html') {
       // 可选：在 scripts/tests/ 下放同名 diag 脚本即可自动注入，用于页内自检（日常不需要）。
-      const diagFile = process.env.DIAG_SCRIPT || '';
+      const diagFile = relative === 'index.html' ? (process.env.DIAG_SCRIPT || '') : '';
       let html = fs.readFileSync(target, 'utf8');
       if (diagFile) {
         html = html.replace('</body>', `<script src="/${diagFile}?t=${Date.now()}"></script></body>`);
@@ -122,7 +169,40 @@ const server = http.createServer(async (request, response) => {
       return response.end(buffer);
     }
     const stat = fs.statSync(target);
-    const headers = { 'content-type': type, 'content-length': stat.size, 'cache-control': 'no-store' };
+    const rangeHeader = request.headers.range;
+    if (rangeHeader && /^bytes=\d*-\d*$/i.test(rangeHeader.trim())) {
+      const [rawStart, rawEnd] = rangeHeader.trim().replace(/^bytes=/i, '').split('-');
+      const total = stat.size;
+      let start = rawStart === '' ? 0 : Number(rawStart);
+      let end = rawEnd === '' ? total - 1 : Number(rawEnd);
+      if (rawStart === '' && rawEnd !== '') {
+        const suffix = Number(rawEnd);
+        start = Math.max(0, total - suffix);
+        end = total - 1;
+      }
+      if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start > end || start >= total) {
+        response.writeHead(416, { 'content-range': `bytes */${total}`, 'accept-ranges': 'bytes' });
+        return response.end();
+      }
+      end = Math.min(end, total - 1);
+      const headers = {
+        'content-type': type,
+        'content-length': end - start + 1,
+        'content-range': `bytes ${start}-${end}/${total}`,
+        'accept-ranges': 'bytes',
+        'cache-control': 'no-store',
+      };
+      if (request.method === 'HEAD') { response.writeHead(206, headers); return response.end(); }
+      response.writeHead(206, headers);
+      fs.createReadStream(target, { start, end }).pipe(response);
+      return;
+    }
+    const headers = {
+      'content-type': type,
+      'content-length': stat.size,
+      'accept-ranges': 'bytes',
+      'cache-control': 'no-store',
+    };
     if (request.method === 'HEAD') { response.writeHead(200, headers); return response.end(); }
     response.writeHead(200, headers);
     fs.createReadStream(target).pipe(response);
