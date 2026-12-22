@@ -1062,22 +1062,32 @@ def _v04_specs_for_song(song: dict) -> tuple[list[tuple], list[tuple]]:
     nm_lv = 4 + (sid % 3)       # 4..6
     hd_lv = 7 + (sid % 4)       # 7..10
     mx_lv = 11 + (sid % 2)      # 11..12
+    # 手机端使用独立哈希等级避免按 songId % 16 分包撞值，pc_specs 保持不变
+    h = sid * 7 + sing_count * 3
+    m_nm_lv = 5 + (h % 4)          # Lv.5..8
+    m_hd_lv = 9 + ((h >> 2) % 3)   # Lv.9..11
+    m_mx_lv = 12 + ((h >> 3) % 3)  # Lv.12..14
+
     pc_specs = [
         (f"gen-{sid}-4b-normal", "4B", "NORMAL", nm_lv, e_nm),
         (f"gen-{sid}-4b-hard", "4B", "HARD", hd_lv, e_hd),
     ]
     mob_specs = [
-        (f"mob-gen-{sid}-m8-normal", "M8", "NORMAL", nm_lv, "deemo-cytus-m8"),
-        (f"mob-gen-{sid}-m8-hard", "M8", "HARD", hd_lv, "deemo-cytus-m8"),
+        (f"mob-gen-{sid}-m8-normal", "M8", "NORMAL", m_nm_lv, "deemo-cytus-m8"),
+        (f"mob-gen-{sid}-m8-hard", "M8", "HARD", m_hd_lv, "deemo-cytus-m8"),
     ]
     if include_max:
         pc_specs.append((f"gen-{sid}-6b-maximum", "6B", "MAXIMUM", mx_lv, e_mx))
-        mob_specs.append((f"mob-gen-{sid}-m8-maximum", "M8", "MAXIMUM", mx_lv, "deemo-cytus-m8"))
+        mob_specs.append((f"mob-gen-{sid}-m8-maximum", "M8", "MAXIMUM", m_mx_lv, "deemo-cytus-m8"))
     return pc_specs, mob_specs
 
 
 def _process_one_song_v04(args_tuple: tuple) -> dict:
-    root_str, ffmpeg_str, song = args_tuple
+    if len(args_tuple) == 4:
+        root_str, ffmpeg_str, song, mobile_only = args_tuple
+    else:
+        root_str, ffmpeg_str, song = args_tuple
+        mobile_only = False
     root = Path(root_str)
     ffmpeg = Path(ffmpeg_str)
     sid = int(song["song_id"])
@@ -1100,43 +1110,44 @@ def _process_one_song_v04(args_tuple: tuple) -> dict:
     pc_charts: dict = {}
     mob_charts: dict = {}
 
-    for cid, mode, diff, level, engine in pc_specs:
-        notes, constant, comment = generate_chart_v2(
-            features, hop_ms, bpm, offset_ms, duration_ms,
-            mode, diff, level, sections, phrases, engine, song["display_song_name"],
-        )
-        chart_full = {
-            "schemaVersion": 3,
-            "id": cid,
-            "platform": "pc",
-            "songId": sid,
-            "songName": song["song_name"],
-            "displaySongName": song["display_song_name"],
-            "rowKey": song["row_key"],
-            "artist": song["artist"],
-            "language": song["language"],
-            "type": song["type"],
-            "singCount": int(song["sing_count"]),
-            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
-            "audioSha256": song["audioSha256"],
-            "mode": mode,
-            "difficulty": diff,
-            "level": level,
-            "constant": constant,
-            "bpm": bpm,
-            "offsetMs": offset_ms,
-            "durationMs": duration_ms,
-            "generator": engine,
-            "handcrafted": False,
-            "author": f"DJ.xsl Chart Generator ({engine})",
-            "chartComment": comment,
-            "sections": sections,
-            "notes": notes,
-        }
-        validate_chart(chart_full)
-        compact = dict(chart_full)
-        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
-        pc_charts[cid] = compact
+    if not mobile_only:
+        for cid, mode, diff, level, engine in pc_specs:
+            notes, constant, comment = generate_chart_v2(
+                features, hop_ms, bpm, offset_ms, duration_ms,
+                mode, diff, level, sections, phrases, engine, song["display_song_name"],
+            )
+            chart_full = {
+                "schemaVersion": 3,
+                "id": cid,
+                "platform": "pc",
+                "songId": sid,
+                "songName": song["song_name"],
+                "displaySongName": song["display_song_name"],
+                "rowKey": song["row_key"],
+                "artist": song["artist"],
+                "language": song["language"],
+                "type": song["type"],
+                "singCount": int(song["sing_count"]),
+                "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+                "audioSha256": song["audioSha256"],
+                "mode": mode,
+                "difficulty": diff,
+                "level": level,
+                "constant": constant,
+                "bpm": bpm,
+                "offsetMs": offset_ms,
+                "durationMs": duration_ms,
+                "generator": engine,
+                "handcrafted": False,
+                "author": f"DJ.xsl Chart Generator ({engine})",
+                "chartComment": comment,
+                "sections": sections,
+                "notes": notes,
+            }
+            validate_chart(chart_full)
+            compact = dict(chart_full)
+            compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+            pc_charts[cid] = compact
 
     for cid, mode, diff, level, engine in mob_specs:
         notes, constant, comment = generate_m8_chart(
@@ -1300,7 +1311,7 @@ def rebuild_index(root: Path) -> dict:
     }
 
 
-def run_batch_v04(root: Path, ffmpeg: Path, workers: int | None = None) -> dict:
+def run_batch_v04(root: Path, ffmpeg: Path, workers: int | None = None, mobile_only: bool = False) -> dict:
     snap_path = root / "djxsl" / "data" / "song-snapshot.json"
     if not snap_path.is_file():
         freeze_snapshot(root)
@@ -1312,7 +1323,7 @@ def run_batch_v04(root: Path, ffmpeg: Path, workers: int | None = None) -> dict:
     pc_buckets: list[dict] = [{} for _ in range(PACK_COUNT)]
     mob_buckets: list[dict] = [{} for _ in range(PACK_COUNT)]
     max_workers = workers or min(16, max(4, (os.cpu_count() or 4) - 2))
-    tasks = [(str(root), str(ffmpeg), s) for s in songs]
+    tasks = [(str(root), str(ffmpeg), s, mobile_only) for s in songs]
 
     done = 0
     errors = []
@@ -1321,7 +1332,8 @@ def run_batch_v04(root: Path, ffmpeg: Path, workers: int | None = None) -> dict:
             try:
                 res = fut.result()
                 bidx = int(res["songId"]) % PACK_COUNT
-                pc_buckets[bidx].update(res["pc"])
+                if not mobile_only:
+                    pc_buckets[bidx].update(res["pc"])
                 mob_buckets[bidx].update(res["mobile"])
                 done += 1
                 if done % 50 == 0 or done == len(songs):
@@ -1338,29 +1350,33 @@ def run_batch_v04(root: Path, ffmpeg: Path, workers: int | None = None) -> dict:
     for i in range(PACK_COUNT):
         pc_path = packs_dir / f"pc-{i:02d}.json"
         mob_path = packs_dir / f"mob-{i:02d}.json"
-        _write_json_lf(
-            pc_path,
-            {"schemaVersion": 3, "platform": "pc", "packId": f"pc-{i:02d}", "charts": dict(sorted(pc_buckets[i].items()))},
-            compact=True,
-        )
+        if not mobile_only:
+            _write_json_lf(
+                pc_path,
+                {"schemaVersion": 3, "platform": "pc", "packId": f"pc-{i:02d}", "charts": dict(sorted(pc_buckets[i].items()))},
+                compact=True,
+            )
+            pc_total += len(pc_buckets[i])
+            max_pack_bytes = max(max_pack_bytes, pc_path.stat().st_size)
         _write_json_lf(
             mob_path,
             {"schemaVersion": 3, "platform": "mobile", "packId": f"mob-{i:02d}", "charts": dict(sorted(mob_buckets[i].items()))},
             compact=True,
         )
-        pc_total += len(pc_buckets[i])
         mob_total += len(mob_buckets[i])
-        max_pack_bytes = max(max_pack_bytes, pc_path.stat().st_size, mob_path.stat().st_size)
+        max_pack_bytes = max(max_pack_bytes, mob_path.stat().st_size)
 
     # 清理旧散装 gen-*.json（保留全部 sc-*.json / mob-sc-*.json）
     removed_gen = []
-    for old in sorted((root / "djxsl" / "charts").glob("gen-*.json")):
-        old.unlink()
-        removed_gen.append(old.name)
+    if not mobile_only:
+        for old in sorted((root / "djxsl" / "charts").glob("gen-*.json")):
+            old.unlink()
+            removed_gen.append(old.name)
 
     idx_info = rebuild_index(root)
     return {
         "ok": True,
+        "mobileOnly": mobile_only,
         "songs": done,
         "pcPackCharts": pc_total,
         "mobilePackCharts": mob_total,
@@ -1545,6 +1561,7 @@ def main() -> None:
     parser.add_argument("--sync-pinned-audio", action="store_true", help="比对主站音频 SHA-256，仅对被覆盖曲目复制原版至 audio/pinned/")
     parser.add_argument("--update-song", default=None, help="显式更新单首曲目快照并重制双端谱面")
     parser.add_argument("--batch-v04", action="store_true", help="多核并行生成 355 首全库双端分片包并重建 v3 索引")
+    parser.add_argument("--mobile-only", action="store_true", help="搭配 --batch-v04 仅重生成手机端 M8 分片包，保持 PC 谱面不动")
     parser.add_argument("--workers", type=int, default=None, help="batch-v04 并行进程数")
     parser.add_argument("--batch-v03", action="store_true", help="批量生成 v0.3 12 曲 35 张多策略谱面并重建 index.json")
     parser.add_argument("--rebuild-index", action="store_true", help="扫描并校验 packs 与独立 sc 谱面重建 v3 索引")
@@ -1579,7 +1596,7 @@ def main() -> None:
 
     if args.batch_v04:
         ffmpeg = find_ffmpeg(args.ffmpeg)
-        print(json.dumps(run_batch_v04(root, ffmpeg, workers=args.workers), ensure_ascii=False, indent=2))
+        print(json.dumps(run_batch_v04(root, ffmpeg, workers=args.workers, mobile_only=args.mobile_only), ensure_ascii=False, indent=2))
         return
 
     if args.rebuild_index:

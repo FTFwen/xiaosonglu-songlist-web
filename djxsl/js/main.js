@@ -56,7 +56,7 @@ const DEFAULT_KEY_BINDINGS = {
 };
 
 const DEFAULT_SETTINGS = {
-  speed: 2.8,
+  speed: IS_MOBILE_PLATFORM ? 3.2 : 2.8,
   offset: 0,
   autoFever: true,
   hitSound: true,

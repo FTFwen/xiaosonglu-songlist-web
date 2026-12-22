@@ -282,6 +282,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   let globalMaxDna = 0;
   let totalDnaGe6 = 0;
   const holdRatios = { NORMAL: [], HARD: [], MAXIMUM: [] };
+  const mobNps = { NORMAL: [], HARD: [], MAXIMUM: [] };
 
   for (const file of packFiles) {
     const packJson = JSON.parse(await readFile(new URL(`djxsl/charts/packs/${file}`, root), 'utf8'));
@@ -302,6 +303,9 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
         const holdCount = counts.holds + (counts.sideHolds || 0);
         holdRatios[normalized.difficulty].push(counts.total > 0 ? holdCount / counts.total : 0);
       }
+      if (normalized.platform === 'mobile' && normalized.mode === 'M8' && mobNps[normalized.difficulty]) {
+        mobNps[normalized.difficulty].push(counts.total / Math.max(1, normalized.durationMs / 1000));
+      }
     }
   }
   assert.equal(packChartCount, 1664, '32 packs should contain 1664 generated charts');
@@ -313,6 +317,11 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   const hardAvgHold = avg(holdRatios.HARD);
   assert.ok(normalAvgHold <= 0.12, `NORMAL avg hold ratio ${normalAvgHold.toFixed(4)} must be <= 0.12`);
   assert.ok(hardAvgHold <= 0.145, `HARD avg hold ratio ${hardAvgHold.toFixed(4)} must be <= 0.145`);
+
+  // 手机 M8 难度梯度断言（对标 Cytus II / Project SEKAI / Deemo）
+  assert.ok(avg(mobNps.NORMAL) >= 2.4, `M8 NORMAL avg NPS ${avg(mobNps.NORMAL).toFixed(2)} must be >= 2.4`);
+  assert.ok(avg(mobNps.HARD) >= 4.8, `M8 HARD avg NPS ${avg(mobNps.HARD).toFixed(2)} must be >= 4.8`);
+  assert.ok(avg(mobNps.MAXIMUM) >= 6.0, `M8 MAXIMUM avg NPS ${avg(mobNps.MAXIMUM).toFixed(2)} must be >= 6.0`);
 
   // 校验全部 16 张独立手写 SC 谱面
   const chartDirEntries = await readdir(new URL('djxsl/charts/', root));
@@ -329,6 +338,11 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
     assert.deepEqual(errs, [], `standalone SC ${file} invalid: ${errs.join('; ')}`);
     const density = computeChartDensity(normalized, 36);
     assert.equal(density.bins.length, 36);
+    if (file.startsWith('mob-sc-')) {
+      const nps = normalized.notes.length / Math.max(1, normalized.durationMs / 1000);
+      assert.ok(normalized.level >= 13, `${file} level ${normalized.level} must be >= 13`);
+      assert.ok(nps >= 7.0, `${file} NPS ${nps.toFixed(2)} must be >= 7.0`);
+    }
   }
 
   // 验证 loadChartManifest 双端严格隔离
@@ -760,7 +774,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
   assert.match(djHtml, /href="style\.css\?v=11"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=13"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=14"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
 
   // CSS 无手机竖屏适配媒体查询，含 .mobile-portrait-gate
