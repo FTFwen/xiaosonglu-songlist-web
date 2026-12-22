@@ -146,7 +146,12 @@ export function normalizeChart(raw) {
         ...spanField,
       });
     } else if (rawType === 'catch') {
-      notes.push({ id, timeMs, lane, type: 'catch', ...spanField });
+      if (isM8) {
+        notes.push({ id, timeMs, lane, type: 'catch', ...spanField });
+      } else {
+        // PC 模式已取消 catch 滑键，自动兼容归并为 tap 普通音符
+        notes.push({ id, timeMs, lane, type: 'tap', ...spanField });
+      }
     } else if (rawType === 'critical') {
       notes.push({ id, timeMs, lane, type: 'critical', ...spanField });
     } else {
@@ -224,6 +229,10 @@ export function validateChart(chart) {
     }
     if (isM8 && (n.type === 'side' || n.type === 'side_hold')) {
       errors.push(`M8 模式不允许侧轨音符: ${n.type}`);
+      continue;
+    }
+    if (!isM8 && n.type === 'catch') {
+      errors.push(`PC 模式不支持 catch 滑键`);
       continue;
     }
     if (n.timeMs < 0 || n.timeMs > chart.durationMs) {

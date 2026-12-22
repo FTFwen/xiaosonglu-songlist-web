@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
   <header class="topbar">
@@ -106,127 +106,211 @@
           </div>
         </div>
 
-        <!-- 右栏：常驻舞台预览台 -->
-        <aside class="hall-preview-pane" aria-label="选中曲目舞台预览">
+        <!-- 右栏：常驻舞台预览台（PC 完整呈现含榜单；手机横屏首屏精简 + 下滑看榜单与详情） -->
+        <aside class="hall-preview-pane" id="hallPreviewPane" aria-label="选中曲目舞台预览">
           <div class="stage-deck" id="stageDeck">
-            <div class="deck-hero">
-              <div class="vinyl-stage">
-                <div class="vinyl-sleeve" id="previewVinyl">
-                  <div class="vinyl-disc">
-                    <div class="vinyl-grooves"></div>
-                    <div class="vinyl-label">
-                      <span class="vinyl-label-bpm" id="previewVinylBpm">--</span>
-                      <span class="vinyl-label-unit">BPM</span>
+            <!-- 首屏核心区：歌曲 / 难度选择 / 开始打歌 -->
+            <div class="deck-initial-fold" id="deckInitialFold">
+              <div class="deck-hero">
+                <div class="vinyl-stage">
+                  <div class="vinyl-sleeve" id="previewVinyl">
+                    <div class="vinyl-disc">
+                      <div class="vinyl-grooves"></div>
+                      <div class="vinyl-label">
+                        <span class="vinyl-label-bpm" id="previewVinylBpm">--</span>
+                        <span class="vinyl-label-unit">BPM</span>
+                      </div>
                     </div>
+                    <div class="vinyl-lang-chip" id="previewVinylLang">—</div>
                   </div>
-                  <div class="vinyl-lang-chip" id="previewVinylLang">—</div>
+                  <button type="button" class="btn btn-sm preview-audio-btn" id="previewAudioBtn" disabled>
+                    🔊 试听片段
+                  </button>
                 </div>
-                <button type="button" class="btn btn-sm preview-audio-btn" id="previewAudioBtn" disabled>
-                  🔊 试听片段
-                </button>
-              </div>
 
-              <div class="deck-meta">
-                <div class="deck-meta-eyebrow">
-                  <span id="previewStatusBadge" class="status-badge">未制谱</span>
-                  <span id="previewHandcraftedBadge" class="handcrafted-badge" hidden>✦ 特制手写谱</span>
-                  <span id="previewFavBadge" class="fav-chip" hidden>♥ 中意收藏</span>
-                </div>
-                <h1 class="deck-title" id="previewSongTitle">请选择曲目</h1>
-                <div class="deck-artist" id="previewSongArtist">—</div>
-                <div class="deck-tags" id="previewSongTags"></div>
-              </div>
-            </div>
-
-            <!-- 多谱面 / 难度切换胶囊 -->
-            <div class="deck-block">
-              <div class="deck-block-label">
-                <span id="previewChartBlockTitle">可用谱面 / 难度（4B / 6B）</span>
-                <span class="deck-block-hint" id="previewChartHint"></span>
-              </div>
-              <div class="chart-pills" id="previewChartPills"></div>
-              <div class="chart-meta-strip" id="previewChartMetaRow" hidden>
-                <span class="chart-meta-chip" id="previewConstChip">—</span>
-                <span class="chart-meta-chip is-engine" id="previewGeneratorChip">—</span>
-              </div>
-              <blockquote class="chart-comment-box" id="previewChartComment" hidden></blockquote>
-            </div>
-
-            <!-- 谱面数据与 NPS 密度曲线 -->
-            <div class="deck-block" id="previewDensityBlock">
-              <div class="deck-block-label">
-                <span>谱面参数与音符密度 (NPS)</span>
-                <span class="deck-nps-summary" id="previewNpsSummary">—</span>
-              </div>
-              <div class="deck-stats-grid" id="previewStatsGrid">
-                <div class="mini-stat"><span>BPM</span><b id="statBpm">—</b></div>
-                <div class="mini-stat"><span>时长</span><b id="statDuration">—</b></div>
-                <div class="mini-stat"><span>物量</span><b id="statNotes">—</b></div>
-                <div class="mini-stat"><span>等级 / 定数</span><b id="statLevel">—</b></div>
-              </div>
-              <div class="ratio-bar-wrap" id="previewRatioWrap" hidden>
-                <div class="ratio-bar" aria-label="音符类型占比">
-                  <span class="ratio-seg seg-tap" id="ratioTap"></span>
-                  <span class="ratio-seg seg-hold" id="ratioHold"></span>
-                  <span class="ratio-seg seg-side" id="ratioSide"></span>
-                  <span class="ratio-seg seg-side-hold" id="ratioSideHold"></span>
-                  <span class="ratio-seg seg-catch" id="ratioCatch"></span>
-                  <span class="ratio-seg seg-critical" id="ratioCritical"></span>
-                </div>
-                <div class="ratio-legend" id="ratioLegend"></div>
-              </div>
-              <div class="nps-chart-box" id="npsChartBox">
-                <div class="nps-empty" id="npsEmptyHint">当前曲目暂无谱面，可在编辑器中快速新建</div>
-                <svg class="nps-svg" id="npsSvg" viewBox="0 0 360 88" preserveAspectRatio="none" aria-label="NPS 音符密度曲线" hidden></svg>
-              </div>
-            </div>
-
-            <!-- 个人最佳成绩卡 -->
-            <div class="deck-block score-block" id="previewScoreBlock">
-              <div class="deck-block-label">
-                <span>个人最佳成绩</span>
-                <span class="score-archive-tag" id="previewArchiveTag"></span>
-              </div>
-              <div class="score-card-body" id="previewScoreBody">
-                <div class="score-grade-orb" id="bestGradeOrb">—</div>
-                <div class="score-main">
-                  <div class="score-num" id="bestScoreNum">0000000</div>
-                  <div class="score-sub">
-                    <span id="bestRateText">RATE —</span>
-                    <span id="bestLampBadge" class="lamp-badge lamp-none">未游玩</span>
-                    <span id="bestPlayCount">0 次</span>
+                <div class="deck-meta">
+                  <div class="deck-meta-eyebrow">
+                    <span id="previewStatusBadge" class="status-badge">未制谱</span>
+                    <span id="previewHandcraftedBadge" class="handcrafted-badge" hidden>✦ 特制手写谱</span>
+                    <span id="previewFavBadge" class="fav-chip" hidden>♥ 中意收藏</span>
                   </div>
+                  <h1 class="deck-title" id="previewSongTitle">请选择曲目</h1>
+                  <div class="deck-artist" id="previewSongArtist">—</div>
+                  <div class="deck-tags" id="previewSongTags"></div>
                 </div>
               </div>
-              <button type="button" class="score-bind-link" id="previewBindArchiveBtn" hidden>
-                尚未绑定存档，点击绑定或新建以同步云端成绩 →
+
+              <!-- 多谱面 / 难度切换胶囊 -->
+              <div class="deck-block deck-diff-block">
+                <div class="deck-block-label">
+                  <span id="previewChartBlockTitle">可用谱面 / 难度（4B / 6B）</span>
+                  <span class="deck-block-hint" id="previewChartHint"></span>
+                </div>
+                <div class="chart-pills" id="previewChartPills"></div>
+                <div class="chart-meta-strip" id="previewChartMetaRow" hidden>
+                  <span class="chart-meta-chip" id="previewConstChip">—</span>
+                  <span class="chart-meta-chip is-engine" id="previewGeneratorChip">—</span>
+                </div>
+              </div>
+
+              <!-- 主操作 -->
+              <div class="deck-actions">
+                <button type="button" class="btn btn-primary btn-play-cta" id="previewPlayBtn" disabled>▶ 开始打歌</button>
+                <button type="button" class="btn btn-edit-cta" id="previewEditBtn">🛠️ 新建谱面</button>
+              </div>
+
+              <!-- 手机横屏专属下滑提示条 -->
+              <button type="button" class="mobile-scroll-cue" id="mobilePreviewScrollCue" aria-label="下滑查看排行榜与谱面详情">
+                <span>下滑查看排行榜与谱面信息</span>
+                <span class="scroll-cue-arrow" aria-hidden="true">⌄</span>
               </button>
             </div>
 
-            <!-- 段位排位开关与实时资格提示 -->
-            <div class="ranked-toggle-box" id="previewRankedBox">
-              <label class="ranked-switch-row">
-                <span class="ranked-switch-label">🏆 计入段位排位</span>
-                <input type="checkbox" class="ranked-switch-input" id="previewRankedToggle" switch checked>
-              </label>
-              <div class="ranked-status-text" id="previewRankedStatus">选择官方谱面后显示段位计分资格</div>
-            </div>
+            <!-- 详情与榜单区：个人最佳 / 我的排名 / TOP 5 / 谱面信息 / 段位排位 -->
+            <div class="deck-details-fold" id="deckDetailsFold">
+              <!-- 个人最佳成绩与单曲 TOP 5 排行榜 -->
+              <div class="deck-block score-block score-rank-block" id="previewScoreBlock">
+                <div class="deck-block-label">
+                  <span>个人最佳与单曲排行</span>
+                  <div class="score-block-tools">
+                    <span class="score-archive-tag" id="previewArchiveTag"></span>
+                    <button type="button" class="score-rank-jump-btn" id="previewOpenRankBtn" hidden>完整榜 ↗</button>
+                  </div>
+                </div>
 
-            <!-- 主操作 -->
-            <div class="deck-actions">
-              <button type="button" class="btn btn-primary btn-play-cta" id="previewPlayBtn" disabled>▶ 开始打歌</button>
-              <button type="button" class="btn btn-edit-cta" id="previewEditBtn">🛠️ 新建谱面</button>
+                <div class="score-self-row" id="previewScoreBody">
+                  <div class="score-grade-orb" id="bestGradeOrb">—</div>
+                  <div class="score-main">
+                    <div class="score-num" id="bestScoreNum">0000000</div>
+                    <div class="score-sub">
+                      <span id="bestRateText">RATE —</span>
+                      <span id="bestLampBadge" class="lamp-badge lamp-none">未游玩</span>
+                      <span id="bestPlayCount">0 次</span>
+                    </div>
+                  </div>
+                  <div class="self-rank-pill" id="previewSelfRankPill" aria-label="当前谱面我的排名">
+                    <span class="self-rank-label">我的排名</span>
+                    <strong class="self-rank-value" id="previewSelfRankValue">—</strong>
+                    <span class="self-rank-sub" id="previewSelfRankSub">加载中</span>
+                  </div>
+                </div>
+
+                <button type="button" class="score-bind-link" id="previewBindArchiveBtn" hidden>
+                  尚未绑定存档，点击绑定或新建以同步云端成绩 →
+                </button>
+
+                <div class="preview-lb-section" id="previewTop5Section">
+                  <div class="preview-lb-head">
+                    <span>本谱面 TOP 5</span>
+                    <span class="preview-lb-meta" id="previewTop5Meta">—</span>
+                  </div>
+                  <div class="preview-lb-list" id="previewTop5List" role="list" aria-label="当前谱面排行榜前五名">
+                    <div class="preview-lb-empty">选择官方谱面后显示 TOP 5 榜单</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 谱面信息与 NPS 密度曲线 -->
+              <div class="deck-block deck-density-block" id="previewDensityBlock">
+                <div class="deck-block-label">
+                  <span>谱面信息与音符密度 (NPS)</span>
+                  <span class="deck-nps-summary" id="previewNpsSummary">—</span>
+                </div>
+                <blockquote class="chart-comment-box" id="previewChartComment" hidden></blockquote>
+                <div class="deck-stats-grid" id="previewStatsGrid">
+                  <div class="mini-stat"><span>BPM</span><b id="statBpm">—</b></div>
+                  <div class="mini-stat"><span>时长</span><b id="statDuration">—</b></div>
+                  <div class="mini-stat"><span>物量</span><b id="statNotes">—</b></div>
+                  <div class="mini-stat"><span>等级 / 定数</span><b id="statLevel">—</b></div>
+                </div>
+                <div class="ratio-bar-wrap" id="previewRatioWrap" hidden>
+                  <div class="ratio-bar" aria-label="音符类型占比">
+                    <span class="ratio-seg seg-tap" id="ratioTap"></span>
+                    <span class="ratio-seg seg-hold" id="ratioHold"></span>
+                    <span class="ratio-seg seg-side" id="ratioSide"></span>
+                    <span class="ratio-seg seg-side-hold" id="ratioSideHold"></span>
+                    <span class="ratio-seg seg-catch" id="ratioCatch"></span>
+                    <span class="ratio-seg seg-critical" id="ratioCritical"></span>
+                  </div>
+                  <div class="ratio-legend" id="ratioLegend"></div>
+                </div>
+                <div class="nps-chart-box" id="npsChartBox">
+                  <div class="nps-empty" id="npsEmptyHint">当前曲目暂无谱面，可在编辑器中快速新建</div>
+                  <svg class="nps-svg" id="npsSvg" viewBox="0 0 360 88" preserveAspectRatio="none" aria-label="NPS 音符密度曲线" hidden></svg>
+                </div>
+              </div>
+
+              <!-- 段位排位开关与实时资格提示 -->
+              <div class="ranked-toggle-box" id="previewRankedBox">
+                <label class="ranked-switch-row">
+                  <span class="ranked-switch-label">🏆 计入段位排位</span>
+                  <input type="checkbox" class="ranked-switch-input" id="previewRankedToggle" switch checked>
+                </label>
+                <div class="ranked-status-text" id="previewRankedStatus">选择官方谱面后显示段位计分资格</div>
+              </div>
+
+              <!-- 手机横屏下滑区保留编辑入口 -->
+              <button type="button" class="btn mobile-edit-chart-btn" id="mobileEditChartBtn">🛠️ 编辑谱面</button>
             </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 视图 2：游玩模式 -->
+    <!-- 视图 2：游玩模式（PC 端全屏居中机台布局 × 小松绿森系背景） -->
     <section class="view-panel" id="view-play" aria-label="游玩模式">
       <div class="play-stage" id="playStage">
+        <div class="play-bg-layer" id="playBgLayer" aria-hidden="true"></div>
+        <div class="play-bg-scrim" id="playBgScrim" aria-hidden="true"></div>
+
         <canvas id="gameCanvas" aria-label="DJ.xsl 音游游玩画布"></canvas>
         <canvas id="gameHudCanvas" aria-hidden="true"></canvas>
+
+        <!-- PC 端极简角标 HUD（居中机台外围，无常驻侧边栏） -->
+        <div class="pc-play-hud" id="pcPlayHud">
+          <div class="pc-hud-corner-left">
+            <div class="pc-hud-song" id="pcHudSong">未选择曲目</div>
+            <div class="pc-hud-meta">
+              <span id="pcHudMeta">—</span>
+              <span class="pc-hud-sep">·</span>
+              <span class="pc-hud-section" id="hudSection">—</span>
+            </div>
+          </div>
+
+          <div class="pc-hud-corner-right">
+            <button type="button" class="pc-corner-btn" id="btnOpenPlaySettings" title="打开流速、背景亮度与自定义键位设置">⚙ 设置</button>
+            <button type="button" class="pc-corner-btn" id="btnPauseGame" title="暂停演奏 (Esc)">⏸ 暂停</button>
+            <button type="button" class="pc-corner-btn" id="btnRestartGame" title="重新开始 (R)">↻ 重开</button>
+          </div>
+
+          <aside class="pc-hud-judge-float" id="pcJudgeFloat" hidden aria-label="实时判定统计">
+            <div class="hud-label">实时判定</div>
+            <div class="judge-grid" id="hudJudgeGrid">
+              <div><span>MAX 100%</span><span id="cnt100">0</span></div>
+              <div><span>MAX 90%</span><span id="cnt90">0</span></div>
+              <div><span>MAX 80%</span><span id="cnt80">0</span></div>
+              <div><span>MAX 70%</span><span id="cnt70">0</span></div>
+              <div><span>MAX 50%</span><span id="cnt50">0</span></div>
+              <div><span>MAX 1%</span><span id="cnt1">0</span></div>
+              <div><span>BREAK</span><span id="cntBreak">0</span></div>
+              <div><span>SIDE MISS</span><span id="cntSideMiss">0</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- PC 端暂停浮层 -->
+        <div class="play-overlay" id="pcPauseOverlay" hidden>
+          <div class="overlay-card pc-pause-card">
+            <h2>已暂停</h2>
+            <p class="overlay-sub" id="pcPauseMeta">—</p>
+            <div class="overlay-actions pc-pause-actions">
+              <button type="button" class="btn btn-primary" id="btnPcResume">▶ 继续游玩</button>
+              <button type="button" class="btn" id="btnPcPauseSettings">⚙ 流速与键位设置</button>
+              <button type="button" class="btn" id="btnPcPauseRestart">↻ 重新开始</button>
+              <button type="button" class="btn" id="btnPcPauseExit">← 返回选曲大厅</button>
+            </div>
+          </div>
+        </div>
 
         <!-- 手机专属悬浮触控 HUD（仅 mobile 显示） -->
         <div class="mobile-play-hud" id="mobilePlayHud" hidden>
@@ -279,7 +363,7 @@
             <h2 id="startSongTitle">未选择曲目</h2>
             <p class="overlay-sub" id="startSongMeta">—</p>
             <p class="overlay-sub key-summary-line" id="startKeySummary">
-              4B: <strong>D F J K</strong> · 6B: <strong>S D F J K L</strong> · 最左 / 最右独立侧轨：<strong>L⇧ / R⇧</strong>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连） · 滑键: 按住主轨或点按 · 重音: 主轨键（±48ms 宽判+2.2×Fever）· 长条按至尾端满分，提前松手判 BREAK
+              4B: <strong>D F J K</strong> · 6B: <strong>S D F J K L</strong> · 左右侧轨：<strong>L⇧ / R⇧</strong>（漏按只扣准度不断连） · 支持<strong>多键同按长条（如 DF / JK）</strong>，按住至尾端满分，提前松手判 BREAK · 重音：主轨键（±48ms 宽判 + 2.2× Fever）
             </p>
 
             <!-- 同步的排位开关与过简单提示 -->
@@ -321,6 +405,7 @@
 
             <div class="overlay-actions">
               <button type="button" class="btn btn-primary" id="btnStartGame">开始游玩</button>
+              <button type="button" class="btn" id="btnStartSettings">⚙ 设置流速与键位</button>
               <button type="button" class="btn" id="btnRetryPreload" hidden>重试加载音频</button>
               <button type="button" class="btn" id="btnStartEdit">打开谱面编辑器</button>
               <button type="button" class="btn" id="btnStartToSelect">返回选曲大厅</button>
@@ -373,99 +458,6 @@
           </div>
         </div>
       </div>
-
-      <aside class="play-sidebar">
-        <div class="hud-card">
-          <div class="hud-label">Score (Max 1,000,000)</div>
-          <div class="hud-score" id="hudScore">0000000</div>
-          <div class="hud-row">
-            <div>
-              <div class="hud-label">Rate</div>
-              <div class="hud-rate" id="hudRate">100.00%</div>
-            </div>
-            <div style="text-align:right;">
-              <div class="hud-label">Grade</div>
-              <div class="hud-grade" id="hudGrade">S</div>
-            </div>
-          </div>
-          <div class="hud-row" style="font-size:12px;">
-            <span>COMBO <strong id="hudCombo" class="mono-strong">0</strong></span>
-            <span>MAX <strong id="hudMaxCombo" class="mono-strong">0</strong></span>
-          </div>
-          <div class="hud-row" style="font-size:11.5px;color:var(--gold);margin-top:10px;">
-            <span>FEVER <strong id="hudFeverMult">1X</strong></span>
-            <span id="hudSection">—</span>
-          </div>
-          <div class="fever-track"><div class="fever-fill" id="hudFeverFill"></div></div>
-        </div>
-
-        <div class="hud-card">
-          <div class="hud-label">判定统计</div>
-          <div class="judge-grid" id="hudJudgeGrid">
-            <div><span>MAX 100%</span><span id="cnt100">0</span></div>
-            <div><span>MAX 90%</span><span id="cnt90">0</span></div>
-            <div><span>MAX 80%</span><span id="cnt80">0</span></div>
-            <div><span>MAX 70%</span><span id="cnt70">0</span></div>
-            <div><span>MAX 50%</span><span id="cnt50">0</span></div>
-            <div><span>MAX 1%</span><span id="cnt1">0</span></div>
-            <div><span>BREAK</span><span id="cntBreak">0</span></div>
-            <div><span>SIDE MISS</span><span id="cntSideMiss">0</span></div>
-          </div>
-        </div>
-
-        <div class="hud-card settings-card">
-          <div class="hud-label">演奏设置</div>
-          <label class="setting-row">
-            <span>流速（Speed）: <strong id="speedValue">2.8x</strong></span>
-            <input type="range" id="speedRange" min="1.2" max="6.0" step="0.1" value="2.8">
-          </label>
-          <div class="setting-row">
-            <div class="setting-inline-head">
-              <label for="offsetRange">判定偏移（Offset）: <strong id="offsetValue">0 ms</strong></label>
-              <button type="button" class="btn btn-xs" id="openOffsetCalibBtn">校准向导</button>
-            </div>
-            <input type="range" id="offsetRange" min="-200" max="200" step="5" value="0">
-          </div>
-          <label class="setting-row">
-            <span>打击音量（Hit Vol）: <strong id="hitVolumeValue">70%</strong></span>
-            <input type="range" id="hitVolumeRange" min="0" max="100" step="5" value="70">
-          </label>
-          <label class="setting-row">
-            <span>轨道上挡板（Lane Cover）: <strong id="laneCoverValue">0%</strong></span>
-            <input type="range" id="laneCoverRange" min="0" max="60" step="2" value="0">
-          </label>
-          <label class="setting-row">
-            <span>舞台暗化度（BG Dim）: <strong id="bgDimValue">15%</strong></span>
-            <input type="range" id="bgDimRange" min="0" max="100" step="5" value="15">
-          </label>
-          <label class="checkbox-row">
-            <input type="checkbox" id="autoFeverCheck" checked>
-            <span>Auto Fever（取消勾选后按 Space 触发）</span>
-          </label>
-          <label class="checkbox-row">
-            <input type="checkbox" id="hitSoundCheck" checked>
-            <span>按键打击音效</span>
-          </label>
-          <button type="button" class="btn btn-sm" id="openKeybindBtn">⌨ 自定义键位</button>
-          <div class="play-controls">
-            <button type="button" class="btn btn-sm" id="btnPauseGame">暂停 / 继续</button>
-            <button type="button" class="btn btn-sm" id="btnRestartGame">重开 (R)</button>
-          </div>
-        </div>
-
-        <div class="hud-card key-legend" id="playKeyLegend">
-          <div class="hud-label" style="margin-bottom:6px;">键位与音符说明</div>
-          <div id="keyLegend4B">4B 主轨：<kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd></div>
-          <div id="keyLegend6B">6B 主轨：<kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></div>
-          <div id="keyLegendSide">最左 / 最右独立侧轨：<kbd>L⇧</kbd> / <kbd>R⇧</kbd>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连）</div>
-          <div>暂停：<kbd>Esc</kbd> · 重开：<kbd>R</kbd> · Fever：<kbd>Space</kbd></div>
-          <div class="key-legend-note">
-            • <strong>长按 / 飞翼长按 Side Hold</strong>：长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK（侧轨判 SIDE MISS）。<br>
-            • <strong>Catch 滑键</strong>（翠青菱形）：按住轨道滑过自动接音 100%，亦可在窗口内直接按下。<br>
-            • <strong>Critical 黄金重音</strong>（亮金双翼）：满判窗口放宽至 ±48ms，并给予 2.2× Fever 充能！
-          </div>
-        </div>
-      </aside>
     </section>
 
     <!-- 视图 3：内置谱面编辑器 -->
@@ -537,7 +529,7 @@
           </div>
           <div class="note-type-picker" role="group" aria-label="放置音符类型">
             <button type="button" class="btn btn-xs note-type-btn active" data-note-type="tap">Tap 普通</button>
-            <button type="button" class="btn btn-xs note-type-btn is-catch" data-note-type="catch">Catch 滑键</button>
+            <button type="button" class="btn btn-xs note-type-btn is-catch" id="editorNoteCatchBtn" data-note-type="catch" hidden>Catch 滑键</button>
             <button type="button" class="btn btn-xs note-type-btn is-critical" data-note-type="critical">Critical 重音</button>
           </div>
           <div class="editor-span-picker" id="editorSpanPicker" role="group" aria-label="音符跨度" hidden>
@@ -771,37 +763,108 @@
     </div>
   </dialog>
 
-  <!-- 原生对话框 3：自定义键位 -->
-  <dialog id="keybindDialog" class="xsl-dialog dialog-compact" closedby="any" aria-labelledby="keybindDialogTitle">
+  <!-- 原生对话框 3：统一游玩设置与自定义键位（轻薄遮罩，便于实时预览背景亮度） -->
+  <dialog id="playSettingsDialog" class="xsl-dialog play-settings-dialog" closedby="any" aria-labelledby="playSettingsTitle">
     <div class="dialog-header">
       <div>
-        <h2 id="keybindDialogTitle">自定义键位</h2>
-        <p class="dialog-sub">点击任一轨道按键框，然后按下键盘上的目标按键即可绑定（自动保存至本机）。</p>
+        <h2 id="playSettingsTitle">游玩设置 · 流速、背景亮度与键位</h2>
+        <p class="dialog-sub">所有改动即时生效并自动保存至本机；拖动背景亮度时可直接观察后方森系舞台。</p>
       </div>
       <form method="dialog">
-        <button type="submit" class="dialog-close-btn" aria-label="关闭键位设置">×</button>
+        <button type="submit" class="dialog-close-btn" aria-label="关闭游玩设置">×</button>
       </form>
     </div>
 
-    <div class="keybind-groups">
-      <div class="keybind-group">
-        <div class="keybind-group-title">4B 主轨</div>
-        <div class="keybind-row" id="keybindRow4B"></div>
+    <div class="settings-modal-grid">
+      <div class="settings-section">
+        <div class="settings-section-title">舞台与手感</div>
+
+        <div class="setting-row">
+          <div class="setting-inline-head">
+            <label for="speedRange">流速（Speed）: <strong id="speedValue">2.8x</strong></label>
+            <div class="speed-step-btns">
+              <button type="button" class="btn btn-xs" id="speedDecBtn" aria-label="降低流速">-0.1</button>
+              <button type="button" class="btn btn-xs" id="speedIncBtn" aria-label="提高流速">+0.1</button>
+            </div>
+          </div>
+          <input type="range" id="speedRange" min="1.2" max="6.0" step="0.1" value="2.8">
+        </div>
+
+        <label class="setting-row">
+          <span>背景亮度（BG Brightness）: <strong id="bgBrightnessValue">65%</strong></span>
+          <input type="range" id="bgBrightnessRange" min="0" max="100" step="5" value="65">
+          <span class="setting-scale-hint">0% 深森暗幕 · 100% 明亮原画</span>
+        </label>
+
+        <div class="setting-row">
+          <div class="setting-inline-head">
+            <label for="offsetRange">判定偏移（Offset）: <strong id="offsetValue">0 ms</strong></label>
+            <button type="button" class="btn btn-xs" id="openOffsetCalibBtn">校准向导</button>
+          </div>
+          <input type="range" id="offsetRange" min="-200" max="200" step="5" value="0">
+        </div>
+
+        <label class="setting-row">
+          <span>轨道上挡板（Lane Cover）: <strong id="laneCoverValue">0%</strong></span>
+          <input type="range" id="laneCoverRange" min="0" max="60" step="2" value="0">
+        </label>
+
+        <label class="setting-row">
+          <span>打击音量（Hit Vol）: <strong id="hitVolumeValue">70%</strong></span>
+          <input type="range" id="hitVolumeRange" min="0" max="100" step="5" value="70">
+        </label>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoFeverCheck" checked>
+          <span>Auto Fever（取消勾选后按 Space 触发）</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="hitSoundCheck" checked>
+          <span>按键打击音效</span>
+        </label>
+        <label class="checkbox-row">
+          <input type="checkbox" id="showJudgeHudCheck">
+          <span>在左下角显示实时判定明细</span>
+        </label>
       </div>
-      <div class="keybind-group">
-        <div class="keybind-group-title">6B 主轨</div>
-        <div class="keybind-row" id="keybindRow6B"></div>
-      </div>
-      <div class="keybind-group">
-        <div class="keybind-group-title">左右侧轨 (Side)</div>
-        <div class="keybind-row" id="keybindRowSide"></div>
+
+      <div class="settings-section">
+        <div class="settings-section-title-row">
+          <span class="settings-section-title">自定义键位</span>
+          <button type="button" class="btn btn-xs" id="keybindResetBtn">恢复默认</button>
+        </div>
+        <p class="dialog-sub" style="margin-bottom:6px;">点击轨道框后按下目标键盘按键即可绑定（Esc 保留用于暂停/关闭）。</p>
+
+        <div class="keybind-groups">
+          <div class="keybind-group">
+            <div class="keybind-group-title">4B 主轨</div>
+            <div class="keybind-row" id="keybindRow4B"></div>
+          </div>
+          <div class="keybind-group">
+            <div class="keybind-group-title">6B 主轨</div>
+            <div class="keybind-row" id="keybindRow6B"></div>
+          </div>
+          <div class="keybind-group">
+            <div class="keybind-group-title">左右侧轨 (Side)</div>
+            <div class="keybind-row" id="keybindRowSide"></div>
+          </div>
+        </div>
+
+        <div class="dialog-inline-hint" id="keybindHintText">提示：点击任意槽位开始监听按键。</div>
+
+        <div class="settings-legend-box" id="playKeyLegend">
+          <div id="keyLegend4B">4B 主轨：<kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd></div>
+          <div id="keyLegend6B">6B 主轨：<kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></div>
+          <div id="keyLegendSide">左右侧轨：<kbd>L⇧</kbd> / <kbd>R⇧</kbd>（漏按不断连）</div>
+          <div class="key-legend-note">
+            • <strong>双押长条 Hold</strong>：如 DF / JK 同按至尾端满分，提前松手仅判该轨 BREAK。<br>
+            • <strong>Critical 黄金重音</strong>：±48ms 宽判 + 2.2× Fever 充能。
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="dialog-inline-hint" id="keybindHintText">提示：Esc 保留为系统关闭弹窗/暂停键，请勿绑定到轨道。</div>
-
-    <div class="dialog-footer dialog-footer-spread">
-      <button type="button" class="btn btn-sm" id="keybindResetBtn">恢复默认键位</button>
+    <div class="dialog-footer">
       <form method="dialog">
         <button type="submit" class="btn btn-primary btn-sm">完成</button>
       </form>
@@ -824,6 +887,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=15"></script>
+  <script type="module" src="js/main.js?v=19"></script>
 </body>
 </html>

@@ -281,6 +281,9 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   let packChartCount = 0;
   let globalMaxDna = 0;
   let totalDnaGe6 = 0;
+  let pcPackCatches = 0;
+  let pcChordHoldGroups = 0;
+  let mobPackCatches = 0;
   const holdRatios = { NORMAL: [], HARD: [], MAXIMUM: [] };
   const mobNps = { NORMAL: [], HARD: [], MAXIMUM: [] };
 
@@ -294,6 +297,21 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       assert.deepEqual(errs, [], `pack chart ${file}:${chartId} invalid: ${errs.join('; ')}`);
       const counts = countNoteTypes(normalized.notes);
       assert.equal(Object.prototype.hasOwnProperty.call(counts, 'mines'), false);
+
+      if (normalized.platform === 'pc') {
+        pcPackCatches += counts.catches;
+        const holdByTime = new Map();
+        for (const n of normalized.notes) {
+          if (n.type === 'hold' && typeof n.lane === 'number') {
+            holdByTime.set(n.timeMs, (holdByTime.get(n.timeMs) || 0) + 1);
+          }
+        }
+        for (const cnt of holdByTime.values()) {
+          if (cnt >= 2) pcChordHoldGroups += 1;
+        }
+      } else {
+        mobPackCatches += counts.catches;
+      }
 
       const maxDna = maxDnaRunOf(normalized.notes);
       if (maxDna > globalMaxDna) globalMaxDna = maxDna;
@@ -309,6 +327,10 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
     }
   }
   assert.equal(packChartCount, 1664, '32 packs should contain 1664 generated charts');
+  assert.equal(pcPackCatches, 0, `PC packs must contain 0 catch notes, found ${pcPackCatches}`);
+  assert.ok(mobPackCatches > 0, 'Mobile M8 packs must keep catch notes');
+  assert.ok(pcChordHoldGroups >= 1000, `PC packs should include rich multi-key chord holds (>=1000 groups), got ${pcChordHoldGroups}`);
+  assert.ok(indexPc.charts.every((c) => Number(c.counts?.catches || 0) === 0), 'index-pc.json must report 0 catch notes for every PC chart');
   assert.equal(totalDnaGe6, 0, `expected 0 charts with DNA>=6, found ${totalDnaGe6}`);
   assert.ok(globalMaxDna <= 5, `expected global_max_dna <= 5, got ${globalMaxDna}`);
 
@@ -329,6 +351,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.equal(scFiles.length, 16, 'must have exactly 16 standalone handcrafted SC charts');
   assert.equal(chartDirEntries.filter((f) => /^(song|gen)-.+\.json$/.test(f)).length, 0, 'no legacy song-*.json or loose gen-*.json allowed');
 
+  let pcScChordHoldGroups = 0;
   for (const file of scFiles) {
     const rawChart = JSON.parse(await readFile(new URL(`djxsl/charts/${file}`, root), 'utf8'));
     assert.equal(rawChart.handcrafted, true);
@@ -342,8 +365,38 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       const nps = normalized.notes.length / Math.max(1, normalized.durationMs / 1000);
       assert.ok(normalized.level >= 13, `${file} level ${normalized.level} must be >= 13`);
       assert.ok(nps >= 7.0, `${file} NPS ${nps.toFixed(2)} must be >= 7.0`);
+    } else {
+      assert.ok((rawChart.notes || []).every((n) => String(n?.type || '').toLowerCase() !== 'catch'), `PC SC ${file} must have 0 catch notes`);
+      const holdByTime = new Map();
+      for (const n of normalized.notes) {
+        if (n.type === 'hold' && typeof n.lane === 'number') {
+          holdByTime.set(n.timeMs, (holdByTime.get(n.timeMs) || 0) + 1);
+        }
+      }
+      for (const cnt of holdByTime.values()) {
+        if (cnt >= 2) pcScChordHoldGroups += 1;
+      }
     }
   }
+  assert.ok(pcScChordHoldGroups >= 100, `PC SC charts should include multi-key chord holds (>=100 groups), got ${pcScChordHoldGroups}`);
+
+  // 验证 PC normalizeChart 将遗留 catch 归并为 tap，validateChart 拒绝 PC catch
+  const pcNormalized = normalizeChart({
+    id: 'pc-catch-compat',
+    songId: 0,
+    mode: '4B',
+    durationMs: 5000,
+    notes: [{ id: 'c1', timeMs: 1000, lane: 1, type: 'catch' }],
+  });
+  assert.equal(pcNormalized.notes[0].type, 'tap');
+  const pcRawErrors = validateChart({
+    id: 'pc-catch-reject',
+    songId: 0,
+    mode: '4B',
+    durationMs: 5000,
+    notes: [{ id: 'c1', timeMs: 1000, lane: 1, type: 'catch' }],
+  });
+  assert.ok(pcRawErrors.some((e) => e.includes('catch')));
 
   // 验证 loadChartManifest 双端严格隔离
   await withPatchedGlobals(
@@ -587,6 +640,54 @@ test('DJMaxGameEngine enforces hold/side_hold early-release penalty, 140ms forgi
     assert.equal(engine.counts.brk, 0, 'releasing key while paused must never penalize hold');
     assert.equal(engine.counts.j100, 1);
 
+    // 3g. PC 多键同按 Hold（如 DF 0+1 同按）：双按至尾端全满分；单轨提前松手只惩罚该轨
+    const chordHoldChart = normalizeChart({
+      id: 'chord-hold-df-jk',
+      songId: 0,
+      mode: '4B',
+      durationMs: 6000,
+      notes: [
+        { id: 'df0', timeMs: 1000, lane: 0, type: 'hold', endMs: 2000 },
+        { id: 'df1', timeMs: 1000, lane: 1, type: 'hold', endMs: 2000 },
+      ],
+    });
+    engine.setChart(chordHoldChart);
+    engine.ensureAudioContext();
+    engine.running = true;
+    engine.paused = false;
+    engine.audioStarted = true;
+    engine.startSongMs = 1000;
+    engine.startCtxTime = 0;
+    fakeAudioCtx.currentTime = 0;
+    engine.handleLanePress(0);
+    engine.handleLanePress(1);
+    assert.equal(engine.activeHolds.size, 2);
+    assert.equal(engine.counts.j100, 2);
+    engine.currentSongMs = 2050;
+    engine.updateGameplay(0.016);
+    assert.equal(engine.counts.j100, 2);
+    assert.equal(engine.counts.brk, 0);
+
+    // 单键提前松手只罚该轨，另一轨继续按住完结仍保满分
+    engine.setChart(chordHoldChart);
+    engine.ensureAudioContext();
+    engine.running = true;
+    engine.paused = false;
+    engine.audioStarted = true;
+    engine.startSongMs = 1000;
+    engine.startCtxTime = 0;
+    fakeAudioCtx.currentTime = 0;
+    engine.handleLanePress(0);
+    engine.handleLanePress(1);
+    fakeAudioCtx.currentTime = 0.5; // 1500ms < 2000 - 140
+    engine.handleLaneRelease(0);
+    assert.equal(engine.counts.brk, 1);
+    assert.equal(engine.counts.j100, 1);
+    engine.currentSongMs = 2050;
+    engine.updateGameplay(0.016);
+    assert.equal(engine.counts.brk, 1);
+    assert.equal(engine.counts.j100, 1);
+
     engine.destroy();
   });
 });
@@ -631,9 +732,9 @@ test('PC outer side tracks geometry, M8 symmetric right-edge hitbox, catch/criti
     engine.handleM8PointerDown(42, 3 + 2 + 0.70); // lane + span + 0.70 = 5.70
     assert.equal(engine.counts.j100, 1, 'M8 right-edge tolerance +0.70 must hit note');
 
-    // 4c. catch & critical 回归
-    engine.setChart(normalizeChart({
-      id: 'v04-catch-crit',
+    // 4c. PC catch 自动归并为 tap + critical 回归；M8 保留 catch 横滑接音
+    const compatChart = normalizeChart({
+      id: 'v05-pc-no-catch-crit',
       songId: 0,
       mode: '4B',
       durationMs: 5000,
@@ -642,21 +743,18 @@ test('PC outer side tracks geometry, M8 symmetric right-edge hitbox, catch/criti
         { id: 'cr1', timeMs: 2000, lane: 2, type: 'critical' },
         { id: 't1', timeMs: 3000, lane: 2, type: 'tap' },
       ],
-    }));
+    });
+    assert.equal(compatChart.notes[0].type, 'tap');
+    engine.setChart(compatChart);
     engine.ensureAudioContext();
     engine.running = true;
     engine.audioStarted = true;
-    engine.lanePressed.add(0);
-    engine.currentSongMs = 990;
-    engine.updateGameplay(0.016);
-    assert.equal(engine.counts.j100, 1);
-    const afterCatchFever = engine.feverGauge;
     engine.startSongMs = 2042;
     engine.startCtxTime = 0;
     fakeAudioCtx.currentTime = 0;
     engine.handleLanePress(2);
     assert.equal(engine.judgePop?.text, 'CRITICAL!');
-    const critDelta = engine.feverGauge - afterCatchFever;
+    const critDelta = engine.feverGauge;
     engine.startSongMs = 3000;
     fakeAudioCtx.currentTime = 0;
     const beforeTapFever = engine.feverGauge;
@@ -664,14 +762,83 @@ test('PC outer side tracks geometry, M8 symmetric right-edge hitbox, catch/criti
     const tapDelta = engine.feverGauge - beforeTapFever;
     assert.ok(Math.abs(critDelta / tapDelta - 2.2) < 0.01);
 
-    // 4d. ChartEditor 拒绝 mine 并回退 tap
+    // M8 catch 横滑接音
+    engine.setChart(normalizeChart({
+      id: 'v05-m8-catch',
+      songId: 0,
+      mode: 'M8',
+      platform: 'mobile',
+      durationMs: 5000,
+      notes: [{ id: 'mc1', timeMs: 1000, lane: 2, type: 'catch' }],
+    }));
+    engine.ensureAudioContext();
+    engine.running = true;
+    engine.audioStarted = true;
+    engine.activePointers.set(99, { x: 200, y: 500, lane: 2, laneFloat: 2.5, time: 0 });
+    engine.currentSongMs = 995;
+    engine.updateGameplay(0.016);
+    assert.equal(engine.counts.j100, 1);
+
+    // 4d. ChartEditor 在 PC 模式下拒绝 catch 与 mine 回退 tap；在 M8 模式下允许 catch
     const editor = new ChartEditor({ canvas: createMockCanvas() });
+    editor.chart = normalizeChart({ id: 'ed-pc', songId: 0, mode: '4B', durationMs: 5000, notes: [] });
     editor.setPlaceNoteType('catch');
-    assert.equal(editor.placeNoteType, 'catch');
+    assert.equal(editor.placeNoteType, 'tap');
     editor.setPlaceNoteType('critical');
     assert.equal(editor.placeNoteType, 'critical');
     editor.setPlaceNoteType('mine');
     assert.equal(editor.placeNoteType, 'tap');
+    editor.chart = normalizeChart({ id: 'ed-m8', songId: 0, mode: 'M8', platform: 'mobile', durationMs: 5000, notes: [] });
+    editor.setPlaceNoteType('catch');
+    assert.equal(editor.placeNoteType, 'catch');
+
+    // 3g. PC 多键同按 Hold（如 DF 0+1 同按）：双按至尾端全满分；单轨提前松手只惩罚该轨
+    const chordHoldChart = normalizeChart({
+      id: 'chord-hold-df-jk',
+      songId: 0,
+      mode: '4B',
+      durationMs: 6000,
+      notes: [
+        { id: 'df0', timeMs: 1000, lane: 0, type: 'hold', endMs: 2000 },
+        { id: 'df1', timeMs: 1000, lane: 1, type: 'hold', endMs: 2000 },
+      ],
+    });
+    engine.setChart(chordHoldChart);
+    engine.ensureAudioContext();
+    engine.running = true;
+    engine.paused = false;
+    engine.audioStarted = true;
+    engine.startSongMs = 1000;
+    engine.startCtxTime = 0;
+    fakeAudioCtx.currentTime = 0;
+    engine.handleLanePress(0);
+    engine.handleLanePress(1);
+    assert.equal(engine.activeHolds.size, 2);
+    assert.equal(engine.counts.j100, 2);
+    engine.currentSongMs = 2050;
+    engine.updateGameplay(0.016);
+    assert.equal(engine.counts.j100, 2);
+    assert.equal(engine.counts.brk, 0);
+
+    // 单键提前松手只罚该轨，另一轨继续按住完结仍保满分
+    engine.setChart(chordHoldChart);
+    engine.ensureAudioContext();
+    engine.running = true;
+    engine.paused = false;
+    engine.audioStarted = true;
+    engine.startSongMs = 1000;
+    engine.startCtxTime = 0;
+    fakeAudioCtx.currentTime = 0;
+    engine.handleLanePress(0);
+    engine.handleLanePress(1);
+    fakeAudioCtx.currentTime = 0.5; // 1500ms < 2000 - 140
+    engine.handleLaneRelease(0);
+    assert.equal(engine.counts.brk, 1);
+    assert.equal(engine.counts.j100, 1);
+    engine.currentSongMs = 2050;
+    engine.updateGameplay(0.016);
+    assert.equal(engine.counts.brk, 1);
+    assert.equal(engine.counts.j100, 1);
 
     engine.destroy();
   });
@@ -773,21 +940,48 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=12"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=15"/);
+  assert.match(djHtml, /href="style\.css\?v=16"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=19"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
+  // 选曲大厅右侧重构：个人最佳 + 自己排名 + TOP 5 榜单；手机横屏首屏精简 + 下滑详情区
+  for (const hallId of [
+    'hallPreviewPane', 'deckInitialFold', 'deckDetailsFold', 'mobilePreviewScrollCue',
+    'previewOpenRankBtn', 'previewSelfRankPill', 'previewTop5List', 'mobileEditChartBtn',
+  ]) {
+    assert.match(djHtml, new RegExp(`id="${hallId}"`), `missing #${hallId} in djxsl/index.html`);
+  }
+  assert.match(djCss, /\.score-rank-block\s*\{/);
+  assert.match(djCss, /\.preview-lb-row\s*\{/);
+  assert.match(djCss, /\.deck-initial-fold/);
+  assert.match(djCss, /\.deck-details-fold/);
+  assert.match(djCss, /\.mobile-scroll-cue/);
+  assert.match(djMain, /fetchSongLeaderboard\(opt\.id,\s*\{\s*limit:\s*5\s*\}\)/);
+  assert.match(djMain, /state\.previewRankCache\.clear\(\)/);
+  // PC 全屏居中机台布局契约：无右侧常驻侧边栏，含统一游玩设置弹窗与背景亮度调节
+  assert.doesNotMatch(djHtml, /class="play-sidebar"/);
+  assert.match(djHtml, /id="playSettingsDialog"/);
+  assert.match(djHtml, /id="bgBrightnessRange"/);
+  assert.match(djHtml, /id="pcPauseOverlay"/);
+  assert.match(djHtml, /id="editorNoteCatchBtn"[^>]*hidden/);
 
   // CSS 无手机竖屏适配媒体查询，含 .mobile-portrait-gate 与 3D matrix3d 画布规则
   assert.doesNotMatch(djCss, /@media\s*\(max-width:\s*768px\)\s*and\s*\(orientation:\s*portrait\)/i);
   assert.match(djCss, /\.mobile-portrait-gate\s*\{/);
   assert.match(djCss, /#gameCanvas\.is-perspective-3d\s*\{/);
   assert.match(djCss, /#gameHudCanvas\s*\{/);
+  assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（game-engine.js?v=10，其余 ?v=8）、统一默认流速 2.8、npsSvg setAttribute/removeAttribute、isMobilePortraitLocked()
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=10'/);
+  // main.js import 版本号（game-engine.js?v=12，chart-schema/chart-editor ?v=9，其余 ?v=8）、统一默认流速 2.8、npsSvg setAttribute/removeAttribute、isMobilePortraitLocked()
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=12'/);
+  assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=9'/);
+  assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=9'/);
+  // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
+  assert.match(djMain, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
+  assert.match(djMain, /querySelector\('\.keybind-slot\.listening'\)/);
+  assert.match(djMain, /els\.playSettingsDialog\.addEventListener\('cancel'/);
   assert.match(djMain, /DEFAULT_SETTINGS\s*=\s*\{[\s\S]*?speed:\s*2\.8,/);
   assert.match(djMain, /perspectiveTilt:\s*IS_MOBILE_PLATFORM\s*\?\s*42\s*:\s*0/);
-  for (const mod of ['chart-schema', 'audio-preloader', 'chart-editor', 'archive-store', 'dan-rating']) {
+  for (const mod of ['audio-preloader', 'archive-store', 'dan-rating']) {
     assert.match(djMain, new RegExp(`from\\s+'\\./${mod}\\.js\\?v=8'`));
   }
   assert.match(djMain, /els\.npsSvg\.setAttribute\('hidden',\s*''\)/);
@@ -859,4 +1053,59 @@ test('mobile landscape PC-parity scroll speed and CSS matrix3d perspective inver
   const below = mobEngine.mapStagePointToPlane(422, 389, tiltPersp);
   assert.ok(Math.abs(below.x - tiltPersp.planeW * 0.5) < 0.01);
   assert.ok(Math.abs(below.y - tiltGeo.judgeY) < 1.5);
+});
+
+test('custom keybindings take effect immediately for lane mapping, labels, and hit judgement', async () => {
+  await createEngineHarness(async ({ fakeAudioCtx }) => {
+    const engine = new DJMaxGameEngine({ canvas: createMockCanvas() });
+    const chart = normalizeChart({
+      id: 'keybind-test',
+      songId: 0,
+      mode: '4B',
+      durationMs: 5000,
+      notes: [
+        { id: 't0', timeMs: 1000, lane: 0, type: 'tap' },
+        { id: 'sl', timeMs: 1500, lane: 'L', type: 'side_tap' },
+      ],
+    });
+    engine.setChart(chart);
+    engine.lanePressed.add(0);
+
+    let renderCalls = 0;
+    const origRender = engine.renderFrame.bind(engine);
+    engine.renderFrame = () => {
+      renderCalls += 1;
+      return origRender();
+    };
+    engine.running = true;
+    engine.paused = true;
+
+    engine.setKeyBindings({
+      '4B': ['KeyA', 'KeyS', 'KeyK', 'KeyL'],
+      side: ['KeyQ', 'KeyP'],
+    });
+
+    assert.equal(engine.lanePressed.size, 0, 'setKeyBindings must clear stale pressed lanes');
+    assert.ok(renderCalls >= 1, 'setKeyBindings must re-render when paused');
+    assert.deepEqual(engine.getKeyLabels('4B'), ['A', 'S', 'K', 'L']);
+    assert.deepEqual(engine.getSideKeyLabels(), ['Q', 'P']);
+    assert.equal(engine.laneFromKeyCode('KeyA'), 0);
+    assert.equal(engine.laneFromKeyCode('KeyD'), null);
+    assert.equal(engine.laneFromKeyCode('KeyQ'), 'L');
+    assert.equal(engine.laneFromKeyCode('ShiftLeft'), null);
+
+    // 模拟在游玩中使用新键位击打第 0 轨音符
+    engine.ensureAudioContext();
+    engine.paused = false;
+    engine.audioStarted = true;
+    engine.startSongMs = 1000;
+    engine.startCtxTime = 0;
+    fakeAudioCtx.currentTime = 0;
+    assert.equal(engine.laneFromKeyCode('KeyD'), null);
+    const mappedLane = engine.laneFromKeyCode('KeyA');
+    assert.equal(mappedLane, 0);
+    engine.handleLanePress(mappedLane);
+    assert.equal(engine.counts.j100, 1);
+    assert.equal(engine.combo, 1);
+  });
 });

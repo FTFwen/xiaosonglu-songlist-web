@@ -136,7 +136,7 @@ DIFFICULTY_PROFILES: Dict[str, dict] = {
         "short": "hard",
         "level_range": (7, 10),
         "nps_range": (3.5, 5.4),
-        "allow_catch": True,
+        "allow_catch": False,
         "allow_side_hold": True,
         "allow_critical": True,
         "allow_16th": True,
@@ -148,7 +148,7 @@ DIFFICULTY_PROFILES: Dict[str, dict] = {
         "short": "maximum",
         "level_range": (11, 12),
         "nps_range": (5.5, 7.8),
-        "allow_catch": True,
+        "allow_catch": False,
         "allow_side_hold": True,
         "allow_critical": True,
         "allow_16th": True,
@@ -1018,11 +1018,15 @@ def _render_chart_pass(
     if lc == 4:
         alt_motifs = [[0, 2, 1, 3], [3, 1, 2, 0], [1, 3, 0, 2], [2, 0, 3, 1]]
         chord_pairs = [(0, 3), (0, 2), (1, 3), (1, 2)]
+        # DJMax 经典双键同按 Hold 手型（优先 DF / JK 同手双押长条与对称双押）
+        chord_hold_pairs = [(0, 1), (2, 3), (0, 3), (1, 2), (0, 2), (1, 3)]
         broken_pairs = [[0, 3, 1, 3], [3, 0, 2, 0], [0, 2, 0, 3], [3, 1, 3, 0]]
     else:
         alt_motifs = [[0, 3, 1, 4, 2, 5], [5, 2, 4, 1, 3, 0], [0, 4, 2, 5, 1, 3], [1, 5, 3, 0, 4, 2]]
         chord_pairs = [(0, 5), (0, 3), (2, 5), (1, 4), (1, 5), (0, 4)]
+        chord_hold_pairs = [(0, 1), (4, 5), (1, 2), (3, 4), (0, 5), (1, 4), (2, 3)]
         broken_pairs = [[0, 4, 2, 5], [5, 1, 3, 0], [0, 3, 5, 2], [2, 5, 0, 3]]
+    chord_hold_idx = seed % len(chord_hold_pairs)
     motif_pos = 0
     base_min_gap = beat_ms * (0.46 if difficulty == "NORMAL" else (0.24 if difficulty == "HARD" else 0.22))
 
@@ -1203,10 +1207,37 @@ def _render_chart_pass(
             ) and cand["tail_1"] >= max(0.15, cand["rms"] * 0.64)
 
         if want_hold and hold_budget_ok(cand, sec):
+            beats_len = 2 if (cand["tail_2"] >= cand["rms"] * 0.66 and sec in ("intro", "bridge", "outro")) else 1
+            desired_end = min(play_end_ms, t_ms + beats_len * beat_ms - step_ms * 0.5)
+            # 优先尝试 DJMax 经典双键同按 Hold（如 DF / JK 同手双押长条及对称双押）
+            total_so_far = tl.count_notes()
+            can_chord_hold = (
+                ((hold_count + 2) / max(8, total_so_far + 2)) <= max_hold_ratio
+                and (sec in ("chorus", "pre-chorus", "bridge", "intro", "outro") or (cand["s"] // 16) % 2 == 0)
+                and (chord_hold_idx % (3 if difficulty == "NORMAL" else 2) == 0)
+            )
+            placed_chord_hold = False
+            if can_chord_hold:
+                for offset in range(len(chord_hold_pairs)):
+                    a_ln, b_ln = chord_hold_pairs[(chord_hold_idx + offset) % len(chord_hold_pairs)]
+                    end_a = tl.max_hold_end(a_ln, t_ms, desired_end)
+                    end_b = tl.max_hold_end(b_ln, t_ms, desired_end)
+                    shared_end = min(end_a, end_b)
+                    if shared_end - t_ms >= max(220, beat_ms * 0.65) and tl.can_place(a_ln, t_ms, shared_end) and tl.can_place(b_ln, t_ms, shared_end):
+                        if tl.add(a_ln, t_ms, "hold", shared_end) and tl.add(b_ln, t_ms, "hold", shared_end):
+                            hold_count += 2
+                            last_hold_t = cand["t"]
+                            anti.record(a_ln, cand["t"])
+                            last_t = cand["t"]
+                            chord_hold_idx = (chord_hold_idx + offset + 1) % len(chord_hold_pairs)
+                            placed_chord_hold = True
+                            break
+            if placed_chord_hold:
+                continue
+            chord_hold_idx = (chord_hold_idx + 1) % len(chord_hold_pairs)
+
             lane = choose_free_lane(cand, preferred)
             if lane is not None:
-                beats_len = 2 if (cand["tail_2"] >= cand["rms"] * 0.66 and sec in ("intro", "bridge", "outro")) else 1
-                desired_end = min(play_end_ms, t_ms + beats_len * beat_ms - step_ms * 0.5)
                 end_ms = tl.max_hold_end(lane, t_ms, desired_end)
                 if end_ms - t_ms >= max(200, beat_ms * 0.6) and tl.add(lane, t_ms, "hold", end_ms):
                     hold_count += 1
@@ -1268,11 +1299,11 @@ def _make_comment(engine: str, difficulty: str, mode: str, song_name: str, phras
         "pattern-grammar": "舒适手型语法编排",
     }.get(engine, engine)
     if difficulty == "NORMAL":
-        feat = "以 Tap / Hold / Side 为主，节拍平稳适合入门与熟悉旋律"
+        feat = "以 Tap / 双押 Hold / Side 为主，节拍平稳适合入门与熟悉旋律"
     elif difficulty == "HARD":
-        feat = "融入顺滑 Catch 滑键阶梯、Side Hold 飞翼长按与副歌 Critical 重音"
+        feat = "融入双键同按长条（双押 Hold）、Side Hold 飞翼长按与副歌 Critical 重音"
     else:
-        feat = "包含 16 分复合交互、双押切分、Side Hold 锁手、Catch 刮奏与 Critical 爆发"
+        feat = "包含 16 分复合交互、双押切分、多键同按长条、Side Hold 锁手与 Critical 爆发"
     return f"《{song_name}》{mode} {difficulty}（{eng_label}）：{feat}。"
 
 

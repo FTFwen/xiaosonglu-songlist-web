@@ -14,10 +14,10 @@ import {
   platformForMode,
   resolveAudioUrl,
   validateChart,
-} from './chart-schema.js?v=8';
+} from './chart-schema.js?v=9';
 import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=8';
-import { DJMaxGameEngine } from './game-engine.js?v=10';
-import { ChartEditor, formatEditorStats } from './chart-editor.js?v=8';
+import { DJMaxGameEngine } from './game-engine.js?v=12';
+import { ChartEditor, formatEditorStats } from './chart-editor.js?v=9';
 import {
   DJXSLArchiveStore,
   FAV_CURRENT_KEY,
@@ -63,7 +63,8 @@ const DEFAULT_SETTINGS = {
   hitSound: true,
   hitVolume: 70, // 0..100
   laneCover: 0, // 0..60
-  bgDim: 15, // 0..100 (mapped to 0.15)
+  bgBrightness: 65, // 0..100（默认 65% 通透森系原画）
+  showJudgeHud: false,
   rankedEnabled: true,
   keyBindings: structuredClone(DEFAULT_KEY_BINDINGS),
 };
@@ -109,10 +110,13 @@ const state = {
   rankScoreDiff: 'ALL',
   rankScoreSort: 'score',
   rankFetchToken: 0,
+  previewRankToken: 0,
+  previewRankCache: new Map(),
 
   // 校准与键位
   calibRecommendMs: null,
   listeningSlot: null,
+  settingsOpenedFromPause: false,
 
   listObserver: null,
 };
@@ -226,28 +230,31 @@ const engine = new DJMaxGameEngine({
   audioElement: null,
   preloader,
   onHud: (hud) => {
-    els.hudScore.textContent = String(hud.score).padStart(7, '0');
-    els.hudRate.textContent = `${hud.rate.toFixed(2)}%`;
-    els.hudGrade.textContent = hud.grade;
-    els.hudCombo.textContent = String(hud.combo);
-    els.hudMaxCombo.textContent = String(hud.maxCombo);
-    els.hudFeverMult.textContent = `${hud.feverMult}X`;
-    els.hudFeverFill.style.width = `${Math.round(hud.feverGauge)}%`;
-    els.hudSection.textContent = hud.section;
-    els.cnt100.textContent = String(hud.counts.j100);
-    els.cnt90.textContent = String(hud.counts.j90);
-    els.cnt80.textContent = String(hud.counts.j80);
-    els.cnt70.textContent = String(hud.counts.j70);
-    els.cnt50.textContent = String(hud.counts.j50);
-    els.cnt1.textContent = String(hud.counts.j1);
-    els.cntBreak.textContent = String(hud.counts.brk);
-    els.cntSideMiss.textContent = String(hud.counts.sideMiss);
+    if (els.hudSection) els.hudSection.textContent = hud.section;
+    if (els.cnt100) els.cnt100.textContent = String(hud.counts.j100);
+    if (els.cnt90) els.cnt90.textContent = String(hud.counts.j90);
+    if (els.cnt80) els.cnt80.textContent = String(hud.counts.j80);
+    if (els.cnt70) els.cnt70.textContent = String(hud.counts.j70);
+    if (els.cnt50) els.cnt50.textContent = String(hud.counts.j50);
+    if (els.cnt1) els.cnt1.textContent = String(hud.counts.j1);
+    if (els.cntBreak) els.cntBreak.textContent = String(hud.counts.brk);
+    if (els.cntSideMiss) els.cntSideMiss.textContent = String(hud.counts.sideMiss);
     if (IS_MOBILE_PLATFORM && els.mobilePlayHud) {
       els.mobileHudScore.textContent = String(hud.score).padStart(7, '0');
       els.mobileHudRate.textContent = `${hud.rate.toFixed(2)}%`;
       els.mobileHudCombo.textContent = `${hud.combo} CMB`;
       els.mobileHudFeverMult.textContent = `${hud.feverMult}X`;
       els.mobileHudFeverFill.style.width = `${Math.round(hud.feverGauge)}%`;
+    }
+  },
+  onPauseChange: (isPaused) => {
+    if (IS_MOBILE_PLATFORM) return;
+    if (isPaused) {
+      if (!els.playSettingsDialog?.open && !els.offsetCalibDialog?.open) {
+        updatePcPauseOverlay(true);
+      }
+    } else {
+      updatePcPauseOverlay(false);
     }
   },
   onLoadProgress: (info) => updatePreloadUi(info),
@@ -280,6 +287,12 @@ function loadSettings() {
       Array.isArray(arr) && arr.length === len && arr.every((x) => typeof x === 'string' && x)
         ? arr.slice(0, len)
         : [...fallback];
+    const legacyDim = Number.isFinite(Number(parsed.bgDim)) ? clampNum(parsed.bgDim, 0, 100, 35) : null;
+    const rawBrightness = parsed.bgBrightness !== undefined
+      ? parsed.bgBrightness
+      : legacyDim !== null
+        ? 100 - legacyDim
+        : DEFAULT_SETTINGS.bgBrightness;
     return {
       speed: clampNum(parsed.speed, 1.2, 6.0, DEFAULT_SETTINGS.speed),
       perspectiveTilt: clampNum(parsed.perspectiveTilt, 0, 52, DEFAULT_SETTINGS.perspectiveTilt),
@@ -288,7 +301,8 @@ function loadSettings() {
       hitSound: parsed.hitSound !== false,
       hitVolume: clampNum(parsed.hitVolume, 0, 100, DEFAULT_SETTINGS.hitVolume),
       laneCover: clampNum(parsed.laneCover, 0, 60, DEFAULT_SETTINGS.laneCover),
-      bgDim: clampNum(parsed.bgDim, 0, 100, DEFAULT_SETTINGS.bgDim),
+      bgBrightness: clampNum(rawBrightness, 0, 100, DEFAULT_SETTINGS.bgBrightness),
+      showJudgeHud: Boolean(parsed.showJudgeHud),
       rankedEnabled: parsed.rankedEnabled !== false,
       keyBindings: {
         '4B': validArr(kb['4B'], 4, DEFAULT_KEY_BINDINGS['4B']),
@@ -317,8 +331,11 @@ function applySettingsToEngineAndUi() {
   engine.hitSound = s.hitSound;
   engine.hitVolume = s.hitVolume / 100;
   engine.laneCover = s.laneCover / 100;
-  engine.bgDim = s.bgDim / 100;
+  engine.bgBrightness = s.bgBrightness / 100;
   engine.setKeyBindings(s.keyBindings);
+  if (els.playStage) {
+    els.playStage.style.setProperty('--play-bg-brightness', String((s.bgBrightness / 100).toFixed(2)));
+  }
 
   els.speedRange.value = String(s.speed);
   els.speedValue.textContent = `${s.speed.toFixed(1)}x`;
@@ -341,10 +358,12 @@ function applySettingsToEngineAndUi() {
   els.hitVolumeValue.textContent = `${s.hitVolume}%`;
   els.laneCoverRange.value = String(s.laneCover);
   els.laneCoverValue.textContent = `${s.laneCover}%`;
-  els.bgDimRange.value = String(s.bgDim);
-  els.bgDimValue.textContent = `${s.bgDim}%`;
+  els.bgBrightnessRange.value = String(s.bgBrightness);
+  els.bgBrightnessValue.textContent = `${s.bgBrightness}%`;
   els.autoFeverCheck.checked = s.autoFever;
   els.hitSoundCheck.checked = s.hitSound;
+  els.showJudgeHudCheck.checked = s.showJudgeHud;
+  els.pcJudgeFloat.hidden = !s.showJudgeHud;
   els.previewRankedToggle.checked = s.rankedEnabled;
   els.startRankedToggle.checked = s.rankedEnabled;
 
@@ -374,10 +393,10 @@ function updateKeyLegendUi() {
   const k6 = engine.getKeyLabels('6B') || keyLabelsForMode('6B');
   const ks = engine.getSideKeyLabels() || ['L⇧', 'R⇧'];
   els.startKeySummary.innerHTML =
-    `4B: <strong>${esc(k4.join(' '))}</strong> · 6B: <strong>${esc(k6.join(' '))}</strong> · 最左 / 最右独立侧轨：<strong>${esc(ks.join(' / '))}</strong>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连） · 滑键: 按住主轨或点按 · 重音: 主轨键（±48ms 宽判+2.2×Fever）· 长条按至尾端满分，提前松手判 BREAK`;
+    `4B: <strong>${esc(k4.join(' '))}</strong> · 6B: <strong>${esc(k6.join(' '))}</strong> · 左右侧轨：<strong>${esc(ks.join(' / '))}</strong>（漏按不断连） · 支持<strong>多键同按长条（如 DF / JK）</strong> · 重音：主轨键（±48ms 宽判 + 2.2× Fever）`;
   els.keyLegend4B.innerHTML = `4B 主轨：${k4.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')}`;
   els.keyLegend6B.innerHTML = `6B 主轨：${k6.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')}`;
-  els.keyLegendSide.innerHTML = `最左 / 最右独立侧轨：<kbd>${esc(ks[0])}</kbd> / <kbd>${esc(ks[1])}</kbd>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连）`;
+  els.keyLegendSide.innerHTML = `左右侧轨：<kbd>${esc(ks[0])}</kbd> / <kbd>${esc(ks[1])}</kbd>（漏按不断连）`;
 }
 
 function setupReducedMotionSync() {
@@ -651,6 +670,19 @@ function updateLandscapeGate() {
   }
 }
 
+function updatePcPauseOverlay(show) {
+  if (IS_MOBILE_PLATFORM || !els.pcPauseOverlay) return;
+  if (show) {
+    const { score, rate, grade } = engine.computeMetrics();
+    const cur = formatTimeMs(Math.max(0, engine.currentSongMs)).slice(0, 5);
+    const total = formatTimeMs(engine.chart?.durationMs || 0).slice(0, 5);
+    els.pcPauseMeta.textContent = `${state.activeChart?.displaySongName || ''} · ${cur} / ${total} · ${String(score).padStart(7, '0')} (${rate.toFixed(2)}% · ${grade})`;
+    els.pcPauseOverlay.hidden = false;
+  } else {
+    els.pcPauseOverlay.hidden = true;
+  }
+}
+
 function switchView(name) {
   state.view = name;
   document.body.classList.toggle('in-play-view', name === 'play');
@@ -666,6 +698,7 @@ function switchView(name) {
   if (els.mobilePauseSheet) {
     els.mobilePauseSheet.hidden = true;
   }
+  updatePcPauseOverlay(false);
   if (name === 'play') {
     stopPreviewAudio();
     editor.stop();
@@ -692,6 +725,8 @@ function syncActiveHeader() {
     els.activeSongPill.textContent = '未选择谱面';
     els.startSongTitle.textContent = '未选择曲目';
     els.startSongMeta.textContent = '请先在选曲大厅选择可打歌曲目';
+    els.pcHudSong.textContent = '未选择曲目';
+    els.pcHudMeta.textContent = '—';
     return;
   }
   const constStr = Number(c.constant) > 0 ? ` · 定数 ${Number(c.constant).toFixed(1)}` : '';
@@ -700,6 +735,8 @@ function syncActiveHeader() {
   const cnt = countNoteTypes(c.notes);
   els.startSongMeta.textContent =
     `${c.artist || '未知歌手'} · ${c.mode} ${c.difficulty} Lv.${c.level}${constStr} · BPM ${c.bpm} · ${cnt.total} 物量`;
+  els.pcHudSong.textContent = c.displaySongName;
+  els.pcHudMeta.textContent = `${c.mode} ${c.difficulty} Lv.${c.level}${constStr} · BPM ${c.bpm}`;
   if (els.mobileHudSong) {
     els.mobileHudSong.textContent = c.displaySongName;
     els.mobileHudMeta.textContent = `${c.mode} ${c.difficulty} Lv.${c.level}${constStr}`;
@@ -1107,6 +1144,14 @@ function renderRatioBar(counts) {
   els.ratioLegend.innerHTML = legend.join('');
 }
 
+const PREVIEW_RANK_CACHE_TTL_MS = 30000;
+
+function formatGradeOrbClass(grade) {
+  const g = String(grade || '').toUpperCase();
+  if (g === 'S' || g === 'A' || g === 'B' || g === 'C') return `has-grade grade-${g}`;
+  return '';
+}
+
 function renderBestScoreCard(song, opt) {
   const archiveName = djxslArchiveStore.getActiveArchiveName();
   const rec = opt ? getScoreForOption(song, opt) : getBestScoreForSong(song);
@@ -1116,7 +1161,7 @@ function renderBestScoreCard(song, opt) {
 
   if (rec) {
     els.bestGradeOrb.textContent = rec.bestGrade || '—';
-    els.bestGradeOrb.classList.toggle('has-grade', Boolean(rec.bestGrade));
+    els.bestGradeOrb.className = `score-grade-orb ${formatGradeOrbClass(rec.bestGrade)}`.trim();
     els.bestScoreNum.textContent = String(rec.bestScore || 0).padStart(7, '0');
     els.bestRateText.textContent = `RATE ${(Number(rec.bestRate) || 0).toFixed(2)}%`;
     els.bestPlayCount.textContent = `${rec.playCount || 0} 次`;
@@ -1135,13 +1180,120 @@ function renderBestScoreCard(song, opt) {
     }
   } else {
     els.bestGradeOrb.textContent = '—';
-    els.bestGradeOrb.classList.remove('has-grade');
+    els.bestGradeOrb.className = 'score-grade-orb';
     els.bestScoreNum.textContent = '0000000';
     els.bestRateText.textContent = 'RATE —';
     els.bestLampBadge.textContent = '未游玩';
     els.bestLampBadge.className = 'lamp-badge lamp-none';
     els.bestPlayCount.textContent = '0 次';
   }
+}
+
+function buildPreviewRankRowHtml(entry, { extra = false } = {}) {
+  const rank = Number(entry.rank) || 0;
+  const posCls = rank >= 1 && rank <= 3 ? `preview-lb-pos top-${rank}` : 'preview-lb-pos';
+  const rowCls = ['preview-lb-row'];
+  if (entry.isSelf) rowCls.push('is-self');
+  if (extra) rowCls.push('is-self-extra');
+  const lamp = formatLampShort(entry.clearStatus);
+  const grade = String(entry.bestGrade || '').toUpperCase();
+  const scoreStr = String(entry.bestScore || 0).padStart(7, '0');
+  const rateStr = `${(Number(entry.bestRate) || 0).toFixed(2)}%`;
+  return `
+    <div class="${rowCls.join(' ')}" role="listitem">
+      <span class="${posCls}">#${rank}</span>
+      <div class="preview-lb-player">
+        <span class="preview-lb-name" title="${esc(entry.archiveName)}">${esc(entry.archiveName)}</span>
+        ${entry.isSelf ? '<span class="preview-lb-self-tag">我</span>' : ''}
+      </div>
+      <div class="preview-lb-badges">
+        ${grade ? `<span class="grade-chip grade-${esc(grade)}">${esc(grade)}</span>` : ''}
+        ${lamp ? `<span class="lamp-mini ${lamp.cls}">${lamp.text}</span>` : ''}
+      </div>
+      <div class="preview-lb-score">
+        <strong>${scoreStr}</strong>
+        <span>${rateStr}</span>
+      </div>
+    </div>`;
+}
+
+function applyPreviewRankData(data, localRec) {
+  const total = Number(data?.total) || (Array.isArray(data?.entries) ? data.entries.length : 0);
+  const entries = Array.isArray(data?.entries) ? data.entries : [];
+  const top5 = entries.slice(0, 5);
+  const selfRank = Number(data?.selfRank) || 0;
+  const selfEntry = data?.selfEntry || null;
+
+  if (selfRank > 0) {
+    els.previewSelfRankPill.classList.add('is-ranked');
+    els.previewSelfRankValue.textContent = `#${selfRank}`;
+    els.previewSelfRankSub.textContent = total > 0 ? `/ ${total} 人` : '已上榜';
+  } else if (!data?.ok && !entries.length) {
+    els.previewSelfRankPill.classList.remove('is-ranked');
+    els.previewSelfRankValue.textContent = '离线';
+    els.previewSelfRankSub.textContent = localRec ? '仅本地成绩' : '暂不可用';
+  } else {
+    els.previewSelfRankPill.classList.remove('is-ranked');
+    els.previewSelfRankValue.textContent = '未上榜';
+    els.previewSelfRankSub.textContent = localRec ? '待同步榜单' : (total > 0 ? `共 ${total} 人` : '虚位以待');
+  }
+
+  if (!data?.ok && !entries.length) {
+    els.previewTop5Meta.textContent = '离线预览';
+    els.previewTop5List.innerHTML = '<div class="preview-lb-empty">当前无法连接单曲排行（离线或本地预览环境），本地成绩已保留。</div>';
+    return;
+  }
+
+  if (!top5.length) {
+    els.previewTop5Meta.textContent = '0 人上榜';
+    els.previewTop5List.innerHTML = '<div class="preview-lb-empty">暂无世界排行记录，来打下首个 #1 吧！</div>';
+    return;
+  }
+
+  els.previewTop5Meta.textContent = total > 0 ? `共 ${total} 人` : `前 ${top5.length} 名`;
+  const rowsHtml = top5.map((entry) => buildPreviewRankRowHtml(entry));
+  if (selfRank > 5 && selfEntry) {
+    rowsHtml.push(buildPreviewRankRowHtml({ ...selfEntry, rank: selfRank, isSelf: true }, { extra: true }));
+  }
+  els.previewTop5List.innerHTML = rowsHtml.join('');
+}
+
+async function renderPreviewLeaderboard(song, opt, { force = false } = {}) {
+  const token = ++state.previewRankToken;
+  const localRec = opt ? getScoreForOption(song, opt) : null;
+
+  if (!opt || opt.kind !== 'builtin' || !opt.id) {
+    els.previewOpenRankBtn.hidden = true;
+    els.previewSelfRankPill.classList.remove('is-ranked');
+    els.previewSelfRankValue.textContent = '—';
+    els.previewSelfRankSub.textContent = opt?.kind === 'draft' ? '本地草稿' : '暂无谱面';
+    els.previewTop5Meta.textContent = '不计入榜单';
+    els.previewTop5List.innerHTML = opt?.kind === 'draft'
+      ? '<div class="preview-lb-empty">本地草稿谱面不参与世界排行榜，切换官方谱面可查看 TOP 5。</div>'
+      : '<div class="preview-lb-empty">选择官方谱面后显示 TOP 5 榜单与你的排名。</div>';
+    return;
+  }
+
+  els.previewOpenRankBtn.hidden = false;
+  const cacheKey = `${PLATFORM}:${opt.id}`;
+  const cached = !force ? state.previewRankCache.get(cacheKey) : null;
+  if (cached && (Date.now() - cached.fetchedAt) < PREVIEW_RANK_CACHE_TTL_MS) {
+    applyPreviewRankData(cached.data, localRec);
+    return;
+  }
+
+  els.previewSelfRankPill.classList.remove('is-ranked');
+  els.previewSelfRankValue.textContent = '—';
+  els.previewSelfRankSub.textContent = '加载中';
+  els.previewTop5Meta.textContent = '获取中…';
+  els.previewTop5List.innerHTML = '<div class="preview-lb-skeleton" aria-hidden="true"></div><div class="preview-lb-skeleton" aria-hidden="true"></div><div class="preview-lb-skeleton" aria-hidden="true"></div>';
+
+  const data = await djxslArchiveStore.fetchSongLeaderboard(opt.id, { limit: 5 });
+  if (token !== state.previewRankToken) return;
+  if (data.ok) {
+    state.previewRankCache.set(cacheKey, { data, fetchedAt: Date.now() });
+  }
+  applyPreviewRankData(data, localRec);
 }
 
 async function selectSong(songId, { preferredChartId = '', scrollIntoView = false } = {}) {
@@ -1216,7 +1368,16 @@ async function selectSong(songId, { preferredChartId = '', scrollIntoView = fals
 
   const isChosenPlayable = Boolean(chosen && (chosen.kind === 'builtin' || chosen.noteCount > 0));
   els.previewPlayBtn.disabled = !isChosenPlayable;
-  els.previewEditBtn.textContent = chosen ? '🛠️ 编辑谱面' : '🛠️ 新建谱面';
+  const editText = chosen ? '🛠️ 编辑谱面' : '🛠️ 新建谱面';
+  els.previewEditBtn.textContent = editText;
+  els.mobileEditChartBtn.textContent = editText;
+  if (changedSong && (IS_MOBILE_PLATFORM || window.matchMedia?.('(max-height: 540px) and (orientation: landscape)')?.matches)) {
+    try {
+      els.hallPreviewPane.scrollTo({ top: 0, behavior: 'instant' });
+    } catch {
+      els.hallPreviewPane.scrollTop = 0;
+    }
+  }
 
   els.previewChartHint.textContent = options.length ? `${options.length} 个可用谱面` : '暂无谱面';
   if (options.length) {
@@ -1252,6 +1413,7 @@ async function selectSong(songId, { preferredChartId = '', scrollIntoView = fals
   }
 
   renderBestScoreCard(song, chosen);
+  renderPreviewLeaderboard(song, chosen);
   updateAllRankedBoxes();
 
   if (!chosen) {
@@ -1578,6 +1740,7 @@ async function handlePlayFinish(res) {
 }
 
 function refreshAfterArchiveChange() {
+  state.previewRankCache.clear();
   updateArchiveStatusUi();
   renderSongList({ resetVisible: false });
   if (state.selectedSongId) selectSong(state.selectedSongId);
@@ -1838,8 +2001,18 @@ function renderRankView() {
 
 /* ========== 编辑器同步 ========== */
 function syncEditorSpanVisibility(mode) {
+  const isM8 = mode === 'M8';
   if (els.editorSpanPicker) {
-    els.editorSpanPicker.hidden = mode !== 'M8';
+    els.editorSpanPicker.hidden = !isM8;
+  }
+  if (els.editorNoteCatchBtn) {
+    els.editorNoteCatchBtn.hidden = !isM8;
+  }
+  if (!isM8 && editor.placeNoteType === 'catch') {
+    editor.placeNoteType = 'tap';
+    document.querySelectorAll('.note-type-btn[data-note-type]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.noteType === 'tap');
+    });
   }
 }
 
@@ -1984,7 +2157,7 @@ function renderKeybindDialog() {
     container.innerHTML = codes.map((code, idx) => {
       const isListening = state.listeningSlot?.group === group && state.listeningSlot?.index === idx;
       return `
-        <button type="button" class="keybind-slot${isListening ? ' listening' : ''}" data-group="${group}" data-index="${idx}">
+        <button type="button" class="keybind-slot${isListening ? ' listening' : ''}" data-group="${group}" data-index="${idx}" aria-pressed="${isListening ? 'true' : 'false'}">
           <span>${esc(labels[idx])}</span>
           ${isListening ? '按键…' : esc(formatKeyCodeShort(code))}
         </button>`;
@@ -1993,13 +2166,25 @@ function renderKeybindDialog() {
   buildGroup('4B', els.keybindRow4B, ['L1', 'L2', 'L3', 'L4']);
   buildGroup('6B', els.keybindRow6B, ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']);
   buildGroup('side', els.keybindRowSide, ['左侧', '右侧']);
+  if (state.listeningSlot && els.playSettingsDialog?.open) {
+    const activeBtn = els.playSettingsDialog.querySelector('.keybind-slot.listening');
+    if (activeBtn && typeof activeBtn.focus === 'function') {
+      activeBtn.focus({ preventScroll: true });
+    }
+  }
 }
 
-function openKeybindDialog() {
+function openPlaySettingsDialog() {
   state.listeningSlot = null;
+  state.settingsOpenedFromPause = engine.running && !engine.paused;
+  if (state.settingsOpenedFromPause) {
+    engine.togglePause();
+    updatePcPauseOverlay(false);
+  }
   els.keybindHintText.textContent = '提示：点击轨道框后按下目标按键即可绑定。';
+  applySettingsToEngineAndUi();
   renderKeybindDialog();
-  if (!els.keybindDialog.open) els.keybindDialog.showModal();
+  if (!els.playSettingsDialog.open) els.playSettingsDialog.showModal();
 }
 
 /* ========== DOM 绑定与事件监听 ========== */
@@ -2011,17 +2196,22 @@ function bindDomRefs() {
     'songSearchInput', 'songTagFilter', 'songSortSelect', 'randomSongBtn',
     'modeFilterPills', 'mobileModeBanner', 'langPills', 'filterSummary', 'hallListPane', 'songList', 'listFooter',
     'listProgressText', 'loadMoreSongsBtn', 'listSentinel',
+    'hallPreviewPane', 'deckInitialFold', 'deckDetailsFold', 'mobilePreviewScrollCue',
     'previewVinyl', 'previewVinylBpm', 'previewVinylLang', 'previewAudioBtn',
     'previewStatusBadge', 'previewHandcraftedBadge', 'previewFavBadge', 'previewSongTitle', 'previewSongArtist', 'previewSongTags',
     'previewChartBlockTitle', 'previewChartHint', 'previewChartPills', 'previewChartMetaRow', 'previewConstChip', 'previewGeneratorChip', 'previewChartComment',
     'previewNpsSummary', 'statBpm', 'statDuration', 'statNotes', 'statLevel',
     'previewRatioWrap', 'ratioTap', 'ratioHold', 'ratioSide', 'ratioSideHold', 'ratioCatch', 'ratioCritical', 'ratioLegend',
     'npsChartBox', 'npsEmptyHint', 'npsSvg',
-    'previewArchiveTag', 'bestGradeOrb', 'bestScoreNum', 'bestRateText',
-    'bestLampBadge', 'bestPlayCount', 'previewBindArchiveBtn',
+    'previewArchiveTag', 'previewOpenRankBtn', 'bestGradeOrb', 'bestScoreNum', 'bestRateText',
+    'bestLampBadge', 'bestPlayCount', 'previewSelfRankPill', 'previewSelfRankValue', 'previewSelfRankSub',
+    'previewTop5Section', 'previewTop5Meta', 'previewTop5List', 'previewBindArchiveBtn',
     'previewRankedBox', 'previewRankedToggle', 'previewRankedStatus',
-    'previewPlayBtn', 'previewEditBtn',
-    'playStage', 'gameCanvas', 'gameHudCanvas', 'mobilePlayHud', 'mobileHudSong', 'mobileHudMeta', 'mobileHudFeverMult', 'mobileHudFeverFill',
+    'previewPlayBtn', 'previewEditBtn', 'mobileEditChartBtn',
+    'playStage', 'playBgLayer', 'playBgScrim', 'gameCanvas', 'gameHudCanvas',
+    'pcPlayHud', 'pcHudSong', 'pcHudMeta', 'btnOpenPlaySettings', 'pcJudgeFloat',
+    'pcPauseOverlay', 'pcPauseMeta', 'btnPcResume', 'btnPcPauseSettings', 'btnPcPauseRestart', 'btnPcPauseExit',
+    'mobilePlayHud', 'mobileHudSong', 'mobileHudMeta', 'mobileHudFeverMult', 'mobileHudFeverFill',
     'mobileHudScore', 'mobileHudRate', 'mobileHudCombo', 'mobilePauseBtn', 'mobilePauseSheet',
     'mobileSpeedValue', 'mobileSpeedRange', 'mobileTiltValue', 'mobileTiltRange', 'mobileOffsetValue', 'mobileOffsetRange',
     'startMobileSettings', 'startSpeedValue', 'startSpeedRange', 'startTiltValue', 'startTiltRange', 'startOffsetValue', 'startOffsetRange',
@@ -2030,20 +2220,24 @@ function bindDomRefs() {
     'playStartOverlay', 'startSongTitle', 'startSongMeta', 'startKeySummary',
     'startRankedBox', 'startRankedToggle', 'startRankedStatus',
     'preloadBox', 'preloadPhaseText', 'preloadMetaText', 'preloadProgressBar', 'preloadFill', 'preloadErrorText',
-    'btnStartGame', 'btnRetryPreload', 'btnStartEdit', 'btnStartToSelect',
+    'btnStartGame', 'btnStartSettings', 'btnRetryPreload', 'btnStartEdit', 'btnStartToSelect',
     'playResultOverlay', 'resultNewRecordBadge', 'resultSyncBadge',
     'resultSongTitle', 'resultStatusLabel', 'resultGrade', 'resScore', 'resRate',
     'resMaxCombo', 'resJudgeGrid',
     'resultDanCard', 'resDanDot', 'resDanTitle', 'resDanEvent', 'resDanDelta', 'resDanRpValue', 'resDanNextText', 'resDanProgressFill', 'resDanNote',
     'btnRetryGame', 'btnResultToChartRank', 'btnResultToEditor', 'btnResultToSelect',
-    'hudScore', 'hudRate', 'hudGrade', 'hudCombo', 'hudMaxCombo', 'hudFeverMult', 'hudFeverFill', 'hudSection',
+    'hudSection', 'hudJudgeGrid',
     'cnt100', 'cnt90', 'cnt80', 'cnt70', 'cnt50', 'cnt1', 'cntBreak', 'cntSideMiss',
-    'speedValue', 'speedRange', 'offsetValue', 'offsetRange', 'openOffsetCalibBtn',
-    'hitVolumeValue', 'hitVolumeRange', 'laneCoverValue', 'laneCoverRange', 'bgDimValue', 'bgDimRange',
-    'autoFeverCheck', 'hitSoundCheck', 'openKeybindBtn', 'btnPauseGame', 'btnRestartGame',
+    'speedValue', 'speedRange', 'speedDecBtn', 'speedIncBtn',
+    'bgBrightnessValue', 'bgBrightnessRange',
+    'offsetValue', 'offsetRange', 'openOffsetCalibBtn',
+    'hitVolumeValue', 'hitVolumeRange', 'laneCoverValue', 'laneCoverRange',
+    'autoFeverCheck', 'hitSoundCheck', 'showJudgeHudCheck',
+    'btnPauseGame', 'btnRestartGame',
     'playKeyLegend', 'keyLegend4B', 'keyLegend6B', 'keyLegendSide',
     'editorSongSelect', 'editorModeSelect', 'editorDifficultyInput', 'editorLevelInput',
     'editorBpmInput', 'editorOffsetInput', 'editorSnapSelect', 'editorZoomRange', 'editorSpanPicker',
+    'editorNoteCatchBtn',
     'toolPlaceBtn', 'toolEraseBtn', 'editorUndoBtn', 'editorRedoBtn',
     'editorAutoDraftBtn', 'editorClearBtn', 'editorTestFromHereBtn', 'editorTestFullBtn',
     'editorSaveLocalBtn', 'editorLoadProtoBtn', 'editorExportBtn', 'editorCopyBtn', 'editorImportBtn',
@@ -2060,7 +2254,7 @@ function bindDomRefs() {
     'offsetCalibDialog', 'calibBeatDots', 'calibStatusText', 'calibSamplesText',
     'calibResultBox', 'calibRecommendValue', 'calibRecommendMeta',
     'calibStartBtn', 'calibTapBtn', 'calibApplyBtn',
-    'keybindDialog', 'keybindRow4B', 'keybindRow6B', 'keybindRowSide', 'keybindHintText', 'keybindResetBtn',
+    'playSettingsDialog', 'keybindRow4B', 'keybindRow6B', 'keybindRowSide', 'keybindHintText', 'keybindResetBtn',
     'fallbackAudio', 'statusToast',
   ];
   for (const id of ids) els[id] = $(id);
@@ -2229,6 +2423,21 @@ function bindUiEvents() {
 
   els.previewPlayBtn.addEventListener('click', () => openSelectedSongIn('play', { autoPlay: true }));
   els.previewEditBtn.addEventListener('click', () => openSelectedSongIn('editor'));
+  els.mobileEditChartBtn.addEventListener('click', () => openSelectedSongIn('editor'));
+  els.mobilePreviewScrollCue.addEventListener('click', () => {
+    els.deckDetailsFold.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  els.previewOpenRankBtn.addEventListener('click', () => {
+    if (!state.selectedOptionId) return;
+    state.rankSelectedChartId = state.selectedOptionId;
+    state.activeRankTab = 'chart';
+    document.querySelectorAll('.hall-tab[data-rank-tab]').forEach((b) => {
+      const act = b.dataset.rankTab === 'chart';
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    switchView('rank');
+  });
 
   // 游玩视图控制
   els.btnStartGame.addEventListener('click', () => {
@@ -2265,8 +2474,27 @@ function bindUiEvents() {
   els.btnResultToSelect.addEventListener('click', () => switchView('select'));
   els.btnPauseGame.addEventListener('click', () => engine.togglePause());
   els.btnRestartGame.addEventListener('click', () => {
+    updatePcPauseOverlay(false);
     if (!state.activeChart) return;
     runPlayWithPreload(state.activeChart, 0, { isOfficial: state.activeChartIsOfficial });
+  });
+  els.btnOpenPlaySettings.addEventListener('click', openPlaySettingsDialog);
+  els.btnStartSettings.addEventListener('click', openPlaySettingsDialog);
+  els.btnPcResume.addEventListener('click', () => {
+    updatePcPauseOverlay(false);
+    if (engine.running && engine.paused) engine.togglePause();
+  });
+  els.btnPcPauseSettings.addEventListener('click', () => {
+    updatePcPauseOverlay(false);
+    openPlaySettingsDialog();
+  });
+  els.btnPcPauseRestart.addEventListener('click', () => {
+    updatePcPauseOverlay(false);
+    if (state.activeChart) runPlayWithPreload(state.activeChart, 0, { isOfficial: state.activeChartIsOfficial });
+  });
+  els.btnPcPauseExit.addEventListener('click', () => {
+    updatePcPauseOverlay(false);
+    switchView('select');
   });
 
   // 手机悬浮暂停抽屉、开局前设置与横屏引导
@@ -2394,6 +2622,16 @@ function bindUiEvents() {
 
   // 游玩设置持久化
   bindSpeedInput(els.speedRange);
+  els.speedDecBtn.addEventListener('click', () => {
+    state.settings.speed = Math.round(clampNum(state.settings.speed - 0.1, 1.2, 6.0, DEFAULT_SETTINGS.speed) * 10) / 10;
+    applySettingsToEngineAndUi();
+    saveSettings();
+  });
+  els.speedIncBtn.addEventListener('click', () => {
+    state.settings.speed = Math.round(clampNum(state.settings.speed + 0.1, 1.2, 6.0, DEFAULT_SETTINGS.speed) * 10) / 10;
+    applySettingsToEngineAndUi();
+    saveSettings();
+  });
   bindOffsetInput(els.offsetRange);
   els.hitVolumeRange.addEventListener('input', () => {
     state.settings.hitVolume = Number(els.hitVolumeRange.value);
@@ -2408,11 +2646,9 @@ function bindUiEvents() {
     engine.renderFrame();
     saveSettings();
   });
-  els.bgDimRange.addEventListener('input', () => {
-    state.settings.bgDim = Number(els.bgDimRange.value);
-    engine.bgDim = state.settings.bgDim / 100;
-    els.bgDimValue.textContent = `${state.settings.bgDim}%`;
-    engine.renderFrame();
+  els.bgBrightnessRange.addEventListener('input', () => {
+    state.settings.bgBrightness = clampNum(els.bgBrightnessRange.value, 0, 100, DEFAULT_SETTINGS.bgBrightness);
+    applySettingsToEngineAndUi();
     saveSettings();
   });
   els.autoFeverCheck.addEventListener('change', () => {
@@ -2423,6 +2659,11 @@ function bindUiEvents() {
   els.hitSoundCheck.addEventListener('change', () => {
     state.settings.hitSound = els.hitSoundCheck.checked;
     engine.hitSound = state.settings.hitSound;
+    saveSettings();
+  });
+  els.showJudgeHudCheck.addEventListener('change', () => {
+    state.settings.showJudgeHud = els.showJudgeHudCheck.checked;
+    els.pcJudgeFloat.hidden = !state.settings.showJudgeHud;
     saveSettings();
   });
 
@@ -2524,47 +2765,104 @@ function bindUiEvents() {
     }
   });
 
-  // 自定义键位事件
-  els.openKeybindBtn.addEventListener('click', openKeybindDialog);
-  els.keybindDialog.addEventListener('click', (e) => {
+  // 统一游玩设置弹窗内嵌自定义键位事件
+  els.playSettingsDialog.addEventListener('click', (e) => {
     const slot = e.target.closest('.keybind-slot');
-    if (!slot) return;
-    state.listeningSlot = { group: slot.dataset.group, index: Number(slot.dataset.index) };
-    els.keybindHintText.textContent = '请按下你想要绑定的键盘按键…';
+    if (!slot) {
+      if (state.listeningSlot && e.target.closest('input, select')) {
+        state.listeningSlot = null;
+        els.keybindHintText.textContent = '已取消当前键位监听。';
+        renderKeybindDialog();
+      }
+      return;
+    }
+    const nextGroup = slot.dataset.group;
+    const nextIndex = Number(slot.dataset.index);
+    if (state.listeningSlot && state.listeningSlot.group === nextGroup && state.listeningSlot.index === nextIndex) {
+      state.listeningSlot = null;
+      els.keybindHintText.textContent = '已取消当前键位监听。';
+      renderKeybindDialog();
+      return;
+    }
+    state.listeningSlot = { group: nextGroup, index: nextIndex };
+    els.keybindHintText.textContent = '请按下你想要绑定的键盘按键（按 Esc 取消）…';
     renderKeybindDialog();
   });
-  els.keybindDialog.addEventListener('keydown', (e) => {
-    if (!state.listeningSlot) return;
+  // 使用 window 捕获阶段监听，避免 DOM 重绘失焦或其他控件拦截导致改键无响应
+  window.addEventListener('keydown', (e) => {
+    if (!els.playSettingsDialog?.open || !state.listeningSlot) return;
     if (e.code === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
       state.listeningSlot = null;
+      els.keybindHintText.textContent = '已取消当前键位监听。';
+      renderKeybindDialog();
       return;
     }
     e.preventDefault();
     e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (e.repeat) return;
+
     const { group, index } = state.listeningSlot;
-    const code = e.code;
-    if (code === 'Space' || code === 'KeyR') {
-      els.keybindHintText.textContent = `键位 ${formatKeyCodeShort(code)} 保留用于 Fever/重开，请换一个按键。`;
+    const code = String(e.code || '').trim();
+    const forbidden = new Set([
+      '', 'Unidentified', 'Space', 'KeyR', 'Tab',
+      'MetaLeft', 'MetaRight', 'OSLeft', 'OSRight',
+      'ContextMenu', 'PrintScreen', 'CapsLock', 'NumLock', 'ScrollLock', 'Pause',
+    ]);
+    if (forbidden.has(code)) {
+      els.keybindHintText.textContent = `键位 ${formatKeyCodeShort(code || '未知按键')} 不可用于绑定（保留或系统键），请换一个按键。`;
       return;
     }
-    const sideCodes = group === 'side'
-      ? state.settings.keyBindings.side.filter((_, i) => i !== index)
-      : state.settings.keyBindings.side;
-    const mainCodes = group === 'side'
-      ? []
-      : state.settings.keyBindings[group].filter((_, i) => i !== index);
-    if (sideCodes.includes(code) || mainCodes.includes(code)) {
-      els.keybindHintText.textContent = `按键 ${formatKeyCodeShort(code)} 已被占用，请选择其他按键。`;
+
+    // 跨组冲突校验：side 与 4B/6B 不可重键
+    if (group === 'side') {
+      if (state.settings.keyBindings['4B'].includes(code) || state.settings.keyBindings['6B'].includes(code)) {
+        els.keybindHintText.textContent = `按键 ${formatKeyCodeShort(code)} 已被 4B/6B 主轨占用，请换一个按键或先修改主轨键位。`;
+        return;
+      }
+    } else if (state.settings.keyBindings.side.includes(code)) {
+      els.keybindHintText.textContent = `按键 ${formatKeyCodeShort(code)} 已被左右侧轨占用，请换一个按键或先修改侧轨键位。`;
       return;
     }
-    state.settings.keyBindings[group][index] = code;
+
+    // 同组冲突自动互换（例如 4B 内把 D 改成 F 时，自动 D ↔ F）
+    const groupArr = state.settings.keyBindings[group];
+    const prevCode = groupArr[index];
+    const sameGroupDupIdx = groupArr.findIndex((c, i) => i !== index && c === code);
+    let msg = `已绑定为 ${formatKeyCodeShort(code)} 并保存。`;
+    if (sameGroupDupIdx >= 0) {
+      groupArr[sameGroupDupIdx] = prevCode;
+      groupArr[index] = code;
+      const slotNames = group === 'side' ? ['左侧', '右侧'] : Array.from({ length: groupArr.length }, (_, i) => `L${i + 1}`);
+      msg = `已将 ${slotNames[index]} 与 ${slotNames[sameGroupDupIdx]} 互换（${formatKeyCodeShort(code)} ↔ ${formatKeyCodeShort(prevCode)}）并保存。`;
+    } else {
+      groupArr[index] = code;
+    }
+
     state.listeningSlot = null;
     applySettingsToEngineAndUi();
     saveSettings();
     renderKeybindDialog();
-    els.keybindHintText.textContent = `已绑定为 ${formatKeyCodeShort(code)} 并保存。`;
+    els.keybindHintText.textContent = msg;
+    showToast(msg);
+  }, true);
+  els.playSettingsDialog.addEventListener('cancel', (e) => {
+    if (!state.listeningSlot) return;
+    e.preventDefault();
+    state.listeningSlot = null;
+    els.keybindHintText.textContent = '已取消当前键位监听。';
+    renderKeybindDialog();
   });
-  els.keybindDialog.addEventListener('close', () => { state.listeningSlot = null; });
+  els.playSettingsDialog.addEventListener('close', () => {
+    state.listeningSlot = null;
+    if (state.settingsOpenedFromPause && engine.running && engine.paused && !els.offsetCalibDialog.open) {
+      updatePcPauseOverlay(true);
+    }
+    state.settingsOpenedFromPause = false;
+  });
   els.keybindResetBtn.addEventListener('click', () => {
     state.settings.keyBindings = structuredClone(DEFAULT_KEY_BINDINGS);
     state.listeningSlot = null;
@@ -2572,6 +2870,7 @@ function bindUiEvents() {
     saveSettings();
     renderKeybindDialog();
     els.keybindHintText.textContent = '已恢复默认键位。';
+    showToast('已恢复默认键位。');
   });
 
   // 编辑器控制

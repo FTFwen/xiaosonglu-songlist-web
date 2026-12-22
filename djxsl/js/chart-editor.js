@@ -7,7 +7,7 @@ import {
   normalizeChart,
   resolveAudioUrl,
   snapTimeMs,
-} from './chart-schema.js?v=8';
+} from './chart-schema.js?v=9';
 
 const SECTION_COLORS = {
   intro: 'rgba(111, 183, 240, 0.14)',
@@ -67,6 +67,9 @@ export class ChartEditor {
     const nextMode = mode === 'M8' ? 'M8' : mode === '6B' ? '6B' : '4B';
     if (this.chart.mode === nextMode) return;
     this.pushHistory();
+    if (nextMode !== 'M8' && this.placeNoteType === 'catch') {
+      this.placeNoteType = 'tap';
+    }
     this.chart = normalizeChart({ ...this.chart, mode: nextMode });
     this.onChartChange(this.chart);
     this.render();
@@ -81,7 +84,12 @@ export class ChartEditor {
 
   setPlaceNoteType(type) {
     const allowed = new Set(['tap', 'catch', 'critical']);
-    const next = allowed.has(type) ? type : 'tap';
+    let next = allowed.has(type) ? type : 'tap';
+    if (next === 'catch' && this.chart && this.chart.mode !== 'M8') {
+      this.placeNoteType = 'tap';
+      this.onStatus('PC 模式已取消滑键，已切换为 Tap');
+      return;
+    }
     this.placeNoteType = next;
     this.onStatus(`放置音符类型：${next.toUpperCase()}`);
   }
@@ -143,6 +151,9 @@ export class ChartEditor {
   async setChart(chart, { resetPlayhead = true } = {}) {
     this.stop();
     this.chart = normalizeChart(chart);
+    if (this.chart.mode !== 'M8' && this.placeNoteType === 'catch') {
+      this.placeNoteType = 'tap';
+    }
     this.history = [];
     this.redoStack = [];
     if (resetPlayhead) this.playheadMs = 0;
@@ -700,24 +711,26 @@ export class ChartEditor {
       ctx.stroke();
     }
 
-    // 绘制滑键（catch）引导连线
-    const catchNotes = (this.chart?.notes || []).filter((n) => n.type === 'catch');
-    ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
-    ctx.lineWidth = 4;
-    for (let i = 1; i < catchNotes.length; i++) {
-      const a = catchNotes[i - 1];
-      const b = catchNotes[i];
-      const dt = b.timeMs - a.timeMs;
-      if (dt <= 0 || dt > 220 || a.lane === b.lane) continue;
-      if (b.timeMs < visMinMs - 40 || a.timeMs > visMaxMs + 40) continue;
-      const xa = geo.mainLeft + (a.lane + 0.5) * geo.laneW;
-      const ya = geo.playheadY - (a.timeMs - this.playheadMs) * this.pxPerMs;
-      const xb = geo.mainLeft + (b.lane + 0.5) * geo.laneW;
-      const yb = geo.playheadY - (b.timeMs - this.playheadMs) * this.pxPerMs;
-      ctx.beginPath();
-      ctx.moveTo(xa, ya);
-      ctx.lineTo(xb, yb);
-      ctx.stroke();
+    // 仅移动端 M8 绘制滑键（catch）引导连线
+    if (geo.isM8) {
+      const catchNotes = (this.chart?.notes || []).filter((n) => n.type === 'catch');
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+      ctx.lineWidth = 4;
+      for (let i = 1; i < catchNotes.length; i++) {
+        const a = catchNotes[i - 1];
+        const b = catchNotes[i];
+        const dt = b.timeMs - a.timeMs;
+        if (dt <= 0 || dt > 240 || Math.abs(b.lane - a.lane) > 2) continue;
+        if (b.timeMs < visMinMs - 40 || a.timeMs > visMaxMs + 40) continue;
+        const xa = geo.mainLeft + (a.lane + 0.5) * geo.laneW;
+        const ya = geo.playheadY - (a.timeMs - this.playheadMs) * this.pxPerMs;
+        const xb = geo.mainLeft + (b.lane + 0.5) * geo.laneW;
+        const yb = geo.playheadY - (b.timeMs - this.playheadMs) * this.pxPerMs;
+        ctx.beginPath();
+        ctx.moveTo(xa, ya);
+        ctx.lineTo(xb, yb);
+        ctx.stroke();
+      }
     }
 
     // 绘制全部 6 类音符（M8 支持 span 1..3）

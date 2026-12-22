@@ -1,4 +1,4 @@
-import { beatMsOf, keyLabelsForMode, laneCountForMode, platformForMode, resolveAudioUrl } from './chart-schema.js?v=8';
+import { beatMsOf, keyLabelsForMode, laneCountForMode, platformForMode, resolveAudioUrl } from './chart-schema.js?v=9';
 import { AudioPreloader } from './audio-preloader.js?v=8';
 
 const LEAD_IN_MS = 2200;
@@ -84,6 +84,7 @@ export class DJMaxGameEngine {
     onFinish,
     onStatus,
     onLoadProgress,
+    onPauseChange,
   } = {}) {
     this.canvas = canvas;
     this.ctx = canvas ? canvas.getContext('2d') : null;
@@ -99,6 +100,7 @@ export class DJMaxGameEngine {
     this.onFinish = onFinish || (() => {});
     this.onStatus = onStatus || (() => {});
     this.onLoadProgress = onLoadProgress || (() => {});
+    this.onPauseChange = onPauseChange || (() => {});
 
     this.chart = null;
     this.audioCtx = null;
@@ -133,7 +135,7 @@ export class DJMaxGameEngine {
     this.hitSound = true;
     this.hitVolume = 0.7; // 0..1
     this.laneCover = 0; // 0..0.6
-    this.bgDim = 0.15; // 0..1（默认通透展示浅色森系背景）
+    this._bgDim = 0.35; // 0..1（与 bgBrightness 互为补数）
     this.reducedMotion = detectReducedMotion();
 
     this.keyBindings = {
@@ -185,6 +187,24 @@ export class DJMaxGameEngine {
     this.activePointers.clear();
   }
 
+  get bgDim() {
+    return this._bgDim;
+  }
+
+  set bgDim(v) {
+    const num = Number(v);
+    this._bgDim = Number.isFinite(num) ? clamp(num, 0, 1) : 0.35;
+  }
+
+  get bgBrightness() {
+    return clamp(1 - this._bgDim, 0, 1);
+  }
+
+  set bgBrightness(v) {
+    const num = Number(v);
+    this._bgDim = Number.isFinite(num) ? clamp(1 - clamp(num, 0, 1), 0, 1) : 0.35;
+  }
+
   setKeyBindings(bindings = {}) {
     if (Array.isArray(bindings['4B']) && bindings['4B'].length === 4) {
       this.keyBindings['4B'] = bindings['4B'].map((c) => String(c));
@@ -195,7 +215,8 @@ export class DJMaxGameEngine {
     if (Array.isArray(bindings.side) && bindings.side.length === 2) {
       this.keyBindings.side = bindings.side.map((c) => String(c));
     }
-    if (!this.running) this.renderFrame();
+    this.lanePressed.clear();
+    if (!this.running || this.paused) this.renderFrame();
   }
 
   getKeyLabels(mode = this.chart?.mode || '4B') {
@@ -569,6 +590,7 @@ export class DJMaxGameEngine {
       this.activePointers.clear();
       cancelAnimationFrame(this.rafId);
       this.renderFrame();
+      this.onPauseChange(true);
       this.onStatus('已暂停（按 Esc 或点击继续恢复）');
     } else {
       this.paused = false;
@@ -582,6 +604,7 @@ export class DJMaxGameEngine {
       this.lastFrameTime = performance.now();
       cancelAnimationFrame(this.rafId);
       this.rafId = requestAnimationFrame((ts) => this.loop(ts));
+      this.onPauseChange(false);
       this.onStatus('继续演奏');
     }
   }
@@ -1433,8 +1456,8 @@ export class DJMaxGameEngine {
       };
     }
     const laneCount = laneCountForMode(this.chart?.mode || '4B');
-    const laneW = Math.min(82, Math.max(46, Math.floor((cssW * 0.70) / (laneCount + 1.56))));
-    const sideW = Math.max(36, Math.round(laneW * 0.72));
+    const laneW = Math.min(86, Math.max(50, Math.floor((cssW * 0.44) / (laneCount + 1.45))));
+    const sideW = Math.max(38, Math.round(laneW * 0.72));
     const sideGap = 6;
     const width = laneW * laneCount;
     const left = (cssW - width) / 2;
@@ -1445,7 +1468,8 @@ export class DJMaxGameEngine {
     const outerRight = sideRightX + sideW;
     const outerWidth = outerRight - outerLeft;
     const top = 0;
-    const judgeY = cssH - Math.max(82, Math.min(115, cssH * 0.14));
+    const bottomDeckH = Math.max(122, Math.min(156, cssH * 0.20));
+    const judgeY = cssH - bottomDeckH;
     return {
       laneCount,
       laneW,
@@ -1461,6 +1485,7 @@ export class DJMaxGameEngine {
       outerWidth,
       top,
       judgeY,
+      bottomDeckH,
       isM8: false,
     };
   }
@@ -1577,23 +1602,23 @@ export class DJMaxGameEngine {
 
     const isM8 = this.chart?.mode === 'M8';
     for (const n of this.notesState) {
-      // catch（滑键/接音）：PC 按住目标轨自动命中；M8 任意活跃触点横滑穿过即可连续 MAX 100%
+      // catch（滑键/接音）：仅移动端 M8 启用横滑接音；PC 模式已取消滑键
       if (n.type === 'catch' && !n.headJudged && !n.missed) {
+        if (!isM8) {
+          n.headJudged = true;
+          continue;
+        }
         let caught = false;
-        if (isM8) {
-          if (judgeTime >= n.timeMs - 50 && judgeTime <= n.timeMs + 75) {
-            const span = Math.max(1, Number(n.span) || 1);
-            const centerLane = n.lane + span * 0.5;
-            const reach = span * 0.5 + 0.95;
-            for (const ptr of this.activePointers.values()) {
-              if (Math.abs(ptr.laneFloat - centerLane) <= reach) {
-                caught = true;
-                break;
-              }
+        if (judgeTime >= n.timeMs - 50 && judgeTime <= n.timeMs + 75) {
+          const span = Math.max(1, Number(n.span) || 1);
+          const centerLane = n.lane + span * 0.5;
+          const reach = span * 0.5 + 0.95;
+          for (const ptr of this.activePointers.values()) {
+            if (Math.abs(ptr.laneFloat - centerLane) <= reach) {
+              caught = true;
+              break;
             }
           }
-        } else if (judgeTime >= n.timeMs - 45 && judgeTime <= n.timeMs + 65 && this.lanePressed.has(n.lane)) {
-          caught = true;
         }
         if (caught) {
           n.headJudged = true;
@@ -1740,45 +1765,85 @@ export class DJMaxGameEngine {
     hudCtx.textAlign = 'center';
     hudCtx.textBaseline = 'middle';
 
-    // 判定、Combo 弹性脉冲、FAST/SLOW 与 ±100ms 误差刻度条
-    const comboY = hudH < 520 ? Math.max(96, hudJudgeY - Math.round(hudH * 0.44)) : hudJudgeY - 190;
-    const comboSubY = hudH < 520 ? comboY + 26 : hudJudgeY - 156;
-    const judgeYPop = hudH < 520 ? Math.max(comboSubY + 28, hudJudgeY - 82) : hudJudgeY - 110;
-    const diffYPop = hudH < 520 ? judgeYPop + 18 : hudJudgeY - 88;
-    const barY = hudH < 520 ? Math.max(diffYPop + 20, hudJudgeY - 38) : hudJudgeY - 62;
-    const readyY = hudH < 520 ? Math.max(76, comboY - 36) : hudJudgeY - 245;
+    // 判定、Combo、RATE 准确率焦点（参考 DJMAX Respect V 居中布局）
+    const isCompactHud = hudH < 520;
+    const isPcGear = this.chart?.mode !== 'M8' && !isCompactHud;
+    const comboY = isCompactHud ? Math.max(96, hudJudgeY - Math.round(hudH * 0.44)) : hudJudgeY - 210;
+    const comboSubY = isCompactHud ? comboY + 26 : hudJudgeY - 178;
+    const rateY = isPcGear ? hudJudgeY - 138 : hudJudgeY - 136;
+    const judgeYPop = isCompactHud ? Math.max(comboSubY + 28, hudJudgeY - 82) : hudJudgeY - 104;
+    const diffYPop = isCompactHud ? judgeYPop + 18 : hudJudgeY - 76;
+    const barY = isCompactHud ? Math.max(diffYPop + 20, hudJudgeY - 38) : hudJudgeY - 52;
+    const readyY = isCompactHud ? Math.max(76, comboY - 36) : hudJudgeY - 262;
+    const { rate } = this.computeMetrics();
 
     if (this.combo > 0) {
       const pulseEase = this.comboPulse * this.comboPulse;
-      const scale = 1 + pulseEase * (this.reducedMotion ? 0.08 : 0.24);
+      const scale = 1 + pulseEase * (this.reducedMotion ? 0.08 : 0.22);
       hudCtx.save();
       hudCtx.translate(centerX, comboY);
       hudCtx.scale(scale, scale);
-      hudCtx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#eef3e6';
-      hudCtx.shadowColor = 'rgba(18, 25, 16, 0.72)';
-      hudCtx.shadowBlur = 8;
-      hudCtx.font = hudH < 520 ? '900 36px ui-monospace, Menlo, monospace' : '900 44px ui-monospace, Menlo, monospace';
+      hudCtx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#f4f7e4';
+      hudCtx.shadowColor = 'rgba(12, 18, 12, 0.85)';
+      hudCtx.shadowBlur = 10;
+      hudCtx.font = isCompactHud ? '900 36px ui-monospace, Menlo, monospace' : '900 42px ui-monospace, Menlo, monospace';
       hudCtx.fillText(String(this.combo), 0, 0);
       hudCtx.restore();
 
-      hudCtx.font = '700 12px ui-monospace, Menlo, monospace';
-      hudCtx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#9ead8c';
+      hudCtx.font = '700 11px ui-monospace, Menlo, monospace';
+      hudCtx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#b4c58c';
       hudCtx.fillText(this.feverMult > 1 ? `COMBO · FEVER ${this.feverMult}X` : 'COMBO', centerX, comboSubY);
+    }
+
+    if (isPcGear && (this.running || this.judgedUnits > 0)) {
+      hudCtx.save();
+      hudCtx.font = '700 13px ui-monospace, Menlo, monospace';
+      hudCtx.fillStyle = 'rgba(253, 247, 216, 0.92)';
+      hudCtx.shadowColor = 'rgba(10, 16, 10, 0.85)';
+      hudCtx.shadowBlur = 6;
+      hudCtx.fillText(`RATE  ${rate.toFixed(2)}%`, centerX, rateY);
+      hudCtx.restore();
     }
 
     if (this.judgePop) {
       const age = (now - this.judgePop.born) / 1000;
       if (age < 0.65) {
+        const popScale = age < 0.08 && !this.reducedMotion ? 1.14 - (age / 0.08) * 0.14 : 1;
+        hudCtx.save();
         hudCtx.globalAlpha = Math.max(0, 1 - age / 0.65);
+        hudCtx.translate(centerX, judgeYPop);
+        hudCtx.scale(popScale, popScale);
         hudCtx.fillStyle = this.judgePop.color;
-        hudCtx.font = '900 22px ui-monospace, Menlo, monospace';
-        hudCtx.fillText(this.judgePop.text, centerX, judgeYPop);
+        hudCtx.shadowColor = 'rgba(8, 12, 8, 0.88)';
+        hudCtx.shadowBlur = 12;
+        hudCtx.font = isPcGear ? '900 32px ui-monospace, Menlo, monospace' : '900 22px ui-monospace, Menlo, monospace';
+        hudCtx.fillText(this.judgePop.text, 0, 0);
+        hudCtx.restore();
         if (this.judgePop.diffText) {
+          hudCtx.globalAlpha = Math.max(0, 1 - age / 0.65);
           hudCtx.font = '700 12px ui-monospace, Menlo, monospace';
           hudCtx.fillStyle = this.judgePop.diffColor || '#eef3e6';
           hudCtx.fillText(this.judgePop.diffText, centerX, diffYPop);
+          hudCtx.globalAlpha = 1;
         }
-        hudCtx.globalAlpha = 1;
+      }
+    }
+
+    // PC 开局前 3.5 秒柔和键位提示（随后平滑淡出）
+    if (isPcGear && this.running && songMs < 1500) {
+      const fade = songMs < 500 ? 0.92 : Math.max(0, (1500 - songMs) / 1000) * 0.92;
+      if (fade > 0.02) {
+        const laneKeys = this.getKeyLabels(this.chart?.mode || '4B');
+        const sideKeys = this.getSideKeyLabels();
+        const hintY = hudJudgeY - 26;
+        hudCtx.save();
+        hudCtx.globalAlpha = fade;
+        hudCtx.font = '700 11px ui-monospace, Menlo, monospace';
+        hudCtx.fillStyle = '#fef3c7';
+        hudCtx.shadowColor = 'rgba(0,0,0,0.9)';
+        hudCtx.shadowBlur = 6;
+        hudCtx.fillText(`SIDE [${sideKeys[0]}]   MAIN [${laneKeys.join(' ')}]   SIDE [${sideKeys[1]}]`, centerX, hintY);
+        hudCtx.restore();
       }
     }
 
@@ -1879,13 +1944,13 @@ export class DJMaxGameEngine {
     const rawBgDim = Number(this.bgDim);
     const bgDim = Number.isFinite(rawBgDim) ? clamp(rawBgDim, 0, 1) : 0.15;
 
-    // 舞台外侧柔和深橄榄暗化遮罩（透视模式下不涂黑梯形外背景，保持森系全幅通透）
-    if (bgDim > 0.01 && !persp.active) {
+    // 舞台外侧柔和深橄榄暗化遮罩：PC 背景亮度由 .play-bg-layer / .play-bg-scrim 控制，Canvas 保持透明以露出森系原画
+    if (geo.isM8 && bgDim > 0.01 && !persp.active) {
       ctx.fillStyle = `rgba(42, 52, 28, ${bgDim * 0.72})`;
       ctx.fillRect(0, 0, W, H);
     }
 
-    // 轨道背景框：M8 采用 Deemo×Cytus 无框宽舞台；PC 采用独立 L | 主轨 | R 三段结构
+    // 轨道背景框：M8 采用 Deemo×Cytus 无框宽舞台；PC 采用 DJMAX Respect V 居中 Gear 机台 × 小松绿森系皮肤
     const sideKeyLabels = this.getSideKeyLabels();
     if (geo.isM8) {
       const stageGrad = ctx.createLinearGradient(0, 0, 0, H);
@@ -1904,55 +1969,114 @@ export class DJMaxGameEngine {
         ctx.fillRect(geo.right - 1, 0, 1, H);
       }
     } else {
-      // 最外层双色边框包裹 [outerLeft - 6, outerRight + 6]
-      ctx.fillStyle = 'rgba(18, 22, 16, 0.88)';
-      ctx.fillRect(geo.outerLeft - 6, 0, geo.outerWidth + 12, H);
+      const pillarW = 24;
+      const frameLeft = geo.outerLeft - pillarW - 8;
+      const frameW = geo.outerWidth + (pillarW + 8) * 2;
+      const isFever = this.feverMult > 1;
 
-      // 左右独立侧轨暖琥珀暗棕底
-      ctx.fillStyle = `rgba(44, 33, 20, ${Math.min(0.96, 0.89 + bgDim * 0.07)})`;
-      ctx.fillRect(geo.sideLeftX, 0, geo.sideW, H);
-      ctx.fillRect(geo.sideRightX, 0, geo.sideW, H);
+      // 柔和投影光晕，使居中机台从森系背景中浮现
+      ctx.save();
+      ctx.shadowColor = isFever ? 'rgba(246, 201, 91, 0.34)' : 'rgba(16, 24, 12, 0.55)';
+      ctx.shadowBlur = 32;
+      ctx.fillStyle = 'rgba(12, 18, 13, 0.92)';
+      ctx.fillRect(frameLeft, 0, frameW, H);
+      ctx.restore();
 
-      // 中间主轨深森绿底
-      ctx.fillStyle = `rgba(24, 33, 21, ${Math.min(0.96, 0.89 + bgDim * 0.07)})`;
-      ctx.fillRect(geo.left, 0, geo.width, H);
+      // 左右装饰翼柱（小松绿橄榄渐变边柱 + 奶油金镶边）
+      for (const side of ['L', 'R']) {
+        const px = side === 'L' ? frameLeft + 4 : geo.outerRight + 4;
+        const pGrad = ctx.createLinearGradient(px, 0, px + pillarW, 0);
+        if (side === 'L') {
+          pGrad.addColorStop(0, isFever ? '#6a5216' : '#3d4c24');
+          pGrad.addColorStop(0.55, isFever ? '#c4962c' : '#70843c');
+          pGrad.addColorStop(1, '#1a2316');
+        } else {
+          pGrad.addColorStop(0, '#1a2316');
+          pGrad.addColorStop(0.45, isFever ? '#c4962c' : '#70843c');
+          pGrad.addColorStop(1, isFever ? '#6a5216' : '#3d4c24');
+        }
+        ctx.fillStyle = pGrad;
+        ctx.fillRect(px, 0, pillarW, H);
+
+        // 纵向 Fever 充能进度光槽
+        const trackX = px + (side === 'L' ? 6 : pillarW - 10);
+        const slotTop = 28;
+        const slotH = Math.max(80, geo.judgeY - 48);
+        ctx.fillStyle = 'rgba(10, 14, 9, 0.58)';
+        ctx.fillRect(trackX, slotTop, 4, slotH);
+        const fillRatio = isFever ? 1 : clamp(this.feverGauge / 100, 0, 1);
+        const fillH = Math.round(slotH * fillRatio);
+        if (fillH > 1) {
+          const fg = ctx.createLinearGradient(0, slotTop + slotH, 0, slotTop + slotH - fillH);
+          fg.addColorStop(0, isFever ? '#f59e0b' : '#8a9a4e');
+          fg.addColorStop(1, isFever ? '#fef3c7' : '#d6f082');
+          ctx.fillStyle = fg;
+          ctx.fillRect(trackX, slotTop + slotH - fillH, 4, fillH);
+        }
+
+        // 纵向 COMBO xN / FEVER 阶梯字样（致敬 DJMAX Gear 边柱）
+        ctx.save();
+        ctx.translate(px + pillarW * 0.5 + (side === 'L' ? 4 : -4), geo.judgeY * 0.48);
+        ctx.rotate(side === 'L' ? -Math.PI / 2 : Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '800 10px ui-monospace, Menlo, monospace';
+        ctx.fillStyle = isFever ? 'rgba(254, 243, 199, 0.9)' : 'rgba(235, 243, 206, 0.42)';
+        const label = isFever ? `FEVER ×${this.feverMult}   FEVER ×${this.feverMult}` : `COMBO ×${Math.max(1, this.feverMult)}   DJ.XSL`;
+        ctx.fillText(label, 0, 0);
+        ctx.restore();
+      }
+
+      // 左右独立侧轨暖琥珀深棕底
+      ctx.fillStyle = 'rgba(38, 29, 17, 0.94)';
+      ctx.fillRect(geo.sideLeftX, 0, geo.sideW, geo.judgeY);
+      ctx.fillRect(geo.sideRightX, 0, geo.sideW, geo.judgeY);
+
+      // 中间主轨高对比深森绿底（保证高速下清晰读谱）
+      const mainGrad = ctx.createLinearGradient(0, 0, 0, geo.judgeY);
+      mainGrad.addColorStop(0, 'rgba(13, 19, 14, 0.96)');
+      mainGrad.addColorStop(0.65, 'rgba(18, 26, 18, 0.95)');
+      mainGrad.addColorStop(1, 'rgba(22, 32, 20, 0.97)');
+      ctx.fillStyle = mainGrad;
+      ctx.fillRect(geo.left, 0, geo.width, geo.judgeY);
 
       // 6px 琥珀金分隔导轨明确区分 L | 主轨 | R
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.34)';
-      ctx.fillRect(geo.left - geo.sideGap, 0, geo.sideGap, H);
-      ctx.fillRect(geo.right, 0, geo.sideGap, H);
-      ctx.fillStyle = 'rgba(253, 230, 138, 0.62)';
-      ctx.fillRect(geo.left - 1, 0, 1.2, H);
-      ctx.fillRect(geo.right, 0, 1.2, H);
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.30)';
+      ctx.fillRect(geo.left - geo.sideGap, 0, geo.sideGap, geo.judgeY);
+      ctx.fillRect(geo.right, 0, geo.sideGap, geo.judgeY);
+      ctx.fillStyle = 'rgba(253, 230, 138, 0.68)';
+      ctx.fillRect(geo.left - 1.2, 0, 1.4, geo.judgeY);
+      ctx.fillRect(geo.right, 0, 1.4, geo.judgeY);
 
-      // 外框
-      ctx.strokeStyle = this.feverMult > 1 ? 'rgba(246, 201, 91, 0.90)' : 'rgba(182, 209, 100, 0.70)';
-      ctx.lineWidth = this.feverMult > 1 ? 3 : 2;
-      ctx.strokeRect(geo.outerLeft - 6, 0, geo.outerWidth + 12, H);
-      ctx.strokeStyle = this.feverMult > 1 ? 'rgba(253, 247, 216, 0.62)' : 'rgba(253, 247, 216, 0.32)';
+      // 顶部对称翼边高光描边
+      ctx.strokeStyle = isFever ? 'rgba(246, 201, 91, 0.92)' : 'rgba(182, 209, 100, 0.72)';
+      ctx.lineWidth = isFever ? 2.5 : 1.6;
+      ctx.strokeRect(frameLeft + 1, 0, frameW - 2, H);
+      ctx.strokeStyle = isFever ? 'rgba(253, 247, 216, 0.56)' : 'rgba(253, 247, 216, 0.28)';
       ctx.lineWidth = 1;
-      ctx.strokeRect(geo.outerLeft - 3, 0, geo.outerWidth + 6, H);
+      ctx.strokeRect(geo.outerLeft - 1, 0, geo.outerWidth + 2, geo.judgeY);
 
-      // 侧轨顶部柔和提示文字（实时键位标签 + SIDE）
+      // 侧轨顶部键位标签 + SIDE
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = '700 11px ui-monospace, Menlo, monospace';
-      ctx.fillStyle = 'rgba(253, 230, 138, 0.62)';
+      ctx.fillStyle = 'rgba(253, 230, 138, 0.72)';
       ctx.fillText(sideKeyLabels[0] || 'L⇧', geo.sideLeftX + geo.sideW * 0.5, 22);
       ctx.fillText(sideKeyLabels[1] || 'R⇧', geo.sideRightX + geo.sideW * 0.5, 22);
       ctx.font = '700 8px ui-monospace, Menlo, monospace';
-      ctx.fillStyle = 'rgba(253, 230, 138, 0.44)';
+      ctx.fillStyle = 'rgba(253, 230, 138, 0.48)';
       ctx.fillText('SIDE', geo.sideLeftX + geo.sideW * 0.5, 34);
       ctx.fillText('SIDE', geo.sideRightX + geo.sideW * 0.5, 34);
       ctx.restore();
     }
 
     // 主轨底色、谐波导引弦、按键光束与按住 Hold 脉冲光柱
+    const laneBottomY = geo.isM8 ? H : geo.judgeY;
     for (let i = 0; i < geo.laneCount; i++) {
       const lx = geo.left + i * geo.laneW;
       ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.018)' : 'rgba(138,154,78,0.03)';
-      ctx.fillRect(lx, 0, geo.laneW, H);
+      ctx.fillRect(lx, 0, geo.laneW, laneBottomY);
 
       const isDown = this.lanePressed.has(i);
       const isHolding = geo.isM8
@@ -1984,7 +2108,7 @@ export class DJMaxGameEngine {
         ctx.lineWidth = geo.isM8 && i === 4 ? 1.4 : 1;
         ctx.beginPath();
         ctx.moveTo(lx, 0);
-        ctx.lineTo(lx, H);
+        ctx.lineTo(lx, laneBottomY);
         ctx.stroke();
       }
     }
@@ -2027,7 +2151,7 @@ export class DJMaxGameEngine {
       for (let b = firstBeat; b <= lastBeat; b++) {
         const t = offsetMs + b * beatMs;
         const y = geo.judgeY - (t - songMs) * pxPerMs;
-        if (y < -4 || y > H) continue;
+        if (y < -4 || y > laneBottomY) continue;
         const isBar = b % 4 === 0;
         ctx.strokeStyle = isBar ? 'rgba(203,219,173,0.28)' : 'rgba(203,219,173,0.08)';
         ctx.lineWidth = isBar ? 1.6 : 1;
@@ -2105,30 +2229,65 @@ export class DJMaxGameEngine {
       }
     }
 
-    // 绘制相邻异轨 catch 滑轨引导连线（M8 支持宽幅流光丝带 dt <= 240ms；PC dt <= 220ms）
-    const activeCatches = this.notesState.filter((n) => n.type === 'catch');
-    ctx.save();
-    ctx.strokeStyle = geo.isM8 ? 'rgba(52, 211, 153, 0.52)' : 'rgba(52, 211, 153, 0.42)';
-    ctx.lineWidth = geo.isM8 ? Math.max(10, geo.laneW * 0.28) : 6;
-    ctx.lineCap = 'round';
-    const maxCatchDt = geo.isM8 ? 240 : 220;
-    for (let i = 1; i < activeCatches.length; i++) {
-      const a = activeCatches[i - 1];
-      const b = activeCatches[i];
-      const dt = b.timeMs - a.timeMs;
-      if (dt <= 0 || dt > maxCatchDt) continue;
-      if (!geo.isM8 && a.lane === b.lane) continue;
-      if (geo.isM8 && Math.abs(b.lane - a.lane) > 2) continue;
-      if (b.headJudged && a.headJudged) continue;
-      const ya = geo.judgeY - (a.timeMs - songMs) * pxPerMs;
-      const yb = geo.judgeY - (b.timeMs - songMs) * pxPerMs;
-      if (Math.min(ya, yb) > H + 40 || Math.max(ya, yb) < -40) continue;
-      ctx.beginPath();
-      ctx.moveTo(this._laneCenterX(a, geo), ya);
-      ctx.lineTo(this._laneCenterX(b, geo), yb);
-      ctx.stroke();
+    // 仅移动端 M8 绘制相邻异轨 catch 滑轨引导连线；PC 模式已取消滑键
+    if (geo.isM8) {
+      const activeCatches = this.notesState.filter((n) => n.type === 'catch');
+      ctx.save();
+      ctx.strokeStyle = 'rgba(52, 211, 153, 0.52)';
+      ctx.lineWidth = Math.max(10, geo.laneW * 0.28);
+      ctx.lineCap = 'round';
+      for (let i = 1; i < activeCatches.length; i++) {
+        const a = activeCatches[i - 1];
+        const b = activeCatches[i];
+        const dt = b.timeMs - a.timeMs;
+        if (dt <= 0 || dt > 240) continue;
+        if (Math.abs(b.lane - a.lane) > 2) continue;
+        if (b.headJudged && a.headJudged) continue;
+        const ya = geo.judgeY - (a.timeMs - songMs) * pxPerMs;
+        const yb = geo.judgeY - (b.timeMs - songMs) * pxPerMs;
+        if (Math.min(ya, yb) > H + 40 || Math.max(ya, yb) < -40) continue;
+        ctx.beginPath();
+        ctx.moveTo(this._laneCenterX(a, geo), ya);
+        ctx.lineTo(this._laneCenterX(b, geo), yb);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
-    ctx.restore();
+
+    // 多键同按 Hold 同步连接高光线（仅 PC 模式：同时起按的 DF / JK 等双押长条）
+    if (!geo.isM8) {
+      const activeHoldGroups = new Map();
+      for (const n of this.notesState) {
+        if (n.type !== 'hold' || n.tailDone || n.missed || n.holding) continue;
+        const yHead = geo.judgeY - (n.timeMs - songMs) * pxPerMs;
+        if (yHead < -30 || yHead > geo.judgeY + 20) continue;
+        let grp = activeHoldGroups.get(n.timeMs);
+        if (!grp) {
+          grp = [];
+          activeHoldGroups.set(n.timeMs, grp);
+        }
+        grp.push(n);
+      }
+      ctx.save();
+      ctx.strokeStyle = 'rgba(253, 247, 216, 0.58)';
+      ctx.lineWidth = 3;
+      for (const grp of activeHoldGroups.values()) {
+        if (grp.length < 2) continue;
+        let minX = Infinity;
+        let maxX = -Infinity;
+        const yHead = geo.judgeY - (grp[0].timeMs - songMs) * pxPerMs;
+        for (const hn of grp) {
+          const cx = geo.left + (hn.lane + 0.5) * geo.laneW;
+          if (cx < minX) minX = cx;
+          if (cx > maxX) maxX = cx;
+        }
+        ctx.beginPath();
+        ctx.moveTo(minX, yHead - 2);
+        ctx.lineTo(maxX, yHead - 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
 
     // 绘制 Hold 长条（无尾判：提前松手淡出无惩罚，按住脉冲发光，M8 支持 span 1..3）
     for (const n of this.notesState) {
@@ -2214,16 +2373,16 @@ export class DJMaxGameEngine {
       }
     }
 
-    // 绘制滑键 / 接音（catch）：翠青菱形 / M8 金边圆润滑键节点
-    for (const n of this.notesState) {
-      if (n.type !== 'catch' || n.headJudged || n.missed) continue;
-      const y = geo.judgeY - (n.timeMs - songMs) * pxPerMs;
-      if (y < -30 || y > H + 30) continue;
-      const span = geo.isM8 ? Math.max(1, Number(n.span) || 1) : 1;
-      const cx = this._laneCenterX(n, geo);
-      const rw = geo.laneW * span * (geo.isM8 ? 0.44 : 0.42);
-      const rh = (geo.isM8 ? 11 : 10) * noteScaleY;
-      if (geo.isM8) {
+    // 仅移动端 M8 绘制滑键 / 接音（catch）：金边圆润滑键节点
+    if (geo.isM8) {
+      for (const n of this.notesState) {
+        if (n.type !== 'catch' || n.headJudged || n.missed) continue;
+        const y = geo.judgeY - (n.timeMs - songMs) * pxPerMs;
+        if (y < -30 || y > H + 30) continue;
+        const span = Math.max(1, Number(n.span) || 1);
+        const cx = this._laneCenterX(n, geo);
+        const rw = geo.laneW * span * 0.44;
+        const rh = 11 * noteScaleY;
         ctx.fillStyle = '#34d399';
         ctx.beginPath();
         ctx.ellipse(cx, y, rw, rh, 0, 0, Math.PI * 2);
@@ -2235,20 +2394,6 @@ export class DJMaxGameEngine {
         ctx.beginPath();
         ctx.ellipse(cx, y, rw * 0.45, rh * 0.42, 0, 0, Math.PI * 2);
         ctx.fill();
-      } else {
-        ctx.fillStyle = '#34d399';
-        ctx.beginPath();
-        ctx.moveTo(cx, y - rh);
-        ctx.lineTo(cx + rw, y);
-        ctx.lineTo(cx, y + rh);
-        ctx.lineTo(cx - rw, y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#a7f3d0';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        ctx.fillStyle = '#d1fae5';
-        ctx.fillRect(cx - rw * 0.36, y - 2.5, rw * 0.72, 5);
       }
     }
 
@@ -2332,7 +2477,7 @@ export class DJMaxGameEngine {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
     } else {
-      // 判定线跨 [outerLeft, outerRight]：侧轨段琥珀金光，主轨段橄榄绿/白光
+      // 判定线跨 [outerLeft, outerRight]：侧轨段琥珀金光，主轨段橄榄绿/奶油金光
       ctx.fillStyle = '#f59e0b';
       ctx.fillRect(geo.sideLeftX - 4, geo.judgeY - 3, geo.sideW + 4, 6);
       ctx.fillRect(geo.sideRightX, geo.judgeY - 3, geo.sideW + 4, 6);
@@ -2345,43 +2490,157 @@ export class DJMaxGameEngine {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(geo.left, geo.judgeY - 1, geo.width, 2);
 
-      // 底部独立按键帽：主轨 + 左右外侧琥珀色 L⇧ / R⇧ 键帽
+      // ====== PC 机台底座区（判定线至屏幕底边，致敬 DJMAX Gear 底座 × 小松绿配色） ======
+      const deckY = geo.judgeY + 3;
+      const deckH = Math.max(80, H - deckY);
+      const deckGrad = ctx.createLinearGradient(0, deckY, 0, H);
+      deckGrad.addColorStop(0, '#182115');
+      deckGrad.addColorStop(0.45, '#222d1a');
+      deckGrad.addColorStop(1, '#12180e');
+      ctx.fillStyle = deckGrad;
+      ctx.fillRect(geo.outerLeft - 4, deckY, geo.outerWidth + 8, deckH);
+
+      // 装饰弧光底纹
+      const deckGlow = ctx.createRadialGradient(
+        geo.left + geo.width * 0.5,
+        deckY + deckH * 0.85,
+        12,
+        geo.left + geo.width * 0.5,
+        deckY + deckH * 0.85,
+        geo.outerWidth * 0.58
+      );
+      deckGlow.addColorStop(0, this.feverMult > 1 ? 'rgba(246, 201, 91, 0.24)' : 'rgba(138, 154, 78, 0.22)');
+      deckGlow.addColorStop(1, 'rgba(18, 24, 14, 0)');
+      ctx.fillStyle = deckGlow;
+      ctx.fillRect(geo.outerLeft - 4, deckY, geo.outerWidth + 8, deckH);
+
+      // 上半排：圆环快门式键帽（侧轨 + 主轨）
       const keyLabels = this.getKeyLabels(this.chart?.mode || '4B');
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      const capY = geo.judgeY + 8;
-      const capH = Math.max(28, H - geo.judgeY - 14);
+      const orbCy = deckY + Math.min(36, deckH * 0.29);
+      const orbR = Math.max(15, Math.min(22, Math.min(geo.laneW * 0.34, deckH * 0.2)));
 
       for (const [side, sx, label] of [
         ['L', geo.sideLeftX, sideKeyLabels[0] || 'L⇧'],
         ['R', geo.sideRightX, sideKeyLabels[1] || 'R⇧'],
       ]) {
+        const cx = sx + geo.sideW * 0.5;
+        const sr = Math.max(13, Math.min(18, geo.sideW * 0.36));
         const active = this.lanePressed.has(side) || this.activeHolds.get(side)?.type === 'side_hold';
-        ctx.fillStyle = active ? '#f6b64c' : 'rgba(52, 38, 22, 0.94)';
-        ctx.fillRect(sx + 1, capY, geo.sideW - 2, capH);
-        ctx.strokeStyle = active ? '#fffbeb' : 'rgba(245, 158, 11, 0.52)';
-        ctx.lineWidth = 1.2;
-        ctx.strokeRect(sx + 1, capY, geo.sideW - 2, capH);
-        ctx.fillStyle = active ? '#1c1204' : '#fde68a';
-        ctx.font = 'bold 13px ui-monospace, Menlo, monospace';
-        ctx.fillText(label, sx + geo.sideW * 0.5, capY + Math.min(24, capH * 0.42));
-        ctx.fillStyle = active ? '#451a03' : 'rgba(253, 230, 138, 0.62)';
-        ctx.font = '700 9px ui-monospace, Menlo, monospace';
-        ctx.fillText('SIDE', sx + geo.sideW * 0.5, capY + Math.min(40, capH * 0.72));
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, orbCy, sr, 0, Math.PI * 2);
+        ctx.fillStyle = active ? '#f6b64c' : '#2c2012';
+        ctx.fill();
+        ctx.lineWidth = active ? 2.5 : 1.6;
+        ctx.strokeStyle = active ? '#fffbeb' : 'rgba(245, 158, 11, 0.72)';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, orbCy, sr * 0.62, 0, Math.PI * 2);
+        ctx.fillStyle = active ? '#fef3c7' : 'rgba(245, 158, 11, 0.22)';
+        ctx.fill();
+        ctx.fillStyle = active ? '#2b1603' : '#fde68a';
+        ctx.font = 'bold 10px ui-monospace, Menlo, monospace';
+        ctx.fillText(label, cx, orbCy + 0.5);
+        ctx.restore();
       }
 
-      ctx.font = 'bold 14px ui-monospace, Menlo, monospace';
       for (let i = 0; i < geo.laneCount; i++) {
-        const lx = geo.left + i * geo.laneW;
-        const active = this.lanePressed.has(i);
-        ctx.fillStyle = active ? '#b6d164' : 'rgba(28, 36, 30, 0.92)';
-        ctx.fillRect(lx + 2, capY, geo.laneW - 4, capH);
-        ctx.strokeStyle = active ? '#eef3e6' : 'rgba(203,219,173,0.22)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(lx + 2, capY, geo.laneW - 4, capH);
-        ctx.fillStyle = active ? '#10150d' : '#cfd9bf';
-        ctx.fillText(keyLabels[i] || '', lx + geo.laneW / 2, capY + Math.min(26, capH * 0.48));
+        const cx = geo.left + (i + 0.5) * geo.laneW;
+        const active = this.lanePressed.has(i) || this.activeHolds.has(i);
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, orbCy, orbR, 0, Math.PI * 2);
+        ctx.fillStyle = active ? '#b6d164' : '#182215';
+        ctx.fill();
+        ctx.lineWidth = active ? 2.5 : 1.8;
+        ctx.strokeStyle = active ? '#fdf7d8' : 'rgba(182, 209, 100, 0.58)';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, orbCy, orbR * 0.64, 0, Math.PI * 2);
+        ctx.fillStyle = active ? '#34d399' : 'rgba(138, 154, 78, 0.24)';
+        ctx.fill();
+        ctx.fillStyle = active ? '#0f170c' : '#eaf2d8';
+        ctx.font = '800 13px ui-monospace, Menlo, monospace';
+        ctx.fillText(keyLabels[i] || '', cx, orbCy + 0.5);
+        ctx.restore();
       }
+
+      // 下半排：中央 SCORE / GRADE 菱形铭牌 + 左下 SPEED 徽章 + 右下 模式/难度 徽章
+      const badgeRowY = H - Math.max(28, deckH * 0.24);
+      const { score, grade } = this.computeMetrics();
+      const centerXDeck = geo.left + geo.width * 0.5;
+
+      // 中央分数铭牌（宽六边形）
+      const plateW = Math.min(geo.width * 0.72, 208);
+      const plateH = 34;
+      const plx = centerXDeck - plateW * 0.5;
+      const ply = badgeRowY - plateH * 0.5;
+      ctx.save();
+      ctx.fillStyle = 'rgba(15, 22, 12, 0.92)';
+      ctx.beginPath();
+      ctx.moveTo(plx + 12, ply);
+      ctx.lineTo(plx + plateW - 12, ply);
+      ctx.lineTo(plx + plateW, badgeRowY);
+      ctx.lineTo(plx + plateW - 12, ply + plateH);
+      ctx.lineTo(plx + 12, ply + plateH);
+      ctx.lineTo(plx, badgeRowY);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = this.feverMult > 1 ? '#f6c95b' : '#b6d164';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.fillStyle = '#9fb470';
+      ctx.font = '700 8px ui-monospace, Menlo, monospace';
+      ctx.fillText('SCORE', centerXDeck - 14, ply + 9);
+      ctx.fillStyle = '#fdf7d8';
+      ctx.font = '900 16px ui-monospace, Menlo, monospace';
+      ctx.fillText(String(score).padStart(7, '0'), centerXDeck - 14, badgeRowY + 5);
+
+      ctx.fillStyle = grade === 'S' ? '#f6c95b' : grade === 'A' ? '#c4f17b' : '#d6e3be';
+      ctx.font = '900 18px ui-monospace, Menlo, monospace';
+      ctx.fillText(grade, plx + plateW - 26, badgeRowY + 1);
+      ctx.restore();
+
+      // 左下角 SPEED 徽章
+      const spdW = Math.max(48, Math.min(62, geo.sideW + 14));
+      const spdH = 38;
+      const spdX = geo.outerLeft + 4;
+      const spdY = badgeRowY - spdH * 0.5;
+      ctx.save();
+      ctx.fillStyle = '#2f3c1c';
+      ctx.fillRect(spdX, spdY, spdW, spdH);
+      ctx.strokeStyle = '#b6d164';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(spdX, spdY, spdW, spdH);
+      ctx.fillStyle = '#cfe09c';
+      ctx.font = '700 8px ui-monospace, Menlo, monospace';
+      ctx.fillText('SPEED', spdX + spdW * 0.5, spdY + 10);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 16px ui-monospace, Menlo, monospace';
+      ctx.fillText(Number(this.speed).toFixed(1), spdX + spdW * 0.5, spdY + 26);
+      ctx.restore();
+
+      // 右下角 模式/难度 徽章
+      const modeW = Math.max(54, Math.min(72, geo.sideW + 20));
+      const modeX = geo.outerRight - modeW - 4;
+      ctx.save();
+      ctx.fillStyle = this.feverMult > 1 ? '#594210' : '#26331a';
+      ctx.fillRect(modeX, spdY, modeW, spdH);
+      ctx.strokeStyle = this.feverMult > 1 ? '#f6c95b' : '#8a9a4e';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(modeX, spdY, modeW, spdH);
+      const diffRaw = String(this.chart?.difficulty || 'NORMAL').toUpperCase();
+      const diffShort = diffRaw === 'NORMAL' ? 'NM' : diffRaw === 'HARD' ? 'HD' : diffRaw === 'MAXIMUM' ? 'MX' : diffRaw;
+      ctx.fillStyle = this.feverMult > 1 ? '#fde68a' : '#cfe09c';
+      ctx.font = '700 8px ui-monospace, Menlo, monospace';
+      ctx.fillText(`${this.chart?.mode || '4B'} ${diffShort}`, modeX + modeW * 0.5, spdY + 10);
+      ctx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#eef3e6';
+      ctx.font = '900 15px ui-monospace, Menlo, monospace';
+      ctx.fillText(this.feverMult > 1 ? `${this.feverMult}X` : `Lv.${this.chart?.level || 1}`, modeX + modeW * 0.5, spdY + 26);
+      ctx.restore();
     }
 
     // 命中菱形光波扩散
@@ -2407,6 +2666,14 @@ export class DJMaxGameEngine {
         ctx.globalAlpha = alpha * 0.25;
         ctx.fillStyle = f.color;
         ctx.fillRect(-r / 2, -r / 2, r, r);
+        // DJMAX 风格十字星芒高光闪
+        ctx.rotate(-Math.PI / 4);
+        ctx.globalAlpha = alpha * 0.85;
+        ctx.fillStyle = '#ffffff';
+        const arm = r * (f.double ? 1.15 : 0.92);
+        const thick = Math.max(1.5, 4 * (1 - p));
+        ctx.fillRect(-arm, -thick / 2, arm * 2, thick);
+        ctx.fillRect(-thick / 2, -arm * 0.72, thick, arm * 1.44);
       }
       ctx.restore();
     }
