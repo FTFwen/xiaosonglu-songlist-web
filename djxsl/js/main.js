@@ -336,14 +336,18 @@ function applySettingsToEngineAndUi() {
 
 function updateKeyLegendUi() {
   if (IS_MOBILE_PLATFORM) {
-    els.startKeySummary.innerHTML =
-      '触控玩法：<strong>8 轨无框宽舞台</strong> · 长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK；横滑连击 <strong>Catch</strong> 滑键';
-    els.playKeyLegend.innerHTML =
-      '<div class="hud-label" style="margin-bottom:6px;">触控玩法说明</div>' +
-      '<div class="key-legend-note">• <strong>Deemo × Cytus 横屏 8 轨</strong>：点击可变宽琴键条（1x–3x）。<br>' +
-      '• <strong>Catch 滑键</strong>：按住横滑自动连续 MAX 100%。<br>' +
-      '• <strong>Hold 长按</strong>：长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK（侧轨判 SIDE MISS）。<br>' +
-      '• <strong>Critical 黄金重音</strong>：±48ms 宽判与 2.2× Fever。</div>';
+    if (els.startKeySummary) {
+      els.startKeySummary.innerHTML =
+        '触控玩法：<strong>8 轨无框宽舞台</strong> · 长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK；横滑连击 <strong>Catch</strong> 滑键';
+    }
+    if (els.playKeyLegend) {
+      els.playKeyLegend.innerHTML =
+        '<div class="hud-label" style="margin-bottom:6px;">触控玩法说明</div>' +
+        '<div class="key-legend-note">• <strong>Deemo × Cytus 横屏 8 轨</strong>：点击可变宽琴键条（1x–3x）。<br>' +
+        '• <strong>Catch 滑键</strong>：按住横滑自动连续 MAX 100%。<br>' +
+        '• <strong>Hold 长按</strong>：长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK（侧轨判 SIDE MISS）。<br>' +
+        '• <strong>Critical 黄金重音</strong>：±48ms 宽判与 2.2× Fever。</div>';
+    }
     return;
   }
   const k4 = engine.getKeyLabels('4B') || keyLabelsForMode('4B');
@@ -2016,7 +2020,7 @@ function bindDomRefs() {
     'speedValue', 'speedRange', 'offsetValue', 'offsetRange', 'openOffsetCalibBtn',
     'hitVolumeValue', 'hitVolumeRange', 'laneCoverValue', 'laneCoverRange', 'bgDimValue', 'bgDimRange',
     'autoFeverCheck', 'hitSoundCheck', 'openKeybindBtn', 'btnPauseGame', 'btnRestartGame',
-    'keyLegend4B', 'keyLegend6B', 'keyLegendSide',
+    'playKeyLegend', 'keyLegend4B', 'keyLegend6B', 'keyLegendSide',
     'editorSongSelect', 'editorModeSelect', 'editorDifficultyInput', 'editorLevelInput',
     'editorBpmInput', 'editorOffsetInput', 'editorSnapSelect', 'editorZoomRange', 'editorSpanPicker',
     'toolPlaceBtn', 'toolEraseBtn', 'editorUndoBtn', 'editorRedoBtn',

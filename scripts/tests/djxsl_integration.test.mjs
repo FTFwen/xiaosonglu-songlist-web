@@ -760,7 +760,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
   assert.match(djHtml, /href="style\.css\?v=11"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=12"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=13"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
 
   // CSS 无手机竖屏适配媒体查询，含 .mobile-portrait-gate
@@ -776,4 +776,15 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djMain, /els\.npsSvg\.removeAttribute\('hidden'\)/);
   assert.doesNotMatch(djMain, /els\.npsSvg\.hidden\s*=/);
   assert.match(djMain, /function\s+isMobilePortraitLocked\s*\(/);
+
+  // 回归守卫：main.js 中所有 els.<prop> 必须都在 bindDomRefs() 注册且存在于 index.html
+  const htmlIds = new Set([...djHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const bindMatch = djMain.match(/function\s+bindDomRefs\s*\(\)\s*\{\s*const ids = \[([^\]]+)\]/);
+  assert.ok(bindMatch, 'bindDomRefs() ids array must exist');
+  const boundIds = new Set([...bindMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]));
+  const usedEls = new Set([...djMain.matchAll(/\bels\.([A-Za-z0-9_]+)/g)].map((m) => m[1]));
+  const unbound = [...usedEls].filter((k) => !boundIds.has(k));
+  const missingInHtml = [...usedEls].filter((k) => !htmlIds.has(k));
+  assert.deepEqual(unbound, [], `els.* missing from bindDomRefs(): ${unbound.join(', ')}`);
+  assert.deepEqual(missingInHtml, [], `els.* missing from index.html: ${missingInHtml.join(', ')}`);
 });
