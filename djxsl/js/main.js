@@ -3,33 +3,42 @@ import {
   computeChartDensity,
   countNoteTypes,
   createEmptyChart,
+  detectPlatform,
   downloadChartJson,
   formatTimeMs,
   keyLabelsForMode,
+  loadChartData,
   loadChartManifest,
   loadMainCatalogAndFilter,
   normalizeChart,
+  platformForMode,
   resolveAudioUrl,
   validateChart,
-} from './chart-schema.js?v=6';
-import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=6';
-import { DJMaxGameEngine } from './game-engine.js?v=6';
-import { ChartEditor, formatEditorStats } from './chart-editor.js?v=6';
+} from './chart-schema.js?v=7';
+import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=7';
+import { DJMaxGameEngine } from './game-engine.js?v=7';
+import { ChartEditor, formatEditorStats } from './chart-editor.js?v=7';
 import {
-  djxslArchiveStore,
+  DJXSLArchiveStore,
   FAV_CURRENT_KEY,
   FAVORITES_KEY,
-} from './archive-store.js?v=6';
+} from './archive-store.js?v=7';
 import {
   checkRankedEligibility,
   computeB20SkillSummary,
   getDanTier,
   recommendChallengeCharts,
-} from './dan-rating.js?v=6';
+} from './dan-rating.js?v=7';
 
-const STORAGE_DRAFT_PREFIX = 'djxsl:draft:';
+const PLATFORM = detectPlatform();
+const IS_MOBILE_PLATFORM = PLATFORM === 'mobile';
+const DEFAULT_MODE = IS_MOBILE_PLATFORM ? 'M8' : '4B';
+const STORAGE_DRAFT_PREFIX = IS_MOBILE_PLATFORM ? 'djxsl:mdraft:' : 'djxsl:draft:';
 const STORAGE_SETTINGS_KEY = 'djxsl:settings:v1';
 const PAGE_SIZE = 60;
+
+// 绑定当前平台专属存档存储实例，严格隔离 PC 与手机成绩/段位/排行榜
+const djxslArchiveStore = new DJXSLArchiveStore({ platform: PLATFORM });
 
 const DIFF_ORDER = { NORMAL: 0, HARD: 1, MAXIMUM: 2, SC: 3 };
 const GENERATOR_LABELS = {
@@ -103,6 +112,7 @@ const state = {
   // 校准与键位
   calibRecommendMs: null,
   listeningSlot: null,
+  landscapeHintDismissed: false,
 
   listObserver: null,
 };
@@ -232,6 +242,13 @@ const engine = new DJMaxGameEngine({
     els.cnt1.textContent = String(hud.counts.j1);
     els.cntBreak.textContent = String(hud.counts.brk);
     els.cntSideMiss.textContent = String(hud.counts.sideMiss);
+    if (IS_MOBILE_PLATFORM && els.mobilePlayHud) {
+      els.mobileHudScore.textContent = String(hud.score).padStart(7, '0');
+      els.mobileHudRate.textContent = `${hud.rate.toFixed(2)}%`;
+      els.mobileHudCombo.textContent = `${hud.combo} CMB`;
+      els.mobileHudFeverMult.textContent = `${hud.feverMult}X`;
+      els.mobileHudFeverFill.style.width = `${Math.round(hud.feverGauge)}%`;
+    }
   },
   onLoadProgress: (info) => updatePreloadUi(info),
   onFinish: (res) => handlePlayFinish(res),
@@ -319,6 +336,16 @@ function applySettingsToEngineAndUi() {
 }
 
 function updateKeyLegendUi() {
+  if (IS_MOBILE_PLATFORM) {
+    els.startKeySummary.innerHTML =
+      '触控玩法：<strong>8 轨无框宽舞台</strong> · 点击琴键条 / 横滑连击 <strong>Catch</strong> 滑键 / 长按 <strong>Hold</strong> 无尾判';
+    els.playKeyLegend.innerHTML =
+      '<div class="hud-label" style="margin-bottom:6px;">触控玩法说明</div>' +
+      '<div class="key-legend-note">• <strong>Deemo × Cytus 横屏 8 轨</strong>：点击可变宽琴键条（1x–3x）。<br>' +
+      '• <strong>Catch 滑键</strong>：按住横滑自动连续 MAX 100%。<br>' +
+      '• <strong>Hold 长按</strong>：仅判定起按（无尾判）；<strong>Critical 黄金重音</strong>：±48ms 宽判与 2.2× Fever。</div>';
+    return;
+  }
   const k4 = engine.getKeyLabels('4B') || keyLabelsForMode('4B');
   const k6 = engine.getKeyLabels('6B') || keyLabelsForMode('6B');
   const ks = engine.getSideKeyLabels() || ['L⇧', 'R⇧'];
@@ -487,25 +514,26 @@ function isChartOfficialMeta(chart) {
 }
 
 async function fetchBuiltinChart(meta, songFallback = null) {
-  if (!meta?.path) return null;
-  if (state.chartCache.has(meta.path)) {
-    return structuredClone(state.chartCache.get(meta.path));
+  if (!meta) return null;
+  const cacheKey = meta.id || meta.path || '';
+  if (cacheKey && state.chartCache.has(cacheKey)) {
+    return structuredClone(state.chartCache.get(cacheKey));
   }
-  const resp = await fetch(meta.path);
-  if (!resp.ok) throw new Error(`读取谱面失败（HTTP ${resp.status}）：${meta.path}`);
-  const parsed = normalizeChart(await resp.json());
+  const parsed = await loadChartData(meta);
+  if (!parsed) throw new Error(`读取谱面失败：${cacheKey}`);
   if (!parsed.id && meta.id) parsed.id = meta.id;
   if (!parsed.rowKey && (meta.rowKey || songFallback?.row_key)) {
     parsed.rowKey = meta.rowKey || songFallback.row_key;
   }
-  if (!parsed.audioUrl && songFallback?.audioUrl) {
-    parsed.audioUrl = songFallback.audioUrl;
+  if (!parsed.audioUrl && (songFallback?.pinnedAudioUrl || songFallback?.audioUrl)) {
+    parsed.audioUrl = songFallback.pinnedAudioUrl || songFallback.audioUrl;
   }
   if (!parsed.constant && meta.constant) parsed.constant = Number(meta.constant);
   if (!parsed.generator && meta.generator) parsed.generator = meta.generator;
   if (meta.handcrafted) parsed.handcrafted = true;
   if (!parsed.chartComment && meta.chartComment) parsed.chartComment = meta.chartComment;
-  state.chartCache.set(meta.path, parsed);
+  if (meta.singCount && !parsed.singCount) parsed.singCount = Number(meta.singCount);
+  if (cacheKey) state.chartCache.set(cacheKey, parsed);
   return structuredClone(parsed);
 }
 
@@ -572,14 +600,31 @@ function stopPreviewAudio() {
   }
 }
 
+function updateLandscapeHint() {
+  if (!els.landscapeHintBar) return;
+  if (!IS_MOBILE_PLATFORM || state.landscapeHintDismissed) {
+    els.landscapeHintBar.hidden = true;
+    return;
+  }
+  const isPortrait = window.innerHeight > window.innerWidth;
+  els.landscapeHintBar.hidden = !(isPortrait && (state.view === 'play' || state.view === 'select'));
+}
+
 function switchView(name) {
   state.view = name;
+  document.body.classList.toggle('in-play-view', name === 'play');
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === name);
   });
   document.querySelectorAll('.view-panel').forEach((panel) => {
     panel.classList.toggle('active', panel.id === `view-${name}`);
   });
+  if (els.mobilePlayHud) {
+    els.mobilePlayHud.hidden = !(IS_MOBILE_PLATFORM && name === 'play');
+  }
+  if (els.mobilePauseSheet) {
+    els.mobilePauseSheet.hidden = true;
+  }
   if (name === 'play') {
     stopPreviewAudio();
     editor.stop();
@@ -597,6 +642,7 @@ function switchView(name) {
     engine.stop();
     editor.stop();
   }
+  updateLandscapeHint();
 }
 
 function syncActiveHeader() {
@@ -613,6 +659,10 @@ function syncActiveHeader() {
   const cnt = countNoteTypes(c.notes);
   els.startSongMeta.textContent =
     `${c.artist || '未知歌手'} · ${c.mode} ${c.difficulty} Lv.${c.level}${constStr} · BPM ${c.bpm} · ${cnt.total} 物量`;
+  if (els.mobileHudSong) {
+    els.mobileHudSong.textContent = c.displaySongName;
+    els.mobileHudMeta.textContent = `${c.mode} ${c.difficulty} Lv.${c.level}${constStr}`;
+  }
 }
 
 function updateDanStatusPill() {
@@ -783,6 +833,11 @@ function computeFilteredSongs() {
 
   const sortBy = state.sortBy;
   list.sort((a, b) => {
+    if (sortBy === 'singCount') {
+      const ca = Number(a.sing_count || a.singCount || 1);
+      const cb = Number(b.sing_count || b.singCount || 1);
+      return cb - ca || String(b.last_sing_at || '').localeCompare(String(a.last_sing_at || ''));
+    }
     if (sortBy === 'recent') {
       return String(b.last_sing_at || '').localeCompare(String(a.last_sing_at || ''));
     }
@@ -857,11 +912,17 @@ function buildSongRowHtml(s) {
     ? `<span class="lang-badge ${getLangBadgeClass(s.language)}">${esc(s.language)}</span>`
     : '';
 
+  const singCnt = Number(s.sing_count || s.singCount || 1);
+  const singBadge = singCnt >= 2
+    ? `<span class="sing-count-badge${singCnt >= 4 ? ' is-high' : ''}" title="小松绿累计演唱 ${singCnt} 次">🎤 唱过 ${singCnt} 次</span>`
+    : '';
+
   return `
     <button type="button" class="${classes.join(' ')}" role="option" aria-selected="${isSelected ? 'true' : 'false'}" data-song-id="${s.song_id}">
       <div class="song-row-main">
         <div class="song-row-title-line">
           <span class="song-row-title">${esc(s.display_song_name || s.song_name)}</span>
+          ${singBadge}
           ${hasSc ? '<span class="song-row-sc-mark" title="含特制手写 SC 谱面">✦ SC</span>' : ''}
           ${fav ? '<span class="song-row-fav" title="中意收藏">♥</span>' : ''}
         </div>
@@ -1085,7 +1146,9 @@ async function selectSong(songId, { preferredChartId = '', scrollIntoView = fals
     .split(/[、,，/／|｜]/)
     .map((t) => t.trim())
     .filter(Boolean);
+  const singCnt = Number(song.sing_count || song.singCount || 1);
   els.previewSongTags.innerHTML = [
+    singCnt >= 2 ? `<span class="sing-count-badge${singCnt >= 4 ? ' is-high' : ''}">🎤 唱过 ${singCnt} 次</span>` : '',
     song.language ? `<span class="lang-badge ${getLangBadgeClass(song.language)}">${esc(song.language)}</span>` : '',
     ...tagParts.map((t) => `<span class="tag-pill">${esc(t)}</span>`),
     `<span class="tag-pill">约 ${formatTimeMs(song.estimatedDurationMs).slice(0, 5)}</span>`,
@@ -1313,7 +1376,7 @@ async function openSelectedSongIn(targetView, { autoPlay = false, preferredChart
       return;
     }
   } else if (targetView === 'editor') {
-    chart = createEmptyChart(song, { mode: '4B', bpm: 128 });
+    chart = createEmptyChart(song, { mode: DEFAULT_MODE, bpm: 128 });
   } else {
     showToast('此曲暂无可用谱面，请先在编辑器创建谱面');
     return;
@@ -1723,9 +1786,16 @@ function renderRankView() {
 }
 
 /* ========== 编辑器同步 ========== */
+function syncEditorSpanVisibility(mode) {
+  if (els.editorSpanPicker) {
+    els.editorSpanPicker.hidden = mode !== 'M8';
+  }
+}
+
 function syncEditorInputs(chart) {
   if (!chart) return;
   els.editorModeSelect.value = chart.mode;
+  syncEditorSpanVisibility(chart.mode);
   els.editorDifficultyInput.value = ['NORMAL', 'HARD', 'MAXIMUM', 'SC'].includes(String(chart.difficulty || '').toUpperCase())
     ? String(chart.difficulty).toUpperCase()
     : 'NORMAL';
@@ -1775,10 +1845,10 @@ async function openSongInEditorById(songId) {
       isOfficial = true;
     } catch (err) {
       showToast(`内置谱面加载失败：${err.message || err}`);
-      chart = createEmptyChart(song, { mode: '4B', bpm: 128 });
+      chart = createEmptyChart(song, { mode: DEFAULT_MODE, bpm: 128 });
     }
   } else {
-    chart = createEmptyChart(song, { mode: '4B', bpm: 128 });
+    chart = createEmptyChart(song, { mode: DEFAULT_MODE, bpm: 128 });
   }
   state.activeChart = chart;
   state.activeChartIsOfficial = isOfficial;
@@ -1888,7 +1958,7 @@ function bindDomRefs() {
     'archiveStatusBtn', 'activeSongPill',
     'tabCountAll', 'tabCountPlayable', 'tabCountFavorite', 'tabCountDraft',
     'songSearchInput', 'songTagFilter', 'songSortSelect', 'randomSongBtn',
-    'modeFilterPills', 'langPills', 'filterSummary', 'hallListPane', 'songList', 'listFooter',
+    'modeFilterPills', 'mobileModeBanner', 'langPills', 'filterSummary', 'hallListPane', 'songList', 'listFooter',
     'listProgressText', 'loadMoreSongsBtn', 'listSentinel',
     'previewVinyl', 'previewVinylBpm', 'previewVinylLang', 'previewAudioBtn',
     'previewStatusBadge', 'previewHandcraftedBadge', 'previewFavBadge', 'previewSongTitle', 'previewSongArtist', 'previewSongTags',
@@ -1900,7 +1970,12 @@ function bindDomRefs() {
     'bestLampBadge', 'bestPlayCount', 'previewBindArchiveBtn',
     'previewRankedBox', 'previewRankedToggle', 'previewRankedStatus',
     'previewPlayBtn', 'previewEditBtn',
-    'gameCanvas', 'playStartOverlay', 'startSongTitle', 'startSongMeta', 'startKeySummary',
+    'gameCanvas', 'mobilePlayHud', 'mobileHudSong', 'mobileHudMeta', 'mobileHudFeverMult', 'mobileHudFeverFill',
+    'mobileHudScore', 'mobileHudRate', 'mobileHudCombo', 'mobilePauseBtn', 'mobilePauseSheet',
+    'mobileSpeedValue', 'mobileSpeedRange', 'mobileOffsetValue', 'mobileOffsetRange',
+    'mobileResumeBtn', 'mobileRestartBtn', 'mobileExitToSelectBtn',
+    'landscapeHintBar', 'btnEnterLandscape', 'btnDismissLandscape',
+    'playStartOverlay', 'startSongTitle', 'startSongMeta', 'startKeySummary',
     'startRankedBox', 'startRankedToggle', 'startRankedStatus',
     'preloadBox', 'preloadPhaseText', 'preloadMetaText', 'preloadProgressBar', 'preloadFill', 'preloadErrorText',
     'btnStartGame', 'btnRetryPreload', 'btnStartEdit', 'btnStartToSelect',
@@ -1916,7 +1991,7 @@ function bindDomRefs() {
     'autoFeverCheck', 'hitSoundCheck', 'openKeybindBtn', 'btnPauseGame', 'btnRestartGame',
     'keyLegend4B', 'keyLegend6B', 'keyLegendSide',
     'editorSongSelect', 'editorModeSelect', 'editorDifficultyInput', 'editorLevelInput',
-    'editorBpmInput', 'editorOffsetInput', 'editorSnapSelect', 'editorZoomRange',
+    'editorBpmInput', 'editorOffsetInput', 'editorSnapSelect', 'editorZoomRange', 'editorSpanPicker',
     'toolPlaceBtn', 'toolEraseBtn', 'editorUndoBtn', 'editorRedoBtn',
     'editorAutoDraftBtn', 'editorClearBtn', 'editorTestFromHereBtn', 'editorTestFullBtn',
     'editorSaveLocalBtn', 'editorLoadProtoBtn', 'editorExportBtn', 'editorCopyBtn', 'editorImportBtn',
@@ -2138,6 +2213,59 @@ function bindUiEvents() {
     if (!state.activeChart) return;
     runPlayWithPreload(state.activeChart, 0, { isOfficial: state.activeChartIsOfficial });
   });
+
+  // 手机悬浮暂停抽屉与横屏引导
+  if (els.mobilePauseBtn) {
+    els.mobilePauseBtn.addEventListener('click', () => {
+      if (engine.running && !engine.paused) engine.togglePause();
+      els.mobileSpeedRange.value = String(state.settings.speed);
+      els.mobileSpeedValue.textContent = `${state.settings.speed.toFixed(1)}x`;
+      els.mobileOffsetRange.value = String(state.settings.offset);
+      els.mobileOffsetValue.textContent = `${state.settings.offset} ms`;
+      els.mobilePauseSheet.hidden = false;
+    });
+    els.mobileResumeBtn.addEventListener('click', () => {
+      els.mobilePauseSheet.hidden = true;
+      if (engine.running && engine.paused) engine.togglePause();
+    });
+    els.mobileRestartBtn.addEventListener('click', () => {
+      els.mobilePauseSheet.hidden = true;
+      if (state.activeChart) runPlayWithPreload(state.activeChart, 0, { isOfficial: state.activeChartIsOfficial });
+    });
+    els.mobileExitToSelectBtn.addEventListener('click', () => {
+      els.mobilePauseSheet.hidden = true;
+      switchView('select');
+    });
+    els.mobileSpeedRange.addEventListener('input', () => {
+      state.settings.speed = Number(els.mobileSpeedRange.value);
+      engine.speed = state.settings.speed;
+      els.speedRange.value = String(state.settings.speed);
+      els.speedValue.textContent = `${state.settings.speed.toFixed(1)}x`;
+      els.mobileSpeedValue.textContent = `${state.settings.speed.toFixed(1)}x`;
+      saveSettings();
+    });
+    els.mobileOffsetRange.addEventListener('input', () => {
+      state.settings.offset = Number(els.mobileOffsetRange.value);
+      engine.userOffsetMs = state.settings.offset;
+      els.offsetRange.value = String(state.settings.offset);
+      els.offsetValue.textContent = `${state.settings.offset} ms`;
+      els.mobileOffsetValue.textContent = `${state.settings.offset} ms`;
+      saveSettings();
+    });
+  }
+  if (els.btnEnterLandscape) {
+    els.btnEnterLandscape.addEventListener('click', async () => {
+      try {
+        await document.documentElement.requestFullscreen?.();
+        await screen.orientation?.lock?.('landscape');
+      } catch {}
+      updateLandscapeHint();
+    });
+    els.btnDismissLandscape.addEventListener('click', () => {
+      state.landscapeHintDismissed = true;
+      updateLandscapeHint();
+    });
+  }
 
   // 排行与段位视图事件
   document.querySelectorAll('.hall-tab[data-rank-tab]').forEach((btn) => {
@@ -2394,6 +2522,7 @@ function bindUiEvents() {
   els.editorModeSelect.addEventListener('change', () => {
     if (!editor.chart) return;
     editor.setMode(els.editorModeSelect.value);
+    syncEditorSpanVisibility(editor.chart.mode);
     syncActiveHeader();
     els.editorStatsLabel.textContent = formatEditorStats(editor.chart);
   });
@@ -2449,6 +2578,13 @@ function bindUiEvents() {
       editor.tool = 'place';
       els.toolPlaceBtn.classList.add('active');
       els.toolEraseBtn.classList.remove('active');
+    });
+  });
+  document.querySelectorAll('.span-btn[data-span]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const span = Number(btn.dataset.span) || 1;
+      if (typeof editor.setPlaceSpan === 'function') editor.setPlaceSpan(span);
+      document.querySelectorAll('.span-btn[data-span]').forEach((b) => b.classList.toggle('active', b === btn));
     });
   });
 
@@ -2581,9 +2717,11 @@ function bindUiEvents() {
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
+    updateLandscapeHint();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(setupListIntersectionObserver, 180);
   });
+  window.addEventListener('orientationchange', updateLandscapeHint);
 }
 
 /* ========== URL 参数直达解析 ========== */
@@ -2606,20 +2744,32 @@ function findSongByDeepLink(songParam, keyParam) {
 }
 
 async function init() {
+  document.body.dataset.platform = PLATFORM;
   state.settings = loadSettings();
   bindDomRefs();
+  // 严格按本端隔离 UI：编辑器模式下拉仅暴露本端模式，绝不提供跨端切换
+  if (IS_MOBILE_PLATFORM) {
+    els.mobileModeBanner.hidden = false;
+    els.editorModeSelect.innerHTML = '<option value="M8">M8 横屏触控（8轨）</option>';
+    syncEditorSpanVisibility('M8');
+  } else {
+    els.mobileModeBanner.hidden = true;
+    els.editorModeSelect.innerHTML = '<option value="4B">4B + 侧轨</option><option value="6B">6B + 侧轨</option>';
+    syncEditorSpanVisibility('4B');
+  }
   setupDialogLightDismissFallback();
   setupReducedMotionSync();
   applySettingsToEngineAndUi();
   bindUiEvents();
   updateArchiveStatusUi();
+  updateLandscapeHint();
 
   try {
     const [catalogResult, manifestResult] = await Promise.all([
       loadMainCatalogAndFilter(),
-      loadChartManifest('charts/index.json').catch((err) => {
+      loadChartManifest(undefined, { platform: PLATFORM }).catch((err) => {
         showToast(err.message || '谱面索引加载失败');
-        return { charts: [], bySongId: new Map(), bySongKey: new Map() };
+        return { charts: [], bySongId: new Map(), bySongKey: new Map(), platform: PLATFORM };
       }),
     ]);
 

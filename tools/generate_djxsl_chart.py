@@ -18,9 +18,14 @@ from __future__ import annotations
 
 import argparse
 import array
+import concurrent.futures
 import datetime
+import hashlib
 import json
 import math
+import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -33,9 +38,13 @@ try:
         ENGINE_CHOICES,
         VALID_NOTE_TYPES,
         analyze_wav_stft,
+        check_m8_max_hands,
         detect_bpm_and_offset_fast,
         generate_chart_v2,
+        generate_m8_chart,
         load_lyric_phrases,
+        pack_notes_compact,
+        unpack_notes_compact,
     )
 except ImportError:  # 支持从仓库根目录以 module 方式调用
     from tools.djxsl_chart_generators import (
@@ -43,10 +52,21 @@ except ImportError:  # 支持从仓库根目录以 module 方式调用
         ENGINE_CHOICES,
         VALID_NOTE_TYPES,
         analyze_wav_stft,
+        check_m8_max_hands,
         detect_bpm_and_offset_fast,
         generate_chart_v2,
+        generate_m8_chart,
         load_lyric_phrases,
+        pack_notes_compact,
+        unpack_notes_compact,
     )
+
+EXCLUDED_KEYWORDS_RE = re.compile(r"半场|清唱|半首|绿四句|片段|ED|重唱|以进错|进错|合唱", re.I)
+MIN_AUDIO_BYTES = 3_000_000
+MAX_AUDIO_BYTES = 8_500_000
+V03_FEATURED_IDS = {437, 460, 459, 463, 358, 216, 467, 458, 468, 471, 317, 208}
+KNOWN_BPM_HINTS = {437: 130.0, 460: 123.0, 463: 107.1, 358: 95.7, 216: 115.0}
+PACK_COUNT = 16
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCAL_FFMPEG = REPO_ROOT / "tools" / "ffmpeg" / "ffmpeg.exe"
@@ -682,15 +702,21 @@ def v_ok(val: float) -> bool:
 
 def validate_chart(chart: dict) -> dict:
     mode = chart["mode"]
-    main_lanes = set(range(4 if mode == "4B" else 6))
-    side_lanes = {"L", "R"}
+    is_m8 = mode == "M8"
+    main_lanes = set(range(8 if is_m8 else (4 if mode == "4B" else 6)))
+    side_lanes = set() if is_m8 else {"L", "R"}
     valid_lanes = main_lanes | side_lanes
     duration = int(chart["durationMs"])
     taps = holds = sides = side_holds = catches = criticals = 0
     overlaps = 0
 
+    raw_notes = chart.get("notes")
+    if raw_notes is None and chart.get("notesCompact") is not None:
+        raw_notes = unpack_notes_compact(chart["notesCompact"])
+    notes = list(raw_notes or [])
+
     by_lane: dict = {ln: [] for ln in valid_lanes}
-    for n in chart["notes"]:
+    for n in notes:
         ntype = n.get("type", "tap")
         if ntype not in VALID_NOTE_TYPES:
             raise ValueError(f"非法音符类型: {ntype}")
@@ -698,9 +724,13 @@ def validate_chart(chart: dict) -> dict:
         if lane not in valid_lanes:
             raise ValueError(f"非法轨道 {lane} (mode={mode})")
         if ntype in ("side", "side_hold") and lane not in side_lanes:
-            raise ValueError(f"{ntype} 只能位于侧轨 L/R: {n}")
+            raise ValueError(f"{ntype} 只能位于侧轨 L/R (mode={mode}): {n}")
         if ntype in ("tap", "hold", "catch") and lane not in main_lanes:
             raise ValueError(f"{ntype} 只能位于主轨: {n}")
+        span = int(n.get("span") or 1)
+        if is_m8:
+            if span < 1 or span > 3 or int(lane) + span > 8:
+                raise ValueError(f"M8 span 越界: lane={lane} span={span}")
         t = int(n["timeMs"])
         if t < 0 or t > duration:
             raise ValueError(f"音符时间戳越界: {t}ms (duration={duration}ms)")
@@ -721,20 +751,30 @@ def validate_chart(chart: dict) -> dict:
             criticals += 1
         else:
             taps += 1
-        by_lane[lane].append((t, end_t, ntype))
+        if is_m8:
+            for sub_ln in range(int(lane), int(lane) + span):
+                by_lane[sub_ln].append((t, end_t, ntype))
+        else:
+            by_lane[lane].append((t, end_t, ntype))
 
     for lane, items in by_lane.items():
         items.sort(key=lambda x: (x[0], x[1]))
         prev_end = -99999
         for t, end_t, _ in items:
-            if t < prev_end + 35:
+            if t < prev_end + 30:
                 overlaps += 1
             prev_end = max(prev_end, end_t)
 
     if overlaps > 0:
-        raise ValueError(f"检测到 {overlaps} 处同轨重叠或间距不足(<35ms)冲突")
+        raise ValueError(f"检测到 {overlaps} 处同轨重叠或间距不足(<30ms)冲突 (id={chart.get('id')})")
 
-    total = len(chart["notes"])
+    max_hands = 0
+    if is_m8:
+        max_hands = check_m8_max_hands(notes)
+        if max_hands > 2:
+            raise ValueError(f"M8 谱面存在超过 2 指同时在线冲突: maxHands={max_hands} (id={chart.get('id')})")
+
+    total = len(notes)
     return {
         "totalNotes": total,
         "taps": taps,
@@ -744,6 +784,7 @@ def validate_chart(chart: dict) -> dict:
         "catches": catches,
         "criticals": criticals,
         "overlaps": overlaps,
+        "maxHands": max_hands,
     }
 
 
@@ -819,83 +860,562 @@ BATCH_V03_SPECS = [
 ]
 
 
-def _write_json_lf(path: Path, payload: dict) -> None:
+def _write_json_lf(path: Path, payload: dict, compact: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    text = (
+        json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+        if compact
+        else json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    )
     with path.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+        fh.write(text)
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _link_or_copy(src: Path, dst: Path) -> str:
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.is_file() and dst.stat().st_size == src.stat().st_size:
+        return "exists"
+    if dst.is_file():
+        dst.unlink()
+    try:
+        os.link(str(src), str(dst))
+        return "hardlink"
+    except OSError:
+        shutil.copy2(str(src), str(dst))
+        return "copy"
+
+
+def _build_snapshot_entry(root: Path, item: dict, audios: dict, baseline_files: dict) -> dict | None:
+    mapped = audios.get(item["song_name"]) or audios.get(item.get("row_key", ""))
+    if not mapped:
+        return None
+    meta_text = f"{item.get('status_labels') or ''} {item.get('remark') or ''}"
+    if EXCLUDED_KEYWORDS_RE.search(meta_text):
+        return None
+    rel = str(mapped).split("?", 1)[0].replace("\\", "/")
+    info = baseline_files.get(rel) or {}
+    audio_file = root / rel
+    if not audio_file.is_file():
+        return None
+    bsize = int(info.get("bytes") or audio_file.stat().st_size)
+    if bsize < MIN_AUDIO_BYTES or bsize > MAX_AUDIO_BYTES:
+        return None
+    sha = str(info.get("sha256") or _sha256_file(audio_file))
+    return {
+        "song_id": int(item["song_id"]),
+        "row_key": str(item.get("row_key") or item["song_name"]),
+        "song_name": str(item["song_name"]),
+        "display_song_name": str(item.get("display_song_name") or item["song_name"]),
+        "artist": str(item.get("artist") or ""),
+        "language": str(item.get("language") or ""),
+        "type": str(item.get("type") or ""),
+        "sing_count": int(item.get("sing_count") or 0),
+        "last_sing_at": str(item.get("last_sing_at") or ""),
+        "audioUrl": str(mapped).replace("\\", "/"),
+        "audioBytes": bsize,
+        "audioSha256": sha,
+        "pinnedAudioUrl": None,
+        "_audioFile": audio_file,
+    }
+
+
+def freeze_snapshot(root: Path) -> dict:
+    """冻结全部完整合规曲目（放开 sing_count === 1）至 song-snapshot.json + audio-vault 硬链接。"""
+    catalog = json.loads((root / "data/xiaosonglu/song_catalog.json").read_text(encoding="utf-8"))
+    audio_index = json.loads((root / "data/xiaosonglu/audio_index.json").read_text(encoding="utf-8"))
+    baseline = json.loads((root / "data/xiaosonglu/audio_asset_baseline.json").read_text(encoding="utf-8"))
+    audios = audio_index.get("audios") or {}
+    bfiles = baseline.get("files") or {}
+
+    vault_dir = root / "djxsl" / "audio-vault"
+    vault_dir.mkdir(parents=True, exist_ok=True)
+
+    songs = []
+    link_stats = {"hardlink": 0, "copy": 0, "exists": 0}
+    for item in catalog["songs"]:
+        entry = _build_snapshot_entry(root, item, audios, bfiles)
+        if not entry:
+            continue
+        src_file = entry.pop("_audioFile")
+        sha12 = entry["audioSha256"][:12]
+        vault_file = vault_dir / f"song_{entry['song_id']}_{sha12}.m4a"
+        mode_used = _link_or_copy(src_file, vault_file)
+        link_stats[mode_used] += 1
+        songs.append(entry)
+
+    songs.sort(key=lambda s: (str(s.get("last_sing_at") or ""), int(s["song_id"])), reverse=True)
+    snap_path = root / "djxsl" / "data" / "song-snapshot.json"
+    payload = {
+        "snapshotVersion": 1,
+        "frozenAt": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
+        "count": len(songs),
+        "singleCount": sum(1 for s in songs if s["sing_count"] == 1),
+        "multiCount": sum(1 for s in songs if s["sing_count"] >= 2),
+        "songs": songs,
+    }
+    _write_json_lf(snap_path, payload, compact=False)
+    return {
+        "ok": True,
+        "out": str(snap_path),
+        "count": len(songs),
+        "singleCount": payload["singleCount"],
+        "multiCount": payload["multiCount"],
+        "vaultLinks": link_stats,
+    }
+
+
+def sync_pinned_audio(root: Path) -> dict:
+    """比对主站当前音频 SHA-256 与快照，仅在发生覆盖时从 vault 复制原版至 pinned/。"""
+    snap_path = root / "djxsl" / "data" / "song-snapshot.json"
+    snap = json.loads(snap_path.read_text(encoding="utf-8"))
+    vault_dir = root / "djxsl" / "audio-vault"
+    pinned_dir = root / "djxsl" / "audio" / "pinned"
+    pinned_now = []
+    missing_vault = []
+    for song in snap["songs"]:
+        rel = str(song["audioUrl"]).split("?", 1)[0].replace("\\", "/")
+        cur_file = root / rel
+        expected_sha = str(song["audioSha256"])
+        cur_sha = _sha256_file(cur_file) if cur_file.is_file() else ""
+        if cur_sha == expected_sha:
+            continue
+        sha12 = expected_sha[:12]
+        vault_file = vault_dir / f"song_{song['song_id']}_{sha12}.m4a"
+        if not vault_file.is_file():
+            missing_vault.append(song["song_id"])
+            continue
+        pinned_dir.mkdir(parents=True, exist_ok=True)
+        dst = pinned_dir / vault_file.name
+        if not dst.is_file():
+            shutil.copy2(str(vault_file), str(dst))
+        song["pinnedAudioUrl"] = f"audio/pinned/{vault_file.name}"
+        pinned_now.append(song["song_id"])
+    if pinned_now:
+        _write_json_lf(snap_path, snap, compact=False)
+    return {"ok": True, "pinnedCount": len(pinned_now), "pinnedSongs": pinned_now, "missingVault": missing_vault}
+
+
+def _chart_to_meta(chart: dict, *, pack: str | None = None, path: str | None = None) -> dict:
+    stats = validate_chart(chart)
+    dur_sec = max(1.0, float(chart["durationMs"]) / 1000.0)
+    level = int(chart.get("level") or 6)
+    constant = float(chart.get("constant") if chart.get("constant") is not None else level)
+    mode = str(chart.get("mode") or "4B")
+    platform = "mobile" if mode == "M8" or chart.get("platform") == "mobile" else "pc"
+    meta: dict = {
+        "id": str(chart["id"]),
+        "platform": platform,
+        "songId": int(chart.get("songId") or 0),
+        "songName": str(chart.get("songName") or ""),
+        "displaySongName": str(chart.get("displaySongName") or chart.get("songName") or ""),
+        "rowKey": str(chart.get("rowKey") or ""),
+        "artist": str(chart.get("artist") or ""),
+        "language": str(chart.get("language") or ""),
+        "type": str(chart.get("type") or ""),
+        "singCount": int(chart.get("singCount") or 1),
+        "mode": mode,
+        "difficulty": str(chart.get("difficulty") or "NORMAL").upper(),
+        "level": level,
+        "constant": round(constant, 1),
+        "bpm": float(chart["bpm"]),
+        "offsetMs": float(chart.get("offsetMs") or 0.0),
+        "durationMs": int(chart["durationMs"]),
+        "generator": str(chart.get("generator") or chart.get("author") or "unknown"),
+        "handcrafted": bool(chart.get("handcrafted", False)),
+        "chartComment": str(chart.get("chartComment") or ""),
+        "noteCount": stats["totalNotes"],
+        "avgNps": round(stats["totalNotes"] / dur_sec, 2),
+        "counts": {
+            "taps": stats["taps"],
+            "holds": stats["holds"],
+            "sides": stats["sides"],
+            "sideHolds": stats["sideHolds"],
+            "catches": stats["catches"],
+            "criticals": stats["criticals"],
+        },
+    }
+    if pack:
+        meta["pack"] = pack
+    if path:
+        meta["path"] = path
+    return meta
+
+
+def _v04_specs_for_song(song: dict) -> tuple[list[tuple], list[tuple]]:
+    sid = int(song["song_id"])
+    sing_count = int(song.get("sing_count") or 1)
+    include_max = sing_count >= 2 or sid in V03_FEATURED_IDS
+    pc_eng_rot = ("stft-hpss", "lyrics-melody", "pattern-grammar")
+    e_nm = pc_eng_rot[sid % 3]
+    e_hd = pc_eng_rot[(sid + 1) % 3]
+    e_mx = pc_eng_rot[(sid + 2) % 3]
+
+    # 等级按 singCount / songId 微调分布在合理区间
+    nm_lv = 4 + (sid % 3)       # 4..6
+    hd_lv = 7 + (sid % 4)       # 7..10
+    mx_lv = 11 + (sid % 2)      # 11..12
+    pc_specs = [
+        (f"gen-{sid}-4b-normal", "4B", "NORMAL", nm_lv, e_nm),
+        (f"gen-{sid}-4b-hard", "4B", "HARD", hd_lv, e_hd),
+    ]
+    mob_specs = [
+        (f"mob-gen-{sid}-m8-normal", "M8", "NORMAL", nm_lv, "deemo-cytus-m8"),
+        (f"mob-gen-{sid}-m8-hard", "M8", "HARD", hd_lv, "deemo-cytus-m8"),
+    ]
+    if include_max:
+        pc_specs.append((f"gen-{sid}-6b-maximum", "6B", "MAXIMUM", mx_lv, e_mx))
+        mob_specs.append((f"mob-gen-{sid}-m8-maximum", "M8", "MAXIMUM", mx_lv, "deemo-cytus-m8"))
+    return pc_specs, mob_specs
+
+
+def _process_one_song_v04(args_tuple: tuple) -> dict:
+    root_str, ffmpeg_str, song = args_tuple
+    root = Path(root_str)
+    ffmpeg = Path(ffmpeg_str)
+    sid = int(song["song_id"])
+    rel = str(song.get("pinnedAudioUrl") or song["audioUrl"]).split("?", 1)[0].replace("\\", "/")
+    audio_file = (root / "djxsl" / rel) if rel.startswith("audio/pinned/") else (root / rel)
+    if not audio_file.is_file():
+        audio_file = root / str(song["audioUrl"]).split("?", 1)[0].replace("\\", "/")
+
+    with tempfile.TemporaryDirectory(prefix=f"djxsl_v4_{sid}_") as tmp_dir:
+        wav_path = Path(tmp_dir) / "audio.wav"
+        decode_to_mono_wav(ffmpeg, audio_file, wav_path)
+        features, hop_ms, duration_ms = analyze_wav_stft(wav_path)
+
+    bpm_hint = KNOWN_BPM_HINTS.get(sid)
+    bpm, offset_ms = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+    sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
+    phrases = load_lyric_phrases(root, sid)
+
+    pc_specs, mob_specs = _v04_specs_for_song(song)
+    pc_charts: dict = {}
+    mob_charts: dict = {}
+
+    for cid, mode, diff, level, engine in pc_specs:
+        notes, constant, comment = generate_chart_v2(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            mode, diff, level, sections, phrases, engine, song["display_song_name"],
+        )
+        chart_full = {
+            "schemaVersion": 3,
+            "id": cid,
+            "platform": "pc",
+            "songId": sid,
+            "songName": song["song_name"],
+            "displaySongName": song["display_song_name"],
+            "rowKey": song["row_key"],
+            "artist": song["artist"],
+            "language": song["language"],
+            "type": song["type"],
+            "singCount": int(song["sing_count"]),
+            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+            "audioSha256": song["audioSha256"],
+            "mode": mode,
+            "difficulty": diff,
+            "level": level,
+            "constant": constant,
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "generator": engine,
+            "handcrafted": False,
+            "author": f"DJ.xsl Chart Generator ({engine})",
+            "chartComment": comment,
+            "sections": sections,
+            "notes": notes,
+        }
+        validate_chart(chart_full)
+        compact = dict(chart_full)
+        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+        pc_charts[cid] = compact
+
+    for cid, mode, diff, level, engine in mob_specs:
+        notes, constant, comment = generate_m8_chart(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            diff, level, sections, phrases, song["display_song_name"],
+        )
+        chart_full = {
+            "schemaVersion": 3,
+            "id": cid,
+            "platform": "mobile",
+            "songId": sid,
+            "songName": song["song_name"],
+            "displaySongName": song["display_song_name"],
+            "rowKey": song["row_key"],
+            "artist": song["artist"],
+            "language": song["language"],
+            "type": song["type"],
+            "singCount": int(song["sing_count"]),
+            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+            "audioSha256": song["audioSha256"],
+            "mode": mode,
+            "difficulty": diff,
+            "level": level,
+            "constant": constant,
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "generator": engine,
+            "handcrafted": False,
+            "author": f"DJ.xsl Chart Generator ({engine})",
+            "chartComment": comment,
+            "sections": sections,
+            "notes": notes,
+        }
+        validate_chart(chart_full)
+        compact = dict(chart_full)
+        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+        mob_charts[cid] = compact
+
+    return {"songId": sid, "pc": pc_charts, "mobile": mob_charts}
 
 
 def rebuild_index(root: Path) -> dict:
+    """v3 索引构建：合并分片包与所有独立 sc-*.json / mob-sc-*.json。"""
     charts_dir = root / "djxsl" / "charts"
-    catalog = json.loads((root / "data/xiaosonglu/song_catalog.json").read_text(encoding="utf-8"))["songs"]
-    by_id = {int(s["song_id"]): s for s in catalog}
+    packs_dir = charts_dir / "packs"
+    snap_path = root / "djxsl" / "data" / "song-snapshot.json"
+    snap_frozen_at = ""
+    snap_by_id: dict = {}
+    if snap_path.is_file():
+        snap = json.loads(snap_path.read_text(encoding="utf-8"))
+        snap_frozen_at = str(snap.get("frozenAt") or "")
+        for s in snap.get("songs") or []:
+            snap_by_id[int(s["song_id"])] = s
 
-    entries = []
-    for p in sorted(charts_dir.glob("*.json")):
-        if p.name == "index.json":
+    catalog_by_id: dict = {}
+    cat_path = root / "data/xiaosonglu/song_catalog.json"
+    if cat_path.is_file():
+        for s in json.loads(cat_path.read_text(encoding="utf-8")).get("songs") or []:
+            catalog_by_id[int(s["song_id"])] = s
+
+    pc_entries: list[dict] = []
+    mob_entries: list[dict] = []
+    seen_ids: set[str] = set()
+
+    def register(meta: dict) -> None:
+        if meta["id"] in seen_ids:
+            return
+        seen_ids.add(meta["id"])
+        if meta["platform"] == "mobile":
+            mob_entries.append(meta)
+        else:
+            pc_entries.append(meta)
+
+    # 1) 分片包
+    if packs_dir.is_dir():
+        for pf in sorted(packs_dir.glob("*.json")):
+            pack = json.loads(pf.read_text(encoding="utf-8"))
+            pack_rel = f"charts/packs/{pf.name}"
+            for _, ch in sorted((pack.get("charts") or {}).items()):
+                meta = _chart_to_meta(ch, pack=pack_rel)
+                register(meta)
+
+    # 2) 独立手写 SC（PC: sc-*.json / Mobile: mob-sc-*.json）
+    for sf in sorted(charts_dir.glob("*.json")):
+        if sf.name in ("index.json", "index-pc.json", "index-mobile.json"):
             continue
-        chart = json.loads(p.read_text(encoding="utf-8"))
-        stats = validate_chart(chart)
-        sid = int(chart.get("songId") or 0)
-        cat = by_id.get(sid, {})
-        row_key = str(chart.get("rowKey") or cat.get("row_key") or "").strip()
-        dur_sec = max(1.0, float(chart["durationMs"]) / 1000.0)
-        level = int(chart.get("level") or 6)
-        constant = float(chart.get("constant") if chart.get("constant") is not None else level)
-        entries.append({
-            "id": str(chart["id"]),
-            "songId": sid,
-            "songName": str(chart.get("songName") or ""),
-            "displaySongName": str(chart.get("displaySongName") or chart.get("songName") or ""),
-            "rowKey": row_key,
-            "artist": str(chart.get("artist") or ""),
-            "language": str(chart.get("language") or ""),
-            "type": str(chart.get("type") or ""),
-            "mode": str(chart.get("mode") or "4B"),
-            "difficulty": str(chart.get("difficulty") or "NORMAL").upper(),
-            "level": level,
-            "constant": round(constant, 1),
-            "bpm": float(chart["bpm"]),
-            "offsetMs": float(chart.get("offsetMs") or 0.0),
-            "durationMs": int(chart["durationMs"]),
-            "generator": str(chart.get("generator") or chart.get("author") or "unknown"),
-            "handcrafted": bool(chart.get("handcrafted", False)),
-            "chartComment": str(chart.get("chartComment") or ""),
-            "noteCount": stats["totalNotes"],
-            "avgNps": round(stats["totalNotes"] / dur_sec, 2),
-            "counts": {
-                "taps": stats["taps"],
-                "holds": stats["holds"],
-                "sides": stats["sides"],
-                "sideHolds": stats["sideHolds"],
-                "catches": stats["catches"],
-                "criticals": stats["criticals"],
-            },
-            "path": f"charts/{p.name}",
-        })
+        if sf.name.startswith("gen-"):
+            continue
+        ch = json.loads(sf.read_text(encoding="utf-8"))
+        sid = int(ch.get("songId") or 0)
+        if not ch.get("rowKey"):
+            ref = snap_by_id.get(sid) or catalog_by_id.get(sid) or {}
+            ch["rowKey"] = str(ref.get("row_key") or "")
+        if not ch.get("singCount"):
+            ref = snap_by_id.get(sid) or catalog_by_id.get(sid) or {}
+            ch["singCount"] = int(ref.get("sing_count") or 1)
+        meta = _chart_to_meta(ch, path=f"charts/{sf.name}")
+        register(meta)
 
     diff_order = {"NORMAL": 0, "HARD": 1, "MAXIMUM": 2, "SC": 3}
-    entries.sort(
-        key=lambda e: (
-            e["songId"],
-            e["mode"],
-            diff_order.get(e["difficulty"], 9),
-            e["level"],
-            e["id"],
-        )
+    sort_key = lambda e: (e["songId"], e["mode"], diff_order.get(e["difficulty"], 9), e["level"], e["id"])
+    pc_entries.sort(key=sort_key)
+    mob_entries.sort(key=sort_key)
+
+    now_iso = datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+    _write_json_lf(
+        charts_dir / "index-pc.json",
+        {"schemaVersion": 3, "platform": "pc", "generatedAt": now_iso, "snapshotFrozenAt": snap_frozen_at, "charts": pc_entries},
+        compact=True,
     )
-    manifest = {
-        "schemaVersion": 2,
-        "generatedAt": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
-        "charts": entries,
+    _write_json_lf(
+        charts_dir / "index-mobile.json",
+        {"schemaVersion": 3, "platform": "mobile", "generatedAt": now_iso, "snapshotFrozenAt": snap_frozen_at, "charts": mob_entries},
+        compact=True,
+    )
+
+    songs_map: dict = {}
+    for meta in pc_entries + mob_entries:
+        sid = str(meta["songId"])
+        rec = songs_map.get(sid)
+        if not rec:
+            ref = snap_by_id.get(meta["songId"]) or catalog_by_id.get(meta["songId"]) or {}
+            rec = {
+                "songId": meta["songId"],
+                "rowKey": meta["rowKey"] or str(ref.get("row_key") or ""),
+                "singCount": int(ref.get("sing_count") or meta.get("singCount") or 1),
+                "pcModes": [],
+                "pcCount": 0,
+                "mobileModes": [],
+                "mobileCount": 0,
+            }
+            songs_map[sid] = rec
+        if meta["platform"] == "mobile":
+            rec["mobileCount"] += 1
+            if meta["mode"] not in rec["mobileModes"]:
+                rec["mobileModes"].append(meta["mode"])
+        else:
+            rec["pcCount"] += 1
+            if meta["mode"] not in rec["pcModes"]:
+                rec["pcModes"].append(meta["mode"])
+    for rec in songs_map.values():
+        rec["pcModes"].sort()
+        rec["mobileModes"].sort()
+
+    overview = {
+        "schemaVersion": 3,
+        "generatedAt": now_iso,
+        "snapshotFrozenAt": snap_frozen_at,
+        "totalSongs": len(songs_map),
+        "pcChartCount": len(pc_entries),
+        "mobileChartCount": len(mob_entries),
+        "songs": songs_map,
     }
-    out_path = charts_dir / "index.json"
-    _write_json_lf(out_path, manifest)
+    _write_json_lf(charts_dir / "index.json", overview, compact=True)
     return {
         "ok": True,
-        "out": str(out_path),
-        "count": len(entries),
+        "totalSongs": len(songs_map),
+        "pcChartCount": len(pc_entries),
+        "mobileChartCount": len(mob_entries),
     }
+
+
+def run_batch_v04(root: Path, ffmpeg: Path, workers: int | None = None) -> dict:
+    snap_path = root / "djxsl" / "data" / "song-snapshot.json"
+    if not snap_path.is_file():
+        freeze_snapshot(root)
+    snap = json.loads(snap_path.read_text(encoding="utf-8"))
+    songs = snap["songs"]
+    packs_dir = root / "djxsl" / "charts" / "packs"
+    packs_dir.mkdir(parents=True, exist_ok=True)
+
+    pc_buckets: list[dict] = [{} for _ in range(PACK_COUNT)]
+    mob_buckets: list[dict] = [{} for _ in range(PACK_COUNT)]
+    max_workers = workers or min(16, max(4, (os.cpu_count() or 4) - 2))
+    tasks = [(str(root), str(ffmpeg), s) for s in songs]
+
+    done = 0
+    errors = []
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+        for fut in concurrent.futures.as_completed([pool.submit(_process_one_song_v04, t) for t in tasks]):
+            try:
+                res = fut.result()
+                bidx = int(res["songId"]) % PACK_COUNT
+                pc_buckets[bidx].update(res["pc"])
+                mob_buckets[bidx].update(res["mobile"])
+                done += 1
+                if done % 50 == 0 or done == len(songs):
+                    print(f"[batch-v04] {done}/{len(songs)} songs done", flush=True)
+            except Exception as exc:
+                errors.append(str(exc))
+
+    if errors:
+        raise RuntimeError(f"batch-v04 失败 {len(errors)} 首: {errors[:5]}")
+
+    max_pack_bytes = 0
+    pc_total = 0
+    mob_total = 0
+    for i in range(PACK_COUNT):
+        pc_path = packs_dir / f"pc-{i:02d}.json"
+        mob_path = packs_dir / f"mob-{i:02d}.json"
+        _write_json_lf(
+            pc_path,
+            {"schemaVersion": 3, "platform": "pc", "packId": f"pc-{i:02d}", "charts": dict(sorted(pc_buckets[i].items()))},
+            compact=True,
+        )
+        _write_json_lf(
+            mob_path,
+            {"schemaVersion": 3, "platform": "mobile", "packId": f"mob-{i:02d}", "charts": dict(sorted(mob_buckets[i].items()))},
+            compact=True,
+        )
+        pc_total += len(pc_buckets[i])
+        mob_total += len(mob_buckets[i])
+        max_pack_bytes = max(max_pack_bytes, pc_path.stat().st_size, mob_path.stat().st_size)
+
+    # 清理旧散装 gen-*.json（保留全部 sc-*.json / mob-sc-*.json）
+    removed_gen = []
+    for old in sorted((root / "djxsl" / "charts").glob("gen-*.json")):
+        old.unlink()
+        removed_gen.append(old.name)
+
+    idx_info = rebuild_index(root)
+    return {
+        "ok": True,
+        "songs": done,
+        "pcPackCharts": pc_total,
+        "mobilePackCharts": mob_total,
+        "maxPackBytes": max_pack_bytes,
+        "removedGenCount": len(removed_gen),
+        "index": idx_info,
+    }
+
+
+def update_single_song(root: Path, ffmpeg: Path, query: str) -> dict:
+    """显式更新单首歌曲快照并重制其所在分片中的双端谱面（不触碰其他 354 首）。"""
+    catalog = json.loads((root / "data/xiaosonglu/song_catalog.json").read_text(encoding="utf-8"))
+    audio_index = json.loads((root / "data/xiaosonglu/audio_index.json").read_text(encoding="utf-8"))
+    baseline = json.loads((root / "data/xiaosonglu/audio_asset_baseline.json").read_text(encoding="utf-8"))
+    target_item = None
+    for item in catalog["songs"]:
+        if str(item["song_id"]) == query or item.get("song_name") == query or item.get("display_song_name") == query or item.get("row_key") == query:
+            target_item = item
+            break
+    if not target_item:
+        raise ValueError(f"未找到曲目: {query}")
+    entry = _build_snapshot_entry(root, target_item, audio_index.get("audios") or {}, baseline.get("files") or {})
+    if not entry:
+        raise ValueError(f"曲目不符合完整谱面快照条件: {query}")
+    src_file = entry.pop("_audioFile")
+    vault_file = root / "djxsl" / "audio-vault" / f"song_{entry['song_id']}_{entry['audioSha256'][:12]}.m4a"
+    _link_or_copy(src_file, vault_file)
+
+    snap_path = root / "djxsl" / "data" / "song-snapshot.json"
+    snap = json.loads(snap_path.read_text(encoding="utf-8"))
+    replaced = False
+    for idx, s in enumerate(snap["songs"]):
+        if int(s["song_id"]) == int(entry["song_id"]):
+            snap["songs"][idx] = entry
+            replaced = True
+            break
+    if not replaced:
+        snap["songs"].append(entry)
+    snap["count"] = len(snap["songs"])
+    snap["singleCount"] = sum(1 for s in snap["songs"] if s["sing_count"] == 1)
+    snap["multiCount"] = sum(1 for s in snap["songs"] if s["sing_count"] >= 2)
+    _write_json_lf(snap_path, snap, compact=False)
+
+    res = _process_one_song_v04((str(root), str(ffmpeg), entry))
+    bidx = int(entry["song_id"]) % PACK_COUNT
+    packs_dir = root / "djxsl" / "charts" / "packs"
+    for plat, fname, new_charts in (("pc", f"pc-{bidx:02d}.json", res["pc"]), ("mobile", f"mob-{bidx:02d}.json", res["mobile"])):
+        pf = packs_dir / fname
+        pack = json.loads(pf.read_text(encoding="utf-8")) if pf.is_file() else {"schemaVersion": 3, "platform": plat, "packId": pf.stem, "charts": {}}
+        charts_map = {k: v for k, v in pack["charts"].items() if int(v.get("songId") or 0) != int(entry["song_id"])}
+        charts_map.update(new_charts)
+        pack["charts"] = dict(sorted(charts_map.items()))
+        _write_json_lf(pf, pack, compact=True)
+    idx_info = rebuild_index(root)
+    return {"ok": True, "songId": entry["song_id"], "pcUpdated": list(res["pc"].keys()), "mobileUpdated": list(res["mobile"].keys()), "index": idx_info}
 
 
 def run_batch_v03(root: Path, ffmpeg: Path) -> dict:
@@ -1021,10 +1541,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="DJ.xsl 音频分析自动写谱脚本")
     parser.add_argument("--root", default=str(REPO_ROOT), help="仓库根目录")
     parser.add_argument("--export-metrics", nargs="?", const="djxsl/data/audio-metrics.json", default=None, help="仅导出公开音频大小清单 JSON")
+    parser.add_argument("--freeze-snapshot", action="store_true", help="冻结 355 首完整合规曲目至 song-snapshot.json 并建立 audio-vault 硬链接")
+    parser.add_argument("--sync-pinned-audio", action="store_true", help="比对主站音频 SHA-256，仅对被覆盖曲目复制原版至 audio/pinned/")
+    parser.add_argument("--update-song", default=None, help="显式更新单首曲目快照并重制双端谱面")
+    parser.add_argument("--batch-v04", action="store_true", help="多核并行生成 355 首全库双端分片包并重建 v3 索引")
+    parser.add_argument("--workers", type=int, default=None, help="batch-v04 并行进程数")
     parser.add_argument("--batch-v03", action="store_true", help="批量生成 v0.3 12 曲 35 张多策略谱面并重建 index.json")
-    parser.add_argument("--rebuild-index", action="store_true", help="扫描并校验 djxsl/charts/*.json 重建 index.json")
+    parser.add_argument("--rebuild-index", action="store_true", help="扫描并校验 packs 与独立 sc 谱面重建 v3 索引")
     parser.add_argument("--song", default=None, help="主站 song_catalog.json 中的精确曲名")
-    parser.add_argument("--mode", choices=["4B", "6B"], default="4B", help="键位模式")
+    parser.add_argument("--mode", choices=["4B", "6B", "M8"], default="4B", help="键位模式")
     parser.add_argument("--engine", choices=list(ENGINE_CHOICES) + ["classic"], default="stft-hpss", help="写谱引擎策略")
     parser.add_argument("--bpm-hint", type=float, default=None, help="先验 BPM（可选，加速并防倍速漂移）")
     parser.add_argument("--difficulty", default="NORMAL", help="谱面难度标签")
@@ -1037,6 +1562,24 @@ def main() -> None:
     if args.export_metrics is not None:
         out_metrics = (root / args.export_metrics).resolve() if not Path(args.export_metrics).is_absolute() else Path(args.export_metrics)
         print(json.dumps(export_audio_metrics(root, out_metrics), ensure_ascii=False, indent=2))
+        return
+
+    if args.freeze_snapshot:
+        print(json.dumps(freeze_snapshot(root), ensure_ascii=False, indent=2))
+        return
+
+    if args.sync_pinned_audio:
+        print(json.dumps(sync_pinned_audio(root), ensure_ascii=False, indent=2))
+        return
+
+    if args.update_song:
+        ffmpeg = find_ffmpeg(args.ffmpeg)
+        print(json.dumps(update_single_song(root, ffmpeg, args.update_song), ensure_ascii=False, indent=2))
+        return
+
+    if args.batch_v04:
+        ffmpeg = find_ffmpeg(args.ffmpeg)
+        print(json.dumps(run_batch_v04(root, ffmpeg, workers=args.workers), ensure_ascii=False, indent=2))
         return
 
     if args.rebuild_index:

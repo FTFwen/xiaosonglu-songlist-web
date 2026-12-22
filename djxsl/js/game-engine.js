@@ -1,5 +1,5 @@
-import { beatMsOf, keyLabelsForMode, laneCountForMode, resolveAudioUrl } from './chart-schema.js?v=6';
-import { AudioPreloader } from './audio-preloader.js?v=6';
+import { beatMsOf, keyLabelsForMode, laneCountForMode, platformForMode, resolveAudioUrl } from './chart-schema.js?v=7';
+import { AudioPreloader } from './audio-preloader.js?v=7';
 
 const LEAD_IN_MS = 2200;
 const BASE_PIXELS_PER_MS = 0.24;
@@ -134,7 +134,8 @@ export class DJMaxGameEngine {
 
     this.lanePressed = new Set();
     this.pointerLanes = new Map(); // pointerId -> lane
-    this.activeHolds = new Map(); // lane -> noteState
+    this.activePointers = new Map(); // pointerId -> { x, y, lane, laneFloat, time }
+    this.activeHolds = new Map(); // PC: lane -> noteState; M8: noteId -> noteState
     this.laneFlash = new Map(); // lane -> alpha
     this.particles = [];
     this.hitFlares = [];
@@ -171,6 +172,7 @@ export class DJMaxGameEngine {
     this.activeHolds.clear();
     this.laneFlash.clear();
     this.pointerLanes.clear();
+    this.activePointers.clear();
   }
 
   setKeyBindings(bindings = {}) {
@@ -553,6 +555,7 @@ export class DJMaxGameEngine {
       this.stopAudioPlayback();
       this.lanePressed.clear();
       this.pointerLanes.clear();
+      this.activePointers.clear();
       cancelAnimationFrame(this.rafId);
       this.renderFrame();
       this.onStatus('已暂停（按 Esc 或点击继续恢复）');
@@ -580,6 +583,7 @@ export class DJMaxGameEngine {
     this.stopAudioPlayback();
     this.lanePressed.clear();
     this.pointerLanes.clear();
+    this.activePointers.clear();
     this.activeHolds.clear();
   }
 
@@ -757,12 +761,12 @@ export class DJMaxGameEngine {
         this.activateFever();
       }
       if (isCritical) {
-        this.spawnParticles(note.lane, '#f59e0b', this.reducedMotion ? 5 : 14);
-        this.spawnParticles(note.lane, '#fef3c7', this.reducedMotion ? 2 : 6);
-        this.spawnHitFlare(note.lane, '#f59e0b', true);
+        this.spawnParticles(note, '#f59e0b', this.reducedMotion ? 5 : 14);
+        this.spawnParticles(note, '#fef3c7', this.reducedMotion ? 2 : 6);
+        this.spawnHitFlare(note, '#f59e0b', true);
       } else {
-        this.spawnParticles(note.lane, tier.color, this.reducedMotion ? 3 : 9);
-        this.spawnHitFlare(note.lane, tier.color, false);
+        this.spawnParticles(note, tier.color, this.reducedMotion ? 3 : 9);
+        this.spawnHitFlare(note, tier.color, false);
       }
     }
 
@@ -937,8 +941,27 @@ export class DJMaxGameEngine {
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
       const geo = this.getTrackGeometry(rect.width, rect.height);
-      if (x < geo.left || x > geo.right) return;
 
+      if (geo.isM8) {
+        const laneFloat = (x - geo.left) / geo.laneW;
+        if (laneFloat < -0.9 || laneFloat > geo.laneCount + 0.9) return;
+        e.preventDefault?.();
+        try {
+          this.canvas.setPointerCapture?.(e.pointerId);
+        } catch {}
+        const clampedLane = clamp(Math.floor(laneFloat), 0, geo.laneCount - 1);
+        this.activePointers.set(e.pointerId, {
+          x,
+          y,
+          lane: clampedLane,
+          laneFloat,
+          time: performance.now(),
+        });
+        this.handleM8PointerDown(e.pointerId, laneFloat);
+        return;
+      }
+
+      if (x < geo.left || x > geo.right) return;
       let lane = null;
       if (y < geo.judgeY - 70 && y > geo.top) {
         lane = x < geo.left + geo.width / 2 ? 'L' : 'R';
@@ -954,10 +977,42 @@ export class DJMaxGameEngine {
         this.canvas.setPointerCapture?.(e.pointerId);
       } catch {}
       this.pointerLanes.set(e.pointerId, lane);
+      this.activePointers.set(e.pointerId, {
+        x,
+        y,
+        lane,
+        laneFloat: typeof lane === 'number' ? lane + 0.5 : 0,
+        time: performance.now(),
+      });
       this.handleLanePress(lane);
     };
 
+    this._onPointerMove = (e) => {
+      if (!this.running || this.paused || !this.chart) return;
+      const ptr = this.activePointers.get(e.pointerId);
+      if (!ptr) return;
+      const rect = this.canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const geo = this.getTrackGeometry(rect.width, rect.height);
+      ptr.x = x;
+      ptr.y = y;
+      ptr.time = performance.now();
+      if (geo.isM8) {
+        const laneFloat = (x - geo.left) / geo.laneW;
+        ptr.laneFloat = laneFloat;
+        ptr.lane = clamp(Math.floor(laneFloat), 0, geo.laneCount - 1);
+        this.laneFlash.set(ptr.lane, Math.max(this.laneFlash.get(ptr.lane) || 0, 0.35));
+        this.checkM8CatchSweep();
+      }
+    };
+
     this._onPointerUp = (e) => {
+      this.activePointers.delete(e.pointerId);
+      if (this.chart?.mode === 'M8') {
+        this.handleM8PointerUp(e.pointerId);
+        return;
+      }
       const lane = this.pointerLanes.get(e.pointerId);
       if (lane === undefined) return;
       this.pointerLanes.delete(e.pointerId);
@@ -981,8 +1036,108 @@ export class DJMaxGameEngine {
     window.addEventListener('resize', this._onResize);
     document.addEventListener('visibilitychange', this._onVisibility);
     this.canvas.addEventListener('pointerdown', this._onPointerDown);
+    window.addEventListener('pointermove', this._onPointerMove);
     window.addEventListener('pointerup', this._onPointerUp);
     window.addEventListener('pointercancel', this._onPointerUp);
+  }
+
+  handleM8PointerDown(pointerId, laneFloat) {
+    if (!this.running || this.paused || !this.chart) return;
+    const hitLane = clamp(Math.floor(laneFloat), 0, 7);
+    this.laneFlash.set(hitLane, 1.0);
+
+    const liveMs = this.getClockMs();
+    const judgeTime = liveMs - this.userOffsetMs;
+
+    let bestNote = null;
+    let bestAbs = Infinity;
+    let bestDiff = 0;
+    let bestDist = Infinity;
+
+    for (const n of this.notesState) {
+      if (n.headJudged || n.missed) continue;
+      const span = Math.max(1, Number(n.span) || 1);
+      // ±0.85 轨宽容差吸附
+      if (laneFloat < n.lane - 0.85 || laneFloat > n.lane + span - 0.15) continue;
+      const diff = judgeTime - n.timeMs;
+      const abs = Math.abs(diff);
+      const maxWin = n.type === 'catch' ? 130 : JUDGE_WINDOW_MAX_MS;
+      if (abs > maxWin) continue;
+      const center = n.lane + span * 0.5;
+      const dist = Math.abs(laneFloat - center);
+      if (abs < bestAbs - 12 || (Math.abs(abs - bestAbs) <= 12 && dist < bestDist)) {
+        bestAbs = abs;
+        bestDiff = diff;
+        bestDist = dist;
+        bestNote = n;
+      }
+    }
+
+    if (!bestNote) return;
+    bestNote.headJudged = true;
+
+    if (bestNote.type === 'catch') {
+      this.playCatchSound();
+      const catchTier = { maxAbs: 130, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+      this.applyJudgment(catchTier, bestDiff, bestNote, false);
+      return;
+    }
+
+    if (bestNote.type === 'critical') {
+      this.playCriticalSound(false);
+    } else {
+      this.playHitSound(false);
+    }
+
+    const tier = this.matchTier(bestAbs, bestNote.type === 'critical');
+    this.applyJudgment(tier, bestDiff, bestNote, false);
+
+    if (bestNote.type === 'hold') {
+      if (!tier.breaksCombo) {
+        bestNote.holding = true;
+        bestNote.pointerId = pointerId;
+        this.activeHolds.set(bestNote.id, bestNote);
+      } else {
+        bestNote.tailDone = true;
+      }
+    }
+  }
+
+  handleM8PointerUp(pointerId) {
+    for (const [key, hold] of this.activeHolds.entries()) {
+      if (hold && hold.pointerId === pointerId) {
+        this.activeHolds.delete(key);
+        hold.holding = false;
+        hold.pointerId = null;
+        if (!hold.tailDone) hold.releasedEarly = true;
+      }
+    }
+  }
+
+  checkM8CatchSweep() {
+    if (!this.running || this.paused || !this.chart || this.chart.mode !== 'M8') return;
+    if (this.activePointers.size === 0) return;
+    const judgeTime = this.getClockMs() - this.userOffsetMs;
+    for (const n of this.notesState) {
+      if (n.type !== 'catch' || n.headJudged || n.missed) continue;
+      if (judgeTime < n.timeMs - 50 || judgeTime > n.timeMs + 75) continue;
+      const span = Math.max(1, Number(n.span) || 1);
+      const centerLane = n.lane + span * 0.5;
+      const reach = span * 0.5 + 0.95;
+      let hit = false;
+      for (const ptr of this.activePointers.values()) {
+        if (Math.abs(ptr.laneFloat - centerLane) <= reach) {
+          hit = true;
+          break;
+        }
+      }
+      if (hit) {
+        n.headJudged = true;
+        this.playCatchSound();
+        const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+        this.applyJudgment(catchTier, judgeTime - n.timeMs, n, false);
+      }
+    }
   }
 
   destroy() {
@@ -1002,6 +1157,7 @@ export class DJMaxGameEngine {
       window.removeEventListener('resize', this._onResize);
       document.removeEventListener('visibilitychange', this._onVisibility);
       this.canvas?.removeEventListener('pointerdown', this._onPointerDown);
+      window.removeEventListener('pointermove', this._onPointerMove);
       window.removeEventListener('pointerup', this._onPointerUp);
       window.removeEventListener('pointercancel', this._onPointerUp);
       this._eventsBound = false;
@@ -1009,6 +1165,16 @@ export class DJMaxGameEngine {
   }
 
   getTrackGeometry(cssW, cssH) {
+    const isM8 = this.chart?.mode === 'M8';
+    if (isM8) {
+      const laneCount = 8;
+      const width = Math.min(cssW, Math.max(Math.min(cssW, cssW * 0.72), Math.min(cssW * 0.9, cssH * 2.15)));
+      const laneW = width / laneCount;
+      const left = (cssW - width) / 2;
+      const right = left + width;
+      const judgeY = cssH - Math.max(46, Math.min(76, cssH * 0.13));
+      return { laneCount, laneW, width, left, right, top: 0, judgeY, isM8: true };
+    }
     const laneCount = laneCountForMode(this.chart?.mode || '4B');
     const laneW = Math.min(88, Math.max(52, Math.floor((cssW * 0.62) / laneCount)));
     const width = laneW * laneCount;
@@ -1016,26 +1182,35 @@ export class DJMaxGameEngine {
     const right = left + width;
     const top = 0;
     const judgeY = cssH - Math.max(82, Math.min(115, cssH * 0.14));
-    return { laneCount, laneW, width, left, right, top, judgeY };
+    return { laneCount, laneW, width, left, right, top, judgeY, isM8: false };
   }
 
-  _laneCenterX(lane, geo) {
-    if (lane === 'L') return geo.left + geo.width * 0.25;
-    if (lane === 'R') return geo.left + geo.width * 0.75;
-    return geo.left + (Number(lane) + 0.5) * geo.laneW;
+  _laneCenterX(laneOrNote, geo) {
+    if (laneOrNote && typeof laneOrNote === 'object') {
+      if (geo.isM8 && typeof laneOrNote.lane === 'number') {
+        const span = Math.max(1, Number(laneOrNote.span) || 1);
+        return geo.left + (laneOrNote.lane + span * 0.5) * geo.laneW;
+      }
+      return this._laneCenterX(laneOrNote.lane, geo);
+    }
+    if (laneOrNote === 'L') return geo.left + geo.width * 0.25;
+    if (laneOrNote === 'R') return geo.left + geo.width * 0.75;
+    return geo.left + (Number(laneOrNote) + 0.5) * geo.laneW;
   }
 
-  spawnParticles(lane, color, count = 8) {
+  spawnParticles(laneOrNote, color, count = 8) {
     if (!this.canvas) return;
     const rect = this.canvas.getBoundingClientRect();
     const geo = this.getTrackGeometry(rect.width, rect.height);
-    const cx = this._laneCenterX(lane, geo);
+    const cx = this._laneCenterX(laneOrNote, geo);
+    const lane = laneOrNote && typeof laneOrNote === 'object' ? laneOrNote.lane : laneOrNote;
+    const span = laneOrNote && typeof laneOrNote === 'object' && geo.isM8 ? Math.max(1, Number(laneOrNote.span) || 1) : 1;
 
     for (let i = 0; i < count; i++) {
       const ang = -Math.PI * (0.08 + Math.random() * 0.84);
       const spd = 75 + Math.random() * 155;
       this.particles.push({
-        x: cx + (Math.random() - 0.5) * (lane === 'L' || lane === 'R' ? geo.width * 0.35 : geo.laneW * 0.4),
+        x: cx + (Math.random() - 0.5) * (lane === 'L' || lane === 'R' ? geo.width * 0.35 : geo.laneW * span * 0.42),
         y: geo.judgeY,
         vx: Math.cos(ang) * spd,
         vy: Math.sin(ang) * spd,
@@ -1047,11 +1222,13 @@ export class DJMaxGameEngine {
     }
   }
 
-  spawnHitFlare(lane, color, isDouble = false) {
+  spawnHitFlare(laneOrNote, color, isDouble = false) {
     if (!this.canvas) return;
     const rect = this.canvas.getBoundingClientRect();
     const geo = this.getTrackGeometry(rect.width, rect.height);
-    const cx = this._laneCenterX(lane, geo);
+    const cx = this._laneCenterX(laneOrNote, geo);
+    const lane = laneOrNote && typeof laneOrNote === 'object' ? laneOrNote.lane : laneOrNote;
+    const span = laneOrNote && typeof laneOrNote === 'object' && geo.isM8 ? Math.max(1, Number(laneOrNote.span) || 1) : 1;
     const isSide = lane === 'L' || lane === 'R';
     this.hitFlares.push({
       x: cx,
@@ -1060,7 +1237,7 @@ export class DJMaxGameEngine {
       double: isDouble,
       life: this.reducedMotion ? 0.16 : isDouble ? 0.36 : 0.28,
       maxLife: this.reducedMotion ? 0.16 : isDouble ? 0.36 : 0.28,
-      maxSize: (isSide ? geo.width * 0.28 : geo.laneW * 0.78) * (isDouble ? 1.25 : 1),
+      maxSize: (isSide ? geo.width * 0.28 : geo.laneW * Math.min(2, span) * 0.78) * (isDouble ? 1.25 : 1),
     });
   }
 
@@ -1114,13 +1291,30 @@ export class DJMaxGameEngine {
     const emitHoldSpark = this._holdParticleAcc >= (this.reducedMotion ? 0.14 : 0.045);
     if (emitHoldSpark) this._holdParticleAcc = 0;
 
+    const isM8 = this.chart?.mode === 'M8';
     for (const n of this.notesState) {
-      // catch（滑键/接音）：进入 [timeMs-45, timeMs+65] 且轨道被按住时自动命中 MAX 100%
+      // catch（滑键/接音）：PC 按住目标轨自动命中；M8 任意活跃触点横滑穿过即可连续 MAX 100%
       if (n.type === 'catch' && !n.headJudged && !n.missed) {
-        if (judgeTime >= n.timeMs - 45 && judgeTime <= n.timeMs + 65 && this.lanePressed.has(n.lane)) {
+        let caught = false;
+        if (isM8) {
+          if (judgeTime >= n.timeMs - 50 && judgeTime <= n.timeMs + 75) {
+            const span = Math.max(1, Number(n.span) || 1);
+            const centerLane = n.lane + span * 0.5;
+            const reach = span * 0.5 + 0.95;
+            for (const ptr of this.activePointers.values()) {
+              if (Math.abs(ptr.laneFloat - centerLane) <= reach) {
+                caught = true;
+                break;
+              }
+            }
+          }
+        } else if (judgeTime >= n.timeMs - 45 && judgeTime <= n.timeMs + 65 && this.lanePressed.has(n.lane)) {
+          caught = true;
+        }
+        if (caught) {
           n.headJudged = true;
           this.playCatchSound();
-          const catchTier = { maxAbs: 65, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+          const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
           this.applyJudgment(catchTier, judgeTime - n.timeMs, n, false);
           continue;
         }
@@ -1155,12 +1349,12 @@ export class DJMaxGameEngine {
       } else if ((n.type === 'hold' || n.type === 'side_hold') && n.headJudged && !n.tailDone) {
         if (n.holding) {
           if (emitHoldSpark) {
-            this.spawnParticles(n.lane, n.type === 'side_hold' ? '#fbbf24' : '#72f0dc', this.reducedMotion ? 1 : 2);
+            this.spawnParticles(n, n.type === 'side_hold' ? '#fbbf24' : '#72f0dc', this.reducedMotion ? 1 : 2);
           }
           if (judgeTime >= n.endMs) {
             n.tailDone = true;
             n.holding = false;
-            this.activeHolds.delete(n.lane);
+            this.activeHolds.delete(isM8 ? n.id : n.lane);
             // 尾端平滑完结：零扣分、不调用 applyJudgment
           }
         } else if (judgeTime >= n.endMs) {
@@ -1226,6 +1420,7 @@ export class DJMaxGameEngine {
     this.onFinish({
       songTitle: this.chart?.displaySongName || '',
       chartId: this.chart?.id || '',
+      platform: this.chart?.platform || platformForMode(this.chart?.mode),
       mode: this.chart?.mode || '4B',
       difficulty: this.chart?.difficulty || 'NORMAL',
       level: this.chart?.level ?? 0,
@@ -1285,28 +1480,38 @@ export class DJMaxGameEngine {
       ctx.fillRect(0, 0, W, H);
     }
 
-    // 轨道背景框：高对比度深森绿石板底 + 橄榄金/奶油双层外框
-    ctx.fillStyle = `rgba(26, 34, 22, ${Math.min(0.95, 0.89 + bgDim * 0.06)})`;
-    ctx.fillRect(geo.left - 8, 0, geo.width + 16, H);
-    ctx.strokeStyle = this.feverMult > 1 ? 'rgba(246, 201, 91, 0.88)' : 'rgba(182, 209, 100, 0.68)';
-    ctx.lineWidth = this.feverMult > 1 ? 3 : 2;
-    ctx.strokeRect(geo.left - 8, 0, geo.width + 16, H);
-    ctx.strokeStyle = this.feverMult > 1 ? 'rgba(253, 247, 216, 0.62)' : 'rgba(253, 247, 216, 0.34)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(geo.left - 5, 0, geo.width + 10, H);
+    // 轨道背景框：M8 采用 Deemo×Cytus 无框宽舞台；PC 采用深森绿石板底 + 橄榄金/奶油双层外框
+    if (geo.isM8) {
+      const stageGrad = ctx.createLinearGradient(0, 0, 0, H);
+      stageGrad.addColorStop(0, `rgba(20, 28, 18, ${Math.min(0.88, 0.72 + bgDim * 0.16)})`);
+      stageGrad.addColorStop(1, `rgba(18, 25, 16, ${Math.min(0.95, 0.86 + bgDim * 0.09)})`);
+      ctx.fillStyle = stageGrad;
+      ctx.fillRect(geo.left, 0, geo.width, H);
+    } else {
+      ctx.fillStyle = `rgba(26, 34, 22, ${Math.min(0.95, 0.89 + bgDim * 0.06)})`;
+      ctx.fillRect(geo.left - 8, 0, geo.width + 16, H);
+      ctx.strokeStyle = this.feverMult > 1 ? 'rgba(246, 201, 91, 0.88)' : 'rgba(182, 209, 100, 0.68)';
+      ctx.lineWidth = this.feverMult > 1 ? 3 : 2;
+      ctx.strokeRect(geo.left - 8, 0, geo.width + 16, H);
+      ctx.strokeStyle = this.feverMult > 1 ? 'rgba(253, 247, 216, 0.62)' : 'rgba(253, 247, 216, 0.34)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(geo.left - 5, 0, geo.width + 10, H);
+    }
 
-    // 主轨底色、按键光束与按住 Hold 脉冲光柱
+    // 主轨底色、谐波导引弦、按键光束与按住 Hold 脉冲光柱
     for (let i = 0; i < geo.laneCount; i++) {
       const lx = geo.left + i * geo.laneW;
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.02)' : 'rgba(138,154,78,0.032)';
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.018)' : 'rgba(138,154,78,0.03)';
       ctx.fillRect(lx, 0, geo.laneW, H);
 
       const isDown = this.lanePressed.has(i);
-      const isHolding = this.activeHolds.has(i);
+      const isHolding = geo.isM8
+        ? [...this.activeHolds.values()].some((h) => h.holding && i >= h.lane && i < h.lane + Math.max(1, Number(h.span) || 1))
+        : this.activeHolds.has(i);
       const flash = this.laneFlash.get(i) || 0;
       if (isDown || flash > 0 || isHolding) {
         const pulse = isHolding && !this.reducedMotion ? 0.5 + 0.5 * Math.sin(now * 0.018) : 0;
-        const a = Math.max(isHolding ? 0.3 + pulse * 0.14 : isDown ? 0.24 : 0, flash * (this.reducedMotion ? 0.2 : 0.36));
+        const a = Math.max(isHolding ? 0.28 + pulse * 0.14 : isDown ? 0.24 : 0, flash * (this.reducedMotion ? 0.2 : 0.34));
         const grad = ctx.createLinearGradient(0, geo.judgeY, 0, Math.max(0, geo.judgeY - (isHolding ? 340 : 260)));
         if (isHolding) {
           grad.addColorStop(0, `rgba(114, 240, 220, ${a})`);
@@ -1321,8 +1526,12 @@ export class DJMaxGameEngine {
       }
 
       if (i > 0) {
-        ctx.strokeStyle = 'rgba(203,219,173,0.12)';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = geo.isM8
+          ? i === 4
+            ? 'rgba(253, 247, 216, 0.28)'
+            : 'rgba(203, 219, 173, 0.14)'
+          : 'rgba(203,219,173,0.12)';
+        ctx.lineWidth = geo.isM8 && i === 4 ? 1.4 : 1;
         ctx.beginPath();
         ctx.moveTo(lx, 0);
         ctx.lineTo(lx, H);
@@ -1424,37 +1633,41 @@ export class DJMaxGameEngine {
       ctx.fillRect(sx, y - 2, sw, 4);
     }
 
-    // 绘制相邻异轨 catch 滑轨引导连线（0 < dt <= 220ms）
+    // 绘制相邻异轨 catch 滑轨引导连线（M8 支持宽幅流光丝带 dt <= 240ms；PC dt <= 220ms）
     const activeCatches = this.notesState.filter((n) => n.type === 'catch');
     ctx.save();
-    ctx.strokeStyle = 'rgba(52, 211, 153, 0.42)';
-    ctx.lineWidth = 6;
+    ctx.strokeStyle = geo.isM8 ? 'rgba(52, 211, 153, 0.52)' : 'rgba(52, 211, 153, 0.42)';
+    ctx.lineWidth = geo.isM8 ? Math.max(10, geo.laneW * 0.28) : 6;
     ctx.lineCap = 'round';
+    const maxCatchDt = geo.isM8 ? 240 : 220;
     for (let i = 1; i < activeCatches.length; i++) {
       const a = activeCatches[i - 1];
       const b = activeCatches[i];
       const dt = b.timeMs - a.timeMs;
-      if (dt <= 0 || dt > 220 || a.lane === b.lane) continue;
+      if (dt <= 0 || dt > maxCatchDt) continue;
+      if (!geo.isM8 && a.lane === b.lane) continue;
+      if (geo.isM8 && Math.abs(b.lane - a.lane) > 2) continue;
       if (b.headJudged && a.headJudged) continue;
       const ya = geo.judgeY - (a.timeMs - songMs) * pxPerMs;
       const yb = geo.judgeY - (b.timeMs - songMs) * pxPerMs;
       if (Math.min(ya, yb) > H + 40 || Math.max(ya, yb) < -40) continue;
       ctx.beginPath();
-      ctx.moveTo(this._laneCenterX(a.lane, geo), ya);
-      ctx.lineTo(this._laneCenterX(b.lane, geo), yb);
+      ctx.moveTo(this._laneCenterX(a, geo), ya);
+      ctx.lineTo(this._laneCenterX(b, geo), yb);
       ctx.stroke();
     }
     ctx.restore();
 
-    // 绘制 Hold 长条（无尾判：提前松手淡出无惩罚，按住脉冲发光）
+    // 绘制 Hold 长条（无尾判：提前松手淡出无惩罚，按住脉冲发光，M8 支持 span 1..3）
     for (const n of this.notesState) {
       if (n.type !== 'hold' || n.tailDone || n.missed) continue;
+      const span = geo.isM8 ? Math.max(1, Number(n.span) || 1) : 1;
       const headT = n.holding ? Math.max(songMs, n.timeMs) : n.timeMs;
       const yHead = geo.judgeY - (headT - songMs) * pxPerMs;
       const yTail = geo.judgeY - (n.endMs - songMs) * pxPerMs;
       if (yTail > H + 20 || yHead < -40) continue;
       const lx = geo.left + n.lane * geo.laneW + 6;
-      const lw = geo.laneW - 12;
+      const lw = geo.laneW * span - 12;
       const topY = Math.min(yHead, yTail);
       const bodyH = Math.max(8, Math.abs(yHead - yTail));
 
@@ -1481,7 +1694,6 @@ export class DJMaxGameEngine {
         ctx.strokeRect(lx, topY, lw, bodyH);
       }
 
-      // 头部音符帽（若已提前松手则不再强调头帽）
       if (!n.releasedEarly) {
         ctx.fillStyle = n.holding ? '#ffffff' : '#d4fff6';
         ctx.fillRect(lx - 2, yHead - 8, lw + 4, 12);
@@ -1489,64 +1701,102 @@ export class DJMaxGameEngine {
       ctx.restore();
     }
 
-    // 绘制普通 Tap 音符
+    // 绘制普通 Tap 音符（M8 含可变 span 琴键条 + Cytus 趋近收缩光环）
     for (const n of this.notesState) {
       if (n.type !== 'tap' || n.headJudged || n.missed) continue;
       const y = geo.judgeY - (n.timeMs - songMs) * pxPerMs;
       if (y < -30 || y > H + 30) continue;
+      const span = geo.isM8 ? Math.max(1, Number(n.span) || 1) : 1;
       const lx = geo.left + n.lane * geo.laneW + 4;
-      const lw = geo.laneW - 8;
-      const isOuter = n.lane === 0 || n.lane === geo.laneCount - 1;
-      const baseColor = isOuter ? '#eef3e6' : '#6fb7f0';
-      ctx.fillStyle = baseColor;
-      ctx.fillRect(lx, y - 7, lw, 14);
-      ctx.fillStyle = isOuter ? '#8a9a4e' : '#bfe3ff';
-      ctx.fillRect(lx + 4, y - 3, lw - 8, 6);
+      const lw = geo.laneW * span - 8;
+
+      if (geo.isM8) {
+        const dt = n.timeMs - songMs;
+        if (dt > 0 && dt <= 650 && !this.reducedMotion) {
+          const tNorm = dt / 650;
+          const cx = lx + lw / 2;
+          const rw = lw * (0.52 + tNorm * 0.44);
+          const rh = 11 + tNorm * 22;
+          ctx.save();
+          ctx.strokeStyle = `rgba(253, 247, 216, ${(1 - tNorm) * 0.68})`;
+          ctx.lineWidth = 1.5 + (1 - tNorm) * 1.2;
+          ctx.beginPath();
+          ctx.ellipse(cx, y, rw, rh, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = span >= 2 ? '#fdf7d8' : '#eef3e6';
+        ctx.fillRect(lx, y - 8, lw, 16);
+        ctx.fillStyle = span >= 2 ? '#8a9a4e' : '#34d399';
+        ctx.fillRect(lx + 4, y - 3, Math.max(4, lw - 8), 6);
+      } else {
+        const isOuter = n.lane === 0 || n.lane === geo.laneCount - 1;
+        const baseColor = isOuter ? '#eef3e6' : '#6fb7f0';
+        ctx.fillStyle = baseColor;
+        ctx.fillRect(lx, y - 7, lw, 14);
+        ctx.fillStyle = isOuter ? '#8a9a4e' : '#bfe3ff';
+        ctx.fillRect(lx + 4, y - 3, lw - 8, 6);
+      }
     }
 
-    // 绘制滑键 / 接音（catch）：翠青菱形胶囊
+    // 绘制滑键 / 接音（catch）：翠青菱形 / M8 金边圆润滑键节点
     for (const n of this.notesState) {
       if (n.type !== 'catch' || n.headJudged || n.missed) continue;
       const y = geo.judgeY - (n.timeMs - songMs) * pxPerMs;
       if (y < -30 || y > H + 30) continue;
-      const cx = this._laneCenterX(n.lane, geo);
-      const rw = geo.laneW * 0.42;
-      const rh = 10;
-      ctx.fillStyle = '#34d399';
-      ctx.beginPath();
-      ctx.moveTo(cx, y - rh);
-      ctx.lineTo(cx + rw, y);
-      ctx.lineTo(cx, y + rh);
-      ctx.lineTo(cx - rw, y);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = '#a7f3d0';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#d1fae5';
-      ctx.fillRect(cx - rw * 0.36, y - 2.5, rw * 0.72, 5);
+      const span = geo.isM8 ? Math.max(1, Number(n.span) || 1) : 1;
+      const cx = this._laneCenterX(n, geo);
+      const rw = geo.laneW * span * (geo.isM8 ? 0.44 : 0.42);
+      const rh = geo.isM8 ? 11 : 10;
+      if (geo.isM8) {
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.ellipse(cx, y, rw, rh, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#ecfdf5';
+        ctx.beginPath();
+        ctx.ellipse(cx, y, rw * 0.45, rh * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.moveTo(cx, y - rh);
+        ctx.lineTo(cx + rw, y);
+        ctx.lineTo(cx, y + rh);
+        ctx.lineTo(cx - rw, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#a7f3d0';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = '#d1fae5';
+        ctx.fillRect(cx - rw * 0.36, y - 2.5, rw * 0.72, 5);
+      }
     }
 
-    // 绘制黄金重音（critical）：双翼金冠亮金音符条
+    // 绘制黄金重音（critical）：双翼金冠亮金音符条（M8 支持 span 1..3）
     for (const n of this.notesState) {
       if (n.type !== 'critical' || n.headJudged || n.missed) continue;
       const y = geo.judgeY - (n.timeMs - songMs) * pxPerMs;
       if (y < -30 || y > H + 30) continue;
       const isSide = n.lane === 'L' || n.lane === 'R';
+      const span = geo.isM8 && !isSide ? Math.max(1, Number(n.span) || 1) : 1;
       const lx = isSide
         ? n.lane === 'L'
           ? geo.left + 2
           : geo.left + geo.width / 2 + 2
         : geo.left + n.lane * geo.laneW + 1;
-      const lw = isSide ? geo.width / 2 - 4 : geo.laneW - 2;
+      const lw = isSide ? geo.width / 2 - 4 : geo.laneW * span - 2;
       ctx.fillStyle = '#f59e0b';
       ctx.fillRect(lx, y - 8, lw, 16);
       ctx.strokeStyle = '#fef3c7';
       ctx.lineWidth = 1.6;
       ctx.strokeRect(lx, y - 8, lw, 16);
       ctx.fillStyle = '#fef3c7';
-      ctx.fillRect(lx + 5, y - 3, lw - 10, 6);
-      // 双翼角标
+      ctx.fillRect(lx + 5, y - 3, Math.max(4, lw - 10), 6);
       ctx.beginPath();
       ctx.moveTo(lx, y - 8);
       ctx.lineTo(lx - 5, y - 12);
@@ -1571,27 +1821,57 @@ export class DJMaxGameEngine {
       ctx.fillRect(geo.left - 8, coverH - 2, geo.width + 16, 2);
     }
 
-    // 判定线
-    ctx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#b6d164';
-    ctx.fillRect(geo.left - 8, geo.judgeY - 3, geo.width + 16, 6);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(geo.left - 6, geo.judgeY - 1, geo.width + 12, 2);
+    // 判定线（M8 采用 Deemo 钢琴地平线双层发光判定线；无底部键盘键帽 box）
+    if (geo.isM8) {
+      ctx.save();
+      ctx.fillStyle = this.feverMult > 1 ? 'rgba(246, 201, 91, 0.24)' : 'rgba(182, 209, 100, 0.2)';
+      ctx.fillRect(geo.left, geo.judgeY - 9, geo.width, 18);
+      ctx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#b6d164';
+      ctx.fillRect(geo.left, geo.judgeY - 3, geo.width, 6);
+      ctx.fillStyle = '#fdf7d8';
+      ctx.fillRect(geo.left, geo.judgeY - 1, geo.width, 2);
+      ctx.restore();
 
-    // 底部按键帽提示（使用自定义键位友好短标签）
-    const keyLabels = this.getKeyLabels(this.chart?.mode || '4B');
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.font = 'bold 14px ui-monospace, Menlo, monospace';
-    for (let i = 0; i < geo.laneCount; i++) {
-      const lx = geo.left + i * geo.laneW;
-      const active = this.lanePressed.has(i);
-      ctx.fillStyle = active ? '#b6d164' : 'rgba(28, 36, 30, 0.92)';
-      ctx.fillRect(lx + 2, geo.judgeY + 8, geo.laneW - 4, H - geo.judgeY - 14);
-      ctx.strokeStyle = active ? '#eef3e6' : 'rgba(203,219,173,0.22)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(lx + 2, geo.judgeY + 8, geo.laneW - 4, H - geo.judgeY - 14);
-      ctx.fillStyle = active ? '#10150d' : '#cfd9bf';
-      ctx.fillText(keyLabels[i] || '', lx + geo.laneW / 2, geo.judgeY + 34);
+      // 实时触控点波纹光晕
+      if (this.activePointers.size > 0) {
+        ctx.save();
+        for (const ptr of this.activePointers.values()) {
+          const r = this.reducedMotion ? 16 : 22 + 5 * Math.sin(now * 0.025);
+          const rg = ctx.createRadialGradient(ptr.x, geo.judgeY, 2, ptr.x, geo.judgeY, r * 1.4);
+          rg.addColorStop(0, 'rgba(253, 247, 216, 0.65)');
+          rg.addColorStop(0.55, 'rgba(52, 211, 153, 0.28)');
+          rg.addColorStop(1, 'rgba(52, 211, 153, 0)');
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.arc(ptr.x, geo.judgeY, r * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+    } else {
+      ctx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#b6d164';
+      ctx.fillRect(geo.left - 8, geo.judgeY - 3, geo.width + 16, 6);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(geo.left - 6, geo.judgeY - 1, geo.width + 12, 2);
+
+      // 底部按键帽提示（使用自定义键位友好短标签）
+      const keyLabels = this.getKeyLabels(this.chart?.mode || '4B');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 14px ui-monospace, Menlo, monospace';
+      for (let i = 0; i < geo.laneCount; i++) {
+        const lx = geo.left + i * geo.laneW;
+        const active = this.lanePressed.has(i);
+        ctx.fillStyle = active ? '#b6d164' : 'rgba(28, 36, 30, 0.92)';
+        ctx.fillRect(lx + 2, geo.judgeY + 8, geo.laneW - 4, H - geo.judgeY - 14);
+        ctx.strokeStyle = active ? '#eef3e6' : 'rgba(203,219,173,0.22)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(lx + 2, geo.judgeY + 8, geo.laneW - 4, H - geo.judgeY - 14);
+        ctx.fillStyle = active ? '#10150d' : '#cfd9bf';
+        ctx.fillText(keyLabels[i] || '', lx + geo.laneW / 2, geo.judgeY + 34);
+      }
     }
 
     // 命中菱形光波扩散

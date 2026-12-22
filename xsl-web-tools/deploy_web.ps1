@@ -549,6 +549,7 @@ foreach ($subtree in $overlaySubtrees) {
             throw "Deployment overlay file must not be a link or reparse point: $($file.FullName)"
         }
         $relative = $file.FullName.Substring($rootPath.Length + 1)
+        if ($relative -like 'djxsl\audio-vault\*') { continue }
         $destination = Join-Path $stagePath $relative
         $parent = Split-Path -Parent $destination
         if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
@@ -608,7 +609,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Removing transient staged lyrics evidence fail
 # Defense in depth: downloaded videos, internal docs and transient review files can never enter the stage.
 $blockedDirectories = @(
     'assets\video', 'assets\videos', 'data\xiaosonglu\videos',
-    'docs', 'scripts', 'xsl-web-tools', 'tools', 'workers'
+    'docs', 'scripts', 'xsl-web-tools', 'tools', 'workers', 'djxsl\audio-vault'
 )
 foreach ($relative in $blockedDirectories) {
     $candidate = Join-Path $stagePath $relative
@@ -782,46 +783,58 @@ foreach ($relative in @(
     'djxsl/js/archive-store.js',
     'djxsl/js/dan-rating.js',
     'djxsl/charts/index.json',
+    'djxsl/charts/index-pc.json',
+    'djxsl/charts/index-mobile.json',
+    'djxsl/data/song-snapshot.json',
     'djxsl/charts/sc-216-aishite-6b.json',
     'djxsl/charts/sc-437-yoru-ni-kakeru-4b.json',
     'djxsl/charts/sc-437-yoru-ni-kakeru-6b.json',
     'djxsl/charts/sc-460-seiza-ni-naretara-4b.json',
-    'djxsl/charts/gen-437-4b-normal.json',
-    'djxsl/charts/gen-437-6b-maximum.json',
-    'djxsl/charts/gen-460-4b-hard.json',
-    'djxsl/charts/gen-358-4b-normal.json',
+    'djxsl/charts/sc-63-shimo-gezhe-6b.json',
+    'djxsl/charts/mob-sc-63-shimo-gezhe-m8.json',
+    'djxsl/charts/packs/pc-00.json',
+    'djxsl/charts/packs/mob-00.json',
     'djxsl/data/audio-metrics.json'
 )) {
     $staged = Join-Path $stagePath $relative.Replace('/', '\')
     if (-not (Test-Path -LiteralPath $staged -PathType Leaf)) { throw "Final stage is missing verification payload: $relative" }
     $expectedStaticHashes[$relative] = (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant()
 }
-$djxslManifestPath = Join-Path $stagePath 'djxsl\charts\index.json'
-if (-not (Test-Path -LiteralPath $djxslManifestPath -PathType Leaf)) {
-    throw 'Final stage is missing DJ.xsl chart manifest: djxsl/charts/index.json'
-}
-$djxslManifest = Get-Content -LiteralPath $djxslManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$djxslManifestCharts = @($djxslManifest.charts)
-if ($djxslManifestCharts.Count -lt 39) {
-    throw "DJ.xsl chart manifest has too few charts: $($djxslManifestCharts.Count) (expected >= 39)."
-}
-foreach ($chartEntry in $djxslManifestCharts) {
-    $chartRel = ([string]$chartEntry.path).Replace('/', '\').TrimStart('\')
-    if ([string]::IsNullOrWhiteSpace($chartRel)) {
-        throw "DJ.xsl chart manifest contains an entry with empty path (id=$($chartEntry.id))."
+$djxslRootInStage = Join-Path $stagePath 'djxsl'
+foreach ($idxCheck in @(
+    @{ Name = 'index-pc.json'; MinCount = 800 },
+    @{ Name = 'index-mobile.json'; MinCount = 800 }
+)) {
+    $idxPath = Join-Path (Join-Path $djxslRootInStage 'charts') $idxCheck.Name
+    if (-not (Test-Path -LiteralPath $idxPath -PathType Leaf)) {
+        throw "Final stage is missing DJ.xsl platform manifest: djxsl/charts/$($idxCheck.Name)"
     }
-    $chartFullPath = Join-Path (Join-Path $stagePath 'djxsl') $chartRel
-    if (-not (Test-Path -LiteralPath $chartFullPath -PathType Leaf)) {
-        throw "Final stage is missing DJ.xsl chart listed in index.json: djxsl/$($chartEntry.path)"
+    $idxObj = Get-Content -LiteralPath $idxPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $idxCharts = @($idxObj.charts)
+    if ($idxCharts.Count -lt $idxCheck.MinCount) {
+        throw "DJ.xsl manifest $($idxCheck.Name) has too few charts: $($idxCharts.Count) (expected >= $($idxCheck.MinCount))."
     }
-    $chartItem = Get-Item -LiteralPath $chartFullPath
-    if ($chartItem.Length -le 0) {
-        throw "Final stage DJ.xsl chart file is empty: djxsl/$($chartEntry.path)"
+    $checkedRefs = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+    foreach ($chartEntry in $idxCharts) {
+        $refRel = if (-not [string]::IsNullOrWhiteSpace([string]$chartEntry.pack)) {
+            [string]$chartEntry.pack
+        } else {
+            [string]$chartEntry.path
+        }
+        $normRel = $refRel.Replace('/', '\').TrimStart('\')
+        if ([string]::IsNullOrWhiteSpace($normRel)) {
+            throw "DJ.xsl manifest $($idxCheck.Name) contains an entry with empty path/pack (id=$($chartEntry.id))."
+        }
+        if (-not $checkedRefs.Add($normRel)) { continue }
+        $fullRefPath = Join-Path $djxslRootInStage $normRel
+        if (-not (Test-Path -LiteralPath $fullRefPath -PathType Leaf) -or (Get-Item -LiteralPath $fullRefPath).Length -le 0) {
+            throw "Final stage is missing or empty DJ.xsl chart payload referenced by $($idxCheck.Name): djxsl/$refRel"
+        }
     }
 }
-$legacyDjxslCharts = @(Get-ChildItem -LiteralPath (Join-Path $stagePath 'djxsl\charts') -Filter 'song-*.json' -File -ErrorAction SilentlyContinue)
+$legacyDjxslCharts = @(Get-ChildItem -LiteralPath (Join-Path $stagePath 'djxsl\charts') -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -like 'song-*.json' -or $_.Name -like 'gen-*.json' })
 if ($legacyDjxslCharts.Count -gt 0) {
-    throw "Final stage still contains legacy DJ.xsl single chart(s): $(($legacyDjxslCharts | ForEach-Object { $_.Name }) -join ', ')"
+    throw "Final stage still contains legacy loose DJ.xsl chart(s): $(($legacyDjxslCharts | ForEach-Object { $_.Name }) -join ', ')"
 }
 # Verify a newest main-track and derivative lyric record/source on both release
 # endpoints, in addition to the complete index hash. Avoid hundreds of requests.

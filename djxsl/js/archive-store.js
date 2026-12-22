@@ -6,7 +6,11 @@ import {
   getDanTier,
   computeRankedDelta,
   singleChartSkillRating,
-} from './dan-rating.js?v=6';
+} from './dan-rating.js?v=7';
+import {
+  detectPlatform,
+  platformForMode,
+} from './chart-schema.js?v=7';
 
 export const FAVORITES_KEY = 'favorites:shared';
 export const FAV_CURRENT_KEY = 'favorites:currentName';
@@ -22,7 +26,50 @@ export const DJXSL_SCORE_PREFIX = 'djxsl:score:';
 export const DJXSL_RECORD_TYPE = 'djxsl_score_v1';
 export const DJXSL_PROFILE_KEY = 'djxsl:profile:v1';
 export const DJXSL_PROFILE_RECORD_TYPE = 'djxsl_profile_v1';
+export const DJXSL_MOBILE_SCORE_PREFIX = 'djxsl:mscore:';
+export const DJXSL_MOBILE_RECORD_TYPE = 'djxsl_mscore_v1';
+export const DJXSL_MOBILE_PROFILE_KEY = 'djxsl:mprofile:v1';
+export const DJXSL_MOBILE_PROFILE_RECORD_TYPE = 'djxsl_mprofile_v1';
 export const DJXSL_VISITOR_KEY = 'djxsl:visitor:v1';
+
+function normalizePlatform(raw, fallback = 'pc') {
+  const text = String(raw ?? '').trim().toLowerCase();
+  if (text === 'mobile') return 'mobile';
+  if (text === 'pc') return 'pc';
+  return fallback === 'mobile' ? 'mobile' : 'pc';
+}
+
+function scorePrefixForPlatform(platform) {
+  return platform === 'mobile' ? DJXSL_MOBILE_SCORE_PREFIX : DJXSL_SCORE_PREFIX;
+}
+
+function scoreRecordTypeForPlatform(platform) {
+  return platform === 'mobile' ? DJXSL_MOBILE_RECORD_TYPE : DJXSL_RECORD_TYPE;
+}
+
+function profileKeyForPlatform(platform) {
+  return platform === 'mobile' ? DJXSL_MOBILE_PROFILE_KEY : DJXSL_PROFILE_KEY;
+}
+
+function profileRecordTypeForPlatform(platform) {
+  return platform === 'mobile' ? DJXSL_MOBILE_PROFILE_RECORD_TYPE : DJXSL_PROFILE_RECORD_TYPE;
+}
+
+function isScoreKey(key) {
+  return key.startsWith(DJXSL_SCORE_PREFIX) || key.startsWith(DJXSL_MOBILE_SCORE_PREFIX);
+}
+
+function platformForScoreKey(key) {
+  return String(key || '').startsWith(DJXSL_MOBILE_SCORE_PREFIX) ? 'mobile' : 'pc';
+}
+
+function resolveChartPlatform(chartOrSong, modeOverride = null, platformOverride = null) {
+  if (platformOverride === 'mobile' || platformOverride === 'pc') return platformOverride;
+  if (chartOrSong?.platform === 'mobile' || chartOrSong?.platform === 'pc') return chartOrSong.platform;
+  const mode = stripControlChars(modeOverride ?? chartOrSong?.mode ?? '').toUpperCase();
+  if (mode) return platformForMode(mode);
+  return 'pc';
+}
 
 const MAX_KEY_LENGTH = 200;
 const MAX_SONG_FIELDS = 40;
@@ -194,25 +241,28 @@ export function extractSongKey(chartOrSong) {
   return clean || 'unknown';
 }
 
-export function buildScoreKey(chartOrSong, modeOverride = null, difficultyOverride = null) {
+export function buildScoreKey(chartOrSong, modeOverride = null, difficultyOverride = null, platformOverride = null) {
   const songKey = extractSongKey(chartOrSong);
-  const mode = stripControlChars(modeOverride ?? chartOrSong?.mode ?? '4B').toUpperCase() || '4B';
+  const platform = resolveChartPlatform(chartOrSong, modeOverride, platformOverride);
+  const prefix = scorePrefixForPlatform(platform);
+  const defaultMode = platform === 'mobile' ? 'M8' : '4B';
+  const mode = stripControlChars(modeOverride ?? chartOrSong?.mode ?? defaultMode).toUpperCase() || defaultMode;
   const difficulty = stripControlChars(difficultyOverride ?? chartOrSong?.difficulty ?? 'NORMAL').toUpperCase() || 'NORMAL';
   const suffix = `:${mode}:${difficulty}`;
-  const full = `${DJXSL_SCORE_PREFIX}${songKey}${suffix}`;
+  const full = `${prefix}${songKey}${suffix}`;
   if (full.length <= MAX_KEY_LENGTH) return full;
 
-  const fixedLen = DJXSL_SCORE_PREFIX.length + suffix.length;
+  const fixedLen = prefix.length + suffix.length;
   if (fixedLen >= MAX_KEY_LENGTH - 2) {
     const hash = shortHashHex(full);
-    return safeSliceUtf16(`${DJXSL_SCORE_PREFIX}${hash}${suffix}`, MAX_KEY_LENGTH);
+    return safeSliceUtf16(`${prefix}${hash}${suffix}`, MAX_KEY_LENGTH);
   }
   const budget = MAX_KEY_LENGTH - fixedLen;
   const hashTag = `~${shortHashHex(songKey)}`;
   const truncatedSongKey = budget > hashTag.length + 1
     ? `${safeSliceUtf16(songKey, budget - hashTag.length)}${hashTag}`
     : safeSliceUtf16(songKey, budget);
-  return safeSliceUtf16(`${DJXSL_SCORE_PREFIX}${truncatedSongKey}${suffix}`, MAX_KEY_LENGTH);
+  return safeSliceUtf16(`${prefix}${truncatedSongKey}${suffix}`, MAX_KEY_LENGTH);
 }
 
 export function validateArchiveName(value) {
@@ -325,13 +375,14 @@ function isBetterGrade(candidate, current) {
   return (GRADE_RANK[normalizeGrade(candidate)] || 0) > (GRADE_RANK[normalizeGrade(current)] || 0);
 }
 
-function normalizeProfileRecord(raw) {
+function normalizeProfileRecord(raw, platform = 'pc') {
+  const safePlatform = normalizePlatform(platform, 'pc');
   const danRp = toRoundNonNegInt(raw?.danRp, 0);
   const tier = getDanTier(danRp);
   const peakDanRp = Math.max(danRp, toRoundNonNegInt(raw?.peakDanRp, danRp));
   return {
-    key: DJXSL_PROFILE_KEY,
-    recordType: DJXSL_PROFILE_RECORD_TYPE,
+    key: profileKeyForPlatform(safePlatform),
+    recordType: profileRecordTypeForPlatform(safePlatform),
     danRp,
     peakDanRp,
     danTierId: safeSliceUtf16(stripControlChars(raw?.danTierId || tier.id), 48) || tier.id,
@@ -344,19 +395,20 @@ function normalizeProfileRecord(raw) {
   };
 }
 
-export function mergeProfileRecords(remoteRaw, localRaw) {
-  if (!remoteRaw && !localRaw) return normalizeProfileRecord({});
-  if (!remoteRaw) return normalizeProfileRecord(localRaw);
-  if (!localRaw) return normalizeProfileRecord(remoteRaw);
-  const remote = normalizeProfileRecord(remoteRaw);
-  const local = normalizeProfileRecord(localRaw);
+export function mergeProfileRecords(remoteRaw, localRaw, platform = 'pc') {
+  const safePlatform = normalizePlatform(platform, 'pc');
+  if (!remoteRaw && !localRaw) return normalizeProfileRecord({}, safePlatform);
+  if (!remoteRaw) return normalizeProfileRecord(localRaw, safePlatform);
+  if (!localRaw) return normalizeProfileRecord(remoteRaw, safePlatform);
+  const remote = normalizeProfileRecord(remoteRaw, safePlatform);
+  const local = normalizeProfileRecord(localRaw, safePlatform);
   const preferLocal = compareIso(local.updatedAt, remote.updatedAt) >= 0;
   const latest = preferLocal ? local : remote;
   const danRp = latest.danRp;
   const tier = getDanTier(danRp);
   return {
-    key: DJXSL_PROFILE_KEY,
-    recordType: DJXSL_PROFILE_RECORD_TYPE,
+    key: profileKeyForPlatform(safePlatform),
+    recordType: profileRecordTypeForPlatform(safePlatform),
     danRp,
     peakDanRp: Math.max(remote.peakDanRp, local.peakDanRp, danRp),
     danTierId: tier.id,
@@ -371,18 +423,20 @@ export function mergeProfileRecords(remoteRaw, localRaw) {
 
 function normalizeScoreRecord(key, raw) {
   if (!raw || typeof raw !== 'object') return null;
+  const platform = platformForScoreKey(key);
+  const defaultMode = platform === 'mobile' ? 'M8' : '4B';
   const rawSongId = raw.songId ?? raw.song_id;
   const songId = (rawSongId !== null && rawSongId !== undefined && rawSongId !== '' && Number.isFinite(Number(rawSongId)))
     ? Number(rawSongId)
     : null;
   const rec = {
     key,
-    recordType: DJXSL_RECORD_TYPE,
+    recordType: scoreRecordTypeForPlatform(platform),
     chartId: safeSliceUtf16(String(raw.chartId ?? raw.id ?? ''), MAX_FIELD_STRING_LENGTH),
     songId,
     songKey: safeSliceUtf16(stripControlChars(raw.songKey || ''), MAX_FIELD_STRING_LENGTH),
     songName: safeSliceUtf16(stripControlChars(raw.songName || ''), MAX_FIELD_STRING_LENGTH),
-    mode: safeSliceUtf16(stripControlChars(raw.mode || '4B').toUpperCase(), 32) || '4B',
+    mode: safeSliceUtf16(stripControlChars(raw.mode || defaultMode).toUpperCase(), 32) || defaultMode,
     difficulty: safeSliceUtf16(stripControlChars(raw.difficulty || 'NORMAL').toUpperCase(), 64) || 'NORMAL',
     level: toRoundNonNegInt(raw.level, 0),
     bestScore: toRoundNonNegInt(raw.bestScore, 0),
@@ -405,8 +459,10 @@ function normalizeScoreRecord(key, raw) {
   return rec;
 }
 
-function buildScoreCandidate(chart, result, nowIso) {
-  const key = buildScoreKey(chart, result?.mode, result?.difficulty);
+function buildScoreCandidate(chart, result, nowIso, platformOverride = null) {
+  const platform = resolveChartPlatform(chart, result?.mode, platformOverride);
+  const defaultMode = platform === 'mobile' ? 'M8' : '4B';
+  const key = buildScoreKey(chart, result?.mode, result?.difficulty, platform);
   const songKey = extractSongKey(chart);
   const songName = safeSliceUtf16(
     stripControlChars(
@@ -423,7 +479,7 @@ function buildScoreCandidate(chart, result, nowIso) {
   const songId = (rawSongId !== null && rawSongId !== undefined && rawSongId !== '' && Number.isFinite(Number(rawSongId)))
     ? Number(rawSongId)
     : null;
-  const mode = safeSliceUtf16(stripControlChars(result?.mode ?? chart?.mode ?? '4B').toUpperCase(), 32) || '4B';
+  const mode = safeSliceUtf16(stripControlChars(result?.mode ?? chart?.mode ?? defaultMode).toUpperCase(), 32) || defaultMode;
   const difficulty = safeSliceUtf16(stripControlChars(result?.difficulty ?? chart?.difficulty ?? 'NORMAL').toUpperCase(), 64) || 'NORMAL';
   const playScore = toRoundNonNegInt(result?.score ?? result?.bestScore, 0);
   const playRate = toRateNumber(result?.rate ?? result?.bestRate, 0);
@@ -431,7 +487,7 @@ function buildScoreCandidate(chart, result, nowIso) {
 
   return {
     key,
-    recordType: DJXSL_RECORD_TYPE,
+    recordType: scoreRecordTypeForPlatform(platform),
     chartId: safeSliceUtf16(String(result?.chartId ?? chart?.id ?? chart?.chartId ?? ''), MAX_FIELD_STRING_LENGTH),
     songId,
     songKey: safeSliceUtf16(songKey, MAX_FIELD_STRING_LENGTH),
@@ -468,7 +524,7 @@ export function mergeScoreRecords(baseRaw, incomingRaw) {
 
   const merged = {
     key,
-    recordType: DJXSL_RECORD_TYPE,
+    recordType: scoreRecordTypeForPlatform(platformForScoreKey(key)),
     chartId: b.chartId || a.chartId,
     songId: b.songId !== null ? b.songId : a.songId,
     songKey: b.songKey || a.songKey,
@@ -506,7 +562,7 @@ function mergePlayIntoRecord(prevRaw, candidate) {
 
   const merged = {
     key: candidate.key,
-    recordType: DJXSL_RECORD_TYPE,
+    recordType: candidate.recordType || scoreRecordTypeForPlatform(platformForScoreKey(candidate.key)),
     chartId: candidate.chartId || prev.chartId,
     songId: candidate.songId !== null ? candidate.songId : prev.songId,
     songKey: candidate.songKey || prev.songKey,
@@ -529,13 +585,14 @@ function mergePlayIntoRecord(prevRaw, candidate) {
   return { record: merged, isNewRecord };
 }
 
-function applyPlayToProfile(prevRaw, danUpdate, nowIso) {
-  const prev = normalizeProfileRecord(prevRaw);
+function applyPlayToProfile(prevRaw, danUpdate, nowIso, platform = 'pc') {
+  const safePlatform = normalizePlatform(platform, 'pc');
+  const prev = normalizeProfileRecord(prevRaw, safePlatform);
   const nextRp = danUpdate && danUpdate.applied ? danUpdate.nextRp : prev.danRp;
   const nextTier = getDanTier(nextRp);
   return {
-    key: DJXSL_PROFILE_KEY,
-    recordType: DJXSL_PROFILE_RECORD_TYPE,
+    key: profileKeyForPlatform(safePlatform),
+    recordType: profileRecordTypeForPlatform(safePlatform),
     danRp: nextRp,
     peakDanRp: Math.max(prev.peakDanRp, nextRp),
     danTierId: nextTier.id,
@@ -551,8 +608,8 @@ function applyPlayToProfile(prevRaw, danUpdate, nowIso) {
 /**
  * 合并远程与本地 favorites:shared 映射：
  * - 非 djxsl: 收藏键：保留远程与本地所有键（键冲突时以远程为主，可通过 preferLocalFavorites 切换）
- * - djxsl:score:* 成绩键：按最高成绩合并，playCount 取较大值
- * - djxsl:profile:v1 段位档案：按最新 updatedAt 取当前段位分，保留最大 peakDanRp / totalPlayCount
+ * - djxsl:score:* / djxsl:mscore:* 成绩键：按最高成绩合并，playCount 取较大值
+ * - djxsl:profile:v1 / djxsl:mprofile:v1 段位档案：按最新 updatedAt 取当前段位分，保留最大 peakDanRp / totalPlayCount
  * - 其他 djxsl:* 键：保留双方内容，冲突时以本地最新为准
  */
 export function mergeFavoriteMaps(remoteRaw, localRaw, { preferLocalFavorites = false } = {}) {
@@ -570,8 +627,10 @@ export function mergeFavoriteMaps(remoteRaw, localRaw, { preferLocalFavorites = 
       continue;
     }
     if (key === DJXSL_PROFILE_KEY) {
-      merged[key] = mergeProfileRecords(merged[key], local[key]);
-    } else if (key.startsWith(DJXSL_SCORE_PREFIX)) {
+      merged[key] = mergeProfileRecords(merged[key], local[key], 'pc');
+    } else if (key === DJXSL_MOBILE_PROFILE_KEY) {
+      merged[key] = mergeProfileRecords(merged[key], local[key], 'mobile');
+    } else if (isScoreKey(key)) {
       merged[key] = mergeScoreRecords(merged[key], local[key]);
     } else if (key.startsWith(DJXSL_PREFIX)) {
       merged[key] = { ...merged[key], ...local[key] };
@@ -666,7 +725,17 @@ export class DJXSLArchiveStore {
     this.maxConflictRetries = Number.isInteger(options.maxConflictRetries) && options.maxConflictRetries >= 0
       ? options.maxConflictRetries
       : DEFAULT_CONFLICT_RETRIES;
+    this.platform = options.platform ? normalizePlatform(options.platform, detectPlatform()) : detectPlatform();
     this._memoryVisitorId = '';
+  }
+
+  getPlatform() {
+    return this.platform;
+  }
+
+  _effectivePlatform(override) {
+    if (override === 'mobile' || override === 'pc') return override;
+    return this.platform;
   }
 
   _storageGetRaw(key) {
@@ -760,11 +829,13 @@ export class DJXSLArchiveStore {
     return normalized;
   }
 
-  getDanProfile() {
+  getDanProfile(platform = null) {
+    const p = this._effectivePlatform(platform);
     const map = this.readFavoritesMap();
-    const profile = normalizeProfileRecord(map[DJXSL_PROFILE_KEY]);
+    const profile = normalizeProfileRecord(map[profileKeyForPlatform(p)], p);
     return {
       ...profile,
+      platform: p,
       danTier: getDanTier(profile.danRp),
     };
   }
@@ -888,7 +959,7 @@ export class DJXSLArchiveStore {
     const merged = mergeFavoriteMaps(remote.songs, local, { preferLocalFavorites: false });
     this.writeFavoritesMap(merged, { archiveName: checked.name, updateAck: true });
     const keys = Object.keys(merged);
-    const scoreCount = keys.filter(k => k.startsWith(DJXSL_SCORE_PREFIX)).length;
+    const scoreCount = keys.filter(k => isScoreKey(k)).length;
     const favoriteCount = keys.filter(k => !k.startsWith(DJXSL_PREFIX)).length;
     return {
       ok: true,
@@ -982,12 +1053,13 @@ export class DJXSLArchiveStore {
     };
   }
 
-  _computeLeaderboardStatsFromMap(map) {
+  _computeLeaderboardStatsFromMap(map, platform = 'pc') {
+    const prefix = scorePrefixForPlatform(this._effectivePlatform(platform));
     let clearedCharts = 0;
     let rateSum = 0;
     let rateCount = 0;
     for (const key of Object.keys(map || {})) {
-      if (!key.startsWith(DJXSL_SCORE_PREFIX)) continue;
+      if (!key.startsWith(prefix)) continue;
       const rec = map[key];
       if (!rec || typeof rec !== 'object') continue;
       const status = String(rec.clearStatus || '').toUpperCase();
@@ -1002,14 +1074,16 @@ export class DJXSLArchiveStore {
     return { clearedCharts, avgRate };
   }
 
-  async _reportLeaderboardBestEffort({ archiveName, profile, map, candidate }) {
+  async _reportLeaderboardBestEffort({ archiveName, profile, map, candidate, platform }) {
     if (!this.fetchImpl || !archiveName) {
       return { leaderboardSynced: false, leaderboardError: '' };
     }
+    const targetPlatform = this._effectivePlatform(platform);
     try {
       const visitorId = this.getOrCreateVisitorId();
-      const { clearedCharts, avgRate } = this._computeLeaderboardStatsFromMap(map);
+      const { clearedCharts, avgRate } = this._computeLeaderboardStatsFromMap(map, targetPlatform);
       const body = {
+        platform: targetPlatform,
         archiveName,
         danRp: profile.danRp,
         peakDanRp: profile.peakDanRp,
@@ -1046,6 +1120,7 @@ export class DJXSLArchiveStore {
       }
       return {
         leaderboardSynced: true,
+        platform: data?.platform || targetPlatform,
         worldRank: data?.worldRank ?? null,
         worldTotal: data?.worldTotal ?? null,
         chartRank: data?.chartRank ?? null,
@@ -1060,17 +1135,23 @@ export class DJXSLArchiveStore {
     }
   }
 
-  async recordPlayResult(chart, result, { rankedEnabled = true, isOfficialChart = true } = {}) {
+  async recordPlayResult(chart, result, { rankedEnabled = true, isOfficialChart = true, platform = null } = {}) {
     if (!result || result.isFullPlay === false) {
       return { saved: false, reason: 'partial_play' };
     }
+    const targetPlatform = platform === 'mobile' || platform === 'pc'
+      ? platform
+      : (result?.mode || chart?.mode || chart?.platform
+        ? resolveChartPlatform(chart, result?.mode, null)
+        : this.platform);
+    const profileKey = profileKeyForPlatform(targetPlatform);
     const nowIso = new Date().toISOString();
-    const candidate = buildScoreCandidate(chart, result, nowIso);
+    const candidate = buildScoreCandidate(chart, result, nowIso, targetPlatform);
     const key = candidate.key;
 
     const localMap = this.readFavoritesMap();
     const { record: updatedLocal, isNewRecord } = mergePlayIntoRecord(localMap[key], candidate);
-    const prevLocalProfile = normalizeProfileRecord(localMap[DJXSL_PROFILE_KEY]);
+    const prevLocalProfile = normalizeProfileRecord(localMap[profileKey], targetPlatform);
     const localDanUpdate = computeRankedDelta({
       currentRp: prevLocalProfile.danRp,
       chart,
@@ -1080,10 +1161,10 @@ export class DJXSLArchiveStore {
       isOfficialChart,
       isFullPlay: true,
     });
-    const updatedLocalProfile = applyPlayToProfile(prevLocalProfile, localDanUpdate, nowIso);
+    const updatedLocalProfile = applyPlayToProfile(prevLocalProfile, localDanUpdate, nowIso, targetPlatform);
 
     localMap[key] = updatedLocal;
-    localMap[DJXSL_PROFILE_KEY] = updatedLocalProfile;
+    localMap[profileKey] = updatedLocalProfile;
     this.writeFavoritesMap(localMap);
 
     const archiveName = this.getActiveArchiveName();
@@ -1093,11 +1174,12 @@ export class DJXSLArchiveStore {
         synced: false,
         offline: false,
         reason: 'no_active_archive',
+        platform: targetPlatform,
         isNewRecord,
         record: updatedLocal,
         key,
         danUpdate: localDanUpdate,
-        profile: { ...updatedLocalProfile, danTier: getDanTier(updatedLocalProfile.danRp) },
+        profile: { ...updatedLocalProfile, platform: targetPlatform, danTier: getDanTier(updatedLocalProfile.danRp) },
         leaderboardSynced: false,
       };
     }
@@ -1127,8 +1209,8 @@ export class DJXSLArchiveStore {
         };
 
         // 基于远程最新段位档案叠加本次单局 RP 变化
-        const remoteProfile = remote.songs[DJXSL_PROFILE_KEY]
-          ? normalizeProfileRecord(remote.songs[DJXSL_PROFILE_KEY])
+        const remoteProfile = remote.songs[profileKey]
+          ? normalizeProfileRecord(remote.songs[profileKey], targetPlatform)
           : prevLocalProfile;
         const attemptDanUpdate = computeRankedDelta({
           currentRp: remoteProfile.danRp,
@@ -1139,8 +1221,8 @@ export class DJXSLArchiveStore {
           isOfficialChart,
           isFullPlay: true,
         });
-        const attemptProfile = applyPlayToProfile(remoteProfile, attemptDanUpdate, nowIso);
-        merged[DJXSL_PROFILE_KEY] = {
+        const attemptProfile = applyPlayToProfile(remoteProfile, attemptDanUpdate, nowIso, targetPlatform);
+        merged[profileKey] = {
           ...attemptProfile,
           totalPlayCount: Math.max(attemptProfile.totalPlayCount, updatedLocalProfile.totalPlayCount),
           rankedPlays: Math.max(attemptProfile.rankedPlays, updatedLocalProfile.rankedPlays),
@@ -1153,7 +1235,7 @@ export class DJXSLArchiveStore {
         this.writeFavoritesMap(merged, { archiveName, updateAck: true });
         finalSynced = true;
         finalRecord = merged[key];
-        finalProfile = merged[DJXSL_PROFILE_KEY];
+        finalProfile = merged[profileKey];
         finalDanUpdate = attemptDanUpdate;
         finalMap = merged;
         break;
@@ -1172,6 +1254,7 @@ export class DJXSLArchiveStore {
       profile: finalProfile,
       map: finalMap,
       candidate,
+      platform: targetPlatform,
     });
 
     if (finalSynced) {
@@ -1179,6 +1262,7 @@ export class DJXSLArchiveStore {
         saved: true,
         synced: true,
         offline: false,
+        platform: targetPlatform,
         isNewRecord,
         record: finalRecord,
         key,
@@ -1187,7 +1271,7 @@ export class DJXSLArchiveStore {
         savedAt: putRes?.savedAt || '',
         attempts: finalAttempts,
         danUpdate: finalDanUpdate,
-        profile: { ...finalProfile, danTier: getDanTier(finalProfile.danRp) },
+        profile: { ...finalProfile, platform: targetPlatform, danTier: getDanTier(finalProfile.danRp) },
         ...lbRes,
       };
     }
@@ -1196,12 +1280,13 @@ export class DJXSLArchiveStore {
       saved: true,
       synced: false,
       offline: true,
+      platform: targetPlatform,
       isNewRecord,
       record: updatedLocal,
       key,
       archiveName,
       danUpdate: localDanUpdate,
-      profile: { ...updatedLocalProfile, danTier: getDanTier(updatedLocalProfile.danRp) },
+      profile: { ...updatedLocalProfile, platform: targetPlatform, danTier: getDanTier(updatedLocalProfile.danRp) },
       error: lastError ? (lastError.message || String(lastError)) : '同步失败',
       code: lastError && lastError.code ? lastError.code : '',
       ...lbRes,
@@ -1230,11 +1315,13 @@ export class DJXSLArchiveStore {
     return false;
   }
 
-  getAllScores() {
+  getAllScores(platform = null) {
+    const p = this._effectivePlatform(platform);
+    const prefix = scorePrefixForPlatform(p);
     const map = this.readFavoritesMap();
     const list = [];
     for (const key of Object.keys(map)) {
-      if (!key.startsWith(DJXSL_SCORE_PREFIX)) continue;
+      if (!key.startsWith(prefix)) continue;
       const normalized = normalizeScoreRecord(key, map[key]);
       if (normalized) list.push(normalized);
     }
@@ -1242,23 +1329,23 @@ export class DJXSLArchiveStore {
     return list;
   }
 
-  getSongScores(songKeyOrId) {
-    return this.getAllScores().filter(record => scoreMatchesTarget(record, songKeyOrId));
+  getSongScores(songKeyOrId, platform = null) {
+    return this.getAllScores(platform).filter(record => scoreMatchesTarget(record, songKeyOrId));
   }
 
-  getBestSongScore(songKeyOrId, mode = null) {
+  getBestSongScore(songKeyOrId, mode = null, platform = null) {
     const modeFilter = mode !== null && mode !== undefined && String(mode).trim() !== ''
       ? String(mode).trim().toUpperCase()
       : null;
-    const matches = this.getSongScores(songKeyOrId).filter(record => {
+    const matches = this.getSongScores(songKeyOrId, platform).filter(record => {
       if (!modeFilter) return true;
       return String(record.mode || '').toUpperCase() === modeFilter;
     });
     return matches.length ? matches[0] : null;
   }
 
-  getPersonalPlayCountRanking() {
-    const all = this.getAllScores();
+  getPersonalPlayCountRanking(platform = null) {
+    const all = this.getAllScores(platform);
     const groups = new Map();
     for (const rec of all) {
       const songGroupKey = (rec.songId !== null && rec.songId > 0)
@@ -1302,12 +1389,12 @@ export class DJXSLArchiveStore {
     return list;
   }
 
-  getPersonalScoreRanking({ mode = 'ALL', difficulty = 'ALL', sortBy = 'score' } = {}) {
+  getPersonalScoreRanking({ mode = 'ALL', difficulty = 'ALL', sortBy = 'score', platform = null } = {}) {
     const modeFilter = String(mode || 'ALL').trim().toUpperCase();
     const diffFilter = String(difficulty || 'ALL').trim().toUpperCase();
     const sortKey = String(sortBy || 'score').trim().toLowerCase();
 
-    const list = this.getAllScores()
+    const list = this.getAllScores(platform)
       .filter(rec => (modeFilter === 'ALL' || String(rec.mode || '').toUpperCase() === modeFilter))
       .filter(rec => (diffFilter === 'ALL' || String(rec.difficulty || '').toUpperCase() === diffFilter))
       .map(rec => ({
@@ -1329,21 +1416,22 @@ export class DJXSLArchiveStore {
     return list;
   }
 
-  async fetchWorldDanLeaderboard({ limit = 100 } = {}) {
+  async fetchWorldDanLeaderboard({ limit = 100, platform = null } = {}) {
+    const targetPlatform = this._effectivePlatform(platform);
     const safeLimit = Math.max(1, Math.min(200, Math.round(Number(limit) || 100)));
     if (!this.fetchImpl) {
-      return { ok: false, offline: true, type: 'world', total: 0, entries: [], selfRank: null, selfEntry: null, error: '当前环境不支持网络请求' };
+      return { ok: false, offline: true, type: 'world', platform: targetPlatform, total: 0, entries: [], selfRank: null, selfEntry: null, error: '当前环境不支持网络请求' };
     }
     try {
       const visitorId = this.getOrCreateVisitorId();
-      const url = `${this.leaderboardApiBase}?type=world&limit=${safeLimit}`;
+      const url = `${this.leaderboardApiBase}?type=world&platform=${encodeURIComponent(targetPlatform)}&limit=${safeLimit}`;
       const { response: res, bodyText } = await this._request(url, {
         method: 'GET',
         headers: { accept: 'application/json', 'x-djxsl-visitor': visitorId },
         cache: 'no-store',
       });
       if (!res.ok) {
-        return { ok: false, offline: true, type: 'world', total: 0, entries: [], selfRank: null, selfEntry: null, error: `服务器返回 ${res.status}` };
+        return { ok: false, offline: true, type: 'world', platform: targetPlatform, total: 0, entries: [], selfRank: null, selfEntry: null, error: `服务器返回 ${res.status}` };
       }
       const data = JSON.parse(bodyText);
       return {
@@ -1351,6 +1439,7 @@ export class DJXSLArchiveStore {
         ok: true,
         offline: false,
         type: 'world',
+        platform: data.platform || targetPlatform,
         entries: Array.isArray(data.entries) ? data.entries : [],
       };
     } catch (err) {
@@ -1358,6 +1447,7 @@ export class DJXSLArchiveStore {
         ok: false,
         offline: true,
         type: 'world',
+        platform: targetPlatform,
         total: 0,
         entries: [],
         selfRank: null,
@@ -1368,27 +1458,28 @@ export class DJXSLArchiveStore {
   }
 
   async fetchSongLeaderboard(chartId, options = {}) {
+    const targetPlatform = this._effectivePlatform(options?.platform);
     const normalizedChartId = chartId === undefined || chartId === null ? '' : String(chartId).trim();
     const selfRecord = normalizedChartId
-      ? (this.getAllScores().find(r => r.chartId === normalizedChartId) || null)
+      ? (this.getAllScores(targetPlatform).find(r => r.chartId === normalizedChartId) || null)
       : null;
     const safeLimit = Math.max(1, Math.min(200, Math.round(Number(options?.limit) || 50)));
     if (!normalizedChartId) {
-      return { ok: false, offline: false, type: 'chart', chartId: null, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: '缺少 chartId' };
+      return { ok: false, offline: false, type: 'chart', platform: targetPlatform, chartId: null, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: '缺少 chartId' };
     }
     if (!this.fetchImpl) {
-      return { ok: false, offline: true, type: 'chart', chartId: normalizedChartId, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: '当前环境不支持网络请求' };
+      return { ok: false, offline: true, type: 'chart', platform: targetPlatform, chartId: normalizedChartId, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: '当前环境不支持网络请求' };
     }
     try {
       const visitorId = this.getOrCreateVisitorId();
-      const url = `${this.leaderboardApiBase}?type=chart&chartId=${encodeURIComponent(normalizedChartId)}&limit=${safeLimit}`;
+      const url = `${this.leaderboardApiBase}?type=chart&platform=${encodeURIComponent(targetPlatform)}&chartId=${encodeURIComponent(normalizedChartId)}&limit=${safeLimit}`;
       const { response: res, bodyText } = await this._request(url, {
         method: 'GET',
         headers: { accept: 'application/json', 'x-djxsl-visitor': visitorId },
         cache: 'no-store',
       });
       if (!res.ok) {
-        return { ok: false, offline: true, type: 'chart', chartId: normalizedChartId, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: `服务器返回 ${res.status}` };
+        return { ok: false, offline: true, type: 'chart', platform: targetPlatform, chartId: normalizedChartId, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: `服务器返回 ${res.status}` };
       }
       const data = JSON.parse(bodyText);
       return {
@@ -1396,6 +1487,7 @@ export class DJXSLArchiveStore {
         ok: true,
         offline: false,
         type: 'chart',
+        platform: data.platform || targetPlatform,
         chartId: normalizedChartId,
         entries: Array.isArray(data.entries) ? data.entries : [],
         selfRecord,
@@ -1405,6 +1497,7 @@ export class DJXSLArchiveStore {
         ok: false,
         offline: true,
         type: 'chart',
+        platform: targetPlatform,
         chartId: normalizedChartId,
         total: 0,
         entries: [],

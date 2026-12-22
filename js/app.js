@@ -1032,15 +1032,35 @@ let djxslManifestModesByKey = new Map();
 let djxslManifestChartCountById = new Map();
 let djxslManifestChartCountByKey = new Map();
 
+// 与 djxsl/js/chart-schema.js 的 detectPlatform() 规则一致：手机/平板走触屏谱面，PC 走键盘谱面（两端严格隔离）
+function detectDjxslPlatform(override) {
+  if (override === 'pc' || override === 'mobile') return override;
+  try {
+    const nav = typeof navigator !== 'undefined' ? navigator : null;
+    if (nav) {
+      if (nav.userAgentData && nav.userAgentData.mobile === true) return 'mobile';
+      const ua = String(nav.userAgent || '');
+      if (/Android|iPhone|iPod|iPad|Mobile/i.test(ua)) return 'mobile';
+      if (nav.platform === 'MacIntel' && Number(nav.maxTouchPoints) > 1) return 'mobile';
+    }
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      if (window.matchMedia('(pointer: coarse) and (hover: none)').matches) return 'mobile';
+    }
+  } catch (e) { /* 检测失败按 PC */ }
+  return 'pc';
+}
+
 function scanDjxslDraftStorage() {
   const ids = new Set();
   const modesById = new Map();
   if (typeof localStorage === 'undefined' || !localStorage) return { ids, modesById };
+  const isMobile = detectDjxslPlatform() === 'mobile';
+  const draftPattern = isMobile ? /^djxsl:mdraft:(\d+)$/ : /^djxsl:draft:(\d+)$/;
   try {
     for (let i = 0; i < localStorage.length; i += 1) {
       const key = localStorage.key(i);
       if (!key) continue;
-      const match = /^djxsl:draft:(\d+)$/.exec(key);
+      const match = draftPattern.exec(key);
       if (!match) continue;
       const raw = localStorage.getItem(key);
       if (!raw) continue;
@@ -1049,8 +1069,8 @@ function scanDjxslDraftStorage() {
         const songId = Number(match[1]);
         if (Number.isFinite(songId) && songId >= 0) {
           ids.add(songId);
-          const mode = String(parsed.mode || '').trim().toUpperCase();
-          if (mode === '4B' || mode === '6B') {
+          const mode = isMobile ? 'M8' : String(parsed.mode || '').trim().toUpperCase();
+          if (mode === '4B' || mode === '6B' || mode === 'M8') {
             if (!modesById.has(songId)) modesById.set(songId, new Set());
             modesById.get(songId).add(mode);
           }
@@ -1131,38 +1151,61 @@ async function loadDjxslPlayableManifest() {
     const response = await fetch('djxsl/charts/index.json');
     if (response && response.ok) {
       const data = await response.json();
-      const charts = Array.isArray(data && data.charts) ? data.charts : [];
+      const platform = detectDjxslPlatform();
       const ids = new Set();
       const keys = new Set();
       const modesById = new Map();
       const modesByKey = new Map();
       const countById = new Map();
       const countByKey = new Map();
-      charts.forEach(chart => {
-        if (!chart || typeof chart !== 'object') return;
-        const songId = Number(chart.songId);
-        const mode = String(chart.mode || '').trim().toUpperCase();
+      // 统一登记：同一首歌在当前平台上的谱面数量与模式
+      const register = (songId, nameKeys, count, modeList) => {
+        if (!(count > 0)) return;
+        const modes = modeList.map(m => String(m || '').trim().toUpperCase()).filter(Boolean);
         if (Number.isFinite(songId) && songId >= 0) {
           ids.add(songId);
-          countById.set(songId, (countById.get(songId) || 0) + 1);
-          if (mode) {
+          countById.set(songId, (countById.get(songId) || 0) + count);
+          modes.forEach(m => {
             if (!modesById.has(songId)) modesById.set(songId, new Set());
-            modesById.get(songId).add(mode);
-          }
+            modesById.get(songId).add(m);
+          });
         }
         const seenChartKeys = new Set();
-        [chart.rowKey, chart.songName, chart.displaySongName].forEach(val => {
+        nameKeys.forEach(val => {
           const text = String(val || '').trim();
           if (!text || seenChartKeys.has(text)) return;
           seenChartKeys.add(text);
           keys.add(text);
-          countByKey.set(text, (countByKey.get(text) || 0) + 1);
-          if (mode) {
+          countByKey.set(text, (countByKey.get(text) || 0) + count);
+          modes.forEach(m => {
             if (!modesByKey.has(text)) modesByKey.set(text, new Set());
-            modesByKey.get(text).add(mode);
-          }
+            modesByKey.get(text).add(m);
+          });
         });
-      });
+      };
+      if (data && data.songs && typeof data.songs === 'object' && !Array.isArray(data.songs)) {
+        // v3：songs: { [songId]: { songId, rowKey, pcModes, pcCount, mobileModes, mobileCount, singCount } }
+        Object.keys(data.songs).forEach(mapKey => {
+          const entry = data.songs[mapKey];
+          if (!entry || typeof entry !== 'object') return;
+          const songId = Number(entry.songId ?? mapKey);
+          const count = Number(platform === 'mobile' ? entry.mobileCount : entry.pcCount) || 0;
+          const modeList = platform === 'mobile' ? entry.mobileModes : entry.pcModes;
+          register(songId, [entry.rowKey, entry.songName, entry.displaySongName], count, Array.isArray(modeList) ? modeList : []);
+        });
+      } else {
+        // v2：charts: [{ songId, mode, ... }]，按谱面所属平台过滤
+        const charts = Array.isArray(data && data.charts) ? data.charts : [];
+        charts.forEach(chart => {
+          if (!chart || typeof chart !== 'object') return;
+          const mode = String(chart.mode || '').trim().toUpperCase();
+          const chartPlatform = chart.platform === 'mobile' || chart.platform === 'pc'
+            ? chart.platform
+            : (mode === 'M8' ? 'mobile' : 'pc');
+          if (chartPlatform !== platform) return;
+          register(Number(chart.songId), [chart.rowKey, chart.songName, chart.displaySongName], 1, mode ? [mode] : []);
+        });
+      }
       djxslManifestIds = ids;
       djxslManifestKeys = keys;
       djxslManifestModesById = modesById;
@@ -1221,7 +1264,8 @@ function getDjxslChartCountOfSong(song) {
 }
 
 function buildDjxslBadgeLabel(song) {
-  const modes = getDjxslModesOfSong(song);
+  if (detectDjxslPlatform() === 'mobile') return '触屏音游';
+  const modes = getDjxslModesOfSong(song).filter(m => m === '4B' || m === '6B');
   return modes.length ? `音游 ${modes.join('/')}` : '音游';
 }
 
@@ -3703,22 +3747,31 @@ function favoriteMapCount(raw) {
 }
 
 if (typeof window !== 'undefined') {
+  const resolveArchivePlatform = platform => (
+    platform === 'pc' || platform === 'mobile'
+      ? platform
+      : (typeof detectDjxslPlatform === 'function' ? detectDjxslPlatform() : 'pc')
+  );
+  const scorePrefixOf = platform => (resolveArchivePlatform(platform) === 'mobile' ? 'djxsl:mscore:' : 'djxsl:score:');
+  const profileKeyOf = platform => (resolveArchivePlatform(platform) === 'mobile' ? 'djxsl:mprofile:v1' : 'djxsl:profile:v1');
   const sortDjxslScores = list => list.sort(
     (a, b) => (Number(b.bestScore ?? b.score ?? 0) - Number(a.bestScore ?? a.score ?? 0))
       || (Number(b.bestRate ?? b.rate ?? 0) - Number(a.bestRate ?? a.rate ?? 0))
   );
-  const getAllDjxslScores = () => {
+  const getAllDjxslScores = (platform) => {
+    const prefix = scorePrefixOf(platform);
     const list = [];
     const map = (typeof state !== 'undefined' && state && state.favoritesMap) ? state.favoritesMap : {};
     Object.keys(map).forEach(key => {
-      if (String(key).startsWith('djxsl:score:') && map[key] && typeof map[key] === 'object' && !Array.isArray(map[key])) {
+      if (String(key).startsWith(prefix) && map[key] && typeof map[key] === 'object' && !Array.isArray(map[key])) {
         list.push({ key, ...map[key] });
       }
     });
     return sortDjxslScores(list);
   };
-  const getDjxslSongScores = songOrId => {
-    const all = getAllDjxslScores();
+  const getDjxslSongScores = (songOrId, platform) => {
+    const prefix = scorePrefixOf(platform);
+    const all = getAllDjxslScores(platform);
     let targetId = NaN;
     const targetKeys = new Set();
     if (songOrId && typeof songOrId === 'object') {
@@ -3750,7 +3803,7 @@ if (typeof window !== 'undefined') {
         }
         if (!keyMatch) {
           for (const tk of targetKeys) {
-            if (key === `djxsl:score:${tk}` || key.startsWith(`djxsl:score:${tk}:`)) {
+            if (key === `${prefix}${tk}` || key.startsWith(`${prefix}${tk}:`)) {
               keyMatch = true;
               break;
             }
@@ -3761,31 +3814,36 @@ if (typeof window !== 'undefined') {
     });
     return sortDjxslScores(matches);
   };
-  const getBestDjxslSongScore = (songOrId, mode = null) => {
-    let list = getDjxslSongScores(songOrId);
+  const getBestDjxslSongScore = (songOrId, mode = null, platform) => {
+    let list = getDjxslSongScores(songOrId, platform);
     if (mode !== null && mode !== undefined && String(mode).trim() !== '') {
       const targetMode = String(mode).trim().toUpperCase();
       list = list.filter(entry => String(entry.mode || '').trim().toUpperCase() === targetMode);
     }
     return list.length ? list[0] : null;
   };
-  const getDjxslDanProfile = () => {
+  const getDjxslDanProfile = (platform) => {
     const map = (typeof state !== 'undefined' && state && state.favoritesMap) ? state.favoritesMap : {};
-    const profile = map['djxsl:profile:v1'];
+    const profile = map[profileKeyOf(platform)];
     if (!profile || typeof profile !== 'object' || Array.isArray(profile)) return null;
     return { ...profile };
   };
   const DJXSL_GRADE_RANK = { '': 0, C: 1, B: 2, A: 3, S: 4 };
   const DJXSL_CLEAR_RANK = { '': 0, CLEAR: 1, 'MAX COMBO': 2, 'PERFECT PLAY': 3 };
-  const getDjxslSongPlaySummary = song => {
-    const scores = getDjxslSongScores(song);
+  const getDjxslSongPlaySummary = (song, platform) => {
+    const resolvedPlatform = resolveArchivePlatform(platform);
+    const scores = getDjxslSongScores(song, resolvedPlatform);
     if (!scores.length) return null;
     let playCount = 0;
     let bestScore = 0;
     let bestRate = 0;
     let bestGrade = '';
     let clearStatus = '';
-    const modeSet = new Set(typeof getDjxslModesOfSong === 'function' ? getDjxslModesOfSong(song) : []);
+    const modeSet = new Set(
+      (resolvedPlatform === (typeof detectDjxslPlatform === 'function' ? detectDjxslPlatform() : 'pc') && typeof getDjxslModesOfSong === 'function')
+        ? getDjxslModesOfSong(song)
+        : []
+    );
     scores.forEach(entry => {
       playCount += Math.max(0, Number(entry.playCount || 0));
       bestScore = Math.max(bestScore, Number(entry.bestScore ?? entry.score ?? 0));
@@ -3798,7 +3856,9 @@ if (typeof window !== 'undefined') {
       if (m) modeSet.add(m);
     });
     if (playCount <= 0) playCount = scores.length;
-    const manifestChartCount = typeof getDjxslChartCountOfSong === 'function' ? getDjxslChartCountOfSong(song) : 0;
+    const manifestChartCount = (resolvedPlatform === (typeof detectDjxslPlatform === 'function' ? detectDjxslPlatform() : 'pc') && typeof getDjxslChartCountOfSong === 'function')
+      ? getDjxslChartCountOfSong(song)
+      : 0;
     return {
       playCount,
       bestScore,
@@ -5564,7 +5624,7 @@ function bindEvents() {
   }, { passive: true });
   window.addEventListener('storage', event => {
     if (!event || typeof event.key !== 'string') return;
-    if (event.key.startsWith('djxsl:draft:')) {
+    if (event.key.startsWith('djxsl:draft:') || event.key.startsWith('djxsl:mdraft:')) {
       if (rebuildDjxslPlayableSets() && state.allSongs && state.allSongs.length) {
         renderSongs();
         renderFavorites();

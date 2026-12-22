@@ -7,7 +7,7 @@ import {
   normalizeChart,
   resolveAudioUrl,
   snapTimeMs,
-} from './chart-schema.js?v=6';
+} from './chart-schema.js?v=7';
 
 const SECTION_COLORS = {
   intro: 'rgba(111, 183, 240, 0.14)',
@@ -36,6 +36,7 @@ export class ChartEditor {
 
     this.tool = 'place'; // 'place' | 'erase'
     this.placeNoteType = 'tap'; // 'tap' | 'catch' | 'critical'
+    this.placeSpan = 1; // M8: 1 | 2 | 3
     this.snapDiv = 4;
     this.pxPerMs = 0.28;
     this.playheadMs = 0;
@@ -63,13 +64,19 @@ export class ChartEditor {
 
   setMode(mode) {
     if (!this.chart) return;
-    const nextMode = mode === '6B' ? '6B' : '4B';
+    const nextMode = mode === 'M8' ? 'M8' : mode === '6B' ? '6B' : '4B';
     if (this.chart.mode === nextMode) return;
     this.pushHistory();
     this.chart = normalizeChart({ ...this.chart, mode: nextMode });
     this.onChartChange(this.chart);
     this.render();
     this.onStatus(`已切换为 ${nextMode} 模式`);
+  }
+
+  setPlaceSpan(span) {
+    const n = Math.round(Number(span));
+    this.placeSpan = Number.isFinite(n) ? Math.max(1, Math.min(3, n)) : 1;
+    this.onStatus(`音符跨度：${this.placeSpan} 轨`);
   }
 
   setPlaceNoteType(type) {
@@ -315,20 +322,23 @@ export class ChartEditor {
 
   getGeometry(W, H) {
     const mode = this.chart?.mode || '4B';
+    const isM8 = mode === 'M8';
     const laneCount = laneCountForMode(mode);
-    const sideW = 46;
-    const laneW = Math.min(78, Math.max(48, Math.floor((W - 140 - sideW * 2) / laneCount)));
+    const sideW = isM8 ? 0 : 46;
+    const laneW = Math.min(78, Math.max(isM8 ? 40 : 48, Math.floor((W - 140 - sideW * 2) / laneCount)));
     const mainW = laneW * laneCount;
     const totalW = sideW + mainW + sideW;
     const left = Math.max(66, (W - totalW) / 2);
     const mainLeft = left + sideW;
     const playheadY = H - 72;
-    return { mode, laneCount, sideW, laneW, mainW, totalW, left, mainLeft, playheadY };
+    return { mode, isM8, laneCount, sideW, laneW, mainW, totalW, left, mainLeft, playheadY };
   }
 
   laneFromX(x, geo) {
-    if (x >= geo.left && x < geo.mainLeft) return 'L';
-    if (x >= geo.mainLeft + geo.mainW && x <= geo.left + geo.totalW) return 'R';
+    if (!geo.isM8) {
+      if (x >= geo.left && x < geo.mainLeft) return 'L';
+      if (x >= geo.mainLeft + geo.mainW && x <= geo.left + geo.totalW) return 'R';
+    }
     if (x >= geo.mainLeft && x < geo.mainLeft + geo.mainW) {
       const idx = Math.floor((x - geo.mainLeft) / geo.laneW);
       return idx >= 0 && idx < geo.laneCount ? idx : null;
@@ -345,7 +355,12 @@ export class ChartEditor {
     const tolMs = Math.max(36, 12 / this.pxPerMs);
     for (let i = 0; i < this.chart.notes.length; i++) {
       const n = this.chart.notes[i];
-      if (n.lane !== lane) continue;
+      const span = this.chart.mode === 'M8' && typeof n.lane === 'number' ? Math.max(1, Number(n.span) || 1) : 1;
+      const laneMatch =
+        typeof n.lane === 'number' && typeof lane === 'number'
+          ? lane >= n.lane && lane < n.lane + span
+          : n.lane === lane;
+      if (!laneMatch) continue;
       if ((n.type === 'hold' || n.type === 'side_hold') && rawMs >= n.timeMs - tolMs && rawMs <= n.endMs + tolMs) return i;
       if (Math.abs(rawMs - n.timeMs) <= tolMs) return i;
     }
@@ -463,9 +478,16 @@ export class ChartEditor {
       const snapped = snapTimeMs(rawMs, this.chart.bpm, this.chart.offsetMs, this.snapDiv);
       if (snapped < 0 || snapped > this.chart.durationMs) return;
 
-      // 防重叠：禁止新音符落入同轨已有 Hold / SideHold 的 [timeMs - 35, endMs + 35] 区间或与同轨音符过近
+      // 防重叠：禁止新音符与同轨/跨轨区间内已有音符重叠（M8 按 span 区间检查）
+      const isM8 = this.chart.mode === 'M8';
+      const newSpan = isM8 && typeof lane === 'number' ? Math.max(1, Math.min(3, this.placeSpan, 8 - lane)) : 1;
       const conflict = this.chart.notes.some((n) => {
-        if (n.lane !== lane) return false;
+        if (typeof lane === 'number' && typeof n.lane === 'number') {
+          const nSpan = isM8 ? Math.max(1, Number(n.span) || 1) : 1;
+          if (lane + newSpan <= n.lane || n.lane + nSpan <= lane) return false;
+        } else if (n.lane !== lane) {
+          return false;
+        }
         if (n.type === 'hold' || n.type === 'side_hold') {
           return snapped >= n.timeMs - 35 && snapped <= n.endMs + 35;
         }
@@ -488,6 +510,7 @@ export class ChartEditor {
         timeMs: snapped,
         lane,
         type: noteType,
+        ...(isM8 ? { span: newSpan } : {}),
       };
       this.chart.notes.push(note);
       this.sortNotes();
@@ -605,9 +628,11 @@ export class ChartEditor {
     }
 
     // 侧轨区域底色
-    ctx.fillStyle = 'rgba(244, 162, 97, 0.06)';
-    ctx.fillRect(geo.left, 0, geo.sideW, H);
-    ctx.fillRect(geo.mainLeft + geo.mainW, 0, geo.sideW, H);
+    if (!geo.isM8) {
+      ctx.fillStyle = 'rgba(244, 162, 97, 0.06)';
+      ctx.fillRect(geo.left, 0, geo.sideW, H);
+      ctx.fillRect(geo.mainLeft + geo.mainW, 0, geo.sideW, H);
+    }
 
     // 真实波形居中铺在主轨背景上
     if (this.waveformPeaks) {
@@ -695,19 +720,22 @@ export class ChartEditor {
       ctx.stroke();
     }
 
-    // 绘制全部 7 类音符
+    // 绘制全部 6 类音符（M8 支持 span 1..3）
     for (const n of this.chart?.notes || []) {
       const y = geo.playheadY - (n.timeMs - this.playheadMs) * this.pxPerMs;
+      const span = geo.isM8 && typeof n.lane === 'number' ? Math.max(1, Number(n.span) || 1) : 1;
+      const spanW = span * geo.laneW;
       if (n.type === 'hold') {
         const yEnd = geo.playheadY - (n.endMs - this.playheadMs) * this.pxPerMs;
         if (yEnd > H + 10 || y < -10) continue;
         const lx = geo.mainLeft + n.lane * geo.laneW + 6;
-        const lw = geo.laneW - 12;
+        const lw = spanW - 12;
         ctx.fillStyle = 'rgba(114, 194, 179, 0.72)';
         ctx.fillRect(lx, Math.min(y, yEnd), lw, Math.max(6, Math.abs(y - yEnd)));
         ctx.fillStyle = '#d4fff6';
         ctx.fillRect(lx - 2, y - 6, lw + 4, 10);
       } else if (n.type === 'side_hold') {
+        if (geo.isM8) continue;
         const yEnd = geo.playheadY - (n.endMs - this.playheadMs) * this.pxPerMs;
         if (yEnd > H + 10 || y < -10) continue;
         const sx = n.lane === 'L' ? geo.left + 6 : geo.mainLeft + geo.mainW + 6;
@@ -720,14 +748,14 @@ export class ChartEditor {
         ctx.fillStyle = '#fef3c7';
         ctx.fillRect(sx - 2, y - 6, sw + 4, 10);
       } else if (n.type === 'side') {
-        if (y < -20 || y > H + 20) continue;
+        if (geo.isM8 || y < -20 || y > H + 20) continue;
         const sx = n.lane === 'L' ? geo.left + 4 : geo.mainLeft + geo.mainW + 4;
         ctx.fillStyle = '#f4a261';
         ctx.fillRect(sx, y - 6, geo.sideW - 8, 12);
       } else if (n.type === 'catch') {
         if (y < -20 || y > H + 20) continue;
-        const cx = geo.mainLeft + (n.lane + 0.5) * geo.laneW;
-        const rw = Math.max(12, geo.laneW * 0.38);
+        const cx = geo.mainLeft + (n.lane + span / 2) * geo.laneW;
+        const rw = Math.max(12, spanW * 0.38);
         const rh = 8;
         ctx.fillStyle = '#34d399';
         ctx.beginPath();
@@ -742,12 +770,13 @@ export class ChartEditor {
       } else if (n.type === 'critical') {
         if (y < -20 || y > H + 20) continue;
         const isSide = n.lane === 'L' || n.lane === 'R';
+        if (geo.isM8 && isSide) continue;
         const lx = isSide
           ? n.lane === 'L'
             ? geo.left + 3
             : geo.mainLeft + geo.mainW + 3
           : geo.mainLeft + n.lane * geo.laneW + 2;
-        const lw = isSide ? geo.sideW - 6 : geo.laneW - 4;
+        const lw = isSide ? geo.sideW - 6 : spanW - 4;
         ctx.fillStyle = '#f59e0b';
         ctx.fillRect(lx, y - 7, lw, 14);
         ctx.fillStyle = '#fef3c7';
@@ -755,8 +784,8 @@ export class ChartEditor {
       } else {
         if (y < -20 || y > H + 20) continue;
         const lx = geo.mainLeft + n.lane * geo.laneW + 4;
-        const lw = geo.laneW - 8;
-        const isOuter = n.lane === 0 || n.lane === geo.laneCount - 1;
+        const lw = spanW - 8;
+        const isOuter = n.lane === 0 || n.lane + span - 1 === geo.laneCount - 1;
         ctx.fillStyle = isOuter ? '#eef3e6' : '#6fb7f0';
         ctx.fillRect(lx, y - 6, lw, 12);
       }
@@ -772,9 +801,11 @@ export class ChartEditor {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = '700 12px ui-monospace, Menlo, monospace';
-    ctx.fillStyle = '#f4a261';
-    ctx.fillText('L', geo.left + geo.sideW / 2, H - 18);
-    ctx.fillText('R', geo.mainLeft + geo.mainW + geo.sideW / 2, H - 18);
+    if (!geo.isM8) {
+      ctx.fillStyle = '#f4a261';
+      ctx.fillText('L', geo.left + geo.sideW / 2, H - 18);
+      ctx.fillText('R', geo.mainLeft + geo.mainW + geo.sideW / 2, H - 18);
+    }
     const keys = keyLabelsForMode(geo.mode);
     ctx.fillStyle = '#eef3e6';
     for (let i = 0; i < geo.laneCount; i++) {

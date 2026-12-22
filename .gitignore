@@ -1,23 +1,23 @@
-# 音频素材（从 B 站下载的 m4a，文件大且是素材而非代码版本，不入库）
+# 闊抽�绱犳潗锛堜粠 B 绔欎笅杞界殑 m4a锛屾枃浠跺ぇ涓旀槸绱犳潗鑰岄潪浠ｇ爜鐗堟湰锛屼笉鍏ュ簱锛�
 assets/audio/
 
-# 临时文件
+# 涓存椂鏂囦欢
 *.tmp
 *.log
 
-# ���Բ���
+# 调试残留
 _filetest.html
 
 .wrangler/
 
-# ��Ƶ������ʱ/�����ļ�����ҳ����룬����⣩
+# 音频下载临时/过程文件（非页面代码，不入库）
 data/xiaosonglu/_audio_*
 data/xiaosonglu/_tmp_bv_out.txt
 
-# Ԥ���ļ���������
+# 预览文件（不部署）
 _preview_glass.html
 
-# �ڲ���ʱ/̽��/����ļ���������
+# 内部临时/探测/审核文件（不部署）
 data/xiaosonglu/_*
 data/xiaosonglu/_audio_*
 _audio_download_*
@@ -45,7 +45,7 @@ __pycache__/
 # Large local audio archive (690MB, exceeds GitHub 100MB limit)
 assets/audio.zip
 
-# 手机端布局诊断的渲染产物（脚本 scripts/tests/_mobilebar_render.mjs 生成）
+# 鎵嬫満绔�竷灞€璇婃柇鐨勬覆鏌撲骇鐗╋紙鑴氭湰 scripts/tests/_mobilebar_render.mjs 鐢熸垚锛�
 _render_mobilebar_*.html
 _shot_*.png
 
@@ -60,3 +60,5 @@ _shot_*.png
 /.dev.vars
 /.dev.vars.*
 !/.dev.vars.example
+djxsl/audio-vault/
+djxsl/audio/pinned/

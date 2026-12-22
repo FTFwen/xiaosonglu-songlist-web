@@ -6,7 +6,21 @@
 
 const PREFIX = 'djxsl/lb/v1/';
 const WORLD_KEY = `${PREFIX}world.json`;
+const WORLD_MOBILE_KEY = `${PREFIX}world-mobile.json`;
 const CHART_PREFIX = `${PREFIX}charts/`;
+const MOBILE_CHART_PREFIX = `${PREFIX}mcharts/`;
+
+function normalizePlatform(raw) {
+  return String(raw || '').trim().toLowerCase() === 'mobile' ? 'mobile' : 'pc';
+}
+
+function worldKeyForPlatform(platform) {
+  return platform === 'mobile' ? WORLD_MOBILE_KEY : WORLD_KEY;
+}
+
+function chartPrefixForPlatform(platform) {
+  return platform === 'mobile' ? MOBILE_CHART_PREFIX : CHART_PREFIX;
+}
 const MAX_NAME_LENGTH = 30;
 const MAX_PAYLOAD_BYTES = 128 * 1024;
 const MAX_WORLD_ENTRIES = 500;
@@ -221,13 +235,14 @@ export async function onRequestGet(context) {
   const typeParam = String(url.searchParams.get('type') || '').trim().toLowerCase();
   const chartIdRaw = url.searchParams.get('chartId') || '';
   const mode = typeParam || (chartIdRaw ? 'chart' : 'world');
+  const platform = normalizePlatform(url.searchParams.get('platform'));
   const visitorHash = await extractVisitorHash(request);
 
   if (mode === 'world') {
     const limit = clampInt(url.searchParams.get('limit'), 1, 200, 100);
     let doc = null;
     try {
-      const obj = await env.xsl_buttons.get(WORLD_KEY);
+      const obj = await env.xsl_buttons.get(worldKeyForPlatform(platform));
       doc = obj ? await readObjectJson(obj) : null;
     } catch (err) {
       return json({ error: 'storage unavailable' }, 503);
@@ -247,6 +262,7 @@ export async function onRequestGet(context) {
     return json({
       ok: true,
       type: 'world',
+      platform,
       total: allPublic.length,
       entries: allPublic.slice(0, limit),
       selfRank,
@@ -262,7 +278,7 @@ export async function onRequestGet(context) {
     const limit = clampInt(url.searchParams.get('limit'), 1, 200, 50);
     let doc = null;
     try {
-      const obj = await env.xsl_buttons.get(`${CHART_PREFIX}${safeId}.json`);
+      const obj = await env.xsl_buttons.get(`${chartPrefixForPlatform(platform)}${safeId}.json`);
       doc = obj ? await readObjectJson(obj) : null;
     } catch (err) {
       return json({ error: 'storage unavailable' }, 503);
@@ -282,6 +298,7 @@ export async function onRequestGet(context) {
     return json({
       ok: true,
       type: 'chart',
+      platform,
       chartId: String(chartIdRaw).trim(),
       total: allPublic.length,
       entries: allPublic.slice(0, limit),
@@ -309,6 +326,7 @@ export async function onRequestPut(context) {
 
   const archiveName = validateArchiveName(body.archiveName);
   if (!archiveName) return json({ error: 'invalid archiveName' }, 400);
+  const platform = normalizePlatform(body.platform);
 
   const rawDanRp = Number(body.danRp);
   if (!Number.isFinite(rawDanRp) || rawDanRp < 0 || rawDanRp > 99999) {
@@ -350,7 +368,7 @@ export async function onRequestPut(context) {
 
   let worldRes;
   try {
-    worldRes = await updateWithOptimisticRetry(env.xsl_buttons, WORLD_KEY, current => {
+    worldRes = await updateWithOptimisticRetry(env.xsl_buttons, worldKeyForPlatform(platform), current => {
       const entries = Array.isArray(current?.entries) ? current.entries.filter(e => e && e.archiveName) : [];
       const existingIdx = entries.findIndex(e => e.archiveName === archiveName);
       if (existingIdx >= 0) {
@@ -387,7 +405,7 @@ export async function onRequestPut(context) {
       const sorted = sortWorldEntries(entries).slice(0, MAX_WORLD_ENTRIES);
       const rankIdx = sorted.findIndex(e => e.archiveName === archiveName);
       return {
-        doc: { schemaVersion: 1, updatedAt: nowIso, entries: sorted },
+        doc: { schemaVersion: 1, platform, updatedAt: nowIso, entries: sorted },
         meta: { worldRank: rankIdx >= 0 ? rankIdx + 1 : null, worldTotal: sorted.length },
       };
     });
@@ -403,7 +421,7 @@ export async function onRequestPut(context) {
   if (hasChart && body.isFullPlay !== false) {
     let chartRes;
     try {
-      chartRes = await updateWithOptimisticRetry(env.xsl_buttons, `${CHART_PREFIX}${safeChartId}.json`, current => {
+      chartRes = await updateWithOptimisticRetry(env.xsl_buttons, `${chartPrefixForPlatform(platform)}${safeChartId}.json`, current => {
         const entries = Array.isArray(current?.entries) ? current.entries.filter(e => e && e.archiveName) : [];
         const existingIdx = entries.findIndex(e => e.archiveName === archiveName);
         if (existingIdx >= 0) {
@@ -440,7 +458,7 @@ export async function onRequestPut(context) {
         const sorted = sortChartEntries(entries).slice(0, MAX_CHART_ENTRIES);
         const rankIdx = sorted.findIndex(e => e.archiveName === archiveName);
         return {
-          doc: { schemaVersion: 1, chartId: String(body.chartId).trim(), updatedAt: nowIso, entries: sorted },
+          doc: { schemaVersion: 1, platform, chartId: String(body.chartId).trim(), updatedAt: nowIso, entries: sorted },
           meta: { chartRank: rankIdx >= 0 ? rankIdx + 1 : null, chartTotal: sorted.length },
         };
       });
@@ -456,6 +474,7 @@ export async function onRequestPut(context) {
 
   return json({
     ok: true,
+    platform,
     archiveName,
     worldRank: worldRes.worldRank,
     worldTotal: worldRes.worldTotal,

@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +19,7 @@
         <img src="../assets/xiaosonglu-logo.png" alt="" class="brand-logo" width="32" height="32">
       </div>
       <span class="brand-title">DJ.xsl</span>
-      <span class="brand-badge">小松绿音游 · v0.3</span>
+      <span class="brand-badge">小松绿音游 · v0.4</span>
     </div>
 
     <nav class="mode-nav" aria-label="功能切换">
@@ -69,6 +69,7 @@
             </select>
             <select class="field-select compact-select" id="songSortSelect" aria-label="曲目排序">
               <option value="playable">可玩优先</option>
+              <option value="singCount">演唱次数</option>
               <option value="recent">最近演唱</option>
               <option value="title">曲名 A-Z</option>
               <option value="score">最高成绩</option>
@@ -85,6 +86,7 @@
               <button type="button" class="mode-chip" data-mode-filter="4B">4B</button>
               <button type="button" class="mode-chip" data-mode-filter="6B">6B</button>
             </div>
+            <span class="mobile-mode-banner" id="mobileModeBanner" hidden>Deemo × Cytus 横屏多轨触控 · M8</span>
             <div class="lang-pills" id="langPills" aria-label="语种快捷筛选">
               <button type="button" class="lang-pill active" data-lang="">全部语种</button>
             </div>
@@ -220,10 +222,52 @@
       </div>
     </section>
 
-    <!-- 视图 2：DJMax 游玩模式 -->
+    <!-- 视图 2：游玩模式 -->
     <section class="view-panel" id="view-play" aria-label="游玩模式">
       <div class="play-stage">
         <canvas id="gameCanvas" aria-label="DJ.xsl 音游游玩画布"></canvas>
+
+        <!-- 手机专属悬浮触控 HUD（仅 mobile 显示） -->
+        <div class="mobile-play-hud" id="mobilePlayHud" hidden>
+          <div class="mobile-hud-left">
+            <div class="mobile-hud-song" id="mobileHudSong">—</div>
+            <div class="mobile-hud-meta" id="mobileHudMeta">M8 · Lv.1</div>
+            <div class="mobile-hud-fever">
+              <span id="mobileHudFeverMult">1X</span>
+              <div class="mobile-fever-track"><div class="mobile-fever-fill" id="mobileHudFeverFill"></div></div>
+            </div>
+          </div>
+          <div class="mobile-hud-right">
+            <div class="mobile-hud-stats">
+              <div class="mobile-hud-score" id="mobileHudScore">0000000</div>
+              <div class="mobile-hud-sub">
+                <span id="mobileHudRate">100.00%</span>
+                <span id="mobileHudCombo">0 CMB</span>
+              </div>
+            </div>
+            <button type="button" class="mobile-pause-btn" id="mobilePauseBtn" aria-label="暂停与设置">⏸</button>
+          </div>
+        </div>
+
+        <!-- 手机暂停与快捷设置悬浮抽屉 -->
+        <div class="mobile-pause-sheet" id="mobilePauseSheet" hidden>
+          <div class="mobile-pause-card">
+            <h3>暂停 · 快捷调整</h3>
+            <label class="setting-row">
+              <span>流速（Speed）: <strong id="mobileSpeedValue">2.8x</strong></span>
+              <input type="range" id="mobileSpeedRange" min="1.2" max="6.0" step="0.1" value="2.8">
+            </label>
+            <label class="setting-row">
+              <span>判定偏移（Offset）: <strong id="mobileOffsetValue">0 ms</strong></span>
+              <input type="range" id="mobileOffsetRange" min="-200" max="200" step="5" value="0">
+            </label>
+            <div class="mobile-pause-actions">
+              <button type="button" class="btn btn-primary" id="mobileResumeBtn">继续游玩</button>
+              <button type="button" class="btn" id="mobileRestartBtn">重新开始</button>
+              <button type="button" class="btn" id="mobileExitToSelectBtn">返回选曲大厅</button>
+            </div>
+          </div>
+        </div>
 
         <div class="play-overlay" id="playStartOverlay">
           <div class="overlay-card">
@@ -418,6 +462,7 @@
               <select class="field-select" id="editorModeSelect">
                 <option value="4B">4B + 侧轨</option>
                 <option value="6B">6B + 侧轨</option>
+                <option value="M8">M8 横屏触控（8轨）</option>
               </select>
             </label>
             <label class="field-label">
@@ -473,6 +518,12 @@
             <button type="button" class="btn btn-xs note-type-btn active" data-note-type="tap">Tap 普通</button>
             <button type="button" class="btn btn-xs note-type-btn is-catch" data-note-type="catch">Catch 滑键</button>
             <button type="button" class="btn btn-xs note-type-btn is-critical" data-note-type="critical">Critical 重音</button>
+          </div>
+          <div class="editor-span-picker" id="editorSpanPicker" role="group" aria-label="音符跨度" hidden>
+            <span class="span-picker-label">键宽</span>
+            <button type="button" class="btn btn-xs span-btn active" data-span="1">1x</button>
+            <button type="button" class="btn btn-xs span-btn" data-span="2">2x</button>
+            <button type="button" class="btn btn-xs span-btn" data-span="3">3x</button>
           </div>
           <div class="editor-btn-grid">
             <button type="button" class="btn btn-sm" id="editorUndoBtn">撤销 (Ctrl+Z)</button>
@@ -736,9 +787,17 @@
     </div>
   </dialog>
 
+  <div class="landscape-hint-bar" id="landscapeHintBar" hidden>
+    <span>📱 横屏游玩视野更宽广，体验更佳！</span>
+    <div class="landscape-hint-actions">
+      <button type="button" class="btn btn-xs btn-primary" id="btnEnterLandscape">全屏横屏</button>
+      <button type="button" class="btn btn-xs" id="btnDismissLandscape">继续游玩</button>
+    </div>
+  </div>
+
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=7"></script>
+  <script type="module" src="js/main.js?v=8"></script>
 </body>
 </html>

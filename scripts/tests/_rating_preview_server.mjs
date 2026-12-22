@@ -65,6 +65,7 @@ async function seedPreviewLeaderboards() {
     const safeId = chartId.replace(/[^A-Za-z0-9._-]/g, '_');
     const demoChart = {
       schemaVersion: 1,
+      platform: 'pc',
       chartId,
       updatedAt: now,
       entries: [
@@ -75,6 +76,59 @@ async function seedPreviewLeaderboards() {
       ],
     };
     await bucket.put(`djxsl/lb/v1/charts/${safeId}.json`, JSON.stringify(demoChart));
+  }
+
+  // 预置 6 位手机触屏（M8）段位演示对手
+  const demoMobileWorld = {
+    schemaVersion: 1,
+    platform: 'mobile',
+    updatedAt: now,
+    entries: [
+      { archiveName: '指尖星河', danRp: 4880, peakDanRp: 4960, danTierId: 'diamond_1', danTitle: '星钻 I', rankedPlays: 102, clearedCharts: 28, avgRate: 96.88, updatedAt: now, visitorHash: 'demo-m-visitor-hash-diamond-1' },
+      { archiveName: '琴键流萤', danRp: 3420, peakDanRp: 3500, danTierId: 'platinum_2', danTitle: '铂金 II', rankedPlays: 74, clearedCharts: 21, avgRate: 94.72, updatedAt: now, visitorHash: 'demo-m-visitor-hash-platinum-2' },
+      { archiveName: '青提气泡', danRp: 2290, peakDanRp: 2350, danTierId: 'gold_3', danTitle: '黄金 III', rankedPlays: 49, clearedCharts: 15, avgRate: 92.15, updatedAt: now, visitorHash: 'demo-m-visitor-hash-gold-3' },
+      { archiveName: '双指巡游', danRp: 1410, peakDanRp: 1480, danTierId: 'silver_3', danTitle: '白银 III', rankedPlays: 33, clearedCharts: 10, avgRate: 89.64, updatedAt: now, visitorHash: 'demo-m-visitor-hash-silver-3' },
+      { archiveName: '柚子奶昔', danRp: 520, peakDanRp: 560, danTierId: 'leaf_2', danTitle: '青叶 II', rankedPlays: 14, clearedCharts: 5, avgRate: 86.78, updatedAt: now, visitorHash: 'demo-m-visitor-hash-leaf-2' },
+      { archiveName: '掌心新芽', danRp: 120, peakDanRp: 135, danTierId: 'sprout_2', danTitle: '新芽 II', rankedPlays: 4, clearedCharts: 2, avgRate: 84.12, updatedAt: now, visitorHash: 'demo-m-visitor-hash-sprout-2' },
+    ],
+  };
+  await bucket.put('djxsl/lb/v1/world-mobile.json', JSON.stringify(demoMobileWorld));
+
+  const mobileChartIds = new Set([
+    'mob-sc-63-shimo-gezhe-m8',
+    'mob-sc-1-shoujo-rei-m8',
+    'mob-gen-437-m8-normal',
+    'mob-gen-437-m8-hard',
+  ]);
+  try {
+    const mobileManifestPath = path.join(ROOT, 'djxsl', 'charts', 'index-mobile.json');
+    if (fs.existsSync(mobileManifestPath)) {
+      const mobileManifest = JSON.parse(fs.readFileSync(mobileManifestPath, 'utf8'));
+      if (Array.isArray(mobileManifest?.charts)) {
+        for (const c of mobileManifest.charts.slice(0, 4)) {
+          if (c?.id) mobileChartIds.add(String(c.id));
+        }
+      }
+    }
+  } catch (err) { /* ignore fallback */ }
+
+  let mIdx = 0;
+  for (const chartId of mobileChartIds) {
+    const safeId = chartId.replace(/[^A-Za-z0-9._-]/g, '_');
+    const demoMobileChart = {
+      schemaVersion: 1,
+      platform: 'mobile',
+      chartId,
+      updatedAt: now,
+      entries: [
+        { archiveName: '指尖星河', bestScore: 988600 - mIdx * 1500, bestRate: 98.86 - mIdx * 0.18, bestGrade: 'S', clearStatus: 'PERFECT PLAY', danRp: 4880, danTitle: '星钻 I', updatedAt: now, visitorHash: 'demo-m-visitor-hash-diamond-1' },
+        { archiveName: '琴键流萤', bestScore: 956400 - mIdx * 1900, bestRate: 95.64 - mIdx * 0.25, bestGrade: 'S', clearStatus: 'MAX COMBO', danRp: 3420, danTitle: '铂金 II', updatedAt: now, visitorHash: 'demo-m-visitor-hash-platinum-2' },
+        { archiveName: '青提气泡', bestScore: 917200 - mIdx * 2300, bestRate: 91.72 - mIdx * 0.35, bestGrade: 'A', clearStatus: 'CLEAR', danRp: 2290, danTitle: '黄金 III', updatedAt: now, visitorHash: 'demo-m-visitor-hash-gold-3' },
+        { archiveName: '双指巡游', bestScore: 874100 - mIdx * 2800, bestRate: 87.41 - mIdx * 0.45, bestGrade: 'B', clearStatus: 'CLEAR', danRp: 1410, danTitle: '白银 III', updatedAt: now, visitorHash: 'demo-m-visitor-hash-silver-3' },
+      ],
+    };
+    await bucket.put(`djxsl/lb/v1/mcharts/${safeId}.json`, JSON.stringify(demoMobileChart));
+    mIdx += 1;
   }
 }
 await seedPreviewLeaderboards();

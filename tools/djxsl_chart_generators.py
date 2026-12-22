@@ -16,9 +16,106 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
-ENGINE_CHOICES = ("stft-hpss", "lyrics-melody", "pattern-grammar")
+ENGINE_CHOICES = ("stft-hpss", "lyrics-melody", "pattern-grammar", "deemo-cytus-m8")
 
 VALID_NOTE_TYPES = ("tap", "hold", "side", "side_hold", "catch", "critical")
+TYPE_TO_CODE: Dict[str, int] = {
+    "tap": 0,
+    "hold": 1,
+    "side": 2,
+    "side_hold": 3,
+    "catch": 4,
+    "critical": 5,
+}
+CODE_TO_TYPE: Dict[int, str] = {v: k for k, v in TYPE_TO_CODE.items()}
+
+
+def pack_notes_compact(notes: List[dict]) -> List[list]:
+    """将标准音符数组压缩为元组数组 [timeMs, lane, typeCode, endMsOr0, spanOr1]。"""
+    out: List[list] = []
+    for n in notes:
+        ntype = n.get("type", "tap")
+        code = TYPE_TO_CODE[ntype]
+        end_ms = int(n["endMs"]) if ntype in ("hold", "side_hold") else 0
+        span = int(n.get("span") or 1)
+        out.append([int(n["timeMs"]), n["lane"], code, end_ms, span])
+    return out
+
+
+def unpack_notes_compact(compact: List[list]) -> List[dict]:
+    """还原 notesCompact 元组数组为标准音符字典数组。"""
+    out: List[dict] = []
+    for idx, item in enumerate(compact, 1):
+        t_ms, lane, code = int(item[0]), item[1], int(item[2])
+        end_ms = int(item[3]) if len(item) > 3 else 0
+        span = int(item[4]) if len(item) > 4 else 1
+        ntype = CODE_TO_TYPE[code]
+        note: dict = {"id": f"n{idx}", "timeMs": t_ms, "lane": lane, "type": ntype}
+        if ntype in ("hold", "side_hold"):
+            note["endMs"] = end_ms
+        if span > 1:
+            note["span"] = span
+        out.append(note)
+    return out
+
+
+def check_m8_max_hands(notes: List[dict]) -> int:
+    """计算 M8 任意时刻同时在线手指数峰值（与 JS validateChart 口径完全一致）。
+
+    规则：
+    - hold 在 [timeMs, endMs] 期间占 1 指；
+    - 点状音符在 [timeMs, timeMs] 占 1 指；
+    - 连续相邻 catch（0 <= dt <= 240ms 且轨距 <= 2）并入同一滑链只计 1 指；
+    - 同毫秒同时触发音符数 + 活跃长条数即为该时刻占手数。
+    """
+    if not notes:
+        return 0
+    sorted_notes = sorted(notes, key=lambda x: (int(x["timeMs"]), int(x["lane"])))
+    holds: List[Tuple[int, int]] = []
+    # 先把 catch 合并为滑链区间
+    last_catch: Optional[Tuple[int, int, int]] = None  # (chain_idx, t_ms, center_lane)
+    catch_chains: List[Tuple[int, int]] = []
+    point_events: Dict[int, int] = {}
+
+    for n in sorted_notes:
+        t = int(n["timeMs"])
+        ln = int(n["lane"])
+        span = int(n.get("span") or 1)
+        nt = n.get("type", "tap")
+        if nt == "hold":
+            holds.append((t, int(n["endMs"])))
+            point_events[t] = point_events.get(t, 0) + 1
+        elif nt == "catch":
+            center = ln + (span - 1) * 0.5
+            if last_catch is not None:
+                cidx, pt, pln = last_catch
+                if 0 <= (t - pt) <= 240 and abs(center - pln) <= 2.0 + 1e-6:
+                    cs, _ = catch_chains[cidx]
+                    catch_chains[cidx] = (cs, t)
+                    last_catch = (cidx, t, center)
+                    continue
+            cidx = len(catch_chains)
+            catch_chains.append((t, t))
+            last_catch = (cidx, t, center)
+        else:
+            point_events[t] = point_events.get(t, 0) + 1
+
+    max_h = 0
+    # 扫描所有关键时刻（音符起始与滑链起止）
+    check_times = set(point_events.keys())
+    for cs, ce in catch_chains:
+        check_times.add(cs)
+        check_times.add(ce)
+
+    for t in check_times:
+        # 活跃 hold（若自身 start==t 已计入 point_events，避免重复计入）
+        active_holds = sum(1 for hs, he in holds if hs < t <= he)
+        active_chains = sum(1 for cs, ce in catch_chains if cs <= t <= ce)
+        pts = point_events.get(t, 0)
+        total = active_holds + active_chains + pts
+        if total > max_h:
+            max_h = total
+    return max_h
 
 # 难度分段目标 NPS 范围（总物量 / 时长）
 DIFFICULTY_PROFILES: Dict[str, dict] = {
@@ -841,4 +938,354 @@ def generate_chart_v2(
     actual_nps = len(notes) / dur_sec
     constant = _compute_constant(diff, level, actual_nps)
     comment = _make_comment(engine, diff, mode, song_name, len(phrases))
+    return notes, constant, comment
+
+
+# ==================== 手机端 Deemo × Cytus 横屏 8 轨引擎 ====================
+
+M8_DIFF_PROFILES: Dict[str, dict] = {
+    "NORMAL": {
+        "short": "normal",
+        "level_range": (3, 6),
+        "nps_range": (1.6, 3.2),
+        "allow_16th": False,
+        "allow_chord": False,
+        "allow_critical": False,
+        "max_span": 2,
+    },
+    "HARD": {
+        "short": "hard",
+        "level_range": (7, 10),
+        "nps_range": (3.2, 5.0),
+        "allow_16th": True,
+        "allow_chord": True,
+        "allow_critical": True,
+        "max_span": 3,
+    },
+    "MAXIMUM": {
+        "short": "maximum",
+        "level_range": (11, 12),
+        "nps_range": (5.0, 7.2),
+        "allow_16th": True,
+        "allow_chord": True,
+        "allow_critical": True,
+        "max_span": 3,
+    },
+}
+
+
+class M8Timeline:
+    """严格保证 8 轨无重叠（按 [lane, lane+span-1]）与任意时刻同时在线手指数 <= 2。"""
+
+    def __init__(self, duration_ms: int) -> None:
+        self.duration_ms = duration_ms
+        self.lane_intervals: List[List[Tuple[int, int]]] = [[] for _ in range(8)]
+        self.holds: List[Tuple[int, int]] = []  # (start_ms, end_ms + 30 cushion)
+        self.point_counts: Dict[int, int] = {}
+        self.last_catch: Optional[Tuple[int, float, int]] = None  # (t_ms, center, chain_id)
+        self.chains: List[Tuple[int, int]] = []
+        self.notes: List[dict] = []
+        self._seq = 1
+
+    def _next_id(self) -> str:
+        nid = f"m{self._seq}"
+        self._seq += 1
+        return nid
+
+    def _interval_free(self, lane: int, span: int, s: int, e: int, min_gap: int = 42) -> bool:
+        if lane < 0 or span < 1 or span > 3 or lane + span > 8:
+            return False
+        if s < 0 or e > self.duration_ms or e < s:
+            return False
+        for ln in range(lane, lane + span):
+            for s0, e0 in self.lane_intervals[ln]:
+                if not (e + min_gap <= s0 or s >= e0 + min_gap):
+                    return False
+        return True
+
+    def _hands_at(self, t_ms: int) -> int:
+        # 使用 +30ms 安全余量判定活跃长条，确保绝对不会贴边触发 JS 校验 > 2
+        ah = sum(1 for hs, he in self.holds if hs <= t_ms <= he)
+        ac = sum(1 for cs, ce in self.chains if cs <= t_ms <= ce)
+        pt = self.point_counts.get(t_ms, 0)
+        return ah + ac + pt
+
+    def can_place_point(self, lane: int, span: int, t_ms: int, is_catch_cont: bool = False) -> bool:
+        if not self._interval_free(lane, span, t_ms, t_ms):
+            return False
+        if is_catch_cont:
+            return True
+        return self._hands_at(t_ms) + 1 <= 2
+
+    def can_place_hold(self, lane: int, span: int, s: int, e: int) -> bool:
+        if e - s < 160:
+            return False
+        if not self._interval_free(lane, span, s, e):
+            return False
+        # 检查 hold 起止跨度内已有时刻都不会因新增此 hold 超过 2 指
+        if self._hands_at(s) + 1 > 2:
+            return False
+        # 统计同时存在的其他 hold 或 point 事件
+        for t in self.point_counts:
+            if s < t <= e + 30:
+                ah = sum(1 for hs, he in self.holds if hs <= t <= he)
+                ac = sum(1 for cs, ce in self.chains if cs <= t <= ce)
+                if ah + 1 + ac + self.point_counts[t] > 2:
+                    return False
+        for hs, he in self.holds:
+            if not (e + 30 < hs or s > he):
+                # 仅在确实出现三指重叠时拒绝
+                overlap_s = max(s, hs)
+                overlap_e = min(e + 30, he)
+                cnt = sum(1 for hs2, he2 in self.holds if hs2 <= overlap_s <= he2 or hs2 <= overlap_e <= he2)
+                if cnt >= 2:
+                    return False
+        return True
+
+    def add(self, lane: int, span: int, t_ms: int, ntype: str, end_ms: Optional[int] = None) -> bool:
+        t = int(round(t_ms))
+        if ntype == "hold":
+            if end_ms is None:
+                return False
+            e = int(round(end_ms))
+            if not self.can_place_hold(lane, span, t, e):
+                return False
+            note = {"id": self._next_id(), "timeMs": t, "lane": lane, "type": "hold", "endMs": e, "span": span}
+            for ln in range(lane, lane + span):
+                self.lane_intervals[ln].append((t, e))
+            self.holds.append((t, e + 30))
+            self.notes.append(note)
+            return True
+
+        if ntype == "catch":
+            center = lane + (span - 1) * 0.5
+            is_cont = False
+            cid = -1
+            if self.last_catch is not None:
+                pt, pc, prev_cid = self.last_catch
+                if 0 < (t - pt) <= 220 and abs(center - pc) <= 2.0:
+                    # 续接前一条滑链（仅检查轨道不重叠且无额外超指）
+                    ah = sum(1 for hs, he in self.holds if hs <= t <= he)
+                    pt_cnt = self.point_counts.get(t, 0)
+                    if ah + pt_cnt + 1 <= 2 and self._interval_free(lane, span, t, t):
+                        is_cont = True
+                        cid = prev_cid
+            if not is_cont:
+                if not self.can_place_point(lane, span, t):
+                    return False
+                cid = len(self.chains)
+                self.chains.append((t, t))
+            else:
+                cs, _ = self.chains[cid]
+                self.chains[cid] = (cs, t)
+            self.last_catch = (t, center, cid)
+            note = {"id": self._next_id(), "timeMs": t, "lane": lane, "type": "catch", "span": span}
+            for ln in range(lane, lane + span):
+                self.lane_intervals[ln].append((t, t))
+            self.notes.append(note)
+            return True
+
+        # tap / critical
+        if not self.can_place_point(lane, span, t):
+            return False
+        note = {"id": self._next_id(), "timeMs": t, "lane": lane, "type": ntype, "span": span}
+        for ln in range(lane, lane + span):
+            self.lane_intervals[ln].append((t, t))
+        self.point_counts[t] = self.point_counts.get(t, 0) + 1
+        self.notes.append(note)
+        return True
+
+    def max_hold_end(self, lane: int, span: int, start_ms: int, desired_end_ms: int, min_gap: int = 48) -> int:
+        cap = min(self.duration_ms - 100, int(round(desired_end_ms)))
+        for ln in range(lane, lane + span):
+            for s0, _ in self.lane_intervals[ln]:
+                if s0 > start_ms:
+                    cap = min(cap, s0 - min_gap)
+        return cap
+
+    def export_notes(self) -> List[dict]:
+        self.notes.sort(key=lambda n: (n["timeMs"], n["lane"]))
+        for idx, n in enumerate(self.notes, 1):
+            n["id"] = f"m{idx}"
+        return self.notes
+
+
+def _render_m8_pass(
+    grid: List[dict],
+    threshold: float,
+    difficulty: str,
+    bpm: float,
+    duration_ms: int,
+    play_end_ms: float,
+) -> M8Timeline:
+    prof = M8_DIFF_PROFILES[difficulty]
+    tl = M8Timeline(duration_ms)
+    beat_ms = 60000.0 / bpm
+    step_ms = beat_ms / 4.0
+    max_span = prof["max_span"]
+
+    last_t = -99999.0
+    last_center = 3.5
+    last_catch_t = -99999.0
+    last_crit_t = -99999.0
+    last_chord_t = -99999.0
+    catch_left = 0
+    catch_dir = 1
+    min_gap = beat_ms * (0.48 if difficulty == "NORMAL" else (0.25 if difficulty == "HARD" else 0.22))
+
+    for cand in grid:
+        t_ms = int(round(cand["t"]))
+        if cand["score"] < threshold and not (cand["is_downbeat"] and cand["sec"] in ("chorus", "pre-chorus")):
+            continue
+        if cand["t"] - last_t < min_gap:
+            continue
+
+        sec = cand["sec"]
+        # 根据副歌能量选择琴键宽度 span (1..max_span)
+        if sec == "chorus" and cand["is_downbeat"] and max_span >= 3:
+            span = 3
+        elif (sec in ("chorus", "pre-chorus") and cand["sub"] == 0 and max_span >= 2) or (cand["he"] > 0.55 and max_span >= 2):
+            span = 2
+        else:
+            span = 1
+
+        max_lane = 8 - span
+        lane = int(round(cand["br"] * max_lane))
+        lane = max(0, min(max_lane, lane))
+
+        # 续接 catch 滑键流光链
+        if catch_left > 0 and (cand["t"] - last_t) <= 215.0:
+            c_span = 1 if difficulty == "NORMAL" else min(2, max_span)
+            c_max = 8 - c_span
+            next_ln = max(0, min(c_max, int(round(last_center)) + catch_dir))
+            if abs(next_ln - int(round(last_center))) == 0:
+                catch_dir = -catch_dir
+                next_ln = max(0, min(c_max, int(round(last_center)) + catch_dir))
+            if abs((next_ln + (c_span - 1) * 0.5) - last_center) <= 2.0 and tl.add(next_ln, c_span, t_ms, "catch"):
+                last_t = cand["t"]
+                last_center = next_ln + (c_span - 1) * 0.5
+                catch_left -= 1
+                continue
+            catch_left = 0
+
+        # 触发新的 catch 滑音链
+        catch_cd = 4200.0 if difficulty == "NORMAL" else (2600.0 if difficulty == "HARD" else 2000.0)
+        if sec in ("chorus", "pre-chorus", "bridge") and cand["t"] - last_catch_t >= catch_cd and (cand["he"] > 0.25 or cand["hf"] > 0.22):
+            c_span = 1 if difficulty == "NORMAL" else min(2, max_span)
+            c_lane = max(0, min(8 - c_span, lane))
+            if tl.add(c_lane, c_span, t_ms, "catch"):
+                last_t = cand["t"]
+                last_center = c_lane + (c_span - 1) * 0.5
+                last_catch_t = cand["t"]
+                catch_left = 2 if difficulty == "NORMAL" else (3 if difficulty == "HARD" else 4)
+                catch_dir = 1 if c_lane < 4 else -1
+                continue
+
+        # 旋律 Hold（无尾判）
+        want_hold = (
+            (cand["sub"] == 0 and sec in ("intro", "verse", "bridge", "outro"))
+            or (cand["is_downbeat"] and sec == "pre-chorus")
+        )
+        if want_hold and cand["tail_1"] >= max(0.16, cand["rms"] * 0.68):
+            h_span = min(2, max_span)
+            h_lane = max(0, min(8 - h_span, lane))
+            beats_len = 2 if (cand["tail_2"] >= cand["rms"] * 0.64 and sec in ("intro", "bridge", "outro")) else 1
+            desired_end = min(play_end_ms, t_ms + beats_len * beat_ms - step_ms * 0.5)
+            end_ms = tl.max_hold_end(h_lane, h_span, t_ms, desired_end)
+            if end_ms - t_ms >= max(200, beat_ms * 0.55) and tl.add(h_lane, h_span, t_ms, "hold", end_ms):
+                last_t = cand["t"]
+                last_center = h_lane + (h_span - 1) * 0.5
+                continue
+
+        # 副歌双手对称钢琴双押（严格 <= 2 手）
+        chord_cd = beat_ms * (2.2 if difficulty == "HARD" else 1.4)
+        if prof["allow_chord"] and sec in ("chorus", "pre-chorus") and cand["sub"] in (0, 2) and cand["t"] - last_chord_t >= chord_cd:
+            if cand["is_downbeat"] or cand["pf"] > 0.36:
+                c_span = 2 if (difficulty == "MAXIMUM" and cand["is_downbeat"]) else 1
+                l_lane = max(0, min(3 - c_span + 1, int(round((1.0 - cand["br"]) * 2))))
+                r_lane = max(4, min(8 - c_span, 7 - l_lane - (c_span - 1)))
+                nt = "critical" if (prof["allow_critical"] and cand["is_downbeat"] and cand["t"] - last_crit_t >= 2200) else "tap"
+                if tl._hands_at(t_ms) == 0 and tl.add(l_lane, c_span, t_ms, nt):
+                    tl.add(r_lane, c_span, t_ms, nt)
+                    last_t = cand["t"]
+                    last_center = (l_lane + r_lane) * 0.5
+                    last_chord_t = cand["t"]
+                    if nt == "critical":
+                        last_crit_t = cand["t"]
+                    continue
+
+        # Critical 黄金重音
+        if prof["allow_critical"] and (cand["is_downbeat"] or cand["is_sec_head"] or cand["pf"] > 0.58) and cand["t"] - last_crit_t >= 2400:
+            if tl.add(lane, span, t_ms, "critical"):
+                last_t = cand["t"]
+                last_center = lane + (span - 1) * 0.5
+                last_crit_t = cand["t"]
+                continue
+
+        # 防连续同位置单点
+        if abs((lane + (span - 1) * 0.5) - last_center) < 0.6 and (cand["t"] - last_t) < max(360.0, beat_ms * 0.85):
+            shift = 1 if lane + span < 8 else -1
+            lane = max(0, min(max_lane, lane + shift))
+
+        if tl.add(lane, span, t_ms, "tap"):
+            last_t = cand["t"]
+            last_center = lane + (span - 1) * 0.5
+
+    return tl
+
+
+def generate_m8_chart(
+    features: dict,
+    hop_ms: float,
+    bpm: float,
+    offset_ms: float,
+    duration_ms: int,
+    difficulty: str,
+    level: int,
+    sections: List[dict],
+    phrases: List[dict],
+    song_name: str,
+) -> Tuple[List[dict], float, str]:
+    """生成手机端 Deemo × Cytus 横屏 8 轨谱面（<= 2 手，0 mine，0 侧轨）。"""
+    diff = difficulty.upper()
+    prof = M8_DIFF_PROFILES[diff]
+    lv_lo, lv_hi = prof["level_range"]
+    nps_lo, nps_hi = prof["nps_range"]
+    t = (level - lv_lo) / max(1, lv_hi - lv_lo)
+    target_nps = _lerp(nps_lo + 0.15, nps_hi - 0.15, t)
+    dur_sec = max(10.0, duration_ms / 1000.0)
+
+    grid, _, play_end_ms = _build_grid_candidates(
+        features, hop_ms, bpm, offset_ms, duration_ms, sections, phrases, "stft-hpss", prof["allow_16th"]
+    )
+    comment = f"《{song_name}》横屏 8 轨 {diff}（Deemo×Cytus 触控）：宽琴键落键 + 流光滑键链 + 双指人体工学排布。"
+    if not grid:
+        return [], float(level), comment
+
+    scores = np.array([g["score"] for g in grid], dtype=np.float32)
+    q_lo, q_hi = 0.0, 96.0
+    best_tl: Optional[M8Timeline] = None
+    best_err = 9999.0
+    for _ in range(5):
+        q_mid = 0.5 * (q_lo + q_hi)
+        thresh = float(np.percentile(scores, q_mid))
+        tl = _render_m8_pass(grid, thresh, diff, bpm, duration_ms, play_end_ms)
+        nps = len(tl.notes) / dur_sec
+        err = abs(nps - target_nps)
+        if err < best_err:
+            best_err = err
+            best_tl = tl
+        if nps_lo + 0.08 <= nps <= nps_hi - 0.08:
+            best_tl = tl
+            break
+        if nps > target_nps:
+            q_lo = q_mid
+        else:
+            q_hi = q_mid
+
+    assert best_tl is not None
+    notes = best_tl.export_notes()
+    actual_nps = len(notes) / dur_sec
+    ratio = max(0.0, min(1.0, (actual_nps - nps_lo) / max(0.4, nps_hi - nps_lo)))
+    constant = round(max(float(level), min(float(level) + 0.9, level + 0.05 + ratio * 0.75)), 1)
     return notes, constant, comment
