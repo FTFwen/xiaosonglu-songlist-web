@@ -1208,6 +1208,61 @@
       height: 11px;
       flex-shrink: 0;
     }
+    .djxsl-score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 7px 0 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 154, 78, 0.34);
+      background: linear-gradient(135deg, rgba(255, 253, 240, 0.94), rgba(235, 242, 212, 0.9));
+      color: #3d4630;
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .djxsl-score-grade {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+    .djxsl-score-grade.grade-s {
+      background: linear-gradient(135deg, #f5c94d, #d89618);
+      color: #fffef5;
+      box-shadow: 0 1px 4px rgba(184, 125, 20, 0.32);
+    }
+    .djxsl-score-grade.grade-a {
+      background: linear-gradient(135deg, #8aa64e, #667e36);
+      color: #fffef5;
+    }
+    .djxsl-score-grade.grade-b {
+      background: linear-gradient(135deg, #648fd0, #4469a6);
+      color: #f8fbff;
+    }
+    .djxsl-score-grade.grade-c {
+      background: linear-gradient(135deg, #a6ab94, #848973);
+      color: #fafbf7;
+    }
+    .djxsl-score-num {
+      color: #2f3a1c;
+      font-weight: 700;
+    }
+    .djxsl-score-rate {
+      color: #6b764d;
+      font-weight: 600;
+    }
     .song-sub-actions {
       display: flex;
       flex-direction: row;
@@ -4805,7 +4860,7 @@
   <script src="js/listen-together.js?v=5" defer></script>
   <script src="js/rating.js?v=10" defer></script>
   <script src="js/lyrics-pip.js?v=12" defer></script>
-  <script src="js/app.js?v=120" defer></script>
+  <script src="js/app.js?v=121" defer></script>
   <script src="js/motion.js?v=21" defer></script>
   <script src="js/midautumn-skin.js?v=7" defer></script>
 </body>

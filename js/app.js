@@ -248,6 +248,10 @@ const state = {
   ratingSortEpoch: 0,
   djxslPlayableIds: new Set(),
   djxslPlayableKeys: new Set(),
+  djxslModesById: new Map(),
+  djxslModesByKey: new Map(),
+  djxslChartCountById: new Map(),
+  djxslChartCountByKey: new Map(),
   djxslManifestLoaded: false
 };
 
@@ -1023,10 +1027,15 @@ function compareSongs(a, b, field, dir) {
 
 let djxslManifestIds = new Set();
 let djxslManifestKeys = new Set();
+let djxslManifestModesById = new Map();
+let djxslManifestModesByKey = new Map();
+let djxslManifestChartCountById = new Map();
+let djxslManifestChartCountByKey = new Map();
 
 function scanDjxslDraftStorage() {
   const ids = new Set();
-  if (typeof localStorage === 'undefined' || !localStorage) return ids;
+  const modesById = new Map();
+  if (typeof localStorage === 'undefined' || !localStorage) return { ids, modesById };
   try {
     for (let i = 0; i < localStorage.length; i += 1) {
       const key = localStorage.key(i);
@@ -1038,21 +1047,61 @@ function scanDjxslDraftStorage() {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.notes) && parsed.notes.length > 0) {
         const songId = Number(match[1]);
-        if (Number.isFinite(songId) && songId >= 0) ids.add(songId);
+        if (Number.isFinite(songId) && songId >= 0) {
+          ids.add(songId);
+          const mode = String(parsed.mode || '').trim().toUpperCase();
+          if (mode === '4B' || mode === '6B') {
+            if (!modesById.has(songId)) modesById.set(songId, new Set());
+            modesById.get(songId).add(mode);
+          }
+        }
       }
     }
   } catch (e) {}
-  return ids;
+  return { ids, modesById };
+}
+
+function cloneModeMap(source) {
+  const out = new Map();
+  if (source instanceof Map) {
+    source.forEach((set, key) => {
+      out.set(key, new Set(set));
+    });
+  }
+  return out;
+}
+
+function modeMapsEqual(a, b) {
+  if (!(a instanceof Map) || !(b instanceof Map) || a.size !== b.size) return false;
+  for (const [k, setA] of a.entries()) {
+    const setB = b.get(k);
+    if (!(setB instanceof Set) || setA.size !== setB.size) return false;
+    for (const m of setA) {
+      if (!setB.has(m)) return false;
+    }
+  }
+  return true;
 }
 
 function rebuildDjxslPlayableSets() {
   if (typeof state === 'undefined' || !state) return false;
   const prevIds = state.djxslPlayableIds instanceof Set ? state.djxslPlayableIds : new Set();
   const prevKeys = state.djxslPlayableKeys instanceof Set ? state.djxslPlayableKeys : new Set();
+  const prevModesById = state.djxslModesById instanceof Map ? state.djxslModesById : new Map();
+  const prevModesByKey = state.djxslModesByKey instanceof Map ? state.djxslModesByKey : new Map();
+  const draft = scanDjxslDraftStorage();
   const nextIds = new Set(djxslManifestIds);
-  scanDjxslDraftStorage().forEach(id => nextIds.add(id));
+  draft.ids.forEach(id => nextIds.add(id));
   const nextKeys = new Set(djxslManifestKeys);
-  let changed = nextIds.size !== prevIds.size || nextKeys.size !== prevKeys.size;
+  const nextModesById = cloneModeMap(djxslManifestModesById);
+  draft.modesById.forEach((modes, id) => {
+    if (!nextModesById.has(id)) nextModesById.set(id, new Set());
+    modes.forEach(m => nextModesById.get(id).add(m));
+  });
+  const nextModesByKey = cloneModeMap(djxslManifestModesByKey);
+  let changed = nextIds.size !== prevIds.size || nextKeys.size !== prevKeys.size
+    || !modeMapsEqual(nextModesById, prevModesById)
+    || !modeMapsEqual(nextModesByKey, prevModesByKey);
   if (!changed) {
     for (const id of nextIds) {
       if (!prevIds.has(id)) { changed = true; break; }
@@ -1065,6 +1114,10 @@ function rebuildDjxslPlayableSets() {
   }
   state.djxslPlayableIds = nextIds;
   state.djxslPlayableKeys = nextKeys;
+  state.djxslModesById = nextModesById;
+  state.djxslModesByKey = nextModesByKey;
+  state.djxslChartCountById = new Map(djxslManifestChartCountById);
+  state.djxslChartCountByKey = new Map(djxslManifestChartCountByKey);
   return changed;
 }
 
@@ -1081,17 +1134,41 @@ async function loadDjxslPlayableManifest() {
       const charts = Array.isArray(data && data.charts) ? data.charts : [];
       const ids = new Set();
       const keys = new Set();
+      const modesById = new Map();
+      const modesByKey = new Map();
+      const countById = new Map();
+      const countByKey = new Map();
       charts.forEach(chart => {
         if (!chart || typeof chart !== 'object') return;
         const songId = Number(chart.songId);
-        if (Number.isFinite(songId) && songId >= 0) ids.add(songId);
+        const mode = String(chart.mode || '').trim().toUpperCase();
+        if (Number.isFinite(songId) && songId >= 0) {
+          ids.add(songId);
+          countById.set(songId, (countById.get(songId) || 0) + 1);
+          if (mode) {
+            if (!modesById.has(songId)) modesById.set(songId, new Set());
+            modesById.get(songId).add(mode);
+          }
+        }
+        const seenChartKeys = new Set();
         [chart.rowKey, chart.songName, chart.displaySongName].forEach(val => {
           const text = String(val || '').trim();
-          if (text) keys.add(text);
+          if (!text || seenChartKeys.has(text)) return;
+          seenChartKeys.add(text);
+          keys.add(text);
+          countByKey.set(text, (countByKey.get(text) || 0) + 1);
+          if (mode) {
+            if (!modesByKey.has(text)) modesByKey.set(text, new Set());
+            modesByKey.get(text).add(mode);
+          }
         });
       });
       djxslManifestIds = ids;
       djxslManifestKeys = keys;
+      djxslManifestModesById = modesById;
+      djxslManifestModesByKey = modesByKey;
+      djxslManifestChartCountById = countById;
+      djxslManifestChartCountByKey = countByKey;
     }
   } catch (e) {
     // 兼容 file:// 或无清单环境，静默降级
@@ -1105,6 +1182,64 @@ async function loadDjxslPlayableManifest() {
       }
     }
   }
+}
+
+function getDjxslModesOfSong(song) {
+  const modeSet = new Set();
+  if (!song || typeof state === 'undefined' || !state) return [];
+  const songId = Number(song.song_id ?? song.songId);
+  if (Number.isFinite(songId) && songId >= 0 && state.djxslModesById instanceof Map) {
+    const set = state.djxslModesById.get(songId);
+    if (set instanceof Set) set.forEach(m => modeSet.add(m));
+  }
+  if (state.djxslModesByKey instanceof Map) {
+    [song.row_key, song.rowKey, song.song_name, song.songName, song.display_song_name, song.displaySongName].forEach(val => {
+      const text = String(val || '').trim();
+      if (!text) return;
+      const set = state.djxslModesByKey.get(text);
+      if (set instanceof Set) set.forEach(m => modeSet.add(m));
+    });
+  }
+  return Array.from(modeSet).sort();
+}
+
+function getDjxslChartCountOfSong(song) {
+  if (!song || typeof state === 'undefined' || !state) return 0;
+  let maxCount = 0;
+  const songId = Number(song.song_id ?? song.songId);
+  if (Number.isFinite(songId) && songId >= 0 && state.djxslChartCountById instanceof Map) {
+    maxCount = Math.max(maxCount, state.djxslChartCountById.get(songId) || 0);
+  }
+  if (state.djxslChartCountByKey instanceof Map) {
+    [song.row_key, song.rowKey, song.song_name, song.songName, song.display_song_name, song.displaySongName].forEach(val => {
+      const text = String(val || '').trim();
+      if (!text) return;
+      maxCount = Math.max(maxCount, state.djxslChartCountByKey.get(text) || 0);
+    });
+  }
+  return maxCount;
+}
+
+function buildDjxslBadgeLabel(song) {
+  const modes = getDjxslModesOfSong(song);
+  return modes.length ? `音游 ${modes.join('/')}` : '音游';
+}
+
+function buildDjxslScorePillHtml(song) {
+  if (typeof window === 'undefined' || !window.XSL_DJXSL_ARCHIVE || typeof window.XSL_DJXSL_ARCHIVE.getSongPlaySummary !== 'function') {
+    return '';
+  }
+  const summary = window.XSL_DJXSL_ARCHIVE.getSongPlaySummary(song);
+  if (!summary) return '';
+  const rawGrade = String(summary.bestGrade || 'C').trim().toUpperCase();
+  const grade = (rawGrade === 'S' || rawGrade === 'A' || rawGrade === 'B' || rawGrade === 'C') ? rawGrade : 'C';
+  const scoreText = Math.round(Number(summary.bestScore || 0)).toLocaleString('en-US');
+  const rateText = `${Number(summary.bestRate || 0).toFixed(2)}%`;
+  const titleParts = ['DJ.xsl 最高分'];
+  if (summary.playCount > 0) titleParts.push(`累计游玩 ${summary.playCount} 次`);
+  if (summary.clearStatus) titleParts.push(summary.clearStatus);
+  if (summary.modes && summary.modes.length) titleParts.push(`模式 ${summary.modes.join('/')}`);
+  return `<span class="djxsl-score-pill" title="${escHtml(titleParts.join(' · '))}"><span class="djxsl-score-grade grade-${grade.toLowerCase()}">${escHtml(grade)}</span><span class="djxsl-score-num">${escHtml(scoreText)}</span><span class="djxsl-score-rate">${escHtml(rateText)}</span></span>`;
 }
 
 function isSongDjxslPlayable(song) {
@@ -1168,9 +1303,11 @@ function getSongCardHtml(song) {
     ? `<button class="song-next-btn${isNextUp ? ' next-up' : ''}" data-play-next="${song.song_id}" title="${isNextUp ? '已经在播放列表的下一首' : '下一首播放：插到当前播放歌曲的下一位'}">${iconSvg('step-forward')}<span>下一首播放</span></button>`
     : '';
   const djxslPlayable = isSongDjxslPlayable(song);
+  const djxslBadgeLabel = djxslPlayable ? buildDjxslBadgeLabel(song) : '';
   const djxslBadgeHtml = djxslPlayable
-    ? '<span class="djxsl-deco-badge" title="支持 DJ.xsl 音游游玩"><svg class="djxsl-deco-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v7.6a2.2 2.2 0 1 1-1.2-1.96V5.1l7.4-1.8v6.2a2.2 2.2 0 1 1-1.2-1.96V4.9L5.5 6.1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>音游</span>'
+    ? `<span class="djxsl-deco-badge" title="支持 DJ.xsl 音游游玩"><svg class="djxsl-deco-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v7.6a2.2 2.2 0 1 1-1.2-1.96V5.1l7.4-1.8v6.2a2.2 2.2 0 1 1-1.2-1.96V4.9L5.5 6.1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>${escHtml(djxslBadgeLabel)}</span>`
     : '';
+  const djxslScorePillHtml = buildDjxslScorePillHtml(song);
   const djxslBtnHtml = djxslPlayable
     ? `<a class="song-djxsl-btn" href="${escHtml(`djxsl/?song=${encodeURIComponent(song.song_id)}&key=${encodeURIComponent(song.row_key || song.song_name || '')}&play=1`)}" data-djxsl-link="${escHtml(song.song_id)}" title="跳转到 DJ.xsl 打歌"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3.2l8.3 4.8-8.3 4.8V3.2z" fill="currentColor"/></svg><span>去打歌</span></a>`
     : '';
@@ -1209,6 +1346,7 @@ function getSongCardHtml(song) {
       <div class="badge-wrap">
         <button class="badge count" data-detail-song="${escHtml(song.song_name || song.row_key || '')}" data-detail-label="${escHtml(song.display_song_name || song.song_name || '')}" data-detail-count="${escHtml(song.sing_count || 0)}">次数 ${escHtml(song.sing_count || 0)}</button>
         ${badges.join('')}
+        ${djxslScorePillHtml}
       </div>
       ${statuses.length ? `<div class="status-wrap">${statusHtml}</div>` : ''}
       <div class="song-bottom">
@@ -3491,6 +3629,11 @@ function renderFavorites() {
     if (song.display_version) extraBadges.push(`<span class="badge">Ver. ${escHtml(song.display_version)}</span>`);
     getVisibleTypeLabels(song.type).forEach(type => extraBadges.push(`<span class="badge">${escHtml(type)}</span>`));
     if (song.importedManual) extraBadges.push('<span class="badge">导入</span>');
+    const djxslFavPlayable = isSongDjxslPlayable(song);
+    const djxslFavBadgeHtml = djxslFavPlayable
+      ? `<span class="djxsl-deco-badge" title="支持 DJ.xsl 音游游玩"><svg class="djxsl-deco-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v7.6a2.2 2.2 0 1 1-1.2-1.96V5.1l7.4-1.8v6.2a2.2 2.2 0 1 1-1.2-1.96V4.9L5.5 6.1" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>${escHtml(buildDjxslBadgeLabel(song))}</span>`
+      : '';
+    const djxslFavScorePillHtml = buildDjxslScorePillHtml(song);
     return `
       <div class="fav-item" data-favorite-key-item="${escHtml(song.key)}">
         <div class="fav-item-main">
@@ -3500,12 +3643,14 @@ function renderFavorites() {
             ${extraBadges.join('')}
             <span class="badge count">次数 ${escHtml(song.sing_count || 0)}</span>
             ${song.tone !== '' && song.tone !== null && song.tone !== undefined ? `<span class="badge tone">Tone ${escHtml(formatTone(song.tone))}</span>` : ''}
+            ${djxslFavBadgeHtml}
+            ${djxslFavScorePillHtml}
             ${days === null ? '' : `<span class="fav-item-days">${days} 天</span>`}
           </div>
           ${statuses.length ? `<div class="fav-item-status" style="margin-top:8px;">${statuses.map(item => `<span class="badge status">${escHtml(item)}</span>`).join('')}</div>` : ''}
           <div class="fav-item-actions">
             ${song.song_name || song.display_song_name ? `<button class="tool-btn" data-favorite-copy-key="${escHtml(song.key)}">复制歌名</button>` : ''}
-            ${isSongDjxslPlayable(song) ? `<a class="tool-btn song-djxsl-fav-btn" href="${escHtml(`djxsl/?song=${encodeURIComponent(song.song_id)}&key=${encodeURIComponent(song.row_key || song.song_name || '')}&play=1`)}" data-djxsl-link="${escHtml(song.song_id)}" title="跳转到 DJ.xsl 打歌">去打歌</a>` : ''}
+            ${djxslFavPlayable ? `<a class="tool-btn song-djxsl-fav-btn" href="${escHtml(`djxsl/?song=${encodeURIComponent(song.song_id)}&key=${encodeURIComponent(song.row_key || song.song_name || '')}&play=1`)}" data-djxsl-link="${escHtml(song.song_id)}" title="跳转到 DJ.xsl 打歌">去打歌</a>` : ''}
           </div>
         </div>
         <button class="fav-item-remove" data-favorite-remove-key="${escHtml(song.key)}" title="移除">${iconSvg('close')}</button>
@@ -3624,10 +3769,52 @@ if (typeof window !== 'undefined') {
     }
     return list.length ? list[0] : null;
   };
+  const getDjxslDanProfile = () => {
+    const map = (typeof state !== 'undefined' && state && state.favoritesMap) ? state.favoritesMap : {};
+    const profile = map['djxsl:profile:v1'];
+    if (!profile || typeof profile !== 'object' || Array.isArray(profile)) return null;
+    return { ...profile };
+  };
+  const DJXSL_GRADE_RANK = { '': 0, C: 1, B: 2, A: 3, S: 4 };
+  const DJXSL_CLEAR_RANK = { '': 0, CLEAR: 1, 'MAX COMBO': 2, 'PERFECT PLAY': 3 };
+  const getDjxslSongPlaySummary = song => {
+    const scores = getDjxslSongScores(song);
+    if (!scores.length) return null;
+    let playCount = 0;
+    let bestScore = 0;
+    let bestRate = 0;
+    let bestGrade = '';
+    let clearStatus = '';
+    const modeSet = new Set(typeof getDjxslModesOfSong === 'function' ? getDjxslModesOfSong(song) : []);
+    scores.forEach(entry => {
+      playCount += Math.max(0, Number(entry.playCount || 0));
+      bestScore = Math.max(bestScore, Number(entry.bestScore ?? entry.score ?? 0));
+      bestRate = Math.max(bestRate, Number(entry.bestRate ?? entry.rate ?? 0));
+      const g = String(entry.bestGrade ?? entry.grade ?? '').trim().toUpperCase();
+      if ((DJXSL_GRADE_RANK[g] || 0) > (DJXSL_GRADE_RANK[bestGrade] || 0)) bestGrade = g;
+      const c = String(entry.clearStatus || '').trim().toUpperCase();
+      if ((DJXSL_CLEAR_RANK[c] || 0) > (DJXSL_CLEAR_RANK[clearStatus] || 0)) clearStatus = c;
+      const m = String(entry.mode || '').trim().toUpperCase();
+      if (m) modeSet.add(m);
+    });
+    if (playCount <= 0) playCount = scores.length;
+    const manifestChartCount = typeof getDjxslChartCountOfSong === 'function' ? getDjxslChartCountOfSong(song) : 0;
+    return {
+      playCount,
+      bestScore,
+      bestRate,
+      bestGrade,
+      clearStatus,
+      modes: Array.from(modeSet).sort(),
+      chartCount: Math.max(manifestChartCount, scores.length)
+    };
+  };
   window.XSL_DJXSL_ARCHIVE = {
     getSongScores: getDjxslSongScores,
     getBestSongScore: getBestDjxslSongScore,
-    getAllScores: getAllDjxslScores
+    getAllScores: getAllDjxslScores,
+    getDanProfile: getDjxslDanProfile,
+    getSongPlaySummary: getDjxslSongPlaySummary
   };
 }
 
@@ -5376,11 +5563,29 @@ function bindEvents() {
     }
   }, { passive: true });
   window.addEventListener('storage', event => {
-    if (event && typeof event.key === 'string' && event.key.startsWith('djxsl:draft:')) {
+    if (!event || typeof event.key !== 'string') return;
+    if (event.key.startsWith('djxsl:draft:')) {
       if (rebuildDjxslPlayableSets() && state.allSongs && state.allSongs.length) {
         renderSongs();
         renderFavorites();
       }
+      return;
+    }
+    if (event.key === FAVORITES_KEY) {
+      try {
+        const parsed = event.newValue ? JSON.parse(event.newValue) : {};
+        state.favoritesMap = normalizeFavoriteMap(parsed);
+        hydrateFavoriteList();
+        renderFavorites();
+        if (state.allSongs && state.allSongs.length) renderSongs();
+      } catch (e) {}
+      return;
+    }
+    if (event.key === FAV_CURRENT_KEY) {
+      state.favCurrentNameValue = String(event.newValue || '').trim();
+      updateFavCurrentNameUi();
+      renderFavorites();
+      if (state.allSongs && state.allSongs.length) renderSongs();
     }
   });
   // 打开一起听入口前先收起睡眠定时弹层，避免浮层叠加

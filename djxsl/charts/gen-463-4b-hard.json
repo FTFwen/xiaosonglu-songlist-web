@@ -1,0 +1,5973 @@
+{
+  "schemaVersion": 2,
+  "id": "gen-463-4b-hard",
+  "songId": 463,
+  "songName": "夜空中最亮的星",
+  "displaySongName": "夜空中最亮的星",
+  "rowKey": "夜空中最亮的星",
+  "artist": "逃跑计划",
+  "language": "中文",
+  "type": "",
+  "audioUrl": "assets/audio/song_463.m4a?v=f4d66aeac2bb",
+  "mode": "4B",
+  "difficulty": "HARD",
+  "level": 8,
+  "constant": 8.2,
+  "bpm": 107.7,
+  "offsetMs": 178.8,
+  "durationMs": 251840,
+  "generator": "pattern-grammar",
+  "handcrafted": false,
+  "author": "DJ.xsl Chart Generator (pattern-grammar)",
+  "chartComment": "《夜空中最亮的星》4B HARD（舒适手型语法编排）：融入顺滑 Catch 滑键阶梯、Side Hold 飞翼长按与副歌 Critical 重音。",
+  "sections": [
+    {
+      "label": "intro",
+      "startMs": 179,
+      "endMs": 15778,
+      "startBar": 1,
+      "endBar": 7
+    },
+    {
+      "label": "verse",
+      "startMs": 15778,
+      "endMs": 53661,
+      "startBar": 8,
+      "endBar": 24
+    },
+    {
+      "label": "chorus",
+      "startMs": 53661,
+      "endMs": 78173,
+      "startBar": 25,
+      "endBar": 35
+    },
+    {
+      "label": "pre-chorus",
+      "startMs": 78173,
+      "endMs": 87087,
+      "startBar": 36,
+      "endBar": 39
+    },
+    {
+      "label": "verse",
+      "startMs": 87087,
+      "endMs": 136112,
+      "startBar": 40,
+      "endBar": 61
+    },
+    {
+      "label": "pre-chorus",
+      "startMs": 136112,
+      "endMs": 145026,
+      "startBar": 62,
+      "endBar": 65
+    },
+    {
+      "label": "chorus",
+      "startMs": 145026,
+      "endMs": 156168,
+      "startBar": 66,
+      "endBar": 70
+    },
+    {
+      "label": "pre-chorus",
+      "startMs": 156168,
+      "endMs": 167310,
+      "startBar": 71,
+      "endBar": 75
+    },
+    {
+      "label": "bridge",
+      "startMs": 167310,
+      "endMs": 187365,
+      "startBar": 76,
+      "endBar": 84
+    },
+    {
+      "label": "chorus",
+      "startMs": 187365,
+      "endMs": 218563,
+      "startBar": 85,
+      "endBar": 98
+    },
+    {
+      "label": "verse",
+      "startMs": 218563,
+      "endMs": 231934,
+      "startBar": 99,
+      "endBar": 104
+    },
+    {
+      "label": "outro",
+      "startMs": 231934,
+      "endMs": 251840,
+      "startBar": 105,
+      "endBar": 112
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "timeMs": 9092,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 10137
+    },
+    {
+      "id": "n2",
+      "timeMs": 11321,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n3",
+      "timeMs": 13549,
+      "lane": 2,
+      "type": "critical"
+    },
+    {
+      "id": "n4",
+      "timeMs": 15778,
+      "lane": 3,
+      "type": "critical"
+    },
+    {
+      "id": "n5",
+      "timeMs": 16892,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n6",
+      "timeMs": 17449,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 17936
+    },
+    {
+      "id": "n7",
+      "timeMs": 18006,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 18493
+    },
+    {
+      "id": "n8",
+      "timeMs": 18563,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 19050
+    },
+    {
+      "id": "n9",
+      "timeMs": 18842,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n10",
+      "timeMs": 19120,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 19607
+    },
+    {
+      "id": "n11",
+      "timeMs": 19677,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n12",
+      "timeMs": 20235,
+      "lane": 3,
+      "type": "critical"
+    },
+    {
+      "id": "n13",
+      "timeMs": 20792,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 21279
+    },
+    {
+      "id": "n14",
+      "timeMs": 21349,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n15",
+      "timeMs": 22463,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 22950
+    },
+    {
+      "id": "n16",
+      "timeMs": 23577,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 24064
+    },
+    {
+      "id": "n17",
+      "timeMs": 24134,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n18",
+      "timeMs": 24552,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n19",
+      "timeMs": 24691,
+      "lane": 2,
+      "type": "critical"
+    },
+    {
+      "id": "n20",
+      "timeMs": 26363,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 26850
+    },
+    {
+      "id": "n21",
+      "timeMs": 26920,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 27407
+    },
+    {
+      "id": "n22",
+      "timeMs": 27477,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 27964
+    },
+    {
+      "id": "n23",
+      "timeMs": 27616,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n24",
+      "timeMs": 28034,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n25",
+      "timeMs": 28313,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n26",
+      "timeMs": 28591,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 29078
+    },
+    {
+      "id": "n27",
+      "timeMs": 29148,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 29635
+    },
+    {
+      "id": "n28",
+      "timeMs": 29287,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n29",
+      "timeMs": 29705,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 30192
+    },
+    {
+      "id": "n30",
+      "timeMs": 29845,
+      "lane": 3,
+      "type": "critical"
+    },
+    {
+      "id": "n31",
+      "timeMs": 30262,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 30749
+    },
+    {
+      "id": "n32",
+      "timeMs": 30819,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 31306
+    },
+    {
+      "id": "n33",
+      "timeMs": 30959,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n34",
+      "timeMs": 31098,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n35",
+      "timeMs": 31377,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n36",
+      "timeMs": 31934,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 32421
+    },
+    {
+      "id": "n37",
+      "timeMs": 32491,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 32978
+    },
+    {
+      "id": "n38",
+      "timeMs": 33048,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n39",
+      "timeMs": 33605,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n40",
+      "timeMs": 34301,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n41",
+      "timeMs": 35276,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 35763
+    },
+    {
+      "id": "n42",
+      "timeMs": 35555,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n43",
+      "timeMs": 35833,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 36320
+    },
+    {
+      "id": "n44",
+      "timeMs": 36390,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 36877
+    },
+    {
+      "id": "n45",
+      "timeMs": 36669,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n46",
+      "timeMs": 36948,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 37435
+    },
+    {
+      "id": "n47",
+      "timeMs": 37505,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 37992
+    },
+    {
+      "id": "n48",
+      "timeMs": 38062,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n49",
+      "timeMs": 38619,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 39106
+    },
+    {
+      "id": "n50",
+      "timeMs": 39176,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n51",
+      "timeMs": 39733,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 40220
+    },
+    {
+      "id": "n52",
+      "timeMs": 40290,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 40777
+    },
+    {
+      "id": "n53",
+      "timeMs": 40847,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 41334
+    },
+    {
+      "id": "n54",
+      "timeMs": 41126,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n55",
+      "timeMs": 41404,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 41891
+    },
+    {
+      "id": "n56",
+      "timeMs": 41544,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n57",
+      "timeMs": 41962,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 42449
+    },
+    {
+      "id": "n58",
+      "timeMs": 42519,
+      "lane": 2,
+      "type": "critical"
+    },
+    {
+      "id": "n59",
+      "timeMs": 43076,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n60",
+      "timeMs": 44190,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 44677
+    },
+    {
+      "id": "n61",
+      "timeMs": 44747,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 45234
+    },
+    {
+      "id": "n62",
+      "timeMs": 45304,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 45791
+    },
+    {
+      "id": "n63",
+      "timeMs": 45583,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n64",
+      "timeMs": 45861,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n65",
+      "timeMs": 46418,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 46905
+    },
+    {
+      "id": "n66",
+      "timeMs": 46697,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n67",
+      "timeMs": 46975,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 47462
+    },
+    {
+      "id": "n68",
+      "timeMs": 47533,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 48020
+    },
+    {
+      "id": "n69",
+      "timeMs": 48090,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 48577
+    },
+    {
+      "id": "n70",
+      "timeMs": 48368,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n71",
+      "timeMs": 48647,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 49134
+    },
+    {
+      "id": "n72",
+      "timeMs": 48925,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n73",
+      "timeMs": 49204,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 49691
+    },
+    {
+      "id": "n74",
+      "timeMs": 49482,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n75",
+      "timeMs": 49761,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 50248
+    },
+    {
+      "id": "n76",
+      "timeMs": 50318,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 50805
+    },
+    {
+      "id": "n77",
+      "timeMs": 50875,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 51362
+    },
+    {
+      "id": "n78",
+      "timeMs": 51154,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n79",
+      "timeMs": 51432,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 51919
+    },
+    {
+      "id": "n80",
+      "timeMs": 51711,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n81",
+      "timeMs": 51989,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n82",
+      "timeMs": 52268,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n83",
+      "timeMs": 52546,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 53033
+    },
+    {
+      "id": "n84",
+      "timeMs": 52825,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n85",
+      "timeMs": 53104,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 53591
+    },
+    {
+      "id": "n86",
+      "timeMs": 53382,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n87",
+      "timeMs": 53661,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 54148
+    },
+    {
+      "id": "n88",
+      "timeMs": 53800,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n89",
+      "timeMs": 53800,
+      "lane": "L",
+      "type": "side_hold",
+      "endMs": 54858
+    },
+    {
+      "id": "n90",
+      "timeMs": 53939,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n91",
+      "timeMs": 54079,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n92",
+      "timeMs": 54218,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n93",
+      "timeMs": 54357,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n94",
+      "timeMs": 54496,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n95",
+      "timeMs": 54636,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n96",
+      "timeMs": 54775,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n97",
+      "timeMs": 54914,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n98",
+      "timeMs": 55053,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n99",
+      "timeMs": 55053,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n100",
+      "timeMs": 55193,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n101",
+      "timeMs": 55332,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n102",
+      "timeMs": 55471,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n103",
+      "timeMs": 55611,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n104",
+      "timeMs": 55750,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n105",
+      "timeMs": 55889,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n106",
+      "timeMs": 56028,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n107",
+      "timeMs": 56168,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n108",
+      "timeMs": 56307,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n109",
+      "timeMs": 56446,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n110",
+      "timeMs": 56446,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n111",
+      "timeMs": 56585,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n112",
+      "timeMs": 56725,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n113",
+      "timeMs": 56864,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n114",
+      "timeMs": 57003,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n115",
+      "timeMs": 57143,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n116",
+      "timeMs": 57282,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n117",
+      "timeMs": 57421,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n118",
+      "timeMs": 57560,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n119",
+      "timeMs": 57560,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n120",
+      "timeMs": 57700,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n121",
+      "timeMs": 57839,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n122",
+      "timeMs": 57978,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n123",
+      "timeMs": 58118,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n124",
+      "timeMs": 58257,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n125",
+      "timeMs": 58396,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n126",
+      "timeMs": 58535,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n127",
+      "timeMs": 58675,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n128",
+      "timeMs": 58814,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n129",
+      "timeMs": 58953,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n130",
+      "timeMs": 59092,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n131",
+      "timeMs": 59232,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n132",
+      "timeMs": 59371,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n133",
+      "timeMs": 59510,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n134",
+      "timeMs": 59510,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n135",
+      "timeMs": 59650,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n136",
+      "timeMs": 59789,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n137",
+      "timeMs": 59928,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n138",
+      "timeMs": 60067,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n139",
+      "timeMs": 60207,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n140",
+      "timeMs": 60346,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n141",
+      "timeMs": 60485,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n142",
+      "timeMs": 60624,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n143",
+      "timeMs": 60624,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n144",
+      "timeMs": 60764,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n145",
+      "timeMs": 60903,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n146",
+      "timeMs": 61042,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n147",
+      "timeMs": 61182,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n148",
+      "timeMs": 61321,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n149",
+      "timeMs": 61460,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n150",
+      "timeMs": 61599,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n151",
+      "timeMs": 61739,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n152",
+      "timeMs": 61739,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n153",
+      "timeMs": 61878,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n154",
+      "timeMs": 62017,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n155",
+      "timeMs": 62157,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n156",
+      "timeMs": 62296,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n157",
+      "timeMs": 62435,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n158",
+      "timeMs": 62574,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n159",
+      "timeMs": 62714,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n160",
+      "timeMs": 62853,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n161",
+      "timeMs": 62853,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n162",
+      "timeMs": 62992,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n163",
+      "timeMs": 63131,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n164",
+      "timeMs": 63271,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n165",
+      "timeMs": 63410,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n166",
+      "timeMs": 63549,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n167",
+      "timeMs": 63689,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n168",
+      "timeMs": 63828,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n169",
+      "timeMs": 63967,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n170",
+      "timeMs": 64106,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n171",
+      "timeMs": 64246,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n172",
+      "timeMs": 64246,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n173",
+      "timeMs": 64385,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n174",
+      "timeMs": 64524,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n175",
+      "timeMs": 64663,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n176",
+      "timeMs": 64803,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n177",
+      "timeMs": 64942,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n178",
+      "timeMs": 65081,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n179",
+      "timeMs": 65221,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n180",
+      "timeMs": 65360,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n181",
+      "timeMs": 65499,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n182",
+      "timeMs": 65638,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n183",
+      "timeMs": 65778,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n184",
+      "timeMs": 65917,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n185",
+      "timeMs": 66056,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n186",
+      "timeMs": 66196,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n187",
+      "timeMs": 66335,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n188",
+      "timeMs": 66474,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n189",
+      "timeMs": 66613,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n190",
+      "timeMs": 66753,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n191",
+      "timeMs": 66892,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n192",
+      "timeMs": 67031,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n193",
+      "timeMs": 67031,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n194",
+      "timeMs": 67170,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n195",
+      "timeMs": 67310,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n196",
+      "timeMs": 67449,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n197",
+      "timeMs": 67588,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n198",
+      "timeMs": 67728,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n199",
+      "timeMs": 67867,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n200",
+      "timeMs": 68006,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n201",
+      "timeMs": 68145,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n202",
+      "timeMs": 68285,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n203",
+      "timeMs": 68424,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n204",
+      "timeMs": 68563,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n205",
+      "timeMs": 68702,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n206",
+      "timeMs": 68702,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n207",
+      "timeMs": 68842,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n208",
+      "timeMs": 68981,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n209",
+      "timeMs": 69120,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n210",
+      "timeMs": 69260,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n211",
+      "timeMs": 69399,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n212",
+      "timeMs": 69538,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n213",
+      "timeMs": 69677,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n214",
+      "timeMs": 69817,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n215",
+      "timeMs": 69956,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n216",
+      "timeMs": 70095,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n217",
+      "timeMs": 70235,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n218",
+      "timeMs": 70374,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n219",
+      "timeMs": 70513,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n220",
+      "timeMs": 70652,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n221",
+      "timeMs": 70652,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n222",
+      "timeMs": 70792,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n223",
+      "timeMs": 70931,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n224",
+      "timeMs": 71070,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n225",
+      "timeMs": 71209,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n226",
+      "timeMs": 71349,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n227",
+      "timeMs": 71488,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n228",
+      "timeMs": 71627,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n229",
+      "timeMs": 71767,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n230",
+      "timeMs": 71767,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n231",
+      "timeMs": 71906,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n232",
+      "timeMs": 72045,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n233",
+      "timeMs": 72184,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n234",
+      "timeMs": 72324,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n235",
+      "timeMs": 72463,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n236",
+      "timeMs": 72602,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n237",
+      "timeMs": 72741,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n238",
+      "timeMs": 72881,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n239",
+      "timeMs": 73020,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n240",
+      "timeMs": 73159,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n241",
+      "timeMs": 73299,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n242",
+      "timeMs": 73438,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n243",
+      "timeMs": 73438,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n244",
+      "timeMs": 73577,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n245",
+      "timeMs": 73716,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n246",
+      "timeMs": 73856,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n247",
+      "timeMs": 73995,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n248",
+      "timeMs": 74134,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n249",
+      "timeMs": 74274,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n250",
+      "timeMs": 74413,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n251",
+      "timeMs": 74552,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n252",
+      "timeMs": 74691,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n253",
+      "timeMs": 74831,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n254",
+      "timeMs": 74970,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n255",
+      "timeMs": 75109,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n256",
+      "timeMs": 75109,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n257",
+      "timeMs": 75248,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n258",
+      "timeMs": 75388,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n259",
+      "timeMs": 75527,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n260",
+      "timeMs": 75666,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n261",
+      "timeMs": 75806,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n262",
+      "timeMs": 75945,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n263",
+      "timeMs": 76084,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n264",
+      "timeMs": 76223,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n265",
+      "timeMs": 76363,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n266",
+      "timeMs": 76502,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n267",
+      "timeMs": 76641,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n268",
+      "timeMs": 76780,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n269",
+      "timeMs": 76920,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n270",
+      "timeMs": 77059,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n271",
+      "timeMs": 77059,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n272",
+      "timeMs": 77198,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n273",
+      "timeMs": 77338,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n274",
+      "timeMs": 77477,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n275",
+      "timeMs": 77616,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n276",
+      "timeMs": 77755,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n277",
+      "timeMs": 77895,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n278",
+      "timeMs": 78034,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n279",
+      "timeMs": 78173,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 78660
+    },
+    {
+      "id": "n280",
+      "timeMs": 78173,
+      "lane": "R",
+      "type": "side_hold",
+      "endMs": 79231
+    },
+    {
+      "id": "n281",
+      "timeMs": 78452,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n282",
+      "timeMs": 78730,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n283",
+      "timeMs": 79009,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n284",
+      "timeMs": 79287,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n285",
+      "timeMs": 79566,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n286",
+      "timeMs": 79845,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n287",
+      "timeMs": 80123,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n288",
+      "timeMs": 80123,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n289",
+      "timeMs": 80402,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 80889
+    },
+    {
+      "id": "n290",
+      "timeMs": 80680,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n291",
+      "timeMs": 80959,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n292",
+      "timeMs": 81237,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n293",
+      "timeMs": 81516,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n294",
+      "timeMs": 81794,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n295",
+      "timeMs": 81794,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n296",
+      "timeMs": 82073,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n297",
+      "timeMs": 82352,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n298",
+      "timeMs": 82630,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 83117
+    },
+    {
+      "id": "n299",
+      "timeMs": 82909,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n300",
+      "timeMs": 83187,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n301",
+      "timeMs": 83466,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n302",
+      "timeMs": 83744,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n303",
+      "timeMs": 84023,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n304",
+      "timeMs": 84301,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n305",
+      "timeMs": 84580,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n306",
+      "timeMs": 84858,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 85345
+    },
+    {
+      "id": "n307",
+      "timeMs": 85137,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n308",
+      "timeMs": 85137,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n309",
+      "timeMs": 85416,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n310",
+      "timeMs": 85694,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n311",
+      "timeMs": 85973,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n312",
+      "timeMs": 86251,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n313",
+      "timeMs": 86251,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n314",
+      "timeMs": 86530,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n315",
+      "timeMs": 86808,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n316",
+      "timeMs": 87087,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 87574
+    },
+    {
+      "id": "n317",
+      "timeMs": 87365,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n318",
+      "timeMs": 87644,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 88131
+    },
+    {
+      "id": "n319",
+      "timeMs": 88201,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 88688
+    },
+    {
+      "id": "n320",
+      "timeMs": 88758,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 89245
+    },
+    {
+      "id": "n321",
+      "timeMs": 89037,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n322",
+      "timeMs": 89315,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n323",
+      "timeMs": 89872,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n324",
+      "timeMs": 90429,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n325",
+      "timeMs": 90987,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 91474
+    },
+    {
+      "id": "n326",
+      "timeMs": 91544,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 92031
+    },
+    {
+      "id": "n327",
+      "timeMs": 92101,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n328",
+      "timeMs": 93215,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 93702
+    },
+    {
+      "id": "n329",
+      "timeMs": 93772,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 94259
+    },
+    {
+      "id": "n330",
+      "timeMs": 94329,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 94816
+    },
+    {
+      "id": "n331",
+      "timeMs": 94886,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 95373
+    },
+    {
+      "id": "n332",
+      "timeMs": 95443,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n333",
+      "timeMs": 96001,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 96488
+    },
+    {
+      "id": "n334",
+      "timeMs": 96558,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 97045
+    },
+    {
+      "id": "n335",
+      "timeMs": 97115,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n336",
+      "timeMs": 97672,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 98159
+    },
+    {
+      "id": "n337",
+      "timeMs": 97950,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n338",
+      "timeMs": 98229,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 98716
+    },
+    {
+      "id": "n339",
+      "timeMs": 98507,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n340",
+      "timeMs": 98786,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 99273
+    },
+    {
+      "id": "n341",
+      "timeMs": 99065,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n342",
+      "timeMs": 99343,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 99830
+    },
+    {
+      "id": "n343",
+      "timeMs": 99622,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n344",
+      "timeMs": 99900,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 100387
+    },
+    {
+      "id": "n345",
+      "timeMs": 100457,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 100944
+    },
+    {
+      "id": "n346",
+      "timeMs": 101014,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n347",
+      "timeMs": 101572,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 102059
+    },
+    {
+      "id": "n348",
+      "timeMs": 102129,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 102616
+    },
+    {
+      "id": "n349",
+      "timeMs": 102268,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n350",
+      "timeMs": 102686,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 103173
+    },
+    {
+      "id": "n351",
+      "timeMs": 103104,
+      "lane": 3,
+      "type": "critical"
+    },
+    {
+      "id": "n352",
+      "timeMs": 103243,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 103730
+    },
+    {
+      "id": "n353",
+      "timeMs": 103800,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 104287
+    },
+    {
+      "id": "n354",
+      "timeMs": 104357,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 104844
+    },
+    {
+      "id": "n355",
+      "timeMs": 104636,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n356",
+      "timeMs": 104914,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n357",
+      "timeMs": 105471,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n358",
+      "timeMs": 106028,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 106515
+    },
+    {
+      "id": "n359",
+      "timeMs": 106585,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 107072
+    },
+    {
+      "id": "n360",
+      "timeMs": 106864,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n361",
+      "timeMs": 107143,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 107630
+    },
+    {
+      "id": "n362",
+      "timeMs": 107421,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n363",
+      "timeMs": 107700,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 108187
+    },
+    {
+      "id": "n364",
+      "timeMs": 107978,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n365",
+      "timeMs": 108257,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 108744
+    },
+    {
+      "id": "n366",
+      "timeMs": 108814,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 109301
+    },
+    {
+      "id": "n367",
+      "timeMs": 109092,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n368",
+      "timeMs": 109371,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 109858
+    },
+    {
+      "id": "n369",
+      "timeMs": 109650,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n370",
+      "timeMs": 109928,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 110415
+    },
+    {
+      "id": "n371",
+      "timeMs": 110207,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n372",
+      "timeMs": 110485,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 110972
+    },
+    {
+      "id": "n373",
+      "timeMs": 111042,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 111529
+    },
+    {
+      "id": "n374",
+      "timeMs": 111182,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n375",
+      "timeMs": 111599,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 112086
+    },
+    {
+      "id": "n376",
+      "timeMs": 112157,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 112644
+    },
+    {
+      "id": "n377",
+      "timeMs": 112714,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 113201
+    },
+    {
+      "id": "n378",
+      "timeMs": 113271,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n379",
+      "timeMs": 113828,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 114315
+    },
+    {
+      "id": "n380",
+      "timeMs": 114385,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n381",
+      "timeMs": 115499,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 115986
+    },
+    {
+      "id": "n382",
+      "timeMs": 115778,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n383",
+      "timeMs": 116056,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 116543
+    },
+    {
+      "id": "n384",
+      "timeMs": 116613,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 117100
+    },
+    {
+      "id": "n385",
+      "timeMs": 116892,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n386",
+      "timeMs": 117170,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 117657
+    },
+    {
+      "id": "n387",
+      "timeMs": 117728,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 118215
+    },
+    {
+      "id": "n388",
+      "timeMs": 118285,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 118772
+    },
+    {
+      "id": "n389",
+      "timeMs": 118702,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n390",
+      "timeMs": 118842,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 119329
+    },
+    {
+      "id": "n391",
+      "timeMs": 119399,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n392",
+      "timeMs": 119956,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 120443
+    },
+    {
+      "id": "n393",
+      "timeMs": 120513,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 121000
+    },
+    {
+      "id": "n394",
+      "timeMs": 120931,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n395",
+      "timeMs": 121070,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n396",
+      "timeMs": 121627,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 122114
+    },
+    {
+      "id": "n397",
+      "timeMs": 121906,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n398",
+      "timeMs": 122184,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 122671
+    },
+    {
+      "id": "n399",
+      "timeMs": 122324,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n400",
+      "timeMs": 122741,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n401",
+      "timeMs": 123299,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n402",
+      "timeMs": 123856,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 124343
+    },
+    {
+      "id": "n403",
+      "timeMs": 124413,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 124900
+    },
+    {
+      "id": "n404",
+      "timeMs": 124691,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n405",
+      "timeMs": 124970,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 125457
+    },
+    {
+      "id": "n406",
+      "timeMs": 125527,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n407",
+      "timeMs": 126084,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n408",
+      "timeMs": 126641,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 127128
+    },
+    {
+      "id": "n409",
+      "timeMs": 127198,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 127685
+    },
+    {
+      "id": "n410",
+      "timeMs": 127338,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n411",
+      "timeMs": 127755,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 128242
+    },
+    {
+      "id": "n412",
+      "timeMs": 128313,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 128800
+    },
+    {
+      "id": "n413",
+      "timeMs": 128870,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 129357
+    },
+    {
+      "id": "n414",
+      "timeMs": 129427,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 129914
+    },
+    {
+      "id": "n415",
+      "timeMs": 129845,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n416",
+      "timeMs": 129984,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 130471
+    },
+    {
+      "id": "n417",
+      "timeMs": 130541,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 131028
+    },
+    {
+      "id": "n418",
+      "timeMs": 131098,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n419",
+      "timeMs": 131655,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 132142
+    },
+    {
+      "id": "n420",
+      "timeMs": 132212,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 132699
+    },
+    {
+      "id": "n421",
+      "timeMs": 132769,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 133256
+    },
+    {
+      "id": "n422",
+      "timeMs": 132909,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n423",
+      "timeMs": 133326,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 133813
+    },
+    {
+      "id": "n424",
+      "timeMs": 133605,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n425",
+      "timeMs": 133884,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 134371
+    },
+    {
+      "id": "n426",
+      "timeMs": 134441,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 134928
+    },
+    {
+      "id": "n427",
+      "timeMs": 134719,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n428",
+      "timeMs": 134998,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 135485
+    },
+    {
+      "id": "n429",
+      "timeMs": 135137,
+      "lane": 2,
+      "type": "critical"
+    },
+    {
+      "id": "n430",
+      "timeMs": 135276,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n431",
+      "timeMs": 135555,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 136042
+    },
+    {
+      "id": "n432",
+      "timeMs": 135694,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n433",
+      "timeMs": 135833,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n434",
+      "timeMs": 136112,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 136599
+    },
+    {
+      "id": "n435",
+      "timeMs": 136251,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n436",
+      "timeMs": 136251,
+      "lane": "L",
+      "type": "side_hold",
+      "endMs": 137309
+    },
+    {
+      "id": "n437",
+      "timeMs": 136390,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n438",
+      "timeMs": 136530,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n439",
+      "timeMs": 136669,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n440",
+      "timeMs": 136948,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n441",
+      "timeMs": 137226,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n442",
+      "timeMs": 137365,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n443",
+      "timeMs": 137505,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n444",
+      "timeMs": 137644,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n445",
+      "timeMs": 137783,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n446",
+      "timeMs": 137923,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n447",
+      "timeMs": 138062,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n448",
+      "timeMs": 138340,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 138827
+    },
+    {
+      "id": "n449",
+      "timeMs": 138619,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n450",
+      "timeMs": 138897,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n451",
+      "timeMs": 139176,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n452",
+      "timeMs": 139455,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n453",
+      "timeMs": 139594,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n454",
+      "timeMs": 139733,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n455",
+      "timeMs": 139872,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n456",
+      "timeMs": 140012,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n457",
+      "timeMs": 140290,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n458",
+      "timeMs": 140569,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 141056
+    },
+    {
+      "id": "n459",
+      "timeMs": 140708,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n460",
+      "timeMs": 140847,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n461",
+      "timeMs": 141126,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n462",
+      "timeMs": 141404,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n463",
+      "timeMs": 141544,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n464",
+      "timeMs": 141683,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n465",
+      "timeMs": 141822,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n466",
+      "timeMs": 141962,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n467",
+      "timeMs": 142240,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n468",
+      "timeMs": 142519,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n469",
+      "timeMs": 142797,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 143284
+    },
+    {
+      "id": "n470",
+      "timeMs": 142936,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n471",
+      "timeMs": 143076,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n472",
+      "timeMs": 143354,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n473",
+      "timeMs": 143633,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n474",
+      "timeMs": 143772,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n475",
+      "timeMs": 143911,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n476",
+      "timeMs": 144051,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n477",
+      "timeMs": 144190,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n478",
+      "timeMs": 144329,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n479",
+      "timeMs": 144468,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n480",
+      "timeMs": 144608,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n481",
+      "timeMs": 144747,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n482",
+      "timeMs": 145026,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n483",
+      "timeMs": 145026,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n484",
+      "timeMs": 145165,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n485",
+      "timeMs": 145165,
+      "lane": "R",
+      "type": "side"
+    },
+    {
+      "id": "n486",
+      "timeMs": 145304,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n487",
+      "timeMs": 145443,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n488",
+      "timeMs": 145583,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n489",
+      "timeMs": 145722,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n490",
+      "timeMs": 145861,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n491",
+      "timeMs": 146001,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n492",
+      "timeMs": 146140,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n493",
+      "timeMs": 146279,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n494",
+      "timeMs": 146418,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n495",
+      "timeMs": 146558,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n496",
+      "timeMs": 146697,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n497",
+      "timeMs": 146836,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n498",
+      "timeMs": 146975,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n499",
+      "timeMs": 147115,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n500",
+      "timeMs": 147254,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n501",
+      "timeMs": 147254,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n502",
+      "timeMs": 147393,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n503",
+      "timeMs": 147533,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n504",
+      "timeMs": 147672,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n505",
+      "timeMs": 147811,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n506",
+      "timeMs": 147950,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n507",
+      "timeMs": 148090,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n508",
+      "timeMs": 148229,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n509",
+      "timeMs": 148368,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n510",
+      "timeMs": 148507,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n511",
+      "timeMs": 148647,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n512",
+      "timeMs": 148786,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n513",
+      "timeMs": 148925,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n514",
+      "timeMs": 149065,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n515",
+      "timeMs": 149204,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n516",
+      "timeMs": 149343,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n517",
+      "timeMs": 149482,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n518",
+      "timeMs": 149482,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n519",
+      "timeMs": 149482,
+      "lane": "L",
+      "type": "side"
+    },
+    {
+      "id": "n520",
+      "timeMs": 149622,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n521",
+      "timeMs": 149761,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n522",
+      "timeMs": 149900,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n523",
+      "timeMs": 150040,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n524",
+      "timeMs": 150179,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n525",
+      "timeMs": 150318,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n526",
+      "timeMs": 150457,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n527",
+      "timeMs": 150597,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n528",
+      "timeMs": 150736,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n529",
+      "timeMs": 150875,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n530",
+      "timeMs": 151014,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n531",
+      "timeMs": 151154,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n532",
+      "timeMs": 151293,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n533",
+      "timeMs": 151432,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n534",
+      "timeMs": 151572,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n535",
+      "timeMs": 151711,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n536",
+      "timeMs": 151850,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n537",
+      "timeMs": 151989,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n538",
+      "timeMs": 152129,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n539",
+      "timeMs": 152268,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n540",
+      "timeMs": 152407,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n541",
+      "timeMs": 152546,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n542",
+      "timeMs": 152686,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n543",
+      "timeMs": 152825,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n544",
+      "timeMs": 152964,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n545",
+      "timeMs": 153104,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n546",
+      "timeMs": 153243,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n547",
+      "timeMs": 153382,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n548",
+      "timeMs": 153521,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n549",
+      "timeMs": 153661,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n550",
+      "timeMs": 153800,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n551",
+      "timeMs": 153939,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n552",
+      "timeMs": 153939,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n553",
+      "timeMs": 154079,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n554",
+      "timeMs": 154218,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n555",
+      "timeMs": 154357,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n556",
+      "timeMs": 154496,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n557",
+      "timeMs": 154636,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n558",
+      "timeMs": 154775,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n559",
+      "timeMs": 154914,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n560",
+      "timeMs": 155053,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n561",
+      "timeMs": 155193,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n562",
+      "timeMs": 155332,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n563",
+      "timeMs": 155471,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n564",
+      "timeMs": 155611,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n565",
+      "timeMs": 155750,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n566",
+      "timeMs": 155889,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n567",
+      "timeMs": 156028,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n568",
+      "timeMs": 156168,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n569",
+      "timeMs": 156168,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n570",
+      "timeMs": 156168,
+      "lane": "R",
+      "type": "side_hold",
+      "endMs": 157226
+    },
+    {
+      "id": "n571",
+      "timeMs": 156446,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n572",
+      "timeMs": 156725,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n573",
+      "timeMs": 157003,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n574",
+      "timeMs": 157282,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n575",
+      "timeMs": 157560,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n576",
+      "timeMs": 157839,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n577",
+      "timeMs": 158118,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n578",
+      "timeMs": 158396,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n579",
+      "timeMs": 158396,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n580",
+      "timeMs": 158675,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n581",
+      "timeMs": 158953,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n582",
+      "timeMs": 159232,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n583",
+      "timeMs": 159510,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n584",
+      "timeMs": 159789,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n585",
+      "timeMs": 160067,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n586",
+      "timeMs": 160346,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n587",
+      "timeMs": 160624,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 161111
+    },
+    {
+      "id": "n588",
+      "timeMs": 160903,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n589",
+      "timeMs": 161182,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n590",
+      "timeMs": 161460,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n591",
+      "timeMs": 161739,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n592",
+      "timeMs": 162017,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n593",
+      "timeMs": 162296,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n594",
+      "timeMs": 162296,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n595",
+      "timeMs": 162574,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n596",
+      "timeMs": 162714,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n597",
+      "timeMs": 162853,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n598",
+      "timeMs": 163131,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n599",
+      "timeMs": 163410,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n600",
+      "timeMs": 163689,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n601",
+      "timeMs": 163967,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n602",
+      "timeMs": 164246,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n603",
+      "timeMs": 164385,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n604",
+      "timeMs": 164524,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n605",
+      "timeMs": 164663,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n606",
+      "timeMs": 164803,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n607",
+      "timeMs": 164942,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n608",
+      "timeMs": 165081,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 165568
+    },
+    {
+      "id": "n609",
+      "timeMs": 165360,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n610",
+      "timeMs": 165638,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n611",
+      "timeMs": 165917,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n612",
+      "timeMs": 165917,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n613",
+      "timeMs": 166196,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n614",
+      "timeMs": 166474,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n615",
+      "timeMs": 166753,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n616",
+      "timeMs": 167031,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n617",
+      "timeMs": 167310,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 167797
+    },
+    {
+      "id": "n618",
+      "timeMs": 167588,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n619",
+      "timeMs": 167867,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 168912
+    },
+    {
+      "id": "n620",
+      "timeMs": 168145,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n621",
+      "timeMs": 168424,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 169469
+    },
+    {
+      "id": "n622",
+      "timeMs": 168981,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 170026
+    },
+    {
+      "id": "n623",
+      "timeMs": 169538,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 170583
+    },
+    {
+      "id": "n624",
+      "timeMs": 169817,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n625",
+      "timeMs": 170095,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n626",
+      "timeMs": 170374,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n627",
+      "timeMs": 170652,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 171697
+    },
+    {
+      "id": "n628",
+      "timeMs": 171209,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 172254
+    },
+    {
+      "id": "n629",
+      "timeMs": 171767,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 172812
+    },
+    {
+      "id": "n630",
+      "timeMs": 172045,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n631",
+      "timeMs": 172881,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 173926
+    },
+    {
+      "id": "n632",
+      "timeMs": 173438,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n633",
+      "timeMs": 173716,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n634",
+      "timeMs": 173995,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 175040
+    },
+    {
+      "id": "n635",
+      "timeMs": 174552,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 175597
+    },
+    {
+      "id": "n636",
+      "timeMs": 174831,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n637",
+      "timeMs": 175109,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 176154
+    },
+    {
+      "id": "n638",
+      "timeMs": 175388,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n639",
+      "timeMs": 175666,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 176711
+    },
+    {
+      "id": "n640",
+      "timeMs": 176223,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 177268
+    },
+    {
+      "id": "n641",
+      "timeMs": 176780,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n642",
+      "timeMs": 177059,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n643",
+      "timeMs": 177338,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 178383
+    },
+    {
+      "id": "n644",
+      "timeMs": 177895,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 178940
+    },
+    {
+      "id": "n645",
+      "timeMs": 178452,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 179497
+    },
+    {
+      "id": "n646",
+      "timeMs": 178730,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n647",
+      "timeMs": 179566,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 180611
+    },
+    {
+      "id": "n648",
+      "timeMs": 179845,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n649",
+      "timeMs": 180123,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 181168
+    },
+    {
+      "id": "n650",
+      "timeMs": 180680,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 181725
+    },
+    {
+      "id": "n651",
+      "timeMs": 180959,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n652",
+      "timeMs": 181516,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n653",
+      "timeMs": 181794,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n654",
+      "timeMs": 182352,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 183397
+    },
+    {
+      "id": "n655",
+      "timeMs": 182909,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n656",
+      "timeMs": 183466,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 184511
+    },
+    {
+      "id": "n657",
+      "timeMs": 183744,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n658",
+      "timeMs": 184023,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 185068
+    },
+    {
+      "id": "n659",
+      "timeMs": 184580,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 185625
+    },
+    {
+      "id": "n660",
+      "timeMs": 185137,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 186182
+    },
+    {
+      "id": "n661",
+      "timeMs": 185416,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n662",
+      "timeMs": 185694,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 186739
+    },
+    {
+      "id": "n663",
+      "timeMs": 185973,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n664",
+      "timeMs": 186251,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 187296
+    },
+    {
+      "id": "n665",
+      "timeMs": 186530,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n666",
+      "timeMs": 186808,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 187853
+    },
+    {
+      "id": "n667",
+      "timeMs": 187365,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n668",
+      "timeMs": 187365,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n669",
+      "timeMs": 187365,
+      "lane": "L",
+      "type": "side_hold",
+      "endMs": 188423
+    },
+    {
+      "id": "n670",
+      "timeMs": 187505,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n671",
+      "timeMs": 187644,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n672",
+      "timeMs": 187783,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n673",
+      "timeMs": 187923,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n674",
+      "timeMs": 188062,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n675",
+      "timeMs": 188201,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n676",
+      "timeMs": 188340,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n677",
+      "timeMs": 188480,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n678",
+      "timeMs": 188480,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n679",
+      "timeMs": 188619,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n680",
+      "timeMs": 188758,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n681",
+      "timeMs": 188897,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n682",
+      "timeMs": 189037,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n683",
+      "timeMs": 189176,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n684",
+      "timeMs": 189315,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n685",
+      "timeMs": 189455,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n686",
+      "timeMs": 189594,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n687",
+      "timeMs": 189594,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n688",
+      "timeMs": 189733,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n689",
+      "timeMs": 189872,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n690",
+      "timeMs": 190012,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n691",
+      "timeMs": 190151,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n692",
+      "timeMs": 190290,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n693",
+      "timeMs": 190429,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n694",
+      "timeMs": 190569,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n695",
+      "timeMs": 190708,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n696",
+      "timeMs": 190847,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n697",
+      "timeMs": 190987,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n698",
+      "timeMs": 191126,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n699",
+      "timeMs": 191265,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n700",
+      "timeMs": 191265,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n701",
+      "timeMs": 191404,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n702",
+      "timeMs": 191544,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n703",
+      "timeMs": 191683,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n704",
+      "timeMs": 191822,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n705",
+      "timeMs": 191822,
+      "lane": "R",
+      "type": "side_hold",
+      "endMs": 192880
+    },
+    {
+      "id": "n706",
+      "timeMs": 191962,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n707",
+      "timeMs": 192101,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n708",
+      "timeMs": 192240,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n709",
+      "timeMs": 192379,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n710",
+      "timeMs": 192519,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n711",
+      "timeMs": 192658,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n712",
+      "timeMs": 192797,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n713",
+      "timeMs": 192936,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n714",
+      "timeMs": 192936,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n715",
+      "timeMs": 193076,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n716",
+      "timeMs": 193215,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n717",
+      "timeMs": 193354,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n718",
+      "timeMs": 193494,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n719",
+      "timeMs": 193633,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n720",
+      "timeMs": 193772,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n721",
+      "timeMs": 193911,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n722",
+      "timeMs": 194051,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n723",
+      "timeMs": 194051,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n724",
+      "timeMs": 194190,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n725",
+      "timeMs": 194329,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n726",
+      "timeMs": 194468,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n727",
+      "timeMs": 194608,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n728",
+      "timeMs": 194747,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n729",
+      "timeMs": 194886,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n730",
+      "timeMs": 195026,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n731",
+      "timeMs": 195165,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n732",
+      "timeMs": 195304,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n733",
+      "timeMs": 195443,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n734",
+      "timeMs": 195583,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n735",
+      "timeMs": 195722,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n736",
+      "timeMs": 195861,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n737",
+      "timeMs": 196001,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n738",
+      "timeMs": 196140,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n739",
+      "timeMs": 196279,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n740",
+      "timeMs": 196279,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n741",
+      "timeMs": 196418,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n742",
+      "timeMs": 196558,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n743",
+      "timeMs": 196697,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n744",
+      "timeMs": 196836,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n745",
+      "timeMs": 196975,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n746",
+      "timeMs": 197115,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n747",
+      "timeMs": 197254,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n748",
+      "timeMs": 197393,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n749",
+      "timeMs": 197533,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n750",
+      "timeMs": 197672,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n751",
+      "timeMs": 197672,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n752",
+      "timeMs": 197811,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n753",
+      "timeMs": 197950,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n754",
+      "timeMs": 198090,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n755",
+      "timeMs": 198229,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n756",
+      "timeMs": 198368,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n757",
+      "timeMs": 198507,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n758",
+      "timeMs": 198647,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n759",
+      "timeMs": 198786,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n760",
+      "timeMs": 198925,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n761",
+      "timeMs": 199065,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n762",
+      "timeMs": 199204,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n763",
+      "timeMs": 199343,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n764",
+      "timeMs": 199482,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n765",
+      "timeMs": 199622,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n766",
+      "timeMs": 199761,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n767",
+      "timeMs": 199900,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n768",
+      "timeMs": 200040,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n769",
+      "timeMs": 200179,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n770",
+      "timeMs": 200179,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n771",
+      "timeMs": 200318,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n772",
+      "timeMs": 200457,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n773",
+      "timeMs": 200597,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n774",
+      "timeMs": 200736,
+      "lane": 3,
+      "type": "critical"
+    },
+    {
+      "id": "n775",
+      "timeMs": 200875,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n776",
+      "timeMs": 201014,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n777",
+      "timeMs": 201154,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n778",
+      "timeMs": 201293,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n779",
+      "timeMs": 201432,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n780",
+      "timeMs": 201572,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n781",
+      "timeMs": 201711,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n782",
+      "timeMs": 201850,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n783",
+      "timeMs": 201989,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n784",
+      "timeMs": 202129,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n785",
+      "timeMs": 202268,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n786",
+      "timeMs": 202407,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n787",
+      "timeMs": 202546,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n788",
+      "timeMs": 202686,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n789",
+      "timeMs": 202825,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n790",
+      "timeMs": 202964,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n791",
+      "timeMs": 202964,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n792",
+      "timeMs": 203104,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n793",
+      "timeMs": 203243,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n794",
+      "timeMs": 203382,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n795",
+      "timeMs": 203521,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n796",
+      "timeMs": 203661,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n797",
+      "timeMs": 203800,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n798",
+      "timeMs": 203939,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n799",
+      "timeMs": 204079,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n800",
+      "timeMs": 204218,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n801",
+      "timeMs": 204357,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n802",
+      "timeMs": 204496,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n803",
+      "timeMs": 204636,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n804",
+      "timeMs": 204775,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n805",
+      "timeMs": 204914,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n806",
+      "timeMs": 205053,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n807",
+      "timeMs": 205193,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n808",
+      "timeMs": 205193,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n809",
+      "timeMs": 205332,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n810",
+      "timeMs": 205471,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n811",
+      "timeMs": 205611,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n812",
+      "timeMs": 205750,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n813",
+      "timeMs": 205889,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n814",
+      "timeMs": 206028,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n815",
+      "timeMs": 206168,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n816",
+      "timeMs": 206307,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n817",
+      "timeMs": 206446,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n818",
+      "timeMs": 206585,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n819",
+      "timeMs": 206725,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n820",
+      "timeMs": 206864,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n821",
+      "timeMs": 207003,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n822",
+      "timeMs": 207143,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n823",
+      "timeMs": 207282,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n824",
+      "timeMs": 207421,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n825",
+      "timeMs": 207560,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n826",
+      "timeMs": 207700,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n827",
+      "timeMs": 207839,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n828",
+      "timeMs": 207978,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n829",
+      "timeMs": 208118,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n830",
+      "timeMs": 208257,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n831",
+      "timeMs": 208396,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n832",
+      "timeMs": 208535,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n833",
+      "timeMs": 208675,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n834",
+      "timeMs": 208814,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n835",
+      "timeMs": 208953,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n836",
+      "timeMs": 209092,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n837",
+      "timeMs": 209232,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n838",
+      "timeMs": 209371,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n839",
+      "timeMs": 209510,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n840",
+      "timeMs": 209650,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n841",
+      "timeMs": 209650,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n842",
+      "timeMs": 209789,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n843",
+      "timeMs": 209928,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n844",
+      "timeMs": 210067,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n845",
+      "timeMs": 210207,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n846",
+      "timeMs": 210346,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n847",
+      "timeMs": 210485,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n848",
+      "timeMs": 210624,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n849",
+      "timeMs": 210764,
+      "lane": 0,
+      "type": "catch"
+    },
+    {
+      "id": "n850",
+      "timeMs": 210903,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n851",
+      "timeMs": 211042,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n852",
+      "timeMs": 211182,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n853",
+      "timeMs": 211321,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n854",
+      "timeMs": 211460,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n855",
+      "timeMs": 211599,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n856",
+      "timeMs": 211739,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n857",
+      "timeMs": 211878,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n858",
+      "timeMs": 211878,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n859",
+      "timeMs": 212017,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n860",
+      "timeMs": 212157,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n861",
+      "timeMs": 212296,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n862",
+      "timeMs": 212435,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n863",
+      "timeMs": 212574,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n864",
+      "timeMs": 212714,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n865",
+      "timeMs": 212853,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n866",
+      "timeMs": 212992,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n867",
+      "timeMs": 213131,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n868",
+      "timeMs": 213271,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n869",
+      "timeMs": 213410,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n870",
+      "timeMs": 213549,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n871",
+      "timeMs": 213689,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n872",
+      "timeMs": 213828,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n873",
+      "timeMs": 213967,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n874",
+      "timeMs": 214106,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n875",
+      "timeMs": 214106,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n876",
+      "timeMs": 214246,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n877",
+      "timeMs": 214385,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n878",
+      "timeMs": 214524,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n879",
+      "timeMs": 214663,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n880",
+      "timeMs": 214803,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n881",
+      "timeMs": 214942,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n882",
+      "timeMs": 215081,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n883",
+      "timeMs": 215221,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n884",
+      "timeMs": 215360,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n885",
+      "timeMs": 215499,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n886",
+      "timeMs": 215638,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n887",
+      "timeMs": 215778,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n888",
+      "timeMs": 215917,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n889",
+      "timeMs": 216056,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n890",
+      "timeMs": 216196,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n891",
+      "timeMs": 216335,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n892",
+      "timeMs": 216335,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n893",
+      "timeMs": 216474,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n894",
+      "timeMs": 216613,
+      "lane": 1,
+      "type": "catch"
+    },
+    {
+      "id": "n895",
+      "timeMs": 216753,
+      "lane": 2,
+      "type": "catch"
+    },
+    {
+      "id": "n896",
+      "timeMs": 216892,
+      "lane": 3,
+      "type": "catch"
+    },
+    {
+      "id": "n897",
+      "timeMs": 217031,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n898",
+      "timeMs": 217170,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n899",
+      "timeMs": 217310,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n900",
+      "timeMs": 217449,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n901",
+      "timeMs": 217588,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n902",
+      "timeMs": 217728,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n903",
+      "timeMs": 217867,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n904",
+      "timeMs": 218006,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n905",
+      "timeMs": 218145,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n906",
+      "timeMs": 218285,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n907",
+      "timeMs": 218424,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n908",
+      "timeMs": 218563,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 219050
+    },
+    {
+      "id": "n909",
+      "timeMs": 218842,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n910",
+      "timeMs": 219120,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 219607
+    },
+    {
+      "id": "n911",
+      "timeMs": 219260,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n912",
+      "timeMs": 219399,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n913",
+      "timeMs": 219677,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 220164
+    },
+    {
+      "id": "n914",
+      "timeMs": 219956,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n915",
+      "timeMs": 220235,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 220722
+    },
+    {
+      "id": "n916",
+      "timeMs": 220792,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 221279
+    },
+    {
+      "id": "n917",
+      "timeMs": 221070,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n918",
+      "timeMs": 221349,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 221836
+    },
+    {
+      "id": "n919",
+      "timeMs": 221627,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n920",
+      "timeMs": 221906,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n921",
+      "timeMs": 222184,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n922",
+      "timeMs": 222463,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 222950
+    },
+    {
+      "id": "n923",
+      "timeMs": 222741,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n924",
+      "timeMs": 223020,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 223507
+    },
+    {
+      "id": "n925",
+      "timeMs": 223299,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n926",
+      "timeMs": 223577,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n927",
+      "timeMs": 224134,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n928",
+      "timeMs": 225248,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n929",
+      "timeMs": 225806,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n930",
+      "timeMs": 227477,
+      "lane": 3,
+      "type": "critical"
+    },
+    {
+      "id": "n931",
+      "timeMs": 229148,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n932",
+      "timeMs": 229705,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n933",
+      "timeMs": 229845,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "id": "n934",
+      "timeMs": 230262,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "id": "n935",
+      "timeMs": 230819,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 231306
+    },
+    {
+      "id": "n936",
+      "timeMs": 231377,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 231864
+    },
+    {
+      "id": "n937",
+      "timeMs": 231934,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 232421
+    },
+    {
+      "id": "n938",
+      "timeMs": 234162,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 235207
+    },
+    {
+      "id": "n939",
+      "timeMs": 234301,
+      "lane": 1,
+      "type": "critical"
+    },
+    {
+      "id": "n940",
+      "timeMs": 235694,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "id": "n941",
+      "timeMs": 236390,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 237435
+    },
+    {
+      "id": "n942",
+      "timeMs": 238758,
+      "lane": 0,
+      "type": "critical"
+    },
+    {
+      "id": "n943",
+      "timeMs": 240847,
+      "lane": 0,
+      "type": "hold",
+      "endMs": 241334
+    },
+    {
+      "id": "n944",
+      "timeMs": 243076,
+      "lane": 1,
+      "type": "hold",
+      "endMs": 243563
+    },
+    {
+      "id": "n945",
+      "timeMs": 243911,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "id": "n946",
+      "timeMs": 244747,
+      "lane": 3,
+      "type": "hold",
+      "endMs": 245792
+    },
+    {
+      "id": "n947",
+      "timeMs": 245304,
+      "lane": 2,
+      "type": "hold",
+      "endMs": 246349
+    },
+    {
+      "id": "n948",
+      "timeMs": 247533,
+      "lane": 2,
+      "type": "critical"
+    }
+  ]
+}

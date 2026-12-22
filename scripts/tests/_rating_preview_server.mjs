@@ -15,12 +15,69 @@ import {
   onRequestPut as onFavPut,
   onRequestOptions as onFavOptions,
 } from '../../functions/api/fav/[name].js';
+import {
+  onRequestGet as onLbGet,
+  onRequestPut as onLbPut,
+  onRequestOptions as onLbOptions,
+} from '../../functions/api/djxsl/leaderboard.js';
 import { createTestBucket } from './_test-r2.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PORT = Number(process.env.PORT || 8099);
 const bucket = createTestBucket();
 const env = { xsl_buttons: bucket, RATING_IP_SALT: 'local-verify' };
+
+// 仅在本地预览服务器内存中预置排行榜演示对手（绝不写入生产 Function）
+async function seedPreviewLeaderboards() {
+  const now = new Date().toISOString();
+  const demoWorld = {
+    schemaVersion: 1,
+    updatedAt: now,
+    entries: [
+      { archiveName: '松风听雨', danRp: 5480, peakDanRp: 5560, danTierId: 'master_2', danTitle: '大师 II', rankedPlays: 128, clearedCharts: 24, avgRate: 97.62, updatedAt: now, visitorHash: 'demo-visitor-hash-master-2' },
+      { archiveName: '夜航星尘', danRp: 4290, peakDanRp: 4380, danTierId: 'diamond_3', danTitle: '星钻 III', rankedPlays: 86, clearedCharts: 19, avgRate: 95.84, updatedAt: now, visitorHash: 'demo-visitor-hash-diamond-3' },
+      { archiveName: '奶油苏打', danRp: 2810, peakDanRp: 2905, danTierId: 'gold_1', danTitle: '黄金 I', rankedPlays: 54, clearedCharts: 14, avgRate: 93.45, updatedAt: now, visitorHash: 'demo-visitor-hash-gold-1' },
+      { archiveName: '抹茶曲奇', danRp: 1210, peakDanRp: 1260, danTierId: 'pine_1', danTitle: '青松 I', rankedPlays: 31, clearedCharts: 9, avgRate: 90.28, updatedAt: now, visitorHash: 'demo-visitor-hash-pine-1' },
+      { archiveName: '薄荷茶铺', danRp: 640, peakDanRp: 690, danTierId: 'leaf_1', danTitle: '青叶 I', rankedPlays: 17, clearedCharts: 6, avgRate: 87.91, updatedAt: now, visitorHash: 'demo-visitor-hash-leaf-1' },
+      { archiveName: '初音小绿芽', danRp: 145, peakDanRp: 165, danTierId: 'sprout_2', danTitle: '新芽 II', rankedPlays: 5, clearedCharts: 3, avgRate: 84.36, updatedAt: now, visitorHash: 'demo-visitor-hash-sprout-2' },
+    ],
+  };
+  await bucket.put('djxsl/lb/v1/world.json', JSON.stringify(demoWorld));
+
+  let chartIds = [
+    'song-437-4b-prototype',
+    'song-463-4b-prototype',
+    'song-460-4b-prototype',
+    'song-358-4b-prototype',
+  ];
+  try {
+    const manifestPath = path.join(ROOT, 'djxsl', 'charts', 'index.json');
+    if (fs.existsSync(manifestPath)) {
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+      if (Array.isArray(manifest?.charts) && manifest.charts.length) {
+        chartIds = manifest.charts.slice(0, 4).map(c => String(c.id || '')).filter(Boolean);
+      }
+    }
+  } catch (err) { /* ignore fallback */ }
+
+  for (let i = 0; i < chartIds.length; i += 1) {
+    const chartId = chartIds[i];
+    const safeId = chartId.replace(/[^A-Za-z0-9._-]/g, '_');
+    const demoChart = {
+      schemaVersion: 1,
+      chartId,
+      updatedAt: now,
+      entries: [
+        { archiveName: '松风听雨', bestScore: 991240 - i * 1800, bestRate: 99.12 - i * 0.2, bestGrade: 'S', clearStatus: 'PERFECT PLAY', danRp: 5480, danTitle: '大师 II', updatedAt: now, visitorHash: 'demo-visitor-hash-master-2' },
+        { archiveName: '夜航星尘', bestScore: 964500 - i * 2200, bestRate: 96.45 - i * 0.3, bestGrade: 'S', clearStatus: 'MAX COMBO', danRp: 4290, danTitle: '星钻 III', updatedAt: now, visitorHash: 'demo-visitor-hash-diamond-3' },
+        { archiveName: '奶油苏打', bestScore: 928300 - i * 2500, bestRate: 92.83 - i * 0.4, bestGrade: 'A', clearStatus: 'CLEAR', danRp: 2810, danTitle: '黄金 I', updatedAt: now, visitorHash: 'demo-visitor-hash-gold-1' },
+        { archiveName: '抹茶曲奇', bestScore: 882400 - i * 3100, bestRate: 88.24 - i * 0.5, bestGrade: 'B', clearStatus: 'CLEAR', danRp: 1210, danTitle: '青松 I', updatedAt: now, visitorHash: 'demo-visitor-hash-pine-1' },
+      ],
+    };
+    await bucket.put(`djxsl/lb/v1/charts/${safeId}.json`, JSON.stringify(demoChart));
+  }
+}
+await seedPreviewLeaderboards();
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -88,6 +145,33 @@ async function handleFav(request, response, url) {
   response.end(text);
 }
 
+async function handleLeaderboard(request, response, url) {
+  const ip = url.searchParams.get('ip') || '203.0.113.7';
+  const headers = new Headers(request.headers);
+  headers.set('CF-Connecting-IP', ip);
+  const method = request.method;
+  const rawBody = ['GET', 'HEAD', 'OPTIONS'].includes(method) ? '' : await readBody(request);
+  const proxied = new Request(url.toString(), {
+    method,
+    headers,
+    body: rawBody && rawBody.length ? rawBody : undefined,
+    duplex: 'half',
+  });
+  const context = { request: proxied, env, params: {} };
+  const result = method === 'OPTIONS'
+    ? await onLbOptions(context)
+    : method === 'PUT'
+      ? await onLbPut(context)
+      : await onLbGet(context);
+  const text = result.body ? await result.text() : '';
+  if (process.env.LOG_REQUESTS) {
+    console.log(`[lb] ${method} ${url.search} => ${result.status}`);
+  }
+  const respHeaders = Object.fromEntries(result.headers.entries());
+  response.writeHead(result.status, respHeaders);
+  response.end(text);
+}
+
 function readBody(request) {
   return new Promise((resolve, reject) => {
     const chunks = [];
@@ -103,6 +187,7 @@ const server = http.createServer(async (request, response) => {
     if (process.env.LOG_REQUESTS) console.log(`[req] ${request.method} ${url.pathname}`);
     if (url.pathname === '/api/rating/song') return await handleRating(request, response, url);
     if (url.pathname.startsWith('/api/fav/')) return await handleFav(request, response, url);
+    if (url.pathname === '/api/djxsl/leaderboard') return await handleLeaderboard(request, response, url);
     if (url.pathname === '/__rating-store') {
       response.writeHead(200, { 'content-type': 'application/json' });
       return response.end(JSON.stringify({

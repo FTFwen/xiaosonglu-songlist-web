@@ -1,6 +1,12 @@
 // djxsl/js/archive-store.js
-// DJ.xsl 成绩持久化与主站中意存档（/api/fav/<name>）无损共用存储层
+// DJ.xsl 成绩持久化、段位档案与主站中意存档（/api/fav/<name>）无损共用存储层
 // 与主站 js/app.js 共用 localStorage 键与 favoriteMapSignature 协议，确保双向同步不丢失数据。
+
+import {
+  getDanTier,
+  computeRankedDelta,
+  singleChartSkillRating,
+} from './dan-rating.js?v=6';
 
 export const FAVORITES_KEY = 'favorites:shared';
 export const FAV_CURRENT_KEY = 'favorites:currentName';
@@ -10,9 +16,13 @@ export const FAV_API_BASE = '/api/fav/';
 export const FAV_NAME_MAX_LENGTH = 30;
 export const FAV_REQUEST_TIMEOUT_MS = 15000;
 
+export const LEADERBOARD_API_BASE = '/api/djxsl/leaderboard';
 export const DJXSL_PREFIX = 'djxsl:';
 export const DJXSL_SCORE_PREFIX = 'djxsl:score:';
 export const DJXSL_RECORD_TYPE = 'djxsl_score_v1';
+export const DJXSL_PROFILE_KEY = 'djxsl:profile:v1';
+export const DJXSL_PROFILE_RECORD_TYPE = 'djxsl_profile_v1';
+export const DJXSL_VISITOR_KEY = 'djxsl:visitor:v1';
 
 const MAX_KEY_LENGTH = 200;
 const MAX_SONG_FIELDS = 40;
@@ -61,6 +71,18 @@ function shortHashHex(text) {
     hash = Math.imul(hash, 0x01000193);
   }
   return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+function generateVisitorHex() {
+  const bytes = new Uint8Array(32);
+  if (typeof globalThis.crypto !== 'undefined' && typeof globalThis.crypto.getRandomValues === 'function') {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i += 1) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  return [...bytes].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
 function isValidKey(key) {
@@ -127,23 +149,35 @@ function toRoundNonNegInt(value, fallback = 0) {
   return Math.max(0, Math.round(num));
 }
 
+function toSignedInt(value, fallback = 0) {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.round(num);
+}
+
 function toRateNumber(value, fallback = 0) {
   const num = Number(value);
   if (!Number.isFinite(num)) return fallback;
   return Math.max(0, Math.min(100, Math.round(num * 100) / 100));
 }
 
-function pickNewerIso(a, b) {
+function compareIso(a, b) {
   const strA = typeof a === 'string' ? a : '';
   const strB = typeof b === 'string' ? b : '';
-  if (!strA) return strB;
-  if (!strB) return strA;
+  if (!strA && !strB) return 0;
+  if (!strA) return -1;
+  if (!strB) return 1;
   const tsA = Date.parse(strA);
   const tsB = Date.parse(strB);
   if (Number.isFinite(tsA) && Number.isFinite(tsB)) {
-    return tsB >= tsA ? strB : strA;
+    if (tsA === tsB) return 0;
+    return tsA > tsB ? 1 : -1;
   }
-  return strB >= strA ? strB : strA;
+  return strA.localeCompare(strB);
+}
+
+function pickNewerIso(a, b) {
+  return compareIso(b, a) >= 0 ? (typeof b === 'string' ? b : '') : (typeof a === 'string' ? a : '');
 }
 
 export function extractSongKey(chartOrSong) {
@@ -291,13 +325,57 @@ function isBetterGrade(candidate, current) {
   return (GRADE_RANK[normalizeGrade(candidate)] || 0) > (GRADE_RANK[normalizeGrade(current)] || 0);
 }
 
+function normalizeProfileRecord(raw) {
+  const danRp = toRoundNonNegInt(raw?.danRp, 0);
+  const tier = getDanTier(danRp);
+  const peakDanRp = Math.max(danRp, toRoundNonNegInt(raw?.peakDanRp, danRp));
+  return {
+    key: DJXSL_PROFILE_KEY,
+    recordType: DJXSL_PROFILE_RECORD_TYPE,
+    danRp,
+    peakDanRp,
+    danTierId: safeSliceUtf16(stripControlChars(raw?.danTierId || tier.id), 48) || tier.id,
+    danTitle: safeSliceUtf16(stripControlChars(raw?.danTitle || tier.title), 48) || tier.title,
+    rankedPlays: toRoundNonNegInt(raw?.rankedPlays, 0),
+    rankedWins: toRoundNonNegInt(raw?.rankedWins, 0),
+    totalPlayCount: toRoundNonNegInt(raw?.totalPlayCount, 0),
+    lastDeltaRp: toSignedInt(raw?.lastDeltaRp, 0),
+    updatedAt: safeSliceUtf16(String(raw?.updatedAt || ''), 64),
+  };
+}
+
+export function mergeProfileRecords(remoteRaw, localRaw) {
+  if (!remoteRaw && !localRaw) return normalizeProfileRecord({});
+  if (!remoteRaw) return normalizeProfileRecord(localRaw);
+  if (!localRaw) return normalizeProfileRecord(remoteRaw);
+  const remote = normalizeProfileRecord(remoteRaw);
+  const local = normalizeProfileRecord(localRaw);
+  const preferLocal = compareIso(local.updatedAt, remote.updatedAt) >= 0;
+  const latest = preferLocal ? local : remote;
+  const danRp = latest.danRp;
+  const tier = getDanTier(danRp);
+  return {
+    key: DJXSL_PROFILE_KEY,
+    recordType: DJXSL_PROFILE_RECORD_TYPE,
+    danRp,
+    peakDanRp: Math.max(remote.peakDanRp, local.peakDanRp, danRp),
+    danTierId: tier.id,
+    danTitle: tier.title,
+    rankedPlays: Math.max(remote.rankedPlays, local.rankedPlays),
+    rankedWins: Math.max(remote.rankedWins, local.rankedWins),
+    totalPlayCount: Math.max(remote.totalPlayCount, local.totalPlayCount),
+    lastDeltaRp: latest.lastDeltaRp,
+    updatedAt: pickNewerIso(remote.updatedAt, local.updatedAt),
+  };
+}
+
 function normalizeScoreRecord(key, raw) {
   if (!raw || typeof raw !== 'object') return null;
   const rawSongId = raw.songId ?? raw.song_id;
   const songId = (rawSongId !== null && rawSongId !== undefined && rawSongId !== '' && Number.isFinite(Number(rawSongId)))
     ? Number(rawSongId)
     : null;
-  return {
+  const rec = {
     key,
     recordType: DJXSL_RECORD_TYPE,
     chartId: safeSliceUtf16(String(raw.chartId ?? raw.id ?? ''), MAX_FIELD_STRING_LENGTH),
@@ -315,6 +393,16 @@ function normalizeScoreRecord(key, raw) {
     playCount: toRoundNonNegInt(raw.playCount, 0),
     updatedAt: safeSliceUtf16(String(raw.updatedAt || ''), 64),
   };
+  if (raw.lastScore !== undefined && raw.lastScore !== null) {
+    rec.lastScore = toRoundNonNegInt(raw.lastScore, rec.bestScore);
+  }
+  if (raw.lastRate !== undefined && raw.lastRate !== null) {
+    rec.lastRate = toRateNumber(raw.lastRate, rec.bestRate);
+  }
+  if (typeof raw.lastPlayedAt === 'string' && raw.lastPlayedAt) {
+    rec.lastPlayedAt = safeSliceUtf16(raw.lastPlayedAt, 64);
+  }
+  return rec;
 }
 
 function buildScoreCandidate(chart, result, nowIso) {
@@ -337,6 +425,9 @@ function buildScoreCandidate(chart, result, nowIso) {
     : null;
   const mode = safeSliceUtf16(stripControlChars(result?.mode ?? chart?.mode ?? '4B').toUpperCase(), 32) || '4B';
   const difficulty = safeSliceUtf16(stripControlChars(result?.difficulty ?? chart?.difficulty ?? 'NORMAL').toUpperCase(), 64) || 'NORMAL';
+  const playScore = toRoundNonNegInt(result?.score ?? result?.bestScore, 0);
+  const playRate = toRateNumber(result?.rate ?? result?.bestRate, 0);
+  const playedAt = safeSliceUtf16(String(result?.updatedAt || nowIso), 64);
 
   return {
     key,
@@ -348,13 +439,16 @@ function buildScoreCandidate(chart, result, nowIso) {
     mode,
     difficulty,
     level: toRoundNonNegInt(result?.level ?? chart?.level, 0),
-    bestScore: toRoundNonNegInt(result?.score ?? result?.bestScore, 0),
-    bestRate: toRateNumber(result?.rate ?? result?.bestRate, 0),
+    bestScore: playScore,
+    bestRate: playRate,
     bestGrade: normalizeGrade(result?.grade ?? result?.bestGrade),
     bestCombo: toRoundNonNegInt(result?.maxCombo ?? result?.bestCombo, 0),
     clearStatus: normalizeClearStatus(result?.status ?? result?.clearStatus),
     playCount: 1,
-    updatedAt: safeSliceUtf16(String(result?.updatedAt || nowIso), 64),
+    lastScore: playScore,
+    lastRate: playRate,
+    lastPlayedAt: playedAt,
+    updatedAt: playedAt,
   };
 }
 
@@ -369,16 +463,10 @@ export function mergeScoreRecords(baseRaw, incomingRaw) {
 
   const a = normalizeScoreRecord(key, baseRaw);
   const b = normalizeScoreRecord(key, incomingRaw);
+  const preferBTime = compareIso(b.lastPlayedAt || b.updatedAt, a.lastPlayedAt || a.updatedAt) >= 0;
+  const newer = preferBTime ? b : a;
 
-  const bestScore = Math.max(a.bestScore, b.bestScore);
-  const bestRate = Math.max(a.bestRate, b.bestRate);
-  const bestGrade = isBetterGrade(b.bestGrade, a.bestGrade) ? b.bestGrade : a.bestGrade;
-  const bestCombo = Math.max(a.bestCombo, b.bestCombo);
-  const clearStatus = isBetterClearStatus(b.clearStatus, a.clearStatus) ? b.clearStatus : a.clearStatus;
-  const playCount = Math.max(a.playCount, b.playCount);
-  const updatedAt = pickNewerIso(a.updatedAt, b.updatedAt);
-
-  return {
+  const merged = {
     key,
     recordType: DJXSL_RECORD_TYPE,
     chartId: b.chartId || a.chartId,
@@ -388,14 +476,18 @@ export function mergeScoreRecords(baseRaw, incomingRaw) {
     mode: b.mode || a.mode,
     difficulty: b.difficulty || a.difficulty,
     level: b.level > 0 ? b.level : a.level,
-    bestScore,
-    bestRate,
-    bestGrade,
-    bestCombo,
-    clearStatus,
-    playCount,
-    updatedAt,
+    bestScore: Math.max(a.bestScore, b.bestScore),
+    bestRate: Math.max(a.bestRate, b.bestRate),
+    bestGrade: isBetterGrade(b.bestGrade, a.bestGrade) ? b.bestGrade : a.bestGrade,
+    bestCombo: Math.max(a.bestCombo, b.bestCombo),
+    clearStatus: isBetterClearStatus(b.clearStatus, a.clearStatus) ? b.clearStatus : a.clearStatus,
+    playCount: Math.max(a.playCount, b.playCount),
+    updatedAt: pickNewerIso(a.updatedAt, b.updatedAt),
   };
+  if (newer.lastScore !== undefined) merged.lastScore = newer.lastScore;
+  if (newer.lastRate !== undefined) merged.lastRate = newer.lastRate;
+  if (newer.lastPlayedAt !== undefined) merged.lastPlayedAt = newer.lastPlayedAt;
+  return merged;
 }
 
 /**
@@ -428,16 +520,39 @@ function mergePlayIntoRecord(prevRaw, candidate) {
     bestCombo: Math.max(prev.bestCombo, candidate.bestCombo),
     clearStatus: isBetterClearStatus(candidate.clearStatus, prev.clearStatus) ? candidate.clearStatus : prev.clearStatus,
     playCount: prev.playCount + 1,
+    lastScore: candidate.lastScore,
+    lastRate: candidate.lastRate,
+    lastPlayedAt: candidate.lastPlayedAt,
     updatedAt: pickNewerIso(prev.updatedAt, candidate.updatedAt),
   };
 
   return { record: merged, isNewRecord };
 }
 
+function applyPlayToProfile(prevRaw, danUpdate, nowIso) {
+  const prev = normalizeProfileRecord(prevRaw);
+  const nextRp = danUpdate && danUpdate.applied ? danUpdate.nextRp : prev.danRp;
+  const nextTier = getDanTier(nextRp);
+  return {
+    key: DJXSL_PROFILE_KEY,
+    recordType: DJXSL_PROFILE_RECORD_TYPE,
+    danRp: nextRp,
+    peakDanRp: Math.max(prev.peakDanRp, nextRp),
+    danTierId: nextTier.id,
+    danTitle: nextTier.title,
+    rankedPlays: prev.rankedPlays + (danUpdate && danUpdate.applied ? 1 : 0),
+    rankedWins: prev.rankedWins + (danUpdate && danUpdate.applied && danUpdate.deltaRp >= 0 ? 1 : 0),
+    totalPlayCount: prev.totalPlayCount + 1,
+    lastDeltaRp: danUpdate && danUpdate.applied ? danUpdate.deltaRp : prev.lastDeltaRp,
+    updatedAt: nowIso,
+  };
+}
+
 /**
  * 合并远程与本地 favorites:shared 映射：
  * - 非 djxsl: 收藏键：保留远程与本地所有键（键冲突时以远程为主，可通过 preferLocalFavorites 切换）
  * - djxsl:score:* 成绩键：按最高成绩合并，playCount 取较大值
+ * - djxsl:profile:v1 段位档案：按最新 updatedAt 取当前段位分，保留最大 peakDanRp / totalPlayCount
  * - 其他 djxsl:* 键：保留双方内容，冲突时以本地最新为准
  */
 export function mergeFavoriteMaps(remoteRaw, localRaw, { preferLocalFavorites = false } = {}) {
@@ -454,7 +569,9 @@ export function mergeFavoriteMaps(remoteRaw, localRaw, { preferLocalFavorites = 
       merged[key] = { ...local[key] };
       continue;
     }
-    if (key.startsWith(DJXSL_SCORE_PREFIX)) {
+    if (key === DJXSL_PROFILE_KEY) {
+      merged[key] = mergeProfileRecords(merged[key], local[key]);
+    } else if (key.startsWith(DJXSL_SCORE_PREFIX)) {
       merged[key] = mergeScoreRecords(merged[key], local[key]);
     } else if (key.startsWith(DJXSL_PREFIX)) {
       merged[key] = { ...merged[key], ...local[key] };
@@ -542,12 +659,14 @@ function compareScoresDesc(a, b) {
 export class DJXSLArchiveStore {
   constructor(options = {}) {
     this.apiBase = String(options.apiBase || FAV_API_BASE);
+    this.leaderboardApiBase = String(options.leaderboardApiBase || LEADERBOARD_API_BASE);
     this.storage = options.storage !== undefined ? options.storage : getDefaultStorage();
     this.fetchImpl = options.fetchImpl !== undefined ? options.fetchImpl : getDefaultFetch();
     this.timeoutMs = Math.max(1000, Number(options.timeoutMs) || FAV_REQUEST_TIMEOUT_MS);
     this.maxConflictRetries = Number.isInteger(options.maxConflictRetries) && options.maxConflictRetries >= 0
       ? options.maxConflictRetries
       : DEFAULT_CONFLICT_RETRIES;
+    this._memoryVisitorId = '';
   }
 
   _storageGetRaw(key) {
@@ -573,6 +692,32 @@ export class DJXSLArchiveStore {
     } catch (err) {
       return false;
     }
+  }
+
+  getOrCreateVisitorId() {
+    if (this.storage && typeof this.storage.getItem === 'function') {
+      try {
+        const raw = this.storage.getItem(DJXSL_VISITOR_KEY);
+        if (typeof raw === 'string' && raw.trim()) {
+          let val = raw.trim();
+          if (val.startsWith('"') && val.endsWith('"')) {
+            try { val = JSON.parse(val); } catch (e) { /* ignore */ }
+          }
+          if (typeof val === 'string' && /^[a-f0-9]{32,128}$/i.test(val)) {
+            return val;
+          }
+        }
+      } catch (err) { /* ignore */ }
+    }
+    if (this._memoryVisitorId) return this._memoryVisitorId;
+    const generated = generateVisitorHex();
+    this._memoryVisitorId = generated;
+    if (this.storage && typeof this.storage.setItem === 'function') {
+      try {
+        this.storage.setItem(DJXSL_VISITOR_KEY, generated);
+      } catch (err) { /* ignore */ }
+    }
+    return generated;
   }
 
   getActiveArchiveName() {
@@ -613,6 +758,15 @@ export class DJXSLArchiveStore {
       }
     }
     return normalized;
+  }
+
+  getDanProfile() {
+    const map = this.readFavoritesMap();
+    const profile = normalizeProfileRecord(map[DJXSL_PROFILE_KEY]);
+    return {
+      ...profile,
+      danTier: getDanTier(profile.danRp),
+    };
   }
 
   async _request(url, options = {}) {
@@ -828,7 +982,85 @@ export class DJXSLArchiveStore {
     };
   }
 
-  async recordPlayResult(chart, result) {
+  _computeLeaderboardStatsFromMap(map) {
+    let clearedCharts = 0;
+    let rateSum = 0;
+    let rateCount = 0;
+    for (const key of Object.keys(map || {})) {
+      if (!key.startsWith(DJXSL_SCORE_PREFIX)) continue;
+      const rec = map[key];
+      if (!rec || typeof rec !== 'object') continue;
+      const status = String(rec.clearStatus || '').toUpperCase();
+      if (status === 'CLEAR' || status === 'MAX COMBO' || status === 'PERFECT PLAY') clearedCharts += 1;
+      const r = Number(rec.bestRate);
+      if (Number.isFinite(r) && r > 0) {
+        rateSum += r;
+        rateCount += 1;
+      }
+    }
+    const avgRate = rateCount ? Math.round((rateSum / rateCount) * 100) / 100 : 0;
+    return { clearedCharts, avgRate };
+  }
+
+  async _reportLeaderboardBestEffort({ archiveName, profile, map, candidate }) {
+    if (!this.fetchImpl || !archiveName) {
+      return { leaderboardSynced: false, leaderboardError: '' };
+    }
+    try {
+      const visitorId = this.getOrCreateVisitorId();
+      const { clearedCharts, avgRate } = this._computeLeaderboardStatsFromMap(map);
+      const body = {
+        archiveName,
+        danRp: profile.danRp,
+        peakDanRp: profile.peakDanRp,
+        danTierId: profile.danTierId,
+        danTitle: profile.danTitle,
+        rankedPlays: profile.rankedPlays,
+        clearedCharts,
+        avgRate,
+        chartId: candidate.chartId || '',
+        score: candidate.lastScore,
+        rate: candidate.lastRate,
+        grade: candidate.bestGrade,
+        clearStatus: candidate.clearStatus,
+        isFullPlay: true,
+      };
+      const { response: res, bodyText } = await this._request(this.leaderboardApiBase, {
+        method: 'PUT',
+        headers: {
+          'content-type': 'application/json',
+          accept: 'application/json',
+          'x-djxsl-visitor': visitorId,
+        },
+        body: JSON.stringify(body),
+        cache: 'no-store',
+      });
+      let data = null;
+      try { data = bodyText ? JSON.parse(bodyText) : null; } catch (e) { data = null; }
+      if (!res.ok) {
+        return {
+          leaderboardSynced: false,
+          leaderboardError: (data && data.error) || `排行榜返回 ${res.status}`,
+          leaderboardCode: (data && data.code) || '',
+        };
+      }
+      return {
+        leaderboardSynced: true,
+        worldRank: data?.worldRank ?? null,
+        worldTotal: data?.worldTotal ?? null,
+        chartRank: data?.chartRank ?? null,
+        chartTotal: data?.chartTotal ?? null,
+        leaderboardError: '',
+      };
+    } catch (err) {
+      return {
+        leaderboardSynced: false,
+        leaderboardError: err ? (err.message || String(err)) : '排行榜上报失败',
+      };
+    }
+  }
+
+  async recordPlayResult(chart, result, { rankedEnabled = true, isOfficialChart = true } = {}) {
     if (!result || result.isFullPlay === false) {
       return { saved: false, reason: 'partial_play' };
     }
@@ -838,7 +1070,20 @@ export class DJXSLArchiveStore {
 
     const localMap = this.readFavoritesMap();
     const { record: updatedLocal, isNewRecord } = mergePlayIntoRecord(localMap[key], candidate);
+    const prevLocalProfile = normalizeProfileRecord(localMap[DJXSL_PROFILE_KEY]);
+    const localDanUpdate = computeRankedDelta({
+      currentRp: prevLocalProfile.danRp,
+      chart,
+      rate: candidate.lastRate,
+      clearStatus: candidate.clearStatus,
+      rankedEnabled,
+      isOfficialChart,
+      isFullPlay: true,
+    });
+    const updatedLocalProfile = applyPlayToProfile(prevLocalProfile, localDanUpdate, nowIso);
+
     localMap[key] = updatedLocal;
+    localMap[DJXSL_PROFILE_KEY] = updatedLocalProfile;
     this.writeFavoritesMap(localMap);
 
     const archiveName = this.getActiveArchiveName();
@@ -851,38 +1096,67 @@ export class DJXSLArchiveStore {
         isNewRecord,
         record: updatedLocal,
         key,
+        danUpdate: localDanUpdate,
+        profile: { ...updatedLocalProfile, danTier: getDanTier(updatedLocalProfile.danRp) },
+        leaderboardSynced: false,
       };
     }
 
     const maxAttempts = this.maxConflictRetries + 1;
     let lastError = null;
+    let finalSynced = false;
+    let finalRecord = updatedLocal;
+    let finalProfile = updatedLocalProfile;
+    let finalDanUpdate = localDanUpdate;
+    let finalMap = localMap;
+    let putRes = null;
+    let finalAttempts = 0;
 
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+      finalAttempts = attempt;
       try {
         const remote = await this.fetchRemoteArchive(archiveName);
         const latestLocal = this.readFavoritesMap();
         const merged = mergeFavoriteMaps(remote.songs, latestLocal, { preferLocalFavorites: false });
-        // 基于远程最新记录叠加本次单局（避免重试或跨设备并发导致 playCount 丢失或重复累加）
+
+        // 基于远程最新成绩叠加本次单局（避免重试或并发导致 playCount 丢失或重复累加）
         const { record: playMerged } = mergePlayIntoRecord(remote.songs[key] || null, candidate);
         merged[key] = {
           ...playMerged,
           playCount: Math.max(playMerged.playCount, updatedLocal.playCount),
         };
-        const expectedEtag = remote.exists ? (remote.etag || undefined) : null;
-        const putRes = await this.putRemoteArchive(archiveName, merged, expectedEtag);
-        this.writeFavoritesMap(merged, { archiveName, updateAck: true });
-        return {
-          saved: true,
-          synced: true,
-          offline: false,
-          isNewRecord,
-          record: merged[key],
-          key,
-          archiveName,
-          etag: putRes.etag,
-          savedAt: putRes.savedAt || '',
-          attempts: attempt,
+
+        // 基于远程最新段位档案叠加本次单局 RP 变化
+        const remoteProfile = remote.songs[DJXSL_PROFILE_KEY]
+          ? normalizeProfileRecord(remote.songs[DJXSL_PROFILE_KEY])
+          : prevLocalProfile;
+        const attemptDanUpdate = computeRankedDelta({
+          currentRp: remoteProfile.danRp,
+          chart,
+          rate: candidate.lastRate,
+          clearStatus: candidate.clearStatus,
+          rankedEnabled,
+          isOfficialChart,
+          isFullPlay: true,
+        });
+        const attemptProfile = applyPlayToProfile(remoteProfile, attemptDanUpdate, nowIso);
+        merged[DJXSL_PROFILE_KEY] = {
+          ...attemptProfile,
+          totalPlayCount: Math.max(attemptProfile.totalPlayCount, updatedLocalProfile.totalPlayCount),
+          rankedPlays: Math.max(attemptProfile.rankedPlays, updatedLocalProfile.rankedPlays),
+          rankedWins: Math.max(attemptProfile.rankedWins, updatedLocalProfile.rankedWins),
+          peakDanRp: Math.max(attemptProfile.peakDanRp, updatedLocalProfile.peakDanRp),
         };
+
+        const expectedEtag = remote.exists ? (remote.etag || undefined) : null;
+        putRes = await this.putRemoteArchive(archiveName, merged, expectedEtag);
+        this.writeFavoritesMap(merged, { archiveName, updateAck: true });
+        finalSynced = true;
+        finalRecord = merged[key];
+        finalProfile = merged[DJXSL_PROFILE_KEY];
+        finalDanUpdate = attemptDanUpdate;
+        finalMap = merged;
+        break;
       } catch (error) {
         lastError = error;
         const isConflict = error && (error.status === 409 || error.code === 'FAVORITE_ARCHIVE_CONFLICT');
@@ -893,6 +1167,31 @@ export class DJXSLArchiveStore {
       }
     }
 
+    const lbRes = await this._reportLeaderboardBestEffort({
+      archiveName,
+      profile: finalProfile,
+      map: finalMap,
+      candidate,
+    });
+
+    if (finalSynced) {
+      return {
+        saved: true,
+        synced: true,
+        offline: false,
+        isNewRecord,
+        record: finalRecord,
+        key,
+        archiveName,
+        etag: putRes?.etag || '',
+        savedAt: putRes?.savedAt || '',
+        attempts: finalAttempts,
+        danUpdate: finalDanUpdate,
+        profile: { ...finalProfile, danTier: getDanTier(finalProfile.danRp) },
+        ...lbRes,
+      };
+    }
+
     return {
       saved: true,
       synced: false,
@@ -901,8 +1200,11 @@ export class DJXSLArchiveStore {
       record: updatedLocal,
       key,
       archiveName,
+      danUpdate: localDanUpdate,
+      profile: { ...updatedLocalProfile, danTier: getDanTier(updatedLocalProfile.danRp) },
       error: lastError ? (lastError.message || String(lastError)) : '同步失败',
       code: lastError && lastError.code ? lastError.code : '',
+      ...lbRes,
     };
   }
 
@@ -955,19 +1257,163 @@ export class DJXSLArchiveStore {
     return matches.length ? matches[0] : null;
   }
 
+  getPersonalPlayCountRanking() {
+    const all = this.getAllScores();
+    const groups = new Map();
+    for (const rec of all) {
+      const songGroupKey = (rec.songId !== null && rec.songId > 0)
+        ? `id:${rec.songId}`
+        : `key:${rec.songKey || rec.songName}`;
+      if (!groups.has(songGroupKey)) {
+        groups.set(songGroupKey, {
+          groupKey: songGroupKey,
+          songId: rec.songId,
+          songKey: rec.songKey,
+          songName: rec.songName,
+          totalPlayCount: 0,
+          bestScore: 0,
+          bestRate: 0,
+          bestGrade: '',
+          clearStatus: '',
+          lastPlayedAt: '',
+          chartCount: 0,
+          charts: [],
+        });
+      }
+      const g = groups.get(songGroupKey);
+      g.totalPlayCount += rec.playCount || 0;
+      g.chartCount += 1;
+      g.charts.push(rec);
+      if ((rec.bestScore || 0) > g.bestScore) g.bestScore = rec.bestScore;
+      if ((rec.bestRate || 0) > g.bestRate) g.bestRate = rec.bestRate;
+      if (isBetterGrade(rec.bestGrade, g.bestGrade)) g.bestGrade = rec.bestGrade;
+      if (isBetterClearStatus(rec.clearStatus, g.clearStatus)) g.clearStatus = rec.clearStatus;
+      g.lastPlayedAt = pickNewerIso(g.lastPlayedAt, rec.lastPlayedAt || rec.updatedAt);
+    }
+    const list = [...groups.values()];
+    for (const g of list) {
+      g.charts.sort(compareScoresDesc);
+    }
+    list.sort((a, b) => {
+      if (b.totalPlayCount !== a.totalPlayCount) return b.totalPlayCount - a.totalPlayCount;
+      if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore;
+      return b.bestRate - a.bestRate;
+    });
+    return list;
+  }
+
+  getPersonalScoreRanking({ mode = 'ALL', difficulty = 'ALL', sortBy = 'score' } = {}) {
+    const modeFilter = String(mode || 'ALL').trim().toUpperCase();
+    const diffFilter = String(difficulty || 'ALL').trim().toUpperCase();
+    const sortKey = String(sortBy || 'score').trim().toLowerCase();
+
+    const list = this.getAllScores()
+      .filter(rec => (modeFilter === 'ALL' || String(rec.mode || '').toUpperCase() === modeFilter))
+      .filter(rec => (diffFilter === 'ALL' || String(rec.difficulty || '').toUpperCase() === diffFilter))
+      .map(rec => ({
+        ...rec,
+        potential: singleChartSkillRating(rec.level || 0, rec.bestRate || 0),
+      }));
+
+    list.sort((a, b) => {
+      if (sortKey === 'rate') {
+        if (b.bestRate !== a.bestRate) return b.bestRate - a.bestRate;
+        return b.bestScore - a.bestScore;
+      }
+      if (sortKey === 'potential') {
+        if (b.potential !== a.potential) return b.potential - a.potential;
+        return b.bestRate - a.bestRate;
+      }
+      return compareScoresDesc(a, b);
+    });
+    return list;
+  }
+
+  async fetchWorldDanLeaderboard({ limit = 100 } = {}) {
+    const safeLimit = Math.max(1, Math.min(200, Math.round(Number(limit) || 100)));
+    if (!this.fetchImpl) {
+      return { ok: false, offline: true, type: 'world', total: 0, entries: [], selfRank: null, selfEntry: null, error: '当前环境不支持网络请求' };
+    }
+    try {
+      const visitorId = this.getOrCreateVisitorId();
+      const url = `${this.leaderboardApiBase}?type=world&limit=${safeLimit}`;
+      const { response: res, bodyText } = await this._request(url, {
+        method: 'GET',
+        headers: { accept: 'application/json', 'x-djxsl-visitor': visitorId },
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        return { ok: false, offline: true, type: 'world', total: 0, entries: [], selfRank: null, selfEntry: null, error: `服务器返回 ${res.status}` };
+      }
+      const data = JSON.parse(bodyText);
+      return {
+        ...data,
+        ok: true,
+        offline: false,
+        type: 'world',
+        entries: Array.isArray(data.entries) ? data.entries : [],
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        offline: true,
+        type: 'world',
+        total: 0,
+        entries: [],
+        selfRank: null,
+        selfEntry: null,
+        error: err ? (err.message || String(err)) : '网络不可用',
+      };
+    }
+  }
+
   async fetchSongLeaderboard(chartId, options = {}) {
-    const normalizedChartId = chartId === undefined || chartId === null ? null : String(chartId);
+    const normalizedChartId = chartId === undefined || chartId === null ? '' : String(chartId).trim();
     const selfRecord = normalizedChartId
       ? (this.getAllScores().find(r => r.chartId === normalizedChartId) || null)
       : null;
-    return {
-      ok: true,
-      reserved: true,
-      chartId: chartId ?? null,
-      options: options && typeof options === 'object' ? { ...options } : {},
-      entries: [],
-      selfRecord,
-    };
+    const safeLimit = Math.max(1, Math.min(200, Math.round(Number(options?.limit) || 50)));
+    if (!normalizedChartId) {
+      return { ok: false, offline: false, type: 'chart', chartId: null, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: '缺少 chartId' };
+    }
+    if (!this.fetchImpl) {
+      return { ok: false, offline: true, type: 'chart', chartId: normalizedChartId, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: '当前环境不支持网络请求' };
+    }
+    try {
+      const visitorId = this.getOrCreateVisitorId();
+      const url = `${this.leaderboardApiBase}?type=chart&chartId=${encodeURIComponent(normalizedChartId)}&limit=${safeLimit}`;
+      const { response: res, bodyText } = await this._request(url, {
+        method: 'GET',
+        headers: { accept: 'application/json', 'x-djxsl-visitor': visitorId },
+        cache: 'no-store',
+      });
+      if (!res.ok) {
+        return { ok: false, offline: true, type: 'chart', chartId: normalizedChartId, total: 0, entries: [], selfRank: null, selfEntry: null, selfRecord, error: `服务器返回 ${res.status}` };
+      }
+      const data = JSON.parse(bodyText);
+      return {
+        ...data,
+        ok: true,
+        offline: false,
+        type: 'chart',
+        chartId: normalizedChartId,
+        entries: Array.isArray(data.entries) ? data.entries : [],
+        selfRecord,
+      };
+    } catch (err) {
+      return {
+        ok: false,
+        offline: true,
+        type: 'chart',
+        chartId: normalizedChartId,
+        total: 0,
+        entries: [],
+        selfRank: null,
+        selfEntry: null,
+        selfRecord,
+        error: err ? (err.message || String(err)) : '网络不可用',
+      };
+    }
   }
 }
 

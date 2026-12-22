@@ -519,6 +519,7 @@ $overlayRelativePaths = @(
     'functions\api\memes.js',
     'functions\api\audio\[id].js',
     'functions\api\fav\[name].js',
+    'functions\api\djxsl\leaderboard.js',
     'functions\api\rating\song.js',
     'buttons\buttons.js'
 )
@@ -779,16 +780,48 @@ foreach ($relative in @(
     'djxsl/js/chart-editor.js',
     'djxsl/js/audio-preloader.js',
     'djxsl/js/archive-store.js',
+    'djxsl/js/dan-rating.js',
     'djxsl/charts/index.json',
-    'djxsl/charts/song-358-fukashigi-no-karte.json',
-    'djxsl/charts/song-437-yoru-ni-kakeru.json',
-    'djxsl/charts/song-460-seiza-ni-naretara.json',
-    'djxsl/charts/song-463-ye-kong-zhong-zui-liang-de-xing.json',
+    'djxsl/charts/sc-216-aishite-6b.json',
+    'djxsl/charts/sc-437-yoru-ni-kakeru-4b.json',
+    'djxsl/charts/sc-437-yoru-ni-kakeru-6b.json',
+    'djxsl/charts/sc-460-seiza-ni-naretara-4b.json',
+    'djxsl/charts/gen-437-4b-normal.json',
+    'djxsl/charts/gen-437-6b-maximum.json',
+    'djxsl/charts/gen-460-4b-hard.json',
+    'djxsl/charts/gen-358-4b-normal.json',
     'djxsl/data/audio-metrics.json'
 )) {
     $staged = Join-Path $stagePath $relative.Replace('/', '\')
     if (-not (Test-Path -LiteralPath $staged -PathType Leaf)) { throw "Final stage is missing verification payload: $relative" }
     $expectedStaticHashes[$relative] = (Get-FileHash -LiteralPath $staged -Algorithm SHA256).Hash.ToLowerInvariant()
+}
+$djxslManifestPath = Join-Path $stagePath 'djxsl\charts\index.json'
+if (-not (Test-Path -LiteralPath $djxslManifestPath -PathType Leaf)) {
+    throw 'Final stage is missing DJ.xsl chart manifest: djxsl/charts/index.json'
+}
+$djxslManifest = Get-Content -LiteralPath $djxslManifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$djxslManifestCharts = @($djxslManifest.charts)
+if ($djxslManifestCharts.Count -lt 39) {
+    throw "DJ.xsl chart manifest has too few charts: $($djxslManifestCharts.Count) (expected >= 39)."
+}
+foreach ($chartEntry in $djxslManifestCharts) {
+    $chartRel = ([string]$chartEntry.path).Replace('/', '\').TrimStart('\')
+    if ([string]::IsNullOrWhiteSpace($chartRel)) {
+        throw "DJ.xsl chart manifest contains an entry with empty path (id=$($chartEntry.id))."
+    }
+    $chartFullPath = Join-Path (Join-Path $stagePath 'djxsl') $chartRel
+    if (-not (Test-Path -LiteralPath $chartFullPath -PathType Leaf)) {
+        throw "Final stage is missing DJ.xsl chart listed in index.json: djxsl/$($chartEntry.path)"
+    }
+    $chartItem = Get-Item -LiteralPath $chartFullPath
+    if ($chartItem.Length -le 0) {
+        throw "Final stage DJ.xsl chart file is empty: djxsl/$($chartEntry.path)"
+    }
+}
+$legacyDjxslCharts = @(Get-ChildItem -LiteralPath (Join-Path $stagePath 'djxsl\charts') -Filter 'song-*.json' -File -ErrorAction SilentlyContinue)
+if ($legacyDjxslCharts.Count -gt 0) {
+    throw "Final stage still contains legacy DJ.xsl single chart(s): $(($legacyDjxslCharts | ForEach-Object { $_.Name }) -join ', ')"
 }
 # Verify a newest main-track and derivative lyric record/source on both release
 # endpoints, in addition to the complete index hash. Avoid hundreds of requests.

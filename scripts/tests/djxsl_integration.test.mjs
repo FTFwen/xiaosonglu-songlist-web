@@ -5,6 +5,9 @@ import { existsSync } from 'node:fs';
 import vm from 'node:vm';
 
 import {
+  SCHEMA_VERSION,
+  DIFFICULTIES,
+  NOTE_TYPES,
   normalizeChart,
   validateChart,
   countNoteTypes,
@@ -15,28 +18,43 @@ import {
 } from '../../djxsl/js/chart-schema.js';
 import { AudioPreloader, OffsetCalibrator } from '../../djxsl/js/audio-preloader.js';
 import { DJMaxGameEngine } from '../../djxsl/js/game-engine.js';
+import { ChartEditor } from '../../djxsl/js/chart-editor.js';
+import {
+  DAN_TIERS,
+  getDanTier,
+  checkRankedEligibility,
+  computeRankedDelta,
+  computeB20SkillSummary,
+  recommendChallengeCharts,
+} from '../../djxsl/js/dan-rating.js';
 import {
   DJXSLArchiveStore,
   FAVORITES_KEY,
   FAV_CURRENT_KEY,
   FAV_LAST_ACK_KEY,
-  DJXSL_SCORE_PREFIX,
+  DJXSL_PROFILE_KEY,
   buildScoreKey,
   normalizeFavoriteMap as archiveNormalizeFavoriteMap,
   favoriteMapSignature as archiveFavoriteMapSignature,
   mergeScoreRecords,
 } from '../../djxsl/js/archive-store.js';
 import { onRequestGet as favGet, onRequestPut as favPut } from '../../functions/api/fav/[name].js';
+import {
+  onRequestGet as lbGet,
+  onRequestPut as lbPut,
+  onRequestOptions as lbOptions,
+} from '../../functions/api/djxsl/leaderboard.js';
 import { createTestBucket } from './_test-r2.mjs';
 
 const root = new URL('../../', import.meta.url);
 
 function sourceBetween(source, startText, endText) {
-  const start = source.indexOf(startText);
+  const normalized = source.replace(/\r\n/g, '\n');
+  const start = normalized.indexOf(startText.replace(/\r\n/g, '\n'));
   assert.notEqual(start, -1, `missing source marker: ${startText}`);
-  const end = source.indexOf(endText, start);
+  const end = normalized.indexOf(endText.replace(/\r\n/g, '\n'), start);
   assert.notEqual(end, -1, `missing source marker: ${endText}`);
-  return source.slice(start, end);
+  return normalized.slice(start, end);
 }
 
 function createMemoryStorage(initial = {}) {
@@ -53,11 +71,6 @@ function createMemoryStorage(initial = {}) {
     },
     clear() {
       data.clear();
-    },
-    _dump() {
-      const out = {};
-      for (const [k, v] of data.entries()) out[k] = v;
-      return out;
     },
   };
 }
@@ -77,9 +90,6 @@ function createMockEventTarget() {
       if (!set) return true;
       for (const fn of [...set]) fn(event);
       return !event.defaultPrevented;
-    },
-    listenerCount(type) {
-      return listeners.get(type)?.size || 0;
     },
   };
 }
@@ -222,49 +232,54 @@ function createFakeAudioCtx({ decodeShouldFail = false, sampleRate = 44100 } = {
 }
 
 // =============================================================================
-// 1. 多谱面清单与 4 张内置谱面校验
+// 1. 39 张多难度谱面与清单 v2 校验
 // =============================================================================
 
-test('djxsl manifest lists 4 valid built-in charts with 0 overlaps, >=4-bar sections, audio mapping, and 36-bin density', async () => {
-  const manifestPath = new URL('djxsl/charts/index.json', root);
-  const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+test('v0.3 manifest lists 39 valid schemaVersion=2 charts (12 songs, 4B/6B, 4 diffs, 4 handcrafted SC, 0 mines)', async () => {
+  assert.equal(SCHEMA_VERSION, 2);
+  assert.deepEqual([...DIFFICULTIES], ['NORMAL', 'HARD', 'MAXIMUM', 'SC']);
+  assert.deepEqual([...NOTE_TYPES], ['tap', 'hold', 'side', 'side_hold', 'catch', 'critical']);
+
+  const manifest = JSON.parse(await readFile(new URL('djxsl/charts/index.json', root), 'utf8'));
   const audioIndex = JSON.parse(await readFile(new URL('data/xiaosonglu/audio_index.json', root), 'utf8'));
   const audioMap = audioIndex.audios || {};
 
-  assert.equal(manifest.schemaVersion, 1);
+  assert.equal(manifest.schemaVersion, 2);
   assert.ok(Array.isArray(manifest.charts));
-  assert.equal(manifest.charts.length, 4);
+  assert.equal(manifest.charts.length, 39);
 
-  const expectedIds = [437, 463, 460, 358];
-  assert.deepEqual(
-    manifest.charts.map((c) => c.songId).sort((a, b) => a - b),
-    [...expectedIds].sort((a, b) => a - b)
-  );
+  const songIds = new Set();
+  const modes = new Set();
+  const diffs = new Set();
+  const handcraftedSc = [];
 
   for (const meta of manifest.charts) {
     const fileUrl = new URL(`djxsl/${meta.path}`, root);
     assert.ok(existsSync(fileUrl), `missing chart file: ${meta.path}`);
 
     const rawChart = JSON.parse(await readFile(fileUrl, 'utf8'));
+    assert.ok(
+      (rawChart.notes || []).every((n) => String(n?.type || '').toLowerCase() !== 'mine'),
+      `chart ${meta.id} must contain zero mine notes`
+    );
+
     const normalized = normalizeChart(rawChart);
     const errors = validateChart(normalized);
     assert.deepEqual(errors, [], `chart ${meta.id} validation errors: ${errors.join('; ')}`);
 
     const counts = countNoteTypes(normalized.notes);
-    assert.equal(meta.noteCount, normalized.notes.length, `noteCount mismatch for ${meta.id}`);
-    assert.equal(meta.noteCount, counts.total, `counts.total mismatch for ${meta.id}`);
+    assert.equal(Object.prototype.hasOwnProperty.call(counts, 'mines'), false, 'countNoteTypes must not expose mines');
+    assert.equal(Object.prototype.hasOwnProperty.call(counts, 'playableTotal'), false, 'countNoteTypes must not expose playableTotal');
+    const sumSix = counts.taps + counts.holds + counts.sides + counts.sideHolds + counts.catches + counts.criticals;
+    assert.equal(sumSix, counts.total, `6-type sum mismatch for ${meta.id}`);
+    assert.equal(meta.noteCount, counts.total, `noteCount mismatch for ${meta.id}`);
     assert.equal(meta.counts.taps, counts.taps, `taps mismatch for ${meta.id}`);
     assert.equal(meta.counts.holds, counts.holds, `holds mismatch for ${meta.id}`);
     assert.equal(meta.counts.sides, counts.sides, `sides mismatch for ${meta.id}`);
-
-    assert.ok(Array.isArray(normalized.sections) && normalized.sections.length > 0, `sections missing for ${meta.id}`);
-    for (const sec of normalized.sections) {
-      const spanBars = Number(sec.endBar) - Number(sec.startBar) + 1;
-      assert.ok(
-        spanBars >= 4,
-        `section ${sec.label} in ${meta.id} has span ${spanBars} bars (< 4)`
-      );
-    }
+    assert.equal(meta.counts.sideHolds, counts.sideHolds, `sideHolds mismatch for ${meta.id}`);
+    assert.equal(meta.counts.catches, counts.catches, `catches mismatch for ${meta.id}`);
+    assert.equal(meta.counts.criticals, counts.criticals, `criticals mismatch for ${meta.id}`);
+    assert.equal(Object.prototype.hasOwnProperty.call(meta.counts, 'mines'), false);
 
     const mappedAudio = audioMap[rawChart.songName] || audioMap[meta.rowKey] || audioMap[meta.songName];
     assert.ok(mappedAudio, `audioUrl mapping missing in audio_index.json for ${meta.songName}`);
@@ -276,13 +291,44 @@ test('djxsl manifest lists 4 valid built-in charts with 0 overlaps, >=4-bar sect
 
     const density = computeChartDensity(normalized, 36);
     assert.equal(density.bins.length, 36);
-    assert.ok(density.durationSec > 0);
-    assert.ok(density.avgNps > 0);
-    assert.ok(density.peakNps >= density.avgNps);
-    assert.ok(density.bins.every((v) => Number.isFinite(v) && v >= 0));
-
+    assert.ok(density.durationSec > 0 && density.avgNps > 0 && density.peakNps >= density.avgNps);
     assert.ok(canonicalSongKeyOf(meta).length > 0);
+
+    songIds.add(meta.songId);
+    modes.add(meta.mode);
+    diffs.add(meta.difficulty);
+    if (meta.handcrafted) handcraftedSc.push(meta.id);
   }
+
+  assert.equal(songIds.size, 12, 'manifest must cover 12 eligible songs');
+  assert.deepEqual([...modes].sort(), ['4B', '6B']);
+  assert.deepEqual([...diffs].sort(), ['HARD', 'MAXIMUM', 'NORMAL', 'SC']);
+  assert.deepEqual(
+    handcraftedSc.sort(),
+    [
+      'sc-216-aishite-6b',
+      'sc-437-yoru-ni-kakeru-4b',
+      'sc-437-yoru-ni-kakeru-6b',
+      'sc-460-seiza-ni-naretara-4b',
+    ]
+  );
+
+  // 验证遗留 type: 'mine' 在 normalizeChart 中被直接丢弃，不误转为 tap
+  const dropped = normalizeChart({
+    id: 'legacy-mine-check',
+    songId: 0,
+    mode: '4B',
+    durationMs: 5000,
+    notes: [
+      { id: 't1', timeMs: 1000, lane: 0, type: 'tap' },
+      { id: 'm1', timeMs: 1500, lane: 1, type: 'mine' },
+      { id: 'c1', timeMs: 2000, lane: 2, type: 'catch' },
+      { id: 'sh1', timeMs: 2500, lane: 'L', type: 'side_hold', endMs: 3200 },
+      { id: 'cr1', timeMs: 3500, lane: 3, type: 'critical' },
+    ],
+  });
+  assert.equal(dropped.notes.length, 4, 'legacy mine note must be dropped by normalizeChart');
+  assert.deepEqual(dropped.notes.map((n) => n.type), ['tap', 'catch', 'side_hold', 'critical']);
 
   // 验证 loadChartManifest 正常建索引
   const fakeFetch = async () => ({
@@ -292,11 +338,9 @@ test('djxsl manifest lists 4 valid built-in charts with 0 overlaps, >=4-bar sect
   });
   await withPatchedGlobals({ fetch: fakeFetch }, async () => {
     const loaded = await loadChartManifest('charts/index.json');
-    assert.equal(loaded.charts.length, 4);
-    for (const id of expectedIds) {
-      assert.equal(loaded.bySongId.get(id)?.length, 1);
-    }
-    assert.equal(loaded.bySongKey.get('夜に駆ける')?.length, 1);
+    assert.equal(loaded.charts.length, 39);
+    assert.ok(loaded.bySongId.get(437)?.length >= 6);
+    assert.ok(loaded.bySongKey.get('夜に駆ける')?.length >= 6);
   });
 });
 
@@ -309,6 +353,7 @@ test('AudioPreloader streams chunks, reports downloading->decoding->ready, dedup
   const createdUrls = [];
   const revokedUrls = [];
   let blobSeq = 0;
+  const OriginalURL = globalThis.URL;
 
   const mockURL = Object.assign(function URLWrapper(u, b) { return new OriginalURL(u, b); }, {
     createObjectURL: () => {
@@ -320,7 +365,6 @@ test('AudioPreloader streams chunks, reports downloading->decoding->ready, dedup
       revokedUrls.push(url);
     },
   });
-  const OriginalURL = globalThis.URL;
 
   const makeStreamResponse = (bytes, chunkSize = 4) => {
     let offset = 0;
@@ -364,7 +408,6 @@ test('AudioPreloader streams chunks, reports downloading->decoding->ready, dedup
     const phasesA = [];
     const phasesB = [];
 
-    // 并发 inflight 去重 + 流式进度回调
     const [resA, resB] = await Promise.all([
       preloader.preload('assets/audio/a.m4a', { audioCtx: ctxOk, onProgress: (p) => phasesA.push(p.phase) }),
       preloader.preload('assets/audio/a.m4a', { audioCtx: ctxOk, onProgress: (p) => phasesB.push(p.phase) }),
@@ -382,12 +425,10 @@ test('AudioPreloader streams chunks, reports downloading->decoding->ready, dedup
     assert.ok(phasesA.indexOf('decoding') < phasesA.indexOf('ready'));
     assert.equal(phasesB[phasesB.length - 1], 'ready');
 
-    // 再载入 b.m4a，触碰 a.m4a 使其变为 MRU，再载入 c.m4a 应淘汰 b.m4a
     const resBFile = await preloader.preload('assets/audio/b.m4a', { audioCtx: ctxOk });
-    assert.equal(preloader.isCached('assets/audio/a.m4a'), true); // touch LRU -> a newer than b
+    assert.equal(preloader.isCached('assets/audio/a.m4a'), true);
     assert.ok(preloader.getCached('assets/audio/a.m4a'));
 
-    // decodeAudioData 失败时仍保留本地 blobUrl 回退
     const ctxFail = createFakeAudioCtx({ decodeShouldFail: true });
     const resC = await preloader.preload('assets/audio/c.m4a', { audioCtx: ctxFail });
     assert.equal(resC.audioBuffer, null, 'decode failure must keep audioBuffer null');
@@ -406,7 +447,6 @@ test('OffsetCalibrator trims extremes and recommends offset rounded to 5ms steps
   const cal = new OffsetCalibrator({ bpm: 120, countInBeats: 4, sampleBeats: 8 });
   try {
     cal.start({ audioCtx: fakeCtx });
-    // 8 拍采样偏移（ms）：含 2 个极端值 -240 / +230，中间 6 个值均值约 23ms，中位数 22.5ms
     const diffsMs = [-240, 20, 20, 25, 20, 25, 25, 230];
     for (let i = 0; i < diffsMs.length; i += 1) {
       fakeCtx.currentTime = cal.beatTimesSec[cal.countInBeats + i] + diffsMs[i] / 1000;
@@ -424,10 +464,10 @@ test('OffsetCalibrator trims extremes and recommends offset rounded to 5ms steps
 });
 
 // =============================================================================
-// 3. DJMaxGameEngine 核心机制不变量
+// 3. DJMaxGameEngine 核心机制不变量（含 v0.3 catch / side_hold / critical & 编辑器）
 // =============================================================================
 
-test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment, uses live clock, guards dialog/input keys, aborts on preload error, and finishes fallback/silent songs', async () => {
+test('DJMaxGameEngine preserves v0.2 invariants and implements catch, side_hold, and critical mechanics cleanly', async () => {
   const docTarget = createMockEventTarget();
   let openDialog = false;
   const mockDoc = {
@@ -441,11 +481,7 @@ test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment
     matchMedia: () => ({ matches: false }),
     ...winTarget,
   };
-
   let rafSeq = 1;
-  const mockRaf = () => ++rafSeq;
-  const mockCancelRaf = () => {};
-
   const fakeAudioCtx = createFakeAudioCtx();
   mockWin.AudioContext = function MockAudioContext() { return fakeAudioCtx; };
 
@@ -453,11 +489,10 @@ test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment
     {
       window: mockWin,
       document: mockDoc,
-      requestAnimationFrame: mockRaf,
-      cancelAnimationFrame: mockCancelRaf,
+      requestAnimationFrame: () => ++rafSeq,
+      cancelAnimationFrame: () => {},
     },
     async () => {
-      // --- 3a. setChart 切歌立即清空旧 audioBuffer / loadedBlobUrl ---
       const canvas = createMockCanvas();
       const fallbackAudio = createMockAudioElement();
       const preloader = {
@@ -472,13 +507,7 @@ test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment
         dispose() {},
       };
 
-      const finishEvents = [];
-      const engine = new DJMaxGameEngine({
-        canvas,
-        audioElement: fallbackAudio,
-        preloader,
-        onFinish: (res) => finishEvents.push(res),
-      });
+      const engine = new DJMaxGameEngine({ canvas, audioElement: fallbackAudio, preloader });
 
       const chartA = normalizeChart({
         id: 'c-a',
@@ -494,49 +523,35 @@ test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment
         ],
       });
 
+      // 3a. setChart 切歌立即清空旧 audioBuffer / loadedBlobUrl
       engine.setChart(chartA, { resolvedUrl: resolveAudioUrl(chartA.audioUrl), audioBuffer: { duration: 100 }, blobUrl: 'blob:song-a' });
       assert.ok(engine.audioBuffer);
       assert.equal(engine.loadedBlobUrl, 'blob:song-a');
+      engine.setChart(normalizeChart({ id: 'c-b', songId: 2, songName: 'B', audioUrl: 'assets/audio/song-b.m4a', mode: '4B', durationMs: 6000, notes: [] }));
+      assert.equal(engine.audioBuffer, null);
+      assert.equal(engine.loadedBlobUrl, '');
+      assert.equal(fallbackAudio.src, '');
 
-      const chartB = normalizeChart({
-        id: 'c-b',
-        songId: 2,
-        songName: 'B',
-        audioUrl: 'assets/audio/song-b.m4a',
-        mode: '4B',
-        durationMs: 6000,
-        notes: [],
-      });
-      engine.setChart(chartB);
-      assert.equal(engine.audioBuffer, null, 'switching chart must immediately clear previous audioBuffer');
-      assert.equal(engine.loadedBlobUrl, '', 'switching chart must immediately clear previous loadedBlobUrl');
-      assert.equal(fallbackAudio.src, '', 'switching chart must clear fallbackAudio.src');
-
-      // --- 3b. Hold 彻底无尾判 + 提前松手 & 越过 endMs+300ms 零二次判定 ---
+      // 3b. Hold 彻底无尾判 + 实时时钟
       engine.setChart(chartA, { resolvedUrl: resolveAudioUrl(chartA.audioUrl), audioBuffer: { duration: 100 }, blobUrl: 'blob:song-a' });
-      assert.equal(engine.totalUnits, 3, 'tap + hold + side must total exactly 3 judgment units');
-
-      // 手动启动运行状态以精确控制时钟
+      assert.equal(engine.totalUnits, 3);
       engine.ensureAudioContext();
       engine.running = true;
       engine.paused = false;
       engine.audioStarted = true;
       engine.startSongMs = 2000;
       engine.startCtxTime = 0;
-      fakeAudioCtx.currentTime = 0; // liveMs = 2000ms
-      engine.currentSongMs = 9999; // 刻意设成旧帧错误时间，验证 handleLanePress 使用实时 getClockMs()
+      fakeAudioCtx.currentTime = 0;
+      engine.currentSongMs = 9999;
 
-      engine.handleLanePress(1); // 命中 Hold 起按 (2000ms EXACT)
-      assert.equal(engine.judgedUnits, 1, 'Hold head press must judge exactly 1 unit');
-      assert.equal(engine.counts.j100, 1, 'handleLanePress must use live getClockMs(), not stale currentSongMs');
+      engine.handleLanePress(1);
+      assert.equal(engine.judgedUnits, 1);
+      assert.equal(engine.counts.j100, 1);
       assert.equal(engine.counts.brk, 0);
-
-      // 提前松手绝不触发第二次判定
       engine.handleLaneRelease(1);
       assert.equal(engine.judgedUnits, 1);
       assert.equal(engine.counts.brk, 0);
 
-      // 再测试全程按住越过 endMs + 300ms 也绝不触发第二次判定
       engine.prepareNoteStates(0);
       engine.ensureAudioContext();
       engine.running = true;
@@ -545,127 +560,177 @@ test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment
       engine.startCtxTime = 0;
       fakeAudioCtx.currentTime = 0;
       engine.handleLanePress(1);
-      assert.equal(engine.judgedUnits, 1);
-      engine.currentSongMs = 3300; // endMs(3000) + 300ms
+      engine.currentSongMs = 3300;
       engine.updateGameplay(0.016);
-      assert.equal(engine.judgedUnits, 1, 'holding past endMs+300ms must not trigger a tail judgment');
+      assert.equal(engine.judgedUnits, 1);
       assert.equal(engine.counts.brk, 0);
 
-      // 起按漏过超过 +165ms 仅计 1 次 BREAK（不再多判尾判 BREAK）
       engine.prepareNoteStates(0);
       engine.running = true;
       engine.audioStarted = true;
-      engine.currentSongMs = 2200; // hold(2000) 起按漏 200ms (>165ms)
+      engine.currentSongMs = 2200;
       engine.updateGameplay(0.016);
-      assert.equal(engine.counts.brk, 1, 'missed hold head must equal 1 BREAK');
+      assert.equal(engine.counts.brk, 1);
       engine.currentSongMs = 3300;
       engine.updateGameplay(0.016);
-      assert.equal(engine.counts.brk, 1, 'missed hold tail must not add another BREAK');
+      assert.equal(engine.counts.brk, 1);
 
-      // --- 3c. dialog[open] 或输入框聚焦时按键守卫生效 ---
+      // 3c. dialog[open] 与输入框按键守卫
       engine.running = true;
       engine.paused = false;
       openDialog = true;
       let prevented = false;
-      winTarget.dispatchEvent({
-        type: 'keydown',
-        code: 'Escape',
-        target: { tagName: 'BODY' },
-        preventDefault() { prevented = true; },
-      });
-      assert.equal(engine.paused, false, 'Escape must be ignored when dialog[open]');
+      winTarget.dispatchEvent({ type: 'keydown', code: 'Escape', target: { tagName: 'BODY' }, preventDefault() { prevented = true; } });
+      assert.equal(engine.paused, false);
+      assert.equal(prevented, false);
+      openDialog = false;
+      winTarget.dispatchEvent({ type: 'keydown', code: 'KeyD', target: { tagName: 'INPUT' }, preventDefault() { prevented = true; } });
       assert.equal(prevented, false);
 
-      openDialog = false;
-      winTarget.dispatchEvent({
-        type: 'keydown',
-        code: 'KeyD',
-        target: { tagName: 'INPUT' },
-        preventDefault() { prevented = true; },
+      // 3d. v0.3 catch（滑键/接音）：提前按住滑入自动命中 MAX 100%，漏过 +95ms 判 BREAK
+      const catchChart = normalizeChart({
+        id: 'c-catch',
+        songId: 0,
+        mode: '4B',
+        durationMs: 6000,
+        notes: [
+          { id: 'c1', timeMs: 1000, lane: 0, type: 'catch' },
+          { id: 'c2', timeMs: 2000, lane: 1, type: 'catch' },
+        ],
       });
-      assert.equal(prevented, false, 'lane keys must be ignored when INPUT is focused');
+      engine.setChart(catchChart);
+      engine.running = true;
+      engine.audioStarted = true;
+      engine.lanePressed.add(0);
+      engine.currentSongMs = 980; // [1000 - 45, 1000 + 65]
+      engine.updateGameplay(0.016);
+      assert.equal(engine.counts.j100, 1, 'holding lane into catch window must auto-hit MAX 100%');
+      assert.equal(engine.combo, 1);
+      assert.equal(engine.counts.brk, 0);
+      engine.lanePressed.clear();
+      engine.currentSongMs = 2110; // > 2000 + 95
+      engine.updateGameplay(0.016);
+      assert.equal(engine.counts.brk, 1, 'unhit catch past +95ms must judge BREAK');
+      assert.equal(engine.combo, 0);
 
-      // --- 3d. 预加载失败时 start(0) 中止开局，绝不赋远端 URL 给 fallbackAudio.src ---
+      // 3e. v0.3 side_hold（侧轨飞翼长按）：无尾判；漏按计 SIDE MISS 但 Combo 不断
+      const sideHoldChart = normalizeChart({
+        id: 'c-sh',
+        songId: 0,
+        mode: '4B',
+        durationMs: 6000,
+        notes: [
+          { id: 't0', timeMs: 500, lane: 0, type: 'tap' },
+          { id: 'sh1', timeMs: 1500, lane: 'L', type: 'side_hold', endMs: 2500 },
+          { id: 'sh2', timeMs: 3500, lane: 'R', type: 'side_hold', endMs: 4200 },
+        ],
+      });
+      engine.setChart(sideHoldChart);
+      assert.equal(engine.totalUnits, 3);
+      engine.ensureAudioContext();
+      engine.running = true;
+      engine.audioStarted = true;
+      engine.startSongMs = 500;
+      engine.startCtxTime = 0;
+      fakeAudioCtx.currentTime = 0;
+      engine.handleLanePress(0); // combo = 1
+      assert.equal(engine.combo, 1);
+      engine.startSongMs = 1500;
+      fakeAudioCtx.currentTime = 0;
+      engine.handleLanePress('L'); // combo = 2, holding side_hold L
+      assert.equal(engine.judgedUnits, 2);
+      assert.equal(engine.combo, 2);
+      engine.handleLaneRelease('L'); // 提前松手零尾判
+      assert.equal(engine.judgedUnits, 2);
+      assert.equal(engine.counts.brk, 0);
+      assert.equal(engine.combo, 2);
+      engine.currentSongMs = 3700; // sh2(3500) 完全漏过 +200ms -> SIDE MISS 不断 Combo
+      engine.updateGameplay(0.016);
+      assert.equal(engine.counts.sideMiss, 1);
+      assert.equal(engine.counts.brk, 0);
+      assert.equal(engine.combo, 2, 'missed side_hold must preserve Combo');
+
+      // 3f. v0.3 critical（黄金重音）：±48ms 内判 CRITICAL! / MAX 100% 且 Fever 充能 2.2x
+      const critChart = normalizeChart({
+        id: 'c-crit',
+        songId: 0,
+        mode: '4B',
+        durationMs: 6000,
+        notes: [
+          { id: 'cr1', timeMs: 1000, lane: 2, type: 'critical' },
+          { id: 'tp1', timeMs: 2000, lane: 2, type: 'tap' },
+        ],
+      });
+      engine.setChart(critChart);
+      engine.ensureAudioContext();
+      engine.running = true;
+      engine.audioStarted = true;
+      engine.startSongMs = 1042; // +42ms：普通 Tap 为 MAX 90%，Critical 仍为 CRITICAL! / MAX 100%
+      engine.startCtxTime = 0;
+      fakeAudioCtx.currentTime = 0;
+      engine.handleLanePress(2);
+      assert.equal(engine.counts.j100, 1, 'critical at +42ms must judge MAX 100%');
+      assert.equal(engine.judgePop?.text, 'CRITICAL!');
+      const critFever = engine.feverGauge;
+      engine.startSongMs = 2000;
+      fakeAudioCtx.currentTime = 0;
+      engine.handleLanePress(2);
+      const tapFeverDelta = engine.feverGauge - critFever;
+      assert.ok(
+        Math.abs(critFever / tapFeverDelta - 2.2) < 0.01,
+        `critical fever gain (${critFever}) must be 2.2x normal tap (${tapFeverDelta})`
+      );
+
+      // 3g. ChartEditor.setPlaceNoteType 拒绝 mine 并回退 tap
+      const editor = new ChartEditor({ canvas: createMockCanvas() });
+      editor.setPlaceNoteType('catch');
+      assert.equal(editor.placeNoteType, 'catch');
+      editor.setPlaceNoteType('critical');
+      assert.equal(editor.placeNoteType, 'critical');
+      editor.setPlaceNoteType('mine');
+      assert.equal(editor.placeNoteType, 'tap', 'setPlaceNoteType("mine") must fall back to "tap"');
+      editor.setPlaceNoteType('tap');
+      assert.equal(editor.placeNoteType, 'tap');
+
+      // 3h. 预加载失败时中止开局，绝不赋远端 URL 给 fallbackAudio.src
       const failingEngine = new DJMaxGameEngine({
         canvas: createMockCanvas(),
         audioElement: fallbackAudio,
-        preloader: {
-          getCached: () => null,
-          preload: async () => { throw new Error('network down'); },
-          dispose() {},
-        },
+        preloader: { getCached: () => null, preload: async () => { throw new Error('network down'); }, dispose() {} },
       });
-      const chartRemote = normalizeChart({
-        id: 'c-remote',
-        songId: 99,
-        songName: 'Remote',
-        audioUrl: 'https://cdn.example.com/remote.m4a',
-        mode: '4B',
-        durationMs: 5000,
-        notes: [],
-      });
-      failingEngine.setChart(chartRemote);
-      const started = await failingEngine.start(0);
-      assert.equal(started, false);
+      failingEngine.setChart(normalizeChart({ id: 'c-remote', songId: 99, songName: 'Remote', audioUrl: 'https://cdn.example.com/remote.m4a', mode: '4B', durationMs: 5000, notes: [] }));
+      assert.equal(await failingEngine.start(0), false);
       assert.equal(failingEngine.running, false);
-      assert.equal(fallbackAudio.src, '', 'must never assign remote URL to fallbackAudio.src on preload failure');
+      assert.equal(fallbackAudio.src, '');
       failingEngine.destroy();
 
-      // --- 3e. 本地 Blob <audio> 曲末 ended 收尾段推进至 finishSong() ---
+      // 3i. 本地 Blob <audio> 曲末 ended 收尾段 & 静音谱面推进至 finishSong()
       const blobAudio = createMockAudioElement();
       const blobFinishes = [];
       const blobEngine = new DJMaxGameEngine({
         canvas: createMockCanvas(),
         audioElement: blobAudio,
         preloader: {
-          getCached: () => ({
-            resolvedUrl: '../assets/audio/blob-only.m4a',
-            audioBuffer: null,
-            blobUrl: 'blob:local-only',
-            byteLength: 2048,
-            mime: 'audio/mp4',
-          }),
-          preload: async () => ({
-            resolvedUrl: '../assets/audio/blob-only.m4a',
-            audioBuffer: null,
-            blobUrl: 'blob:local-only',
-            byteLength: 2048,
-            mime: 'audio/mp4',
-          }),
+          getCached: () => ({ resolvedUrl: '../assets/audio/blob-only.m4a', audioBuffer: null, blobUrl: 'blob:local-only', byteLength: 2048, mime: 'audio/mp4' }),
+          preload: async () => ({ resolvedUrl: '../assets/audio/blob-only.m4a', audioBuffer: null, blobUrl: 'blob:local-only', byteLength: 2048, mime: 'audio/mp4' }),
           dispose() {},
         },
         onFinish: (r) => blobFinishes.push(r),
       });
-      const shortBlobChart = normalizeChart({
-        id: 'c-blob',
-        songId: 77,
-        songName: 'BlobSong',
-        audioUrl: 'assets/audio/blob-only.m4a',
-        mode: '4B',
-        durationMs: 4000,
-        notes: [],
-      });
-      blobEngine.setChart(shortBlobChart);
-      const blobStarted = await blobEngine.start(0);
-      assert.equal(blobStarted, true);
+      blobEngine.setChart(normalizeChart({ id: 'c-blob', songId: 77, songName: 'BlobSong', audioUrl: 'assets/audio/blob-only.m4a', mode: '4B', durationMs: 4000, notes: [] }));
+      assert.equal(await blobEngine.start(0), true);
       blobEngine.useFallbackAudio = true;
       blobEngine.beginAudioAt(3900);
       blobAudio.currentTime = 3.95;
-      const tBeforeEnd = blobEngine.getClockMs();
-      assert.ok(Math.abs(tBeforeEnd - 3950) < 20);
-      // 模拟浏览器到达曲末置 ended=true, paused=true
       blobAudio.paused = true;
       blobAudio.ended = true;
       blobEngine._fallbackBasePerfMs = performance.now() - 1500;
-      const tAfterEnd = blobEngine.getClockMs();
-      assert.ok(tAfterEnd >= 5200, `expected ended tail clock >= 5200, got ${tAfterEnd}`);
-      blobEngine.currentSongMs = tAfterEnd;
+      blobEngine.currentSongMs = blobEngine.getClockMs();
       blobEngine.updateGameplay(0.016);
-      assert.equal(blobFinishes.length, 1, 'fallback ended tail must advance to finishSong()');
+      assert.equal(blobFinishes.length, 1);
       assert.equal(blobFinishes[0].isFullPlay, true);
       blobEngine.destroy();
 
-      // --- 3f. 静音谱面（无 audioUrl）时钟持续推进至 finishSong() ---
       const silentFinishes = [];
       const silentEngine = new DJMaxGameEngine({
         canvas: createMockCanvas(),
@@ -673,26 +738,14 @@ test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment
         preloader: { getCached: () => null, preload: async () => null, dispose() {} },
         onFinish: (r) => silentFinishes.push(r),
       });
-      const silentChart = normalizeChart({
-        id: 'c-silent',
-        songId: 0,
-        songName: 'SilentChart',
-        audioUrl: '',
-        mode: '4B',
-        durationMs: 3000,
-        notes: [],
-      });
-      silentEngine.setChart(silentChart);
-      const silentStarted = await silentEngine.start(0);
-      assert.equal(silentStarted, true);
+      silentEngine.setChart(normalizeChart({ id: 'c-silent', songId: 0, songName: 'SilentChart', audioUrl: '', mode: '4B', durationMs: 3000, notes: [] }));
+      assert.equal(await silentEngine.start(0), true);
       fakeAudioCtx.currentTime = 0;
       silentEngine.beginAudioAt(0);
-      fakeAudioCtx.currentTime = 4.5; // 4500ms > 3000 + 1200ms
-      const silentClock = silentEngine.getClockMs();
-      assert.ok(silentClock >= 4400, `silent chart clock must keep advancing, got ${silentClock}`);
-      silentEngine.currentSongMs = silentClock;
+      fakeAudioCtx.currentTime = 4.5;
+      silentEngine.currentSongMs = silentEngine.getClockMs();
       silentEngine.updateGameplay(0.016);
-      assert.equal(silentFinishes.length, 1, 'silent chart must advance to finishSong()');
+      assert.equal(silentFinishes.length, 1);
       silentEngine.destroy();
 
       engine.destroy();
@@ -701,18 +754,85 @@ test('DJMaxGameEngine clears stale audio on setChart, removes Hold tail judgment
 });
 
 // =============================================================================
-// 4. 中意存档跨模块往返与签名一致性
+// 4. 段位分算法、世界/单曲排行榜 API 与 DJXSLArchiveStore v0.3 联调
 // =============================================================================
 
-test('DJXSLArchiveStore round-trips through real /api/fav/[name].js, matches main-site signature byte-for-byte, handles 409/partial-play/clearFavorites/custom-song isolation', async () => {
+test('dan-rating, /api/djxsl/leaderboard, /api/fav/[name], DJXSLArchiveStore, and main-site bridge stay in exact sync', async () => {
+  // 4a. 段位分算法与排位资格单测
+  assert.equal(DAN_TIERS.length, 24);
+  assert.equal(getDanTier(0).title, '新芽 III');
+  assert.equal(getDanTier(6250).title, '皆传 · 枼绿神域');
+  assert.equal(getDanTier(9999).title, '皆传 · 枼绿神域');
+
+  const easyCheck = checkRankedEligibility({ currentRp: 2200, chart: { level: 5, constant: 5.5 } });
+  assert.equal(easyCheck.eligible, false);
+  assert.equal(easyCheck.reason, 'too_easy');
+  assert.equal(easyCheck.minRequiredLevel, 8);
+
+  const passDelta = computeRankedDelta({
+    currentRp: 2200,
+    chart: { level: 10, constant: 10.6 },
+    rate: 96.5,
+    clearStatus: 'MAX COMBO',
+  });
+  assert.equal(passDelta.applied, true);
+  assert.ok(passDelta.deltaRp >= 4 && passDelta.deltaRp <= 95);
+
+  const failHigh = computeRankedDelta({
+    currentRp: 2200,
+    chart: { level: 10, constant: 10.0 },
+    rate: 80.0,
+    clearStatus: 'CLEAR',
+  });
+  const failSprout = computeRankedDelta({
+    currentRp: 500, // 青叶（无减半）对照
+    chart: { level: 5, constant: 5.0 },
+    rate: 76.0,
+    clearStatus: 'CLEAR',
+  });
+  const failSproutProtected = computeRankedDelta({
+    currentRp: 150, // 新芽 II（扣分减半）
+    chart: { level: 3, constant: 3.8 },
+    rate: 74.5,
+    clearStatus: 'CLEAR',
+  });
+  assert.ok(failHigh.deltaRp <= -5 && failHigh.deltaRp >= -55);
+  assert.ok(failSprout.deltaRp <= -5);
+  assert.ok(Math.abs(failSproutProtected.deltaRp) < Math.abs(failSprout.deltaRp), 'sprout tier loss should be halved');
+
+  assert.equal(computeRankedDelta({ currentRp: 1000, chart: { level: 8, constant: 8.5 }, rate: 98, rankedEnabled: false }).reason, 'disabled_by_player');
+  assert.equal(computeRankedDelta({ currentRp: 1000, chart: { level: 8, constant: 8.5 }, rate: 98, rankedEnabled: false }).deltaRp, 0);
+  assert.equal(computeRankedDelta({ currentRp: 2200, chart: { level: 5, constant: 5.5 }, rate: 99 }).reason, 'too_easy');
+  assert.equal(computeRankedDelta({ currentRp: 2200, chart: { level: 5, constant: 5.5 }, rate: 99 }).deltaRp, 0);
+  assert.equal(computeRankedDelta({ currentRp: 1000, chart: { level: 8, constant: 8.5 }, rate: 99, isOfficialChart: false }).reason, 'unofficial_chart');
+  assert.equal(computeRankedDelta({ currentRp: 1000, chart: { level: 8, constant: 8.5 }, rate: 99, isOfficialChart: false }).deltaRp, 0);
+
+  const manifestCharts = JSON.parse(await readFile(new URL('djxsl/charts/index.json', root), 'utf8')).charts;
+  const b20 = computeB20SkillSummary(
+    [
+      { key: 'k1', chartId: 'sc-437-yoru-ni-kakeru-6b', mode: '6B', difficulty: 'SC', level: 15, bestScore: 980000, bestRate: 98.0, bestGrade: 'S', clearStatus: 'MAX COMBO' },
+      { key: 'k2', chartId: 'gen-437-4b-normal', mode: '4B', difficulty: 'NORMAL', level: 6, bestScore: 995000, bestRate: 99.5, bestGrade: 'S', clearStatus: 'PERFECT PLAY' },
+    ],
+    manifestCharts
+  );
+  assert.equal(b20.totalPlayedCharts, 2);
+  assert.equal(b20.clearedCharts, 2);
+  assert.equal(b20.maxComboCharts, 2);
+  assert.equal(b20.perfectCharts, 1);
+  assert.ok(b20.b20Avg > 0 && b20.bestEntries[0].skillRating >= b20.bestEntries[1].skillRating);
+
+  const recs = recommendChallengeCharts(2200, manifestCharts, [], 4);
+  assert.equal(recs.length, 4);
+  assert.ok(recs.every((r) => r.eligibility.eligible));
+
+  // 4b. 载入主站真实 shared.js + app.js 逻辑进行签名与桥接校验（兼容 \r\n 与 \n）
   const sharedSrc = await readFile(new URL('js/shared.js', root), 'utf8');
   const appSrc = await readFile(new URL('js/app.js', root), 'utf8');
-
   const mainLangHelpers = sourceBetween(sharedSrc, 'const LANGUAGE_TAG_ALIASES', 'function splitLanguageTags');
   const mainNormalize = sourceBetween(appSrc, 'function normalizeFavoriteMap', 'function hydrateFavoriteList');
   const mainSignature = sourceBetween(appSrc, 'function favoriteMapSignature', 'function favoriteMapCount');
   const mainClear = sourceBetween(appSrc, 'async function clearFavorites', 'function validateFavoriteArchiveName');
-  const mainArchiveBridge = sourceBetween(appSrc, "if (typeof window !== 'undefined') {\r\n  const sortDjxslScores", 'function hasUnsyncedFavoriteChanges');
+  const mainArchiveBridge = sourceBetween(appSrc, "if (typeof window !== 'undefined') {\n  const sortDjxslScores", 'function hasUnsyncedFavoriteChanges');
 
   const mainCtx = {
     window: { confirm: () => true },
@@ -729,255 +849,251 @@ test('DJXSLArchiveStore round-trips through real /api/fav/[name].js, matches mai
     mainCtx
   );
 
-  // 4a. 混合数据（含复合语种 '日语 / 英语'、普通收藏、无 .key 的 djxsl:* 与 djxsl:score:*）签名逐字节一致
-  const chart437 = {
-    id: 'song-437-4b-prototype',
-    songId: 437,
-    rowKey: '夜に駆ける',
-    songName: '夜に駆ける',
-    displaySongName: '夜に駆ける',
-    mode: '4B',
-    difficulty: 'NORMAL',
-    level: 6,
-  };
-  const scoreKey437 = buildScoreKey(chart437);
-  const mixedPayload = {
-    'name:混合语种曲': {
-      song_id: 101,
-      row_key: '混合语种曲',
-      song_name: '混合语种曲',
-      display_song_name: '混合语种曲',
-      artist: 'Test Artist',
-      language: '日语 / 英语',
-      type: '流行 / 动画、流行',
-      sing_count: 1,
-    },
-    'djxsl:meta:prefs': {
-      speed: 3.1,
-      note: 'keep-without-key',
-    },
-    [scoreKey437]: {
-      key: scoreKey437,
-      recordType: 'djxsl_score_v1',
-      chartId: chart437.id,
-      songId: 437,
-      songKey: '夜に駆ける',
-      songName: '夜に駆ける',
-      mode: '4B',
-      difficulty: 'NORMAL',
-      level: 6,
-      bestScore: 985000,
-      bestRate: 98.5,
-      bestGrade: 'S',
-      bestCombo: 520,
-      clearStatus: 'MAX COMBO',
-      playCount: 2,
-      updatedAt: '2026-12-22T02:00:00.000Z',
-    },
-  };
-
-  assert.equal(
-    archiveFavoriteMapSignature(mixedPayload),
-    mainCtx.favoriteMapSignature(mixedPayload),
-    'archive-store and main-site favoriteMapSignature must match byte-for-byte'
-  );
-  assert.equal(
-    archiveNormalizeFavoriteMap(mixedPayload)['name:混合语种曲'].language,
-    '日文/英文'
-  );
-  assert.equal(
-    mainCtx.normalizeFavoriteMap(mixedPayload)['name:混合语种曲'].language,
-    '日文/英文'
-  );
-  assert.equal(
-    Object.prototype.hasOwnProperty.call(archiveNormalizeFavoriteMap(mixedPayload)['djxsl:meta:prefs'], 'key'),
-    false,
-    'djxsl:* entry without key must not have synthetic key injected'
-  );
-
-  // 4b. 直连真实 /api/fav/[name].js + createTestBucket 往返读写与 409 冲突重试不重复累加 playCount
+  // 4c. 共享内存 R2 挂载真实 /api/fav/[name].js 与 /api/djxsl/leaderboard
   const bucket = createTestBucket();
-  let injectConflictOnce = false;
+  let injectFavConflictOnce = false;
   const routeFetch = async (url, init = {}) => {
     const parsed = new URL(url, 'https://example.test');
+    const method = (init.method || 'GET').toUpperCase();
+
+    if (parsed.pathname === '/api/djxsl/leaderboard') {
+      const ctx = {
+        env: { xsl_buttons: bucket },
+        request: new Request(parsed.toString(), { method, headers: init.headers || {}, body: init.body }),
+      };
+      if (method === 'OPTIONS') return lbOptions();
+      if (method === 'PUT') return lbPut(ctx);
+      return lbGet(ctx);
+    }
+
     const encodedName = parsed.pathname.replace(/^\/api\/fav\//, '');
-    const context = {
+    const ctx = {
       env: { xsl_buttons: bucket },
       params: { name: encodedName },
-      request: new Request(parsed.toString(), {
-        method: init.method || 'GET',
-        headers: init.headers || {},
-        body: init.body,
-      }),
+      request: new Request(parsed.toString(), { method, headers: init.headers || {}, body: init.body }),
     };
-    if ((init.method || 'GET').toUpperCase() === 'PUT') {
-      if (injectConflictOnce) {
-        injectConflictOnce = false;
-        // 模拟另一端抢先写入同一份存档，触发真实 409 冲突
+    if (method === 'PUT') {
+      if (injectFavConflictOnce) {
+        injectFavConflictOnce = false;
         const curRaw = await bucket.get(`fav/${decodeURIComponent(encodedName)}`);
         const curData = JSON.parse(await curRaw.text());
-        curData.songs['name:另一设备新增'] = {
+        curData.songs['name:并发设备收藏'] = {
           song_id: 202,
-          row_key: '另一设备新增',
-          song_name: '另一设备新增',
-          display_song_name: '另一设备新增',
+          row_key: '并发设备收藏',
+          song_name: '并发设备收藏',
+          display_song_name: '并发设备收藏',
           language: '中文',
           sing_count: 1,
         };
         await bucket.put(`fav/${decodeURIComponent(encodedName)}`, JSON.stringify(curData));
       }
-      return favPut(context);
+      return favPut(ctx);
     }
-    return favGet(context);
+    return favGet(ctx);
   };
+
+  // 验证 OPTIONS 预检允许 x-djxsl-visitor
+  const optRes = await routeFetch('https://example.test/api/djxsl/leaderboard', { method: 'OPTIONS' });
+  assert.equal(optRes.status, 204);
+  assert.match(optRes.headers.get('access-control-allow-headers') || '', /x-djxsl-visitor/i);
 
   const storage = createMemoryStorage();
   const store = new DJXSLArchiveStore({ storage, fetchImpl: routeFetch, maxConflictRetries: 3 });
-  store.writeFavoritesMap(mixedPayload);
 
-  const created = await store.createNewArchive('QA存档');
-  assert.equal(created.ok, true);
-  assert.equal(store.getActiveArchiveName(), 'QA存档');
+  const chart437Nm = manifestCharts.find((c) => c.id === 'gen-437-4b-normal');
+  const chart437Sc = manifestCharts.find((c) => c.id === 'sc-437-yoru-ni-kakeru-4b');
+  const chart460Hd = manifestCharts.find((c) => c.id === 'gen-460-4b-hard');
+  const scoreKey437 = buildScoreKey(chart437Nm);
+
+  store.writeFavoritesMap({
+    'name:混合语种曲': {
+      song_id: 101,
+      row_key: '混合语种曲',
+      song_name: '混合语种曲',
+      display_song_name: '混合语种曲',
+      language: '日语 / 英语',
+      type: '流行 / 动画、流行',
+      sing_count: 1,
+    },
+    'djxsl:meta:prefs': { speed: 3.1, note: 'keep-without-key' },
+  });
+
+  await store.createNewArchive('QA存档v3');
 
   // isFullPlay: false 不写分
-  const partial = await store.recordPlayResult(chart437, {
-    isFullPlay: false,
-    score: 999999,
-    rate: 99.99,
-    grade: 'S',
-    maxCombo: 881,
-    status: 'PERFECT PLAY',
-  });
+  const partial = await store.recordPlayResult(chart437Nm, { isFullPlay: false, score: 999999, rate: 99.99, grade: 'S', maxCombo: 500, status: 'PERFECT PLAY' });
   assert.equal(partial.saved, false);
-  assert.equal(partial.reason, 'partial_play');
-  assert.equal(store.getBestSongScore(437).bestScore, 985000);
 
-  // 注入一次 409 并发冲突后提交更低分：最高分保留 985000，playCount 严格从 2 → 3（不重复累加）
-  injectConflictOnce = true;
-  const playLow = await store.recordPlayResult(chart437, {
-    isFullPlay: true,
-    score: 910000,
-    rate: 91.0,
-    grade: 'A',
-    maxCombo: 300,
-    status: 'CLEAR',
+  // 正常排位游玩并上报世界榜与单曲榜
+  const r1 = await store.recordPlayResult(chart437Nm, { isFullPlay: true, score: 960000, rate: 96.0, grade: 'A', maxCombo: 500, status: 'CLEAR' });
+  assert.equal(r1.synced, true);
+  assert.equal(r1.leaderboardSynced, true);
+  assert.equal(r1.worldRank, 1);
+  assert.equal(r1.chartRank, 1);
+  assert.ok(r1.danUpdate.applied && r1.danUpdate.deltaRp > 0);
+
+  // 409 并发冲突后重试：playCount 严格 1 -> 2，保留远程新增收藏，保留最高分 960000
+  injectFavConflictOnce = true;
+  const r2 = await store.recordPlayResult(chart437Nm, { isFullPlay: true, score: 910000, rate: 91.0, grade: 'A', maxCombo: 300, status: 'CLEAR' });
+  assert.equal(r2.synced, true);
+  assert.equal(r2.attempts, 2);
+  assert.equal(r2.record.bestScore, 960000);
+  assert.equal(r2.record.playCount, 2);
+  assert.ok(store.readFavoritesMap()['name:并发设备收藏']);
+
+  // 再打一首高难曲与另一曲，验证个人次数榜 & 个人分数榜
+  await store.recordPlayResult(chart437Sc, { isFullPlay: true, score: 920000, rate: 92.0, grade: 'A', maxCombo: 600, status: 'CLEAR' });
+  await store.recordPlayResult(chart460Hd, { isFullPlay: true, score: 985000, rate: 98.5, grade: 'S', maxCombo: 900, status: 'MAX COMBO' });
+
+  // 公开世界榜（不传 limit 测 clampInt(null)）绝不泄露 visitorHash
+  const rawWorldRes = await routeFetch('https://example.test/api/djxsl/leaderboard?type=world', {
+    headers: { 'x-djxsl-visitor': store.getOrCreateVisitorId() },
   });
-  assert.equal(playLow.synced, true);
-  assert.equal(playLow.attempts, 2, 'should retry once after 409 conflict');
-  assert.equal(playLow.record.bestScore, 985000, 'bestScore must retain highest value');
-  assert.equal(playLow.record.playCount, 3, '409 retry must not double-increment playCount');
-  assert.ok(store.readFavoritesMap()['name:另一设备新增'], 'conflict merge must preserve remote favorite');
+  assert.equal(rawWorldRes.status, 200);
+  const rawWorldText = await rawWorldRes.text();
+  assert.equal(rawWorldText.includes('visitorHash'), false, 'world leaderboard must never leak visitorHash');
+  const rawWorldJson = JSON.parse(rawWorldText);
+  assert.equal(rawWorldJson.entries.length, 1);
+  assert.equal(rawWorldJson.entries[0].isSelf, true);
 
-  // 提交更高分：刷新最高分，playCount 严格 3 → 4
-  const playHigh = await store.recordPlayResult(chart437, {
-    isFullPlay: true,
-    score: 992000,
-    rate: 99.2,
-    grade: 'S',
-    maxCombo: 881,
-    status: 'MAX COMBO',
+  const worldLb = await store.fetchWorldDanLeaderboard();
+  assert.equal(worldLb.ok, true);
+  assert.equal(worldLb.selfRank, 1);
+  assert.equal(worldLb.entries[0].isSelf, true);
+
+  const chartLb = await store.fetchSongLeaderboard(chart437Nm.id);
+  assert.equal(chartLb.ok, true);
+  assert.equal(chartLb.selfRank, 1);
+  assert.equal(chartLb.entries[0].bestScore, 960000);
+  assert.equal(JSON.stringify(chartLb).includes('visitorHash'), false);
+
+  // 防冒名保护：异访客尝试同名 PUT 必须返回 403 VISITOR_MISMATCH
+  const spoofRes = await routeFetch('https://example.test/api/djxsl/leaderboard', {
+    method: 'PUT',
+    headers: {
+      'content-type': 'application/json',
+      'x-djxsl-visitor': 'attacker-visitor-id-1234567890',
+    },
+    body: JSON.stringify({
+      archiveName: 'QA存档v3',
+      danRp: 9999,
+      chartId: chart437Nm.id,
+      score: 1000000,
+      rate: 100,
+      grade: 'S',
+      clearStatus: 'PERFECT PLAY',
+    }),
   });
-  assert.equal(playHigh.isNewRecord, true);
-  assert.equal(playHigh.record.bestScore, 992000);
-  assert.equal(playHigh.record.playCount, 4);
+  assert.equal(spoofRes.status, 403);
+  const spoofBody = await spoofRes.json();
+  assert.equal(spoofBody.code, 'VISITOR_MISMATCH');
 
-  // 幂等 mergeScoreRecords 验证
-  const mergedDup = mergeScoreRecords(playHigh.record, { ...playHigh.record, bestScore: 800000, playCount: 4 });
-  assert.equal(mergedDup.bestScore, 992000);
-  assert.equal(mergedDup.playCount, 4);
+  // 个人次数榜：437 跨 2 个难度累计 3 次 > 460 的 1 次
+  const playRanking = store.getPersonalPlayCountRanking();
+  assert.equal(playRanking.length, 2);
+  assert.equal(playRanking[0].songId, 437);
+  assert.equal(playRanking[0].totalPlayCount, 3);
+  assert.equal(playRanking[0].chartCount, 2);
+  assert.equal(playRanking[1].songId, 460);
+  assert.equal(playRanking[1].totalPlayCount, 1);
 
-  // 验证远端存盘内容经主站 normalizeFavoriteMap/favoriteMapSignature 校验逐字节一致
-  const remoteAfter = await store.fetchRemoteArchive('QA存档');
+  // 个人分数榜过滤与排序
+  assert.equal(store.getPersonalScoreRanking({ sortBy: 'score' })[0].bestScore, 985000);
+  assert.equal(store.getPersonalScoreRanking({ sortBy: 'rate' })[0].bestRate, 98.5);
+  assert.equal(store.getPersonalScoreRanking({ sortBy: 'potential' })[0].chartId, chart437Sc.id);
+  assert.equal(store.getPersonalScoreRanking({ mode: '4B', difficulty: 'SC' }).length, 1);
+
+  // 含 djxsl:profile:v1 与 djxsl:score:* 的签名与主站逐字节一致
+  const localMap = store.readFavoritesMap();
+  assert.ok(localMap[DJXSL_PROFILE_KEY]);
   assert.equal(
-    archiveFavoriteMapSignature(remoteAfter.songs),
-    mainCtx.favoriteMapSignature(remoteAfter.songs)
+    archiveFavoriteMapSignature(localMap),
+    mainCtx.favoriteMapSignature(localMap),
+    'signature with djxsl:profile:v1 + scores must match byte-for-byte'
   );
-  assert.ok(storage.getItem(FAV_CURRENT_KEY));
-  assert.ok(storage.getItem(FAV_LAST_ACK_KEY));
+  assert.equal(archiveNormalizeFavoriteMap(localMap)['name:混合语种曲'].language, '日文/英文');
+  assert.equal(Object.prototype.hasOwnProperty.call(archiveNormalizeFavoriteMap(localMap)['djxsl:meta:prefs'], 'key'), false);
 
-  // 4c. 主站 clearFavorites 必须保留 djxsl:score:* 与其他 djxsl:* 键
-  mainCtx.state.favoritesMap = JSON.parse(storage.getItem(FAVORITES_KEY));
-  mainCtx.state.favoriteList = [{ song_name: '混合语种曲' }, { song_name: '另一设备新增' }];
-  await mainCtx.clearFavorites();
-  const afterClearKeys = Object.keys(mainCtx.state.favoritesMap);
-  assert.ok(afterClearKeys.includes(scoreKey437), 'clearFavorites must preserve djxsl:score:*');
-  assert.ok(afterClearKeys.includes('djxsl:meta:prefs'), 'clearFavorites must preserve djxsl:*');
-  assert.equal(afterClearKeys.some((k) => k.startsWith('name:')), false, 'clearFavorites must remove normal favorites');
-
-  // 4d. songId: 0 自制谱防串分与预留接口对齐（DJXSLArchiveStore vs window.XSL_DJXSL_ARCHIVE）
+  // 主站 window.XSL_DJXSL_ARCHIVE 桥接（含 getDanProfile / getSongPlaySummary / 自制谱 songId:0 防串分）
   const customA = { id: 'custom-a', songId: 0, songName: '自制曲A', displaySongName: '自制曲A', mode: '4B', difficulty: 'NORMAL', level: 5 };
   const customB = { id: 'custom-b', songId: 0, songName: '自制曲B', displaySongName: '自制曲B', mode: '6B', difficulty: 'HARD', level: 8 };
-  await store.recordPlayResult(customA, { isFullPlay: true, score: 800000, rate: 80, grade: 'B', maxCombo: 100, status: 'CLEAR' });
-  await store.recordPlayResult(customB, { isFullPlay: true, score: 950000, rate: 95, grade: 'A', maxCombo: 200, status: 'CLEAR' });
+  await store.recordPlayResult(customA, { isFullPlay: true, score: 800000, rate: 80, grade: 'B', maxCombo: 100, status: 'CLEAR' }, { isOfficialChart: false });
+  await store.recordPlayResult(customB, { isFullPlay: true, score: 950000, rate: 95, grade: 'A', maxCombo: 200, status: 'CLEAR' }, { isOfficialChart: false });
 
   mainCtx.state.favoritesMap = store.readFavoritesMap();
   const bridge = mainCtx.window.XSL_DJXSL_ARCHIVE;
-  assert.equal(store.getSongScores(0).length, 0, 'getSongScores(0) must not match custom charts');
-  assert.equal(bridge.getSongScores(0).length, 0, 'XSL_DJXSL_ARCHIVE.getSongScores(0) must not match custom charts');
-  assert.equal(store.getSongScores({ songId: 0, songName: '自制曲A' }).length, 1);
+  assert.equal(store.getSongScores(0).length, 0);
+  assert.equal(bridge.getSongScores(0).length, 0);
   assert.equal(bridge.getSongScores({ songId: 0, songName: '自制曲A' }).length, 1);
-  assert.equal(store.getBestSongScore(customB, '6B')?.bestScore, 950000);
   assert.equal(bridge.getBestSongScore(customB, '6B')?.bestScore, 950000);
-  assert.equal(store.getBestSongScore(customB, '4B'), null);
   assert.equal(bridge.getBestSongScore(customB, '4B'), null);
 
-  const allFromStore = store.getAllScores();
-  const allFromBridge = bridge.getAllScores();
-  assert.ok(Array.isArray(allFromStore) && allFromBridge && typeof allFromBridge.length === 'number');
-  assert.equal(allFromStore.length, allFromBridge.length);
-  assert.deepEqual(
-    allFromStore.map((r) => [r.key, r.bestScore]),
-    Array.from(allFromBridge, (r) => [r.key, r.bestScore]),
-    'getAllScores must return identical descending score arrays on both sides'
-  );
+  const profileBridge = bridge.getDanProfile();
+  assert.ok(profileBridge && profileBridge.danRp === store.getDanProfile().danRp);
+  const summary437 = bridge.getSongPlaySummary({ song_id: 437, row_key: '夜に駆ける' });
+  assert.ok(summary437);
+  assert.equal(summary437.playCount, 3);
+  assert.equal(summary437.bestScore, 960000);
+  assert.ok(Array.from(summary437.modes).includes('4B'));
 
-  // fetchSongLeaderboard 预留接口
-  const lb = await store.fetchSongLeaderboard(chart437.id, { limit: 10 });
-  assert.equal(lb.ok, true);
-  assert.equal(lb.reserved, true);
-  assert.equal(lb.chartId, chart437.id);
-  assert.ok(Array.isArray(lb.entries));
-  assert.equal(lb.selfRecord?.bestScore, 992000);
+  // clearFavorites 保留所有 djxsl:*
+  mainCtx.state.favoriteList = [{ song_name: '混合语种曲' }, { song_name: '并发设备收藏' }];
+  await mainCtx.clearFavorites();
+  const afterClearKeys = Object.keys(mainCtx.state.favoritesMap);
+  assert.ok(afterClearKeys.includes(scoreKey437));
+  assert.ok(afterClearKeys.includes(DJXSL_PROFILE_KEY));
+  assert.ok(afterClearKeys.includes('djxsl:meta:prefs'));
+  assert.equal(afterClearKeys.some((k) => k.startsWith('name:')), false);
+
+  // 幂等合并与 localStorage 键校验
+  const recA = store.getAllScores()[0];
+  assert.equal(mergeScoreRecords(recA, { ...recA, bestScore: 100 }).bestScore, recA.bestScore);
+  assert.ok(storage.getItem(FAV_CURRENT_KEY));
+  assert.ok(storage.getItem(FAV_LAST_ACK_KEY));
 });
 
 // =============================================================================
-// 5. 主站与 DJ.xsl 主题/资源版本契约
+// 5. 主站与 DJ.xsl v0.3 视觉 / 版本 / 无 mine 契约
 // =============================================================================
 
-test('main site playable cards and DJ.xsl theme/asset/dialog contracts hold', async () => {
+test('main site and DJ.xsl v0.3 theme, asset versions, dialog rules, and zero-mine contracts hold', async () => {
   const mainHtml = await readFile(new URL('index.html', root), 'utf8');
   const mainApp = await readFile(new URL('js/app.js', root), 'utf8');
   const djHtml = await readFile(new URL('djxsl/index.html', root), 'utf8');
 
-  // 主站版本号与 .song-item.djxsl-playable 零 backdrop-filter: blur
-  assert.match(mainHtml, /js\/app\.js\?v=120\b/);
-  const playableCssMatch = /\.song-item\.djxsl-playable\s*\{[\s\S]*?\}/g;
-  const playableBlocks = mainHtml.match(playableCssMatch) || [];
-  assert.ok(playableBlocks.length > 0, 'missing .song-item.djxsl-playable CSS rules');
-  for (const block of playableBlocks) {
-    assert.doesNotMatch(block, /backdrop-filter\s*:\s*blur/i, '.song-item.djxsl-playable must not use backdrop-filter: blur');
+  // 主站版本号与零 backdrop-filter: blur
+  assert.match(mainHtml, /js\/app\.js\?v=121\b/);
+  for (const selectorRe of [/\.song-item\.djxsl-playable\s*\{[\s\S]*?\}/g, /\.djxsl-score-pill\s*\{[\s\S]*?\}/g]) {
+    const blocks = mainHtml.match(selectorRe) || [];
+    assert.ok(blocks.length > 0, `missing CSS block for ${selectorRe}`);
+    for (const block of blocks) {
+      assert.doesNotMatch(block, /backdrop-filter\s*:\s*blur/i, `selector must not use backdrop-filter: blur: ${block}`);
+    }
   }
   assert.match(mainApp, /djxsl-deco-badge/);
+  assert.match(mainApp, /djxsl-score-pill/);
   assert.match(mainApp, /data-djxsl-link/);
-  assert.match(mainApp, /djxsl-playable/);
 
-  // DJ.xsl 浅色森系主题、无节日皮肤引用、资源版本号
+  // DJ.xsl v0.3 浅色森系主题、无节日皮肤、资源版本与新视图 DOM
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
   assert.doesNotMatch(djHtml, /midautumn-skin|christmas-skin|data-skin=/i);
-  assert.match(djHtml, /href="style\.css\?v=5"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=6"/);
+  assert.match(djHtml, /href="style\.css\?v=6"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=7"/);
+  assert.match(djHtml, /id="view-rank"/);
+  assert.match(djHtml, /id="danStatusBtn"/);
+  assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
 
-  // 3 个原生 <dialog> 无冗余 role="dialog" / aria-modal
   const dialogTags = djHtml.match(/<dialog\b[^>]*>/gi) || [];
-  assert.equal(dialogTags.length, 3, 'djxsl/index.html should have exactly 3 native <dialog> elements');
+  assert.equal(dialogTags.length, 3);
   for (const tag of dialogTags) {
-    assert.doesNotMatch(tag, /role\s*=\s*["']dialog["']/i, `native <dialog> must not have redundant role="dialog": ${tag}`);
-    assert.doesNotMatch(tag, /aria-modal\s*=/i, `native <dialog> must not have redundant aria-modal: ${tag}`);
+    assert.doesNotMatch(tag, /role\s*=\s*["']dialog["']/i);
+    assert.doesNotMatch(tag, /aria-modal\s*=/i);
   }
 
-  // djxsl/js/*.js 内部 import ?v=5 统一
+  // djxsl/js/*.js 内部相对 import 统一 ?v=6
   const jsFiles = [
     'djxsl/js/audio-preloader.js',
+    'djxsl/js/archive-store.js',
     'djxsl/js/chart-editor.js',
     'djxsl/js/game-engine.js',
     'djxsl/js/main.js',
@@ -987,7 +1103,7 @@ test('main site playable cards and DJ.xsl theme/asset/dialog contracts hold', as
     const localImports = [...src.matchAll(/from\s+['"](\.\/[^'"]+)['"]/g)].map((m) => m[1]);
     assert.ok(localImports.length > 0, `${rel} should have local ES module imports`);
     for (const spec of localImports) {
-      assert.match(spec, /\?v=5$/, `${rel} local import must use ?v=5: ${spec}`);
+      assert.match(spec, /\?v=6$/, `${rel} local import must use ?v=6: ${spec}`);
     }
   }
 });

@@ -7,7 +7,7 @@ import {
   normalizeChart,
   resolveAudioUrl,
   snapTimeMs,
-} from './chart-schema.js?v=5';
+} from './chart-schema.js?v=6';
 
 const SECTION_COLORS = {
   intro: 'rgba(111, 183, 240, 0.14)',
@@ -35,6 +35,7 @@ export class ChartEditor {
     this.bufferSource = null;
 
     this.tool = 'place'; // 'place' | 'erase'
+    this.placeNoteType = 'tap'; // 'tap' | 'catch' | 'critical'
     this.snapDiv = 4;
     this.pxPerMs = 0.28;
     this.playheadMs = 0;
@@ -69,6 +70,13 @@ export class ChartEditor {
     this.onChartChange(this.chart);
     this.render();
     this.onStatus(`已切换为 ${nextMode} 模式`);
+  }
+
+  setPlaceNoteType(type) {
+    const allowed = new Set(['tap', 'catch', 'critical']);
+    const next = allowed.has(type) ? type : 'tap';
+    this.placeNoteType = next;
+    this.onStatus(`放置音符类型：${next.toUpperCase()}`);
   }
 
   setLevel(level) {
@@ -283,7 +291,15 @@ export class ChartEditor {
       for (const n of this.chart.notes) {
         if (n.timeMs >= prevMs && n.timeMs <= this.playheadMs && !this.playedNoteIds.has(n.id)) {
           this.playedNoteIds.add(n.id);
-          this.playTick(n.type === 'side' ? 520 : 940, 0.035, 0.055);
+          const freq =
+            n.type === 'side' || n.type === 'side_hold'
+              ? 520
+              : n.type === 'catch'
+              ? 1120
+              : n.type === 'critical'
+              ? 1320
+              : 940;
+          this.playTick(freq, 0.035, n.type === 'critical' ? 0.075 : 0.055);
         }
       }
     }
@@ -330,7 +346,7 @@ export class ChartEditor {
     for (let i = 0; i < this.chart.notes.length; i++) {
       const n = this.chart.notes[i];
       if (n.lane !== lane) continue;
-      if (n.type === 'hold' && rawMs >= n.timeMs - tolMs && rawMs <= n.endMs + tolMs) return i;
+      if ((n.type === 'hold' || n.type === 'side_hold') && rawMs >= n.timeMs - tolMs && rawMs <= n.endMs + tolMs) return i;
       if (Math.abs(rawMs - n.timeMs) <= tolMs) return i;
     }
     return -1;
@@ -447,10 +463,10 @@ export class ChartEditor {
       const snapped = snapTimeMs(rawMs, this.chart.bpm, this.chart.offsetMs, this.snapDiv);
       if (snapped < 0 || snapped > this.chart.durationMs) return;
 
-      // 防重叠：禁止新音符落入同轨已有 Hold 的 [timeMs - 35, endMs + 35] 区间或与同轨音符过近
+      // 防重叠：禁止新音符落入同轨已有 Hold / SideHold 的 [timeMs - 35, endMs + 35] 区间或与同轨音符过近
       const conflict = this.chart.notes.some((n) => {
         if (n.lane !== lane) return false;
-        if (n.type === 'hold') {
+        if (n.type === 'hold' || n.type === 'side_hold') {
           return snapped >= n.timeMs - 35 && snapped <= n.endMs + 35;
         }
         return Math.abs(snapped - n.timeMs) < 35;
@@ -462,16 +478,27 @@ export class ChartEditor {
 
       this.pushHistory();
       const isSide = lane === 'L' || lane === 'R';
+      const noteType = isSide
+        ? this.placeNoteType === 'critical'
+          ? 'critical'
+          : 'side'
+        : this.placeNoteType;
       const note = {
         id: `ed${this.nextSeq++}`,
         timeMs: snapped,
         lane,
-        type: isSide ? 'side' : 'tap',
+        type: noteType,
       };
       this.chart.notes.push(note);
       this.sortNotes();
-      this.playTick(isSide ? 520 : 900, 0.035, 0.06);
-      if (!isSide) this.dragNote = note;
+      this.playTick(
+        isSide ? 520 : noteType === 'catch' ? 1120 : noteType === 'critical' ? 1320 : 900,
+        0.035,
+        0.06
+      );
+      if (noteType === 'tap' || noteType === 'side') {
+        this.dragNote = note;
+      }
       this.onChartChange(this.chart);
       this.render();
     };
@@ -484,7 +511,7 @@ export class ChartEditor {
       const rawMs = this.timeFromY(y, geo);
       const snapped = snapTimeMs(rawMs, this.chart.bpm, this.chart.offsetMs, this.snapDiv);
 
-      // 限制 Hold endMs 不得越过同轨下一颗音符 timeMs - 35
+      // 限制 Hold / SideHold endMs 不得越过同轨下一颗音符 timeMs - 35
       let maxEndMs = this.chart.durationMs;
       for (const n of this.chart.notes) {
         if (n === this.dragNote || n.lane !== this.dragNote.lane) continue;
@@ -493,14 +520,17 @@ export class ChartEditor {
         }
       }
       const clampedEnd = Math.min(maxEndMs, snapped);
+      const isSide = this.dragNote.lane === 'L' || this.dragNote.lane === 'R';
+      const longType = isSide ? 'side_hold' : 'hold';
+      const shortType = isSide ? 'side' : 'tap';
 
       if (clampedEnd > this.dragNote.timeMs + 80) {
-        this.dragNote.type = 'hold';
+        this.dragNote.type = longType;
         this.dragNote.endMs = clampedEnd;
         this.onChartChange(this.chart);
         this.render();
-      } else if (this.dragNote.type === 'hold') {
-        this.dragNote.type = 'tap';
+      } else if (this.dragNote.type === longType) {
+        this.dragNote.type = shortType;
         delete this.dragNote.endMs;
         this.onChartChange(this.chart);
         this.render();
@@ -645,7 +675,27 @@ export class ChartEditor {
       ctx.stroke();
     }
 
-    // 绘制音符
+    // 绘制滑键（catch）引导连线
+    const catchNotes = (this.chart?.notes || []).filter((n) => n.type === 'catch');
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+    ctx.lineWidth = 4;
+    for (let i = 1; i < catchNotes.length; i++) {
+      const a = catchNotes[i - 1];
+      const b = catchNotes[i];
+      const dt = b.timeMs - a.timeMs;
+      if (dt <= 0 || dt > 220 || a.lane === b.lane) continue;
+      if (b.timeMs < visMinMs - 40 || a.timeMs > visMaxMs + 40) continue;
+      const xa = geo.mainLeft + (a.lane + 0.5) * geo.laneW;
+      const ya = geo.playheadY - (a.timeMs - this.playheadMs) * this.pxPerMs;
+      const xb = geo.mainLeft + (b.lane + 0.5) * geo.laneW;
+      const yb = geo.playheadY - (b.timeMs - this.playheadMs) * this.pxPerMs;
+      ctx.beginPath();
+      ctx.moveTo(xa, ya);
+      ctx.lineTo(xb, yb);
+      ctx.stroke();
+    }
+
+    // 绘制全部 7 类音符
     for (const n of this.chart?.notes || []) {
       const y = geo.playheadY - (n.timeMs - this.playheadMs) * this.pxPerMs;
       if (n.type === 'hold') {
@@ -657,11 +707,51 @@ export class ChartEditor {
         ctx.fillRect(lx, Math.min(y, yEnd), lw, Math.max(6, Math.abs(y - yEnd)));
         ctx.fillStyle = '#d4fff6';
         ctx.fillRect(lx - 2, y - 6, lw + 4, 10);
+      } else if (n.type === 'side_hold') {
+        const yEnd = geo.playheadY - (n.endMs - this.playheadMs) * this.pxPerMs;
+        if (yEnd > H + 10 || y < -10) continue;
+        const sx = n.lane === 'L' ? geo.left + 6 : geo.mainLeft + geo.mainW + 6;
+        const sw = geo.sideW - 12;
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.58)';
+        ctx.fillRect(sx, Math.min(y, yEnd), sw, Math.max(6, Math.abs(y - yEnd)));
+        ctx.strokeStyle = '#fde68a';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(sx, Math.min(y, yEnd), sw, Math.max(6, Math.abs(y - yEnd)));
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(sx - 2, y - 6, sw + 4, 10);
       } else if (n.type === 'side') {
         if (y < -20 || y > H + 20) continue;
         const sx = n.lane === 'L' ? geo.left + 4 : geo.mainLeft + geo.mainW + 4;
         ctx.fillStyle = '#f4a261';
         ctx.fillRect(sx, y - 6, geo.sideW - 8, 12);
+      } else if (n.type === 'catch') {
+        if (y < -20 || y > H + 20) continue;
+        const cx = geo.mainLeft + (n.lane + 0.5) * geo.laneW;
+        const rw = Math.max(12, geo.laneW * 0.38);
+        const rh = 8;
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.moveTo(cx, y - rh);
+        ctx.lineTo(cx + rw, y);
+        ctx.lineTo(cx, y + rh);
+        ctx.lineTo(cx - rw, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#d1fae5';
+        ctx.fillRect(cx - rw * 0.35, y - 2, rw * 0.7, 4);
+      } else if (n.type === 'critical') {
+        if (y < -20 || y > H + 20) continue;
+        const isSide = n.lane === 'L' || n.lane === 'R';
+        const lx = isSide
+          ? n.lane === 'L'
+            ? geo.left + 3
+            : geo.mainLeft + geo.mainW + 3
+          : geo.mainLeft + n.lane * geo.laneW + 2;
+        const lw = isSide ? geo.sideW - 6 : geo.laneW - 4;
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(lx, y - 7, lw, 14);
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(lx + 4, y - 3, lw - 8, 6);
       } else {
         if (y < -20 || y > H + 20) continue;
         const lx = geo.mainLeft + n.lane * geo.laneW + 4;
@@ -695,5 +785,9 @@ export class ChartEditor {
 
 export function formatEditorStats(chart) {
   const c = countNoteTypes(chart?.notes);
-  return `音符 ${c.total} (Tap ${c.taps} / Hold ${c.holds} / Side ${c.sides})`;
+  const parts = [`Tap ${c.taps}`, `Hold ${c.holds}`, `Side ${c.sides}`];
+  if (c.sideHolds) parts.push(`SideHold ${c.sideHolds}`);
+  if (c.catches) parts.push(`Catch ${c.catches}`);
+  if (c.criticals) parts.push(`Crit ${c.criticals}`);
+  return `音符 ${c.total} (${parts.join(' / ')})`;
 }

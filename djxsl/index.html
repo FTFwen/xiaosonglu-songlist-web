@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="topbar">
@@ -19,16 +19,21 @@
         <img src="../assets/xiaosonglu-logo.png" alt="" class="brand-logo" width="32" height="32">
       </div>
       <span class="brand-title">DJ.xsl</span>
-      <span class="brand-badge">小松绿音游 · v0.2</span>
+      <span class="brand-badge">小松绿音游 · v0.3</span>
     </div>
 
     <nav class="mode-nav" aria-label="功能切换">
       <button type="button" class="mode-btn active" data-view="select">选曲大厅</button>
       <button type="button" class="mode-btn" data-view="play">游玩模式</button>
       <button type="button" class="mode-btn" data-view="editor">谱面编辑器</button>
+      <button type="button" class="mode-btn" data-view="rank">排行与段位</button>
     </nav>
 
     <div class="topbar-meta">
+      <button type="button" class="dan-pill" id="danStatusBtn" title="查看段位生涯与世界排行榜">
+        <span class="dan-dot" id="danStatusDot" aria-hidden="true"></span>
+        <span id="danStatusText">新芽 III · 0 RP</span>
+      </button>
       <button type="button" class="archive-pill is-unbound" id="archiveStatusBtn" title="管理云端成绩与中意存档">
         ⚠ 未绑定存档 · 点击设置
       </button>
@@ -38,7 +43,7 @@
   </header>
 
   <main class="app-main">
-    <!-- 视图 1：街机风选曲大厅 -->
+    <!-- 视图 1：浅色森系毛玻璃选曲大厅 -->
     <section class="view-panel active" id="view-select" aria-label="选曲大厅">
       <div class="hall-toolbar">
         <div class="hall-toolbar-top">
@@ -74,8 +79,15 @@
         </div>
 
         <div class="hall-toolbar-sub">
-          <div class="lang-pills" id="langPills" aria-label="语种快捷筛选">
-            <button type="button" class="lang-pill active" data-lang="">全部语种</button>
+          <div class="hall-filter-chips">
+            <div class="mode-filter-pills" id="modeFilterPills" aria-label="键位模式筛选">
+              <button type="button" class="mode-chip active" data-mode-filter="ALL">全部模式</button>
+              <button type="button" class="mode-chip" data-mode-filter="4B">4B</button>
+              <button type="button" class="mode-chip" data-mode-filter="6B">6B</button>
+            </div>
+            <div class="lang-pills" id="langPills" aria-label="语种快捷筛选">
+              <button type="button" class="lang-pill active" data-lang="">全部语种</button>
+            </div>
           </div>
           <div class="filter-summary" id="filterSummary">正在读取主站曲库并自动筛选…</div>
         </div>
@@ -115,6 +127,7 @@
               <div class="deck-meta">
                 <div class="deck-meta-eyebrow">
                   <span id="previewStatusBadge" class="status-badge">未制谱</span>
+                  <span id="previewHandcraftedBadge" class="handcrafted-badge" hidden>✦ 特制手写谱</span>
                   <span id="previewFavBadge" class="fav-chip" hidden>♥ 中意收藏</span>
                 </div>
                 <h1 class="deck-title" id="previewSongTitle">请选择曲目</h1>
@@ -126,10 +139,15 @@
             <!-- 多谱面 / 难度切换胶囊 -->
             <div class="deck-block">
               <div class="deck-block-label">
-                <span>可用谱面 / 难度</span>
+                <span>可用谱面 / 难度（4B / 6B）</span>
                 <span class="deck-block-hint" id="previewChartHint"></span>
               </div>
               <div class="chart-pills" id="previewChartPills"></div>
+              <div class="chart-meta-strip" id="previewChartMetaRow" hidden>
+                <span class="chart-meta-chip" id="previewConstChip">—</span>
+                <span class="chart-meta-chip is-engine" id="previewGeneratorChip">—</span>
+              </div>
+              <blockquote class="chart-comment-box" id="previewChartComment" hidden></blockquote>
             </div>
 
             <!-- 谱面数据与 NPS 密度曲线 -->
@@ -142,13 +160,16 @@
                 <div class="mini-stat"><span>BPM</span><b id="statBpm">—</b></div>
                 <div class="mini-stat"><span>时长</span><b id="statDuration">—</b></div>
                 <div class="mini-stat"><span>物量</span><b id="statNotes">—</b></div>
-                <div class="mini-stat"><span>等级</span><b id="statLevel">—</b></div>
+                <div class="mini-stat"><span>等级 / 定数</span><b id="statLevel">—</b></div>
               </div>
               <div class="ratio-bar-wrap" id="previewRatioWrap" hidden>
-                <div class="ratio-bar">
+                <div class="ratio-bar" aria-label="音符类型占比">
                   <span class="ratio-seg seg-tap" id="ratioTap"></span>
                   <span class="ratio-seg seg-hold" id="ratioHold"></span>
                   <span class="ratio-seg seg-side" id="ratioSide"></span>
+                  <span class="ratio-seg seg-side-hold" id="ratioSideHold"></span>
+                  <span class="ratio-seg seg-catch" id="ratioCatch"></span>
+                  <span class="ratio-seg seg-critical" id="ratioCritical"></span>
                 </div>
                 <div class="ratio-legend" id="ratioLegend"></div>
               </div>
@@ -180,6 +201,15 @@
               </button>
             </div>
 
+            <!-- 段位排位开关与实时资格提示 -->
+            <div class="ranked-toggle-box" id="previewRankedBox">
+              <label class="ranked-switch-row">
+                <span class="ranked-switch-label">🏆 计入段位排位</span>
+                <input type="checkbox" class="ranked-switch-input" id="previewRankedToggle" switch checked>
+              </label>
+              <div class="ranked-status-text" id="previewRankedStatus">选择官方谱面后显示段位计分资格</div>
+            </div>
+
             <!-- 主操作 -->
             <div class="deck-actions">
               <button type="button" class="btn btn-primary btn-play-cta" id="previewPlayBtn" disabled>▶ 开始打歌</button>
@@ -202,6 +232,15 @@
             <p class="overlay-sub key-summary-line" id="startKeySummary">
               键位：4B 为 <strong>D F J K</strong>，6B 为 <strong>S D F J K L</strong>，侧轨为 <strong>L⇧ / R⇧</strong>
             </p>
+
+            <!-- 同步的排位开关与过简单提示 -->
+            <div class="ranked-toggle-box overlay-ranked-box" id="startRankedBox">
+              <label class="ranked-switch-row">
+                <span class="ranked-switch-label">🏆 计入段位排位</span>
+                <input type="checkbox" class="ranked-switch-input" id="startRankedToggle" switch checked>
+              </label>
+              <div class="ranked-status-text" id="startRankedStatus">—</div>
+            </div>
 
             <!-- 强制全曲预缓存进度区 -->
             <div class="preload-box" id="preloadBox" hidden>
@@ -238,9 +277,31 @@
               <div class="result-stat-box">RATE<b id="resRate">0.00%</b></div>
               <div class="result-stat-box">MAX COMBO<b id="resMaxCombo">0</b></div>
             </div>
+
+            <!-- 段位排位结算卡 -->
+            <div class="result-dan-card" id="resultDanCard" hidden>
+              <div class="result-dan-head">
+                <span class="result-dan-tier">
+                  <span class="dan-dot" id="resDanDot" aria-hidden="true"></span>
+                  <strong id="resDanTitle">—</strong>
+                </span>
+                <span class="result-dan-event" id="resDanEvent" hidden></span>
+                <span class="result-dan-delta" id="resDanDelta">—</span>
+              </div>
+              <div class="result-dan-rp-row">
+                <span id="resDanRpValue">0 RP</span>
+                <span id="resDanNextText">—</span>
+              </div>
+              <div class="dan-progress-track">
+                <div class="dan-progress-fill" id="resDanProgressFill"></div>
+              </div>
+              <div class="result-dan-note" id="resDanNote"></div>
+            </div>
+
             <div class="judge-grid" id="resJudgeGrid"></div>
             <div class="overlay-actions" style="margin-top:16px;">
               <button type="button" class="btn btn-primary" id="btnRetryGame">再来一局</button>
+              <button type="button" class="btn" id="btnResultToChartRank" hidden>🏆 查看单曲排行</button>
               <button type="button" class="btn" id="btnResultToEditor">返回编辑器调整</button>
               <button type="button" class="btn" id="btnResultToSelect">返回选曲</button>
             </div>
@@ -328,12 +389,16 @@
         </div>
 
         <div class="hud-card key-legend" id="playKeyLegend">
-          <div class="hud-label" style="margin-bottom:6px;">键位说明</div>
+          <div class="hud-label" style="margin-bottom:6px;">键位与音符说明</div>
           <div id="keyLegend4B">4B 主轨：<kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd></div>
           <div id="keyLegend6B">6B 主轨：<kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></div>
           <div id="keyLegendSide">侧轨 Side：<kbd>L⇧</kbd> / <kbd>R⇧</kbd></div>
           <div>暂停：<kbd>Esc</kbd> · 重开：<kbd>R</kbd> · Fever：<kbd>Space</kbd></div>
-          <div class="key-legend-note">长按音符仅判定起按（无尾判）；侧轨漏按不断 Combo。</div>
+          <div class="key-legend-note">
+            • <strong>长按 / 飞翼长按 Side Hold</strong>：仅判定起按（无尾判）；侧轨漏按不断 Combo。<br>
+            • <strong>Catch 滑键</strong>（翠青菱形）：按住轨道滑过自动接音 100%，亦可在窗口内直接按下。<br>
+            • <strong>Critical 黄金重音</strong>（亮金双翼）：满判窗口放宽至 ±48ms，并给予 2.2× Fever 充能！
+          </div>
         </div>
       </aside>
     </section>
@@ -357,7 +422,12 @@
             </label>
             <label class="field-label">
               <span>难度名称</span>
-              <input type="text" class="field-input" id="editorDifficultyInput" value="NORMAL">
+              <select class="field-select" id="editorDifficultyInput">
+                <option value="NORMAL">NORMAL</option>
+                <option value="HARD">HARD</option>
+                <option value="MAXIMUM">MAXIMUM</option>
+                <option value="SC">SC</option>
+              </select>
             </label>
           </div>
           <div class="field-grid">
@@ -398,6 +468,11 @@
           <div class="tool-toggle">
             <button type="button" class="btn btn-sm active" id="toolPlaceBtn" data-tool="place">放置 / 拉长</button>
             <button type="button" class="btn btn-sm" id="toolEraseBtn" data-tool="erase">橡皮擦</button>
+          </div>
+          <div class="note-type-picker" role="group" aria-label="放置音符类型">
+            <button type="button" class="btn btn-xs note-type-btn active" data-note-type="tap">Tap 普通</button>
+            <button type="button" class="btn btn-xs note-type-btn is-catch" data-note-type="catch">Catch 滑键</button>
+            <button type="button" class="btn btn-xs note-type-btn is-critical" data-note-type="critical">Critical 重音</button>
           </div>
           <div class="editor-btn-grid">
             <button type="button" class="btn btn-sm" id="editorUndoBtn">撤销 (Ctrl+Z)</button>
@@ -450,8 +525,93 @@
         </div>
 
         <div class="editor-hint">
-          <span>左键点击网格放置音符，主轨按住上下拖拽拉成 Hold 长条；右键点击音符直接删除；滚轮上下卷动时间轴。</span>
-          <span class="editor-stats" id="editorStatsLabel">音符 0 (Tap 0 / Hold 0 / Side 0)</span>
+          <span>左键点击放置音符，主轨/侧轨按住上下拖拽分别拉成 Hold / Side Hold 长条；右键删除；滚轮卷动时间轴。</span>
+          <span class="editor-stats" id="editorStatsLabel">音符 0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图 4：排行与段位生涯 -->
+    <section class="view-panel" id="view-rank" aria-label="排行与段位">
+      <div class="rank-scroll-container">
+        <!-- 顶部：个人段位生涯总览卡 -->
+        <div class="dan-career-card">
+          <div class="dan-career-main">
+            <div class="dan-emblem-wrap" id="careerDanEmblem">
+              <span class="dan-emblem-dot" id="careerDanDot" aria-hidden="true"></span>
+              <span class="dan-emblem-group" id="careerDanGroup">新芽</span>
+            </div>
+
+            <div class="dan-career-info">
+              <div class="dan-career-title-row">
+                <h1 class="dan-career-title" id="careerDanTitle">新芽 III</h1>
+                <span class="dan-career-rp" id="careerDanRp">0 RP</span>
+                <span class="dan-career-archive" id="careerArchiveTag">未绑定存档</span>
+              </div>
+              <div class="dan-progress-track career-track">
+                <div class="dan-progress-fill" id="careerDanProgressFill"></div>
+              </div>
+              <div class="dan-progress-caption">
+                <span id="careerNextTierText">距下一阶还需 100 RP</span>
+                <span id="careerMinLevelText">当前段位最低计分等级：Lv.1+</span>
+              </div>
+            </div>
+
+            <div class="dan-career-stats">
+              <div class="career-stat-box"><span>历史峰值 RP</span><b id="careerPeakRp">0</b></div>
+              <div class="career-stat-box"><span>排位场次 / 胜率</span><b id="careerRankedRecord">0 / —</b></div>
+              <div class="career-stat-box"><span>累计打歌次数</span><b id="careerTotalPlays">0</b></div>
+              <div class="career-stat-box"><span>B20 综合实力</span><b id="careerB20Avg">0.00</b></div>
+            </div>
+          </div>
+
+          <div class="rank-recommend-section">
+            <div class="rank-recommend-head">
+              <span>🎯 冲段推荐挑战曲目</span>
+              <span class="rank-recommend-sub" id="careerB20Sub">点击曲目直达选曲台</span>
+            </div>
+            <div class="rank-recommend-grid" id="rankRecommendList"></div>
+          </div>
+        </div>
+
+        <!-- 下方：4 标签排行榜 -->
+        <div class="rank-board-card">
+          <div class="rank-board-toolbar">
+            <div class="hall-tabs rank-tabs" role="tablist" aria-label="排行榜切换">
+              <button type="button" class="hall-tab active" role="tab" aria-selected="true" data-rank-tab="world">🌍 世界段位排行</button>
+              <button type="button" class="hall-tab" role="tab" aria-selected="false" data-rank-tab="chart">🏆 单曲世界排行</button>
+              <button type="button" class="hall-tab" role="tab" aria-selected="false" data-rank-tab="personalScore">📊 个人歌曲分数排行</button>
+              <button type="button" class="hall-tab" role="tab" aria-selected="false" data-rank-tab="personalCount">🔥 个人打歌次数排行</button>
+            </div>
+
+            <div class="rank-controls">
+              <select class="field-select compact-select" id="rankChartSelect" aria-label="选择排行榜谱面" hidden></select>
+              <select class="field-select compact-select" id="rankScoreModeFilter" aria-label="筛选模式" hidden>
+                <option value="ALL">全部模式</option>
+                <option value="4B">4B</option>
+                <option value="6B">6B</option>
+              </select>
+              <select class="field-select compact-select" id="rankScoreDiffFilter" aria-label="筛选难度" hidden>
+                <option value="ALL">全部难度</option>
+                <option value="NORMAL">NORMAL</option>
+                <option value="HARD">HARD</option>
+                <option value="MAXIMUM">MAXIMUM</option>
+                <option value="SC">SC</option>
+              </select>
+              <select class="field-select compact-select" id="rankScoreSortSelect" aria-label="排序维度" hidden>
+                <option value="score">按最高分数</option>
+                <option value="rate">按最高得分率</option>
+                <option value="potential">按单曲潜力值</option>
+              </select>
+              <button type="button" class="btn btn-sm" id="rankRefreshBtn">↻ 刷新</button>
+            </div>
+          </div>
+
+          <div class="rank-self-banner" id="rankSelfBanner" hidden></div>
+
+          <div class="rank-table-wrap" id="rankTableContainer">
+            <div class="rank-empty">正在加载排行榜…</div>
+          </div>
         </div>
       </div>
     </section>
@@ -462,7 +622,7 @@
     <div class="dialog-header">
       <div>
         <h2 id="archiveDialogTitle">存档管理 · 与歌单主站共用</h2>
-        <p class="dialog-sub" id="archiveDialogSub">绑定存档后，DJ.xsl 游玩成绩将与主站「中意收藏」共同云端同步。</p>
+        <p class="dialog-sub" id="archiveDialogSub">绑定存档后，DJ.xsl 游玩成绩与段位档案将与主站「中意收藏」共同云端同步。</p>
       </div>
       <form method="dialog">
         <button type="submit" class="dialog-close-btn" aria-label="关闭存档弹窗">×</button>
@@ -480,7 +640,7 @@
     <div class="archive-paths">
       <div class="archive-path-card">
         <h3>读取已有存档</h3>
-        <p>输入你在主站或其他设备创建过的存档名，合并成绩与收藏。</p>
+        <p>输入你在主站或其他设备创建过的存档名，合并成绩、段位与收藏。</p>
         <input type="text" class="field-input" id="loadArchiveNameInput" placeholder="输入已有存档名" autocomplete="off">
         <button type="button" class="btn btn-primary" id="btnLoadArchive">读取并绑定</button>
       </div>
@@ -579,6 +739,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=6"></script>
+  <script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>

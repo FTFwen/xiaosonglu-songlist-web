@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import array
+import datetime
 import json
 import math
 import subprocess
@@ -25,6 +26,27 @@ import sys
 import tempfile
 import wave
 from pathlib import Path
+
+try:
+    from djxsl_chart_generators import (
+        DIFFICULTY_PROFILES,
+        ENGINE_CHOICES,
+        VALID_NOTE_TYPES,
+        analyze_wav_stft,
+        detect_bpm_and_offset_fast,
+        generate_chart_v2,
+        load_lyric_phrases,
+    )
+except ImportError:  # 支持从仓库根目录以 module 方式调用
+    from tools.djxsl_chart_generators import (
+        DIFFICULTY_PROFILES,
+        ENGINE_CHOICES,
+        VALID_NOTE_TYPES,
+        analyze_wav_stft,
+        detect_bpm_and_offset_fast,
+        generate_chart_v2,
+        load_lyric_phrases,
+    )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 LOCAL_FFMPEG = REPO_ROOT / "tools" / "ffmpeg" / "ffmpeg.exe"
@@ -65,6 +87,7 @@ def load_song_metadata(root: Path, song_name: str) -> dict:
         "songId": int(target["song_id"]),
         "songName": str(target["song_name"]),
         "displaySongName": str(target.get("display_song_name") or target["song_name"]),
+        "rowKey": str(target.get("row_key") or ""),
         "artist": str(target.get("artist") or ""),
         "language": str(target.get("language") or ""),
         "type": str(target.get("type") or ""),
@@ -659,43 +682,317 @@ def v_ok(val: float) -> bool:
 
 def validate_chart(chart: dict) -> dict:
     mode = chart["mode"]
-    valid_lanes = {0, 1, 2, 3, "L", "R"} if mode == "4B" else {0, 1, 2, 3, 4, 5, "L", "R"}
-    duration = chart["durationMs"]
-    seen_busy: dict[object, float] = {}
-    taps = holds = sides = 0
+    main_lanes = set(range(4 if mode == "4B" else 6))
+    side_lanes = {"L", "R"}
+    valid_lanes = main_lanes | side_lanes
+    duration = int(chart["durationMs"])
+    taps = holds = sides = side_holds = catches = criticals = 0
     overlaps = 0
 
+    by_lane: dict = {ln: [] for ln in valid_lanes}
     for n in chart["notes"]:
+        ntype = n.get("type", "tap")
+        if ntype not in VALID_NOTE_TYPES:
+            raise ValueError(f"非法音符类型: {ntype}")
         lane = n["lane"]
         if lane not in valid_lanes:
             raise ValueError(f"非法轨道 {lane} (mode={mode})")
-        t = n["timeMs"]
+        if ntype in ("side", "side_hold") and lane not in side_lanes:
+            raise ValueError(f"{ntype} 只能位于侧轨 L/R: {n}")
+        if ntype in ("tap", "hold", "catch") and lane not in main_lanes:
+            raise ValueError(f"{ntype} 只能位于主轨: {n}")
+        t = int(n["timeMs"])
         if t < 0 or t > duration:
             raise ValueError(f"音符时间戳越界: {t}ms (duration={duration}ms)")
-        busy_end = seen_busy.get(lane, -9999.0)
-        if t <= busy_end:
-            overlaps += 1
-        if n["type"] == "hold":
-            if n.get("endMs", 0) <= t:
-                raise ValueError(f"长按音符 endMs 必须大于 timeMs: {n}")
-            seen_busy[lane] = n["endMs"] + 40
-            holds += 1
-        elif n["type"] == "side":
-            seen_busy[lane] = t + 40
+        end_t = t
+        if ntype in ("hold", "side_hold"):
+            end_t = int(n.get("endMs", 0))
+            if end_t <= t + 60 or end_t > duration:
+                raise ValueError(f"长按音符 endMs 非法: {n}")
+            if ntype == "hold":
+                holds += 1
+            else:
+                side_holds += 1
+        elif ntype == "side":
             sides += 1
+        elif ntype == "catch":
+            catches += 1
+        elif ntype == "critical":
+            criticals += 1
         else:
-            seen_busy[lane] = t + 40
             taps += 1
+        by_lane[lane].append((t, end_t, ntype))
+
+    for lane, items in by_lane.items():
+        items.sort(key=lambda x: (x[0], x[1]))
+        prev_end = -99999
+        for t, end_t, _ in items:
+            if t < prev_end + 35:
+                overlaps += 1
+            prev_end = max(prev_end, end_t)
 
     if overlaps > 0:
-        raise ValueError(f"检测到 {overlaps} 处同轨重叠冲突")
+        raise ValueError(f"检测到 {overlaps} 处同轨重叠或间距不足(<35ms)冲突")
 
+    total = len(chart["notes"])
     return {
-        "totalNotes": len(chart["notes"]),
+        "totalNotes": total,
         "taps": taps,
         "holds": holds,
         "sides": sides,
+        "sideHolds": side_holds,
+        "catches": catches,
+        "criticals": criticals,
         "overlaps": overlaps,
+    }
+
+
+def _load_song_by_id(root: Path, song_id: int) -> dict:
+    catalog = json.loads((root / "data/xiaosonglu/song_catalog.json").read_text(encoding="utf-8"))
+    for item in catalog["songs"]:
+        if int(item["song_id"]) == int(song_id):
+            return load_song_metadata(root, str(item["song_name"]))
+    raise ValueError(f"未在 song_catalog.json 中找到 song_id={song_id}")
+
+
+BATCH_V03_SPECS = [
+    # (song_id, bpm_hint, [(mode, difficulty, level, engine), ...])
+    (437, 130.0, [
+        ("4B", "NORMAL", 6, "stft-hpss"),
+        ("4B", "HARD", 9, "lyrics-melody"),
+        ("4B", "MAXIMUM", 12, "pattern-grammar"),
+        ("6B", "NORMAL", 6, "pattern-grammar"),
+        ("6B", "HARD", 10, "stft-hpss"),
+        ("6B", "MAXIMUM", 12, "lyrics-melody"),
+    ]),
+    (460, 123.0, [
+        ("4B", "NORMAL", 5, "lyrics-melody"),
+        ("4B", "HARD", 8, "stft-hpss"),
+        ("4B", "MAXIMUM", 11, "pattern-grammar"),
+        ("6B", "HARD", 9, "lyrics-melody"),
+        ("6B", "MAXIMUM", 12, "stft-hpss"),
+    ]),
+    (459, None, [
+        ("4B", "HARD", 9, "stft-hpss"),
+        ("4B", "MAXIMUM", 12, "pattern-grammar"),
+        ("6B", "MAXIMUM", 12, "stft-hpss"),
+    ]),
+    (463, 107.1, [
+        ("4B", "NORMAL", 5, "lyrics-melody"),
+        ("4B", "HARD", 8, "pattern-grammar"),
+        ("6B", "NORMAL", 5, "stft-hpss"),
+    ]),
+    (358, 95.7, [
+        ("4B", "NORMAL", 5, "lyrics-melody"),
+        ("4B", "HARD", 7, "stft-hpss"),
+        ("6B", "NORMAL", 6, "pattern-grammar"),
+    ]),
+    (216, None, [
+        ("4B", "NORMAL", 6, "lyrics-melody"),
+        ("4B", "HARD", 9, "stft-hpss"),
+        ("6B", "HARD", 10, "pattern-grammar"),
+    ]),
+    (467, None, [
+        ("4B", "NORMAL", 4, "lyrics-melody"),
+        ("4B", "HARD", 7, "stft-hpss"),
+    ]),
+    (458, None, [
+        ("4B", "NORMAL", 6, "pattern-grammar"),
+        ("4B", "HARD", 9, "lyrics-melody"),
+        ("6B", "HARD", 9, "stft-hpss"),
+    ]),
+    (468, None, [
+        ("4B", "NORMAL", 4, "lyrics-melody"),
+        ("4B", "NORMAL", 5, "pattern-grammar"),
+    ]),
+    (471, None, [
+        ("4B", "NORMAL", 4, "lyrics-melody"),
+        ("4B", "HARD", 7, "pattern-grammar"),
+    ]),
+    (317, None, [
+        ("4B", "NORMAL", 3, "lyrics-melody"),
+    ]),
+    (208, None, [
+        ("4B", "HARD", 8, "stft-hpss"),
+        ("6B", "MAXIMUM", 11, "pattern-grammar"),
+    ]),
+]
+
+
+def _write_json_lf(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def rebuild_index(root: Path) -> dict:
+    charts_dir = root / "djxsl" / "charts"
+    catalog = json.loads((root / "data/xiaosonglu/song_catalog.json").read_text(encoding="utf-8"))["songs"]
+    by_id = {int(s["song_id"]): s for s in catalog}
+
+    entries = []
+    for p in sorted(charts_dir.glob("*.json")):
+        if p.name == "index.json":
+            continue
+        chart = json.loads(p.read_text(encoding="utf-8"))
+        stats = validate_chart(chart)
+        sid = int(chart.get("songId") or 0)
+        cat = by_id.get(sid, {})
+        row_key = str(chart.get("rowKey") or cat.get("row_key") or "").strip()
+        dur_sec = max(1.0, float(chart["durationMs"]) / 1000.0)
+        level = int(chart.get("level") or 6)
+        constant = float(chart.get("constant") if chart.get("constant") is not None else level)
+        entries.append({
+            "id": str(chart["id"]),
+            "songId": sid,
+            "songName": str(chart.get("songName") or ""),
+            "displaySongName": str(chart.get("displaySongName") or chart.get("songName") or ""),
+            "rowKey": row_key,
+            "artist": str(chart.get("artist") or ""),
+            "language": str(chart.get("language") or ""),
+            "type": str(chart.get("type") or ""),
+            "mode": str(chart.get("mode") or "4B"),
+            "difficulty": str(chart.get("difficulty") or "NORMAL").upper(),
+            "level": level,
+            "constant": round(constant, 1),
+            "bpm": float(chart["bpm"]),
+            "offsetMs": float(chart.get("offsetMs") or 0.0),
+            "durationMs": int(chart["durationMs"]),
+            "generator": str(chart.get("generator") or chart.get("author") or "unknown"),
+            "handcrafted": bool(chart.get("handcrafted", False)),
+            "chartComment": str(chart.get("chartComment") or ""),
+            "noteCount": stats["totalNotes"],
+            "avgNps": round(stats["totalNotes"] / dur_sec, 2),
+            "counts": {
+                "taps": stats["taps"],
+                "holds": stats["holds"],
+                "sides": stats["sides"],
+                "sideHolds": stats["sideHolds"],
+                "catches": stats["catches"],
+                "criticals": stats["criticals"],
+            },
+            "path": f"charts/{p.name}",
+        })
+
+    diff_order = {"NORMAL": 0, "HARD": 1, "MAXIMUM": 2, "SC": 3}
+    entries.sort(
+        key=lambda e: (
+            e["songId"],
+            e["mode"],
+            diff_order.get(e["difficulty"], 9),
+            e["level"],
+            e["id"],
+        )
+    )
+    manifest = {
+        "schemaVersion": 2,
+        "generatedAt": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z",
+        "charts": entries,
+    }
+    out_path = charts_dir / "index.json"
+    _write_json_lf(out_path, manifest)
+    return {
+        "ok": True,
+        "out": str(out_path),
+        "count": len(entries),
+    }
+
+
+def run_batch_v03(root: Path, ffmpeg: Path) -> dict:
+    charts_dir = root / "djxsl" / "charts"
+    charts_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    for song_id, bpm_hint, specs in BATCH_V03_SPECS:
+        meta = _load_song_by_id(root, song_id)
+        if meta["singCount"] != 1:
+            raise ValueError(f"曲目 {song_id} {meta['songName']} sing_count={meta['singCount']} != 1")
+        with tempfile.TemporaryDirectory(prefix=f"djxsl_{song_id}_") as tmp_dir:
+            wav_path = Path(tmp_dir) / "audio.wav"
+            decode_to_mono_wav(ffmpeg, meta["audioFile"], wav_path)
+            features, hop_ms, duration_ms = analyze_wav_stft(wav_path)
+        bpm, offset_ms = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+        sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
+        phrases = load_lyric_phrases(root, song_id)
+        min_span = min((s["endBar"] - s["startBar"] + 1 for s in sections), default=0)
+
+        # 若同一曲目同一 mode+difficulty 出现多个等级（如 468 4B NM Lv.4 & Lv.5），追加 -lvN 防止覆盖
+        combo_counts: dict = {}
+        for mode, difficulty, _, _ in specs:
+            key = (mode, difficulty)
+            combo_counts[key] = combo_counts.get(key, 0) + 1
+
+        for mode, difficulty, level, engine in specs:
+            diff_short = DIFFICULTY_PROFILES[difficulty]["short"]
+            suffix = f"-lv{level}" if combo_counts[(mode, difficulty)] > 1 else ""
+            cid = f"gen-{song_id}-{mode.lower()}-{diff_short}{suffix}"
+            out_path = charts_dir / f"{cid}.json"
+            notes, constant, comment = generate_chart_v2(
+                features, hop_ms, bpm, offset_ms, duration_ms,
+                mode, difficulty, level, sections, phrases, engine, meta["displaySongName"],
+            )
+            chart = {
+                "schemaVersion": 2,
+                "id": cid,
+                "songId": meta["songId"],
+                "songName": meta["songName"],
+                "displaySongName": meta["displaySongName"],
+                "rowKey": meta["rowKey"],
+                "artist": meta["artist"],
+                "language": meta["language"],
+                "type": meta["type"],
+                "audioUrl": meta["audioRelUrl"],
+                "mode": mode,
+                "difficulty": difficulty,
+                "level": level,
+                "constant": constant,
+                "bpm": bpm,
+                "offsetMs": offset_ms,
+                "durationMs": duration_ms,
+                "generator": engine,
+                "handcrafted": False,
+                "author": f"DJ.xsl Chart Generator ({engine})",
+                "chartComment": comment,
+                "sections": sections,
+                "notes": notes,
+            }
+            stats = validate_chart(chart)
+            _write_json_lf(out_path, chart)
+            nps = round(stats["totalNotes"] / max(1.0, duration_ms / 1000.0), 2)
+            row = {
+                "id": cid,
+                "song": meta["displaySongName"],
+                "mode": mode,
+                "diff": difficulty,
+                "lv": level,
+                "const": constant,
+                "engine": engine,
+                "bpm": bpm,
+                "secMinSpan": min_span,
+                "nps": nps,
+                **stats,
+            }
+            results.append(row)
+            print(
+                f"[OK] {cid:26s} Lv.{level:<2d}({constant}) {engine:15s} "
+                f"BPM={bpm:<6.2f} NPS={nps:<4.2f} N={stats['totalNotes']:<4d} "
+                f"T={stats['taps']} H={stats['holds']} S={stats['sides']} SH={stats['sideHolds']} "
+                f"C={stats['catches']} CR={stats['criticals']}",
+                flush=True,
+            )
+
+    # 清理被新命名替代的旧单谱 djxsl/charts/song-*.json（绝不碰 sc-*.json！）
+    removed_old = []
+    for old in sorted(charts_dir.glob("song-*.json")):
+        old.unlink()
+        removed_old.append(old.name)
+
+    idx_info = rebuild_index(root)
+    return {
+        "ok": True,
+        "generated": len(results),
+        "removedOld": removed_old,
+        "index": idx_info,
+        "charts": results,
     }
 
 
@@ -724,8 +1021,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="DJ.xsl 音频分析自动写谱脚本")
     parser.add_argument("--root", default=str(REPO_ROOT), help="仓库根目录")
     parser.add_argument("--export-metrics", nargs="?", const="djxsl/data/audio-metrics.json", default=None, help="仅导出公开音频大小清单 JSON")
+    parser.add_argument("--batch-v03", action="store_true", help="批量生成 v0.3 12 曲 35 张多策略谱面并重建 index.json")
+    parser.add_argument("--rebuild-index", action="store_true", help="扫描并校验 djxsl/charts/*.json 重建 index.json")
     parser.add_argument("--song", default=None, help="主站 song_catalog.json 中的精确曲名")
     parser.add_argument("--mode", choices=["4B", "6B"], default="4B", help="键位模式")
+    parser.add_argument("--engine", choices=list(ENGINE_CHOICES) + ["classic"], default="stft-hpss", help="写谱引擎策略")
     parser.add_argument("--bpm-hint", type=float, default=None, help="先验 BPM（可选，加速并防倍速漂移）")
     parser.add_argument("--difficulty", default="NORMAL", help="谱面难度标签")
     parser.add_argument("--level", type=int, default=6, help="难度星级 1-15")
@@ -739,8 +1039,23 @@ def main() -> None:
         print(json.dumps(export_audio_metrics(root, out_metrics), ensure_ascii=False, indent=2))
         return
 
+    if args.rebuild_index:
+        print(json.dumps(rebuild_index(root), ensure_ascii=False, indent=2))
+        return
+
+    if args.batch_v03:
+        ffmpeg = find_ffmpeg(args.ffmpeg)
+        summary = run_batch_v03(root, ffmpeg)
+        print(json.dumps({
+            "ok": summary["ok"],
+            "generated": summary["generated"],
+            "removedOld": summary["removedOld"],
+            "index": summary["index"],
+        }, ensure_ascii=False, indent=2))
+        return
+
     if not args.song or not args.out:
-        parser.error("写谱模式必须同时提供 --song 和 --out（或使用 --export-metrics）")
+        parser.error("写谱模式必须同时提供 --song 和 --out（或使用 --batch-v03 / --rebuild-index / --export-metrics）")
     ffmpeg = find_ffmpeg(args.ffmpeg)
     meta = load_song_metadata(root, args.song)
 
@@ -750,38 +1065,74 @@ def main() -> None:
     with tempfile.TemporaryDirectory(prefix="djxsl_") as tmp_dir:
         wav_path = Path(tmp_dir) / "audio.wav"
         decode_to_mono_wav(ffmpeg, meta["audioFile"], wav_path)
-        features, hop_ms, duration_ms = extract_features(wav_path)
+        if args.engine == "classic":
+            features, hop_ms, duration_ms = extract_features(wav_path)
+            bpm, offset_ms = detect_bpm_and_offset(features, hop_ms, duration_ms, bpm_hint=args.bpm_hint)
+        else:
+            features, hop_ms, duration_ms = analyze_wav_stft(wav_path)
+            bpm, offset_ms = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=args.bpm_hint)
 
-    bpm, offset_ms = detect_bpm_and_offset(features, hop_ms, duration_ms, bpm_hint=args.bpm_hint)
     sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
-    notes = generate_notes(features, hop_ms, bpm, offset_ms, duration_ms, args.mode, sections)
-
-    chart = {
-        "schemaVersion": 1,
-        "id": f"song-{meta['songId']}-{args.mode.lower()}-prototype",
-        "songId": meta["songId"],
-        "songName": meta["songName"],
-        "displaySongName": meta["displaySongName"],
-        "artist": meta["artist"],
-        "language": meta["language"],
-        "type": meta["type"],
-        "audioUrl": meta["audioRelUrl"],
-        "mode": args.mode,
-        "difficulty": args.difficulty,
-        "level": args.level,
-        "bpm": bpm,
-        "offsetMs": offset_ms,
-        "durationMs": duration_ms,
-        "author": "DJ.xsl Audio Analyzer (prototype)",
-        "sections": sections,
-        "notes": notes,
-    }
+    diff = args.difficulty.upper()
+    if args.engine == "classic":
+        notes = generate_notes(features, hop_ms, bpm, offset_ms, duration_ms, args.mode, sections)
+        chart = {
+            "schemaVersion": 1,
+            "id": f"song-{meta['songId']}-{args.mode.lower()}-prototype",
+            "songId": meta["songId"],
+            "songName": meta["songName"],
+            "displaySongName": meta["displaySongName"],
+            "rowKey": meta["rowKey"],
+            "artist": meta["artist"],
+            "language": meta["language"],
+            "type": meta["type"],
+            "audioUrl": meta["audioRelUrl"],
+            "mode": args.mode,
+            "difficulty": diff,
+            "level": args.level,
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "author": "DJ.xsl Audio Analyzer (classic)",
+            "sections": sections,
+            "notes": notes,
+        }
+    else:
+        phrases = load_lyric_phrases(root, meta["songId"])
+        notes, constant, comment = generate_chart_v2(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            args.mode, diff, args.level, sections, phrases, args.engine, meta["displaySongName"],
+        )
+        diff_short = DIFFICULTY_PROFILES.get(diff, {}).get("short", diff.lower())
+        chart = {
+            "schemaVersion": 2,
+            "id": f"gen-{meta['songId']}-{args.mode.lower()}-{diff_short}",
+            "songId": meta["songId"],
+            "songName": meta["songName"],
+            "displaySongName": meta["displaySongName"],
+            "rowKey": meta["rowKey"],
+            "artist": meta["artist"],
+            "language": meta["language"],
+            "type": meta["type"],
+            "audioUrl": meta["audioRelUrl"],
+            "mode": args.mode,
+            "difficulty": diff,
+            "level": args.level,
+            "constant": constant,
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "generator": args.engine,
+            "handcrafted": False,
+            "author": f"DJ.xsl Chart Generator ({args.engine})",
+            "chartComment": comment,
+            "sections": sections,
+            "notes": notes,
+        }
     stats = validate_chart(chart)
 
     out_path = (root / args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", encoding="utf-8", newline="\n") as fh:
-        fh.write(json.dumps(chart, ensure_ascii=False, indent=2) + "\n")
+    _write_json_lf(out_path, chart)
 
     print(json.dumps({
         "ok": True,
