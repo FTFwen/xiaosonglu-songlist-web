@@ -1,4 +1,4 @@
-import { resolveAudioUrl } from './chart-schema.js?v=7';
+import { resolveAudioUrl } from './chart-schema.js?v=8';
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));

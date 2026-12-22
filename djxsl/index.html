@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <header class="topbar">
@@ -141,7 +141,7 @@
             <!-- 多谱面 / 难度切换胶囊 -->
             <div class="deck-block">
               <div class="deck-block-label">
-                <span>可用谱面 / 难度（4B / 6B）</span>
+                <span id="previewChartBlockTitle">可用谱面 / 难度（4B / 6B）</span>
                 <span class="deck-block-hint" id="previewChartHint"></span>
               </div>
               <div class="chart-pills" id="previewChartPills"></div>
@@ -274,7 +274,7 @@
             <h2 id="startSongTitle">未选择曲目</h2>
             <p class="overlay-sub" id="startSongMeta">—</p>
             <p class="overlay-sub key-summary-line" id="startKeySummary">
-              键位：4B 为 <strong>D F J K</strong>，6B 为 <strong>S D F J K L</strong>，侧轨为 <strong>L⇧ / R⇧</strong>
+              4B: <strong>D F J K</strong> · 6B: <strong>S D F J K L</strong> · 最左 / 最右独立侧轨：<strong>L⇧ / R⇧</strong>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连） · 滑键: 按住主轨或点按 · 重音: 主轨键（±48ms 宽判+2.2×Fever）· 长条按至尾端满分，提前松手判 BREAK
             </p>
 
             <!-- 同步的排位开关与过简单提示 -->
@@ -436,10 +436,10 @@
           <div class="hud-label" style="margin-bottom:6px;">键位与音符说明</div>
           <div id="keyLegend4B">4B 主轨：<kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd></div>
           <div id="keyLegend6B">6B 主轨：<kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></div>
-          <div id="keyLegendSide">侧轨 Side：<kbd>L⇧</kbd> / <kbd>R⇧</kbd></div>
+          <div id="keyLegendSide">最左 / 最右独立侧轨：<kbd>L⇧</kbd> / <kbd>R⇧</kbd>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连）</div>
           <div>暂停：<kbd>Esc</kbd> · 重开：<kbd>R</kbd> · Fever：<kbd>Space</kbd></div>
           <div class="key-legend-note">
-            • <strong>长按 / 飞翼长按 Side Hold</strong>：仅判定起按（无尾判）；侧轨漏按不断 Combo。<br>
+            • <strong>长按 / 飞翼长按 Side Hold</strong>：长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK（侧轨判 SIDE MISS）。<br>
             • <strong>Catch 滑键</strong>（翠青菱形）：按住轨道滑过自动接音 100%，亦可在窗口内直接按下。<br>
             • <strong>Critical 黄金重音</strong>（亮金双翼）：满判窗口放宽至 ±48ms，并给予 2.2× Fever 充能！
           </div>
@@ -660,7 +660,7 @@
 
           <div class="rank-self-banner" id="rankSelfBanner" hidden></div>
 
-          <div class="rank-table-wrap" id="rankTableContainer">
+          <div class="rank-table-wrap" id="rankTableContainer" tabindex="0" role="region" aria-label="排行榜表格">
             <div class="rank-empty">正在加载排行榜…</div>
           </div>
         </div>
@@ -787,17 +787,22 @@
     </div>
   </dialog>
 
-  <div class="landscape-hint-bar" id="landscapeHintBar" hidden>
-    <span>📱 横屏游玩视野更宽广，体验更佳！</span>
-    <div class="landscape-hint-actions">
-      <button type="button" class="btn btn-xs btn-primary" id="btnEnterLandscape">全屏横屏</button>
-      <button type="button" class="btn btn-xs" id="btnDismissLandscape">继续游玩</button>
+  <div class="mobile-portrait-gate" id="mobilePortraitGate" role="alertdialog" aria-modal="true" aria-labelledby="portraitGateTitle" hidden>
+    <div class="portrait-gate-card">
+      <div class="portrait-gate-icon" aria-hidden="true">📱↻</div>
+      <h2 id="portraitGateTitle">请将手机横屏以解锁 DJ.xsl</h2>
+      <p class="portrait-gate-desc">
+        DJ.xsl 手机端采用 Deemo × Cytus 8 轨宽屏触控舞台，仅支持横屏选曲与游玩。<br>
+        请关闭系统竖屏锁定并将手机横置，检测到横屏后自动解锁。
+      </p>
+      <button type="button" class="btn btn-primary portrait-gate-btn" id="btnEnterLandscape">尝试一键全屏横屏</button>
+      <p class="portrait-gate-tip" id="portraitGateTip">若点击后未自动旋转，请手动横握手机（横向宽度大于高度后自动进入）。</p>
     </div>
   </div>
 
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=8"></script>
+  <script type="module" src="js/main.js?v=12"></script>
 </body>
 </html>

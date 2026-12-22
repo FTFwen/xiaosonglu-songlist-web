@@ -55,6 +55,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -71,6 +75,11 @@ body {
   font-family: var(--font-ui);
   font-size: 14px;
   overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
 }
 
 button,
@@ -104,11 +113,12 @@ button:disabled {
 /* ========== 顶栏：复刻主站橄榄绿森林横幅 ========== */
 .topbar {
   min-height: 58px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 6px 16px;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) 6px calc(16px + env(safe-area-inset-left, 0px));
   background-image: linear-gradient(rgba(122, 136, 70, 0.90), rgba(104, 118, 58, 0.94)), url('../assets/xiaosonglu-bg.webp');
   background-size: cover;
   background-position: center;
@@ -302,9 +312,10 @@ button:disabled {
 
 /* ========== 主容器 ========== */
 .app-main {
-  height: calc(100dvh - 58px);
-  position: relative;
+  flex: 1 1 0;
   min-height: 0;
+  height: auto;
+  position: relative;
 }
 
 .view-panel {
@@ -926,8 +937,8 @@ button:disabled {
 .stage-deck {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  padding: 15px;
+  gap: 7px;
+  padding: 11px 14px;
   border-radius: 16px;
   background: var(--surface);
   border: 1.5px solid var(--glass-border);
@@ -953,9 +964,9 @@ button:disabled {
 /* 放大版主站奶油绿黑胶唱片封套 */
 .vinyl-sleeve {
   position: relative;
-  width: 104px;
-  height: 104px;
-  border-radius: 18px;
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
   background: linear-gradient(135deg, #eef3de, #dde7c5);
   border: 1.5px solid rgba(138, 154, 78, 0.36);
   display: grid;
@@ -964,8 +975,8 @@ button:disabled {
 }
 
 .vinyl-disc {
-  width: 82px;
-  height: 82px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   background: radial-gradient(circle, #2d3323 26%, #191e13 30%, #363e2a 48%, #1b2014 68%, #323927 92%);
   display: grid;
@@ -1138,13 +1149,13 @@ button:disabled {
 }
 
 .deck-block {
-  padding: 10px 12px;
+  padding: 8px 10px;
   border-radius: 12px;
   background: rgba(247, 249, 236, 0.78);
   border: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .deck-block-label {
@@ -1332,7 +1343,7 @@ button:disabled {
 
 .nps-chart-box {
   position: relative;
-  height: 84px;
+  height: 54px;
   border-radius: 9px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(244, 246, 232, 0.86));
   border: 1px solid var(--line);
@@ -1342,6 +1353,8 @@ button:disabled {
 }
 
 .nps-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
@@ -2419,8 +2432,13 @@ kbd {
   flex-wrap: wrap;
 }
 
+.rank-self-banner[hidden] {
+  display: none;
+}
+
 .rank-table-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.86);
@@ -2786,11 +2804,8 @@ dialog::backdrop {
 @media (max-width: 980px) {
   .topbar {
     flex-wrap: wrap;
-    padding: 8px 12px;
+    padding: calc(7px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 7px calc(12px + env(safe-area-inset-left, 0px));
     gap: 8px;
-  }
-  .app-main {
-    height: calc(100dvh - 102px);
   }
   #view-select {
     overflow-y: auto;
@@ -2810,6 +2825,18 @@ dialog::backdrop {
   .hall-preview-pane {
     overflow: visible;
     order: 1;
+  }
+  .song-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    padding: 8px 11px 8px 14px;
+  }
+  .song-row-badges {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
   }
   #view-play,
   #view-editor {
@@ -2970,11 +2997,16 @@ body[data-platform="mobile"] #view-play .play-sidebar {
 }
 
 body[data-platform="mobile"] #view-play {
+  overflow: hidden;
+  height: 100%;
+  touch-action: none;
+  overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
 body[data-platform="mobile"] #view-play .play-stage {
+  min-height: 0;
   width: 100%;
   height: 100%;
   touch-action: none;
@@ -2985,6 +3017,8 @@ body[data-platform="mobile"].in-play-view .topbar {
 }
 
 body[data-platform="mobile"].in-play-view .app-main {
+  flex: 1 1 0;
+  min-height: 0;
   height: 100dvh;
 }
 
@@ -3146,43 +3180,401 @@ body[data-platform="mobile"].in-play-view .app-main {
   gap: 8px;
 }
 
-/* 竖屏横屏引导条 */
-.landscape-hint-bar {
+/* 手机竖屏全屏强制横屏门禁（不可关闭，横置自动解锁） */
+.mobile-portrait-gate {
   position: fixed;
-  left: 10px;
-  right: 10px;
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  padding: 9px 12px;
-  border-radius: 12px;
-  background: rgba(254, 246, 224, 0.96);
-  border: 1.5px solid #eab95c;
-  color: #7c4a08;
-  font-size: 12px;
-  font-weight: 700;
+  inset: 0;
+  z-index: 9999;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow);
-  z-index: 150;
+  justify-content: center;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(253, 247, 216, 0.88) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 85%, rgba(138, 154, 78, 0.28) 0%, transparent 55%),
+    linear-gradient(160deg, #f4f6e8 0%, #e7edd0 50%, #dbe5b6 100%);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  overscroll-behavior: contain;
+  touch-action: manipulation;
 }
 
-.landscape-hint-bar[hidden] {
+.mobile-portrait-gate[hidden] {
+  display: none !important;
+}
+
+body.is-portrait-locked .app-main,
+body.is-portrait-locked .topbar {
+  pointer-events: none;
+  user-select: none;
+}
+
+.portrait-gate-card {
+  width: min(360px, 100%);
+  padding: 28px 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.portrait-gate-icon {
+  font-size: 46px;
+  line-height: 1;
+  color: var(--primary-dark);
+  animation: portrait-rotate-hint 2.4s ease-in-out infinite;
+}
+
+@keyframes portrait-rotate-hint {
+  0%, 20% { transform: rotate(0deg); }
+  50%, 75% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.portrait-gate-card h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.portrait-gate-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.portrait-gate-btn {
+  width: 100%;
+  min-height: 46px;
+  font-size: 14.5px;
+  margin-top: 4px;
+}
+
+.portrait-gate-tip {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+/* 手机端专属横屏布局（覆盖 568×320 / 667×375 / 844×390 / 915×412 / 932×430 及更宽平板横屏） */
+body[data-platform="mobile"] .topbar {
+  min-height: 42px;
+  flex-wrap: nowrap;
+  padding: calc(3px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 3px calc(12px + env(safe-area-inset-left, 0px));
+  gap: 8px;
+}
+
+body[data-platform="mobile"] .brand-logo-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+body[data-platform="mobile"] .brand-title {
+  font-size: 16px;
+}
+
+body[data-platform="mobile"] .brand-badge,
+body[data-platform="mobile"] .active-song-pill {
   display: none;
 }
 
-.landscape-hint-actions {
-  display: flex;
+body[data-platform="mobile"] .mode-btn {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+body[data-platform="mobile"] .dan-pill,
+body[data-platform="mobile"] .archive-pill,
+body[data-platform="mobile"] .back-home-link {
+  padding: 3px 9px;
+  font-size: 11px;
+}
+
+body[data-platform="mobile"] #view-select {
+  overflow: hidden;
+  padding: 4px calc(10px + env(safe-area-inset-right, 0px)) 0 calc(10px + env(safe-area-inset-left, 0px));
+  gap: 5px;
+}
+
+body[data-platform="mobile"] .hall-toolbar {
+  padding: 4px 8px;
+  gap: 4px;
+}
+
+body[data-platform="mobile"] .hall-toolbar-top {
+  flex-wrap: nowrap;
   gap: 6px;
+}
+
+body[data-platform="mobile"] .hall-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 3px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+body[data-platform="mobile"] .hall-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-platform="mobile"] .hall-tab {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  font-size: 11px;
+  min-height: 28px !important;
+}
+
+body[data-platform="mobile"] .hall-search-controls {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+body[data-platform="mobile"] .search-input {
+  width: 112px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  min-height: 28px;
+}
+
+body[data-platform="mobile"] .compact-select {
+  min-width: 68px;
+  padding: 3px 6px;
+  font-size: 11px;
+  min-height: 28px;
+}
+
+body[data-platform="mobile"] #randomSongBtn {
+  padding: 3px 7px;
+  font-size: 11px;
+  min-height: 28px !important;
+}
+
+body[data-platform="mobile"] .hall-toolbar-sub {
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body[data-platform="mobile"] .hall-toolbar-sub::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-platform="mobile"] .hall-filter-chips {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+body[data-platform="mobile"] .filter-summary {
+  display: none;
+}
+
+body[data-platform="mobile"] .mode-chip,
+body[data-platform="mobile"] .lang-pill {
+  padding: 2px 7px;
+  font-size: 11px;
   flex-shrink: 0;
 }
 
-/* 紧凑横屏手机适配（max-height: 540px & landscape） */
+body[data-platform="mobile"] .hall-body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.95fr);
+  gap: 8px;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+body[data-platform="mobile"] .hall-list-pane {
+  order: 1;
+  overflow-y: auto;
+  min-height: 0;
+  max-height: none;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body[data-platform="mobile"] .hall-preview-pane {
+  order: 2;
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body[data-platform="mobile"] .song-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  padding: 7px 10px 7px 13px;
+}
+
+body[data-platform="mobile"] .song-row-badges {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+body[data-platform="mobile"] .stage-deck {
+  padding: 10px;
+  gap: 6px;
+}
+
+body[data-platform="mobile"] .deck-hero {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+}
+
+body[data-platform="mobile"] .vinyl-sleeve {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+}
+
+body[data-platform="mobile"] .vinyl-disc {
+  width: 44px;
+  height: 44px;
+}
+
+body[data-platform="mobile"] .vinyl-label {
+  width: 22px;
+  height: 22px;
+}
+
+body[data-platform="mobile"] .vinyl-label-bpm {
+  font-size: 8px;
+}
+
+body[data-platform="mobile"] .vinyl-label-unit,
+body[data-platform="mobile"] .vinyl-lang-chip {
+  display: none;
+}
+
+body[data-platform="mobile"] .deck-title {
+  font-size: 15px;
+}
+
+body[data-platform="mobile"] .deck-block {
+  padding: 6px 9px;
+  gap: 4px;
+}
+
+body[data-platform="mobile"] .nps-chart-box {
+  height: 48px;
+}
+
+body[data-platform="mobile"] .score-grade-orb {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+
+body[data-platform="mobile"] .score-num {
+  font-size: 18px;
+}
+
+body[data-platform="mobile"] .deck-actions {
+  grid-template-columns: 1.35fr 1fr;
+}
+
+body[data-platform="mobile"] .btn-play-cta,
+body[data-platform="mobile"] .btn-edit-cta {
+  padding: 7px 10px;
+  font-size: 12.5px;
+}
+
+body[data-platform="mobile"] .play-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 12px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+body[data-platform="mobile"] .overlay-card,
+body[data-platform="mobile"] .mobile-pause-card,
+body[data-platform="mobile"] .xsl-dialog {
+  margin: auto;
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* 窄屏悬浮 HUD 防重叠 */
+@media (max-width: 480px) {
+  .mobile-hud-left {
+    min-width: 0;
+    flex: 1 1 auto;
+    max-width: none;
+  }
+  .mobile-hud-right {
+    flex-shrink: 0;
+  }
+}
+
+/* 粗指针触控热区优化 */
+@media (pointer: coarse) {
+  .btn,
+  .mode-btn,
+  .hall-tab,
+  .chart-pill,
+  .lang-pill,
+  .mode-chip,
+  .dan-pill,
+  .archive-pill,
+  .back-home-link {
+    touch-action: manipulation;
+  }
+  .btn {
+    min-height: 40px;
+  }
+  .btn-sm {
+    min-height: 36px;
+  }
+  .btn-play-cta,
+  .btn-edit-cta {
+    min-height: 44px;
+  }
+  .ranked-switch-row {
+    min-height: 40px;
+  }
+  .ranked-switch-input {
+    width: 22px;
+    height: 22px;
+  }
+  .song-row {
+    min-height: 56px;
+  }
+  .mobile-pause-btn {
+    min-width: 46px;
+    min-height: 46px;
+  }
+}
+
+/* 紧凑横屏手机适配（max-height: 540px & landscape），显式覆盖 980px 规则 */
 @media (max-height: 540px) and (orientation: landscape) {
   .topbar {
     min-height: 42px;
-    padding: 3px 12px;
+    flex-wrap: nowrap;
+    padding: calc(3px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 3px calc(12px + env(safe-area-inset-left, 0px));
     gap: 8px;
   }
   .brand-logo-wrap {
@@ -3207,30 +3599,229 @@ body[data-platform="mobile"].in-play-view .app-main {
     padding: 3px 9px;
     font-size: 11px;
   }
-  .app-main {
-    height: calc(100dvh - 42px);
-  }
   #view-select {
-    padding: 6px 10px 0;
-    gap: 6px;
-  }
-  .hall-toolbar {
-    padding: 6px 10px;
+    overflow: hidden;
+    padding: 4px calc(10px + env(safe-area-inset-right, 0px)) 0 calc(10px + env(safe-area-inset-left, 0px));
     gap: 5px;
   }
+  .hall-toolbar {
+    padding: 4px 8px;
+    gap: 4px;
+  }
+  .hall-toolbar-top {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .hall-tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 3px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hall-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .hall-tab {
+    flex-shrink: 0;
+    padding: 3px 8px;
+    font-size: 11px;
+    min-height: 28px !important;
+  }
+  .hall-search-controls {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+  .search-input {
+    width: 112px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    min-height: 28px;
+  }
+  .compact-select {
+    min-width: 68px;
+    padding: 3px 6px;
+    font-size: 11px;
+    min-height: 28px;
+  }
+  #randomSongBtn {
+    padding: 3px 7px;
+    font-size: 11px;
+    min-height: 28px !important;
+  }
+  .hall-toolbar-sub {
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hall-toolbar-sub::-webkit-scrollbar {
+    display: none;
+  }
+  .hall-filter-chips {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .filter-summary {
+    display: none;
+  }
+  .mode-chip,
+  .lang-pill {
+    padding: 2px 7px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .song-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 7px 10px 7px 13px;
+  }
+  .song-row-badges {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
   .hall-body {
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.95fr);
     gap: 8px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .hall-list-pane {
+    order: 1;
+    overflow-y: auto;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .hall-preview-pane {
+    order: 2;
+    overflow-y: auto;
+    min-height: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .stage-deck {
+    padding: 10px;
+    gap: 7px;
+  }
+  .deck-hero {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 10px;
+  }
+  .vinyl-sleeve {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+  }
+  .vinyl-disc {
+    width: 44px;
+    height: 44px;
+  }
+  .vinyl-label {
+    width: 22px;
+    height: 22px;
+  }
+  .vinyl-label-bpm {
+    font-size: 8px;
+  }
+  .vinyl-label-unit,
+  .vinyl-lang-chip {
+    display: none;
+  }
+  .deck-title {
+    font-size: 15px;
+  }
+  .deck-block {
+    padding: 7px 9px;
+    gap: 5px;
+  }
+  .nps-chart-box {
+    height: 52px;
+  }
+  .score-grade-orb {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+  .score-num {
+    font-size: 18px;
+  }
+  .deck-actions {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .btn-play-cta,
+  .btn-edit-cta {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+  .play-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  .overlay-card,
+  .mobile-pause-card,
+  .xsl-dialog {
+    margin: auto;
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .overlay-card {
-    padding: 14px 16px;
-    max-height: 92dvh;
-    overflow-y: auto;
+    padding: 12px 15px;
+  }
+  .overlay-card h2 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .overlay-sub {
+    font-size: 11.5px;
+    margin-bottom: 6px;
   }
   .result-grade {
-    font-size: 38px;
+    font-size: 34px;
+    margin: 2px 0;
+  }
+  .result-stats {
+    margin: 6px 0;
+    gap: 6px;
+  }
+  .result-stat-box {
+    padding: 5px;
+    font-size: 10.5px;
+  }
+  .result-stat-box b {
+    font-size: 13px;
+  }
+  .result-dan-card {
+    margin: 6px 0;
+    padding: 7px 10px;
+    gap: 4px;
+  }
+  .judge-grid {
+    gap: 2px 8px;
+    font-size: 10.5px;
+    margin-top: 4px;
+  }
+  .overlay-actions {
+    margin-top: 8px !important;
+    gap: 6px;
   }
   .rank-table-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

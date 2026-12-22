@@ -7,7 +7,7 @@ import {
   normalizeChart,
   resolveAudioUrl,
   snapTimeMs,
-} from './chart-schema.js?v=7';
+} from './chart-schema.js?v=8';
 
 const SECTION_COLORS = {
   intro: 'rgba(111, 183, 240, 0.14)',

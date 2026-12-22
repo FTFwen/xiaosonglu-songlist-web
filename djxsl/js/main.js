@@ -14,21 +14,21 @@ import {
   platformForMode,
   resolveAudioUrl,
   validateChart,
-} from './chart-schema.js?v=7';
-import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=7';
-import { DJMaxGameEngine } from './game-engine.js?v=7';
-import { ChartEditor, formatEditorStats } from './chart-editor.js?v=7';
+} from './chart-schema.js?v=8';
+import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=8';
+import { DJMaxGameEngine } from './game-engine.js?v=9';
+import { ChartEditor, formatEditorStats } from './chart-editor.js?v=8';
 import {
   DJXSLArchiveStore,
   FAV_CURRENT_KEY,
   FAVORITES_KEY,
-} from './archive-store.js?v=7';
+} from './archive-store.js?v=8';
 import {
   checkRankedEligibility,
   computeB20SkillSummary,
   getDanTier,
   recommendChallengeCharts,
-} from './dan-rating.js?v=7';
+} from './dan-rating.js?v=8';
 
 const PLATFORM = detectPlatform();
 const IS_MOBILE_PLATFORM = PLATFORM === 'mobile';
@@ -112,7 +112,6 @@ const state = {
   // 校准与键位
   calibRecommendMs: null,
   listeningSlot: null,
-  landscapeHintDismissed: false,
 
   listObserver: null,
 };
@@ -338,22 +337,23 @@ function applySettingsToEngineAndUi() {
 function updateKeyLegendUi() {
   if (IS_MOBILE_PLATFORM) {
     els.startKeySummary.innerHTML =
-      '触控玩法：<strong>8 轨无框宽舞台</strong> · 点击琴键条 / 横滑连击 <strong>Catch</strong> 滑键 / 长按 <strong>Hold</strong> 无尾判';
+      '触控玩法：<strong>8 轨无框宽舞台</strong> · 长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK；横滑连击 <strong>Catch</strong> 滑键';
     els.playKeyLegend.innerHTML =
       '<div class="hud-label" style="margin-bottom:6px;">触控玩法说明</div>' +
       '<div class="key-legend-note">• <strong>Deemo × Cytus 横屏 8 轨</strong>：点击可变宽琴键条（1x–3x）。<br>' +
       '• <strong>Catch 滑键</strong>：按住横滑自动连续 MAX 100%。<br>' +
-      '• <strong>Hold 长按</strong>：仅判定起按（无尾判）；<strong>Critical 黄金重音</strong>：±48ms 宽判与 2.2× Fever。</div>';
+      '• <strong>Hold 长按</strong>：长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK（侧轨判 SIDE MISS）。<br>' +
+      '• <strong>Critical 黄金重音</strong>：±48ms 宽判与 2.2× Fever。</div>';
     return;
   }
   const k4 = engine.getKeyLabels('4B') || keyLabelsForMode('4B');
   const k6 = engine.getKeyLabels('6B') || keyLabelsForMode('6B');
   const ks = engine.getSideKeyLabels() || ['L⇧', 'R⇧'];
   els.startKeySummary.innerHTML =
-    `键位：4B 为 <strong>${esc(k4.join(' '))}</strong>，6B 为 <strong>${esc(k6.join(' '))}</strong>，侧轨为 <strong>${esc(ks.join(' / '))}</strong>`;
+    `4B: <strong>${esc(k4.join(' '))}</strong> · 6B: <strong>${esc(k6.join(' '))}</strong> · 最左 / 最右独立侧轨：<strong>${esc(ks.join(' / '))}</strong>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连） · 滑键: 按住主轨或点按 · 重音: 主轨键（±48ms 宽判+2.2×Fever）· 长条按至尾端满分，提前松手判 BREAK`;
   els.keyLegend4B.innerHTML = `4B 主轨：${k4.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')}`;
   els.keyLegend6B.innerHTML = `6B 主轨：${k6.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')}`;
-  els.keyLegendSide.innerHTML = `侧轨 Side：<kbd>${esc(ks[0])}</kbd> / <kbd>${esc(ks[1])}</kbd>`;
+  els.keyLegendSide.innerHTML = `最左 / 最右独立侧轨：<kbd>${esc(ks[0])}</kbd> / <kbd>${esc(ks[1])}</kbd>（侧轨单键 &amp; 飞翼长按，漏按只扣准度不断连）`;
 }
 
 function setupReducedMotionSync() {
@@ -600,14 +600,31 @@ function stopPreviewAudio() {
   }
 }
 
-function updateLandscapeHint() {
-  if (!els.landscapeHintBar) return;
-  if (!IS_MOBILE_PLATFORM || state.landscapeHintDismissed) {
-    els.landscapeHintBar.hidden = true;
-    return;
+function isMobilePortraitLocked() {
+  if (!IS_MOBILE_PLATFORM) return false;
+  return window.innerWidth <= window.innerHeight;
+}
+
+function updateLandscapeGate() {
+  if (!els.mobilePortraitGate) return;
+  const locked = isMobilePortraitLocked();
+  if (locked) {
+    els.mobilePortraitGate.hidden = false;
+    document.body.classList.add('is-portrait-locked');
+    stopPreviewAudio();
+    if (engine.running && !engine.paused) {
+      engine.togglePause();
+    }
+  } else {
+    const wasLocked = document.body.classList.contains('is-portrait-locked');
+    els.mobilePortraitGate.hidden = true;
+    document.body.classList.remove('is-portrait-locked');
+    if (wasLocked) {
+      engine.renderFrame();
+      requestAnimationFrame(() => engine.renderFrame());
+      setupListIntersectionObserver();
+    }
   }
-  const isPortrait = window.innerHeight > window.innerWidth;
-  els.landscapeHintBar.hidden = !(isPortrait && (state.view === 'play' || state.view === 'select'));
 }
 
 function switchView(name) {
@@ -642,7 +659,7 @@ function switchView(name) {
     engine.stop();
     editor.stop();
   }
-  updateLandscapeHint();
+  updateLandscapeGate();
 }
 
 function syncActiveHeader() {
@@ -996,7 +1013,7 @@ function setupListIntersectionObserver() {
 /* ========== 右侧常驻舞台预览台 ========== */
 function renderNpsSvg(chart) {
   if (!chart || !Array.isArray(chart.notes) || !chart.notes.length) {
-    els.npsSvg.hidden = true;
+    els.npsSvg.setAttribute('hidden', '');
     els.npsEmptyHint.hidden = false;
     els.npsEmptyHint.textContent = '当前谱面暂无音符';
     els.previewNpsSummary.textContent = 'avg 0.00 / peak 0.00';
@@ -1030,7 +1047,7 @@ function renderNpsSvg(chart) {
     <path d="${linePath}" fill="none" stroke="#6f7d3d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#d47628" stroke="#ffffff" stroke-width="1.5"/>
   `;
-  els.npsSvg.hidden = false;
+  els.npsSvg.removeAttribute('hidden');
   els.npsEmptyHint.hidden = true;
   els.previewNpsSummary.textContent = `avg ${density.avgNps.toFixed(2)} / peak ${density.peakNps.toFixed(2)}`;
 }
@@ -1220,7 +1237,7 @@ async function selectSong(songId, { preferredChartId = '', scrollIntoView = fals
     els.statNotes.textContent = '0';
     els.statLevel.textContent = '—';
     els.previewRatioWrap.hidden = true;
-    els.npsSvg.hidden = true;
+    els.npsSvg.setAttribute('hidden', '');
     els.npsEmptyHint.hidden = false;
     els.npsEmptyHint.textContent = '当前曲目暂无谱面，可在编辑器中快速新建';
     els.previewNpsSummary.textContent = '—';
@@ -1241,7 +1258,7 @@ async function selectSong(songId, { preferredChartId = '', scrollIntoView = fals
   }
 
   const token = ++state.previewLoadToken;
-  els.npsSvg.hidden = true;
+  els.npsSvg.setAttribute('hidden', '');
   els.npsEmptyHint.hidden = false;
   els.npsEmptyHint.textContent = '正在加载谱面密度曲线…';
   els.previewNpsSummary.textContent = '加载中…';
@@ -1316,6 +1333,11 @@ function openArchiveDialog({ fromPlay = false } = {}) {
 
 async function runPlayWithPreload(chart, fromMs = 0, { isOfficial = null } = {}) {
   if (!chart) return;
+  if (isMobilePortraitLocked()) {
+    updateLandscapeGate();
+    showToast('请先将手机横屏后再开始游玩');
+    return;
+  }
   state.activeChart = chart;
   state.activeChartIsOfficial = isOfficial === null ? isChartOfficialMeta(chart) : Boolean(isOfficial);
   state.lastPlayFromMs = fromMs;
@@ -1344,6 +1366,11 @@ async function runPlayWithPreload(chart, fromMs = 0, { isOfficial = null } = {})
 
 function requestStartPlay(chart, fromMs = 0, { skipPromptCheck = false, isOfficial = null } = {}) {
   if (!chart) return;
+  if (isMobilePortraitLocked()) {
+    updateLandscapeGate();
+    showToast('请先将手机横屏后再开始游玩');
+    return;
+  }
   state.activeChart = chart;
   state.activeChartIsOfficial = isOfficial === null ? isChartOfficialMeta(chart) : Boolean(isOfficial);
   syncActiveHeader();
@@ -1962,7 +1989,7 @@ function bindDomRefs() {
     'listProgressText', 'loadMoreSongsBtn', 'listSentinel',
     'previewVinyl', 'previewVinylBpm', 'previewVinylLang', 'previewAudioBtn',
     'previewStatusBadge', 'previewHandcraftedBadge', 'previewFavBadge', 'previewSongTitle', 'previewSongArtist', 'previewSongTags',
-    'previewChartHint', 'previewChartPills', 'previewChartMetaRow', 'previewConstChip', 'previewGeneratorChip', 'previewChartComment',
+    'previewChartBlockTitle', 'previewChartHint', 'previewChartPills', 'previewChartMetaRow', 'previewConstChip', 'previewGeneratorChip', 'previewChartComment',
     'previewNpsSummary', 'statBpm', 'statDuration', 'statNotes', 'statLevel',
     'previewRatioWrap', 'ratioTap', 'ratioHold', 'ratioSide', 'ratioSideHold', 'ratioCatch', 'ratioCritical', 'ratioLegend',
     'npsChartBox', 'npsEmptyHint', 'npsSvg',
@@ -1974,7 +2001,7 @@ function bindDomRefs() {
     'mobileHudScore', 'mobileHudRate', 'mobileHudCombo', 'mobilePauseBtn', 'mobilePauseSheet',
     'mobileSpeedValue', 'mobileSpeedRange', 'mobileOffsetValue', 'mobileOffsetRange',
     'mobileResumeBtn', 'mobileRestartBtn', 'mobileExitToSelectBtn',
-    'landscapeHintBar', 'btnEnterLandscape', 'btnDismissLandscape',
+    'mobilePortraitGate', 'portraitGateTip', 'btnEnterLandscape',
     'playStartOverlay', 'startSongTitle', 'startSongMeta', 'startKeySummary',
     'startRankedBox', 'startRankedToggle', 'startRankedStatus',
     'preloadBox', 'preloadPhaseText', 'preloadMetaText', 'preloadProgressBar', 'preloadFill', 'preloadErrorText',
@@ -2259,11 +2286,10 @@ function bindUiEvents() {
         await document.documentElement.requestFullscreen?.();
         await screen.orientation?.lock?.('landscape');
       } catch {}
-      updateLandscapeHint();
-    });
-    els.btnDismissLandscape.addEventListener('click', () => {
-      state.landscapeHintDismissed = true;
-      updateLandscapeHint();
+      updateLandscapeGate();
+      if (isMobilePortraitLocked() && els.portraitGateTip) {
+        els.portraitGateTip.textContent = '未能自动旋转，请先关闭系统竖屏/旋转锁定，然后手动横握手机即可自动解锁。';
+      }
     });
   }
 
@@ -2717,11 +2743,13 @@ function bindUiEvents() {
 
   let resizeTimer = null;
   window.addEventListener('resize', () => {
-    updateLandscapeHint();
+    updateLandscapeGate();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(setupListIntersectionObserver, 180);
   });
-  window.addEventListener('orientationchange', updateLandscapeHint);
+  window.addEventListener('orientationchange', updateLandscapeGate);
+  window.screen?.orientation?.addEventListener?.('change', updateLandscapeGate);
+  window.visualViewport?.addEventListener?.('resize', updateLandscapeGate);
 }
 
 /* ========== URL 参数直达解析 ========== */
@@ -2750,6 +2778,9 @@ async function init() {
   // 严格按本端隔离 UI：编辑器模式下拉仅暴露本端模式，绝不提供跨端切换
   if (IS_MOBILE_PLATFORM) {
     els.mobileModeBanner.hidden = false;
+    if (els.previewChartBlockTitle) {
+      els.previewChartBlockTitle.textContent = '可用谱面 / 难度（M8 触控）';
+    }
     els.editorModeSelect.innerHTML = '<option value="M8">M8 横屏触控（8轨）</option>';
     syncEditorSpanVisibility('M8');
   } else {
@@ -2762,7 +2793,7 @@ async function init() {
   applySettingsToEngineAndUi();
   bindUiEvents();
   updateArchiveStatusUi();
-  updateLandscapeHint();
+  updateLandscapeGate();
 
   try {
     const [catalogResult, manifestResult] = await Promise.all([

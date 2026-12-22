@@ -6,11 +6,11 @@ import {
   getDanTier,
   computeRankedDelta,
   singleChartSkillRating,
-} from './dan-rating.js?v=7';
+} from './dan-rating.js?v=8';
 import {
   detectPlatform,
   platformForMode,
-} from './chart-schema.js?v=7';
+} from './chart-schema.js?v=8';
 
 export const FAVORITES_KEY = 'favorites:shared';
 export const FAV_CURRENT_KEY = 'favorites:currentName';
