@@ -1595,6 +1595,90 @@ html[data-skin="christmas"] .click-water-ripple {
 }
 
 /* ==========================================================================
+   22.5 手机横屏紧凑适配（568×320 ~ 960×480）
+   ========================================================================== */
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1024px) {
+  .scrapbook-companion {
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+  .scrapbook-companion.companion-folded {
+    transform: translateX(calc(100% - 24px));
+  }
+  .companion-pet {
+    width: 38px;
+    height: 38px;
+    border-width: 2px;
+  }
+  .companion-badge {
+    width: 15px;
+    height: 15px;
+    font-size: 9px;
+    top: -3px;
+    right: -2px;
+  }
+  .companion-toggle-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+    left: -12px;
+  }
+  .companion-bubble {
+    max-width: min(240px, 46vw);
+    max-height: calc(100dvh - 116px);
+    overflow-y: auto;
+    font-size: 11.5px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .fortune-modal-backdrop {
+    padding: max(10px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  }
+  .fortune-card {
+    width: min(460px, 86vw);
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    padding: 16px 18px 14px;
+    border-radius: 16px;
+  }
+  .fortune-header {
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    font-size: 13.5px;
+  }
+  .fortune-song-name {
+    font-size: 18px;
+    margin: 4px 0 2px;
+  }
+  .fortune-song-artist {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .fortune-quote-box {
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .fortune-meta-row {
+    margin-bottom: 10px;
+    font-size: 11.5px;
+  }
+  .fortune-btn {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 768px) {
+  /* 667~768px 横屏仍有 .mobile-fabs 双按钮，抬高桌宠避免重叠 */
+  .scrapbook-companion {
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ==========================================================================
    23. 无障碍保障 (Reduced Motion Override — 精细停用动效，不采用全局极短时长覆写)
    ========================================================================== */
 

@@ -277,3 +277,34 @@ test('全站 z-index 刻度、无障碍语义与首屏防 CLS 不变量', () => 
   const skinBtnMatch = /<button[^>]*id="festivalSkinBtn"[\s\S]*?<\/button>/.exec(indexHtml);
   assert.ok(skinBtnMatch && !skinBtnMatch[0].includes('中秋'), '#festivalSkinBtn 初始占位不应硬编码「中秋」防止首屏闪烁');
 });
+
+test('手机横屏布局与防裁切不变量', async () => {
+  const landscapeQuery = '(orientation: landscape) and (max-height: 540px) and (max-width: 1024px)';
+  const styleStart = indexHtml.indexOf('<style id="mobileLandscapeCss">');
+  const styleEnd = indexHtml.indexOf('</style>', styleStart);
+  const midCssPos = indexHtml.indexOf('css/midautumn-skin.css?v=');
+  assert.ok(styleStart > 0 && styleEnd > styleStart, 'index.html 必须包含独立 <style id="mobileLandscapeCss">');
+  assert.ok(styleEnd < midCssPos, 'mobileLandscapeCss 必须位于 css/midautumn-skin.css 之前');
+
+  const landscapeCss = stripComments(indexHtml.slice(styleStart, styleEnd));
+  assert.ok(landscapeCss.includes(`@media ${landscapeQuery}`), 'mobileLandscapeCss 必须声明统一手机横屏媒体查询');
+  assert.match(landscapeCss, /\.site-tabs\s*\{[^}]*display:\s*none\s*!important/, '横屏下必须隐藏左侧 .site-tabs');
+  assert.match(landscapeCss, /\.header-nav\s*\{[^}]*display:\s*flex\s*!important;[\s\S]*?flex-direction:\s*row/, '横屏下必须启用横向 .header-nav');
+  assert.match(landscapeCss, /\.tabs\s*\{[^}]*position:\s*static/, '横屏下 .tabs 必须取消吸顶');
+  assert.match(landscapeCss, /\.sticky-toolbar\s*\{[^}]*position:\s*static/, '横屏下 .sticky-toolbar 必须取消吸顶');
+  assert.match(landscapeCss, /\.list-wrap,[\s\S]*?\.fav-list\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/, '横屏宽>=600px 必须采用双列歌单网格');
+  assert.match(landscapeCss, /html body \.player-bar\s*\{[^}]*display:\s*flex\s*!important/, '横屏下 .player-bar 必须切为单行 flex 胶囊栏');
+  assert.match(landscapeCss, /\.playlist-panel\.show,[\s\S]*?\.playlist-panel\.mobile-open\s*\{[^}]*top:\s*max\(8px, env\(safe-area-inset-top/, '横屏下播放列表面板必须约束顶部安全区');
+  assert.match(landscapeCss, /\.timer-popover\s*\{[^}]*top:\s*50%\s*!important;[^}]*left:\s*50%\s*!important/, '横屏下睡眠定时弹层必须视口居中');
+  assert.match(landscapeCss, /html:not\(\[data-skin="christmas"\]\):not\(\[data-skin="midautumn"\]\)\s+body::before/, '横屏人像底图必须排除节日皮肤');
+
+  const motionCss = stripComments(await readFile(new URL('css/motion.css', root), 'utf8'));
+  const appJs = await readFile(new URL('js/app.js', root), 'utf8');
+  assert.ok(motionCss.includes(`@media ${landscapeQuery}`), 'css/motion.css 必须同步手机横屏媒体查询');
+  assert.ok(stripComments(listenCss).includes(`@media ${landscapeQuery}`), 'css/listen-together.css 必须同步手机横屏媒体查询');
+  assert.ok(appJs.includes(`const MOBILE_LANDSCAPE_QUERY = '${landscapeQuery}';`), 'js/app.js 必须同步 MOBILE_LANDSCAPE_QUERY');
+
+  assert.match(indexHtml, /css\/motion\.css\?v=23\b/, 'index.html 必须递增 motion.css 版本号');
+  assert.match(indexHtml, /css\/listen-together\.css\?v=6\b/, 'index.html 必须递增 listen-together.css 版本号');
+  assert.match(indexHtml, /js\/app\.js\?v=123\b/, 'index.html 必须递增 app.js 版本号');
+});

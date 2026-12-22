@@ -130,6 +130,40 @@ body.listen-together-open { overflow: hidden; }
   .listen-room-code { font-size: 22px; }
   .listen-together-launch { min-width: 38px; padding: 0 7px; }
 }
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1024px) {
+  .listen-fab-desktop {
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 38px;
+    height: 38px;
+  }
+  .listen-together-overlay {
+    align-items: center;
+    padding: max(8px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  }
+  .listen-together-dialog {
+    width: min(480px, 92vw);
+    max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+  .listen-together-head {
+    margin-bottom: 10px;
+  }
+  .listen-together-head h3 {
+    font-size: 17px;
+  }
+  .listen-together-lobby,
+  .listen-together-room {
+    gap: 9px;
+  }
+  .listen-together-status {
+    margin-bottom: 9px;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .listen-fab-desktop { transition: none; }
   .listen-fab-desktop:active { transform: none; }

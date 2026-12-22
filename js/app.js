@@ -951,8 +951,7 @@ function applySongFilters() {
   // 手机筛选抽屉打开期间只更新筛选状态和结果数量；关闭后再统一重绘歌曲卡片。
   // 避免每点一次标签都在遮罩后面重建整份长列表，显著降低操作卡顿。
   const deferVisualRender = state.filtersVisible
-    && window.matchMedia
-    && window.matchMedia('(max-width: 768px)').matches;
+    && isCompactMobileViewport();
   if (!deferVisualRender) {
     hydrateFavoriteList();
     renderSongs();
@@ -1475,6 +1474,11 @@ function renderTimerButton() {
   }
 }
 
+const MOBILE_LANDSCAPE_QUERY = '(orientation: landscape) and (max-height: 540px) and (max-width: 1024px)';
+function isCompactMobileViewport() {
+  return !!(window.matchMedia && window.matchMedia(`(max-width: 768px), ${MOBILE_LANDSCAPE_QUERY}`).matches);
+}
+
 function formatTimerTime(sec) {
   const h = Math.floor(sec / 3600);
   const m = Math.floor((sec % 3600) / 60);
@@ -1487,7 +1491,7 @@ function formatTimerTime(sec) {
 function positionTimerPopover() {
   const pop = dom.playerTimerPopover;
   if (!pop) return;
-  const isMobile = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+  const isMobile = isCompactMobileViewport();
   if (isMobile) {
     pop.style.left = '';
     pop.style.right = '';
@@ -5334,7 +5338,7 @@ function bindEvents() {
     document.documentElement.classList.add('filter-drawer-open');
     document.body.classList.add('filter-drawer-open');
     // 手机浏览器需要固定 body 才能彻底阻止遮罩后的列表滚动穿透。
-    if (window.matchMedia('(max-width: 768px)').matches) {
+    if (isCompactMobileViewport()) {
       document.body.style.top = `-${filterDrawerScrollY}px`;
     }
   }
@@ -5351,7 +5355,7 @@ function bindEvents() {
     state.filtersVisible = true;
     lockFilterDrawerScroll();
     dom.filterCard.style.display = 'flex';
-    if (window.matchMedia('(max-width: 768px)').matches) {
+    if (isCompactMobileViewport()) {
       dom.filterCard.classList.add('open');
       if (dom.filterDrawerBackdrop) dom.filterDrawerBackdrop.classList.add('show');
     } else {
@@ -5364,7 +5368,7 @@ function bindEvents() {
   }
 
   function closeFilterDrawer() {
-    const mobileDrawer = window.matchMedia('(max-width: 768px)').matches;
+    const mobileDrawer = isCompactMobileViewport();
     state.filtersVisible = false;
     dom.filterCard.classList.remove('open');
     if (dom.filterDrawerBackdrop) dom.filterDrawerBackdrop.classList.remove('show');
