@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <header class="topbar">
@@ -224,8 +224,9 @@
 
     <!-- 视图 2：游玩模式 -->
     <section class="view-panel" id="view-play" aria-label="游玩模式">
-      <div class="play-stage">
+      <div class="play-stage" id="playStage">
         <canvas id="gameCanvas" aria-label="DJ.xsl 音游游玩画布"></canvas>
+        <canvas id="gameHudCanvas" aria-hidden="true"></canvas>
 
         <!-- 手机专属悬浮触控 HUD（仅 mobile 显示） -->
         <div class="mobile-play-hud" id="mobilePlayHud" hidden>
@@ -258,6 +259,10 @@
               <input type="range" id="mobileSpeedRange" min="1.2" max="6.0" step="0.1" value="2.8">
             </label>
             <label class="setting-row">
+              <span>斜面透视（3D 倾角）: <strong id="mobileTiltValue">42°</strong></span>
+              <input type="range" id="mobileTiltRange" min="0" max="52" step="2" value="42">
+            </label>
+            <label class="setting-row">
               <span>判定偏移（Offset）: <strong id="mobileOffsetValue">0 ms</strong></span>
               <input type="range" id="mobileOffsetRange" min="-200" max="200" step="5" value="0">
             </label>
@@ -284,6 +289,22 @@
                 <input type="checkbox" class="ranked-switch-input" id="startRankedToggle" switch checked>
               </label>
               <div class="ranked-status-text" id="startRankedStatus">—</div>
+            </div>
+
+            <!-- 手机端开局前快捷流速与 3D 透视设置 -->
+            <div class="start-mobile-settings" id="startMobileSettings" hidden>
+              <label class="setting-row compact-setting-row">
+                <span>流速：<strong id="startSpeedValue">2.8x</strong></span>
+                <input type="range" id="startSpeedRange" min="1.2" max="6.0" step="0.1" value="2.8">
+              </label>
+              <label class="setting-row compact-setting-row">
+                <span>透视倾角：<strong id="startTiltValue">42°</strong></span>
+                <input type="range" id="startTiltRange" min="0" max="52" step="2" value="42">
+              </label>
+              <label class="setting-row compact-setting-row">
+                <span>判定偏移：<strong id="startOffsetValue">0 ms</strong></span>
+                <input type="range" id="startOffsetRange" min="-200" max="200" step="5" value="0">
+              </label>
             </div>
 
             <!-- 强制全曲预缓存进度区 -->
@@ -803,6 +824,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=14"></script>
+  <script type="module" src="js/main.js?v=15"></script>
 </body>
 </html>

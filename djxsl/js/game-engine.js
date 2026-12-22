@@ -3,6 +3,7 @@ import { AudioPreloader } from './audio-preloader.js?v=8';
 
 const LEAD_IN_MS = 2200;
 const BASE_PIXELS_PER_MS = 0.24;
+const PC_REF_JUDGE_Y = 670;
 const JUDGE_WINDOW_MAX_MS = 165;
 const HOLD_TAIL_FORGIVENESS_MS = 140;
 
@@ -75,6 +76,8 @@ function detectReducedMotion() {
 export class DJMaxGameEngine {
   constructor({
     canvas = null,
+    hudCanvas = null,
+    stageEl = null,
     audioElement = null,
     preloader = null,
     onHud,
@@ -84,6 +87,10 @@ export class DJMaxGameEngine {
   } = {}) {
     this.canvas = canvas;
     this.ctx = canvas ? canvas.getContext('2d') : null;
+    this.hudCanvas = hudCanvas;
+    this.hudCtx = hudCanvas ? hudCanvas.getContext('2d') : null;
+    this.stageEl = stageEl;
+    this._pointerTarget = null;
     this.fallbackAudio = audioElement;
     this.preloader = preloader || new AudioPreloader();
     this._ownsPreloader = !preloader;
@@ -119,6 +126,8 @@ export class DJMaxGameEngine {
     this._fallbackBasePerfMs = null;
 
     this.speed = 2.8;
+    this.perspectiveTilt = 0; // 0..52 deg（手机横屏 M8 斜面透视倾角，PC 保持 0）
+    this._persp = { active: false };
     this.userOffsetMs = 0;
     this.autoFever = true;
     this.hitSound = true;
@@ -936,10 +945,130 @@ export class DJMaxGameEngine {
     return idx >= 0 ? idx : null;
   }
 
+  getEffectivePxPerMs(geo) {
+    if (!geo?.isM8) {
+      return BASE_PIXELS_PER_MS * this.speed;
+    }
+    const trackSpan = Math.max(200, geo.judgeY - (geo.top || 0));
+    return BASE_PIXELS_PER_MS * this.speed * (trackSpan / PC_REF_JUDGE_Y);
+  }
+
+  computePerspectiveConfig(stageW, stageH) {
+    const safeW = Math.max(1, Number(stageW) || 1);
+    const safeH = Math.max(1, Number(stageH) || 1);
+    const { insetBottom } = this._readSafeInsets();
+    const flatBottom = Math.min(safeH * 0.24, Math.max(46, Math.min(76, safeH * 0.13)) + insetBottom);
+    const isActive =
+      this.chart?.mode === 'M8' &&
+      safeW > safeH &&
+      Number(this.perspectiveTilt) > 0.5;
+
+    if (!isActive) {
+      return {
+        active: false,
+        stageW: safeW,
+        stageH: safeH,
+        planeW: safeW,
+        planeH: safeH,
+        tiltDeg: 0,
+        d: 0,
+        cos: 1,
+        sin: 0,
+        horizonScreenY: 0,
+        judgeScreenY: safeH - flatBottom,
+        bottomMargin: flatBottom,
+        cssTransform: 'none',
+        matrix: null,
+      };
+    }
+
+    const tiltDeg = clamp(Number(this.perspectiveTilt) || 0, 0, 52);
+    const theta = (tiltDeg * Math.PI) / 180;
+    const cos = Math.cos(theta);
+    const sin = Math.sin(theta);
+    const d = Math.max(420, safeH * 1.65);
+    const targetProjH = safeH * 0.88;
+    const denom = d * cos - targetProjH * sin;
+    const rawPlaneH = denom > d * 0.24 ? (targetProjH * d) / denom : safeH * 2.6;
+    const planeH = Math.round(clamp(rawPlaneH, safeH, Math.min(safeH * 2.8, 1280)));
+    const actualProjH = (d * planeH * cos) / (d + planeH * sin);
+    const horizonScreenY = Math.max(0, safeH - actualProjH);
+    const bottomMargin = Math.min(safeH * 0.24, Math.max(46, Math.min(72, safeH * 0.135)) + insetBottom);
+    const judgeProjUp = (d * bottomMargin * cos) / (d + bottomMargin * sin);
+    const judgeScreenY = safeH - judgeProjUp;
+    const matrix = [
+      1, 0, 0, 0,
+      0, cos, sin, -sin / d,
+      0, -sin, cos, -cos / d,
+      0, 0, 0, 1,
+    ];
+    const cssTransform = `matrix3d(${matrix.map((v) => Number(v.toFixed(6))).join(',')})`;
+
+    return {
+      active: true,
+      stageW: safeW,
+      stageH: safeH,
+      planeW: safeW,
+      planeH,
+      tiltDeg,
+      d,
+      cos,
+      sin,
+      horizonScreenY,
+      judgeScreenY,
+      bottomMargin,
+      cssTransform,
+      matrix,
+    };
+  }
+
+  projectPlanePointToStage(xPlane, yPlane, persp = this._persp) {
+    if (!persp?.active) return { x: xPlane, y: yPlane };
+    const X = xPlane - persp.planeW * 0.5;
+    const Y = yPlane - persp.planeH;
+    const wc = 1 - (Y * persp.sin) / persp.d;
+    return {
+      x: persp.stageW * 0.5 + X / wc,
+      y: persp.stageH + (Y * persp.cos) / wc,
+    };
+  }
+
+  mapStagePointToPlane(sx, sy, persp = this._persp) {
+    if (!persp?.active) return { x: sx, y: sy };
+    const clampedSy = clamp(sy, persp.horizonScreenY + 4, persp.judgeScreenY);
+    const Xs = sx - persp.stageW * 0.5;
+    const Ys = clampedSy - persp.stageH;
+    const invDenom = Math.max(1e-3, persp.d * persp.cos + Ys * persp.sin);
+    const yPlane = persp.planeH + (persp.d * Ys) / invDenom;
+    const wc = (persp.d * persp.cos) / invDenom;
+    const xPlane = persp.planeW * 0.5 + Xs * wc;
+    return { x: xPlane, y: yPlane };
+  }
+
+  applyPerspectiveCanvasStyle(persp) {
+    if (!this.canvas?.style) return;
+    if (persp?.active) {
+      this.canvas.classList?.add?.('is-perspective-3d');
+      this.canvas.style.height = `${persp.planeH}px`;
+      this.canvas.style.transform = persp.cssTransform;
+    } else {
+      this.canvas.classList?.remove?.('is-perspective-3d');
+      this.canvas.style.height = '';
+      this.canvas.style.transform = '';
+    }
+  }
+
+  _getStageRect() {
+    const el = this.stageEl || this.canvas?.parentElement || this.canvas;
+    return el?.getBoundingClientRect?.() || null;
+  }
+
   bindEvents() {
     if (!this.canvas || this._eventsBound) return;
     if (!this.ctx) this.ctx = this.canvas.getContext('2d');
+    if (this.hudCanvas && !this.hudCtx) this.hudCtx = this.hudCanvas.getContext('2d');
     this._eventsBound = true;
+    this._pointerTarget = this.stageEl || this.canvas;
 
     this._onKeyDown = (e) => {
       if (!this.running) return;
@@ -984,17 +1113,26 @@ export class DJMaxGameEngine {
 
     this._onPointerDown = (e) => {
       if (!this.running || this.paused || !this.chart) return;
-      const rect = this.canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const geo = this.getTrackGeometry(rect.width, rect.height);
+      if (e.target && e.target !== this.canvas && e.target !== this.stageEl) {
+        if (e.target.closest?.('.mobile-play-hud, .mobile-pause-sheet, .play-overlay, button, input, label, select, a')) {
+          return;
+        }
+        return;
+      }
+      const stageRect = this._getStageRect();
+      if (!stageRect || stageRect.width < 10 || stageRect.height < 10) return;
+      const sx = e.clientX - stageRect.left;
+      const sy = e.clientY - stageRect.top;
+      const persp = this.computePerspectiveConfig(stageRect.width, stageRect.height);
+      const { x, y } = this.mapStagePointToPlane(sx, sy, persp);
+      const geo = this.getTrackGeometry(persp.planeW, persp.planeH, persp);
 
       if (geo.isM8) {
         const laneFloat = (x - geo.left) / geo.laneW;
         if (laneFloat < -0.9 || laneFloat > geo.laneCount + 0.9) return;
         e.preventDefault?.();
         try {
-          this.canvas.setPointerCapture?.(e.pointerId);
+          this._pointerTarget?.setPointerCapture?.(e.pointerId);
         } catch {}
         const clampedLane = clamp(Math.floor(laneFloat), 0, geo.laneCount - 1);
         this.activePointers.set(e.pointerId, {
@@ -1023,7 +1161,7 @@ export class DJMaxGameEngine {
       if (lane === null) return;
       e.preventDefault?.();
       try {
-        this.canvas.setPointerCapture?.(e.pointerId);
+        this._pointerTarget?.setPointerCapture?.(e.pointerId);
       } catch {}
       this.pointerLanes.set(e.pointerId, lane);
       this.activePointers.set(e.pointerId, {
@@ -1040,10 +1178,13 @@ export class DJMaxGameEngine {
       if (!this.running || this.paused || !this.chart) return;
       const ptr = this.activePointers.get(e.pointerId);
       if (!ptr) return;
-      const rect = this.canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const geo = this.getTrackGeometry(rect.width, rect.height);
+      const stageRect = this._getStageRect();
+      if (!stageRect || stageRect.width < 10 || stageRect.height < 10) return;
+      const sx = e.clientX - stageRect.left;
+      const sy = e.clientY - stageRect.top;
+      const persp = this.computePerspectiveConfig(stageRect.width, stageRect.height);
+      const { x, y } = this.mapStagePointToPlane(sx, sy, persp);
+      const geo = this.getTrackGeometry(persp.planeW, persp.planeH, persp);
       ptr.x = x;
       ptr.y = y;
       ptr.time = performance.now();
@@ -1093,7 +1234,7 @@ export class DJMaxGameEngine {
     window.visualViewport?.addEventListener?.('resize', this._onResize);
     window.addEventListener('orientationchange', this._onOrientation);
     document.addEventListener('visibilitychange', this._onVisibility);
-    this.canvas.addEventListener('pointerdown', this._onPointerDown);
+    this._pointerTarget.addEventListener('pointerdown', this._onPointerDown);
     window.addEventListener('pointermove', this._onPointerMove);
     window.addEventListener('pointerup', this._onPointerUp);
     window.addEventListener('pointercancel', this._onPointerUp);
@@ -1229,7 +1370,8 @@ export class DJMaxGameEngine {
       window.visualViewport?.removeEventListener?.('resize', this._onResize);
       window.removeEventListener('orientationchange', this._onOrientation);
       document.removeEventListener('visibilitychange', this._onVisibility);
-      this.canvas?.removeEventListener('pointerdown', this._onPointerDown);
+      (this._pointerTarget || this.canvas)?.removeEventListener('pointerdown', this._onPointerDown);
+      this._pointerTarget = null;
       window.removeEventListener('pointermove', this._onPointerMove);
       window.removeEventListener('pointerup', this._onPointerUp);
       window.removeEventListener('pointercancel', this._onPointerUp);
@@ -1253,21 +1395,25 @@ export class DJMaxGameEngine {
     return { insetX, insetBottom };
   }
 
-  getTrackGeometry(cssW, cssH) {
+  getTrackGeometry(cssW, cssH, persp = null) {
     const isM8 = this.chart?.mode === 'M8';
     if (isM8) {
       const laneCount = 8;
       const { insetX, insetBottom } = this._readSafeInsets();
-      const isPortrait = cssH > cssW;
+      const stageH = persp?.stageH || cssH;
+      const isPortrait = stageH > cssW;
       const safeW = Math.max(240, cssW - (isPortrait ? 0 : insetX));
       const width = isPortrait
         ? Math.min(cssW, cssW * 0.96)
-        : Math.min(safeW, Math.max(safeW * 0.78, Math.min(safeW * 0.92, cssH * 2.15)));
+        : Math.min(safeW, Math.max(safeW * 0.80, Math.min(safeW * 0.94, stageH * 2.25)));
       const laneW = width / laneCount;
       const left = (cssW - width) / 2;
       const right = left + width;
-      const baseBottom = Math.max(46, Math.min(76, cssH * 0.13));
-      const judgeY = cssH - Math.min(cssH * 0.24, baseBottom + insetBottom);
+      const baseBottom = Math.max(46, Math.min(76, stageH * 0.13));
+      const bottomMargin = persp?.active
+        ? persp.bottomMargin
+        : Math.min(cssH * 0.24, baseBottom + insetBottom);
+      const judgeY = cssH - bottomMargin;
       return {
         laneCount,
         laneW,
@@ -1334,8 +1480,10 @@ export class DJMaxGameEngine {
 
   spawnParticles(laneOrNote, color, count = 8) {
     if (!this.canvas) return;
-    const rect = this.canvas.getBoundingClientRect();
-    const geo = this.getTrackGeometry(rect.width, rect.height);
+    const rect = this._getStageRect();
+    if (!rect || rect.width < 10 || rect.height < 10) return;
+    const persp = this.computePerspectiveConfig(rect.width, rect.height);
+    const geo = this.getTrackGeometry(persp.planeW, persp.planeH, persp);
     const cx = this._laneCenterX(laneOrNote, geo);
     const lane = laneOrNote && typeof laneOrNote === 'object' ? laneOrNote.lane : laneOrNote;
     const span = laneOrNote && typeof laneOrNote === 'object' && geo.isM8 ? Math.max(1, Number(laneOrNote.span) || 1) : 1;
@@ -1358,8 +1506,10 @@ export class DJMaxGameEngine {
 
   spawnHitFlare(laneOrNote, color, isDouble = false) {
     if (!this.canvas) return;
-    const rect = this.canvas.getBoundingClientRect();
-    const geo = this.getTrackGeometry(rect.width, rect.height);
+    const rect = this._getStageRect();
+    if (!rect || rect.width < 10 || rect.height < 10) return;
+    const persp = this.computePerspectiveConfig(rect.width, rect.height);
+    const geo = this.getTrackGeometry(persp.planeW, persp.planeH, persp);
     const cx = this._laneCenterX(laneOrNote, geo);
     const lane = laneOrNote && typeof laneOrNote === 'object' ? laneOrNote.lane : laneOrNote;
     const span = laneOrNote && typeof laneOrNote === 'object' && geo.isM8 ? Math.max(1, Number(laneOrNote.span) || 1) : 1;
@@ -1584,32 +1734,153 @@ export class DJMaxGameEngine {
     }
   }
 
+  _renderScreenHud(hudCtx, hudW, hudH, centerX, hudJudgeY, songMs, now, barWidth) {
+    if (!hudCtx) return;
+    hudCtx.save();
+    hudCtx.textAlign = 'center';
+    hudCtx.textBaseline = 'middle';
+
+    // 判定、Combo 弹性脉冲、FAST/SLOW 与 ±100ms 误差刻度条
+    const comboY = hudH < 520 ? Math.max(96, hudJudgeY - Math.round(hudH * 0.44)) : hudJudgeY - 190;
+    const comboSubY = hudH < 520 ? comboY + 26 : hudJudgeY - 156;
+    const judgeYPop = hudH < 520 ? Math.max(comboSubY + 28, hudJudgeY - 82) : hudJudgeY - 110;
+    const diffYPop = hudH < 520 ? judgeYPop + 18 : hudJudgeY - 88;
+    const barY = hudH < 520 ? Math.max(diffYPop + 20, hudJudgeY - 38) : hudJudgeY - 62;
+    const readyY = hudH < 520 ? Math.max(76, comboY - 36) : hudJudgeY - 245;
+
+    if (this.combo > 0) {
+      const pulseEase = this.comboPulse * this.comboPulse;
+      const scale = 1 + pulseEase * (this.reducedMotion ? 0.08 : 0.24);
+      hudCtx.save();
+      hudCtx.translate(centerX, comboY);
+      hudCtx.scale(scale, scale);
+      hudCtx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#eef3e6';
+      hudCtx.shadowColor = 'rgba(18, 25, 16, 0.72)';
+      hudCtx.shadowBlur = 8;
+      hudCtx.font = hudH < 520 ? '900 36px ui-monospace, Menlo, monospace' : '900 44px ui-monospace, Menlo, monospace';
+      hudCtx.fillText(String(this.combo), 0, 0);
+      hudCtx.restore();
+
+      hudCtx.font = '700 12px ui-monospace, Menlo, monospace';
+      hudCtx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#9ead8c';
+      hudCtx.fillText(this.feverMult > 1 ? `COMBO · FEVER ${this.feverMult}X` : 'COMBO', centerX, comboSubY);
+    }
+
+    if (this.judgePop) {
+      const age = (now - this.judgePop.born) / 1000;
+      if (age < 0.65) {
+        hudCtx.globalAlpha = Math.max(0, 1 - age / 0.65);
+        hudCtx.fillStyle = this.judgePop.color;
+        hudCtx.font = '900 22px ui-monospace, Menlo, monospace';
+        hudCtx.fillText(this.judgePop.text, centerX, judgeYPop);
+        if (this.judgePop.diffText) {
+          hudCtx.font = '700 12px ui-monospace, Menlo, monospace';
+          hudCtx.fillStyle = this.judgePop.diffColor || '#eef3e6';
+          hudCtx.fillText(this.judgePop.diffText, centerX, diffYPop);
+        }
+        hudCtx.globalAlpha = 1;
+      }
+    }
+
+    // 中心 ±100ms 实时误差刻度条
+    if (this.running || this.errorHistory.length > 0) {
+      const barW = Math.min(180, Math.max(120, barWidth));
+      hudCtx.fillStyle = 'rgba(12, 18, 14, 0.72)';
+      hudCtx.fillRect(centerX - barW / 2, barY - 4, barW, 8);
+      hudCtx.fillStyle = 'rgba(100, 210, 255, 0.28)';
+      hudCtx.fillRect(centerX - barW / 2, barY - 1, barW / 2, 2);
+      hudCtx.fillStyle = 'rgba(255, 158, 100, 0.28)';
+      hudCtx.fillRect(centerX, barY - 1, barW / 2, 2);
+      hudCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      hudCtx.fillRect(centerX - 1, barY - 6, 2, 12);
+
+      for (const tick of this.errorHistory) {
+        const age = (now - tick.born) / 3600;
+        if (age >= 1) continue;
+        const norm = clamp(tick.ms / 100, -1, 1);
+        const tx = centerX + norm * (barW / 2 - 2);
+        hudCtx.globalAlpha = Math.max(0.08, (1 - age) * 0.78);
+        hudCtx.fillStyle = tick.color;
+        hudCtx.fillRect(tx - 1, barY - 5, 2, 10);
+      }
+      if (this.lastErrorMs !== null && this.errorHistory.length > 0) {
+        const last = this.errorHistory[this.errorHistory.length - 1];
+        const age = (now - last.born) / 1000;
+        if (age < 1.2) {
+          const norm = clamp(last.ms / 100, -1, 1);
+          const tx = centerX + norm * (barW / 2 - 2);
+          hudCtx.globalAlpha = Math.max(0, 1 - age / 1.2);
+          hudCtx.fillStyle = last.color;
+          hudCtx.beginPath();
+          hudCtx.arc(tx, barY, 3.2, 0, Math.PI * 2);
+          hudCtx.fill();
+        }
+      }
+      hudCtx.globalAlpha = 1;
+    }
+
+    // 顶部进度条（适配浅色森系背景）
+    if (this.chart && this.chart.durationMs > 0) {
+      const prog = Math.max(0, Math.min(1, songMs / this.chart.durationMs));
+      hudCtx.fillStyle = 'rgba(61, 70, 48, 0.14)';
+      hudCtx.fillRect(0, 0, hudW, 4);
+      const progGrad = hudCtx.createLinearGradient(0, 0, Math.max(1, hudW * prog), 0);
+      if (this.feverMult > 1) {
+        progGrad.addColorStop(0, '#d49a2a');
+        progGrad.addColorStop(1, '#f6c95b');
+      } else {
+        progGrad.addColorStop(0, '#8a9a4e');
+        progGrad.addColorStop(1, '#b6d164');
+      }
+      hudCtx.fillStyle = progGrad;
+      hudCtx.fillRect(0, 0, hudW * prog, 4);
+    }
+
+    // Lead-in 准备倒计时提示
+    if (this.running && songMs < 0) {
+      hudCtx.fillStyle = 'rgba(238, 243, 230, 0.94)';
+      hudCtx.shadowColor = 'rgba(18, 25, 16, 0.72)';
+      hudCtx.shadowBlur = 8;
+      hudCtx.font = '800 20px ui-monospace, Menlo, monospace';
+      hudCtx.fillText(`READY · ${Math.ceil(Math.abs(songMs) / 1000)}`, centerX, readyY);
+    }
+    hudCtx.restore();
+  }
+
   renderFrame() {
     if (!this.canvas || !this.ctx) return;
-    const rect = this.canvas.parentElement?.getBoundingClientRect();
+    const rect = this._getStageRect();
     if (!rect || rect.width < 10 || rect.height < 10) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const targetW = Math.round(rect.width * dpr);
-    const targetH = Math.round(rect.height * dpr);
+    const stageW = rect.width;
+    const stageH = rect.height;
+    const persp = this.computePerspectiveConfig(stageW, stageH);
+    this._persp = persp;
+    this.applyPerspectiveCanvasStyle(persp);
+
+    const rawDpr = Math.min(2, window.devicePixelRatio || 1);
+    const canvasDpr = persp.active ? Math.min(rawDpr, 2200 / Math.max(1, persp.planeH)) : rawDpr;
+    const targetW = Math.round(persp.planeW * canvasDpr);
+    const targetH = Math.round(persp.planeH * canvasDpr);
     if (this.canvas.width !== targetW || this.canvas.height !== targetH) {
       this.canvas.width = targetW;
       this.canvas.height = targetH;
     }
     const ctx = this.ctx;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const W = rect.width;
-    const H = rect.height;
+    ctx.setTransform(canvasDpr, 0, 0, canvasDpr, 0, 0);
+    const W = persp.planeW;
+    const H = persp.planeH;
     ctx.clearRect(0, 0, W, H);
 
-    const geo = this.getTrackGeometry(W, H);
-    const pxPerMs = BASE_PIXELS_PER_MS * this.speed;
+    const geo = this.getTrackGeometry(W, H, persp);
+    const pxPerMs = this.getEffectivePxPerMs(geo);
+    const noteScaleY = persp.active ? clamp(1 / persp.cos, 1, 1.38) : 1;
     const songMs = this.currentSongMs;
     const now = performance.now();
     const rawBgDim = Number(this.bgDim);
     const bgDim = Number.isFinite(rawBgDim) ? clamp(rawBgDim, 0, 1) : 0.15;
 
-    // 舞台外侧柔和深橄榄暗化遮罩（默认通透展示园艺少女与浅绿森系背景）
-    if (bgDim > 0.01) {
+    // 舞台外侧柔和深橄榄暗化遮罩（透视模式下不涂黑梯形外背景，保持森系全幅通透）
+    if (bgDim > 0.01 && !persp.active) {
       ctx.fillStyle = `rgba(42, 52, 28, ${bgDim * 0.72})`;
       ctx.fillRect(0, 0, W, H);
     }
@@ -1618,10 +1889,20 @@ export class DJMaxGameEngine {
     const sideKeyLabels = this.getSideKeyLabels();
     if (geo.isM8) {
       const stageGrad = ctx.createLinearGradient(0, 0, 0, H);
-      stageGrad.addColorStop(0, `rgba(20, 28, 18, ${Math.min(0.88, 0.72 + bgDim * 0.16)})`);
+      stageGrad.addColorStop(0, `rgba(20, 28, 18, ${persp.active ? 0.12 : Math.min(0.88, 0.72 + bgDim * 0.16)})`);
+      stageGrad.addColorStop(persp.active ? 0.18 : 0.5, `rgba(20, 28, 18, ${Math.min(0.90, 0.74 + bgDim * 0.16)})`);
       stageGrad.addColorStop(1, `rgba(18, 25, 16, ${Math.min(0.95, 0.86 + bgDim * 0.09)})`);
       ctx.fillStyle = stageGrad;
       ctx.fillRect(geo.left, 0, geo.width, H);
+      if (persp.active) {
+        // 3D 斜面外轨暖金/橄榄高光边框，强化透视纵深引导
+        ctx.fillStyle = this.feverMult > 1 ? 'rgba(246, 201, 91, 0.82)' : 'rgba(182, 209, 100, 0.62)';
+        ctx.fillRect(geo.left - 3, 0, 3, H);
+        ctx.fillRect(geo.right, 0, 3, H);
+        ctx.fillStyle = 'rgba(253, 247, 216, 0.34)';
+        ctx.fillRect(geo.left, 0, 1, H);
+        ctx.fillRect(geo.right - 1, 0, 1, H);
+      }
     } else {
       // 最外层双色边框包裹 [outerLeft - 6, outerRight + 6]
       ctx.fillStyle = 'rgba(18, 22, 16, 0.88)';
@@ -1886,8 +2167,9 @@ export class DJMaxGameEngine {
       }
 
       if (!n.releasedEarly) {
+        const capH = 12 * noteScaleY;
         ctx.fillStyle = n.holding ? '#ffffff' : '#d4fff6';
-        ctx.fillRect(lx - 2, yHead - 8, lw + 4, 12);
+        ctx.fillRect(lx - 2, yHead - capH * 0.66, lw + 4, capH);
       }
       ctx.restore();
     }
@@ -1916,10 +2198,12 @@ export class DJMaxGameEngine {
           ctx.stroke();
           ctx.restore();
         }
+        const nh = 16 * noteScaleY;
+        const innerH = 6 * noteScaleY;
         ctx.fillStyle = span >= 2 ? '#fdf7d8' : '#eef3e6';
-        ctx.fillRect(lx, y - 8, lw, 16);
+        ctx.fillRect(lx, y - nh * 0.5, lw, nh);
         ctx.fillStyle = span >= 2 ? '#8a9a4e' : '#34d399';
-        ctx.fillRect(lx + 4, y - 3, Math.max(4, lw - 8), 6);
+        ctx.fillRect(lx + 4, y - innerH * 0.5, Math.max(4, lw - 8), innerH);
       } else {
         const isOuter = n.lane === 0 || n.lane === geo.laneCount - 1;
         const baseColor = isOuter ? '#eef3e6' : '#6fb7f0';
@@ -1938,7 +2222,7 @@ export class DJMaxGameEngine {
       const span = geo.isM8 ? Math.max(1, Number(n.span) || 1) : 1;
       const cx = this._laneCenterX(n, geo);
       const rw = geo.laneW * span * (geo.isM8 ? 0.44 : 0.42);
-      const rh = geo.isM8 ? 11 : 10;
+      const rh = (geo.isM8 ? 11 : 10) * noteScaleY;
       if (geo.isM8) {
         ctx.fillStyle = '#34d399';
         ctx.beginPath();
@@ -1980,20 +2264,22 @@ export class DJMaxGameEngine {
         ? (n.lane === 'L' ? geo.sideLeftX : geo.sideRightX) + 2
         : geo.left + n.lane * geo.laneW + 1;
       const lw = isSide ? Math.max(14, geo.sideW - 4) : geo.laneW * span - 2;
+      const ch = 16 * noteScaleY;
+      const chIn = 6 * noteScaleY;
       ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(lx, y - 8, lw, 16);
+      ctx.fillRect(lx, y - ch * 0.5, lw, ch);
       ctx.strokeStyle = '#fef3c7';
       ctx.lineWidth = 1.6;
-      ctx.strokeRect(lx, y - 8, lw, 16);
+      ctx.strokeRect(lx, y - ch * 0.5, lw, ch);
       ctx.fillStyle = '#fef3c7';
-      ctx.fillRect(lx + 5, y - 3, Math.max(4, lw - 10), 6);
+      ctx.fillRect(lx + 5, y - chIn * 0.5, Math.max(4, lw - 10), chIn);
       ctx.beginPath();
-      ctx.moveTo(lx, y - 8);
-      ctx.lineTo(lx - 5, y - 12);
-      ctx.lineTo(lx + 5, y - 8);
-      ctx.moveTo(lx + lw, y - 8);
-      ctx.lineTo(lx + lw + 5, y - 12);
-      ctx.lineTo(lx + lw - 5, y - 8);
+      ctx.moveTo(lx, y - ch * 0.5);
+      ctx.lineTo(lx - 5, y - ch * 0.5 - 4);
+      ctx.lineTo(lx + 5, y - ch * 0.5);
+      ctx.moveTo(lx + lw, y - ch * 0.5);
+      ctx.lineTo(lx + lw + 5, y - ch * 0.5 - 4);
+      ctx.lineTo(lx + lw - 5, y - ch * 0.5);
       ctx.fill();
       ctx.fillStyle = '#92400e';
       ctx.font = 'bold 9px ui-monospace, Menlo, monospace';
@@ -2135,102 +2421,50 @@ export class DJMaxGameEngine {
     }
     ctx.globalAlpha = 1;
 
-    // 判定、Combo 弹性脉冲、FAST/SLOW 与 ±100ms 误差刻度条
-    const centerX = geo.left + geo.width / 2;
-    if (this.combo > 0) {
-      const pulseEase = this.comboPulse * this.comboPulse;
-      const scale = 1 + pulseEase * (this.reducedMotion ? 0.08 : 0.24);
+    // 3D 斜面远端淡出雾化（单次 fillRect destination-in，防止二次 fillRect 擦除下半部跑道）
+    if (persp.active) {
+      const fadeRatio = clamp(0.14, 0.05, 0.25);
       ctx.save();
-      ctx.translate(centerX, geo.judgeY - 190);
-      ctx.scale(scale, scale);
-      ctx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#eef3e6';
-      ctx.font = '900 44px ui-monospace, Menlo, monospace';
-      ctx.fillText(String(this.combo), 0, 0);
+      ctx.globalCompositeOperation = 'destination-in';
+      const fadeGrad = ctx.createLinearGradient(0, 0, 0, H);
+      fadeGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+      fadeGrad.addColorStop(fadeRatio, 'rgba(0, 0, 0, 1)');
+      fadeGrad.addColorStop(1, 'rgba(0, 0, 0, 1)');
+      ctx.fillStyle = fadeGrad;
+      ctx.fillRect(0, 0, W, H);
       ctx.restore();
-
-      ctx.font = '700 12px ui-monospace, Menlo, monospace';
-      ctx.fillStyle = this.feverMult > 1 ? '#f6c95b' : '#9ead8c';
-      ctx.fillText(this.feverMult > 1 ? `COMBO · FEVER ${this.feverMult}X` : 'COMBO', centerX, geo.judgeY - 156);
     }
 
-    if (this.judgePop) {
-      const age = (now - this.judgePop.born) / 1000;
-      if (age < 0.65) {
-        ctx.globalAlpha = Math.max(0, 1 - age / 0.65);
-        ctx.fillStyle = this.judgePop.color;
-        ctx.font = '900 22px ui-monospace, Menlo, monospace';
-        ctx.fillText(this.judgePop.text, centerX, geo.judgeY - 110);
-        if (this.judgePop.diffText) {
-          ctx.font = '700 12px ui-monospace, Menlo, monospace';
-          ctx.fillStyle = this.judgePop.diffColor || '#eef3e6';
-          ctx.fillText(this.judgePop.diffText, centerX, geo.judgeY - 88);
-        }
-        ctx.globalAlpha = 1;
+    // 判定、Combo、FAST/SLOW、误差条、进度条与 READY（透视模式下绘于平面 #gameHudCanvas）
+    const centerX = geo.left + geo.width / 2;
+    if (persp.active && this.hudCanvas) {
+      if (!this.hudCtx) this.hudCtx = this.hudCanvas.getContext('2d');
+      const hudW = Math.round(stageW * rawDpr);
+      const hudH = Math.round(stageH * rawDpr);
+      if (this.hudCanvas.width !== hudW || this.hudCanvas.height !== hudH) {
+        this.hudCanvas.width = hudW;
+        this.hudCanvas.height = hudH;
       }
-    }
-
-    // 中心 ±100ms 实时误差刻度条
-    if (this.running || this.errorHistory.length > 0) {
-      const barW = Math.min(180, Math.max(120, geo.width * 0.56));
-      const barY = geo.judgeY - 62;
-      ctx.fillStyle = 'rgba(12, 18, 14, 0.72)';
-      ctx.fillRect(centerX - barW / 2, barY - 4, barW, 8);
-      // FAST 半区 (-100..0) 与 SLOW 半区 (0..+100) 微弱色标
-      ctx.fillStyle = 'rgba(100, 210, 255, 0.28)';
-      ctx.fillRect(centerX - barW / 2, barY - 1, barW / 2, 2);
-      ctx.fillStyle = 'rgba(255, 158, 100, 0.28)';
-      ctx.fillRect(centerX, barY - 1, barW / 2, 2);
-      // 中心 0ms 刻度线
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.fillRect(centerX - 1, barY - 6, 2, 12);
-
-      for (const tick of this.errorHistory) {
-        const age = (now - tick.born) / 3600;
-        if (age >= 1) continue;
-        const norm = clamp(tick.ms / 100, -1, 1);
-        const tx = centerX + norm * (barW / 2 - 2);
-        ctx.globalAlpha = Math.max(0.08, (1 - age) * 0.78);
-        ctx.fillStyle = tick.color;
-        ctx.fillRect(tx - 1, barY - 5, 2, 10);
+      if (this.hudCtx) {
+        this.hudCtx.setTransform(rawDpr, 0, 0, rawDpr, 0, 0);
+        this.hudCtx.clearRect(0, 0, stageW, stageH);
+        this._renderScreenHud(
+          this.hudCtx,
+          stageW,
+          stageH,
+          stageW * 0.5,
+          persp.judgeScreenY,
+          songMs,
+          now,
+          geo.width * 0.42
+        );
       }
-      if (this.lastErrorMs !== null && this.errorHistory.length > 0) {
-        const last = this.errorHistory[this.errorHistory.length - 1];
-        const age = (now - last.born) / 1000;
-        if (age < 1.2) {
-          const norm = clamp(last.ms / 100, -1, 1);
-          const tx = centerX + norm * (barW / 2 - 2);
-          ctx.globalAlpha = Math.max(0, 1 - age / 1.2);
-          ctx.fillStyle = last.color;
-          ctx.beginPath();
-          ctx.arc(tx, barY, 3.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
+    } else {
+      if (this.hudCanvas && this.hudCtx) {
+        this.hudCtx.setTransform(1, 0, 0, 1, 0, 0);
+        this.hudCtx.clearRect(0, 0, this.hudCanvas.width, this.hudCanvas.height);
       }
-      ctx.globalAlpha = 1;
-    }
-
-    // 顶部进度条（适配浅色森系背景）
-    if (this.chart && this.chart.durationMs > 0) {
-      const prog = Math.max(0, Math.min(1, songMs / this.chart.durationMs));
-      ctx.fillStyle = 'rgba(61, 70, 48, 0.14)';
-      ctx.fillRect(0, 0, W, 4);
-      const progGrad = ctx.createLinearGradient(0, 0, Math.max(1, W * prog), 0);
-      if (this.feverMult > 1) {
-        progGrad.addColorStop(0, '#d49a2a');
-        progGrad.addColorStop(1, '#f6c95b');
-      } else {
-        progGrad.addColorStop(0, '#8a9a4e');
-        progGrad.addColorStop(1, '#b6d164');
-      }
-      ctx.fillStyle = progGrad;
-      ctx.fillRect(0, 0, W * prog, 4);
-    }
-
-    // Lead-in 准备倒计时提示
-    if (this.running && songMs < 0) {
-      ctx.fillStyle = 'rgba(238, 243, 230, 0.92)';
-      ctx.font = '800 20px ui-monospace, Menlo, monospace';
-      ctx.fillText(`READY · ${Math.ceil(Math.abs(songMs) / 1000)}`, centerX, geo.judgeY - 245);
+      this._renderScreenHud(ctx, W, H, centerX, geo.judgeY, songMs, now, geo.width * 0.56);
     }
   }
 }

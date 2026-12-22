@@ -16,7 +16,7 @@ import {
   validateChart,
 } from './chart-schema.js?v=8';
 import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=8';
-import { DJMaxGameEngine } from './game-engine.js?v=9';
+import { DJMaxGameEngine } from './game-engine.js?v=10';
 import { ChartEditor, formatEditorStats } from './chart-editor.js?v=8';
 import {
   DJXSLArchiveStore,
@@ -56,7 +56,8 @@ const DEFAULT_KEY_BINDINGS = {
 };
 
 const DEFAULT_SETTINGS = {
-  speed: IS_MOBILE_PLATFORM ? 3.2 : 2.8,
+  speed: 2.8,
+  perspectiveTilt: IS_MOBILE_PLATFORM ? 42 : 0,
   offset: 0,
   autoFever: true,
   hitSound: true,
@@ -281,6 +282,7 @@ function loadSettings() {
         : [...fallback];
     return {
       speed: clampNum(parsed.speed, 1.2, 6.0, DEFAULT_SETTINGS.speed),
+      perspectiveTilt: clampNum(parsed.perspectiveTilt, 0, 52, DEFAULT_SETTINGS.perspectiveTilt),
       offset: clampNum(parsed.offset, -200, 200, DEFAULT_SETTINGS.offset),
       autoFever: parsed.autoFever !== false,
       hitSound: parsed.hitSound !== false,
@@ -307,7 +309,9 @@ function saveSettings() {
 
 function applySettingsToEngineAndUi() {
   const s = state.settings;
+  const tiltLabel = s.perspectiveTilt <= 0 ? '关闭（平面）' : `${s.perspectiveTilt}°`;
   engine.speed = s.speed;
+  engine.perspectiveTilt = IS_MOBILE_PLATFORM ? s.perspectiveTilt : 0;
   engine.userOffsetMs = s.offset;
   engine.autoFever = s.autoFever;
   engine.hitSound = s.hitSound;
@@ -318,8 +322,21 @@ function applySettingsToEngineAndUi() {
 
   els.speedRange.value = String(s.speed);
   els.speedValue.textContent = `${s.speed.toFixed(1)}x`;
+  if (els.mobileSpeedRange) els.mobileSpeedRange.value = String(s.speed);
+  if (els.mobileSpeedValue) els.mobileSpeedValue.textContent = `${s.speed.toFixed(1)}x`;
+  if (els.startSpeedRange) els.startSpeedRange.value = String(s.speed);
+  if (els.startSpeedValue) els.startSpeedValue.textContent = `${s.speed.toFixed(1)}x`;
+  if (els.mobileTiltRange) els.mobileTiltRange.value = String(s.perspectiveTilt);
+  if (els.mobileTiltValue) els.mobileTiltValue.textContent = tiltLabel;
+  if (els.startTiltRange) els.startTiltRange.value = String(s.perspectiveTilt);
+  if (els.startTiltValue) els.startTiltValue.textContent = tiltLabel;
   els.offsetRange.value = String(s.offset);
   els.offsetValue.textContent = `${s.offset} ms`;
+  if (els.mobileOffsetRange) els.mobileOffsetRange.value = String(s.offset);
+  if (els.mobileOffsetValue) els.mobileOffsetValue.textContent = `${s.offset} ms`;
+  if (els.startOffsetRange) els.startOffsetRange.value = String(s.offset);
+  if (els.startOffsetValue) els.startOffsetValue.textContent = `${s.offset} ms`;
+  if (els.startMobileSettings) els.startMobileSettings.hidden = !IS_MOBILE_PLATFORM;
   els.hitVolumeRange.value = String(s.hitVolume);
   els.hitVolumeValue.textContent = `${s.hitVolume}%`;
   els.laneCoverRange.value = String(s.laneCover);
@@ -332,6 +349,9 @@ function applySettingsToEngineAndUi() {
   els.startRankedToggle.checked = s.rankedEnabled;
 
   updateKeyLegendUi();
+  if (state.view === 'play') {
+    engine.renderFrame();
+  }
 }
 
 function updateKeyLegendUi() {
@@ -2001,9 +2021,10 @@ function bindDomRefs() {
     'bestLampBadge', 'bestPlayCount', 'previewBindArchiveBtn',
     'previewRankedBox', 'previewRankedToggle', 'previewRankedStatus',
     'previewPlayBtn', 'previewEditBtn',
-    'gameCanvas', 'mobilePlayHud', 'mobileHudSong', 'mobileHudMeta', 'mobileHudFeverMult', 'mobileHudFeverFill',
+    'playStage', 'gameCanvas', 'gameHudCanvas', 'mobilePlayHud', 'mobileHudSong', 'mobileHudMeta', 'mobileHudFeverMult', 'mobileHudFeverFill',
     'mobileHudScore', 'mobileHudRate', 'mobileHudCombo', 'mobilePauseBtn', 'mobilePauseSheet',
-    'mobileSpeedValue', 'mobileSpeedRange', 'mobileOffsetValue', 'mobileOffsetRange',
+    'mobileSpeedValue', 'mobileSpeedRange', 'mobileTiltValue', 'mobileTiltRange', 'mobileOffsetValue', 'mobileOffsetRange',
+    'startMobileSettings', 'startSpeedValue', 'startSpeedRange', 'startTiltValue', 'startTiltRange', 'startOffsetValue', 'startOffsetRange',
     'mobileResumeBtn', 'mobileRestartBtn', 'mobileExitToSelectBtn',
     'mobilePortraitGate', 'portraitGateTip', 'btnEnterLandscape',
     'playStartOverlay', 'startSongTitle', 'startSongMeta', 'startKeySummary',
@@ -2043,7 +2064,10 @@ function bindDomRefs() {
     'fallbackAudio', 'statusToast',
   ];
   for (const id of ids) els[id] = $(id);
+  engine.stageEl = els.playStage;
   engine.canvas = els.gameCanvas;
+  engine.hudCanvas = els.gameHudCanvas;
+  engine.hudCtx = els.gameHudCanvas ? els.gameHudCanvas.getContext('2d') : null;
   engine.fallbackAudio = els.fallbackAudio;
   engine.bindEvents();
   editor.canvas = els.editorCanvas;
@@ -2245,14 +2269,43 @@ function bindUiEvents() {
     runPlayWithPreload(state.activeChart, 0, { isOfficial: state.activeChartIsOfficial });
   });
 
-  // 手机悬浮暂停抽屉与横屏引导
+  // 手机悬浮暂停抽屉、开局前设置与横屏引导
+  const bindSpeedInput = (inputEl) => {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', () => {
+      state.settings.speed = clampNum(inputEl.value, 1.2, 6.0, DEFAULT_SETTINGS.speed);
+      applySettingsToEngineAndUi();
+      saveSettings();
+    });
+  };
+  const bindTiltInput = (inputEl) => {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', () => {
+      state.settings.perspectiveTilt = clampNum(inputEl.value, 0, 52, DEFAULT_SETTINGS.perspectiveTilt);
+      applySettingsToEngineAndUi();
+      saveSettings();
+    });
+  };
+  const bindOffsetInput = (inputEl) => {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', () => {
+      state.settings.offset = clampNum(inputEl.value, -200, 200, DEFAULT_SETTINGS.offset);
+      applySettingsToEngineAndUi();
+      saveSettings();
+    });
+  };
+
+  bindSpeedInput(els.mobileSpeedRange);
+  bindSpeedInput(els.startSpeedRange);
+  bindTiltInput(els.mobileTiltRange);
+  bindTiltInput(els.startTiltRange);
+  bindOffsetInput(els.mobileOffsetRange);
+  bindOffsetInput(els.startOffsetRange);
+
   if (els.mobilePauseBtn) {
     els.mobilePauseBtn.addEventListener('click', () => {
       if (engine.running && !engine.paused) engine.togglePause();
-      els.mobileSpeedRange.value = String(state.settings.speed);
-      els.mobileSpeedValue.textContent = `${state.settings.speed.toFixed(1)}x`;
-      els.mobileOffsetRange.value = String(state.settings.offset);
-      els.mobileOffsetValue.textContent = `${state.settings.offset} ms`;
+      applySettingsToEngineAndUi();
       els.mobilePauseSheet.hidden = false;
     });
     els.mobileResumeBtn.addEventListener('click', () => {
@@ -2266,22 +2319,6 @@ function bindUiEvents() {
     els.mobileExitToSelectBtn.addEventListener('click', () => {
       els.mobilePauseSheet.hidden = true;
       switchView('select');
-    });
-    els.mobileSpeedRange.addEventListener('input', () => {
-      state.settings.speed = Number(els.mobileSpeedRange.value);
-      engine.speed = state.settings.speed;
-      els.speedRange.value = String(state.settings.speed);
-      els.speedValue.textContent = `${state.settings.speed.toFixed(1)}x`;
-      els.mobileSpeedValue.textContent = `${state.settings.speed.toFixed(1)}x`;
-      saveSettings();
-    });
-    els.mobileOffsetRange.addEventListener('input', () => {
-      state.settings.offset = Number(els.mobileOffsetRange.value);
-      engine.userOffsetMs = state.settings.offset;
-      els.offsetRange.value = String(state.settings.offset);
-      els.offsetValue.textContent = `${state.settings.offset} ms`;
-      els.mobileOffsetValue.textContent = `${state.settings.offset} ms`;
-      saveSettings();
     });
   }
   if (els.btnEnterLandscape) {
@@ -2356,18 +2393,8 @@ function bindUiEvents() {
   });
 
   // 游玩设置持久化
-  els.speedRange.addEventListener('input', () => {
-    state.settings.speed = Number(els.speedRange.value);
-    engine.speed = state.settings.speed;
-    els.speedValue.textContent = `${state.settings.speed.toFixed(1)}x`;
-    saveSettings();
-  });
-  els.offsetRange.addEventListener('input', () => {
-    state.settings.offset = Number(els.offsetRange.value);
-    engine.userOffsetMs = state.settings.offset;
-    els.offsetValue.textContent = `${state.settings.offset} ms`;
-    saveSettings();
-  });
+  bindSpeedInput(els.speedRange);
+  bindOffsetInput(els.offsetRange);
   els.hitVolumeRange.addEventListener('input', () => {
     state.settings.hitVolume = Number(els.hitVolumeRange.value);
     engine.hitVolume = state.settings.hitVolume / 100;

@@ -773,16 +773,20 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=11"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=14"/);
+  assert.match(djHtml, /href="style\.css\?v=12"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=15"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
 
-  // CSS 无手机竖屏适配媒体查询，含 .mobile-portrait-gate
+  // CSS 无手机竖屏适配媒体查询，含 .mobile-portrait-gate 与 3D matrix3d 画布规则
   assert.doesNotMatch(djCss, /@media\s*\(max-width:\s*768px\)\s*and\s*\(orientation:\s*portrait\)/i);
   assert.match(djCss, /\.mobile-portrait-gate\s*\{/);
+  assert.match(djCss, /#gameCanvas\.is-perspective-3d\s*\{/);
+  assert.match(djCss, /#gameHudCanvas\s*\{/);
 
-  // main.js import 版本号（game-engine.js?v=9，其余 ?v=8）、npsSvg setAttribute/removeAttribute、isMobilePortraitLocked()
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=9'/);
+  // main.js import 版本号（game-engine.js?v=10，其余 ?v=8）、统一默认流速 2.8、npsSvg setAttribute/removeAttribute、isMobilePortraitLocked()
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=10'/);
+  assert.match(djMain, /DEFAULT_SETTINGS\s*=\s*\{[\s\S]*?speed:\s*2\.8,/);
+  assert.match(djMain, /perspectiveTilt:\s*IS_MOBILE_PLATFORM\s*\?\s*42\s*:\s*0/);
   for (const mod of ['chart-schema', 'audio-preloader', 'chart-editor', 'archive-store', 'dan-rating']) {
     assert.match(djMain, new RegExp(`from\\s+'\\./${mod}\\.js\\?v=8'`));
   }
@@ -801,4 +805,58 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   const missingInHtml = [...usedEls].filter((k) => !htmlIds.has(k));
   assert.deepEqual(unbound, [], `els.* missing from bindDomRefs(): ${unbound.join(', ')}`);
   assert.deepEqual(missingInHtml, [], `els.* missing from index.html: ${missingInHtml.join(', ')}`);
+});
+
+test('mobile landscape PC-parity scroll speed and CSS matrix3d perspective inverse mapping', () => {
+  const pcEngine = new DJMaxGameEngine({ canvas: null });
+  pcEngine.chart = { mode: '4B', bpm: 120, notes: [] };
+  pcEngine.speed = 2.8;
+  pcEngine.perspectiveTilt = 0;
+
+  const pcGeo = { isM8: false, top: 0, judgeY: 670 };
+  const pcPxPerMs = pcEngine.getEffectivePxPerMs(pcGeo);
+  const pcApproachMs = pcGeo.judgeY / pcPxPerMs;
+  assert.ok(Math.abs(pcApproachMs - 997.02) < 1, `PC approach time expected ~997ms, got ${pcApproachMs}`);
+
+  // Mobile landscape M8 flat (0 deg) & tilted (42 deg)
+  const mobEngine = new DJMaxGameEngine({ canvas: null });
+  mobEngine.chart = { mode: 'M8', bpm: 120, notes: [] };
+  mobEngine.speed = 2.8;
+
+  mobEngine.perspectiveTilt = 0;
+  const flatPersp = mobEngine.computePerspectiveConfig(844, 390);
+  assert.equal(flatPersp.active, false);
+  assert.equal(flatPersp.cssTransform, 'none');
+  const flatGeo = mobEngine.getTrackGeometry(flatPersp.planeW, flatPersp.planeH, flatPersp);
+  const flatApproachMs = flatGeo.judgeY / mobEngine.getEffectivePxPerMs(flatGeo);
+  assert.ok(Math.abs(flatApproachMs - pcApproachMs) < 0.5, `Flat M8 approach ${flatApproachMs}ms should match PC ${pcApproachMs}ms`);
+
+  mobEngine.perspectiveTilt = 42;
+  const tiltPersp = mobEngine.computePerspectiveConfig(844, 390);
+  assert.equal(tiltPersp.active, true);
+  assert.match(tiltPersp.cssTransform, /^matrix3d\(/);
+  assert.equal(tiltPersp.matrix.length, 16);
+  assert.ok(tiltPersp.planeH > 2 * 390, `Tilted planeH (${tiltPersp.planeH}) should exceed 2× stageH`);
+
+  const tiltGeo = mobEngine.getTrackGeometry(tiltPersp.planeW, tiltPersp.planeH, tiltPersp);
+  const tiltApproachMs = tiltGeo.judgeY / mobEngine.getEffectivePxPerMs(tiltGeo);
+  assert.ok(Math.abs(tiltApproachMs - pcApproachMs) < 0.5, `Tilted M8 approach ${tiltApproachMs}ms should match PC ${pcApproachMs}ms`);
+
+  // Exact closed-form inverse round-trip check across multiple lane points & depths
+  for (const laneFrac of [0, 0.25, 0.5, 0.75, 1]) {
+    for (const depthFrac of [0.15, 0.45, 0.85, 1]) {
+      const px = tiltGeo.left + tiltGeo.width * laneFrac;
+      const py = tiltGeo.judgeY * depthFrac;
+      const stagePt = mobEngine.projectPlanePointToStage(px, py, tiltPersp);
+      if (stagePt.y < tiltPersp.horizonScreenY + 5 || stagePt.y > tiltPersp.judgeScreenY) continue;
+      const back = mobEngine.mapStagePointToPlane(stagePt.x, stagePt.y, tiltPersp);
+      assert.ok(Math.abs(back.x - px) < 0.01, `x inverse err: ${back.x} vs ${px}`);
+      assert.ok(Math.abs(back.y - py) < 0.01, `y inverse err: ${back.y} vs ${py}`);
+    }
+  }
+
+  // Clamping below judgement line stays pinned to judgement-line plane width
+  const below = mobEngine.mapStagePointToPlane(422, 389, tiltPersp);
+  assert.ok(Math.abs(below.x - tiltPersp.planeW * 0.5) < 0.01);
+  assert.ok(Math.abs(below.y - tiltGeo.judgeY) < 1.5);
 });
