@@ -16,19 +16,23 @@ import {
   validateChart,
 } from './chart-schema.js?v=11';
 import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=10';
-import { DJMaxGameEngine } from './game-engine.js?v=17';
+import { DJMaxGameEngine } from './game-engine.js?v=22';
 import { ChartEditor, formatEditorStats } from './chart-editor.js?v=11';
 import {
+  DECK_STYLES,
   DEFAULT_VISUAL_STYLE,
+  FEVER_STYLES,
   HOLD_STYLES,
   NOTE_SKINS,
   PLAY_THEMES,
   SIDE_ALERT_STYLES,
+  getDeckStyle,
+  getFeverStyle,
   getHoldStyle,
   getNoteSkin,
   getPlayTheme,
   getSideAlertStyle,
-} from './play-themes.js?v=3';
+} from './play-themes.js?v=6';
 import {
   DJXSLArchiveStore,
   FAV_CURRENT_KEY,
@@ -82,6 +86,8 @@ const DEFAULT_SETTINGS = {
   noteSkin: DEFAULT_VISUAL_STYLE.noteSkin,
   holdStyle: DEFAULT_VISUAL_STYLE.holdStyle,
   sideAlertStyle: DEFAULT_VISUAL_STYLE.sideAlertStyle,
+  deckStyle: DEFAULT_VISUAL_STYLE.deckStyle,
+  feverStyle: DEFAULT_VISUAL_STYLE.feverStyle,
   keyBindings: structuredClone(DEFAULT_KEY_BINDINGS),
 };
 
@@ -329,6 +335,8 @@ function loadSettings() {
       noteSkin: getNoteSkin(parsed.noteSkin).id,
       holdStyle: getHoldStyle(parsed.holdStyle).id,
       sideAlertStyle: getSideAlertStyle(parsed.sideAlertStyle).id,
+      deckStyle: getDeckStyle(parsed.deckStyle).id,
+      feverStyle: getFeverStyle(parsed.feverStyle).id,
       keyBindings: {
         '4B': validArr(kb['4B'], 4, DEFAULT_KEY_BINDINGS['4B']),
         side4B: validArr(kb.side4B || kb.side, 2, DEFAULT_KEY_BINDINGS.side4B),
@@ -363,6 +371,8 @@ function applySettingsToEngineAndUi() {
     noteSkin: s.noteSkin,
     holdStyle: s.holdStyle,
     sideAlertStyle: s.sideAlertStyle,
+    deckStyle: s.deckStyle,
+    feverStyle: s.feverStyle,
   });
   engine.setKeyBindings(s.keyBindings);
   if (els.playStage) {
@@ -2301,22 +2311,55 @@ function renderThemeStudioCards() {
   if (!els.themePresetGrid || !els.noteSkinGrid || !els.holdStyleGrid) return;
   const s = state.settings;
   els.themePresetGrid.innerHTML = PLAY_THEMES.map((t) => `
-    <button type="button" role="radio" aria-checked="${s.playTheme === t.id ? 'true' : 'false'}" class="theme-option-card${s.playTheme === t.id ? ' active' : ''}" data-play-theme="${esc(t.id)}">
+    <div role="radio" tabindex="0" aria-checked="${s.playTheme === t.id ? 'true' : 'false'}" class="theme-option-card theme-preset-card${s.playTheme === t.id ? ' active' : ''}" data-play-theme="${esc(t.id)}">
+      <div class="theme-concept-thumb">
+        <img class="theme-concept-img" src="${esc(t.conceptUrl || '')}" alt="${esc(t.name)} 概念原画" loading="lazy">
+        <button type="button" class="theme-concept-inspect-btn" data-inspect-concept="${esc(t.id)}" title="查看高清概念原画">原画</button>
+      </div>
       <div class="theme-swatch-bar">${t.swatches.map((c) => `<span style="background:${esc(c)}"></span>`).join('')}</div>
       <div class="theme-card-top">
         <span class="theme-card-name">${esc(t.name)}</span>
         <span class="theme-card-tag">${s.playTheme === t.id ? '使用中' : esc(t.tag)}</span>
       </div>
       <div class="theme-card-desc">${esc(t.desc)}</div>
-    </button>
+    </div>
   `).join('');
+
+  if (els.deckStyleGrid) {
+    els.deckStyleGrid.innerHTML = DECK_STYLES.map((d) => `
+      <button type="button" role="radio" aria-checked="${s.deckStyle === d.id ? 'true' : 'false'}" class="theme-option-card${s.deckStyle === d.id ? ' active' : ''}" data-deck-style="${esc(d.id)}">
+        <div class="deck-thumb deck-thumb-has-img" aria-hidden="true">
+          <img class="deck-thumb-img" src="${esc(d.thumbUrl || '')}" alt="" loading="lazy">
+        </div>
+        <div class="theme-card-top">
+          <span class="theme-card-name">${esc(d.name)}</span>
+          <span class="theme-card-tag">${s.deckStyle === d.id ? '使用中' : esc(d.tag)}</span>
+        </div>
+        <div class="theme-card-desc">${esc(d.desc)}</div>
+      </button>
+    `).join('');
+  }
+
+  if (els.feverStyleGrid) {
+    els.feverStyleGrid.innerHTML = FEVER_STYLES.map((f) => `
+      <button type="button" role="radio" aria-checked="${s.feverStyle === f.id ? 'true' : 'false'}" class="theme-option-card${s.feverStyle === f.id ? ' active' : ''}" data-fever-style="${esc(f.id)}">
+        <div class="fever-thumb fever-thumb-has-img" aria-hidden="true">
+          <img class="fever-thumb-img-full" src="${esc(f.thumbUrl || '')}" alt="" loading="lazy">
+        </div>
+        <div class="theme-card-top">
+          <span class="theme-card-name">${esc(f.name)}</span>
+          <span class="theme-card-tag">${s.feverStyle === f.id ? '使用中' : esc(f.tag)}</span>
+        </div>
+        <div class="theme-card-desc">${esc(f.desc)}</div>
+      </button>
+    `).join('');
+  }
 
   els.noteSkinGrid.innerHTML = NOTE_SKINS.map((n) => `
     <button type="button" role="radio" aria-checked="${s.noteSkin === n.id ? 'true' : 'false'}" class="theme-option-card${s.noteSkin === n.id ? ' active' : ''}" data-note-skin="${esc(n.id)}">
-      <div class="skin-thumb" aria-hidden="true">
-        <span class="skin-thumb-note is-${esc(n.id)}">
-          <span class="skin-thumb-core"></span>
-        </span>
+      <div class="skin-thumb skin-thumb-has-img skin-thumb-pair" aria-hidden="true">
+        <img class="skin-thumb-img is-${esc(n.id)}" src="${esc(n.outerAssetUrl || n.assetUrl)}" alt="" loading="lazy">
+        <img class="skin-thumb-img is-${esc(n.id)}" src="${esc(n.innerAssetUrl || n.assetUrl)}" alt="" loading="lazy">
       </div>
       <div class="theme-card-top">
         <span class="theme-card-name">${esc(n.name)}</span>
@@ -2360,11 +2403,13 @@ function renderThemeStudioCards() {
 
 function syncThemeStudioUi() {
   const t = getPlayTheme(state.settings.playTheme);
+  const d = getDeckStyle(state.settings.deckStyle);
+  const f = getFeverStyle(state.settings.feverStyle);
   const n = getNoteSkin(state.settings.noteSkin);
   const h = getHoldStyle(state.settings.holdStyle);
   const a = getSideAlertStyle(state.settings.sideAlertStyle);
   if (els.themeActiveSummary) {
-    els.themeActiveSummary.textContent = `当前搭配：${t.name} · ${n.name} · ${h.name} · ${a.name}`;
+    els.themeActiveSummary.textContent = `当前搭配：${t.name} · ${d.name} · ${f.name} · ${n.name} · ${h.name}`;
   }
   if (els.themePreviewSpeedLabel) {
     els.themePreviewSpeedLabel.textContent = `${state.settings.speed.toFixed(1)}x`;
@@ -2378,6 +2423,20 @@ function syncThemeStudioUi() {
     el.setAttribute('aria-checked', act ? 'true' : 'false');
     const tag = el.querySelector('.theme-card-tag');
     if (tag) tag.textContent = act ? '使用中' : (PLAY_THEMES.find((p) => p.id === el.dataset.playTheme)?.tag || '可选');
+  });
+  document.querySelectorAll('[data-deck-style]').forEach((el) => {
+    const act = el.dataset.deckStyle === d.id;
+    el.classList.toggle('active', act);
+    el.setAttribute('aria-checked', act ? 'true' : 'false');
+    const tag = el.querySelector('.theme-card-tag');
+    if (tag) tag.textContent = act ? '使用中' : (DECK_STYLES.find((p) => p.id === el.dataset.deckStyle)?.tag || '可选');
+  });
+  document.querySelectorAll('[data-fever-style]').forEach((el) => {
+    const act = el.dataset.feverStyle === f.id;
+    el.classList.toggle('active', act);
+    el.setAttribute('aria-checked', act ? 'true' : 'false');
+    const tag = el.querySelector('.theme-card-tag');
+    if (tag) tag.textContent = act ? '使用中' : (FEVER_STYLES.find((p) => p.id === el.dataset.feverStyle)?.tag || '可选');
   });
   document.querySelectorAll('[data-note-skin]').forEach((el) => {
     const act = el.dataset.noteSkin === n.id;
@@ -2404,7 +2463,14 @@ function syncThemeStudioUi() {
   if (pe) {
     pe.speed = clampNum(state.settings.speed, 1.2, 6.0, 2.8);
     pe.setKeyBindings(state.settings.keyBindings);
-    pe.setVisualStyle({ playTheme: t.id, noteSkin: n.id, holdStyle: h.id, sideAlertStyle: a.id });
+    pe.setVisualStyle({
+      playTheme: t.id,
+      noteSkin: n.id,
+      holdStyle: h.id,
+      sideAlertStyle: a.id,
+      deckStyle: d.id,
+      feverStyle: f.id,
+    });
     pe.renderFrame();
   }
 }
@@ -2429,11 +2495,14 @@ function startThemePreviewLoop() {
     noteSkin: state.settings.noteSkin,
     holdStyle: state.settings.holdStyle,
     sideAlertStyle: state.settings.sideAlertStyle,
+    deckStyle: state.settings.deckStyle,
+    feverStyle: state.settings.feverStyle,
   });
   pe.combo = 128;
   pe.judgedUnits = 10;
   pe.accSum = 10;
   pe.feverGauge = 64;
+  pe.feverMult = 1;
   state.themePreviewStartTs = performance.now();
 
   const LOOP_MS = 6000;
@@ -2496,6 +2565,15 @@ function startThemePreviewLoop() {
 
     pe.currentSongMs = elapsed;
     pe.userOffsetMs = 0;
+    // 平滑演示 Fever 从 0% → 100% 满槽并在后半程点亮 FEVER ×2
+    const cycleRatio = elapsed / LOOP_MS;
+    if (cycleRatio < 0.62) {
+      pe.feverMult = 1;
+      pe.feverGauge = Math.round((cycleRatio / 0.62) * 100);
+    } else {
+      pe.feverMult = 2;
+      pe.feverGauge = 100;
+    }
 
     // 自动在判定线触发真实击打特效、星芒、粒子、按键亮起与 Hold 持续光环
     for (const n of pe.notesState) {
@@ -2596,8 +2674,9 @@ function bindDomRefs() {
     'calibResultBox', 'calibRecommendValue', 'calibRecommendMeta',
     'calibStartBtn', 'calibTapBtn', 'calibApplyBtn',
     'playSettingsDialog', 'keybindRow4B', 'keybindRowSide4B', 'keybindRow6B', 'keybindRowSide6B', 'keybindHintText', 'keybindResetBtn',
-    'themeActiveSummary', 'themeResetBtn', 'themePresetGrid', 'noteSkinGrid', 'holdStyleGrid', 'sideAlertGrid',
+    'themeActiveSummary', 'themeResetBtn', 'themePresetGrid', 'deckStyleGrid', 'feverStyleGrid', 'noteSkinGrid', 'holdStyleGrid', 'sideAlertGrid',
     'themePreviewModeBtn', 'themePreviewSpeedLabel', 'themePreviewCanvas',
+    'conceptPreviewDialog', 'conceptPreviewTitle', 'conceptPreviewDesc', 'conceptPreviewImg', 'conceptPreviewApplyBtn',
     'fallbackAudio', 'statusToast',
   ];
   for (const id of ids) els[id] = $(id);
@@ -2975,15 +3054,85 @@ function bindUiEvents() {
   els.speedIncBtn.addEventListener('click', () => bumpSpeed(0.1));
   els.speedIncFastBtn.addEventListener('click', () => bumpSpeed(0.5));
 
-  // 主题与掉落样式工坊事件
-  els.themePresetGrid.addEventListener('click', (e) => {
-    const card = e.target.closest('[data-play-theme]');
-    if (!card) return;
-    state.settings.playTheme = getPlayTheme(card.dataset.playTheme).id;
+  // 主题与掉落样式工坊事件（点击整套主题一键联动底座 / Fever / 音符 / 长条 / 预警）
+  const applyFullPlayTheme = (themeId) => {
+    const t = getPlayTheme(themeId);
+    state.settings.playTheme = t.id;
+    if (t.preset) {
+      state.settings.deckStyle = getDeckStyle(t.preset.deckStyle).id;
+      state.settings.feverStyle = getFeverStyle(t.preset.feverStyle).id;
+      state.settings.noteSkin = getNoteSkin(t.preset.noteSkin).id;
+      state.settings.holdStyle = getHoldStyle(t.preset.holdStyle).id;
+      state.settings.sideAlertStyle = getSideAlertStyle(t.preset.sideAlertStyle).id;
+    }
     applySettingsToEngineAndUi();
     saveSettings();
-    showToast(`已切换打歌主题：${getPlayTheme(state.settings.playTheme).name}`);
+    showToast(`已切换整套主题：${t.name}（已联动配套底座、Fever 与音符）`);
+  };
+  let inspectingConceptThemeId = null;
+  const openConceptPreview = (themeId) => {
+    const t = getPlayTheme(themeId);
+    inspectingConceptThemeId = t.id;
+    els.conceptPreviewTitle.textContent = `${t.name} · 概念原画`;
+    els.conceptPreviewDesc.textContent = t.desc;
+    els.conceptPreviewImg.src = t.conceptUrl || '';
+    els.conceptPreviewImg.alt = `${t.name} 整套概念设计原画`;
+    if (!els.conceptPreviewDialog.open) els.conceptPreviewDialog.showModal();
+  };
+  els.conceptPreviewApplyBtn.addEventListener('click', () => {
+    if (inspectingConceptThemeId) applyFullPlayTheme(inspectingConceptThemeId);
+    els.conceptPreviewDialog.close();
   });
+  els.themePresetGrid.addEventListener('click', (e) => {
+    const inspectBtn = e.target.closest('[data-inspect-concept]');
+    if (inspectBtn) {
+      e.stopPropagation();
+      openConceptPreview(inspectBtn.dataset.inspectConcept);
+      return;
+    }
+    const card = e.target.closest('[data-play-theme]');
+    if (!card) return;
+    applyFullPlayTheme(card.dataset.playTheme);
+  });
+  els.themePresetGrid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('[data-inspect-concept]')) return;
+    const card = e.target.closest('[data-play-theme]');
+    if (!card) return;
+    e.preventDefault();
+    applyFullPlayTheme(card.dataset.playTheme);
+  });
+  const previewStageEl = els.themePreviewCanvas?.parentElement;
+  if (previewStageEl) {
+    previewStageEl.addEventListener('contentvisibilityautostatechange', (ev) => {
+      if (ev.skipped) stopThemePreviewLoop();
+      else if (state.view === 'theme' && !document.hidden) startThemePreviewLoop();
+    });
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopThemePreviewLoop();
+    else if (state.view === 'theme') startThemePreviewLoop();
+  });
+  if (els.deckStyleGrid) {
+    els.deckStyleGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-deck-style]');
+      if (!card) return;
+      state.settings.deckStyle = getDeckStyle(card.dataset.deckStyle).id;
+      applySettingsToEngineAndUi();
+      saveSettings();
+      showToast(`已切换机台底座：${getDeckStyle(state.settings.deckStyle).name}`);
+    });
+  }
+  if (els.feverStyleGrid) {
+    els.feverStyleGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-fever-style]');
+      if (!card) return;
+      state.settings.feverStyle = getFeverStyle(card.dataset.feverStyle).id;
+      applySettingsToEngineAndUi();
+      saveSettings();
+      showToast(`已切换 Fever 能量槽：${getFeverStyle(state.settings.feverStyle).name}`);
+    });
+  }
   els.noteSkinGrid.addEventListener('click', (e) => {
     const card = e.target.closest('[data-note-skin]');
     if (!card) return;
@@ -3015,12 +3164,14 @@ function bindUiEvents() {
   });
   els.themeResetBtn.addEventListener('click', () => {
     state.settings.playTheme = DEFAULT_VISUAL_STYLE.playTheme;
+    state.settings.deckStyle = DEFAULT_VISUAL_STYLE.deckStyle;
+    state.settings.feverStyle = DEFAULT_VISUAL_STYLE.feverStyle;
     state.settings.noteSkin = DEFAULT_VISUAL_STYLE.noteSkin;
     state.settings.holdStyle = DEFAULT_VISUAL_STYLE.holdStyle;
     state.settings.sideAlertStyle = DEFAULT_VISUAL_STYLE.sideAlertStyle;
     applySettingsToEngineAndUi();
     saveSettings();
-    showToast('已恢复默认外观（森系枼绿 · 经典光条 · 流光丝带 · 经典警示牌）');
+    showToast('已恢复默认外观（森系枼绿 · 森系唱片台 · 森系花叶绽放 · 经典光条）');
   });
   bindOffsetInput(els.offsetRange);
   els.hitVolumeRange.addEventListener('input', () => {

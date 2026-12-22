@@ -22,7 +22,15 @@ import {
 } from '../../djxsl/js/chart-schema.js';
 import { AudioPreloader, OffsetCalibrator } from '../../djxsl/js/audio-preloader.js';
 import { DJMaxGameEngine } from '../../djxsl/js/game-engine.js';
-import { HOLD_STYLES, NOTE_SKINS, PLAY_THEMES, SIDE_ALERT_STYLES } from '../../djxsl/js/play-themes.js';
+import {
+  DECK_STYLES,
+  FEVER_STYLES,
+  HOLD_STYLES,
+  NOTE_SKINS,
+  PLAY_THEMES,
+  SIDE_ALERT_STYLES,
+  SIDE_NOTE_ASSET_URL,
+} from '../../djxsl/js/play-themes.js';
 import { ChartEditor } from '../../djxsl/js/chart-editor.js';
 import {
   DAN_TIERS,
@@ -1106,12 +1114,14 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=19"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=24"/);
+  assert.match(djHtml, /href="style\.css\?v=24"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=29"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
-  // 主题与外观独立页与 12.0x 流速上限契约
+  // 主题与外观独立页、机台底座 / 非直管 Fever 选配区与 12.0x 流速上限契约
   assert.match(djHtml, /data-view="theme"/);
   assert.match(djHtml, /id="view-theme"/);
+  assert.match(djHtml, /id="deckStyleGrid"/);
+  assert.match(djHtml, /id="feverStyleGrid"/);
   assert.match(djHtml, /id="themePreviewCanvas"/);
   assert.match(djHtml, /id="speedRange"[^>]*max="12\.0"/);
   assert.match(djHtml, /id="mobileSpeedRange"[^>]*max="12\.0"/);
@@ -1144,11 +1154,11 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（game-engine.js?v=17，chart-schema/chart-editor ?v=11，audio-preloader/archive-store ?v=10，dan-rating ?v=9，play-themes ?v=3）
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=17'/);
+  // main.js import 版本号（game-engine.js?v=22，play-themes ?v=6，chart-schema/chart-editor ?v=11，audio-preloader/archive-store ?v=10，dan-rating ?v=9）
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=22'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
-  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=3'/);
+  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=6'/);
   // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
   assert.match(djMain, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
   assert.match(djMain, /querySelector\('\.keybind-slot\.listening'\)/);
@@ -1360,12 +1370,77 @@ test('high scroll speeds (10x/12x), audio output latency compensation, SIDE TRAC
     assert.equal(engine.laneFromKeyCode('ShiftLeft'), 'L');
     assert.equal(engine.laneFromKeyCode('ShiftRight'), 'R');
 
-    // 全部 5×6×4×4 主题（含 gearStyle）、音符（含 circle/arrow）、长条与侧键预警风格组合渲染无报错
-    assert.equal(PLAY_THEMES.length, 5);
+    // 全部 6 套完整一体化主题、独立分层透明精灵磁盘完整性守卫与 SIDE TRACK 安全带断言
+    assert.equal(PLAY_THEMES.length, 6);
+    assert.equal(DECK_STYLES.length, 6);
+    assert.equal(FEVER_STYLES.length, 6);
     assert.equal(NOTE_SKINS.length, 6);
     assert.equal(HOLD_STYLES.length, 4);
     assert.equal(SIDE_ALERT_STYLES.length, 4);
+
+    const assertAssetExists = (relUrl, label) => {
+      const cleanRel = String(relUrl || '').split('?')[0];
+      assert.ok(cleanRel, `missing asset URL for ${label}`);
+      const absUrl = new URL(`djxsl/${cleanRel}`, root);
+      assert.ok(existsSync(absUrl), `asset file not found for ${label}: ${cleanRel}`);
+    };
+    for (const t of PLAY_THEMES) {
+      assertAssetExists(t.conceptUrl, `theme concept ${t.id}`);
+      assert.ok(t.preset && t.preset.deckStyle && t.preset.feverStyle && t.preset.noteSkin, `theme ${t.id} missing preset`);
+    }
+    for (const d of DECK_STYLES) {
+      assertAssetExists(d.thumbUrl, `deck thumb ${d.id}`);
+      for (const reqPart of ['chassis', 'keyOuter', 'keyInner', 'keySide', 'gaugeSpeed', 'displayScore', 'badgeMode']) {
+        assertAssetExists(d.assets?.[reqPart], `deck ${d.id}.${reqPart}`);
+      }
+    }
+    for (const f of FEVER_STYLES) {
+      assertAssetExists(f.thumbUrl, `fever thumb ${f.id}`);
+      if (f.id !== 'minimal-rail') assertAssetExists(f.spriteUrl, `fever sprite ${f.id}`);
+    }
+    for (const n of NOTE_SKINS) {
+      assertAssetExists(n.outerAssetUrl, `note outer ${n.id}`);
+      assertAssetExists(n.innerAssetUrl, `note inner ${n.id}`);
+    }
+    assertAssetExists(SIDE_NOTE_ASSET_URL, 'side note sprite');
+
+    // SIDE TRACK 预警安全纵坐标断言（永不碰撞中央 COMBO 与下方 MAX 100%）
+    for (const mockH of [560, 640, 780]) {
+      const g = engine.getTrackGeometry(960, mockH);
+      const comboY = g.judgeY - 210;
+      const by = engine.getSideWarningBoxY(g, 66);
+      assert.ok(by >= 68, `H=${mockH} side warning top ${by} must be >= 68`);
+      assert.ok(by + 66 <= comboY - 20, `H=${mockH} side warning bottom ${by + 66} must stay above COMBO (${comboY})`);
+    }
+
+    engine.setChart(normalizeChart({
+      id: 'sv-render-check',
+      songId: 0,
+      mode: '4B',
+      durationMs: 6000,
+      scrollChanges: [
+        { timeMs: 2500, speedMult: 0.72, label: 'SLOW' },
+        { timeMs: 4500, speedMult: 1.25, label: 'ACCEL' },
+      ],
+      notes: [
+        { id: 't1', timeMs: 2200, lane: 0, type: 'tap' },
+        { id: 's1', timeMs: 2800, lane: 'L', type: 'side' },
+      ],
+    }));
     engine.currentSongMs = 1500;
+    engine.feverGauge = 72;
+    engine.feverMult = 1;
+    for (const mode of ['4B', '6B']) {
+      engine.chart.mode = mode;
+      for (const d of DECK_STYLES) {
+        for (const f of FEVER_STYLES) {
+          engine.setVisualStyle({ deckStyle: d.id, feverStyle: f.id });
+          engine.renderFrame();
+        }
+      }
+    }
+    engine.chart.mode = '4B';
+    engine.feverMult = 2;
     for (const t of PLAY_THEMES) {
       for (const n of NOTE_SKINS) {
         for (const h of HOLD_STYLES) {

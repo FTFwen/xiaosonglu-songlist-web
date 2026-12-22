@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
   <header class="topbar">
@@ -699,15 +699,31 @@
             <div class="theme-section-card">
               <div class="theme-section-head">
                 <h3>打歌机台主题</h3>
-                <span>5 套预设 · 即时保存</span>
+                <span>6 套整套主题 · 一键联动底座 / Fever / 音符</span>
               </div>
               <div class="theme-option-grid theme-preset-grid" id="themePresetGrid" role="radiogroup" aria-label="打歌机台主题"></div>
             </div>
 
             <div class="theme-section-card">
               <div class="theme-section-head">
+                <h3>机台底座与键位仪表</h3>
+                <span>6 套造型 · 透明分层自适应 4B / 6B</span>
+              </div>
+              <div class="theme-option-grid" id="deckStyleGrid" role="radiogroup" aria-label="机台底座与键位仪表"></div>
+            </div>
+
+            <div class="theme-section-card">
+              <div class="theme-section-head">
+                <h3>侧翼与 Fever 能量槽</h3>
+                <span>6 套创意 · 告别单一双直管</span>
+              </div>
+              <div class="theme-option-grid" id="feverStyleGrid" role="radiogroup" aria-label="侧翼与 Fever 能量槽"></div>
+            </div>
+
+            <div class="theme-section-card">
+              <div class="theme-section-head">
                 <h3>掉落音符样式</h3>
-                <span>6 套造型 · 圆珠 / 箭头 / 宝石 / 光条</span>
+                <span>6 套双色精灵 · 外轨银白 / 内轨彩核</span>
               </div>
               <div class="theme-option-grid" id="noteSkinGrid" role="radiogroup" aria-label="掉落音符样式"></div>
             </div>
@@ -943,6 +959,28 @@
     </div>
   </dialog>
 
+  <!-- 原生对话框 4：整套主题概念原画大图查看 -->
+  <dialog id="conceptPreviewDialog" class="xsl-dialog concept-preview-dialog" closedby="any" aria-labelledby="conceptPreviewTitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="conceptPreviewTitle">主题概念原画</h2>
+        <p class="dialog-sub" id="conceptPreviewDesc">—</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="关闭概念预览">×</button>
+      </form>
+    </div>
+    <div class="concept-preview-stage">
+      <img id="conceptPreviewImg" alt="" src="" decoding="async">
+    </div>
+    <div class="dialog-footer dialog-footer-spread">
+      <button type="button" class="btn btn-primary btn-sm" id="conceptPreviewApplyBtn">应用这套完整主题</button>
+      <form method="dialog">
+        <button type="submit" class="btn btn-sm">关闭</button>
+      </form>
+    </div>
+  </dialog>
+
   <div class="mobile-portrait-gate" id="mobilePortraitGate" role="alertdialog" aria-modal="true" aria-labelledby="portraitGateTitle" hidden>
     <div class="portrait-gate-card">
       <div class="portrait-gate-icon" aria-hidden="true">📱↻</div>
@@ -959,6 +997,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=24"></script>
+  <script type="module" src="js/main.js?v=29"></script>
 </body>
 </html>
