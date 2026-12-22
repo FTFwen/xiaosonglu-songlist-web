@@ -31,10 +31,10 @@ const RAW_TIERS = [
   { id: 'diamond_2', group: '星钻', title: '星钻 II', color: '#5365c0', minRp: 4450, maxRp: 4849, minLevel: 11, recommendedConst: 13.2, baseTargetRate: 94.8 },
   { id: 'diamond_1', group: '星钻', title: '星钻 I', color: '#4254ad', minRp: 4850, maxRp: 5249, minLevel: 11, recommendedConst: 13.8, baseTargetRate: 95.2 },
   // 大师 II~I (5250-6249 RP)
-  { id: 'master_2', group: '大师', title: '大师 II', color: '#9c56cb', minRp: 5250, maxRp: 5749, minLevel: 12, recommendedConst: 14.2, baseTargetRate: 95.6 },
-  { id: 'master_1', group: '大师', title: '大师 I', color: '#833db2', minRp: 5750, maxRp: 6249, minLevel: 12, recommendedConst: 14.8, baseTargetRate: 96.2 },
+  { id: 'master_2', group: '大师', title: '大师 II', color: '#9c56cb', minRp: 5250, maxRp: 5749, minLevel: 12, recommendedConst: 14.5, baseTargetRate: 95.6 },
+  { id: 'master_1', group: '大师', title: '大师 I', color: '#833db2', minRp: 5750, maxRp: 6249, minLevel: 13, recommendedConst: 15.6, baseTargetRate: 96.2 },
   // 皆传 · 枼绿神域 (6250+ RP)
-  { id: 'kaiden', group: '皆传 · 枼绿神域', title: '皆传 · 枼绿神域', color: '#c43e5d', minRp: 6250, maxRp: null, minLevel: 13, recommendedConst: 15.2, baseTargetRate: 96.8 },
+  { id: 'kaiden', group: '皆传 · 枼绿神域', title: '皆传 · 枼绿神域', color: '#c43e5d', minRp: 6250, maxRp: null, minLevel: 14, recommendedConst: 16.8, baseTargetRate: 96.8 },
 ];
 
 export const DAN_TIERS = Object.freeze(

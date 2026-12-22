@@ -7,7 +7,7 @@ import {
   normalizeChart,
   resolveAudioUrl,
   snapTimeMs,
-} from './chart-schema.js?v=9';
+} from './chart-schema.js?v=11';
 
 const SECTION_COLORS = {
   intro: 'rgba(111, 183, 240, 0.14)',
@@ -97,7 +97,7 @@ export class ChartEditor {
   setLevel(level) {
     if (!this.chart) return;
     const parsed = Math.round(Number(level));
-    const nextLevel = Number.isFinite(parsed) ? Math.max(1, Math.min(15, parsed)) : this.chart.level;
+    const nextLevel = Number.isFinite(parsed) ? Math.max(1, Math.min(18, parsed)) : this.chart.level;
     this.chart.level = nextLevel;
     this.onChartChange(this.chart);
     this.render();

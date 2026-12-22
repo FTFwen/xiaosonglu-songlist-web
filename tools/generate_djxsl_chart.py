@@ -46,6 +46,17 @@ try:
         pack_notes_compact,
         unpack_notes_compact,
     )
+    from audio_stem_separator import (
+        load_features_npz,
+        npz_to_engine_features,
+    )
+    from pc_chart_engine import generate_pc_chart
+    from mobile_m8_engine import generate_mobile_m8_chart
+    from handcrafted_sc_charts import (
+        HANDCRAFTED_SC_BLUEPRINTS,
+        build_handcrafted_djmax_sc,
+        build_soflan_scroll_changes,
+    )
 except ImportError:  # 支持从仓库根目录以 module 方式调用
     from tools.djxsl_chart_generators import (
         DIFFICULTY_PROFILES,
@@ -59,6 +70,17 @@ except ImportError:  # 支持从仓库根目录以 module 方式调用
         load_lyric_phrases,
         pack_notes_compact,
         unpack_notes_compact,
+    )
+    from tools.audio_stem_separator import (
+        load_features_npz,
+        npz_to_engine_features,
+    )
+    from tools.pc_chart_engine import generate_pc_chart
+    from tools.mobile_m8_engine import generate_mobile_m8_chart
+    from tools.handcrafted_sc_charts import (
+        HANDCRAFTED_SC_BLUEPRINTS,
+        build_handcrafted_djmax_sc,
+        build_soflan_scroll_changes,
     )
 
 EXCLUDED_KEYWORDS_RE = re.compile(r"半场|清唱|半首|绿四句|片段|ED|重唱|以进错|进错|合唱", re.I)
@@ -1046,6 +1068,8 @@ def _chart_to_meta(chart: dict, *, pack: str | None = None, path: str | None = N
         meta["pack"] = pack
     if path:
         meta["path"] = path
+    if isinstance(chart.get("scrollChanges"), list) and len(chart["scrollChanges"]) > 0:
+        meta["svCount"] = len(chart["scrollChanges"])
     return meta
 
 
@@ -1253,7 +1277,7 @@ def rebuild_index(root: Path) -> dict:
     pc_entries.sort(key=sort_key)
     mob_entries.sort(key=sort_key)
 
-    now_iso = datetime.datetime.utcnow().replace(microsecond=0).isoformat() + "Z"
+    now_iso = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None, microsecond=0).isoformat() + "Z"
     _write_json_lf(
         charts_dir / "index-pc.json",
         {"schemaVersion": 3, "platform": "pc", "generatedAt": now_iso, "snapshotFrozenAt": snap_frozen_at, "charts": pc_entries},
@@ -1308,6 +1332,322 @@ def rebuild_index(root: Path) -> dict:
         "totalSongs": len(songs_map),
         "pcChartCount": len(pc_entries),
         "mobileChartCount": len(mob_entries),
+    }
+
+
+# v0.5 精选 SC 谱面清单（14 张 PC SC Lv.14-18 + 8 张 Mobile M8 SC Lv.15-18 = 22 张）
+# (filename, chart_id, song_id, mode, target_level, sc_tier, bpm_override, offset_override)
+SC_V05_SPECS = [
+    # --- PC 4B SC (Lv.14-18) ---
+    ("sc-67-hudie-4b.json", "sc-67-hudie-4b", 67, "4B", 14, "mid", 167.98, 273.0),
+    ("sc-460-seiza-ni-naretara-4b.json", "sc-460-seiza-ni-naretara-4b", 460, "4B", 14, "mid", 123.0, 32.8),
+    ("sc-258-chouma-4b.json", "sc-258-chouma-4b", 258, "4B", 15, "mid", 199.73, 3.0),
+    ("sc-6-propose-4b.json", "sc-6-propose-4b", 6, "4B", 15, "mid", 126.0, 219.0),
+    ("sc-1-shoujo-rei-4b.json", "sc-1-shoujo-rei-4b", 1, "4B", 16, "high", 149.96, 343.0),
+    ("sc-76-first-rabbit-4b.json", "sc-76-first-rabbit-4b", 76, "4B", 16, "high", None, None),
+    ("sc-437-yoru-ni-kakeru-4b.json", "sc-437-yoru-ni-kakeru-4b", 437, "4B", 17, "high", 130.0, 311.3),
+    ("sc-458-sekaiichi-kawaii-4b.json", "sc-458-sekaiichi-kawaii-4b", 458, "4B", 18, "boss", 175.0, None),
+    # --- PC 6B SC (Lv.15-18) ---
+    ("sc-216-aishite-6b.json", "sc-216-aishite-6b", 216, "6B", 15, "mid", 115.0, 93.0),
+    ("sc-3-renjian-ying-you-xue-6b.json", "sc-3-renjian-ying-you-xue-6b", 3, "6B", 16, "high", 162.0, 227.0),
+    ("sc-17-virtual-to-live-6b.json", "sc-17-virtual-to-live-6b", 17, "6B", 17, "high", None, None),
+    ("sc-228-tsukiakari-6b.json", "sc-228-tsukiakari-6b", 228, "6B", 17, "high", None, None),
+    ("sc-437-yoru-ni-kakeru-6b.json", "sc-437-yoru-ni-kakeru-6b", 437, "6B", 18, "boss", 130.0, 311.3),
+    ("sc-63-shimo-gezhe-6b.json", "sc-63-shimo-gezhe-6b", 63, "6B", 18, "boss", 188.0, 238.0),
+    # --- Mobile M8 SC (Lv.15-18, maxHands<=2, vibro==0) ---
+    ("mob-sc-67-hudie-m8.json", "mob-sc-67-hudie-m8", 67, "M8", 15, "mid", 167.98, 273.0),
+    ("mob-sc-258-chouma-m8.json", "mob-sc-258-chouma-m8", 258, "M8", 15, "mid", 199.73, 3.0),
+    ("mob-sc-6-propose-m8.json", "mob-sc-6-propose-m8", 6, "M8", 16, "high", 126.0, 219.0),
+    ("mob-sc-1-shoujo-rei-m8.json", "mob-sc-1-shoujo-rei-m8", 1, "M8", 16, "high", 149.96, 343.0),
+    ("mob-sc-3-renjian-ying-you-xue-m8.json", "mob-sc-3-renjian-ying-you-xue-m8", 3, "M8", 17, "high", 162.0, 227.0),
+    ("mob-sc-458-sekaiichi-kawaii-m8.json", "mob-sc-458-sekaiichi-kawaii-m8", 458, "M8", 17, "high", 175.0, None),
+    ("mob-sc-63-shimo-gezhe-m8.json", "mob-sc-63-shimo-gezhe-m8", 63, "M8", 18, "boss", 188.0, 238.0),
+    ("mob-sc-17-virtual-to-live-m8.json", "mob-sc-17-virtual-to-live-m8", 17, "M8", 18, "boss", None, None),
+    # --- 新增 10 首高 BPM 快歌：10 张手写 4B SC + 2 张手写 6B SC + 8 张 M8 SC（零重复）---
+    ("sc-83-idol-4b.json", "sc-83-idol-4b", 83, "4B", 18, "boss", None, None),
+    ("sc-401-wanshenji-4b.json", "sc-401-wanshenji-4b", 401, "4B", 18, "boss", None, None),
+    ("sc-355-emotion-4b.json", "sc-355-emotion-4b", 355, "4B", 18, "boss", None, None),
+    ("sc-82-starlight-prologue-4b.json", "sc-82-starlight-prologue-4b", 82, "4B", 17, "high", None, None),
+    ("sc-278-mystic-light-quest-4b.json", "sc-278-mystic-light-quest-4b", 278, "4B", 17, "high", None, None),
+    ("sc-144-juetijueming-4b.json", "sc-144-juetijueming-4b", 144, "4B", 17, "high", None, None),
+    ("sc-413-jiujiubashiyi-4b.json", "sc-413-jiujiubashiyi-4b", 413, "4B", 17, "high", None, None),
+    ("sc-439-ballerina-4b.json", "sc-439-ballerina-4b", 439, "4B", 16, "mid", None, None),
+    ("sc-367-clear-4b.json", "sc-367-clear-4b", 367, "4B", 16, "mid", None, None),
+    ("sc-417-lime-letter-4b.json", "sc-417-lime-letter-4b", 417, "4B", 16, "mid", None, None),
+    ("sc-83-idol-6b.json", "sc-83-idol-6b", 83, "6B", 18, "boss", None, None),
+    ("sc-401-wanshenji-6b.json", "sc-401-wanshenji-6b", 401, "6B", 18, "boss", None, None),
+    ("mob-sc-83-idol-m8.json", "mob-sc-83-idol-m8", 83, "M8", 18, "boss", None, None),
+    ("mob-sc-401-wanshenji-m8.json", "mob-sc-401-wanshenji-m8", 401, "M8", 18, "boss", None, None),
+    ("mob-sc-355-emotion-m8.json", "mob-sc-355-emotion-m8", 355, "M8", 18, "boss", None, None),
+    ("mob-sc-82-starlight-prologue-m8.json", "mob-sc-82-starlight-prologue-m8", 82, "M8", 17, "high", None, None),
+    ("mob-sc-278-mystic-light-quest-m8.json", "mob-sc-278-mystic-light-quest-m8", 278, "M8", 17, "high", None, None),
+    ("mob-sc-144-juetijueming-m8.json", "mob-sc-144-juetijueming-m8", 144, "M8", 17, "high", None, None),
+    ("mob-sc-413-jiujiubashiyi-m8.json", "mob-sc-413-jiujiubashiyi-m8", 413, "M8", 16, "mid", None, None),
+    ("mob-sc-439-ballerina-m8.json", "mob-sc-439-ballerina-m8", 439, "M8", 16, "mid", None, None),
+]
+
+
+def _load_song_features_cached(root: Path, song: dict) -> tuple[dict, float, int]:
+    """优先从 djxsl/cache/stems-features/song-<id>.npz 读取 4 轨特征（htdemucs 优先于 stereo-ms-hpss）。"""
+    sid = int(song["song_id"])
+    npz_path = root / "djxsl" / "cache" / "stems-features" / f"song-{sid}.npz"
+    if not npz_path.is_file():
+        raise FileNotFoundError(f"缺少 4 轨特征缓存: {npz_path}（请先运行 tools/audio_stem_separator.py）")
+    return npz_to_engine_features(load_features_npz(npz_path))
+
+
+def _process_one_song_v05(args_tuple: tuple) -> dict:
+    root_str, song = args_tuple
+    root = Path(root_str)
+    sid = int(song["song_id"])
+    sing_count = int(song.get("sing_count") or 1)
+    include_max = sing_count >= 2 or sid in V03_FEATURED_IDS
+
+    features, hop_ms, duration_ms = _load_song_features_cached(root, song)
+    bpm_hint = KNOWN_BPM_HINTS.get(sid)
+    bpm, offset_ms = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+    sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
+    phrases = load_lyric_phrases(root, sid)
+    backend = str(features.get("backend") or "stereo-ms-hpss")
+
+    pc_jobs = [
+        (f"gen-{sid}-4b-normal", "4B", "NORMAL"),
+        (f"gen-{sid}-4b-hard", "4B", "HARD"),
+    ]
+    mob_jobs = [
+        (f"mob-gen-{sid}-m8-normal", "M8", "NORMAL"),
+        (f"mob-gen-{sid}-m8-hard", "M8", "HARD"),
+    ]
+    if include_max:
+        pc_jobs.append((f"gen-{sid}-4b-maximum", "4B", "MAXIMUM"))
+        pc_jobs.append((f"gen-{sid}-6b-maximum", "6B", "MAXIMUM"))
+        mob_jobs.append((f"mob-gen-{sid}-m8-maximum", "M8", "MAXIMUM"))
+
+    def pack_chart(cid: str, plat: str, mode: str, diff: str, level: int, constant: float, comment: str, notes: list, gen_name: str) -> dict:
+        full = {
+            "schemaVersion": 3,
+            "id": cid,
+            "platform": plat,
+            "songId": sid,
+            "songName": song["song_name"],
+            "displaySongName": song["display_song_name"],
+            "rowKey": song["row_key"],
+            "artist": song["artist"],
+            "language": song["language"],
+            "type": song["type"],
+            "singCount": sing_count,
+            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+            "audioSha256": song["audioSha256"],
+            "mode": mode,
+            "difficulty": diff,
+            "level": int(level),
+            "constant": float(constant),
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "generator": gen_name,
+            "handcrafted": False,
+            "author": f"DJ.xsl v0.5 ({gen_name})",
+            "chartComment": comment,
+            "sections": sections,
+            "notes": notes,
+        }
+        validate_chart(full)
+        compact = dict(full)
+        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+        return compact
+
+    pc_charts: dict = {}
+    for cid, mode, diff in pc_jobs:
+        notes, lv, const, comment, _ = generate_pc_chart(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            mode, diff, sections, phrases, song["display_song_name"],
+            song_id=sid,
+        )
+        pc_charts[cid] = pack_chart(cid, "pc", mode, diff, lv, const, comment, notes, f"pc-v05+{backend}")
+
+    mob_charts: dict = {}
+    for cid, mode, diff in mob_jobs:
+        notes, lv, const, comment, _ = generate_mobile_m8_chart(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            diff, sections, phrases, song["display_song_name"],
+            song_id=sid,
+        )
+        mob_charts[cid] = pack_chart(cid, "mobile", mode, diff, lv, const, comment, notes, f"m8-v05+{backend}")
+
+    return {"songId": sid, "pc": pc_charts, "mobile": mob_charts}
+
+
+def run_sc_v05(root: Path) -> dict:
+    """使用 4 轨特征缓存（htdemucs 优先）彻底重制并扩容 22 张精选 SC 谱面（PC Lv.14-18 & M8 Lv.15-18）。"""
+    snap = json.loads((root / "djxsl" / "data" / "song-snapshot.json").read_text(encoding="utf-8"))
+    by_id = {int(s["song_id"]): s for s in snap["songs"]}
+    charts_dir = root / "djxsl" / "charts"
+    charts_dir.mkdir(parents=True, exist_ok=True)
+    summary_rows = []
+
+    for fname, cid, sid, mode, target_lv, sc_tier, bpm_ovr, off_ovr in SC_V05_SPECS:
+        song = by_id[sid]
+        features, hop_ms, duration_ms = _load_song_features_cached(root, song)
+        det_bpm, det_off = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_ovr or KNOWN_BPM_HINTS.get(sid))
+        bpm = float(bpm_ovr) if bpm_ovr is not None else det_bpm
+        offset_ms = float(off_ovr) if off_ovr is not None else det_off
+        sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
+        phrases = load_lyric_phrases(root, sid)
+        backend = str(features.get("backend") or "stereo-ms-hpss")
+        is_m8 = mode == "M8"
+
+        if is_m8:
+            notes, lv, const, comment, stats = generate_mobile_m8_chart(
+                features, hop_ms, bpm, offset_ms, duration_ms,
+                "SC", sections, phrases, song["display_song_name"],
+                song_id=sid, target_level=target_lv, sc_tier=sc_tier,
+                seed=sid * 97 + target_lv * 13,
+            )
+            gen_name = f"sc-m8-v05+{backend}"
+            author_name = f"DJ.xsl v0.5 SC Remaster ({backend})"
+            plat = "mobile"
+        elif cid in HANDCRAFTED_SC_BLUEPRINTS:
+            notes, lv, const, comment, stats = build_handcrafted_djmax_sc(
+                cid, features, hop_ms, bpm, offset_ms, duration_ms,
+                sections, phrases, song["display_song_name"],
+                seed=sid * 131 + target_lv * 19 + (7 if mode == "6B" else 0),
+            )
+            gen_name = f"handcrafted-djmax-sc+{backend}"
+            author_name = f"DJ.xsl 手写 DJMAX SC 特制谱 ({backend})"
+            plat = "pc"
+        else:
+            notes, lv, const, comment, stats = generate_pc_chart(
+                features, hop_ms, bpm, offset_ms, duration_ms,
+                mode, "SC", sections, phrases, song["display_song_name"],
+                song_id=sid, target_level=target_lv, sc_tier=sc_tier,
+                seed=sid * 131 + target_lv * 17 + (7 if mode == "6B" else 0),
+            )
+            gen_name = f"sc-pc-v05+{backend}"
+            author_name = f"DJ.xsl v0.5 SC Remaster ({backend})"
+            plat = "pc"
+
+        scroll_changes = build_soflan_scroll_changes(sid, sections, bpm, offset_ms, duration_ms)
+        if scroll_changes:
+            sv_desc = " / ".join(f"{e['timeMs']//1000}s:{e['speedMult']:.2f}x" for e in scroll_changes)
+            comment = f"{comment} · 含 DJMAX 变速(SOFLAN): {sv_desc}"
+
+        chart = {
+            "schemaVersion": 3,
+            "id": cid,
+            "platform": plat,
+            "songId": sid,
+            "songName": song["song_name"],
+            "displaySongName": song["display_song_name"],
+            "rowKey": song["row_key"],
+            "artist": song["artist"],
+            "language": song["language"],
+            "type": song["type"],
+            "singCount": int(song.get("sing_count") or 1),
+            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+            "audioSha256": song.get("audioSha256") or "",
+            "mode": mode,
+            "difficulty": "SC",
+            "level": int(lv),
+            "constant": float(const),
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "handcrafted": True,
+            "generator": gen_name,
+            "author": author_name,
+            "chartComment": comment,
+            "sections": sections,
+            "notes": notes,
+        }
+        if scroll_changes:
+            chart["scrollChanges"] = scroll_changes
+        validate_chart(chart)
+        _write_json_lf(charts_dir / fname, chart, compact=False)
+        summary_rows.append({
+            "id": cid,
+            "mode": mode,
+            "level": lv,
+            "const": const,
+            "backend": backend,
+            "bpm": bpm,
+            "avgNps": stats["avgNps"],
+            "peak1s": stats["peak1s"],
+            "total": stats["total"],
+            "extra": {k: v for k, v in stats.items() if k not in ("avgNps", "peak1s", "total")},
+        })
+        print(
+            f"[SC-v05] {cid:38s} {mode:2s} Lv.{lv}({const:.1f}) [{backend:14s}] "
+            f"avg={stats['avgNps']:5.2f} pk1s={stats['peak1s']:2d} N={stats['total']:4d}",
+            flush=True,
+        )
+    return {"ok": True, "scCount": len(summary_rows), "charts": summary_rows}
+
+
+def run_batch_v05(root: Path, workers: int | None = None, sc_only: bool = False) -> dict:
+    if sc_only:
+        sc_res = run_sc_v05(root)
+        idx_info = rebuild_index(root)
+        return {"ok": True, "sc": sc_res, "index": idx_info}
+
+    snap = json.loads((root / "djxsl" / "data" / "song-snapshot.json").read_text(encoding="utf-8"))
+    songs = snap["songs"]
+    packs_dir = root / "djxsl" / "charts" / "packs"
+    packs_dir.mkdir(parents=True, exist_ok=True)
+
+    pc_buckets: list[dict] = [{} for _ in range(PACK_COUNT)]
+    mob_buckets: list[dict] = [{} for _ in range(PACK_COUNT)]
+    max_workers = workers or min(14, max(4, (os.cpu_count() or 8) - 2))
+    tasks = [(str(root), s) for s in songs]
+
+    done = 0
+    errors = []
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+        for fut in concurrent.futures.as_completed([pool.submit(_process_one_song_v05, t) for t in tasks]):
+            try:
+                res = fut.result()
+                bidx = int(res["songId"]) % PACK_COUNT
+                pc_buckets[bidx].update(res["pc"])
+                mob_buckets[bidx].update(res["mobile"])
+                done += 1
+                if done % 50 == 0 or done == len(songs):
+                    print(f"[batch-v05] {done}/{len(songs)} songs done", flush=True)
+            except Exception as exc:
+                errors.append(str(exc))
+
+    if errors:
+        raise RuntimeError(f"batch-v05 失败 {len(errors)} 首: {errors[:5]}")
+
+    max_pack_bytes = 0
+    pc_total = 0
+    mob_total = 0
+    for i in range(PACK_COUNT):
+        pc_path = packs_dir / f"pc-{i:02d}.json"
+        mob_path = packs_dir / f"mob-{i:02d}.json"
+        _write_json_lf(
+            pc_path,
+            {"schemaVersion": 3, "platform": "pc", "packId": f"pc-{i:02d}", "charts": dict(sorted(pc_buckets[i].items()))},
+            compact=True,
+        )
+        _write_json_lf(
+            mob_path,
+            {"schemaVersion": 3, "platform": "mobile", "packId": f"mob-{i:02d}", "charts": dict(sorted(mob_buckets[i].items()))},
+            compact=True,
+        )
+        pc_total += len(pc_buckets[i])
+        mob_total += len(mob_buckets[i])
+        max_pack_bytes = max(max_pack_bytes, pc_path.stat().st_size, mob_path.stat().st_size)
+
+    sc_res = run_sc_v05(root)
+    idx_info = rebuild_index(root)
+    return {
+        "ok": True,
+        "songs": done,
+        "pcPackCharts": pc_total,
+        "mobilePackCharts": mob_total,
+        "maxPackBytes": max_pack_bytes,
+        "sc": {"scCount": sc_res["scCount"]},
+        "index": idx_info,
     }
 
 
@@ -1561,8 +1901,10 @@ def main() -> None:
     parser.add_argument("--sync-pinned-audio", action="store_true", help="比对主站音频 SHA-256，仅对被覆盖曲目复制原版至 audio/pinned/")
     parser.add_argument("--update-song", default=None, help="显式更新单首曲目快照并重制双端谱面")
     parser.add_argument("--batch-v04", action="store_true", help="多核并行生成 355 首全库双端分片包并重建 v3 索引")
+    parser.add_argument("--batch-v05", action="store_true", help="v0.5 三步管线：消费 4 轨特征缓存 + PC/M8 分端引擎 + 全库与 22 张 SC 重制（Lv.1-18）")
+    parser.add_argument("--sc-only", action="store_true", help="搭配 --batch-v05 仅重制 22 张精选 SC 谱面并重建索引")
     parser.add_argument("--mobile-only", action="store_true", help="搭配 --batch-v04 仅重生成手机端 M8 分片包，保持 PC 谱面不动")
-    parser.add_argument("--workers", type=int, default=None, help="batch-v04 并行进程数")
+    parser.add_argument("--workers", type=int, default=None, help="batch-v04/v05 并行进程数")
     parser.add_argument("--batch-v03", action="store_true", help="批量生成 v0.3 12 曲 35 张多策略谱面并重建 index.json")
     parser.add_argument("--rebuild-index", action="store_true", help="扫描并校验 packs 与独立 sc 谱面重建 v3 索引")
     parser.add_argument("--song", default=None, help="主站 song_catalog.json 中的精确曲名")
@@ -1570,7 +1912,7 @@ def main() -> None:
     parser.add_argument("--engine", choices=list(ENGINE_CHOICES) + ["classic"], default="stft-hpss", help="写谱引擎策略")
     parser.add_argument("--bpm-hint", type=float, default=None, help="先验 BPM（可选，加速并防倍速漂移）")
     parser.add_argument("--difficulty", default="NORMAL", help="谱面难度标签")
-    parser.add_argument("--level", type=int, default=6, help="难度星级 1-15")
+    parser.add_argument("--level", type=int, default=6, help="难度星级 1-18")
     parser.add_argument("--out", default=None, help="输出谱面 JSON 路径")
     parser.add_argument("--ffmpeg", default=None, help="ffmpeg 可执行文件路径")
     args = parser.parse_args()
@@ -1592,6 +1934,10 @@ def main() -> None:
     if args.update_song:
         ffmpeg = find_ffmpeg(args.ffmpeg)
         print(json.dumps(update_single_song(root, ffmpeg, args.update_song), ensure_ascii=False, indent=2))
+        return
+
+    if args.batch_v05:
+        print(json.dumps(run_batch_v05(root, workers=args.workers, sc_only=args.sc_only), ensure_ascii=False, indent=2))
         return
 
     if args.batch_v04:

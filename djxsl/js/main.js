@@ -14,21 +14,32 @@ import {
   platformForMode,
   resolveAudioUrl,
   validateChart,
-} from './chart-schema.js?v=9';
-import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=8';
-import { DJMaxGameEngine } from './game-engine.js?v=12';
-import { ChartEditor, formatEditorStats } from './chart-editor.js?v=9';
+} from './chart-schema.js?v=11';
+import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=10';
+import { DJMaxGameEngine } from './game-engine.js?v=17';
+import { ChartEditor, formatEditorStats } from './chart-editor.js?v=11';
+import {
+  DEFAULT_VISUAL_STYLE,
+  HOLD_STYLES,
+  NOTE_SKINS,
+  PLAY_THEMES,
+  SIDE_ALERT_STYLES,
+  getHoldStyle,
+  getNoteSkin,
+  getPlayTheme,
+  getSideAlertStyle,
+} from './play-themes.js?v=3';
 import {
   DJXSLArchiveStore,
   FAV_CURRENT_KEY,
   FAVORITES_KEY,
-} from './archive-store.js?v=8';
+} from './archive-store.js?v=10';
 import {
   checkRankedEligibility,
   computeB20SkillSummary,
   getDanTier,
   recommendChallengeCharts,
-} from './dan-rating.js?v=8';
+} from './dan-rating.js?v=9';
 
 const PLATFORM = detectPlatform();
 const IS_MOBILE_PLATFORM = PLATFORM === 'mobile';
@@ -51,8 +62,9 @@ const GENERATOR_LABELS = {
 
 const DEFAULT_KEY_BINDINGS = {
   '4B': ['KeyD', 'KeyF', 'KeyJ', 'KeyK'],
+  side4B: ['ShiftLeft', 'ShiftRight'],
   '6B': ['KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'],
-  side: ['ShiftLeft', 'ShiftRight'],
+  side6B: ['ShiftLeft', 'ShiftRight'],
 };
 
 const DEFAULT_SETTINGS = {
@@ -66,6 +78,10 @@ const DEFAULT_SETTINGS = {
   bgBrightness: 65, // 0..100（默认 65% 通透森系原画）
   showJudgeHud: false,
   rankedEnabled: true,
+  playTheme: DEFAULT_VISUAL_STYLE.playTheme,
+  noteSkin: DEFAULT_VISUAL_STYLE.noteSkin,
+  holdStyle: DEFAULT_VISUAL_STYLE.holdStyle,
+  sideAlertStyle: DEFAULT_VISUAL_STYLE.sideAlertStyle,
   keyBindings: structuredClone(DEFAULT_KEY_BINDINGS),
 };
 
@@ -117,6 +133,11 @@ const state = {
   calibRecommendMs: null,
   listeningSlot: null,
   settingsOpenedFromPause: false,
+
+  // 主题工坊预览
+  themePreviewMode: '4B',
+  themePreviewRaf: 0,
+  themePreviewStartTs: 0,
 
   listObserver: null,
 };
@@ -294,7 +315,7 @@ function loadSettings() {
         ? 100 - legacyDim
         : DEFAULT_SETTINGS.bgBrightness;
     return {
-      speed: clampNum(parsed.speed, 1.2, 6.0, DEFAULT_SETTINGS.speed),
+      speed: clampNum(parsed.speed, 1.2, 12.0, DEFAULT_SETTINGS.speed),
       perspectiveTilt: clampNum(parsed.perspectiveTilt, 0, 52, DEFAULT_SETTINGS.perspectiveTilt),
       offset: clampNum(parsed.offset, -200, 200, DEFAULT_SETTINGS.offset),
       autoFever: parsed.autoFever !== false,
@@ -304,10 +325,15 @@ function loadSettings() {
       bgBrightness: clampNum(rawBrightness, 0, 100, DEFAULT_SETTINGS.bgBrightness),
       showJudgeHud: Boolean(parsed.showJudgeHud),
       rankedEnabled: parsed.rankedEnabled !== false,
+      playTheme: getPlayTheme(parsed.playTheme).id,
+      noteSkin: getNoteSkin(parsed.noteSkin).id,
+      holdStyle: getHoldStyle(parsed.holdStyle).id,
+      sideAlertStyle: getSideAlertStyle(parsed.sideAlertStyle).id,
       keyBindings: {
         '4B': validArr(kb['4B'], 4, DEFAULT_KEY_BINDINGS['4B']),
+        side4B: validArr(kb.side4B || kb.side, 2, DEFAULT_KEY_BINDINGS.side4B),
         '6B': validArr(kb['6B'], 6, DEFAULT_KEY_BINDINGS['6B']),
-        side: validArr(kb.side, 2, DEFAULT_KEY_BINDINGS.side),
+        side6B: validArr(kb.side6B || kb.side, 2, DEFAULT_KEY_BINDINGS.side6B),
       },
     };
   } catch {
@@ -332,6 +358,12 @@ function applySettingsToEngineAndUi() {
   engine.hitVolume = s.hitVolume / 100;
   engine.laneCover = s.laneCover / 100;
   engine.bgBrightness = s.bgBrightness / 100;
+  engine.setVisualStyle({
+    playTheme: s.playTheme,
+    noteSkin: s.noteSkin,
+    holdStyle: s.holdStyle,
+    sideAlertStyle: s.sideAlertStyle,
+  });
   engine.setKeyBindings(s.keyBindings);
   if (els.playStage) {
     els.playStage.style.setProperty('--play-bg-brightness', String((s.bgBrightness / 100).toFixed(2)));
@@ -339,6 +371,7 @@ function applySettingsToEngineAndUi() {
 
   els.speedRange.value = String(s.speed);
   els.speedValue.textContent = `${s.speed.toFixed(1)}x`;
+  if (els.themePreviewSpeedLabel) els.themePreviewSpeedLabel.textContent = `${s.speed.toFixed(1)}x`;
   if (els.mobileSpeedRange) els.mobileSpeedRange.value = String(s.speed);
   if (els.mobileSpeedValue) els.mobileSpeedValue.textContent = `${s.speed.toFixed(1)}x`;
   if (els.startSpeedRange) els.startSpeedRange.value = String(s.speed);
@@ -349,6 +382,12 @@ function applySettingsToEngineAndUi() {
   if (els.startTiltValue) els.startTiltValue.textContent = tiltLabel;
   els.offsetRange.value = String(s.offset);
   els.offsetValue.textContent = `${s.offset} ms`;
+  if (els.audioLatencyHint) {
+    const latMs = Math.round((engine.getAudioOutputLatencySec?.() || 0) * 1000);
+    els.audioLatencyHint.textContent = latMs > 0
+      ? `已自动补偿音频硬件延迟 ~${latMs} ms · 偏 SLOW 往右(+)，偏 FAST 往左(-)`
+      : '已启用音频输出延迟自动补偿 · 偏 SLOW 往右(+)，偏 FAST 往左(-)';
+  }
   if (els.mobileOffsetRange) els.mobileOffsetRange.value = String(s.offset);
   if (els.mobileOffsetValue) els.mobileOffsetValue.textContent = `${s.offset} ms`;
   if (els.startOffsetRange) els.startOffsetRange.value = String(s.offset);
@@ -368,6 +407,9 @@ function applySettingsToEngineAndUi() {
   els.startRankedToggle.checked = s.rankedEnabled;
 
   updateKeyLegendUi();
+  if (els.themePresetGrid && state.view === 'theme') {
+    syncThemeStudioUi();
+  }
   if (state.view === 'play') {
     engine.renderFrame();
   }
@@ -391,12 +433,12 @@ function updateKeyLegendUi() {
   }
   const k4 = engine.getKeyLabels('4B') || keyLabelsForMode('4B');
   const k6 = engine.getKeyLabels('6B') || keyLabelsForMode('6B');
-  const ks = engine.getSideKeyLabels() || ['L⇧', 'R⇧'];
+  const ks4 = engine.getSideKeyLabels('4B') || ['L⇧', 'R⇧'];
+  const ks6 = engine.getSideKeyLabels('6B') || ['L⇧', 'R⇧'];
   els.startKeySummary.innerHTML =
-    `4B: <strong>${esc(k4.join(' '))}</strong> · 6B: <strong>${esc(k6.join(' '))}</strong> · 左右侧轨：<strong>${esc(ks.join(' / '))}</strong>（漏按不断连） · 支持<strong>多键同按长条（如 DF / JK）</strong> · 重音：主轨键（±48ms 宽判 + 2.2× Fever）`;
-  els.keyLegend4B.innerHTML = `4B 主轨：${k4.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')}`;
-  els.keyLegend6B.innerHTML = `6B 主轨：${k6.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')}`;
-  els.keyLegendSide.innerHTML = `左右侧轨：<kbd>${esc(ks[0])}</kbd> / <kbd>${esc(ks[1])}</kbd>（漏按不断连）`;
+    `4B: <strong>${esc(ks4[0])} | ${esc(k4.join(' '))} | ${esc(ks4[1])}</strong> · 6B: <strong>${esc(ks6[0])} | ${esc(k6.join(' '))} | ${esc(ks6[1])}</strong>（4B/6B 独立键位 · 侧轨漏按不断连）`;
+  els.keyLegend4B.innerHTML = `4B：<kbd>${esc(ks4[0])}</kbd> | ${k4.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')} | <kbd>${esc(ks4[1])}</kbd>`;
+  els.keyLegend6B.innerHTML = `6B：<kbd>${esc(ks6[0])}</kbd> | ${k6.map((k) => `<kbd>${esc(k)}</kbd>`).join(' ')} | <kbd>${esc(ks6[1])}</kbd>`;
 }
 
 function setupReducedMotionSync() {
@@ -700,19 +742,30 @@ function switchView(name) {
   }
   updatePcPauseOverlay(false);
   if (name === 'play') {
+    stopThemePreviewLoop();
     stopPreviewAudio();
     editor.stop();
     engine.renderFrame();
   } else if (name === 'editor') {
+    stopThemePreviewLoop();
     stopPreviewAudio();
     engine.stop();
     editor.render();
   } else if (name === 'rank') {
+    stopThemePreviewLoop();
     stopPreviewAudio();
     engine.stop();
     editor.stop();
     renderRankView();
+  } else if (name === 'theme') {
+    stopPreviewAudio();
+    engine.stop();
+    editor.stop();
+    renderThemeStudioCards();
+    syncThemeStudioUi();
+    startThemePreviewLoop();
   } else {
+    stopThemePreviewLoop();
     engine.stop();
     editor.stop();
   }
@@ -2023,7 +2076,7 @@ function syncEditorInputs(chart) {
   els.editorDifficultyInput.value = ['NORMAL', 'HARD', 'MAXIMUM', 'SC'].includes(String(chart.difficulty || '').toUpperCase())
     ? String(chart.difficulty).toUpperCase()
     : 'NORMAL';
-  els.editorLevelInput.value = String(clampNum(chart.level, 1, 15, 6));
+  els.editorLevelInput.value = String(clampNum(chart.level, 1, 18, 6));
   els.editorBpmInput.value = String(chart.bpm);
   els.editorOffsetInput.value = String(chart.offsetMs);
   els.editorStatsLabel.textContent = formatEditorStats(chart);
@@ -2152,20 +2205,25 @@ function startCalibration() {
 
 /* ========== 自定义键位 UI ========== */
 function renderKeybindDialog() {
-  const buildGroup = (group, container, labels) => {
+  const buildGroup = (group, container, labels, isSide = false) => {
+    if (!container) return;
     const codes = state.settings.keyBindings[group];
     container.innerHTML = codes.map((code, idx) => {
       const isListening = state.listeningSlot?.group === group && state.listeningSlot?.index === idx;
+      const cls = ['keybind-slot'];
+      if (isSide) cls.push('is-side-slot');
+      if (isListening) cls.push('listening');
       return `
-        <button type="button" class="keybind-slot${isListening ? ' listening' : ''}" data-group="${group}" data-index="${idx}" aria-pressed="${isListening ? 'true' : 'false'}">
+        <button type="button" class="${cls.join(' ')}" data-group="${group}" data-index="${idx}" aria-pressed="${isListening ? 'true' : 'false'}">
           <span>${esc(labels[idx])}</span>
           ${isListening ? '按键…' : esc(formatKeyCodeShort(code))}
         </button>`;
     }).join('');
   };
+  buildGroup('side4B', els.keybindRowSide4B, ['4B 左', '4B 右'], true);
   buildGroup('4B', els.keybindRow4B, ['L1', 'L2', 'L3', 'L4']);
   buildGroup('6B', els.keybindRow6B, ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']);
-  buildGroup('side', els.keybindRowSide, ['左侧', '右侧']);
+  buildGroup('side6B', els.keybindRowSide6B, ['6B 左', '6B 右'], true);
   if (state.listeningSlot && els.playSettingsDialog?.open) {
     const activeBtn = els.playSettingsDialog.querySelector('.keybind-slot.listening');
     if (activeBtn && typeof activeBtn.focus === 'function') {
@@ -2185,6 +2243,289 @@ function openPlaySettingsDialog() {
   applySettingsToEngineAndUi();
   renderKeybindDialog();
   if (!els.playSettingsDialog.open) els.playSettingsDialog.showModal();
+}
+
+/* ========== PC 主题与掉落样式工坊 ========== */
+let themePreviewEngine = null;
+
+function buildDemoPreviewChart(mode = '4B') {
+  const is6B = mode === '6B';
+  const notes = [
+    { id: 'd1', timeMs: 600, lane: 0, type: 'tap' },
+    { id: 'd2', timeMs: 850, lane: is6B ? 2 : 1, type: 'tap' },
+    { id: 'd3', timeMs: 1100, lane: is6B ? 4 : 2, type: 'critical' },
+    { id: 'd4', timeMs: 1400, lane: 0, type: 'hold', endMs: 2150 },
+    { id: 'd5', timeMs: 1400, lane: 1, type: 'hold', endMs: 2150 },
+    { id: 'd6', timeMs: 1750, lane: 'L', type: 'side_hold', endMs: 2600 },
+    { id: 'd7', timeMs: 2450, lane: is6B ? 3 : 2, type: 'tap' },
+    { id: 'd8', timeMs: 2700, lane: is6B ? 5 : 3, type: 'tap' },
+    { id: 'd9', timeMs: 3100, lane: is6B ? 4 : 2, type: 'hold', endMs: 3900 },
+    { id: 'd10', timeMs: 3100, lane: is6B ? 5 : 3, type: 'hold', endMs: 3900 },
+    { id: 'd11', timeMs: 3400, lane: 'R', type: 'side' },
+    { id: 'd12', timeMs: 4050, lane: 1, type: 'critical' },
+    { id: 'd13', timeMs: 4350, lane: is6B ? 2 : 0, type: 'tap' },
+    { id: 'd14', timeMs: 4650, lane: is6B ? 3 : 3, type: 'tap' },
+    { id: 'd15', timeMs: 5000, lane: 'L', type: 'side' },
+    { id: 'd16', timeMs: 5250, lane: is6B ? 1 : 1, type: 'hold', endMs: 5850 },
+  ];
+  return {
+    id: `theme-preview-${mode.toLowerCase()}`,
+    platform: 'pc',
+    songId: 0,
+    displaySongName: '主题预览',
+    mode,
+    difficulty: 'HARD',
+    level: 8,
+    bpm: 132,
+    offsetMs: 0,
+    durationMs: 6000,
+    notes,
+  };
+}
+
+function ensureThemePreviewEngine() {
+  if (!els.themePreviewCanvas) return null;
+  if (!themePreviewEngine) {
+    themePreviewEngine = new DJMaxGameEngine({ canvas: els.themePreviewCanvas });
+    themePreviewEngine.running = false;
+    themePreviewEngine.paused = false;
+    themePreviewEngine.bgDim = 0.25;
+  }
+  themePreviewEngine.canvas = els.themePreviewCanvas;
+  themePreviewEngine.stageEl = els.themePreviewCanvas.parentElement;
+  themePreviewEngine.ctx = els.themePreviewCanvas.getContext('2d');
+  return themePreviewEngine;
+}
+
+function renderThemeStudioCards() {
+  if (!els.themePresetGrid || !els.noteSkinGrid || !els.holdStyleGrid) return;
+  const s = state.settings;
+  els.themePresetGrid.innerHTML = PLAY_THEMES.map((t) => `
+    <button type="button" role="radio" aria-checked="${s.playTheme === t.id ? 'true' : 'false'}" class="theme-option-card${s.playTheme === t.id ? ' active' : ''}" data-play-theme="${esc(t.id)}">
+      <div class="theme-swatch-bar">${t.swatches.map((c) => `<span style="background:${esc(c)}"></span>`).join('')}</div>
+      <div class="theme-card-top">
+        <span class="theme-card-name">${esc(t.name)}</span>
+        <span class="theme-card-tag">${s.playTheme === t.id ? '使用中' : esc(t.tag)}</span>
+      </div>
+      <div class="theme-card-desc">${esc(t.desc)}</div>
+    </button>
+  `).join('');
+
+  els.noteSkinGrid.innerHTML = NOTE_SKINS.map((n) => `
+    <button type="button" role="radio" aria-checked="${s.noteSkin === n.id ? 'true' : 'false'}" class="theme-option-card${s.noteSkin === n.id ? ' active' : ''}" data-note-skin="${esc(n.id)}">
+      <div class="skin-thumb" aria-hidden="true">
+        <span class="skin-thumb-note is-${esc(n.id)}">
+          <span class="skin-thumb-core"></span>
+        </span>
+      </div>
+      <div class="theme-card-top">
+        <span class="theme-card-name">${esc(n.name)}</span>
+        <span class="theme-card-tag">${s.noteSkin === n.id ? '使用中' : '可选'}</span>
+      </div>
+      <div class="theme-card-desc">${esc(n.desc)}</div>
+    </button>
+  `).join('');
+
+  els.holdStyleGrid.innerHTML = HOLD_STYLES.map((h) => `
+    <button type="button" role="radio" aria-checked="${s.holdStyle === h.id ? 'true' : 'false'}" class="theme-option-card${s.holdStyle === h.id ? ' active' : ''}" data-hold-style="${esc(h.id)}">
+      <div class="hold-thumb" aria-hidden="true"><span class="hold-thumb-bar is-${esc(h.id)}"></span></div>
+      <div class="theme-card-top">
+        <span class="theme-card-name">${esc(h.name)}</span>
+        <span class="theme-card-tag">${s.holdStyle === h.id ? '使用中' : '可选'}</span>
+      </div>
+      <div class="theme-card-desc">${esc(h.desc)}</div>
+    </button>
+  `).join('');
+
+  if (els.sideAlertGrid) {
+    els.sideAlertGrid.innerHTML = SIDE_ALERT_STYLES.map((a) => `
+      <button type="button" role="radio" aria-checked="${s.sideAlertStyle === a.id ? 'true' : 'false'}" class="theme-option-card${s.sideAlertStyle === a.id ? ' active' : ''}" data-side-alert="${esc(a.id)}">
+        <div class="alert-thumb" aria-hidden="true">
+          <span class="alert-thumb-chip is-${esc(a.id)}">${
+            a.id === 'respect' ? 'SIDE TRACK' :
+            a.id === 'arrow-wave' ? '◀◀◀  SIDE' :
+            a.id === 'edge-glow' ? 'L-SIDE   R-SIDE' :
+            '⚠ LEFT SIDE'
+          }</span>
+        </div>
+        <div class="theme-card-top">
+          <span class="theme-card-name">${esc(a.name)}</span>
+          <span class="theme-card-tag">${s.sideAlertStyle === a.id ? '使用中' : '可选'}</span>
+        </div>
+        <div class="theme-card-desc">${esc(a.desc)}</div>
+      </button>
+    `).join('');
+  }
+}
+
+function syncThemeStudioUi() {
+  const t = getPlayTheme(state.settings.playTheme);
+  const n = getNoteSkin(state.settings.noteSkin);
+  const h = getHoldStyle(state.settings.holdStyle);
+  const a = getSideAlertStyle(state.settings.sideAlertStyle);
+  if (els.themeActiveSummary) {
+    els.themeActiveSummary.textContent = `当前搭配：${t.name} · ${n.name} · ${h.name} · ${a.name}`;
+  }
+  if (els.themePreviewSpeedLabel) {
+    els.themePreviewSpeedLabel.textContent = `${state.settings.speed.toFixed(1)}x`;
+  }
+  if (els.themePreviewModeBtn) {
+    els.themePreviewModeBtn.textContent = state.themePreviewMode === '6B' ? '切换 4B' : '切换 6B';
+  }
+  document.querySelectorAll('[data-play-theme]').forEach((el) => {
+    const act = el.dataset.playTheme === t.id;
+    el.classList.toggle('active', act);
+    el.setAttribute('aria-checked', act ? 'true' : 'false');
+    const tag = el.querySelector('.theme-card-tag');
+    if (tag) tag.textContent = act ? '使用中' : (PLAY_THEMES.find((p) => p.id === el.dataset.playTheme)?.tag || '可选');
+  });
+  document.querySelectorAll('[data-note-skin]').forEach((el) => {
+    const act = el.dataset.noteSkin === n.id;
+    el.classList.toggle('active', act);
+    el.setAttribute('aria-checked', act ? 'true' : 'false');
+    const tag = el.querySelector('.theme-card-tag');
+    if (tag) tag.textContent = act ? '使用中' : '可选';
+  });
+  document.querySelectorAll('[data-hold-style]').forEach((el) => {
+    const act = el.dataset.holdStyle === h.id;
+    el.classList.toggle('active', act);
+    el.setAttribute('aria-checked', act ? 'true' : 'false');
+    const tag = el.querySelector('.theme-card-tag');
+    if (tag) tag.textContent = act ? '使用中' : '可选';
+  });
+  document.querySelectorAll('[data-side-alert]').forEach((el) => {
+    const act = el.dataset.sideAlert === a.id;
+    el.classList.toggle('active', act);
+    el.setAttribute('aria-checked', act ? 'true' : 'false');
+    const tag = el.querySelector('.theme-card-tag');
+    if (tag) tag.textContent = act ? '使用中' : '可选';
+  });
+  const pe = ensureThemePreviewEngine();
+  if (pe) {
+    pe.speed = clampNum(state.settings.speed, 1.2, 6.0, 2.8);
+    pe.setKeyBindings(state.settings.keyBindings);
+    pe.setVisualStyle({ playTheme: t.id, noteSkin: n.id, holdStyle: h.id, sideAlertStyle: a.id });
+    pe.renderFrame();
+  }
+}
+
+function stopThemePreviewLoop() {
+  if (state.themePreviewRaf) {
+    cancelAnimationFrame(state.themePreviewRaf);
+    state.themePreviewRaf = 0;
+  }
+}
+
+function startThemePreviewLoop() {
+  stopThemePreviewLoop();
+  const pe = ensureThemePreviewEngine();
+  if (!pe) return;
+  pe.chart = buildDemoPreviewChart(state.themePreviewMode);
+  pe.prepareNoteStates(0);
+  pe.speed = clampNum(state.settings.speed, 1.2, 6.0, 2.8);
+  pe.setKeyBindings(state.settings.keyBindings);
+  pe.setVisualStyle({
+    playTheme: state.settings.playTheme,
+    noteSkin: state.settings.noteSkin,
+    holdStyle: state.settings.holdStyle,
+    sideAlertStyle: state.settings.sideAlertStyle,
+  });
+  pe.combo = 128;
+  pe.judgedUnits = 10;
+  pe.accSum = 10;
+  pe.feverGauge = 64;
+  state.themePreviewStartTs = performance.now();
+
+  const LOOP_MS = 6000;
+  let lastElapsed = 0;
+  let lastTs = state.themePreviewStartTs;
+  let hitSeq = 0;
+
+  const resetPreviewCycle = () => {
+    pe.prepareNoteStates(0);
+    pe.combo = 128;
+    pe.judgedUnits = 10;
+    pe.accSum = 10;
+    pe.feverGauge = 64;
+    pe.lanePressed.clear();
+  };
+
+  const triggerPreviewHit = (note, nowTs) => {
+    note.headJudged = true;
+    const isCritical = note.type === 'critical';
+    const isHold = note.type === 'hold' || note.type === 'side_hold';
+    const cycleMod = hitSeq++ % 5;
+    const tier = isCritical
+      ? { label: 'CRITICAL!', key: 'j100', value: 1.0, color: '#fbbf24', breaksCombo: false }
+      : cycleMod === 3
+        ? { label: 'MAX 90%', key: 'j90', value: 0.9, color: '#c4f17b', breaksCombo: false }
+        : { label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ffe58f', breaksCombo: false };
+
+    pe.laneFlash.set(note.lane, 1.0);
+    pe.combo += 1;
+    pe.comboPulse = pe.reducedMotion ? 0.15 : 0.92;
+    pe.feverGauge = (pe.feverGauge + (isCritical ? 9 : 4)) % 100;
+    pe.judgePop = {
+      text: tier.label,
+      color: tier.color,
+      diffText: isCritical ? 'EXACT 0ms' : '',
+      diffColor: '#ffe58f',
+      born: nowTs,
+    };
+    pe._triggerHitVfx(note, tier, isCritical);
+
+    if (isHold) {
+      note.holding = true;
+      pe.activeHolds.set(note.lane, note);
+    }
+  };
+
+  const tick = (ts) => {
+    if (state.view !== 'theme') {
+      state.themePreviewRaf = 0;
+      return;
+    }
+    const dtSec = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+    const elapsed = (ts - state.themePreviewStartTs) % LOOP_MS;
+
+    if (elapsed < lastElapsed) {
+      resetPreviewCycle();
+    }
+    lastElapsed = elapsed;
+
+    pe.currentSongMs = elapsed;
+    pe.userOffsetMs = 0;
+
+    // 自动在判定线触发真实击打特效、星芒、粒子、按键亮起与 Hold 持续光环
+    for (const n of pe.notesState) {
+      if (!n.headJudged && elapsed >= n.timeMs) {
+        triggerPreviewHit(n, ts);
+      } else if ((n.type === 'hold' || n.type === 'side_hold') && n.holding && elapsed >= (n.endMs ?? n.timeMs)) {
+        n.holding = false;
+        n.tailDone = true;
+        pe.activeHolds.delete(n.lane);
+        pe.laneFlash.set(n.lane, 0.72);
+      }
+    }
+
+    pe.updateVisualEffects(dtSec);
+    pe.renderFrame();
+    state.themePreviewRaf = requestAnimationFrame(tick);
+  };
+
+  // 首帧快进至 1100ms 附近并预触发一颗特效，打开页面瞬间就能看到精致击打效果
+  pe.currentSongMs = 700;
+  for (const n of pe.notesState) {
+    if (n.timeMs <= 700) {
+      n.headJudged = true;
+      if (n.timeMs >= 580) {
+        triggerPreviewHit(n, state.themePreviewStartTs);
+      }
+    }
+  }
+  pe.renderFrame();
+  state.themePreviewRaf = requestAnimationFrame(tick);
 }
 
 /* ========== DOM 绑定与事件监听 ========== */
@@ -2228,9 +2569,9 @@ function bindDomRefs() {
     'btnRetryGame', 'btnResultToChartRank', 'btnResultToEditor', 'btnResultToSelect',
     'hudSection', 'hudJudgeGrid',
     'cnt100', 'cnt90', 'cnt80', 'cnt70', 'cnt50', 'cnt1', 'cntBreak', 'cntSideMiss',
-    'speedValue', 'speedRange', 'speedDecBtn', 'speedIncBtn',
+    'speedValue', 'speedRange', 'speedDecFastBtn', 'speedDecBtn', 'speedIncBtn', 'speedIncFastBtn',
     'bgBrightnessValue', 'bgBrightnessRange',
-    'offsetValue', 'offsetRange', 'openOffsetCalibBtn',
+    'offsetValue', 'offsetRange', 'audioLatencyHint', 'openOffsetCalibBtn',
     'hitVolumeValue', 'hitVolumeRange', 'laneCoverValue', 'laneCoverRange',
     'autoFeverCheck', 'hitSoundCheck', 'showJudgeHudCheck',
     'btnPauseGame', 'btnRestartGame',
@@ -2254,7 +2595,9 @@ function bindDomRefs() {
     'offsetCalibDialog', 'calibBeatDots', 'calibStatusText', 'calibSamplesText',
     'calibResultBox', 'calibRecommendValue', 'calibRecommendMeta',
     'calibStartBtn', 'calibTapBtn', 'calibApplyBtn',
-    'playSettingsDialog', 'keybindRow4B', 'keybindRow6B', 'keybindRowSide', 'keybindHintText', 'keybindResetBtn',
+    'playSettingsDialog', 'keybindRow4B', 'keybindRowSide4B', 'keybindRow6B', 'keybindRowSide6B', 'keybindHintText', 'keybindResetBtn',
+    'themeActiveSummary', 'themeResetBtn', 'themePresetGrid', 'noteSkinGrid', 'holdStyleGrid', 'sideAlertGrid',
+    'themePreviewModeBtn', 'themePreviewSpeedLabel', 'themePreviewCanvas',
     'fallbackAudio', 'statusToast',
   ];
   for (const id of ids) els[id] = $(id);
@@ -2501,7 +2844,7 @@ function bindUiEvents() {
   const bindSpeedInput = (inputEl) => {
     if (!inputEl) return;
     inputEl.addEventListener('input', () => {
-      state.settings.speed = clampNum(inputEl.value, 1.2, 6.0, DEFAULT_SETTINGS.speed);
+      state.settings.speed = clampNum(inputEl.value, 1.2, 12.0, DEFAULT_SETTINGS.speed);
       applySettingsToEngineAndUi();
       saveSettings();
     });
@@ -2622,15 +2965,62 @@ function bindUiEvents() {
 
   // 游玩设置持久化
   bindSpeedInput(els.speedRange);
-  els.speedDecBtn.addEventListener('click', () => {
-    state.settings.speed = Math.round(clampNum(state.settings.speed - 0.1, 1.2, 6.0, DEFAULT_SETTINGS.speed) * 10) / 10;
+  const bumpSpeed = (delta) => {
+    state.settings.speed = Math.round(clampNum(state.settings.speed + delta, 1.2, 12.0, DEFAULT_SETTINGS.speed) * 10) / 10;
     applySettingsToEngineAndUi();
     saveSettings();
+  };
+  els.speedDecFastBtn.addEventListener('click', () => bumpSpeed(-0.5));
+  els.speedDecBtn.addEventListener('click', () => bumpSpeed(-0.1));
+  els.speedIncBtn.addEventListener('click', () => bumpSpeed(0.1));
+  els.speedIncFastBtn.addEventListener('click', () => bumpSpeed(0.5));
+
+  // 主题与掉落样式工坊事件
+  els.themePresetGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-play-theme]');
+    if (!card) return;
+    state.settings.playTheme = getPlayTheme(card.dataset.playTheme).id;
+    applySettingsToEngineAndUi();
+    saveSettings();
+    showToast(`已切换打歌主题：${getPlayTheme(state.settings.playTheme).name}`);
   });
-  els.speedIncBtn.addEventListener('click', () => {
-    state.settings.speed = Math.round(clampNum(state.settings.speed + 0.1, 1.2, 6.0, DEFAULT_SETTINGS.speed) * 10) / 10;
+  els.noteSkinGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-note-skin]');
+    if (!card) return;
+    state.settings.noteSkin = getNoteSkin(card.dataset.noteSkin).id;
     applySettingsToEngineAndUi();
     saveSettings();
+    showToast(`已切换掉落音符：${getNoteSkin(state.settings.noteSkin).name}`);
+  });
+  els.holdStyleGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-hold-style]');
+    if (!card) return;
+    state.settings.holdStyle = getHoldStyle(card.dataset.holdStyle).id;
+    applySettingsToEngineAndUi();
+    saveSettings();
+    showToast(`已切换长条样式：${getHoldStyle(state.settings.holdStyle).name}`);
+  });
+  els.sideAlertGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-side-alert]');
+    if (!card) return;
+    state.settings.sideAlertStyle = getSideAlertStyle(card.dataset.sideAlert).id;
+    applySettingsToEngineAndUi();
+    saveSettings();
+    showToast(`已切换侧键预警风格：${getSideAlertStyle(state.settings.sideAlertStyle).name}`);
+  });
+  els.themePreviewModeBtn.addEventListener('click', () => {
+    state.themePreviewMode = state.themePreviewMode === '6B' ? '4B' : '6B';
+    syncThemeStudioUi();
+    startThemePreviewLoop();
+  });
+  els.themeResetBtn.addEventListener('click', () => {
+    state.settings.playTheme = DEFAULT_VISUAL_STYLE.playTheme;
+    state.settings.noteSkin = DEFAULT_VISUAL_STYLE.noteSkin;
+    state.settings.holdStyle = DEFAULT_VISUAL_STYLE.holdStyle;
+    state.settings.sideAlertStyle = DEFAULT_VISUAL_STYLE.sideAlertStyle;
+    applySettingsToEngineAndUi();
+    saveSettings();
+    showToast('已恢复默认外观（森系枼绿 · 经典光条 · 流光丝带 · 经典警示牌）');
   });
   bindOffsetInput(els.offsetRange);
   els.hitVolumeRange.addEventListener('input', () => {
@@ -2817,27 +3207,33 @@ function bindUiEvents() {
       return;
     }
 
-    // 跨组冲突校验：side 与 4B/6B 不可重键
-    if (group === 'side') {
-      if (state.settings.keyBindings['4B'].includes(code) || state.settings.keyBindings['6B'].includes(code)) {
-        els.keybindHintText.textContent = `按键 ${formatKeyCodeShort(code)} 已被 4B/6B 主轨占用，请换一个按键或先修改主轨键位。`;
-        return;
-      }
-    } else if (state.settings.keyBindings.side.includes(code)) {
-      els.keybindHintText.textContent = `按键 ${formatKeyCodeShort(code)} 已被左右侧轨占用，请换一个按键或先修改侧轨键位。`;
-      return;
-    }
+    // 4B 与 6B 键位完全独立命名空间：改 4B（含 side4B）绝不与 6B（含 side6B）冲突！
+    const is4BNamespace = group === '4B' || group === 'side4B';
+    const peerGroup = is4BNamespace
+      ? (group === '4B' ? 'side4B' : '4B')
+      : (group === '6B' ? 'side6B' : '6B');
+    const modeTag = is4BNamespace ? '4B' : '6B';
 
-    // 同组冲突自动互换（例如 4B 内把 D 改成 F 时，自动 D ↔ F）
+    const labelOf = (grp, idx) => {
+      if (grp === 'side4B') return idx === 0 ? '4B 左' : '4B 右';
+      if (grp === 'side6B') return idx === 0 ? '6B 左' : '6B 右';
+      return `${grp} L${idx + 1}`;
+    };
+
     const groupArr = state.settings.keyBindings[group];
+    const peerArr = state.settings.keyBindings[peerGroup];
     const prevCode = groupArr[index];
     const sameGroupDupIdx = groupArr.findIndex((c, i) => i !== index && c === code);
-    let msg = `已绑定为 ${formatKeyCodeShort(code)} 并保存。`;
+    const peerDupIdx = peerArr.findIndex((c) => c === code);
+    let msg = `已将 ${labelOf(group, index)} 绑定为 ${formatKeyCodeShort(code)} 并保存。`;
     if (sameGroupDupIdx >= 0) {
       groupArr[sameGroupDupIdx] = prevCode;
       groupArr[index] = code;
-      const slotNames = group === 'side' ? ['左侧', '右侧'] : Array.from({ length: groupArr.length }, (_, i) => `L${i + 1}`);
-      msg = `已将 ${slotNames[index]} 与 ${slotNames[sameGroupDupIdx]} 互换（${formatKeyCodeShort(code)} ↔ ${formatKeyCodeShort(prevCode)}）并保存。`;
+      msg = `已在 ${modeTag} 内互换 ${labelOf(group, index)} 与 ${labelOf(group, sameGroupDupIdx)}（${formatKeyCodeShort(code)} ↔ ${formatKeyCodeShort(prevCode)}）。`;
+    } else if (peerDupIdx >= 0) {
+      peerArr[peerDupIdx] = prevCode;
+      groupArr[index] = code;
+      msg = `已在 ${modeTag} 内互换 ${labelOf(group, index)} 与 ${labelOf(peerGroup, peerDupIdx)}（${formatKeyCodeShort(code)} ↔ ${formatKeyCodeShort(prevCode)}）。`;
     } else {
       groupArr[index] = code;
     }
@@ -2887,7 +3283,7 @@ function bindUiEvents() {
   });
   els.editorLevelInput.addEventListener('change', () => {
     if (!editor.chart) return;
-    const lvl = clampNum(els.editorLevelInput.value, 1, 15, 6);
+    const lvl = clampNum(els.editorLevelInput.value, 1, 18, 6);
     els.editorLevelInput.value = String(lvl);
     editor.setLevel(lvl);
     syncActiveHeader();

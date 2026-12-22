@@ -173,7 +173,7 @@ export function normalizeChart(raw) {
     platform,
     mode,
     difficulty: String(raw?.difficulty || 'NORMAL').toUpperCase(),
-    level: Math.max(1, Math.min(15, Math.round(Number(raw?.level) || 6))),
+    level: Math.max(1, Math.min(18, Math.round(Number(raw?.level) || 6))),
     bpm,
     offsetMs: Math.round(offsetMs * 10) / 10,
     durationMs: Math.round(durationMs),
@@ -204,6 +204,26 @@ export function normalizeChart(raw) {
   }
   if (raw?.audioSha256 !== undefined && String(raw.audioSha256).trim()) {
     result.audioSha256 = String(raw.audioSha256).trim();
+  }
+  if (Array.isArray(raw?.scrollChanges) && raw.scrollChanges.length > 0) {
+    const byTime = new Map();
+    for (const sc of raw.scrollChanges) {
+      if (!sc || typeof sc !== 'object') continue;
+      const tRaw = Number(sc.timeMs);
+      const mRaw = Number(sc.speedMult);
+      if (!Number.isFinite(tRaw) || !Number.isFinite(mRaw)) continue;
+      const timeMs = Math.max(0, Math.min(durationMs, Math.round(tRaw)));
+      const speedMult = Math.round(Math.max(0.4, Math.min(2.5, mRaw)) * 100) / 100;
+      const entry = { timeMs, speedMult };
+      if (sc.label !== undefined && String(sc.label).trim()) {
+        entry.label = String(sc.label).trim().slice(0, 24);
+      }
+      byTime.set(timeMs, entry);
+    }
+    const normalizedSv = [...byTime.values()].sort((a, b) => a.timeMs - b.timeMs);
+    if (normalizedSv.length > 0) {
+      result.scrollChanges = normalizedSv;
+    }
   }
   return result;
 }
@@ -307,6 +327,22 @@ export function validateChart(chart) {
       if (active > 2 && ev.time !== reportedTime) {
         reportedTime = ev.time;
         errors.push(`M8 在 ${ev.time}ms 同时需要 ${active} 根手指（上限 2 指）`);
+      }
+    }
+  }
+  if (chart.scrollChanges !== undefined) {
+    if (!Array.isArray(chart.scrollChanges)) {
+      errors.push('scrollChanges 必须是数组');
+    } else {
+      for (const sc of chart.scrollChanges) {
+        const t = Number(sc?.timeMs);
+        const m = Number(sc?.speedMult);
+        if (!Number.isFinite(t) || t < 0 || t > chart.durationMs) {
+          errors.push(`变速节点时间越界: ${sc?.timeMs}ms`);
+        }
+        if (!Number.isFinite(m) || m < 0.4 || m > 2.5) {
+          errors.push(`变速倍率越界: ${sc?.speedMult}（合法范围 0.4..2.5）`);
+        }
       }
     }
   }
@@ -468,7 +504,14 @@ export function canonicalSongKeyOf(songOrChart) {
   ).trim();
 }
 
+const CHART_DATA_VERSION = 'v6';
 const _packCache = new Map(); // resolvedPackUrl -> Promise<packPayload>
+
+function withChartVersion(url) {
+  const s = String(url || '').trim();
+  if (!s || /^(?:https?:|blob:|data:)/i.test(s) || s.includes('?')) return s;
+  return `${s}?v=${CHART_DATA_VERSION}`;
+}
 
 export function clearPackCache() {
   _packCache.clear();
@@ -477,7 +520,7 @@ export function clearPackCache() {
 export async function loadChartManifest(url, options = {}) {
   const targetPlatform = options.platform || detectPlatform();
   const targetUrl =
-    url || (targetPlatform === 'mobile' ? 'charts/index-mobile.json' : 'charts/index-pc.json');
+    url || withChartVersion(targetPlatform === 'mobile' ? 'charts/index-mobile.json' : 'charts/index-pc.json');
   let res;
   try {
     res = await fetch(targetUrl);
@@ -528,8 +571,8 @@ export async function loadChartManifest(url, options = {}) {
 function resolveChartAssetUrl(rawPath) {
   const p = String(rawPath || '').trim();
   if (!p) return '';
-  if (/^(?:https?:|\/|\.\.\/|blob:|data:|charts\/)/i.test(p)) return p;
-  return `charts/${p.replace(/^\.?\//, '')}`;
+  if (/^(?:https?:|\/|\.\.\/|blob:|data:|charts\/)/i.test(p)) return withChartVersion(p);
+  return withChartVersion(`charts/${p.replace(/^\.?\//, '')}`);
 }
 
 export async function loadChartData(meta) {

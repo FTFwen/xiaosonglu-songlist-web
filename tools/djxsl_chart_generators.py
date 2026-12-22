@@ -344,13 +344,15 @@ def detect_bpm_and_offset_fast(
 
     best_offset = 0.0
     best_phase_score = -1.0
+    # STFT Hann 窗（n_fft=1024, hop=512）帧中心位于 i*hop + hop，需扣除半窗中心偏移避免谱面系统偏早
+    half_win_ms = hop_ms
     xs = np.arange(nov.size, dtype=np.float64)
     for off in np.arange(0.0, beat_ms, 2.0):
-        idx_f = (beat_grid + off) / hop_ms
+        idx_f = np.maximum(0.0, (beat_grid + off - half_win_ms) / hop_ms)
         valid = idx_f < (nov.size - 1)
         idx_v = idx_f[valid]
         s = float(np.sum(np.interp(idx_v, xs, nov)))
-        half_f = (beat_grid[valid] + off + beat_ms * 0.5) / hop_ms
+        half_f = np.maximum(0.0, (beat_grid[valid] + off + beat_ms * 0.5 - half_win_ms) / hop_ms)
         half_v = half_f[half_f < (nov.size - 1)]
         if half_v.size:
             s += 0.45 * float(np.sum(np.interp(half_v, xs, nov)))

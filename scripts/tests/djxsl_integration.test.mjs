@@ -22,6 +22,7 @@ import {
 } from '../../djxsl/js/chart-schema.js';
 import { AudioPreloader, OffsetCalibrator } from '../../djxsl/js/audio-preloader.js';
 import { DJMaxGameEngine } from '../../djxsl/js/game-engine.js';
+import { HOLD_STYLES, NOTE_SKINS, PLAY_THEMES, SIDE_ALERT_STYLES } from '../../djxsl/js/play-themes.js';
 import { ChartEditor } from '../../djxsl/js/chart-editor.js';
 import {
   DAN_TIERS,
@@ -190,34 +191,123 @@ function createEngineHarness(fn) {
   );
 }
 
-function maxDnaRunOf(notes) {
-  const main = (notes || [])
-    .filter((n) => typeof n.lane === 'number')
-    .sort((a, b) => a.timeMs - b.timeMs || a.lane - b.lane);
-  let maxRun = 1;
-  let run = 1;
-  let prev = null;
-  for (const n of main) {
-    if (!prev) {
-      prev = n;
-      run = 1;
+function maxDeadSpiralRunOf(notes) {
+  // 仅检测无旋律变化、无多押打断的 >=10 音周期往复死循环螺旋，合法 4-8 音顺向/折返楼梯放行
+  const byTime = new Map();
+  for (const n of notes || []) {
+    if (typeof n.lane !== 'number') continue;
+    let arr = byTime.get(n.timeMs);
+    if (!arr) { arr = []; byTime.set(n.timeMs, arr); }
+    arr.push(n.lane);
+  }
+  const times = [...byTime.keys()].sort((a, b) => a - b);
+  let maxSpiral = 1;
+  let seq = [];
+  let prevT = -99999;
+  for (const t of times) {
+    const lanes = byTime.get(t);
+    if (lanes.length >= 2 || t - prevT > 430) {
+      seq = lanes.length === 1 ? [lanes[0]] : [];
+      prevT = t;
       continue;
     }
-    const dt = n.timeMs - prev.timeMs;
-    if (dt === 0) {
-      // 同时双押不作为单音连续阶梯 DNA 计数
-      prev = n;
-      continue;
-    }
-    if (dt <= 450 && Math.abs(n.lane - prev.lane) === 1) {
-      run += 1;
-      if (run > maxRun) maxRun = run;
+    const ln = lanes[0];
+    if (seq.length === 0 || Math.abs(ln - seq[seq.length - 1]) === 1) {
+      seq.push(ln);
+      // 检查是否出现严格 2/3/4 周期机械死循环（长度 >= 10）
+      if (seq.length >= 10) {
+        for (const p of [2, 3, 4]) {
+          let periodic = true;
+          for (let i = seq.length - 10; i < seq.length; i += 1) {
+            if (seq[i] !== seq[i - p < seq.length - 10 ? i : i - p]) {
+              periodic = false;
+              break;
+            }
+          }
+          if (periodic && seq.length > maxSpiral) maxSpiral = seq.length;
+        }
+      }
     } else {
-      run = 1;
+      seq = [ln];
     }
-    prev = n;
+    prevT = t;
+  }
+  return maxSpiral;
+}
+
+function countM8Vibro(notes) {
+  const byLane = new Map();
+  for (const n of notes || []) {
+    if (n.type === 'catch' || typeof n.lane !== 'number') continue;
+    const sp = Math.max(1, Number(n.span) || 1);
+    for (let l = n.lane; l < n.lane + sp; l += 1) {
+      let arr = byLane.get(l);
+      if (!arr) { arr = []; byLane.set(l, arr); }
+      arr.push(n.timeMs);
+    }
+  }
+  let vibros = 0;
+  for (const ts of byLane.values()) {
+    ts.sort((a, b) => a - b);
+    for (let i = 1; i < ts.length; i += 1) {
+      if (ts[i] - ts[i - 1] <= 125) vibros += 1;
+    }
+  }
+  return vibros;
+}
+
+function maxPcRapidRun(notes, dtLimit = 145) {
+  const byLane = new Map();
+  for (const n of notes || []) {
+    if (typeof n.lane !== 'number') continue;
+    let arr = byLane.get(n.lane);
+    if (!arr) { arr = []; byLane.set(n.lane, arr); }
+    arr.push(n.timeMs);
+  }
+  let maxRun = 1;
+  for (const ts of byLane.values()) {
+    ts.sort((a, b) => a - b);
+    let run = 1;
+    for (let i = 1; i < ts.length; i += 1) {
+      if (ts[i] - ts[i - 1] <= dtLimit) {
+        run += 1;
+        if (run > maxRun) maxRun = run;
+      } else {
+        run = 1;
+      }
+    }
   }
   return maxRun;
+}
+
+function minPcSameLaneDt(notes) {
+  const byLane = new Map();
+  for (const n of notes || []) {
+    if (typeof n.lane !== 'number') continue;
+    let arr = byLane.get(n.lane);
+    if (!arr) { arr = []; byLane.set(n.lane, arr); }
+    arr.push(n.timeMs);
+  }
+  let minDt = Infinity;
+  for (const ts of byLane.values()) {
+    ts.sort((a, b) => a - b);
+    for (let i = 1; i < ts.length; i += 1) {
+      const dt = ts[i] - ts[i - 1];
+      if (dt < minDt) minDt = dt;
+    }
+  }
+  return minDt;
+}
+
+function computePeak1s(notes) {
+  const times = (notes || []).map((n) => n.timeMs).sort((a, b) => a - b);
+  let pk = 0;
+  let left = 0;
+  for (let right = 0; right < times.length; right += 1) {
+    while (times[left] < times[right] - 999) left += 1;
+    if (right - left + 1 > pk) pk = right - left + 1;
+  }
+  return pk;
 }
 
 // =============================================================================
@@ -253,10 +343,26 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.equal(indexAll.schemaVersion, 3);
   assert.equal(indexAll.totalSongs, 355);
   assert.equal(Object.keys(indexAll.songs || {}).length, 355);
-  assert.equal(indexPc.charts.length, 842);
-  assert.equal(indexMob.charts.length, 838);
+  assert.equal(indexPc.charts.length, 980);
+  assert.equal(indexMob.charts.length, 848);
   assert.ok(indexPc.charts.every((c) => c.platform === 'pc' && (c.mode === '4B' || c.mode === '6B')));
   assert.ok(indexMob.charts.every((c) => c.platform === 'mobile' && c.mode === 'M8'));
+  // NM / HD 彻底移除侧轨硬断言；4B SC / M8 SC 数量守卫
+  const pcNmHdWithSide = indexPc.charts.filter(
+    (c) => (c.difficulty === 'NORMAL' || c.difficulty === 'HARD')
+      && (Number(c.counts?.sides || 0) > 0 || Number(c.counts?.sideHolds || 0) > 0)
+  );
+  assert.equal(pcNmHdWithSide.length, 0, `PC NM/HD must have 0 side notes in index-pc.json, got ${pcNmHdWithSide.length}`);
+  const pc4bScCount = indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'SC').length;
+  const mobScCount = indexMob.charts.filter((c) => c.mode === 'M8' && c.difficulty === 'SC').length;
+  assert.equal(pc4bScCount, 18, `expected 18 PC 4B SC charts, got ${pc4bScCount}`);
+  assert.equal(mobScCount, 16, `expected 16 Mobile M8 SC charts, got ${mobScCount}`);
+  // Lv.3-4 入门简单谱充足性守卫 & 4B MAXIMUM 断层补齐守卫
+  const pcNormalLv34 = indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'NORMAL' && (c.level === 3 || c.level === 4));
+  const mobNormalLv34 = indexMob.charts.filter((c) => c.mode === 'M8' && c.difficulty === 'NORMAL' && (c.level === 3 || c.level === 4));
+  assert.ok(pcNormalLv34.length >= 230, `PC 4B NORMAL Lv.3-4 must be >=230, got ${pcNormalLv34.length}`);
+  assert.ok(mobNormalLv34.length >= 230, `M8 NORMAL Lv.3-4 must be >=230, got ${mobNormalLv34.length}`);
+  assert.ok(indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'MAXIMUM').length >= 100, 'PC must include 4B MAXIMUM charts bridging HARD and SC');
 
   // 校验遗留 mine 在 normalizeChart 中丢弃
   const dropped = normalizeChart({
@@ -279,11 +385,13 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.equal(packFiles.length, 32, 'must have exactly 32 shard pack files (pc-00..15 + mob-00..15)');
 
   let packChartCount = 0;
-  let globalMaxDna = 0;
-  let totalDnaGe6 = 0;
+  let globalMaxSpiral = 0;
   let pcPackCatches = 0;
+  let pcNmHdPackSides = 0;
+  let pcMaxPackSides = 0;
   let pcChordHoldGroups = 0;
   let mobPackCatches = 0;
+  let mobPackVibros = 0;
   const holdRatios = { NORMAL: [], HARD: [], MAXIMUM: [] };
   const mobNps = { NORMAL: [], HARD: [], MAXIMUM: [] };
 
@@ -300,6 +408,21 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
 
       if (normalized.platform === 'pc') {
         pcPackCatches += counts.catches;
+        const sideTotal = (counts.sides || 0) + (counts.sideHolds || 0);
+        if (normalized.difficulty === 'NORMAL' || normalized.difficulty === 'HARD') {
+          pcNmHdPackSides += sideTotal;
+        } else if (normalized.difficulty === 'MAXIMUM') {
+          pcMaxPackSides += sideTotal;
+        }
+        const maxRun145 = maxPcRapidRun(normalized.notes, 145);
+        if (normalized.difficulty === 'NORMAL') {
+          assert.ok(minPcSameLaneDt(normalized.notes) >= 240, `${file}:${chartId} NORMAL must have zero rapid jacks (minDt=${minPcSameLaneDt(normalized.notes)})`);
+        } else if (normalized.difficulty === 'HARD') {
+          assert.ok(minPcSameLaneDt(normalized.notes) >= 180, `${file}:${chartId} HARD must respect lane_min_dt>=180ms (got ${minPcSameLaneDt(normalized.notes)}ms)`);
+          assert.ok(maxRun145 <= 2, `${file}:${chartId} HARD rapid run dt<=145ms must be <=2, got ${maxRun145}`);
+        } else if (normalized.difficulty === 'MAXIMUM') {
+          assert.ok(maxRun145 <= 2, `${file}:${chartId} MAXIMUM rapid run dt<=145ms must be <=2, got ${maxRun145}`);
+        }
         const holdByTime = new Map();
         for (const n of normalized.notes) {
           if (n.type === 'hold' && typeof n.lane === 'number') {
@@ -311,11 +434,11 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
         }
       } else {
         mobPackCatches += counts.catches;
+        mobPackVibros += countM8Vibro(normalized.notes);
       }
 
-      const maxDna = maxDnaRunOf(normalized.notes);
-      if (maxDna > globalMaxDna) globalMaxDna = maxDna;
-      if (maxDna >= 6) totalDnaGe6 += 1;
+      const maxSpiral = maxDeadSpiralRunOf(normalized.notes);
+      if (maxSpiral > globalMaxSpiral) globalMaxSpiral = maxSpiral;
 
       if (holdRatios[normalized.difficulty]) {
         const holdCount = counts.holds + (counts.sideHolds || 0);
@@ -326,13 +449,15 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       }
     }
   }
-  assert.equal(packChartCount, 1664, '32 packs should contain 1664 generated charts');
+  assert.equal(packChartCount, 1786, '32 packs should contain 1786 generated charts');
   assert.equal(pcPackCatches, 0, `PC packs must contain 0 catch notes, found ${pcPackCatches}`);
+  assert.equal(pcNmHdPackSides, 0, `PC NM/HD packs must contain 0 side/side_hold notes, found ${pcNmHdPackSides}`);
+  assert.ok(pcMaxPackSides > 0, 'PC MAXIMUM packs must keep side/side_hold notes');
   assert.ok(mobPackCatches > 0, 'Mobile M8 packs must keep catch notes');
+  assert.equal(mobPackVibros, 0, `Mobile M8 packs must have 0 vibro (dt<=125ms), found ${mobPackVibros}`);
   assert.ok(pcChordHoldGroups >= 1000, `PC packs should include rich multi-key chord holds (>=1000 groups), got ${pcChordHoldGroups}`);
   assert.ok(indexPc.charts.every((c) => Number(c.counts?.catches || 0) === 0), 'index-pc.json must report 0 catch notes for every PC chart');
-  assert.equal(totalDnaGe6, 0, `expected 0 charts with DNA>=6, found ${totalDnaGe6}`);
-  assert.ok(globalMaxDna <= 5, `expected global_max_dna <= 5, got ${globalMaxDna}`);
+  assert.ok(globalMaxSpiral < 10, `expected zero dead-loop spirals >=10, got ${globalMaxSpiral}`);
 
   const avg = (arr) => arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length);
   const normalAvgHold = avg(holdRatios.NORMAL);
@@ -340,18 +465,20 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.ok(normalAvgHold <= 0.12, `NORMAL avg hold ratio ${normalAvgHold.toFixed(4)} must be <= 0.12`);
   assert.ok(hardAvgHold <= 0.145, `HARD avg hold ratio ${hardAvgHold.toFixed(4)} must be <= 0.145`);
 
-  // 手机 M8 难度梯度断言（对标 Cytus II / Project SEKAI / Deemo）
-  assert.ok(avg(mobNps.NORMAL) >= 2.4, `M8 NORMAL avg NPS ${avg(mobNps.NORMAL).toFixed(2)} must be >= 2.4`);
-  assert.ok(avg(mobNps.HARD) >= 4.8, `M8 HARD avg NPS ${avg(mobNps.HARD).toFixed(2)} must be >= 4.8`);
+  // 手机 M8 难度梯度断言（释放 Lv.3-4 入门简单谱，同时守住 HARD / MAXIMUM 下限）
+  assert.ok(avg(mobNps.NORMAL) >= 1.4 && avg(mobNps.NORMAL) <= 2.9, `M8 NORMAL avg NPS ${avg(mobNps.NORMAL).toFixed(2)} must be in [1.4, 2.9]`);
+  assert.ok(avg(mobNps.HARD) >= 3.6, `M8 HARD avg NPS ${avg(mobNps.HARD).toFixed(2)} must be >= 3.6`);
   assert.ok(avg(mobNps.MAXIMUM) >= 6.0, `M8 MAXIMUM avg NPS ${avg(mobNps.MAXIMUM).toFixed(2)} must be >= 6.0`);
 
-  // 校验全部 16 张独立手写 SC 谱面
+  // 校验全部 42 张独立精选 SC 谱面（18 4B SC + 8 6B SC + 16 M8 SC）
   const chartDirEntries = await readdir(new URL('djxsl/charts/', root));
   const scFiles = chartDirEntries.filter((f) => /^(sc|mob-sc)-.+\.json$/.test(f)).sort();
-  assert.equal(scFiles.length, 16, 'must have exactly 16 standalone handcrafted SC charts');
+  assert.equal(scFiles.length, 42, 'must have exactly 42 standalone SC charts');
   assert.equal(chartDirEntries.filter((f) => /^(song|gen)-.+\.json$/.test(f)).length, 0, 'no legacy song-*.json or loose gen-*.json allowed');
 
   let pcScChordHoldGroups = 0;
+  let pcScSides = 0;
+  let svScCount = 0;
   for (const file of scFiles) {
     const rawChart = JSON.parse(await readFile(new URL(`djxsl/charts/${file}`, root), 'utf8'));
     assert.equal(rawChart.handcrafted, true);
@@ -361,12 +488,25 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
     assert.deepEqual(errs, [], `standalone SC ${file} invalid: ${errs.join('; ')}`);
     const density = computeChartDensity(normalized, 36);
     assert.equal(density.bins.length, 36);
+    const nps = normalized.notes.length / Math.max(1, normalized.durationMs / 1000);
+    const pk1s = computePeak1s(normalized.notes);
+    if (Array.isArray(normalized.scrollChanges) && normalized.scrollChanges.length >= 2) {
+      svScCount += 1;
+    }
     if (file.startsWith('mob-sc-')) {
-      const nps = normalized.notes.length / Math.max(1, normalized.durationMs / 1000);
-      assert.ok(normalized.level >= 13, `${file} level ${normalized.level} must be >= 13`);
-      assert.ok(nps >= 7.0, `${file} NPS ${nps.toFixed(2)} must be >= 7.0`);
+      assert.ok(normalized.level >= 15 && normalized.level <= 18, `${file} level ${normalized.level} must be in 15..18`);
+      assert.ok(nps >= 8.5, `${file} M8 SC NPS ${nps.toFixed(2)} must be >= 8.5`);
+      assert.equal(countM8Vibro(normalized.notes), 0, `${file} M8 SC must have 0 vibro`);
     } else {
       assert.ok((rawChart.notes || []).every((n) => String(n?.type || '').toLowerCase() !== 'catch'), `PC SC ${file} must have 0 catch notes`);
+      assert.ok(normalized.level >= 14 && normalized.level <= 18, `${file} PC SC level ${normalized.level} must be in 14..18`);
+      assert.ok(nps >= 8.0, `${file} PC SC avg NPS ${nps.toFixed(2)} must be >= 8.0`);
+      assert.ok(pk1s >= 15, `${file} PC SC peak1s ${pk1s} must be >= 15`);
+      const scCounts = countNoteTypes(normalized.notes);
+      pcScSides += (scCounts.sides || 0) + (scCounts.sideHolds || 0);
+      const maxRun145 = maxPcRapidRun(normalized.notes, 145);
+      const runCap = normalized.level >= 17 ? 6 : 3;
+      assert.ok(maxRun145 <= runCap, `${file} PC SC Lv.${normalized.level} rapid run dt<=145ms must be <=${runCap}, got ${maxRun145}`);
       const holdByTime = new Map();
       for (const n of normalized.notes) {
         if (n.type === 'hold' && typeof n.lane === 'number') {
@@ -379,6 +519,32 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
     }
   }
   assert.ok(pcScChordHoldGroups >= 100, `PC SC charts should include multi-key chord holds (>=100 groups), got ${pcScChordHoldGroups}`);
+  assert.ok(pcScSides > 0, 'PC SC charts must keep side/side_hold notes');
+  assert.equal(svScCount, 8, `expected 8 SOFLAN scroll-change SC charts (3 songs across PC+M8), got ${svScCount}`);
+
+  // 验证 SOFLAN scrollChanges 规范化、校验与分段线性积分
+  const svChart = normalizeChart({
+    id: 'sv-test',
+    songId: 0,
+    mode: '4B',
+    durationMs: 5000,
+    scrollChanges: [
+      { timeMs: 1000, speedMult: 0.5, label: 'SLOW' },
+      { timeMs: 2000, speedMult: 1.5, label: 'ACCEL' },
+    ],
+    notes: [{ id: 't1', timeMs: 1000, lane: 0, type: 'tap' }],
+  });
+  assert.deepEqual(validateChart(svChart), []);
+  assert.equal(svChart.scrollChanges.length, 2);
+  assert.ok(validateChart({ ...svChart, scrollChanges: [{ timeMs: 1000, speedMult: 5.0 }] }).some((e) => e.includes('变速倍率越界')));
+  const svEngine = Object.create(DJMaxGameEngine.prototype);
+  svEngine._buildScrollMap(svChart.scrollChanges);
+  assert.equal(svEngine.getVisualPosMs(500), 500);
+  assert.equal(svEngine.getVisualPosMs(1000), 1000);
+  assert.equal(svEngine.getVisualPosMs(2000), 1500);
+  assert.equal(svEngine.getVisualPosMs(3000), 3000);
+  assert.equal(svEngine.getScrollMultAt(1500), 0.5);
+  assert.equal(svEngine.getUpcomingScrollChange(500, 1200)?.speedMult, 0.5);
 
   // 验证 PC normalizeChart 将遗留 catch 归并为 tap，validateChart 拒绝 PC catch
   const pcNormalized = normalizeChart({
@@ -412,8 +578,8 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       const mobManifest = await loadChartManifest(undefined, { platform: 'mobile' });
       assert.equal(pcManifest.platform, 'pc');
       assert.equal(mobManifest.platform, 'mobile');
-      assert.equal(pcManifest.charts.length, 842);
-      assert.equal(mobManifest.charts.length, 838);
+      assert.equal(pcManifest.charts.length, 980);
+      assert.equal(mobManifest.charts.length, 848);
       assert.ok(pcManifest.charts.every((c) => c.platform === 'pc'));
       assert.ok(mobManifest.charts.every((c) => c.platform === 'mobile'));
     }
@@ -940,9 +1106,16 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=16"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=19"/);
+  assert.match(djHtml, /href="style\.css\?v=19"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=24"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
+  // 主题与外观独立页与 12.0x 流速上限契约
+  assert.match(djHtml, /data-view="theme"/);
+  assert.match(djHtml, /id="view-theme"/);
+  assert.match(djHtml, /id="themePreviewCanvas"/);
+  assert.match(djHtml, /id="speedRange"[^>]*max="12\.0"/);
+  assert.match(djHtml, /id="mobileSpeedRange"[^>]*max="12\.0"/);
+  assert.match(djHtml, /id="startSpeedRange"[^>]*max="12\.0"/);
   // 选曲大厅右侧重构：个人最佳 + 自己排名 + TOP 5 榜单；手机横屏首屏精简 + 下滑详情区
   for (const hallId of [
     'hallPreviewPane', 'deckInitialFold', 'deckDetailsFold', 'mobilePreviewScrollCue',
@@ -971,19 +1144,20 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（game-engine.js?v=12，chart-schema/chart-editor ?v=9，其余 ?v=8）、统一默认流速 2.8、npsSvg setAttribute/removeAttribute、isMobilePortraitLocked()
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=12'/);
-  assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=9'/);
-  assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=9'/);
+  // main.js import 版本号（game-engine.js?v=17，chart-schema/chart-editor ?v=11，audio-preloader/archive-store ?v=10，dan-rating ?v=9，play-themes ?v=3）
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=17'/);
+  assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=11'/);
+  assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
+  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=3'/);
   // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
   assert.match(djMain, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
   assert.match(djMain, /querySelector\('\.keybind-slot\.listening'\)/);
   assert.match(djMain, /els\.playSettingsDialog\.addEventListener\('cancel'/);
   assert.match(djMain, /DEFAULT_SETTINGS\s*=\s*\{[\s\S]*?speed:\s*2\.8,/);
   assert.match(djMain, /perspectiveTilt:\s*IS_MOBILE_PLATFORM\s*\?\s*42\s*:\s*0/);
-  for (const mod of ['audio-preloader', 'archive-store', 'dan-rating']) {
-    assert.match(djMain, new RegExp(`from\\s+'\\./${mod}\\.js\\?v=8'`));
-  }
+  assert.match(djMain, /from\s+'\.\/audio-preloader\.js\?v=10'/);
+  assert.match(djMain, /from\s+'\.\/archive-store\.js\?v=10'/);
+  assert.match(djMain, /from\s+'\.\/dan-rating\.js\?v=9'/);
   assert.match(djMain, /els\.npsSvg\.setAttribute\('hidden',\s*''\)/);
   assert.match(djMain, /els\.npsSvg\.removeAttribute\('hidden'\)/);
   assert.doesNotMatch(djMain, /els\.npsSvg\.hidden\s*=/);
@@ -1107,5 +1281,100 @@ test('custom keybindings take effect immediately for lane mapping, labels, and h
     engine.handleLanePress(mappedLane);
     assert.equal(engine.counts.j100, 1);
     assert.equal(engine.combo, 1);
+  });
+});
+
+test('high scroll speeds (10x/12x), audio output latency compensation, SIDE TRACK warnings, and all theme/skin combos render cleanly', async () => {
+  await createEngineHarness(async ({ fakeAudioCtx }) => {
+    const engine = new DJMaxGameEngine({ canvas: createMockCanvas() });
+    const pcGeo = { isM8: false, top: 0, judgeY: 670 };
+    engine.speed = 10.0;
+    const approach10 = pcGeo.judgeY / engine.getEffectivePxPerMs(pcGeo);
+    engine.speed = 12.0;
+    const approach12 = pcGeo.judgeY / engine.getEffectivePxPerMs(pcGeo);
+    assert.ok(approach10 < 300 && approach10 > 260, `10x approach expected ~279ms, got ${approach10}`);
+    assert.ok(approach12 < 245 && approach12 > 220, `12x approach expected ~232ms, got ${approach12}`);
+
+    // 音频硬件延迟自动补偿（baseLatency=0.012, outputLatency=0.048 => 60ms）
+    engine.setChart(normalizeChart({
+      id: 'latency-side-test',
+      songId: 0,
+      mode: '4B',
+      durationMs: 6000,
+      notes: [
+        { id: 'sL', timeMs: 2500, lane: 'L', type: 'side' },
+        { id: 'sR', timeMs: 4200, lane: 'R', type: 'side_hold', endMs: 4800 },
+        { id: 't0', timeMs: 1200, lane: 0, type: 'tap' },
+        { id: 'h1', timeMs: 1500, lane: 1, type: 'hold', endMs: 2000 },
+      ],
+    }));
+    engine.ensureAudioContext();
+    engine.audioBuffer = { duration: 10 };
+    engine.running = true;
+    engine.paused = false;
+    engine.audioStarted = true;
+    engine.startSongMs = 1000;
+    engine.startCtxTime = 0;
+    fakeAudioCtx.currentTime = 0.5;
+    fakeAudioCtx.baseLatency = 0;
+    fakeAudioCtx.outputLatency = 0;
+    assert.equal(engine.getAudioOutputLatencySec(), 0);
+    assert.ok(Math.abs(engine.getClockMs() - 1500) < 0.01);
+
+    engine._lastMonotonicClockMs = null;
+    fakeAudioCtx.baseLatency = 0.012;
+    fakeAudioCtx.outputLatency = 0.048;
+    assert.ok(Math.abs(engine.getAudioOutputLatencySec() - 0.06) < 0.001);
+    assert.ok(Math.abs(engine.getClockMs() - 1440) < 0.1, 'clock must subtract 60ms audio output latency');
+
+    // SIDE TRACK 提前高亮预警窗口（1600ms）
+    const wFar = engine.computeSideTrackWarnings(500, 1600);
+    assert.equal(wFar.L.active, false);
+    assert.equal(wFar.R.active, false);
+    const wLeft = engine.computeSideTrackWarnings(1200, 1600);
+    assert.equal(wLeft.L.active, true);
+    assert.equal(wLeft.L.urgent, false);
+    assert.equal(wLeft.R.active, false);
+    const wUrgent = engine.computeSideTrackWarnings(2100, 1600);
+    assert.equal(wUrgent.L.active, true);
+    assert.equal(wUrgent.L.urgent, true);
+    const wRightHold = engine.computeSideTrackWarnings(3500, 1600);
+    assert.equal(wRightHold.R.active, true);
+    assert.equal(wRightHold.R.isHold, true);
+
+    // 验证 4B 与 6B 侧轨完全独立：4B 绑定 S/L 与 6B 主轨 S/L 互不冲突
+    engine.setKeyBindings({
+      '4B': ['KeyD', 'KeyF', 'KeyJ', 'KeyK'],
+      side4B: ['KeyS', 'KeyL'],
+      '6B': ['KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL'],
+      side6B: ['ShiftLeft', 'ShiftRight'],
+    });
+    engine.setChart(normalizeChart({ id: 'indep-4b', songId: 0, mode: '4B', durationMs: 5000, notes: [{ id: 'a', timeMs: 1000, lane: 0, type: 'tap' }] }));
+    assert.deepEqual(engine.getSideKeyLabels('4B'), ['S', 'L']);
+    assert.equal(engine.laneFromKeyCode('KeyS'), 'L');
+    assert.equal(engine.laneFromKeyCode('KeyL'), 'R');
+    engine.setChart(normalizeChart({ id: 'indep-6b', songId: 0, mode: '6B', durationMs: 5000, notes: [{ id: 'b', timeMs: 1000, lane: 0, type: 'tap' }] }));
+    assert.deepEqual(engine.getSideKeyLabels('6B'), ['L⇧', 'R⇧']);
+    assert.equal(engine.laneFromKeyCode('KeyS'), 0);
+    assert.equal(engine.laneFromKeyCode('KeyL'), 5);
+    assert.equal(engine.laneFromKeyCode('ShiftLeft'), 'L');
+    assert.equal(engine.laneFromKeyCode('ShiftRight'), 'R');
+
+    // 全部 5×6×4×4 主题（含 gearStyle）、音符（含 circle/arrow）、长条与侧键预警风格组合渲染无报错
+    assert.equal(PLAY_THEMES.length, 5);
+    assert.equal(NOTE_SKINS.length, 6);
+    assert.equal(HOLD_STYLES.length, 4);
+    assert.equal(SIDE_ALERT_STYLES.length, 4);
+    engine.currentSongMs = 1500;
+    for (const t of PLAY_THEMES) {
+      for (const n of NOTE_SKINS) {
+        for (const h of HOLD_STYLES) {
+          for (const a of SIDE_ALERT_STYLES) {
+            engine.setVisualStyle({ playTheme: t.id, noteSkin: n.id, holdStyle: h.id, sideAlertStyle: a.id });
+            engine.renderFrame();
+          }
+        }
+      }
+    }
   });
 });

@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <header class="topbar">
@@ -27,6 +27,7 @@
       <button type="button" class="mode-btn" data-view="play">游玩模式</button>
       <button type="button" class="mode-btn" data-view="editor">谱面编辑器</button>
       <button type="button" class="mode-btn" data-view="rank">排行与段位</button>
+      <button type="button" class="mode-btn pc-only-nav" data-view="theme">主题与外观</button>
     </nav>
 
     <div class="topbar-meta">
@@ -340,7 +341,7 @@
             <h3>暂停 · 快捷调整</h3>
             <label class="setting-row">
               <span>流速（Speed）: <strong id="mobileSpeedValue">2.8x</strong></span>
-              <input type="range" id="mobileSpeedRange" min="1.2" max="6.0" step="0.1" value="2.8">
+              <input type="range" id="mobileSpeedRange" min="1.2" max="12.0" step="0.1" value="2.8">
             </label>
             <label class="setting-row">
               <span>斜面透视（3D 倾角）: <strong id="mobileTiltValue">42°</strong></span>
@@ -379,7 +380,7 @@
             <div class="start-mobile-settings" id="startMobileSettings" hidden>
               <label class="setting-row compact-setting-row">
                 <span>流速：<strong id="startSpeedValue">2.8x</strong></span>
-                <input type="range" id="startSpeedRange" min="1.2" max="6.0" step="0.1" value="2.8">
+                <input type="range" id="startSpeedRange" min="1.2" max="12.0" step="0.1" value="2.8">
               </label>
               <label class="setting-row compact-setting-row">
                 <span>透视倾角：<strong id="startTiltValue">42°</strong></span>
@@ -490,8 +491,8 @@
           </div>
           <div class="field-grid">
             <label class="field-label">
-              <span>等级 (Lv.1-15)</span>
-              <input type="number" class="field-input" id="editorLevelInput" min="1" max="15" step="1" value="6">
+              <span>等级 (Lv.1-18)</span>
+              <input type="number" class="field-input" id="editorLevelInput" min="1" max="18" step="1" value="6">
             </label>
             <label class="field-label">
               <span>BPM</span>
@@ -679,6 +680,73 @@
         </div>
       </div>
     </section>
+
+    <!-- 视图 5：PC 端打歌主题与掉落样式工坊 -->
+    <section class="view-panel" id="view-theme" aria-label="打歌主题与掉落样式">
+      <div class="theme-studio-wrap">
+        <div class="theme-studio-header">
+          <div>
+            <h2>打歌主题与掉落外观</h2>
+            <p class="theme-studio-sub" id="themeActiveSummary">当前搭配：森系枼绿 · 经典光条 · 流光丝带</p>
+          </div>
+          <div class="theme-header-actions">
+            <button type="button" class="btn btn-sm" id="themeResetBtn">恢复默认外观</button>
+          </div>
+        </div>
+
+        <div class="theme-studio-body">
+          <div class="theme-config-pane">
+            <div class="theme-section-card">
+              <div class="theme-section-head">
+                <h3>打歌机台主题</h3>
+                <span>5 套预设 · 即时保存</span>
+              </div>
+              <div class="theme-option-grid theme-preset-grid" id="themePresetGrid" role="radiogroup" aria-label="打歌机台主题"></div>
+            </div>
+
+            <div class="theme-section-card">
+              <div class="theme-section-head">
+                <h3>掉落音符样式</h3>
+                <span>6 套造型 · 圆珠 / 箭头 / 宝石 / 光条</span>
+              </div>
+              <div class="theme-option-grid" id="noteSkinGrid" role="radiogroup" aria-label="掉落音符样式"></div>
+            </div>
+
+            <div class="theme-section-card">
+              <div class="theme-section-head">
+                <h3>长条与滑块样式</h3>
+                <span>4 套纹理 · Hold / Side Hold</span>
+              </div>
+              <div class="theme-option-grid" id="holdStyleGrid" role="radiogroup" aria-label="长条与滑块样式"></div>
+            </div>
+
+            <div class="theme-section-card">
+              <div class="theme-section-head">
+                <h3>侧键高亮预警风格</h3>
+                <span>4 套样式 · 最上层醒目提醒</span>
+              </div>
+              <div class="theme-option-grid" id="sideAlertGrid" role="radiogroup" aria-label="侧键高亮预警风格"></div>
+            </div>
+          </div>
+
+          <aside class="theme-preview-pane" aria-label="打歌主题实时动态预览">
+            <div class="theme-preview-toolbar">
+              <div class="theme-preview-title">
+                <span>实时机台预览</span>
+                <span class="theme-preview-badge">含 SIDE TRACK 预警</span>
+              </div>
+              <div class="theme-preview-controls">
+                <span class="theme-speed-tag" id="themePreviewSpeedLabel">2.8x</span>
+                <button type="button" class="btn btn-xs" id="themePreviewModeBtn">切换 6B</button>
+              </div>
+            </div>
+            <div class="theme-preview-stage">
+              <canvas id="themePreviewCanvas" aria-label="主题与掉落样式实时预览画布"></canvas>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 原生对话框 1：存档绑定 / 切换 / 新建 -->
@@ -783,11 +851,14 @@
           <div class="setting-inline-head">
             <label for="speedRange">流速（Speed）: <strong id="speedValue">2.8x</strong></label>
             <div class="speed-step-btns">
+              <button type="button" class="btn btn-xs" id="speedDecFastBtn" aria-label="大幅降低流速">-0.5</button>
               <button type="button" class="btn btn-xs" id="speedDecBtn" aria-label="降低流速">-0.1</button>
               <button type="button" class="btn btn-xs" id="speedIncBtn" aria-label="提高流速">+0.1</button>
+              <button type="button" class="btn btn-xs" id="speedIncFastBtn" aria-label="大幅提高流速">+0.5</button>
             </div>
           </div>
-          <input type="range" id="speedRange" min="1.2" max="6.0" step="0.1" value="2.8">
+          <input type="range" id="speedRange" min="1.2" max="12.0" step="0.1" value="2.8">
+          <span class="setting-scale-hint">支持 1.2x – 12.0x（高速下读谱更清晰，约 997ms → 232ms）</span>
         </div>
 
         <label class="setting-row">
@@ -802,6 +873,7 @@
             <button type="button" class="btn btn-xs" id="openOffsetCalibBtn">校准向导</button>
           </div>
           <input type="range" id="offsetRange" min="-200" max="200" step="5" value="0">
+          <span class="setting-scale-hint" id="audioLatencyHint">已自动补偿浏览器音频输出延迟 · 偏 SLOW 往右(+)，偏 FAST 往左(-)</span>
         </div>
 
         <label class="setting-row">
@@ -836,26 +908,26 @@
         <p class="dialog-sub" style="margin-bottom:6px;">点击轨道框后按下目标键盘按键即可绑定（Esc 保留用于暂停/关闭）。</p>
 
         <div class="keybind-groups">
-          <div class="keybind-group">
-            <div class="keybind-group-title">4B 主轨</div>
-            <div class="keybind-row" id="keybindRow4B"></div>
+          <div class="keybind-mode-card">
+            <div class="keybind-group-title">4B 模式键位（独立 · 不与 6B 冲突）</div>
+            <div class="keybind-sub-row">
+              <div class="keybind-row keybind-row-side" id="keybindRowSide4B"></div>
+              <div class="keybind-row" id="keybindRow4B"></div>
+            </div>
           </div>
-          <div class="keybind-group">
-            <div class="keybind-group-title">6B 主轨</div>
+          <div class="keybind-mode-card">
+            <div class="keybind-group-title">6B 模式键位（独立 · 不与 4B 冲突）</div>
             <div class="keybind-row" id="keybindRow6B"></div>
-          </div>
-          <div class="keybind-group">
-            <div class="keybind-group-title">左右侧轨 (Side)</div>
-            <div class="keybind-row" id="keybindRowSide"></div>
+            <div class="keybind-row keybind-row-side" id="keybindRowSide6B" style="margin-top:6px;"></div>
           </div>
         </div>
 
-        <div class="dialog-inline-hint" id="keybindHintText">提示：点击任意槽位开始监听按键。</div>
+        <div class="dialog-inline-hint" id="keybindHintText">提示：4B 与 6B 键位完全独立，同模式内按已用键会自动互换。</div>
 
         <div class="settings-legend-box" id="playKeyLegend">
-          <div id="keyLegend4B">4B 主轨：<kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd></div>
-          <div id="keyLegend6B">6B 主轨：<kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></div>
-          <div id="keyLegendSide">左右侧轨：<kbd>L⇧</kbd> / <kbd>R⇧</kbd>（漏按不断连）</div>
+          <div id="keyLegend4B">4B：<kbd>L⇧</kbd> | <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> | <kbd>R⇧</kbd></div>
+          <div id="keyLegend6B">6B：<kbd>L⇧</kbd> | <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> | <kbd>R⇧</kbd></div>
+          <div id="keyLegendSide" hidden>左右侧轨：<kbd>L⇧</kbd> / <kbd>R⇧</kbd>（漏按不断连）</div>
           <div class="key-legend-note">
             • <strong>双押长条 Hold</strong>：如 DF / JK 同按至尾端满分，提前松手仅判该轨 BREAK。<br>
             • <strong>Critical 黄金重音</strong>：±48ms 宽判 + 2.2× Fever 充能。
@@ -887,6 +959,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=19"></script>
+  <script type="module" src="js/main.js?v=24"></script>
 </body>
 </html>
