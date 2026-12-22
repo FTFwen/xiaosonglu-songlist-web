@@ -45,6 +45,13 @@ export const PRIMARY_DOCK_LINKS = Object.freeze([
     svgPath: 'M6 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v14h10V5H6zm5 3.5l2.5 3.5L11 15.5 8.5 12 11 8.5z',
   },
   {
+    id: 'djxsl',
+    label: 'DJ小松绿',
+    description: '小松绿音游打歌站',
+    url: 'https://viridis.love/djxsl/',
+    svgPath: 'M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2v-7H5v-1a7 7 0 0 1 14 0v1h-3v7h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9zm-2.5 11h1.4v4.5H9.5V14zm1.8-2.5h1.4v7h-1.4v-7zm1.8 2h1.4v5h-1.4v-5z',
+  },
+  {
     id: 'specimen',
     label: '标本馆',
     description: '小松绿线上标本馆',

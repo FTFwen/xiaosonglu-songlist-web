@@ -89,6 +89,7 @@ const SUBSITES = [
   { id: 'sub-buttons', title: '小松绿按钮墙', subtitle: 'viridis.love/buttons/ · 语音素材与音效按钮', url: 'https://viridis.love/buttons/', keywords: 'anniu buttons 语音' },
   { id: 'sub-memes', title: '小松绿烂梗库', subtitle: 'viridis.love/memes/ · 直播热梗与名场面', url: 'https://viridis.love/memes/', keywords: 'langeng memes 烂梗 梗库' },
   { id: 'sub-24xsl', title: '24 点小游戏', subtitle: 'viridis.love/24xsl/ · 休闲益智小游戏', url: 'https://viridis.love/24xsl/', keywords: '24dian game 游戏' },
+  { id: 'sub-djxsl', title: 'DJ小松绿', subtitle: 'viridis.love/djxsl/ · 小松绿音游打歌站', url: 'https://viridis.love/djxsl/', keywords: 'dj djxsl 音游 打歌 rhythm game 小松绿' },
   { id: 'sub-calc', title: '投喂计算器', subtitle: 'viridis.love/calc/ · B站舰长与礼物换算', url: 'https://viridis.love/calc/', keywords: 'touwei calc 投喂 计算器' },
   { id: 'sub-specimen', title: '小松绿标本馆', subtitle: 'viridis.website · 绿绿档案与周边资料', url: 'https://viridis.website', keywords: 'biaoben specimen 标本馆' },
   { id: 'sub-live', title: '小松绿 B站直播间', subtitle: 'live.bilibili.com/1727071052', url: 'https://live.bilibili.com/1727071052', keywords: 'zhibo live bilibili 直播' },
