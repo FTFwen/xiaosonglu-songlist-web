@@ -1114,8 +1114,8 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=24"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=29"/);
+  assert.match(djHtml, /href="style\.css\?v=25"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=31"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
   // 主题与外观独立页、机台底座 / 非直管 Fever 选配区与 12.0x 流速上限契约
   assert.match(djHtml, /data-view="theme"/);
@@ -1154,11 +1154,11 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（game-engine.js?v=22，play-themes ?v=6，chart-schema/chart-editor ?v=11，audio-preloader/archive-store ?v=10，dan-rating ?v=9）
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=22'/);
+  // main.js import 版本号（game-engine.js?v=24，play-themes ?v=8，chart-schema/chart-editor ?v=11，audio-preloader/archive-store ?v=10，dan-rating ?v=9）
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=24'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
-  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=6'/);
+  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=8'/);
   // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
   assert.match(djMain, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
   assert.match(djMain, /querySelector\('\.keybind-slot\.listening'\)/);

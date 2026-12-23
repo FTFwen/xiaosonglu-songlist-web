@@ -16,7 +16,7 @@ import {
   validateChart,
 } from './chart-schema.js?v=11';
 import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=10';
-import { DJMaxGameEngine } from './game-engine.js?v=22';
+import { DJMaxGameEngine } from './game-engine.js?v=24';
 import { ChartEditor, formatEditorStats } from './chart-editor.js?v=11';
 import {
   DECK_STYLES,
@@ -32,7 +32,7 @@ import {
   getNoteSkin,
   getPlayTheme,
   getSideAlertStyle,
-} from './play-themes.js?v=6';
+} from './play-themes.js?v=8';
 import {
   DJXSLArchiveStore,
   FAV_CURRENT_KEY,
