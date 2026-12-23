@@ -26,7 +26,8 @@ param(
     # viridis.love is served by nginx on the Aliyun ECS from a local mirror, because
     # the ECS -> Cloudflare hop is far too slow for large files. Refresh that mirror
     # after every successful upload so the site never lags a deployment.
-    [switch]$SkipEcsMirror
+    [switch]$SkipEcsMirror,
+    [switch]$CommittedOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,6 +40,19 @@ if (-not (Test-Path -LiteralPath $verificationHelpersPath -PathType Leaf)) { thr
 . $verificationHelpersPath
 . (Join-Path $PSScriptRoot 'deploy_git_helpers.ps1')
 $releaseCommit = if ($Deploy) { Assert-DeploymentGitCurrent -Root $rootPath }
+if ($CommittedOnly) {
+    $committedGuardPaths = @(
+        'wrangler.toml',
+        'data/xiaosonglu/audio_index.json',
+        'data/xiaosonglu/audio_asset_baseline.json',
+        'data/xiaosonglu/song_catalog.json'
+    )
+    $guardDirty = @(& git -C $rootPath status --porcelain -- @committedGuardPaths)
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect committed deployment manifests.' }
+    if ($guardDirty.Count -gt 0) {
+        throw "CommittedOnly deployment blocked: release manifest/config has uncommitted local changes ($($guardDirty -join '; '))."
+    }
+}
 $clashValuesPresent = @($ClashController, $ClashProxyGroup, $ClashProxyChoice) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
 $manageClashRoute = $clashValuesPresent.Count -gt 0
 if ($manageClashRoute -and $clashValuesPresent.Count -ne 3) {
@@ -51,13 +65,15 @@ if ($manageClashRoute -and [string]::IsNullOrWhiteSpace($HttpsProxy)) {
 # Direct deployment is supported, so it must fail closed on stale song derivations or
 # workshop mirrors just like the scheduled wrapper does.
 $nodeCommand = (Get-Command node -ErrorAction Stop).Source
-& $nodeCommand (Join-Path $rootPath 'scripts\build_xiaosonglu_song_data.mjs') '--root' $rootPath '--check' | Out-Host
-if ($LASTEXITCODE -ne 0) { throw 'Song-data build check failed; rebuild before deployment.' }
-& $nodeCommand (Join-Path $rootPath 'scripts\validate_song_data.mjs') '--root' $rootPath | Out-Host
-if ($LASTEXITCODE -ne 0) { throw 'Song-data validation failed; refusing deployment.' }
 $powershellCommand = (Get-Command powershell.exe -ErrorAction Stop).Source
-& $powershellCommand '-NoProfile' '-ExecutionPolicy' 'Bypass' '-File' (Join-Path $rootPath 'xsl-web-tools\sync_workspace_data.ps1') '-Check' '-Root' $rootPath | Out-Host
-if ($LASTEXITCODE -ne 0) { throw 'Workshop data mirror check failed; synchronize before deployment.' }
+if (-not $CommittedOnly) {
+    & $nodeCommand (Join-Path $rootPath 'scripts\build_xiaosonglu_song_data.mjs') '--root' $rootPath '--check' | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'Song-data build check failed; rebuild before deployment.' }
+    & $nodeCommand (Join-Path $rootPath 'scripts\validate_song_data.mjs') '--root' $rootPath | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'Song-data validation failed; refusing deployment.' }
+    & $powershellCommand '-NoProfile' '-ExecutionPolicy' 'Bypass' '-File' (Join-Path $rootPath 'xsl-web-tools\sync_workspace_data.ps1') '-Check' '-Root' $rootPath | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw 'Workshop data mirror check failed; synchronize before deployment.' }
+}
 
 # Populated after a successful upload when the ECS mirror is refreshed.
 $ecsMirror = $null
@@ -534,39 +550,41 @@ $overlaySubtrees = @(
     'workshop\js',
     'djxsl'
 )
-foreach ($subtree in $overlaySubtrees) {
-    $sourceDir = Join-Path $rootPath $subtree
-    if (-not (Test-Path -LiteralPath $sourceDir -PathType Container)) { throw "Required deployment overlay directory is missing: $subtree" }
-    $sourceDirItem = Get-Item -LiteralPath $sourceDir
-    if (($sourceDirItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
-        throw "Deployment overlay directory must not be a link or reparse point: $subtree"
-    }
-    $destDir = Join-Path $stagePath $subtree
-    if (Test-Path -LiteralPath $destDir) { Remove-Item -LiteralPath $destDir -Recurse -Force }
-    New-Item -ItemType Directory -Path $destDir -Force | Out-Null
-    foreach ($file in @(Get-ChildItem -LiteralPath $sourceDir -Recurse -File)) {
-        if (($file.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
-            throw "Deployment overlay file must not be a link or reparse point: $($file.FullName)"
+if (-not $CommittedOnly) {
+    foreach ($subtree in $overlaySubtrees) {
+        $sourceDir = Join-Path $rootPath $subtree
+        if (-not (Test-Path -LiteralPath $sourceDir -PathType Container)) { throw "Required deployment overlay directory is missing: $subtree" }
+        $sourceDirItem = Get-Item -LiteralPath $sourceDir
+        if (($sourceDirItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+            throw "Deployment overlay directory must not be a link or reparse point: $subtree"
         }
-        $relative = $file.FullName.Substring($rootPath.Length + 1)
-        if ($relative -like 'djxsl\audio-vault\*') { continue }
+        $destDir = Join-Path $stagePath $subtree
+        if (Test-Path -LiteralPath $destDir) { Remove-Item -LiteralPath $destDir -Recurse -Force }
+        New-Item -ItemType Directory -Path $destDir -Force | Out-Null
+        foreach ($file in @(Get-ChildItem -LiteralPath $sourceDir -Recurse -File)) {
+            if (($file.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+                throw "Deployment overlay file must not be a link or reparse point: $($file.FullName)"
+            }
+            $relative = $file.FullName.Substring($rootPath.Length + 1)
+            if ($relative -like 'djxsl\audio-vault\*') { continue }
+            $destination = Join-Path $stagePath $relative
+            $parent = Split-Path -Parent $destination
+            if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
+            Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+            $normalized = $relative.Replace('\', '/')
+            if ($overlayedSet.Add($normalized)) { $overlayed += $normalized }
+        }
+    }
+    foreach ($relative in $overlayRelativePaths) {
+        $source = Join-Path $rootPath $relative
+        if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Required deployment overlay is missing: $relative" }
         $destination = Join-Path $stagePath $relative
         $parent = Split-Path -Parent $destination
         if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
-        Copy-Item -LiteralPath $file.FullName -Destination $destination -Force
+        Copy-Item -LiteralPath $source -Destination $destination -Force
         $normalized = $relative.Replace('\', '/')
         if ($overlayedSet.Add($normalized)) { $overlayed += $normalized }
     }
-}
-foreach ($relative in $overlayRelativePaths) {
-    $source = Join-Path $rootPath $relative
-    if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Required deployment overlay is missing: $relative" }
-    $destination = Join-Path $stagePath $relative
-    $parent = Split-Path -Parent $destination
-    if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
-    Copy-Item -LiteralPath $source -Destination $destination -Force
-    $normalized = $relative.Replace('\', '/')
-    if ($overlayedSet.Add($normalized)) { $overlayed += $normalized }
 }
 foreach ($relative in $audioRelativePaths) {
     $source = Join-Path $rootPath $relative
@@ -580,12 +598,14 @@ foreach ($relative in $audioRelativePaths) {
 
 # Validate the assembled immutable stage, so a concurrent daily build cannot yield a
 # mixed overlay even though direct and scheduled entry points use different outer locks.
-foreach ($relative in @(
-    'data\xiaosonglu\audio_asset_baseline.json',
-    'data\xiaosonglu\ingestion_state.json',
-    'data\xiaosonglu\remote_baseline_manifest.json'
-)) {
-    Copy-Item -LiteralPath (Join-Path $rootPath $relative) -Destination (Join-Path $stagePath $relative) -Force
+if (-not $CommittedOnly) {
+    foreach ($relative in @(
+        'data\xiaosonglu\audio_asset_baseline.json',
+        'data\xiaosonglu\ingestion_state.json',
+        'data\xiaosonglu\remote_baseline_manifest.json'
+    )) {
+        Copy-Item -LiteralPath (Join-Path $rootPath $relative) -Destination (Join-Path $stagePath $relative) -Force
+    }
 }
 & $nodeCommand (Join-Path $rootPath 'scripts\build_xiaosonglu_song_data.mjs') '--root' $stagePath '--check' | Out-Host
 if ($LASTEXITCODE -ne 0) { throw 'Final staged song-data build check failed; refusing deployment.' }
@@ -598,9 +618,11 @@ if ($LASTEXITCODE -ne 0) { throw 'Final staged workshop mirror check failed; ref
 # current worktree snapshot. The helper rejects links/escapes and stages only the
 # explicit JSON/LRC/document allowlist plus referenced transient ASR evidence.
 $lyricsStageHelper = Join-Path $rootPath 'scripts\stage_lyrics_deploy.mjs'
-$lyricsOverlayJson = & $nodeCommand $lyricsStageHelper "--root=$rootPath" "--stage=$stagePath"
-if ($LASTEXITCODE -ne 0) { throw 'Lyrics deployment overlay failed; refusing deployment.' }
-foreach ($lyricRelative in ($lyricsOverlayJson | ConvertFrom-Json)) { $overlayed += [string]$lyricRelative }
+if (-not $CommittedOnly) {
+    $lyricsOverlayJson = & $nodeCommand $lyricsStageHelper "--root=$rootPath" "--stage=$stagePath"
+    if ($LASTEXITCODE -ne 0) { throw 'Lyrics deployment overlay failed; refusing deployment.' }
+    foreach ($lyricRelative in ($lyricsOverlayJson | ConvertFrom-Json)) { $overlayed += [string]$lyricRelative }
+}
 & $nodeCommand (Join-Path $rootPath 'scripts\validate_lyrics.mjs') "--root=$stagePath" | Out-Host
 if ($LASTEXITCODE -ne 0) { throw 'Final staged lyrics validation failed; refusing deployment.' }
 & $nodeCommand $lyricsStageHelper "--stage=$stagePath" '--prune-evidence' | Out-Host
@@ -665,7 +687,8 @@ function Assert-StagedHtmlLocalAssets {
     param(
         [Parameter(Mandatory = $true)][string]$StageRoot,
         [Parameter(Mandatory = $true)][string]$WorkspaceRoot,
-        [Parameter(Mandatory = $true)][string[]]$HtmlRelativePaths
+        [Parameter(Mandatory = $true)][string[]]$HtmlRelativePaths,
+        [switch]$SkipWorkspaceHashCheck
     )
     $resolvedStageRoot = [System.IO.Path]::GetFullPath($StageRoot).TrimEnd('\') + '\'
     $assetPattern = '(?i)<(?:link|script)\b[^>]*?\b(?:href|src)\s*=\s*["'']([^"''<>]+\.(?:css|js)(?:\?[^"''<>]*)?)["'']'
@@ -695,24 +718,26 @@ function Assert-StagedHtmlLocalAssets {
             if (-not (Test-Path -LiteralPath $fullCandidate -PathType Leaf)) {
                 throw "Final stage is missing local CSS/JS asset referenced by '$htmlRel': $assetRel"
             }
-            $workspaceCandidate = Join-Path $WorkspaceRoot $assetRel.Replace('/', '\')
-            if (Test-Path -LiteralPath $workspaceCandidate -PathType Leaf) {
-                $stagedHash = (Get-FileHash -LiteralPath $fullCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
-                $workspaceHash = (Get-FileHash -LiteralPath $workspaceCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
-                if ($stagedHash -ne $workspaceHash) {
-                    # git archive uses core.autocrlf=false (LF) while Windows checkouts may have CRLF.
-                    # Ignore pure CRLF/LF differences so real content edits are still rejected.
-                    $stagedText = [System.IO.File]::ReadAllText($fullCandidate, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
-                    $workspaceText = [System.IO.File]::ReadAllText($workspaceCandidate, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
-                    if ($stagedText -ne $workspaceText) {
-                        throw "Final stage has stale local CSS/JS asset referenced by '$htmlRel': $assetRel (working tree differs from staged copy)."
+            if (-not $SkipWorkspaceHashCheck) {
+                $workspaceCandidate = Join-Path $WorkspaceRoot $assetRel.Replace('/', '\')
+                if (Test-Path -LiteralPath $workspaceCandidate -PathType Leaf) {
+                    $stagedHash = (Get-FileHash -LiteralPath $fullCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
+                    $workspaceHash = (Get-FileHash -LiteralPath $workspaceCandidate -Algorithm SHA256).Hash.ToLowerInvariant()
+                    if ($stagedHash -ne $workspaceHash) {
+                        # git archive uses core.autocrlf=false (LF) while Windows checkouts may have CRLF.
+                        # Ignore pure CRLF/LF differences so real content edits are still rejected.
+                        $stagedText = [System.IO.File]::ReadAllText($fullCandidate, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
+                        $workspaceText = [System.IO.File]::ReadAllText($workspaceCandidate, [System.Text.Encoding]::UTF8).Replace("`r`n", "`n")
+                        if ($stagedText -ne $workspaceText) {
+                            throw "Final stage has stale local CSS/JS asset referenced by '$htmlRel': $assetRel (working tree differs from staged copy)."
+                        }
                     }
                 }
             }
         }
     }
 }
-Assert-StagedHtmlLocalAssets -StageRoot $stagePath -WorkspaceRoot $rootPath -HtmlRelativePaths @('index.html', 'buttons/index.html', '24xsl/index.html', 'memes/index.html', 'workshop/index.html', 'djxsl/index.html')
+Assert-StagedHtmlLocalAssets -StageRoot $stagePath -WorkspaceRoot $rootPath -HtmlRelativePaths @('index.html', 'buttons/index.html', '24xsl/index.html', 'memes/index.html', 'workshop/index.html', 'djxsl/index.html') -SkipWorkspaceHashCheck:$CommittedOnly
 
 $expectedStaticHashes = @{}
 foreach ($relative in @(
@@ -794,7 +819,8 @@ foreach ($relative in @(
     'djxsl/charts/mob-sc-63-shimo-gezhe-m8.json',
     'djxsl/charts/packs/pc-00.json',
     'djxsl/charts/packs/mob-00.json',
-    'djxsl/data/audio-metrics.json'
+    'djxsl/data/audio-metrics.json',
+    'data/specimen/index.json'
 )) {
     $staged = Join-Path $stagePath $relative.Replace('/', '\')
     if (-not (Test-Path -LiteralPath $staged -PathType Leaf)) { throw "Final stage is missing verification payload: $relative" }
@@ -923,12 +949,13 @@ if ($Deploy) {
     elseif (-not $wranglerCommand) { $status = 'skipped-missing-wrangler' }
     elseif (-not $contentChanged) { $status = 'verified-no-content-change' }
     else {
+        $commitDirtyFlag = if ($CommittedOnly) { '--commit-dirty=false' } else { '--commit-dirty=true' }
         $baseArguments = @() + $wranglerPrefix + @(
             'pages', 'deploy', '.',
             '--project-name', $ProjectName,
             '--branch', $Branch,
             '--commit-hash', $head,
-            '--commit-dirty=true'
+            $commitDirtyFlag
         )
         $deploymentAttemptSummaries = @()
         Push-Location $stagePath
@@ -1126,6 +1153,7 @@ $result = [ordered]@{
     projectName = $ProjectName
     branch = $Branch
     commitHash = $head
+    committedOnly = [bool]$CommittedOnly
     contentHash = $contentHash
     previousContentHash = $previousHash
     contentChanged = [bool]$contentChanged
