@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
   <header class="topbar">
@@ -296,14 +296,14 @@
           <aside class="pc-hud-judge-float" id="pcJudgeFloat" hidden aria-label="实时判定统计">
             <div class="hud-label">实时判定</div>
             <div class="judge-grid" id="hudJudgeGrid">
-              <div><span>MAX 100%</span><span id="cnt100">0</span></div>
-              <div><span>MAX 90%</span><span id="cnt90">0</span></div>
-              <div><span>MAX 80%</span><span id="cnt80">0</span></div>
-              <div><span>MAX 70%</span><span id="cnt70">0</span></div>
-              <div><span>MAX 50%</span><span id="cnt50">0</span></div>
-              <div><span>MAX 1%</span><span id="cnt1">0</span></div>
-              <div><span>BREAK</span><span id="cntBreak">0</span></div>
-              <div><span>SIDE MISS</span><span id="cntSideMiss">0</span></div>
+              <div><span class="judge-lbl-max">MAX 100%</span><span id="cnt100">0</span></div>
+              <div><span class="judge-lbl-perfect">PERFECT 90%</span><span id="cnt90">0</span></div>
+              <div><span class="judge-lbl-great">GREAT 80%</span><span id="cnt80">0</span></div>
+              <div><span class="judge-lbl-great">GREAT 70%</span><span id="cnt70">0</span></div>
+              <div><span class="judge-lbl-good">GOOD 50%</span><span id="cnt50">0</span></div>
+              <div><span class="judge-lbl-good">GOOD 1%</span><span id="cnt1">0</span></div>
+              <div><span class="judge-lbl-bad">BAD</span><span id="cntBreak">0</span></div>
+              <div><span class="judge-lbl-side">SIDE MISS</span><span id="cntSideMiss">0</span></div>
             </div>
           </aside>
         </div>
@@ -390,7 +390,7 @@
             <h2 id="startSongTitle">未选择曲目</h2>
             <p class="overlay-sub" id="startSongMeta">—</p>
             <p class="overlay-sub key-summary-line" id="startKeySummary">
-              4B: <strong>D F J K</strong> · 6B: <strong>S D F J K L</strong> · 左右侧轨：<strong>L⇧ / R⇧</strong>（漏按只扣准度不断连） · 支持<strong>多键同按长条（如 DF / JK）</strong>，按住至尾端满分，提前松手判 BREAK · 重音：主轨键（±48ms 宽判 + 2.2× Fever）
+              4B: <strong>D F J K</strong> · 6B: <strong>S D F J K L</strong> · 左右侧轨：<strong>L⇧ / R⇧</strong>（漏按只扣准度不断连） · 支持<strong>多键同按长条（如 DF / JK）</strong>，按住至尾端满分，提前松手判 BAD · 重音：主轨键（±58ms 宽判 + 2.2× Fever）
             </p>
 
             <!-- 玩法修饰器快捷切换 -->
@@ -894,7 +894,7 @@
             <div class="trainer-stat"><span class="ts-lbl">ACC</span><strong id="trainerHudAcc">100.00%</strong></div>
             <div class="trainer-stat"><span class="ts-lbl">COMBO</span><strong id="trainerHudCombo">0</strong></div>
             <div class="trainer-stat"><span class="ts-lbl">小节</span><strong id="trainerHudMeasure">0</strong></div>
-            <div class="trainer-stat is-brk"><span class="ts-lbl">BREAK</span><strong id="trainerHudBreak">0</strong></div>
+            <div class="trainer-stat is-brk"><span class="ts-lbl">BAD</span><strong id="trainerHudBreak">0</strong></div>
           </div>
           <div class="trainer-canvas-box" id="trainerCanvasBox">
             <canvas id="trainerCanvas" aria-label="键型练习实时轨道画布"></canvas>
@@ -980,7 +980,7 @@
               <input type="range" id="trainerSideDensityRange" min="0" max="1" step="0.05" value="0.5">
               <label class="checkbox-row">
                 <input type="checkbox" id="trainerStrictSideCheck" checked>
-                <span>漏侧轨直接计 BREAK</span>
+                <span>漏侧轨直接计 BAD</span>
               </label>
             </div>
             <label class="checkbox-row">
@@ -1291,8 +1291,8 @@
           <div id="keyLegend6B">6B：<kbd>L⇧</kbd> | <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> | <kbd>R⇧</kbd></div>
           <div id="keyLegendSide" hidden>左右侧轨：<kbd>L⇧</kbd> / <kbd>R⇧</kbd>（漏按不断连）</div>
           <div class="key-legend-note">
-            • <strong>双押长条 Hold</strong>：如 DF / JK 同按至尾端满分，提前松手仅判该轨 BREAK。<br>
-            • <strong>Critical 黄金重音</strong>：±48ms 宽判 + 2.2× Fever 充能。
+            • <strong>双押长条 Hold</strong>：如 DF / JK 同按至尾端满分，提前松手仅判该轨 BAD。<br>
+            • <strong>Critical 黄金重音</strong>：±58ms 宽判 + 2.2× Fever 充能。
           </div>
         </div>
       </div>
@@ -1362,7 +1362,7 @@
       </div>
       <div class="tutorial-card">
         <strong>③ Hold 长条规则</strong>
-        <p><strong>无尾判</strong>：按住到结尾即满分；若中途松开超过宽容时间则判 BREAK。</p>
+        <p><strong>无尾判</strong>：按住到结尾即满分；若中途松开超过宽容时间则判 BAD。</p>
       </div>
       <div class="tutorial-card">
         <strong>④ 重音 & Fever</strong>
@@ -1418,6 +1418,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=44"></script>
+  <script type="module" src="js/main.js?v=45"></script>
 </body>
 </html>

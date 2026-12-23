@@ -1155,8 +1155,8 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=38"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=44"/);
+  assert.match(djHtml, /href="style\.css\?v=39"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=45"/);
   assert.match(djHtml, /id="trainerVoicePackSelect"/);
   assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
@@ -1213,13 +1213,13 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js / index.html / game-engine.js / trainer-view.js 静态版本号契约（v0.9：play-themes.js?v=10，game-engine.js?v=31，trainer-view.js?v=8，trainer-engine.js?v=6，main.js?v=44）
+  // main.js / index.html / game-engine.js / trainer-view.js 静态版本号契约（v0.10：game-engine.js?v=32，trainer-view.js?v=9，trainer-engine.js?v=7，main.js?v=45）
   const djTrainerView = await readFile(new URL('djxsl/js/trainer-view.js', root), 'utf8');
   const djGameEngine = await readFile(new URL('djxsl/js/game-engine.js', root), 'utf8');
-  assert.match(djHtml, /src="js\/main\.js\?v=44"/);
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=31'/);
-  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=8'/);
-  assert.match(djTrainerView, /from\s+'\.\/trainer-engine\.js\?v=6'/);
+  assert.match(djHtml, /src="js\/main\.js\?v=45"/);
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=32'/);
+  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=9'/);
+  assert.match(djTrainerView, /from\s+'\.\/trainer-engine\.js\?v=7'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=12'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=10'/);
@@ -2289,7 +2289,7 @@ test('v0.8 failed holds (missed / early release / head BREAK) remain dimmed whil
       engine.audioStarted = true;
       engine.startSongMs = 1000;
       engine.startCtxTime = 0;
-      fakeAudioCtx.currentTime = 0.165; // abs=165ms -> BREAK (150..180ms)
+      fakeAudioCtx.currentTime = 0.185; // abs=185ms -> BREAK (175..195ms)
       engine.handleLanePress(2);
 
       const h1 = engine.notesState[0];
@@ -2525,4 +2525,197 @@ test('v0.9 mobile M8 scheme-A magenta-rose prism catch styling across all 4 them
   assert.doesNotMatch(playHitBody, /_playVoiceBuffer|_voiceBuffers/, 'trainer playHit must keep pure hitsound, voice is metronome-only');
   const playBeatBody = sourceBetween(taSrc, 'playBeat(', 'playHit(');
   assert.match(playBeatBody, /_playVoiceBuffer/, 'trainer playBeat metronome must retain Xiaosonglu voice');
+});
+
+test('v0.10 dual-platform judgement tiers (PC 5-word+% / Mobile M8 4-tier) with differentiated colors, VFX, and minimal mobile HUD', async () => {
+  await createEngineHarness(async ({ fakeAudioCtx }) => {
+    const engine = new DJMaxGameEngine({ canvas: createMockCanvas() });
+
+    // 1) PC 4B/6B 保留百分数细分 + 主流 5 档词（MAX / PERFECT / GREAT / GOOD / BAD）
+    assert.equal(engine.getJudgeWindowMaxMs(false), 195);
+    assert.equal(engine.matchTier(42, false, false).label, 'MAX 100%');
+    assert.equal(engine.matchTier(67, false, false).label, 'PERFECT 90%');
+    assert.equal(engine.matchTier(92, false, false).label, 'GREAT 80%');
+    assert.equal(engine.matchTier(117, false, false).label, 'GREAT 70%');
+    assert.equal(engine.matchTier(145, false, false).label, 'GOOD 50%');
+    assert.equal(engine.matchTier(175, false, false).label, 'GOOD 1%');
+    assert.equal(engine.matchTier(185, false, false).label, 'BAD');
+    assert.equal(engine.matchTier(58, true, false).label, 'CRITICAL!');
+
+    // 2) Mobile M8 经典 4 档（PERFECT / GREAT / GOOD / BAD，无百分数）
+    assert.equal(engine.getJudgeWindowMaxMs(true), 205);
+    const mPerf = engine.matchTier(55, false, true);
+    const mGreat = engine.matchTier(110, false, true);
+    const mGood = engine.matchTier(160, false, true);
+    const mBad = engine.matchTier(195, false, true);
+    assert.equal(mPerf.label, 'PERFECT');
+    assert.equal(mGreat.label, 'GREAT');
+    assert.equal(mGood.label, 'GOOD');
+    assert.equal(mBad.label, 'BAD');
+    assert.equal(engine.matchTier(70, true, true).label, 'CRITICAL!');
+
+    // 3) 4 档独立配色互不相同，且特效层级与粒子数显著区分
+    assert.equal(new Set([mPerf.color, mGreat.color, mGood.color, mBad.color]).size, 4, 'all 4 M8 tiers must have distinct colors');
+
+    const m8Chart = normalizeChart({
+      id: 'vfx-m8', songId: 0, mode: 'M8', durationMs: 6000,
+      notes: [
+        { id: 'n1', timeMs: 1000, lane: 1, span: 2, type: 'tap' },
+        { id: 'n2', timeMs: 2000, lane: 2, type: 'tap' },
+        { id: 'n3', timeMs: 3000, lane: 3, type: 'tap' },
+        { id: 'n4', timeMs: 4000, lane: 4, type: 'tap' },
+      ],
+    });
+    engine.setChart(m8Chart);
+    engine.reducedMotion = false;
+
+    // 手机端 M8 判定线抬升断言（避开曲面屏底边与手势区）
+    engine.perspectiveTilt = 0;
+    const flatPerspCheck = engine.computePerspectiveConfig(844, 390);
+    assert.ok(390 - flatPerspCheck.judgeScreenY >= 78, `M8 flat judgeY lift expected >=78px, got ${390 - flatPerspCheck.judgeScreenY}`);
+    engine.perspectiveTilt = 42;
+    const tiltPerspCheck = engine.computePerspectiveConfig(844, 390);
+    assert.ok(390 - tiltPerspCheck.judgeScreenY >= 74, `M8 tilted judgeY lift expected >=74px, got ${390 - tiltPerspCheck.judgeScreenY}`);
+
+    // 手机端 M8 打击特效收敛断言（宽音符 span=2 也不炸大光团，粒子数量与射程紧凑）
+    engine.particles = []; engine.hitFlares = [];
+    engine._triggerHitVfx(engine.notesState[0], mPerf, false);
+    const perfCount = engine.particles.length;
+    assert.equal(engine.hitFlares[0]?.double, true, 'PERFECT must render double concentric ring');
+    assert.equal(engine.hitFlares[0]?.intensity, 'perfect');
+    assert.equal(engine.hitFlares[0]?.isM8, true, 'M8 flare must be tagged compact mobile');
+    assert.ok(engine.hitFlares[0].laneW <= 48, `M8 flare laneW must stay compact (<=48px) even for span=2, got ${engine.hitFlares[0].laneW}`);
+    assert.ok(perfCount <= 6, `M8 PERFECT particle count must stay compact (<=6), got ${perfCount}`);
+
+    engine.particles = []; engine.hitFlares = [];
+    engine._triggerHitVfx(engine.notesState[1], mGreat, false);
+    const greatCount = engine.particles.length;
+    assert.equal(engine.hitFlares[0]?.double, false, 'GREAT must render single ring');
+    assert.equal(engine.hitFlares[0]?.intensity, 'great');
+
+    engine.particles = []; engine.hitFlares = [];
+    engine._triggerHitVfx(engine.notesState[2], mGood, false);
+    const goodCount = engine.particles.length;
+    assert.equal(engine.hitFlares[0]?.double, false, 'GOOD must render compact single ring');
+    assert.equal(engine.hitFlares[0]?.intensity, 'good');
+
+    assert.ok(perfCount > greatCount && greatCount > goodCount, `expected particle hierarchy perf(${perfCount}) > great(${greatCount}) > good(${goodCount})`);
+
+    engine.particles = []; engine.hitFlares = [];
+    engine._triggerBadVfx(engine.notesState[3]);
+    assert.equal(engine.hitFlares[0]?.intensity, 'bad', 'BAD must emit bad X-crack flare');
+    assert.ok(engine.particles.length >= 2 && engine.particles.length <= 3, `M8 BAD must emit 2 compact downward shards, got ${engine.particles.length}`);
+    assert.ok(engine.particles.every((p) => p.vy > 0 && p.shape === 'shard'), 'BAD shards must fall downward');
+
+    // 验证 normal / reducedMotion 两种模式下 renderFrame() 均可正常绘制 4 档 + BAD 特效
+    for (const reduced of [false, true]) {
+      engine.reducedMotion = reduced;
+      engine.particles = []; engine.hitFlares = [];
+      engine._triggerHitVfx(engine.notesState[0], mPerf, false);
+      engine._triggerHitVfx(engine.notesState[1], mGreat, false);
+      engine._triggerHitVfx(engine.notesState[2], mGood, false);
+      engine._triggerBadVfx(engine.notesState[3]);
+      engine.renderFrame();
+    }
+
+    // 4) 手机端 M8 HUD 仅渲染单一主评价（无 FAST/SLOW/EXACT 偏移文字、无 Error Bar），PC 完整保留
+    const makeHudTracer = () => {
+      const texts = [];
+      const fills = [];
+      const ctx = {
+        save() {}, restore() {}, translate() {}, scale() {},
+        beginPath() {}, arc() {}, fill() {}, stroke() {}, strokeText() {},
+        createLinearGradient: () => ({ addColorStop() {} }),
+        fillRect() { fills.push(String(this.fillStyle || '')); },
+        fillText(t) { texts.push(String(t)); },
+      };
+      return { ctx, texts, fills };
+    };
+
+    const m8Hud = makeHudTracer();
+    engine.chart = normalizeChart({ id: 'hud-m8', songId: 0, mode: 'M8', durationMs: 6000, notes: [{ id: 't1', timeMs: 1000, lane: 2, type: 'tap' }] });
+    engine.running = true;
+    engine.reducedMotion = false;
+    engine.errorHistory = [{ ms: -22, born: performance.now(), color: '#64d2ff' }];
+    engine.lastErrorMs = -22;
+    engine.judgePop = engine.buildJudgePop('perfect', 'PERFECT', 'FAST -22ms', '#64d2ff', performance.now());
+    engine._renderScreenHud(m8Hud.ctx, 844, 390, 422, 320, 1000, performance.now(), 400);
+    assert.ok(m8Hud.texts.includes('PERFECT'), 'M8 HUD must display PERFECT');
+    assert.ok(m8Hud.texts.every((t) => !/FAST|SLOW|EXACT|ms/.test(t)), `M8 HUD must hide timing offset text, got: ${m8Hud.texts.join(', ')}`);
+    assert.ok(m8Hud.fills.every((f) => !f.includes('100, 210, 255, 0.28')), 'M8 HUD must hide live error bar');
+
+    // BAD 在 reducedMotion=false / true 下均可渲染
+    engine.judgePop = engine.buildJudgePop('bad', 'BAD', '', '#fecdd3', performance.now());
+    engine._renderScreenHud(makeHudTracer().ctx, 844, 390, 422, 320, 1000, performance.now(), 400);
+    engine.reducedMotion = true;
+    engine._renderScreenHud(makeHudTracer().ctx, 844, 390, 422, 320, 1000, performance.now(), 400);
+
+    const pcHud = makeHudTracer();
+    engine.reducedMotion = false;
+    engine.chart = normalizeChart({ id: 'hud-pc', songId: 0, mode: '4B', durationMs: 6000, notes: [{ id: 't1', timeMs: 1000, lane: 1, type: 'tap' }] });
+    engine.judgePop = engine.buildJudgePop('max', 'MAX 100%', 'FAST -22ms', '#64d2ff', performance.now());
+    engine._renderScreenHud(pcHud.ctx, 1280, 720, 640, 620, 1000, performance.now(), 320);
+    assert.ok(pcHud.texts.includes('MAX 100%'), 'PC HUD must display MAX 100%');
+    assert.ok(pcHud.texts.some((t) => t.includes('FAST -22ms')), 'PC HUD must keep timing offset text');
+    assert.ok(pcHud.fills.some((f) => f.includes('100, 210, 255, 0.28')), 'PC HUD must keep live error bar');
+
+    // 确认 M8 hold 起按 BAD 同样触发暗红特效且不重复扣分
+    engine.chart = normalizeChart({ id: 'bad-hold-m8', songId: 0, mode: 'M8', durationMs: 6000, notes: [{ id: 'mh1', timeMs: 1000, lane: 2, type: 'hold', endMs: 2200 }] });
+    engine.setChart(engine.chart);
+    engine.ensureAudioContext();
+    engine.running = true; engine.paused = false; engine.audioStarted = true;
+    engine.startSongMs = 1000; engine.startCtxTime = 0;
+    engine.hitFlares = [];
+    fakeAudioCtx.currentTime = 0.185; // 185ms -> M8 BAD (160..205ms)
+    engine.handleM8PointerDown(1, 2.5);
+    assert.equal(engine.judgePop?.text, 'BAD');
+    assert.equal(engine.hitFlares[0]?.intensity, 'bad');
+    assert.equal(engine.counts.brk, 1);
+  });
+
+  // 5) 键型练习器：手机 4 档（100/80/50/0）与 PC 百分数档（100/90/70/50/10）及 hold 起按 BAD 防重扣
+  const judge = new TrainerJudgeEngine();
+  judge.reset('mobile', 8);
+  judge.tier = 'normal';
+  assert.equal(judge.getWindows().p100, 55);
+  assert.equal(judge.getWindows().miss, 205);
+  assert.equal(judge.evaluateOffset(40), 100);
+  assert.equal(judge.evaluateOffset(90), 80);
+  assert.equal(judge.evaluateOffset(140), 50);
+  assert.equal(judge.evaluateOffset(180), 0);
+  assert.equal(judge.evaluateOffset(220), -1);
+
+  judge.reset('pc', 4);
+  judge.tier = 'normal';
+  assert.equal(judge.getWindows().p100, 41.67);
+  assert.equal(judge.getWindows().miss, 145);
+  assert.equal(judge.evaluateOffset(30), 100);
+  assert.equal(judge.evaluateOffset(55), 90);
+  assert.equal(judge.evaluateOffset(75), 70);
+  assert.equal(judge.evaluateOffset(95), 50);
+  assert.equal(judge.evaluateOffset(130), 10);
+
+  const session = new PatternTrainerSession();
+  session.params.platform = 'mobile';
+  session.params.keyMode = 8;
+  session.params.patternId = 'm_trill';
+  session.params.bpm = 120;
+  session.start();
+  const now = session.clock.getCachedTimeMs();
+  const badHold = { id: 'mh-bad', lane: 2, type: 'hold', span: 1, timeStartMs: now, timeEndMs: now + 900, state: 'pending', isJudged: false };
+  session.activeNotes = [badHold];
+  session.clock._cachedTimeMs = now + 185; // 185ms -> mobile BAD (0)
+  session.clock.tick = () => now + 185;
+  session.handleLanePress(2);
+  assert.equal(badHold.state, 'missed');
+  assert.equal(badHold.isJudged, true);
+  assert.equal(session.judge.breaks, 1);
+  session.handleLaneRelease(2);
+  assert.equal(session.judge.breaks, 1, 'trainer hold head-BAD must not double-break on release');
+
+  // 6) 静态回归防线：已彻底清除旧版 MAX 90%/80%/70%/50%/1% 文案
+  for (const rel of ['djxsl/index.html', 'djxsl/js/main.js', 'djxsl/js/game-engine.js', 'djxsl/js/trainer-view.js']) {
+    const src = await readFile(new URL(rel, root), 'utf8');
+    assert.doesNotMatch(src, /MAX (90|80|70|50|1)%/, `${rel} must not contain legacy MAX % labels`);
+  }
 });

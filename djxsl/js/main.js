@@ -16,11 +16,11 @@ import {
   validateChart,
 } from './chart-schema.js?v=12';
 import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=10';
-import { DJMaxGameEngine } from './game-engine.js?v=31';
+import { DJMaxGameEngine } from './game-engine.js?v=32';
 import { ChartEditor, formatEditorStats } from './chart-editor.js?v=11';
 import { LyricsSyncController } from './lyrics-sync.js?v=2';
 import { VoiceEasterController } from './voice-easter.js?v=1';
-import { TrainerViewController } from './trainer-view.js?v=8';
+import { TrainerViewController } from './trainer-view.js?v=9';
 import {
   DECK_STYLES,
   DEFAULT_MOBILE_THEME,
@@ -652,15 +652,15 @@ function updateKeyLegendUi() {
   if (IS_MOBILE_PLATFORM) {
     if (els.startKeySummary) {
       els.startKeySummary.innerHTML =
-        '触控玩法：<strong>8 轨无框宽舞台</strong> · 长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK；横滑连击 <strong>Catch</strong> 滑键';
+        '触控玩法：<strong>8 轨无框宽舞台</strong> · 长条按住至尾端即满分（无需精准松手），中途提前松手判 BAD；横滑连击 <strong>Catch</strong> 滑键';
     }
     if (els.playKeyLegend) {
       els.playKeyLegend.innerHTML =
         '<div class="hud-label" style="margin-bottom:6px;">触控玩法说明</div>' +
         '<div class="key-legend-note">• <strong>Deemo × Cytus 横屏 8 轨</strong>：点击可变宽琴键条（1x–3x）。<br>' +
-        '• <strong>Catch 滑键</strong>：按住横滑自动连续 MAX 100%。<br>' +
-        '• <strong>Hold 长按</strong>：长条按住至尾端即满分（无需精准松手），中途提前松手判 BREAK（侧轨判 SIDE MISS）。<br>' +
-        '• <strong>Critical 黄金重音</strong>：±48ms 宽判与 2.2× Fever。</div>';
+        '• <strong>Catch 滑键</strong>：按住横滑自动连续 PERFECT。<br>' +
+        '• <strong>Hold 长按</strong>：长条按住至尾端即满分（无需精准松手），中途提前松手判 BAD。<br>' +
+        '• <strong>Critical 黄金重音</strong>：±70ms 宽判与 2.2× Fever。</div>';
     }
     return;
   }
@@ -2061,16 +2061,27 @@ async function handlePlayFinish(res) {
   els.resScore.textContent = String(res.score).padStart(7, '0');
   els.resRate.textContent = `${res.rate.toFixed(2)}%`;
   els.resMaxCombo.textContent = String(res.maxCombo);
-  els.resJudgeGrid.innerHTML = [
-    ['MAX 100%', res.counts.j100],
-    ['MAX 90%', res.counts.j90],
-    ['MAX 80%', res.counts.j80],
-    ['MAX 70%', res.counts.j70],
-    ['MAX 50%', res.counts.j50],
-    ['MAX 1%', res.counts.j1],
-    ['BREAK', res.counts.brk],
-    ['SIDE MISS', res.counts.sideMiss],
-  ].map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join('');
+  const isMobileResult = res.platform === 'mobile' || res.mode === 'M8';
+  const judgeRows = isMobileResult
+    ? [
+      ['PERFECT', res.counts.j100 || 0, 'judge-lbl-perfect'],
+      ['GREAT', (res.counts.j90 || 0) + (res.counts.j80 || 0), 'judge-lbl-great'],
+      ['GOOD', (res.counts.j70 || 0) + (res.counts.j50 || 0) + (res.counts.j1 || 0), 'judge-lbl-good'],
+      ['BAD', res.counts.brk || 0, 'judge-lbl-bad'],
+    ]
+    : [
+      ['MAX 100%', res.counts.j100 || 0, 'judge-lbl-max'],
+      ['PERFECT 90%', res.counts.j90 || 0, 'judge-lbl-perfect'],
+      ['GREAT 80%', res.counts.j80 || 0, 'judge-lbl-great'],
+      ['GREAT 70%', res.counts.j70 || 0, 'judge-lbl-great'],
+      ['GOOD 50%', res.counts.j50 || 0, 'judge-lbl-good'],
+      ['GOOD 1%', res.counts.j1 || 0, 'judge-lbl-good'],
+      ['BAD', res.counts.brk || 0, 'judge-lbl-bad'],
+      ['SIDE MISS', res.counts.sideMiss || 0, 'judge-lbl-side'],
+    ];
+  els.resJudgeGrid.innerHTML = judgeRows
+    .map(([k, v, cls]) => `<div><span class="${cls}">${k}</span><span>${v}</span></div>`)
+    .join('');
 
   els.resultNewRecordBadge.hidden = true;
   els.resultSyncBadge.hidden = true;
@@ -2930,24 +2941,38 @@ function startThemePreviewLoop() {
     note.headJudged = true;
     const isCritical = note.type === 'critical';
     const isHold = note.type === 'hold' || note.type === 'side_hold';
+    const isMobilePrev = pe.chart?.mode === 'M8';
     const cycleMod = hitSeq++ % 5;
-    const tier = isCritical
-      ? { label: 'CRITICAL!', key: 'j100', value: 1.0, color: '#fbbf24', breaksCombo: false }
-      : cycleMod === 3
-        ? { label: 'MAX 90%', key: 'j90', value: 0.9, color: '#c4f17b', breaksCombo: false }
-        : { label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ffe58f', breaksCombo: false };
+    let tier;
+    if (isCritical) {
+      tier = { label: 'CRITICAL!', tierKind: 'critical', key: 'j100', value: 1.0, color: '#fbbf24', breaksCombo: false };
+    } else if (isMobilePrev) {
+      tier = cycleMod === 3
+        ? { label: 'GREAT', tierKind: 'great', key: 'j90', value: 0.8, color: '#ff69b4', breaksCombo: false }
+        : cycleMod === 4
+          ? { label: 'GOOD', tierKind: 'good', key: 'j70', value: 0.5, color: '#38bdf8', breaksCombo: false }
+          : { label: 'PERFECT', tierKind: 'perfect', key: 'j100', value: 1.0, color: '#ffd24c', breaksCombo: false };
+    } else {
+      tier = cycleMod === 2
+        ? { label: 'PERFECT 90%', tierKind: 'perfect', key: 'j90', value: 0.9, color: '#ffd24c', breaksCombo: false }
+        : cycleMod === 3
+          ? { label: 'GREAT 80%', tierKind: 'great', key: 'j80', value: 0.8, color: '#ff69b4', breaksCombo: false }
+          : cycleMod === 4
+            ? { label: 'GOOD 50%', tierKind: 'good', key: 'j50', value: 0.5, color: '#38bdf8', breaksCombo: false }
+            : { label: 'MAX 100%', tierKind: 'max', key: 'j100', value: 1.0, color: '#ffe57f', breaksCombo: false };
+    }
 
     pe.laneFlash.set(note.lane, 1.0);
     pe.combo += 1;
     pe.comboPulse = pe.reducedMotion ? 0.15 : 0.92;
     pe.feverGauge = (pe.feverGauge + (isCritical ? 9 : 4)) % 100;
-    pe.judgePop = {
-      text: tier.label,
-      color: tier.color,
-      diffText: isCritical ? 'EXACT 0ms' : '',
-      diffColor: '#ffe58f',
-      born: nowTs,
-    };
+    pe.judgePop = pe.buildJudgePop(
+      tier.tierKind,
+      tier.label,
+      isCritical && !isMobilePrev ? 'EXACT 0ms' : '',
+      '#ffe58f',
+      nowTs,
+    );
     pe._triggerHitVfx(note, tier, isCritical);
 
     if (isHold) {

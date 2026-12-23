@@ -2251,6 +2251,36 @@ body:not([data-platform="mobile"]) #startMobileSettings {
   font-weight: 700;
 }
 
+.judge-lbl-max {
+  color: #eab308;
+  font-weight: 800;
+}
+
+.judge-lbl-perfect {
+  color: #f59e0b;
+  font-weight: 700;
+}
+
+.judge-lbl-great {
+  color: #ec4899;
+  font-weight: 700;
+}
+
+.judge-lbl-good {
+  color: #0284c7;
+  font-weight: 700;
+}
+
+.judge-lbl-bad {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.judge-lbl-side {
+  color: #ea580c;
+  font-weight: 700;
+}
+
 .setting-row {
   display: flex;
   flex-direction: column;

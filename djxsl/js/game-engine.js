@@ -49,17 +49,112 @@ function getSkinSprite(key, onLoad) {
 const LEAD_IN_MS = 2200;
 const BASE_PIXELS_PER_MS = 0.24;
 const PC_REF_JUDGE_Y = 670;
-const JUDGE_WINDOW_MAX_MS = 165;
+const PC_JUDGE_WINDOW_MAX_MS = 195;
+const M8_JUDGE_WINDOW_MAX_MS = 205;
+const PC_CRITICAL_WINDOW_MS = 58;
+const M8_CRITICAL_WINDOW_MS = 70;
+const M8_CATCH_PRESS_WINDOW_MS = 150;
+const M8_CATCH_SWEEP_EARLY_MS = 65;
+const M8_CATCH_SWEEP_LATE_MS = 95;
+const M8_CATCH_MISS_MS = 120;
 const HOLD_TAIL_FORGIVENESS_MS = 140;
 
-// DJMax Respect V 近似分级判定窗口（单位：ms）
-const JUDGE_TIERS = [
-  { maxAbs: 32, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ffe58f', breaksCombo: false },
-  { maxAbs: 52, label: 'MAX 90%', key: 'j90', value: 0.9, color: '#c4f17b', breaksCombo: false },
-  { maxAbs: 72, label: 'MAX 80%', key: 'j80', value: 0.8, color: '#8ad8c0', breaksCombo: false },
-  { maxAbs: 95, label: 'MAX 70%', key: 'j70', value: 0.7, color: '#78b9f2', breaksCombo: false },
-  { maxAbs: 120, label: 'MAX 50%', key: 'j50', value: 0.5, color: '#b4a7f5', breaksCombo: false },
-  { maxAbs: 145, label: 'MAX 1%', key: 'j1', value: 0.01, color: '#e6a06c', breaksCombo: false },
+// 主流经典判定视觉色票（PC 5 档：MAX/PERFECT/GREAT/GOOD/BAD；手机 M8 4 档：PERFECT/GREAT/GOOD/BAD；重音保留 CRITICAL!）
+const JUDGE_VISUAL_SPECS = {
+  critical: {
+    label: 'CRITICAL!',
+    color: '#fbbf24',
+    gradTop: '#fffbeb',
+    gradMid: '#fde047',
+    gradBot: '#f97316',
+    glow: 'rgba(251, 146, 60, 0.82)',
+    primary: '#fbbf24',
+    secondary: '#fef3c7',
+    accent: '#fb923c',
+  },
+  max: {
+    label: 'MAX 100%',
+    color: '#ffe57f',
+    gradTop: '#ffffff',
+    gradMid: '#fde68a',
+    gradBot: '#f59e0b',
+    glow: 'rgba(253, 224, 71, 0.84)',
+    primary: '#fde047',
+    secondary: '#ffffff',
+    accent: '#f59e0b',
+  },
+  perfect: {
+    label: 'PERFECT',
+    color: '#ffd24c',
+    gradTop: '#fff8d6',
+    gradMid: '#ffd24c',
+    gradBot: '#f59e0b',
+    glow: 'rgba(255, 210, 76, 0.78)',
+    primary: '#ffd24c',
+    secondary: '#fffbeb',
+    accent: '#f59e0b',
+  },
+  great: {
+    label: 'GREAT',
+    color: '#ff69b4',
+    gradTop: '#ffe4f2',
+    gradMid: '#ff69b4',
+    gradBot: '#db2777',
+    glow: 'rgba(255, 105, 180, 0.64)',
+    primary: '#ff69b4',
+    secondary: '#ffe4f2',
+    accent: '#db2777',
+  },
+  good: {
+    label: 'GOOD',
+    color: '#38bdf8',
+    gradTop: '#e0f7ff',
+    gradMid: '#38bdf8',
+    gradBot: '#0284c7',
+    glow: 'rgba(56, 189, 248, 0.50)',
+    primary: '#38bdf8',
+    secondary: '#e0f7ff',
+    accent: '#0284c7',
+  },
+  bad: {
+    label: 'BAD',
+    color: '#ef4444',
+    gradTop: '#fecdd3',
+    gradMid: '#ef4444',
+    gradBot: '#991b1b',
+    glow: 'rgba(239, 68, 68, 0.60)',
+    primary: '#ef4444',
+    secondary: '#fecdd3',
+    accent: '#991b1b',
+  },
+  sideMiss: {
+    label: 'SIDE MISS',
+    color: '#f4a261',
+    gradTop: '#ffedd5',
+    gradMid: '#f4a261',
+    gradBot: '#c2410c',
+    glow: 'rgba(244, 162, 97, 0.52)',
+    primary: '#f4a261',
+    secondary: '#ffedd5',
+    accent: '#c2410c',
+  },
+};
+
+// PC（4B/6B）：保留百分数细分 + 主流 5 档词（MAX / PERFECT / GREAT / GOOD / BAD），对齐 DJMAX RESPECT V 60fps 帧刻度
+const PC_JUDGE_TIERS = [
+  { maxAbs: 42, label: 'MAX 100%', tierKind: 'max', key: 'j100', value: 1.0, color: '#ffe57f', breaksCombo: false },
+  { maxAbs: 67, label: 'PERFECT 90%', tierKind: 'perfect', key: 'j90', value: 0.9, color: '#ffd24c', breaksCombo: false },
+  { maxAbs: 92, label: 'GREAT 80%', tierKind: 'great', key: 'j80', value: 0.8, color: '#ff69b4', breaksCombo: false },
+  { maxAbs: 117, label: 'GREAT 70%', tierKind: 'great', key: 'j70', value: 0.7, color: '#f472b6', breaksCombo: false },
+  { maxAbs: 145, label: 'GOOD 50%', tierKind: 'good', key: 'j50', value: 0.5, color: '#38bdf8', breaksCombo: false },
+  { maxAbs: 175, label: 'GOOD 1%', tierKind: 'good', key: 'j1', value: 0.01, color: '#7dd3fc', breaksCombo: false },
+];
+
+// 手机触控（M8）：经典 4 档（PERFECT / GREAT / GOOD / BAD），对齐主流触控音游（PJSK / Arcaea / Cytus II / Phigros）舒适手感
+const M8_JUDGE_TIERS = [
+  { maxAbs: 55, label: 'PERFECT', tierKind: 'perfect', key: 'j100', value: 1.0, color: '#ffd24c', breaksCombo: false },
+  { maxAbs: 110, label: 'GREAT', tierKind: 'great', key: 'j90', value: 0.8, color: '#ff69b4', breaksCombo: false },
+  { maxAbs: 160, label: 'GOOD', tierKind: 'good', key: 'j70', value: 0.5, color: '#38bdf8', breaksCombo: false },
 ];
 
 const DEFAULT_KEY_CODES_4B = ['KeyD', 'KeyF', 'KeyJ', 'KeyK'];
@@ -1040,6 +1135,22 @@ export class DJMaxGameEngine {
     }
   }
 
+  buildJudgePop(tierKind, label, diffText = '', diffColor = '#eef3e6', born = performance.now()) {
+    const spec = JUDGE_VISUAL_SPECS[tierKind] || JUDGE_VISUAL_SPECS.perfect;
+    return {
+      text: label || spec.label,
+      tierKind: JUDGE_VISUAL_SPECS[tierKind] ? tierKind : 'perfect',
+      color: spec.color,
+      gradTop: spec.gradTop,
+      gradMid: spec.gradMid,
+      gradBot: spec.gradBot,
+      glowColor: spec.glow,
+      diffText,
+      diffColor,
+      born,
+    };
+  }
+
   applyJudgment(tier, diffMs, note, isSideMiss = false) {
     this.judgedUnits++;
     this.accSum += tier.value;
@@ -1049,13 +1160,7 @@ export class DJMaxGameEngine {
     if (isSideMiss) {
       // DJMax Respect V 规则：侧轨漏按只扣准确率（Rate/Score），不断 Combo
       this.counts.sideMiss++;
-      this.judgePop = {
-        text: 'SIDE MISS',
-        color: '#f4a261',
-        diffText: '',
-        diffColor: '#eef3e6',
-        born: now,
-      };
+      this.judgePop = this.buildJudgePop('sideMiss', 'SIDE MISS', '', '#eef3e6', now);
       return;
     }
 
@@ -1066,13 +1171,14 @@ export class DJMaxGameEngine {
       this.feverMult = 1;
       this.feverGauge = 0;
       this.feverActiveMsLeft = 0;
+      if (note) this._triggerBadVfx(note);
     } else {
       const inc = Math.max(1, this.feverMult);
       this.combo += inc;
       if (this.combo > this.maxCombo) this.maxCombo = this.combo;
       this.comboPulse = this.reducedMotion ? 0.15 : 1.0;
       const isCritical = note?.type === 'critical';
-      const feverBase = tier.value >= 0.9 ? 4.2 : 2.1;
+      const feverBase = tier.value >= 0.99 ? 4.2 : tier.value >= 0.75 ? 3.2 : 1.8;
       this.feverGauge = Math.min(100, this.feverGauge + feverBase * (isCritical ? 2.2 : 1));
       if (this.autoFever && this.feverGauge >= 100) {
         this.activateFever();
@@ -1104,23 +1210,24 @@ export class DJMaxGameEngine {
       }
     }
 
-    this.judgePop = {
-      text: tier.label,
-      color: tier.color,
-      diffText,
-      diffColor,
-      born: now,
-    };
+    const resolvedKind = tier.tierKind || this._resolveVfxIntensity(tier, note?.type === 'critical');
+    this.judgePop = this.buildJudgePop(resolvedKind, tier.label, diffText, diffColor, now);
   }
 
-  matchTier(absMs, isCritical = false) {
-    if (isCritical && absMs <= 48) {
-      return { maxAbs: 48, label: 'CRITICAL!', key: 'j100', value: 1.0, color: '#fbbf24', breaksCombo: false };
+  getJudgeWindowMaxMs(isM8 = this.chart?.mode === 'M8') {
+    return isM8 ? M8_JUDGE_WINDOW_MAX_MS : PC_JUDGE_WINDOW_MAX_MS;
+  }
+
+  matchTier(absMs, isCritical = false, isM8 = this.chart?.mode === 'M8') {
+    const critWin = isM8 ? M8_CRITICAL_WINDOW_MS : PC_CRITICAL_WINDOW_MS;
+    if (isCritical && absMs <= critWin) {
+      return { maxAbs: critWin, label: 'CRITICAL!', tierKind: 'critical', key: 'j100', value: 1.0, color: '#fbbf24', breaksCombo: false };
     }
-    for (const tier of JUDGE_TIERS) {
+    const tiers = isM8 ? M8_JUDGE_TIERS : PC_JUDGE_TIERS;
+    for (const tier of tiers) {
       if (absMs <= tier.maxAbs) return tier;
     }
-    return { maxAbs: Infinity, label: 'BREAK', key: 'brk', value: 0, color: '#e06c75', breaksCombo: true };
+    return { maxAbs: Infinity, label: 'BAD', tierKind: 'bad', key: 'brk', value: 0, color: '#ef4444', breaksCombo: true };
   }
 
   handleLanePress(lane) {
@@ -1132,7 +1239,7 @@ export class DJMaxGameEngine {
     const liveMs = this.getClockMs();
     const judgeTime = liveMs - this.userOffsetMs;
 
-    // 匹配待判音符（catch 支持 ±130ms，其余支持 ±165ms）
+    // 匹配待判音符（PC 4B/6B 对齐 DJMAX ±195ms；catch 支持 ±150ms）
     let bestNote = null;
     let bestAbs = Infinity;
     let bestDiff = 0;
@@ -1141,7 +1248,7 @@ export class DJMaxGameEngine {
       if (n.headJudged || n.missed || n.lane !== lane) continue;
       const diff = judgeTime - n.timeMs;
       const abs = Math.abs(diff);
-      const maxWin = n.type === 'catch' ? 130 : JUDGE_WINDOW_MAX_MS;
+      const maxWin = n.type === 'catch' ? M8_CATCH_PRESS_WINDOW_MS : this.getJudgeWindowMaxMs(false);
       if (abs <= maxWin && abs < bestAbs) {
         bestAbs = abs;
         bestDiff = diff;
@@ -1155,7 +1262,7 @@ export class DJMaxGameEngine {
 
     if (bestNote.type === 'catch') {
       this.playCatchSound();
-      const catchTier = { maxAbs: 130, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
+      const catchTier = { maxAbs: M8_CATCH_PRESS_WINDOW_MS, label: 'PERFECT', tierKind: 'perfect', key: 'j100', value: 1.0, color: '#ffd24c', breaksCombo: false };
       this.applyJudgment(catchTier, bestDiff, bestNote, false);
       return;
     }
@@ -1201,13 +1308,7 @@ export class DJMaxGameEngine {
     const isSide = hold.type === 'side_hold' || hold.lane === 'L' || hold.lane === 'R';
     if (isSide) {
       this.counts.sideMiss++;
-      this.judgePop = {
-        text: 'SIDE MISS',
-        color: '#f4a261',
-        diffText: '松手过早',
-        diffColor: '#ffd4a3',
-        born: performance.now(),
-      };
+      this.judgePop = this.buildJudgePop('sideMiss', 'SIDE MISS', '松手过早', '#ffd4a3', performance.now());
     } else {
       this.counts.brk++;
       this.combo = 0;
@@ -1215,13 +1316,8 @@ export class DJMaxGameEngine {
       this.feverMult = 1;
       this.feverGauge = 0;
       this.feverActiveMsLeft = 0;
-      this.judgePop = {
-        text: 'BREAK',
-        color: '#e06c75',
-        diffText: '提前松手',
-        diffColor: '#ffb3bd',
-        born: performance.now(),
-      };
+      this._triggerBadVfx(hold);
+      this.judgePop = this.buildJudgePop('bad', 'BAD', '提前松手', '#fecdd3', performance.now());
     }
   }
 
@@ -1266,7 +1362,8 @@ export class DJMaxGameEngine {
     const safeW = Math.max(1, Number(stageW) || 1);
     const safeH = Math.max(1, Number(stageH) || 1);
     const { insetBottom } = this._readSafeInsets();
-    const flatBottom = Math.min(safeH * 0.24, Math.max(46, Math.min(76, safeH * 0.13)) + insetBottom);
+    // 抬高手机端判定线（~22.5% 屏高），避开曲面屏边缘与底部手势区
+    const flatBottom = Math.min(safeH * 0.30, Math.max(78, Math.min(118, safeH * 0.225)) + insetBottom);
     const isActive =
       this.chart?.mode === 'M8' &&
       safeW > safeH &&
@@ -1302,7 +1399,10 @@ export class DJMaxGameEngine {
     const planeH = Math.round(clamp(rawPlaneH, safeH, Math.min(safeH * 2.8, 1280)));
     const actualProjH = (d * planeH * cos) / (d + planeH * sin);
     const horizonScreenY = Math.max(0, safeH - actualProjH);
-    const bottomMargin = Math.min(safeH * 0.24, Math.max(46, Math.min(72, safeH * 0.135)) + insetBottom);
+    // 按屏幕真实视觉高度反算平面底边距（390px 横屏下约 84px，避开曲面屏底边）
+    const targetProjUp = Math.min(safeH * 0.28, Math.max(74, Math.min(114, safeH * 0.215)) + insetBottom);
+    const bmDenom = Math.max(d * 0.2, d * cos - targetProjUp * sin);
+    const bottomMargin = clamp((d * targetProjUp) / bmDenom, flatBottom, planeH * 0.32);
     const judgeProjUp = (d * bottomMargin * cos) / (d + bottomMargin * sin);
     const judgeScreenY = safeH - judgeProjUp;
     const matrix = [
@@ -1569,7 +1669,7 @@ export class DJMaxGameEngine {
       if (laneFloat < n.lane - 0.85 || laneFloat > n.lane + span + 0.85) continue;
       const diff = judgeTime - n.timeMs;
       const abs = Math.abs(diff);
-      const maxWin = n.type === 'catch' ? 130 : JUDGE_WINDOW_MAX_MS;
+      const maxWin = n.type === 'catch' ? M8_CATCH_PRESS_WINDOW_MS : this.getJudgeWindowMaxMs(true);
       if (abs > maxWin) continue;
       const center = n.lane + span * 0.5;
       const dist = Math.abs(laneFloat - center);
@@ -1586,7 +1686,7 @@ export class DJMaxGameEngine {
 
     if (bestNote.type === 'catch') {
       this.playCatchSound();
-      const catchTier = { maxAbs: 130, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
+      const catchTier = { maxAbs: M8_CATCH_PRESS_WINDOW_MS, label: 'PERFECT', tierKind: 'perfect', key: 'j100', value: 1.0, color: '#ffd24c', breaksCombo: false };
       this.applyJudgment(catchTier, bestDiff, bestNote, false);
       return;
     }
@@ -1639,7 +1739,7 @@ export class DJMaxGameEngine {
     const judgeTime = this.getClockMs() - this.userOffsetMs;
     for (const n of this.notesState) {
       if (n.type !== 'catch' || n.headJudged || n.missed) continue;
-      if (judgeTime < n.timeMs - 50 || judgeTime > n.timeMs + 75) continue;
+      if (judgeTime < n.timeMs - M8_CATCH_SWEEP_EARLY_MS || judgeTime > n.timeMs + M8_CATCH_SWEEP_LATE_MS) continue;
       const span = Math.max(1, Number(n.span) || 1);
       const centerLane = n.lane + span * 0.5;
       const reach = span * 0.5 + 0.95;
@@ -1653,7 +1753,7 @@ export class DJMaxGameEngine {
       if (hit) {
         n.headJudged = true;
         this.playCatchSound();
-        const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
+        const catchTier = { maxAbs: M8_CATCH_SWEEP_LATE_MS, label: 'PERFECT', tierKind: 'perfect', key: 'j100', value: 1.0, color: '#ffd24c', breaksCombo: false };
         this.applyJudgment(catchTier, judgeTime - n.timeMs, n, false);
       }
     }
@@ -1720,10 +1820,10 @@ export class DJMaxGameEngine {
       const laneW = width / laneCount;
       const left = (cssW - width) / 2;
       const right = left + width;
-      const baseBottom = Math.max(46, Math.min(76, stageH * 0.13));
+      const baseBottom = Math.max(78, Math.min(118, stageH * 0.225));
       const bottomMargin = persp?.active
         ? persp.bottomMargin
-        : Math.min(cssH * 0.24, baseBottom + insetBottom);
+        : Math.min(cssH * 0.30, baseBottom + insetBottom);
       const judgeY = cssH - bottomMargin;
       return {
         laneCount,
@@ -1868,10 +1968,15 @@ export class DJMaxGameEngine {
   }
 
   _resolveVfxIntensity(tier, isCritical = false) {
-    if (isCritical || tier?.label === 'CRITICAL!') return 'critical';
+    if (tier?.breaksCombo || tier?.tierKind === 'bad' || Number(tier?.value) <= 0) return 'bad';
+    if (isCritical || tier?.label === 'CRITICAL!' || tier?.tierKind === 'critical') return 'critical';
+    if (tier?.tierKind === 'max') return 'max';
+    if (tier?.tierKind === 'perfect') return 'perfect';
+    if (tier?.tierKind === 'great') return 'great';
+    if (tier?.tierKind === 'good') return 'good';
     const val = Number(tier?.value ?? 1);
     if (val >= 0.99) return 'perfect';
-    if (val >= 0.89) return 'great';
+    if (val >= 0.7) return 'great';
     return 'good';
   }
 
@@ -1885,37 +1990,48 @@ export class DJMaxGameEngine {
 
   _triggerHitVfx(note, tier, isCritical = false) {
     const intensity = this._resolveVfxIntensity(tier, isCritical);
-    const themeObj = getPlayTheme(this.playTheme);
-    const theme = themeObj.palette;
-    const isSide = note?.type === 'side' || note?.type === 'side_hold' || note?.lane === 'L' || note?.lane === 'R';
-    const primary = isCritical
-      ? (theme.criticalMain || '#fbbf24')
-      : isSide
-        ? (theme.sideNote || '#f59e0b')
-        : (intensity === 'perfect' ? (theme.vfxPrimary || tier.color) : tier.color);
-    const secondary = isCritical
-      ? (theme.criticalCore || '#fef3c7')
-      : isSide
-        ? (theme.sideNoteEdge || '#fef3c7')
-        : (theme.vfxSecondary || '#ffffff');
-    const accent = theme.vfxAccent || '#fde68a';
+    if (intensity === 'bad') {
+      this._triggerBadVfx(note);
+      return;
+    }
+    const spec = JUDGE_VISUAL_SPECS[intensity] || JUDGE_VISUAL_SPECS.perfect;
+    const primary = spec.primary;
+    const secondary = spec.secondary;
+    const accent = spec.accent;
 
-    const countMap = this.reducedMotion
-      ? { critical: 4, perfect: 3, great: 2, good: 1 }
-      : { critical: 16, perfect: 11, great: 7, good: 3 };
-    const mainCount = countMap[intensity] || 6;
+    const isM8 = this.chart?.mode === 'M8';
+    const countMap = isM8
+      ? (this.reducedMotion
+        ? { critical: 2, max: 2, perfect: 2, great: 1, good: 1 }
+        : { critical: 6, max: 5, perfect: 5, great: 3, good: 2 })
+      : (this.reducedMotion
+        ? { critical: 4, max: 3, perfect: 3, great: 2, good: 1 }
+        : { critical: 16, max: 13, perfect: 11, great: 7, good: 3 });
+    const mainCount = countMap[intensity] || (isM8 ? 3 : 6);
 
     this.spawnParticles(note, primary, mainCount, { intensity, role: 'main' });
-    if (!this.reducedMotion && (intensity === 'critical' || intensity === 'perfect')) {
-      this.spawnParticles(note, secondary, intensity === 'critical' ? 7 : 4, { intensity, role: 'accent' });
-      if (intensity === 'critical') {
-        this.spawnParticles(note, accent, 5, { intensity, role: 'spark' });
+    if (!isM8 && !this.reducedMotion && (intensity === 'critical' || intensity === 'max' || intensity === 'perfect')) {
+      this.spawnParticles(note, secondary, intensity === 'critical' ? 7 : intensity === 'max' ? 5 : 4, { intensity, role: 'accent' });
+      if (intensity === 'critical' || intensity === 'max') {
+        this.spawnParticles(note, accent, intensity === 'critical' ? 5 : 3, { intensity, role: 'spark' });
       }
     }
-    this.spawnHitFlare(note, primary, intensity === 'critical', {
+    this.spawnHitFlare(note, primary, intensity === 'critical' || intensity === 'max' || intensity === 'perfect', {
       intensity,
       secondaryColor: secondary,
       accentColor: accent,
+    });
+  }
+
+  _triggerBadVfx(note) {
+    if (!note) return;
+    const isM8 = this.chart?.mode === 'M8';
+    const spec = JUDGE_VISUAL_SPECS.bad;
+    this.spawnParticles(note, spec.primary, this.reducedMotion ? 1 : (isM8 ? 2 : 4), { intensity: 'bad', role: 'bad' });
+    this.spawnHitFlare(note, spec.primary, false, {
+      intensity: 'bad',
+      secondaryColor: spec.secondary,
+      accentColor: spec.accent,
     });
   }
 
@@ -1935,6 +2051,7 @@ export class DJMaxGameEngine {
     const role = options.role || 'main';
     const intensity = options.intensity || 'perfect';
     const isHoldSpark = role === 'hold';
+    const isBadShard = role === 'bad' || intensity === 'bad';
     const isMinimal = vfxStyle === 'minimal';
 
     const maxPool = this.reducedMotion ? 60 : 180;
@@ -1942,8 +2059,14 @@ export class DJMaxGameEngine {
       this.particles.splice(0, this.particles.length - maxPool);
     }
 
-    const spreadW = isSide ? geo.sideW * 0.5 : geo.laneW * span * 0.46;
-    const speedScale = intensity === 'critical' ? 1.24 : intensity === 'perfect' ? 1.05 : intensity === 'great' ? 0.85 : 0.68;
+    const spreadW = geo.isM8
+      ? Math.min(geo.laneW * 0.42, 26)
+      : (isSide ? geo.sideW * 0.5 : geo.laneW * span * 0.46);
+    const speedScale = intensity === 'critical' ? 1.24
+      : intensity === 'max' ? 1.14
+        : intensity === 'perfect' ? 1.05
+          : intensity === 'great' ? 0.85
+            : 0.64;
 
     for (let i = 0; i < count; i++) {
       let ang;
@@ -1952,12 +2075,21 @@ export class DJMaxGameEngine {
       let size;
       let shape;
 
-      if (isHoldSpark) {
+      if (isBadShard) {
+        // BAD 暗红下坠碎屑：向下方及两侧短促坠落，绝不向上喷发与正向打击混淆
+        ang = Math.PI * (0.18 + Math.random() * 0.64);
+        spd = geo.isM8 ? (36 + Math.random() * 44) : (55 + Math.random() * 75);
+        life = this.reducedMotion ? (geo.isM8 ? 0.12 : 0.14) : (geo.isM8 ? 0.18 + Math.random() * 0.06 : 0.24 + Math.random() * 0.08);
+        size = geo.isM8 ? (2.4 + Math.random() * 1.3) : (3.6 + Math.random() * 2.4);
+        shape = 'shard';
+      } else if (isHoldSpark) {
         // Hold 持续升腾火花：窄角轻柔上飘，绝不挡谱
         ang = -Math.PI * (0.34 + Math.random() * 0.32);
-        spd = (65 + Math.random() * 95) * (isMinimal ? 0.72 : 1);
-        life = 0.22 + Math.random() * 0.14;
-        size = isMinimal ? 2.5 + Math.random() * 1.5 : 3.2 + Math.random() * 2.6;
+        spd = (geo.isM8 ? (36 + Math.random() * 44) : (65 + Math.random() * 95)) * (isMinimal ? 0.72 : 1);
+        life = geo.isM8 ? (0.16 + Math.random() * 0.08) : (0.22 + Math.random() * 0.14);
+        size = geo.isM8
+          ? (2.0 + Math.random() * 1.2)
+          : (isMinimal ? 2.5 + Math.random() * 1.5 : 3.2 + Math.random() * 2.6);
         shape = vfxStyle === 'pixel' ? 'pixel' : (vfxStyle === 'forest' && Math.random() < 0.35 ? 'leaf' : 'spark');
       } else {
         // 打击爆裂：偏向两侧与斜上方喷射（避开正上方密集未来落点）
@@ -1970,14 +2102,20 @@ export class DJMaxGameEngine {
         } else {
           ang = -Math.PI * (0.28 + Math.random() * 0.44);
         }
-        spd = (95 + Math.random() * 175) * speedScale * (isMinimal ? 0.75 : 1);
-        life = (this.reducedMotion ? 0.16 : (role === 'spark' ? 0.22 : 0.28) + Math.random() * 0.14);
-        size = isMinimal
-          ? 2.8 + Math.random() * 2.0
-          : (role === 'accent' ? 4.2 + Math.random() * 3.0 : 4.5 + Math.random() * 4.0);
-        shape = role === 'spark'
-          ? (vfxStyle === 'pixel' ? 'pixel' : 'spark')
-          : shapes[Math.floor(Math.random() * shapes.length)];
+        spd = (geo.isM8 ? (48 + Math.random() * 64) : (95 + Math.random() * 175)) * speedScale * (isMinimal ? 0.75 : 1);
+        life = geo.isM8
+          ? (this.reducedMotion ? 0.12 : 0.16 + Math.random() * 0.08)
+          : (this.reducedMotion ? 0.16 : (role === 'spark' ? 0.22 : 0.28) + Math.random() * 0.14);
+        size = geo.isM8
+          ? (2.0 + Math.random() * 1.5)
+          : (isMinimal
+            ? 2.8 + Math.random() * 2.0
+            : (role === 'accent' ? 4.2 + Math.random() * 3.0 : (intensity === 'good' ? 3.0 + Math.random() * 1.8 : 4.5 + Math.random() * 4.0)));
+        shape = geo.isM8
+          ? (intensity === 'good' ? 'dot' : (i % 2 === 0 ? 'diamond' : 'dot'))
+          : (role === 'spark'
+            ? (vfxStyle === 'pixel' ? 'pixel' : 'spark')
+            : (intensity === 'good' ? 'dot' : shapes[Math.floor(Math.random() * shapes.length)]));
       }
 
       this.particles.push({
@@ -1992,9 +2130,9 @@ export class DJMaxGameEngine {
         shape,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * (shape === 'leaf' ? 9 : 6),
-        drag: isHoldSpark ? 2.2 : (vfxStyle === 'arcade' ? 3.2 : 4.0),
-        gravity: isHoldSpark ? -45 : (shape === 'leaf' ? 140 : 280),
-        alphaMul: isMinimal ? 0.62 : 1,
+        drag: isBadShard ? 2.4 : isHoldSpark ? 2.2 : (vfxStyle === 'arcade' ? 3.2 : 4.0),
+        gravity: isBadShard ? 340 : isHoldSpark ? -45 : (shape === 'leaf' ? 140 : 280),
+        alphaMul: isBadShard ? 0.85 : (isMinimal ? 0.62 : 1),
       });
     }
   }
@@ -2017,11 +2155,27 @@ export class DJMaxGameEngine {
       this.hitFlares.splice(0, this.hitFlares.length - maxFlares);
     }
 
-    const durMap = this.reducedMotion
-      ? { critical: 0.16, perfect: 0.14, great: 0.12, good: 0.1 }
-      : { critical: 0.28, perfect: 0.23, great: 0.19, good: 0.15 };
-    const maxSizeBase = isSide ? geo.sideW * 0.96 : geo.laneW * Math.min(2, span) * 0.88;
-    const sizeMul = intensity === 'critical' ? 1.24 : intensity === 'perfect' ? 1.04 : intensity === 'great' ? 0.88 : 0.72;
+    const durMap = geo.isM8
+      ? (this.reducedMotion
+        ? { critical: 0.13, max: 0.12, perfect: 0.12, great: 0.10, good: 0.09, bad: 0.12 }
+        : { critical: 0.21, max: 0.19, perfect: 0.19, great: 0.16, good: 0.13, bad: 0.17 })
+      : (this.reducedMotion
+        ? { critical: 0.16, max: 0.15, perfect: 0.14, great: 0.12, good: 0.10, bad: 0.14 }
+        : { critical: 0.28, max: 0.25, perfect: 0.23, great: 0.19, good: 0.15, bad: 0.22 });
+    // 手游 M8 打击光环封顶为单轨紧凑尺寸，避免宽键（span=2/3）炸出遮屏大光团
+    const flareLaneW = geo.isM8
+      ? Math.min(geo.laneW * 0.72, 46)
+      : (isSide ? geo.sideW : geo.laneW * Math.min(2, span));
+    const maxSizeBase = geo.isM8
+      ? flareLaneW
+      : (isSide ? geo.sideW * 0.96 : geo.laneW * Math.min(2, span) * 0.88);
+    const sizeMul = intensity === 'critical' ? 1.24
+      : intensity === 'max' ? 1.12
+        : intensity === 'perfect' ? 1.04
+          : intensity === 'great' ? 0.86
+            : intensity === 'bad' ? 0.78
+              : 0.66;
+    const isDoubleRing = intensity === 'critical' || intensity === 'max' || intensity === 'perfect';
 
     this.hitFlares.push({
       x: cx,
@@ -2031,11 +2185,12 @@ export class DJMaxGameEngine {
       accentColor: options.accentColor || '#ffffff',
       vfxStyle,
       intensity,
-      double: isDouble || intensity === 'critical' || intensity === 'perfect',
-      life: durMap[intensity] || 0.22,
-      maxLife: durMap[intensity] || 0.22,
+      isM8: geo.isM8,
+      double: isDoubleRing,
+      life: durMap[intensity] || (geo.isM8 ? 0.17 : 0.22),
+      maxLife: durMap[intensity] || (geo.isM8 ? 0.17 : 0.22),
       maxSize: maxSizeBase * sizeMul,
-      laneW: isSide ? geo.sideW : geo.laneW * Math.min(2, span),
+      laneW: flareLaneW,
     });
   }
 
@@ -2160,7 +2315,9 @@ export class DJMaxGameEngine {
         if (n.type === 'critical') this.playCriticalSound(isSide);
         else if (n.type === 'catch') this.playCatchSound();
         else this.playHitSound(isSide);
-        const autoTier = { maxAbs: 42, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+        const autoTier = isM8
+          ? { maxAbs: 55, label: 'PERFECT', tierKind: 'perfect', key: 'j100', value: 1.0, color: '#ffd24c', breaksCombo: false }
+          : { maxAbs: 42, label: 'MAX 100%', tierKind: 'max', key: 'j100', value: 1.0, color: '#ffe57f', breaksCombo: false };
         this.applyJudgment(autoTier, 0, n, false);
         this.lanePressed.add(n.lane);
         this.laneFlash.set(n.lane, 1);
@@ -2179,7 +2336,7 @@ export class DJMaxGameEngine {
           continue;
         }
         let caught = false;
-        if (judgeTime >= n.timeMs - 50 && judgeTime <= n.timeMs + 75) {
+        if (judgeTime >= n.timeMs - M8_CATCH_SWEEP_EARLY_MS && judgeTime <= n.timeMs + M8_CATCH_SWEEP_LATE_MS) {
           const span = Math.max(1, Number(n.span) || 1);
           const centerLane = n.lane + span * 0.5;
           const reach = span * 0.5 + 0.95;
@@ -2193,14 +2350,14 @@ export class DJMaxGameEngine {
         if (caught) {
           n.headJudged = true;
           this.playCatchSound();
-          const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
+          const catchTier = { maxAbs: M8_CATCH_SWEEP_LATE_MS, label: 'PERFECT', tierKind: 'perfect', key: 'j100', value: 1.0, color: '#ffd24c', breaksCombo: false };
           this.applyJudgment(catchTier, judgeTime - n.timeMs, n, false);
           continue;
         }
-        if (judgeTime - n.timeMs > 95) {
+        if (judgeTime - n.timeMs > M8_CATCH_MISS_MS) {
           n.missed = true;
           this.applyJudgment(
-            { key: 'brk', label: 'BREAK', value: 0, color: '#e06c75', breaksCombo: true },
+            { key: 'brk', label: 'BAD', tierKind: 'bad', value: 0, color: '#ef4444', breaksCombo: true },
             null,
             n,
             false
@@ -2209,14 +2366,14 @@ export class DJMaxGameEngine {
         continue;
       }
 
-      if (!n.headJudged && !n.missed && judgeTime - n.timeMs > JUDGE_WINDOW_MAX_MS) {
+      if (!n.headJudged && !n.missed && judgeTime - n.timeMs > this.getJudgeWindowMaxMs(isM8)) {
         n.missed = true;
         const isSideMiss = n.type === 'side' || n.type === 'side_hold' || n.lane === 'L' || n.lane === 'R';
         if (isSideMiss) {
           this.applyJudgment({ key: 'sideMiss', value: 0, breaksCombo: false }, null, n, true);
         } else {
           this.applyJudgment(
-            { key: 'brk', label: 'BREAK', value: 0, color: '#e06c75', breaksCombo: true },
+            { key: 'brk', label: 'BAD', tierKind: 'bad', value: 0, color: '#ef4444', breaksCombo: true },
             null,
             n,
             false
@@ -2315,11 +2472,14 @@ export class DJMaxGameEngine {
 
     // 判定、Combo、RATE 准确率焦点（参考 DJMAX Respect V 居中布局）
     const isCompactHud = hudH < 520;
-    const isPcGear = this.chart?.mode !== 'M8' && !isCompactHud;
+    const isM8Hud = this.chart?.mode === 'M8';
+    const isPcGear = !isM8Hud && !isCompactHud;
     const comboY = isCompactHud ? Math.max(96, hudJudgeY - Math.round(hudH * 0.44)) : hudJudgeY - 210;
     const comboSubY = isCompactHud ? comboY + 26 : hudJudgeY - 178;
     const rateY = isPcGear ? hudJudgeY - 138 : hudJudgeY - 136;
-    const judgeYPop = isCompactHud ? Math.max(comboSubY + 28, hudJudgeY - 82) : hudJudgeY - 104;
+    const judgeYPop = isM8Hud
+      ? Math.max(comboSubY + 32, hudJudgeY - 72)
+      : (isCompactHud ? Math.max(comboSubY + 28, hudJudgeY - 82) : hudJudgeY - 104);
     const diffYPop = isCompactHud ? judgeYPop + 18 : hudJudgeY - 76;
     const barY = isCompactHud ? Math.max(diffYPop + 20, hudJudgeY - 38) : hudJudgeY - 52;
     const readyY = isCompactHud ? Math.max(76, comboY - 36) : hudJudgeY - 262;
@@ -2365,23 +2525,91 @@ export class DJMaxGameEngine {
     if (this.judgePop) {
       const age = (now - this.judgePop.born) / 1000;
       if (age < 0.65) {
-        const popScale = age < 0.08 && !this.reducedMotion ? 1.14 - (age / 0.08) * 0.14 : 1;
+        const rawText = String(this.judgePop.text || '');
+        const kind = this.judgePop.tierKind
+          || (rawText === 'CRITICAL!' ? 'critical'
+            : rawText.startsWith('MAX') ? 'max'
+              : rawText.startsWith('PERFECT') ? 'perfect'
+                : rawText.startsWith('GREAT') ? 'great'
+                  : rawText.startsWith('GOOD') ? 'good'
+                    : rawText === 'SIDE MISS' ? 'sideMiss'
+                      : 'bad');
+        const spec = JUDGE_VISUAL_SPECS[kind] || JUDGE_VISUAL_SPECS.perfect;
+        const easeOut = 1 - Math.pow(1 - Math.min(1, age / 0.24), 3);
+
+        let popScale = 1;
+        let dx = 0;
+        let dy = 0;
+        let glowBlur = 10;
+
+        if (this.reducedMotion) {
+          if (kind === 'bad') dy = Math.min(1, age / 0.26) * 4;
+          else if (kind === 'sideMiss') dy = Math.min(1, age / 0.26) * 3;
+          glowBlur = kind === 'good' ? 6 : 10;
+        } else if (kind === 'critical') {
+          const t = Math.min(1, age / 0.095);
+          popScale = age < 0.095 ? 1.34 - t * 0.34 : 1;
+          dy = -8 * easeOut;
+          glowBlur = 16;
+        } else if (kind === 'max') {
+          const t = Math.min(1, age / 0.092);
+          popScale = age < 0.092 ? 1.28 - t * 0.28 : 1;
+          dy = -7 * easeOut;
+          glowBlur = 15;
+        } else if (kind === 'perfect') {
+          const t = Math.min(1, age / 0.09);
+          popScale = age < 0.09 ? 1.25 - t * 0.25 : 1;
+          dy = -6 * easeOut;
+          glowBlur = 14;
+        } else if (kind === 'great') {
+          const t = Math.min(1, age / 0.08);
+          popScale = age < 0.08 ? 1.14 - t * 0.14 : 1;
+          dy = -2 * easeOut;
+          glowBlur = 10;
+        } else if (kind === 'good') {
+          const t = Math.min(1, age / 0.065);
+          popScale = age < 0.065 ? 1.05 - t * 0.05 : 1;
+          dy = 0;
+          glowBlur = 6;
+        } else if (kind === 'bad') {
+          const damp = Math.max(0, 1 - age / 0.24);
+          dx = Math.sin(age * 55) * 6.5 * damp;
+          dy = Math.min(1, age / 0.26) * 8;
+          popScale = 0.96;
+          glowBlur = 10;
+        } else if (kind === 'sideMiss') {
+          dy = Math.min(1, age / 0.26) * 5;
+          glowBlur = 8;
+        }
+
         const judgeAlpha = age < 0.36 ? 1.0 : Math.max(0, 1 - (age - 0.36) / 0.29);
         hudCtx.save();
         hudCtx.globalAlpha = judgeAlpha;
-        hudCtx.translate(centerX, judgeYPop);
+        hudCtx.translate(centerX + dx, judgeYPop + dy);
         hudCtx.scale(popScale, popScale);
-        hudCtx.font = isPcGear ? '900 32px ui-monospace, Menlo, monospace' : '900 22px ui-monospace, Menlo, monospace';
-        hudCtx.lineWidth = isPcGear ? 4.2 : 3.0;
-        hudCtx.strokeStyle = 'rgba(6, 10, 8, 0.90)';
+        hudCtx.font = isPcGear
+          ? '900 32px ui-monospace, Menlo, monospace'
+          : (isM8Hud ? '900 26px ui-monospace, Menlo, monospace' : '900 22px ui-monospace, Menlo, monospace');
+        hudCtx.lineWidth = isPcGear ? 4.4 : 3.4;
+        hudCtx.strokeStyle = 'rgba(6, 10, 8, 0.92)';
         if ('lineJoin' in hudCtx) hudCtx.lineJoin = 'round';
-        hudCtx.strokeText(this.judgePop.text, 0, 0);
-        hudCtx.fillStyle = this.judgePop.color;
-        hudCtx.shadowColor = 'rgba(8, 12, 8, 0.88)';
-        hudCtx.shadowBlur = 10;
-        hudCtx.fillText(this.judgePop.text, 0, 0);
+        hudCtx.strokeText(rawText, 0, 0);
+
+        let textFill = this.judgePop.color || spec.color;
+        if (typeof hudCtx.createLinearGradient === 'function') {
+          const halfH = isPcGear ? 18 : 14;
+          const grad = hudCtx.createLinearGradient(0, -halfH, 0, halfH);
+          grad.addColorStop(0, this.judgePop.gradTop || spec.gradTop);
+          grad.addColorStop(0.52, this.judgePop.gradMid || spec.gradMid);
+          grad.addColorStop(1, this.judgePop.gradBot || spec.gradBot);
+          textFill = grad;
+        }
+        hudCtx.fillStyle = textFill;
+        hudCtx.shadowColor = this.judgePop.glowColor || spec.glow;
+        hudCtx.shadowBlur = glowBlur;
+        hudCtx.fillText(rawText, 0, 0);
         hudCtx.restore();
-        if (this.judgePop.diffText) {
+        if (!isM8Hud && this.judgePop.diffText) {
           hudCtx.globalAlpha = judgeAlpha;
           hudCtx.font = '700 12px ui-monospace, Menlo, monospace';
           hudCtx.fillStyle = this.judgePop.diffColor || '#eef3e6';
@@ -2409,8 +2637,8 @@ export class DJMaxGameEngine {
       }
     }
 
-    // 中心 ±100ms 实时误差刻度条
-    if (this.running || this.errorHistory.length > 0) {
+    // 中心 ±100ms 实时误差刻度条（仅 PC 端展示；手机端 M8 精简为纯主评价）
+    if (!isM8Hud && (this.running || this.errorHistory.length > 0)) {
       const barW = Math.min(180, Math.max(120, barWidth));
       hudCtx.fillStyle = 'rgba(12, 18, 14, 0.72)';
       hudCtx.fillRect(centerX - barW / 2, barY - 4, barW, 8);
@@ -3814,11 +4042,12 @@ export class DJMaxGameEngine {
       const flash = this.laneFlash.get(i) || 0;
       if (isDown || flash > 0 || isHolding) {
         const pulse = isHolding && !this.reducedMotion ? 0.5 + 0.5 * Math.sin(now * 0.016) : 0;
-        const a = Math.max(
+        const rawA = Math.max(
           isHolding ? 0.16 + pulse * 0.06 : isDown ? 0.12 : 0,
           flash * (this.reducedMotion ? 0.11 : 0.18)
         );
-        const beamH = Math.min(laneBottomY - laneTopY, isHolding ? 250 : 190);
+        const a = geo.isM8 ? rawA * 0.78 : rawA;
+        const beamH = Math.min(laneBottomY - laneTopY, geo.isM8 ? (isHolding ? 145 : 96) : (isHolding ? 250 : 190));
         const grad = ctx.createLinearGradient(0, geo.judgeY, 0, Math.max(laneTopY, geo.judgeY - beamH));
         if (isHolding) {
           const [r, g, b] = theme.beamHold;
@@ -4301,25 +4530,25 @@ export class DJMaxGameEngine {
         const rPrim = isStyledM8 ? mPal.ripplePrimary : 'rgba(253, 247, 216, 0.65)';
         const rSec = isStyledM8 ? mPal.rippleSecondary : 'rgba(52, 211, 153, 0.28)';
         for (const ptr of this.activePointers.values()) {
-          const r = this.reducedMotion ? 16 : 22 + 5 * Math.sin(now * 0.025);
-          const rg = ctx.createRadialGradient(ptr.x, geo.judgeY, 2, ptr.x, geo.judgeY, r * 1.45);
+          const r = this.reducedMotion ? 11 : 14 + 2.5 * Math.sin(now * 0.025);
+          const rg = ctx.createRadialGradient(ptr.x, geo.judgeY, 1, ptr.x, geo.judgeY, r * 1.25);
           rg.addColorStop(0, rPrim);
           rg.addColorStop(0.55, rSec);
           rg.addColorStop(1, 'rgba(255, 255, 255, 0)');
           ctx.fillStyle = rg;
           ctx.beginPath();
-          ctx.arc(ptr.x, geo.judgeY, r * 1.45, 0, Math.PI * 2);
+          ctx.arc(ptr.x, geo.judgeY, r * 1.25, 0, Math.PI * 2);
           ctx.fill();
           if (isStyledM8) {
             ctx.strokeStyle = rPrim;
-            ctx.lineWidth = 1.6;
-            ctx.beginPath();
-            ctx.arc(ptr.x, geo.judgeY, r * 0.92, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.strokeStyle = rSec;
             ctx.lineWidth = 1.2;
             ctx.beginPath();
-            ctx.arc(ptr.x, geo.judgeY, r * 1.32, 0, Math.PI * 2);
+            ctx.arc(ptr.x, geo.judgeY, r * 0.85, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.strokeStyle = rSec;
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.arc(ptr.x, geo.judgeY, r * 1.18, 0, Math.PI * 2);
             ctx.stroke();
           }
         }
@@ -4357,25 +4586,26 @@ export class DJMaxGameEngine {
         const hx = this._laneCenterX(hold, geo);
         const hy = geo.judgeY;
         const span = geo.isM8 ? Math.max(1, Number(hold.span) || 1) : 1;
-        const laneW = isSide ? geo.sideW : geo.laneW * Math.min(2, span);
+        const laneW = geo.isM8 ? Math.min(geo.laneW * 0.72, 46) : (isSide ? geo.sideW : geo.laneW * Math.min(2, span));
         const [rr, rg, rb] = isSide ? [sr, sg, sb] : [hr, hg, hb];
-        const ringR = laneW * (0.34 + pulse * 0.08);
+        const ringR = laneW * (geo.isM8 ? (0.26 + pulse * 0.05) : (0.34 + pulse * 0.08));
 
         ctx.save();
         // 平稳柔光核（收敛不刺眼）
         if (typeof ctx.createRadialGradient === 'function') {
-          const glow = ctx.createRadialGradient(hx, hy, 2, hx, hy, ringR * 1.45);
-          glow.addColorStop(0, 'rgba(255, 251, 235, 0.45)');
-          glow.addColorStop(0.5, `rgba(${rr}, ${rg}, ${rb}, ${0.22 + pulse * 0.08})`);
+          const glowR = ringR * (geo.isM8 ? 1.15 : 1.45);
+          const glow = ctx.createRadialGradient(hx, hy, 2, hx, hy, glowR);
+          glow.addColorStop(0, geo.isM8 ? 'rgba(255, 251, 235, 0.30)' : 'rgba(255, 251, 235, 0.45)');
+          glow.addColorStop(0.5, `rgba(${rr}, ${rg}, ${rb}, ${(geo.isM8 ? 0.14 : 0.22) + pulse * 0.06})`);
           glow.addColorStop(1, `rgba(${rr}, ${rg}, ${rb}, 0)`);
           ctx.fillStyle = glow;
           ctx.beginPath();
-          ctx.arc(hx, hy, ringR * 1.45, 0, Math.PI * 2);
+          ctx.arc(hx, hy, glowR, 0, Math.PI * 2);
           ctx.fill();
         }
         // 外圈细暖金环 + 内圈主题细环
-        ctx.strokeStyle = `rgba(253, 224, 71, ${0.55 + pulse * 0.16})`;
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = `rgba(253, 224, 71, ${(geo.isM8 ? 0.44 : 0.55) + pulse * 0.14})`;
+        ctx.lineWidth = geo.isM8 ? 1.2 : 1.6;
         if (typeof ctx.ellipse === 'function') {
           ctx.beginPath();
           ctx.ellipse(hx, hy, ringR * 1.12, ringR * 0.56, 0, 0, Math.PI * 2);
@@ -4385,38 +4615,40 @@ export class DJMaxGameEngine {
           ctx.arc(hx, hy, ringR, 0, Math.PI * 2);
           ctx.stroke();
         }
-        ctx.strokeStyle = `rgba(${rr}, ${rg}, ${rb}, ${0.68 + pulse * 0.16})`;
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = `rgba(${rr}, ${rg}, ${rb}, ${(geo.isM8 ? 0.54 : 0.68) + pulse * 0.14})`;
+        ctx.lineWidth = geo.isM8 ? 1.1 : 1.4;
         ctx.beginPath();
         ctx.arc(hx, hy, ringR * 0.62, 0, Math.PI * 2);
         ctx.stroke();
 
-        // 轻柔 45° 小星芒与微电弧
+        // 轻柔 45° 小星芒与微电弧（手游 M8 仅保留中心微星，去掉锯齿电弧防止干扰读谱）
         if (!this.reducedMotion) {
           ctx.translate(hx, hy);
           ctx.rotate(Math.PI / 4);
-          ctx.fillStyle = 'rgba(255, 251, 235, 0.72)';
-          const sArm = laneW * (0.28 + pulse * 0.06);
-          this._drawStarburstPath(ctx, 0, 0, sArm, sArm, 1.3);
+          ctx.fillStyle = geo.isM8 ? 'rgba(255, 251, 235, 0.58)' : 'rgba(255, 251, 235, 0.72)';
+          const sArm = laneW * (geo.isM8 ? (0.18 + pulse * 0.04) : (0.28 + pulse * 0.06));
+          this._drawStarburstPath(ctx, 0, 0, sArm, sArm, geo.isM8 ? 1.0 : 1.3);
           ctx.fill();
           ctx.rotate(-Math.PI / 4);
-          // 两侧水平细电弧微闪
-          ctx.strokeStyle = `rgba(253, 230, 138, ${0.42 + pulse * 0.25})`;
-          ctx.lineWidth = 1.1;
-          for (const dir of [-1, 1]) {
-            const j = Math.sin(now * 0.045 + dir) * 2.5;
-            ctx.beginPath();
-            ctx.moveTo(dir * ringR * 0.65, 0);
-            ctx.lineTo(dir * ringR * 0.96, -3 + j);
-            ctx.lineTo(dir * ringR * 1.24, 2 - j * 0.6);
-            ctx.stroke();
+          if (!geo.isM8) {
+            // PC 机台两侧水平细电弧微闪
+            ctx.strokeStyle = `rgba(253, 230, 138, ${0.42 + pulse * 0.25})`;
+            ctx.lineWidth = 1.1;
+            for (const dir of [-1, 1]) {
+              const j = Math.sin(now * 0.045 + dir) * 2.5;
+              ctx.beginPath();
+              ctx.moveTo(dir * ringR * 0.65, 0);
+              ctx.lineTo(dir * ringR * 0.96, -3 + j);
+              ctx.lineTo(dir * ringR * 1.24, 2 - j * 0.6);
+              ctx.stroke();
+            }
           }
           // 极轻量旋转刻度点
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.68)';
           for (let k = 0; k < 2; k++) {
             const ang = rot + k * Math.PI;
             ctx.beginPath();
-            ctx.arc(Math.cos(ang) * ringR * 1.04, Math.sin(ang) * ringR * 0.5, 1.6, 0, Math.PI * 2);
+            ctx.arc(Math.cos(ang) * ringR * 1.04, Math.sin(ang) * ringR * 0.5, geo.isM8 ? 1.2 : 1.6, 0, Math.PI * 2);
             ctx.fill();
           }
         }
@@ -4424,33 +4656,76 @@ export class DJMaxGameEngine {
       }
     }
 
-    // 命中特效：DJMAX 标志性对角线 45° 锐利四角星芒 + 暖金/橙红双层同心细光环 + 少量电弧火花（压低高度防遮挡）
+    // 命中与失误特效：4/5 档差异化色彩与层级（CRITICAL / MAX / PERFECT 双环星芒电弧；GREAT 粉单环柔星；GOOD 紧凑天蓝单环；BAD 暗红收缩断裂 X 纹）
     for (const f of this.hitFlares) {
       const p = 1 - Math.max(0, f.life / f.maxLife);
       const easeOut = 1 - (1 - p) * (1 - p) * (1 - p);
-      const alpha = (1 - p) * (this.reducedMotion ? 0.38 : 0.86);
+      const alpha = (1 - p) * (this.reducedMotion ? 0.38 : 0.88);
       const vfxStyle = f.vfxStyle || theme.vfxStyle || 'forest';
       const isMinimal = vfxStyle === 'minimal';
+      const isBad = f.intensity === 'bad';
       const isCritical = f.intensity === 'critical';
+      const isMax = f.intensity === 'max';
       const isPerfect = f.intensity === 'perfect';
+      const isGreat = f.intensity === 'great';
+      const isGood = f.intensity === 'good';
+      const isM8Flare = Boolean(f.isM8);
       const baseW = f.laneW || f.maxSize || 64;
-      const ringR = baseW * (0.38 + easeOut * (isCritical ? 0.46 : isPerfect ? 0.38 : 0.28));
-      const outerRingColor = isCritical ? '#fb923c' : (isPerfect ? '#fde047' : f.color);
-      const innerRingColor = isCritical ? '#ef4444' : f.color;
-      const [fr, fg, fb] = this._safeHexRgb(outerRingColor, [253, 224, 71]);
 
       ctx.save();
       ctx.translate(f.x, f.y);
 
-      // L1 判定线中心克制瞬时闪核（压扁为椭圆，绝不挡上方音符）
+      // BAD 专属分支：暗红收缩断裂 X 纹（手游 M8 去掉厚底条，保持利落紧凑不糊屏）
+      if (isBad) {
+        const arm = baseW * ((isM8Flare ? 0.24 : 0.34) - easeOut * (isM8Flare ? 0.08 : 0.12));
+        const hArm = arm * 0.56;
+        if (!isM8Flare) {
+          ctx.globalAlpha = (1 - p) * (this.reducedMotion ? 0.45 : 0.84);
+          ctx.fillStyle = '#991b1b';
+          ctx.fillRect(-baseW * 0.42 * (1 - p * 0.25), -2.2, baseW * 0.84 * (1 - p * 0.25), 4.4);
+        }
+        ctx.globalAlpha = (1 - p) * (this.reducedMotion ? 0.45 : (isM8Flare ? 0.78 : 0.84));
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = Math.max(1.2, (isM8Flare ? 2.2 : 3.0) * (1 - p * 0.5));
+        if ('lineCap' in ctx) ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-arm, -hArm);
+        ctx.lineTo(arm, hArm);
+        ctx.moveTo(arm, -hArm);
+        ctx.lineTo(-arm, hArm);
+        ctx.stroke();
+        ctx.globalAlpha = (1 - p) * (isM8Flare ? 0.45 : 0.55);
+        ctx.strokeStyle = '#fecdd3';
+        ctx.lineWidth = Math.max(0.7, (isM8Flare ? 1.0 : 1.2) * (1 - p));
+        ctx.beginPath();
+        ctx.moveTo(-arm * 0.65, -hArm * 0.65);
+        ctx.lineTo(arm * 0.65, hArm * 0.65);
+        ctx.moveTo(arm * 0.65, -hArm * 0.65);
+        ctx.lineTo(-arm * 0.65, hArm * 0.65);
+        ctx.stroke();
+        ctx.restore();
+        continue;
+      }
+
+      const ringGrow = isM8Flare
+        ? (isCritical ? 0.30 : isMax ? 0.26 : isPerfect ? 0.24 : isGreat ? 0.18 : 0.13)
+        : (isCritical ? 0.48 : isMax ? 0.42 : isPerfect ? 0.38 : isGreat ? 0.30 : 0.20);
+      const ringBaseFrac = isM8Flare ? (isGood ? 0.22 : 0.28) : (isGood ? 0.30 : 0.38);
+      const ringR = baseW * (ringBaseFrac + easeOut * ringGrow);
+      const outerRingColor = isCritical ? '#fb923c' : f.color;
+      const innerRingColor = isCritical ? '#ef4444' : (f.accentColor || f.color);
+      const [fr, fg, fb] = this._safeHexRgb(outerRingColor, [255, 210, 76]);
+
+      // L1 判定线中心克制瞬时闪核（手游进一步收紧半径与亮度，绝不挡音符）
       if (p < 0.42 && typeof ctx.createRadialGradient === 'function') {
-        const coreA = (1 - p / 0.42) * (isMinimal ? 0.26 : 0.48);
-        const coreR = ringR * 0.78;
+        const coreStrength = (isGood ? 0.24 : isGreat ? 0.36 : 0.50) * (isM8Flare ? 0.62 : 1);
+        const coreA = (1 - p / 0.42) * (isMinimal ? coreStrength * 0.55 : coreStrength);
+        const coreR = ringR * (isM8Flare ? 0.56 : (isGood ? 0.62 : 0.78));
         ctx.save();
         if (typeof ctx.scale === 'function') ctx.scale(1.18, 0.52);
         const cg = ctx.createRadialGradient(0, 0, 1, 0, 0, coreR);
         cg.addColorStop(0, `rgba(255, 255, 255, ${coreA})`);
-        cg.addColorStop(0.5, `rgba(${fr}, ${fg}, ${fb}, ${coreA * 0.42})`);
+        cg.addColorStop(0.5, `rgba(${fr}, ${fg}, ${fb}, ${coreA * 0.46})`);
         cg.addColorStop(1, `rgba(${fr}, ${fg}, ${fb}, 0)`);
         ctx.fillStyle = cg;
         ctx.beginPath();
@@ -4459,9 +4734,11 @@ export class DJMaxGameEngine {
         ctx.restore();
       }
 
-      // L2 外层暖金/橙红细光环（压扁在判定线附近渐隐）
-      const ringW = Math.max(0.6, (isCritical ? 2.4 : 1.9) * (1 - p));
-      ctx.globalAlpha = alpha * (isMinimal ? 0.65 : 0.92);
+      // L2 外层光环（按档次呈现专属主色：金 / 樱粉 / 天蓝）
+      const ringW = Math.max(0.6, (isM8Flare
+        ? (isCritical ? 1.8 : isMax || isPerfect ? 1.6 : isGreat ? 1.4 : 1.1)
+        : (isCritical ? 2.5 : isMax || isPerfect ? 2.1 : isGreat ? 1.8 : 1.3)) * (1 - p));
+      ctx.globalAlpha = alpha * (isGood ? 0.68 : isMinimal ? 0.65 : (isM8Flare ? 0.82 : 0.92));
       ctx.strokeStyle = outerRingColor;
       ctx.lineWidth = ringW;
       if (vfxStyle === 'pixel') {
@@ -4479,13 +4756,15 @@ export class DJMaxGameEngine {
         ctx.stroke();
       }
 
-      // L2b 第二层橙红/主题同心细光环（CRITICAL! / MAX 100% 专属）
+      // L2b 第二层同心细光环（CRITICAL! / MAX / PERFECT 专属双环）
       if (f.double && !this.reducedMotion && p > 0.06) {
         const p2 = Math.max(0, (p - 0.06) / 0.94);
-        const r2 = baseW * (0.24 + p2 * (isCritical ? 0.56 : 0.42));
-        ctx.globalAlpha = (1 - p2) * (isCritical ? 0.82 : 0.58);
+        const r2 = baseW * (isM8Flare
+          ? (0.18 + p2 * (isCritical ? 0.38 : 0.30))
+          : (0.24 + p2 * (isCritical ? 0.56 : isMax ? 0.48 : 0.42)));
+        ctx.globalAlpha = (1 - p2) * (isM8Flare ? 0.56 : (isCritical ? 0.84 : isMax ? 0.72 : 0.62));
         ctx.strokeStyle = innerRingColor;
-        ctx.lineWidth = Math.max(0.5, 1.6 * (1 - p2));
+        ctx.lineWidth = Math.max(0.5, (isM8Flare ? 1.2 : 1.6) * (1 - p2));
         if (vfxStyle === 'pixel') {
           ctx.rotate(Math.PI / 4);
           ctx.strokeRect(-r2 * 0.46, -r2 * 0.46, r2 * 0.92, r2 * 0.92);
@@ -4501,26 +4780,29 @@ export class DJMaxGameEngine {
         }
       }
 
-      // L3 DJMAX 标志性对角线 45° 锐利四角星芒（纵向压扁防遮挡上方读谱）
-      if (!this.reducedMotion && f.intensity !== 'good' && !isMinimal) {
-        const diagArm = baseW * (isCritical ? 0.78 : isPerfect ? 0.62 : 0.44) * (0.42 + easeOut * 0.58);
-        const waist = Math.max(0.9, (isCritical ? 2.8 : 2.1) * (1 - p * 0.78));
+      // L3 对角线 45° 四角星芒（手游 M8 仅在 CRITICAL/PERFECT 画小巧光星，彻底去掉锯齿电弧）
+      const showStar = isM8Flare ? (isCritical || isMax || isPerfect) : !isGood;
+      if (!this.reducedMotion && showStar && !isMinimal) {
+        const diagArm = baseW * (isM8Flare
+          ? (isCritical ? 0.44 : 0.34)
+          : (isCritical ? 0.78 : isMax ? 0.68 : isPerfect ? 0.62 : 0.42)) * (0.42 + easeOut * 0.58);
+        const waist = Math.max(0.8, (isM8Flare ? 1.3 : (isCritical ? 2.8 : isMax || isPerfect ? 2.2 : 1.5)) * (1 - p * 0.78));
         ctx.save();
         if (typeof ctx.scale === 'function') ctx.scale(1.15, 0.58);
         ctx.rotate(Math.PI / 4);
-        ctx.globalAlpha = alpha * (isCritical ? 0.95 : 0.82);
+        ctx.globalAlpha = alpha * (isM8Flare ? 0.72 : (isCritical ? 0.95 : isMax || isPerfect ? 0.84 : 0.66));
         ctx.fillStyle = isCritical ? '#fb923c' : outerRingColor;
         this._drawStarburstPath(ctx, 0, 0, diagArm, diagArm, waist);
         ctx.fill();
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = '#fffbeb';
+        ctx.globalAlpha = alpha * (isGreat ? 0.75 : (isM8Flare ? 0.82 : 1));
+        ctx.fillStyle = isGreat ? '#ffe4f2' : '#fffbeb';
         this._drawStarburstPath(ctx, 0, 0, diagArm * 0.76, diagArm * 0.76, waist * 0.42);
         ctx.fill();
         ctx.restore();
 
-        // L3b 少量横向细电弧火花（贴判定线两侧向外迸发）
-        if (isCritical || isPerfect) {
-          ctx.globalAlpha = alpha * 0.85;
+        // L3b 横向细电弧火花（仅 PC 大机台保留，手游保持干净通透观感）
+        if (!isM8Flare && (isCritical || isMax || isPerfect)) {
+          ctx.globalAlpha = alpha * (isCritical ? 0.90 : 0.78);
           ctx.strokeStyle = isCritical ? '#fde047' : '#fef3c7';
           ctx.lineWidth = Math.max(0.7, 1.4 * (1 - p));
           for (const dir of [-1, 1]) {
@@ -4537,11 +4819,15 @@ export class DJMaxGameEngine {
         }
       }
 
-      // L4 判定线横向克制掠光条
-      ctx.globalAlpha = alpha * (isCritical ? 0.76 : 0.54);
-      ctx.fillStyle = isCritical ? '#fef08a' : '#ffffff';
-      const sweepW = baseW * (isCritical ? 1.52 : 1.18) * (1 - p * 0.35);
-      const sweepH = Math.max(1.0, (isCritical ? 2.8 : 2.1) * (1 - p));
+      // L4 判定线横向克制掠光条（按档次区分明暗与宽度）
+      ctx.globalAlpha = alpha * (isM8Flare ? 0.72 : 1) * (isCritical ? 0.78 : isMax || isPerfect ? 0.58 : isGreat ? 0.42 : 0.28);
+      ctx.fillStyle = isCritical ? '#fef08a' : isGreat ? '#ffe4f2' : isGood ? '#bae6fd' : '#ffffff';
+      const sweepW = baseW * (isM8Flare
+        ? (isCritical ? 1.02 : isMax || isPerfect ? 0.88 : isGreat ? 0.72 : 0.54)
+        : (isCritical ? 1.52 : isMax ? 1.32 : isPerfect ? 1.20 : isGreat ? 0.98 : 0.68)) * (1 - p * 0.35);
+      const sweepH = Math.max(0.8, (isM8Flare
+        ? (isCritical ? 2.0 : isMax || isPerfect ? 1.6 : isGreat ? 1.4 : 1.0)
+        : (isCritical ? 2.8 : isMax || isPerfect ? 2.2 : isGreat ? 1.7 : 1.2)) * (1 - p));
       ctx.fillRect(-sweepW * 0.5, -sweepH * 0.5, sweepW, sweepH);
 
       ctx.restore();

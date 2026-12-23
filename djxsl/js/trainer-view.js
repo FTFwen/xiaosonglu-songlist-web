@@ -15,7 +15,7 @@ import {
   evaluatePatternDifficulty,
   isSideLane,
   loadTrainerHistory,
-} from './trainer-engine.js?v=6';
+} from './trainer-engine.js?v=7';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -53,6 +53,8 @@ export class TrainerViewController {
     this.active = false;
     this.rafId = 0;
     this.lastJudgePop = null;
+    this.hitFlashes = [];
+    this.reducedMotion = Boolean(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
     this.activePointers = new Map(); // pointerId -> lane
     this.customGridMode = this.isMobile ? 'm8' : '4B';
     this.customGridNoteType = 'tap';
@@ -694,7 +696,33 @@ export class TrainerViewController {
         this.els.trainerMobIdleCta.hidden = !this.isMobile || Boolean(payload.running);
       }
     } else if (type === 'judge') {
-      this.lastJudgePop = { pct: payload.pct, offsetMs: payload.offsetMs, ts: performance.now() };
+      const pct = Number(payload.pct ?? 0);
+      const isSideMiss = Boolean(payload.isSideMiss);
+      let tierKind;
+      let label;
+      if (isSideMiss) {
+        tierKind = 'sideMiss';
+        label = 'SIDE MISS';
+      } else if (this.isMobile) {
+        // 手机端 M8 经典 4 档（无百分数）
+        if (pct >= 100) { tierKind = 'perfect'; label = 'PERFECT'; }
+        else if (pct >= 75) { tierKind = 'great'; label = 'GREAT'; }
+        else if (pct > 0) { tierKind = 'good'; label = 'GOOD'; }
+        else { tierKind = 'bad'; label = 'BAD'; }
+      } else {
+        // PC 端 5 档词 + 百分数
+        if (pct >= 100) { tierKind = 'max'; label = 'MAX 100%'; }
+        else if (pct >= 90) { tierKind = 'perfect'; label = `PERFECT ${pct}%`; }
+        else if (pct >= 70) { tierKind = 'great'; label = `GREAT ${pct}%`; }
+        else if (pct > 0) { tierKind = 'good'; label = `GOOD ${pct}%`; }
+        else { tierKind = 'bad'; label = 'BAD'; }
+      }
+      const now = performance.now();
+      this.lastJudgePop = { pct, tierKind, label, offsetMs: payload.offsetMs, ts: now };
+      if (payload.lane !== undefined && payload.lane !== null && !isSideMiss) {
+        this.hitFlashes.push({ lane: payload.lane, tierKind, born: now });
+        if (this.hitFlashes.length > 24) this.hitFlashes.splice(0, this.hitFlashes.length - 24);
+      }
       this._updateDiagnosticsUi();
     } else if (type === 'measure') {
       if (this.els.trainerHudMeasure) {
@@ -707,7 +735,7 @@ export class TrainerViewController {
     } else if (type === 'finish') {
       this.onStatus(`测验完成！评级 ${payload.grade} · Acc ${payload.accuracy}% · ${payload.bpm} BPM`);
       if (this.els.trainerLastSummary) {
-        this.els.trainerLastSummary.textContent = `上次测验：${payload.grade} · Acc ${payload.accuracy}% · Break ${payload.breaks} · MaxCombo ${payload.maxCombo} · ${payload.bpm} BPM`;
+        this.els.trainerLastSummary.textContent = `上次测验：${payload.grade} · Acc ${payload.accuracy}% · BAD ${payload.breaks} · MaxCombo ${payload.maxCombo} · ${payload.bpm} BPM`;
       }
       this._updateHistoryChart();
       this._handleSessionEvent('state', { running: false, paused: false, bpm: payload.bpm });
@@ -728,7 +756,8 @@ export class TrainerViewController {
   _computePerspectiveConfig(stageW, stageH) {
     const safeW = Math.max(1, Number(stageW) || 1);
     const safeH = Math.max(1, Number(stageH) || 1);
-    const flatBottom = Math.min(safeH * 0.24, Math.max(46, Math.min(76, safeH * 0.13)));
+    // 与主游玩引擎一致：抬高手机端判定线（~22.5% 屏高），避开曲面屏边缘与底部手势区
+    const flatBottom = Math.min(safeH * 0.30, Math.max(78, Math.min(118, safeH * 0.225)));
     const isActive = this.isMobile && safeW > safeH && Number(this.perspectiveTilt) > 0.5;
     if (!isActive) {
       return {
@@ -760,7 +789,9 @@ export class TrainerViewController {
     const planeH = Math.round(clamp(rawPlaneH, safeH, Math.min(safeH * 2.8, 1280)));
     const actualProjH = (d * planeH * cos) / (d + planeH * sin);
     const horizonScreenY = Math.max(0, safeH - actualProjH);
-    const bottomMargin = Math.min(safeH * 0.24, Math.max(46, Math.min(72, safeH * 0.135)));
+    const targetProjUp = Math.min(safeH * 0.28, Math.max(74, Math.min(114, safeH * 0.215)));
+    const bmDenom = Math.max(d * 0.2, d * cos - targetProjUp * sin);
+    const bottomMargin = clamp((d * targetProjUp) / bmDenom, flatBottom, planeH * 0.32);
     const judgeProjUp = (d * bottomMargin * cos) / (d + bottomMargin * sin);
     const judgeScreenY = safeH - judgeProjUp;
     const matrix = [
@@ -820,7 +851,7 @@ export class TrainerViewController {
       const margin = 10;
       const w = Math.max(240, cssW - margin * 2);
       const laneW = w / 8;
-      const bottomMargin = persp?.bottomMargin || 54;
+      const bottomMargin = persp?.bottomMargin || 84;
       return {
         isM8: true,
         left: margin,
@@ -1101,6 +1132,62 @@ export class TrainerViewController {
       ctx.fillText('按 F5 或点击「开始练习」启动键型特训', cssW / 2, cssH * 0.44);
     }
 
+    // 判定线差异化短促光效（手游 M8 同步收敛尺寸与时长，绝不遮挡读谱）
+    if (this.hitFlashes.length > 0) {
+      const nowFlash = performance.now();
+      const dur = this.reducedMotion ? (this.isMobile ? 120 : 150) : (this.isMobile ? 175 : 220);
+      this.hitFlashes = this.hitFlashes.filter((f) => nowFlash - f.born < dur);
+      for (const f of this.hitFlashes) {
+        const p = Math.min(1, (nowFlash - f.born) / dur);
+        const easeOut = 1 - (1 - p) * (1 - p) * (1 - p);
+        const cx = f.lane === TRAINER_SIDE_L ? g.sideLeftX + g.sideW / 2
+          : f.lane === TRAINER_SIDE_R ? g.sideRightX + g.sideW / 2
+            : g.left + (Number(f.lane) + 0.5) * g.laneW;
+        const baseW = this.isMobile ? Math.min(g.laneW * 0.72, 46) : (isSideLane(f.lane) ? g.sideW : g.laneW);
+        ctx.save();
+        ctx.translate(cx, g.judgeY);
+        if (f.tierKind === 'bad') {
+          const arm = baseW * ((this.isMobile ? 0.24 : 0.34) - easeOut * (this.isMobile ? 0.08 : 0.12));
+          ctx.globalAlpha = (1 - p) * (this.reducedMotion ? 0.45 : (this.isMobile ? 0.76 : 0.85));
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = Math.max(1.2, (this.isMobile ? 2.0 : 2.8) * (1 - p * 0.5));
+          ctx.beginPath();
+          ctx.moveTo(-arm, -arm * 0.55); ctx.lineTo(arm, arm * 0.55);
+          ctx.moveTo(arm, -arm * 0.55); ctx.lineTo(-arm, arm * 0.55);
+          ctx.stroke();
+        } else {
+          const col = f.tierKind === 'max' ? '#fde047' : f.tierKind === 'perfect' ? '#ffd24c' : f.tierKind === 'great' ? '#ff69b4' : '#38bdf8';
+          const rx = this.isMobile
+            ? baseW * ((f.tierKind === 'good' ? 0.22 : 0.28) + easeOut * (f.tierKind === 'good' ? 0.13 : f.tierKind === 'great' ? 0.18 : 0.24))
+            : baseW * ((f.tierKind === 'good' ? 0.30 : 0.38) + easeOut * (f.tierKind === 'good' ? 0.20 : f.tierKind === 'great' ? 0.30 : 0.40));
+          ctx.globalAlpha = (1 - p) * (f.tierKind === 'good' ? 0.62 : (this.isMobile ? 0.78 : 0.88));
+          ctx.strokeStyle = col;
+          ctx.lineWidth = Math.max(0.7, (this.isMobile ? (f.tierKind === 'good' ? 1.1 : 1.5) : (f.tierKind === 'good' ? 1.3 : 2.1)) * (1 - p));
+          if (typeof ctx.ellipse === 'function') {
+            ctx.beginPath();
+            ctx.ellipse(0, 0, rx, rx * 0.42, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, rx * 0.72, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          if (!this.reducedMotion && (f.tierKind === 'max' || f.tierKind === 'perfect')) {
+            const r2 = baseW * (this.isMobile ? (0.18 + easeOut * 0.28) : (0.24 + easeOut * 0.46));
+            ctx.globalAlpha = (1 - p) * (this.isMobile ? 0.52 : 0.62);
+            ctx.strokeStyle = '#fef3c7';
+            ctx.lineWidth = Math.max(0.5, (this.isMobile ? 1.1 : 1.4) * (1 - p));
+            if (typeof ctx.ellipse === 'function') {
+              ctx.beginPath();
+              ctx.ellipse(0, 0, r2, r2 * 0.34, 0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.restore();
+      }
+    }
+
     // 底部按键底座提示
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -1152,14 +1239,8 @@ export class TrainerViewController {
         hctx.fillText(txt, stageW / 2, 16);
       }
 
-      // 平铺 Fast/Slow Error Bar（位于舞台底部）
-      const ebW = Math.min(240, stageW - 40);
-      const ebX = (stageW - ebW) / 2;
-      const ebY = stageH - 12;
-      this._drawErrorBar(hctx, stageW / 2, ebX, ebY, ebW);
-
-      // 平铺倒计时 & 判定跳字
-      this._drawJudgeAndCountdown(hctx, stageW / 2, stageH * 0.42, tMs);
+      // 手机端精简 HUD：仅保留倒计时与单一主评价（隐藏误差刻度条与 FAST/SLOW ms）
+      this._drawJudgeAndCountdown(hctx, stageW / 2, stageH * 0.44, tMs, true);
       return;
     }
 
@@ -1197,23 +1278,80 @@ export class TrainerViewController {
     }
   }
 
-  _drawJudgeAndCountdown(ctx, centerX, centerY, tMs) {
+  _drawJudgeAndCountdown(ctx, centerX, centerY, tMs, hideOffset = false) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     if (this.session.clock.isRunning() && tMs < 0) {
       ctx.fillStyle = '#fdf7d8';
       ctx.font = '900 28px ui-monospace, Menlo, monospace';
       ctx.fillText(`READY · ${Math.ceil(Math.abs(tMs) / (60000 / Math.max(40, this.session.currentBpm)))}`, centerX, centerY - 24);
-    } else if (this.lastJudgePop && performance.now() - this.lastJudgePop.ts < 520) {
+    } else if (this.lastJudgePop && performance.now() - this.lastJudgePop.ts < 560) {
       const p = this.lastJudgePop;
-      ctx.fillStyle = p.pct === 100 ? '#fdf7d8' : p.pct >= 70 ? '#a7f3d0' : p.pct > 0 ? '#fdba74' : '#f87171';
-      ctx.font = '900 20px ui-monospace, Menlo, monospace';
-      const txt = p.pct === 0 ? 'BREAK' : `MAX ${p.pct}%`;
-      ctx.fillText(txt, centerX, centerY);
-      if (p.pct > 0) {
+      const age = (performance.now() - p.ts) / 1000;
+      const kind = p.tierKind || (p.pct >= 100 ? 'perfect' : p.pct >= 70 ? 'great' : p.pct > 0 ? 'good' : 'bad');
+      const specMap = {
+        max: { top: '#ffffff', mid: '#fde68a', bot: '#f59e0b', glow: 'rgba(253,224,71,0.82)', solid: '#ffe57f' },
+        perfect: { top: '#fff8d6', mid: '#ffd24c', bot: '#f59e0b', glow: 'rgba(255,210,76,0.78)', solid: '#ffd24c' },
+        great: { top: '#ffe4f2', mid: '#ff69b4', bot: '#db2777', glow: 'rgba(255,105,180,0.64)', solid: '#ff69b4' },
+        good: { top: '#e0f7ff', mid: '#38bdf8', bot: '#0284c7', glow: 'rgba(56,189,248,0.50)', solid: '#38bdf8' },
+        bad: { top: '#fecdd3', mid: '#ef4444', bot: '#991b1b', glow: 'rgba(239,68,68,0.60)', solid: '#ef4444' },
+        sideMiss: { top: '#ffedd5', mid: '#f4a261', bot: '#c2410c', glow: 'rgba(244,162,97,0.52)', solid: '#f4a261' },
+      };
+      const spec = specMap[kind] || specMap.perfect;
+      const easeOut = 1 - Math.pow(1 - Math.min(1, age / 0.24), 3);
+      let scale = 1;
+      let dx = 0;
+      let dy = 0;
+      if (this.reducedMotion) {
+        if (kind === 'bad') dy = Math.min(1, age / 0.24) * 4;
+      } else if (kind === 'max' || kind === 'perfect') {
+        scale = age < 0.09 ? (kind === 'max' ? 1.28 : 1.25) - (age / 0.09) * (kind === 'max' ? 0.28 : 0.25) : 1;
+        dy = (kind === 'max' ? -7 : -6) * easeOut;
+      } else if (kind === 'great') {
+        scale = age < 0.08 ? 1.14 - (age / 0.08) * 0.14 : 1;
+        dy = -2 * easeOut;
+      } else if (kind === 'good') {
+        scale = age < 0.065 ? 1.05 - (age / 0.065) * 0.05 : 1;
+      } else if (kind === 'bad') {
+        dx = Math.sin(age * 55) * 6 * Math.max(0, 1 - age / 0.22);
+        dy = Math.min(1, age / 0.24) * 7;
+        scale = 0.96;
+      } else if (kind === 'sideMiss') {
+        dy = Math.min(1, age / 0.24) * 5;
+      }
+      const alpha = age < 0.34 ? 1 : Math.max(0, 1 - (age - 0.34) / 0.22);
+      const txt = p.label || (kind === 'bad' ? 'BAD' : kind === 'max' ? 'MAX 100%' : kind.toUpperCase());
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.translate(centerX + dx, centerY + dy);
+      ctx.scale(scale, scale);
+      ctx.font = hideOffset ? '900 24px ui-monospace, Menlo, monospace' : '900 22px ui-monospace, Menlo, monospace';
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = 'rgba(6, 10, 8, 0.92)';
+      if ('lineJoin' in ctx) ctx.lineJoin = 'round';
+      ctx.strokeText(txt, 0, 0);
+      let fill = spec.solid;
+      if (typeof ctx.createLinearGradient === 'function') {
+        const g = ctx.createLinearGradient(0, -14, 0, 14);
+        g.addColorStop(0, spec.top);
+        g.addColorStop(0.52, spec.mid);
+        g.addColorStop(1, spec.bot);
+        fill = g;
+      }
+      ctx.fillStyle = fill;
+      ctx.shadowColor = spec.glow;
+      ctx.shadowBlur = kind === 'good' ? 6 : 12;
+      ctx.fillText(txt, 0, 0);
+      ctx.restore();
+
+      if (!hideOffset && p.pct > 0 && kind !== 'sideMiss') {
+        ctx.save();
+        ctx.globalAlpha = alpha;
         ctx.font = '700 11px ui-monospace, Menlo, monospace';
         ctx.fillStyle = p.offsetMs < -8 ? '#7dd3fc' : p.offsetMs > 8 ? '#fdba74' : '#d9f99d';
-        ctx.fillText(`${p.offsetMs < 0 ? 'FAST ' : p.offsetMs > 0 ? 'SLOW +' : 'EXACT '}${p.offsetMs.toFixed(0)}ms`, centerX, centerY + 19);
+        ctx.fillText(`${p.offsetMs < 0 ? 'FAST ' : p.offsetMs > 0 ? 'SLOW +' : 'EXACT '}${p.offsetMs.toFixed(0)}ms`, centerX, centerY + 21);
+        ctx.restore();
       }
     }
   }

@@ -1174,6 +1174,13 @@ const JUDGE_WINDOWS = {
   max: { p100: 10.42, p90: 20.83, p70: 41.67, p50: 62.5, miss: 95 },
 };
 
+// 手机端触控判定窗口（对齐主流触控音游舒适手感）
+const MOBILE_JUDGE_WINDOWS = {
+  normal: { p100: 55, p90: 85, p70: 115, p50: 155, miss: 205 },
+  hard: { p100: 32, p90: 58, p70: 85, p50: 115, miss: 155 },
+  max: { p100: 18, p90: 36, p70: 58, p50: 85, miss: 120 },
+};
+
 export class TrainerJudgeEngine {
   constructor() {
     this.tier = 'normal';
@@ -1201,11 +1208,25 @@ export class TrainerJudgeEngine {
     }
   }
 
-  getWindows() { return JUDGE_WINDOWS[this.tier] || JUDGE_WINDOWS.normal; }
+  getWindows() {
+    if (this.platform === 'mobile') {
+      return MOBILE_JUDGE_WINDOWS[this.tier] || MOBILE_JUDGE_WINDOWS.normal;
+    }
+    return JUDGE_WINDOWS[this.tier] || JUDGE_WINDOWS.normal;
+  }
 
   evaluateOffset(diffMs) {
     const abs = Math.abs(diffMs);
     const w = this.getWindows();
+    if (this.platform === 'mobile') {
+      // 手机端 M8 经典 4 档：PERFECT (100) / GREAT (80) / GOOD (50) / BAD (0)
+      if (abs <= w.p100) return 100;
+      if (abs <= w.p70) return 80;
+      if (abs <= w.p50) return 50;
+      if (abs <= w.miss) return 0;
+      return -1;
+    }
+    // PC 端保留百分数细分：MAX 100% / PERFECT 90% / GREAT 70% / GOOD 50% / GOOD 10%
     if (abs <= w.p100) return 100;
     if (abs <= w.p90) return 90;
     if (abs <= w.p70) return 70;
@@ -1704,7 +1725,7 @@ export class PatternTrainerSession {
           this.onEvent('judge', ev);
         } else {
           this.judge.recordHit(n.lane, 1, 0);
-          this.onEvent('judge', { pct: 1, offsetMs: 0, lane: n.lane });
+          this.onEvent('judge', { pct: 1, offsetMs: 0, lane: n.lane, isSideMiss: true });
         }
       } else if (n.state === 'holding') {
         if (tMs >= n.timeEndMs) {
@@ -1782,8 +1803,13 @@ export class PatternTrainerSession {
     best.hitOffsetMs = diffMs;
     best.judgePct = pct;
     const isHold = best.type === 'hold' || best.type === 'side_hold';
-    if (isHold) {
+    if (isHold && pct > 0) {
       best.state = 'holding';
+    } else if (isHold && pct === 0) {
+      // 起按即 BAD：直接进入变暗下落态，避免松手二次扣分
+      best.state = 'missed';
+      best.releaseMs = best.timeStartMs;
+      best.isJudged = true;
     } else {
       best.state = 'hit';
       best.isJudged = true;
