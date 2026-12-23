@@ -61,6 +61,8 @@ import {
 import {
   PC_PATTERN_CATALOG,
   MOBILE_PATTERN_CATALOG,
+  TRAINER_VOICE_PACKS,
+  TrainerAudio,
   evaluatePatternDifficulty,
   TrainerPatternGenerator,
   TrainerTimingClock,
@@ -1152,8 +1154,10 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=37"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=40"/);
+  assert.match(djHtml, /href="style\.css\?v=38"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=42"/);
+  assert.match(djHtml, /id="trainerVoicePackSelect"/);
+  assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
   // v0.6/v0.7 双端键型练习器 & 可调变速预警 DOM 契约
   assert.match(djHtml, /data-view="trainer"/);
@@ -1210,7 +1214,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
 
   // main.js import 版本号（v0.7：chart-schema.js?v=12，game-engine.js?v=29，trainer-view.js?v=4）
   assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=29'/);
-  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=4'/);
+  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=6'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=12'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=9'/);
@@ -2015,4 +2019,30 @@ test('v0.6/v0.7 pattern trainer engine, 27 PC + 24 M8 patterns, multi-finger cho
   assert.equal(svEng.getUpcomingScrollChange(3300)?.speedMult, 1.5, '1700ms away must trigger default 1800ms warning');
   svEng.scrollWarnLeadMs = 3000;
   assert.equal(svEng.getUpcomingScrollChange(2100)?.speedMult, 1.5, '2900ms away must trigger custom 3000ms warning');
+});
+
+test('v0.7 Xiaosonglu trainer voice pack assets, harmony mapping, and graceful non-browser fallback', async () => {
+  assert.equal(TRAINER_VOICE_PACKS.length, 7);
+  const voiceDir = new URL('djxsl/assets/trainer-voices/', root);
+  const expectedFiles = ['xsl-la.mp3', 'xsl-jiang.mp3', 'xsl-nya.mp3', 'xsl-da.mp3', 'xsl-wa.mp3', 'xsl-side-l.mp3', 'xsl-side-r.mp3'];
+  const actual = (await readdir(voiceDir)).sort();
+  assert.deepEqual(actual, expectedFiles.slice().sort());
+  let totalBytes = 0;
+  for (const f of expectedFiles) {
+    const buf = await readFile(new URL(f, voiceDir));
+    assert.ok(buf.length > 500 && buf.length < 60 * 1024, `${f} size ${buf.length} bytes out of range`);
+    totalBytes += buf.length;
+  }
+  assert.ok(totalBytes < 250 * 1024, `voice pack total size ${totalBytes} must be < 250KB`);
+
+  const ta = new TrainerAudio();
+  assert.equal(ta.voicePack, 'jiang');
+  assert.equal(ta.voiceBgEnabled, true);
+  assert.equal(ta._semitoneForLane(0, 4, 0), -2);
+  assert.notEqual(ta._semitoneForLane(0, 4, 1), ta._semitoneForLane(0, 4, 0));
+  // 无浏览器 AudioContext 时优雅降级不抛异常
+  await ta.preloadVoices('jiang');
+  ta.playBeat(0, false, 0);
+  ta.playHit(false, false, false, 0, 4, 0);
+  ta.playHit(true, false, false, 100, 4, 0);
 });

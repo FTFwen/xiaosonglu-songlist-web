@@ -1275,7 +1275,40 @@ export class TrainerJudgeEngine {
   }
 }
 
-// ── 8. 零素材程序化节拍器 + 打击音效（复用 HitsoundSynth）──
+// ── 8. 小松绿踩音采样器（完整头尾原声 + 默认「酱~」+ 每小节一次背景声）──
+export const TRAINER_VOICE_PACKS = Object.freeze([
+  { id: 'jiang', name: '小松绿·酱~（默认）', file: 'assets/trainer-voices/xsl-jiang.mp3?v=2' },
+  { id: 'la', name: '小松绿·嗯~~~', file: 'assets/trainer-voices/xsl-la.mp3?v=2' },
+  { id: 'nya', name: '小松绿·nya', file: 'assets/trainer-voices/xsl-nya.mp3?v=2' },
+  { id: 'da', name: '小松绿·哒哒哒', file: 'assets/trainer-voices/xsl-da.mp3?v=2' },
+  { id: 'wa', name: '小松绿·哇~~', file: 'assets/trainer-voices/xsl-wa.mp3?v=2' },
+  { id: 'mix', name: '小松绿·鬼畜混搭', file: null },
+  { id: 'off', name: '关闭（普通打击音）', file: null },
+]);
+
+const VOICE_SIDE_FILES = Object.freeze({
+  sideL: 'assets/trainer-voices/xsl-side-l.mp3?v=2',
+  sideR: 'assets/trainer-voices/xsl-side-r.mp3?v=2',
+});
+
+// 温和自然区间（-3..+5 半音，0.84x..1.33x）避免尖刺或拉慢失真
+const VOICE_SCALE_4B = Object.freeze([
+  [-2, 0, 2, 4],
+  [-3, -1, 2, 5],
+  [-3, 0, 2, 4],
+  [-2, 0, 3, 5],
+]);
+const VOICE_SCALE_6B = Object.freeze([
+  [-3, -2, 0, 2, 4, 5],
+  [-3, -1, 0, 2, 3, 5],
+  [-3, -1, 0, 2, 4, 5],
+  [-2, 0, 1, 3, 4, 5],
+]);
+const VOICE_SCALE_M8 = Object.freeze([-3, -2, -1, 0, 1, 2, 3, 5]);
+// 每小节背景声根音偏移（极温和，保持完整原声辨识度）
+const VOICE_BG_BAR_OFFSETS = Object.freeze([0, 2, -1, 0]);
+const MIX_POOL = Object.freeze(['jiang', 'nya', 'da', 'wa']);
+
 export class TrainerAudio {
   constructor() {
     this.ctx = null;
@@ -1285,10 +1318,16 @@ export class TrainerAudio {
     this.hitsoundVolume = 0.7;
     this.hitsoundPack = 'forest-crisp';
     this.drumGroove = true;
+    this.voicePack = 'jiang';
+    this.voiceBgEnabled = true;
     this._synth = new HitsoundSynth(() => this.ctx);
+    this._voiceBuffers = new Map();
+    this._voiceLoading = new Map();
+    this._activeVoices = [];
   }
 
   ensureContext() {
+    if (typeof window === 'undefined') return null;
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) this.ctx = new AC();
@@ -1299,12 +1338,146 @@ export class TrainerAudio {
     return this.ctx;
   }
 
-  playBeat(beatInMeasure, isSubBeat = false) {
+  async _loadVoiceFile(key, url) {
+    if (this._voiceBuffers.has(key)) return this._voiceBuffers.get(key);
+    if (this._voiceLoading.has(key)) return this._voiceLoading.get(key);
+    if (typeof fetch !== 'function') return null;
+    const ctx = this.ensureContext();
+    if (!ctx || typeof ctx.decodeAudioData !== 'function') return null;
+    const p = (async () => {
+      try {
+        const res = await fetch(url, { cache: 'default' });
+        if (!res.ok) return null;
+        const arr = await res.arrayBuffer();
+        const buf = await ctx.decodeAudioData(arr.slice(0));
+        this._voiceBuffers.set(key, buf);
+        return buf;
+      } catch {
+        return null;
+      } finally {
+        this._voiceLoading.delete(key);
+      }
+    })();
+    this._voiceLoading.set(key, p);
+    return p;
+  }
+
+  preloadVoices(packId = this.voicePack) {
+    if (!packId || packId === 'off') return Promise.resolve();
+    const tasks = [
+      this._loadVoiceFile('sideL', VOICE_SIDE_FILES.sideL),
+      this._loadVoiceFile('sideR', VOICE_SIDE_FILES.sideR),
+    ];
+    if (packId === 'mix') {
+      for (const id of MIX_POOL) {
+        const meta = TRAINER_VOICE_PACKS.find((x) => x.id === id);
+        if (meta?.file) tasks.push(this._loadVoiceFile(id, meta.file));
+      }
+    } else {
+      const meta = TRAINER_VOICE_PACKS.find((x) => x.id === packId);
+      if (meta?.file) tasks.push(this._loadVoiceFile(packId, meta.file));
+    }
+    return Promise.all(tasks);
+  }
+
+  _playVoiceBuffer(buf, { rate = 1.0, volume = 0.72, lowpassHz = 0, attackSec = 0.004 } = {}) {
+    const ctx = this.ensureContext();
+    if (!ctx || !buf) return false;
+    const now = ctx.currentTime;
+    try {
+      // 声部限流（上限 8），仅超额时 25ms 平滑淡出偷声，平时完整播完头尾
+      while (this._activeVoices.length >= 8) {
+        const oldest = this._activeVoices.shift();
+        try {
+          oldest.g.gain.cancelScheduledValues(now);
+          oldest.g.gain.setValueAtTime(Math.max(0.001, oldest.g.gain.value || 0.01), now);
+          oldest.g.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+          oldest.src.stop(now + 0.03);
+        } catch {}
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.setValueAtTime(clamp(rate, 0.75, 1.45), now);
+
+      const g = ctx.createGain();
+      const peakGain = clamp(volume, 0.01, 0.95);
+      const fullDur = buf.duration / Math.max(0.5, clamp(rate, 0.75, 1.45));
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(peakGain, now + attackSec);
+      const fadeStart = Math.max(attackSec + 0.02, fullDur - 0.018);
+      g.gain.setValueAtTime(peakGain, now + fadeStart);
+      g.gain.linearRampToValueAtTime(0.001, now + fullDur);
+
+      if (lowpassHz > 0) {
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(lowpassHz, now);
+        src.connect(flt);
+        flt.connect(g);
+      } else {
+        src.connect(g);
+      }
+      g.connect(ctx.destination);
+      const entry = { src, g };
+      this._activeVoices.push(entry);
+      src.onended = () => {
+        const i = this._activeVoices.indexOf(entry);
+        if (i >= 0) this._activeVoices.splice(i, 1);
+      };
+      src.start(now);
+      src.stop(now + fullDur + 0.02);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  _semitoneForLane(lane, keyMode = 4, measureIdx = 0) {
+    const bar = ((Number(measureIdx) || 0) % 4 + 4) % 4;
+    if (keyMode >= 8) {
+      const idx = clamp(Number(lane) || 0, 0, 7);
+      return VOICE_SCALE_M8[idx];
+    }
+    if (keyMode === 6) {
+      const row = VOICE_SCALE_6B[bar];
+      return row[clamp(Number(lane) || 0, 0, 5)];
+    }
+    const row = VOICE_SCALE_4B[bar];
+    return row[clamp(Number(lane) || 0, 0, 3)];
+  }
+
+  playVoicePreview(packId = this.voicePack) {
+    if (!packId || packId === 'off') return;
+    this.preloadVoices(packId).then(() => {
+      const key = packId === 'mix' ? 'jiang' : packId;
+      const buf = this._voiceBuffers.get(key) || this._voiceBuffers.get('jiang');
+      if (buf) this._playVoiceBuffer(buf, { rate: 1.0, volume: Math.min(0.75, this.hitsoundVolume * 0.9) });
+    });
+  }
+
+  playBeat(beatInMeasure, isSubBeat = false, measureIdx = 0) {
     if (!this.metronomeEnabled || this.metronomeVolume <= 0.001) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
     const now = ctx.currentTime;
     const vol = this.metronomeVolume;
+    // 背景小松绿原声：每个小节仅在第 1 拍完整播放一次，绝不每拍刷屏
+    if (!isSubBeat && this.voiceBgEnabled && this.voicePack !== 'off' && beatInMeasure === 0) {
+      const bgKey = this.voicePack === 'mix'
+        ? MIX_POOL[((Number(measureIdx) || 0) % MIX_POOL.length + MIX_POOL.length) % MIX_POOL.length]
+        : this.voicePack;
+      const bgBuf = this._voiceBuffers.get(bgKey) || this._voiceBuffers.get('jiang');
+      if (bgBuf) {
+        const bar = ((Number(measureIdx) || 0) % 4 + 4) % 4;
+        const barOff = VOICE_BG_BAR_OFFSETS[bar];
+        this._playVoiceBuffer(bgBuf, {
+          rate: Math.pow(2, barOff / 12),
+          volume: 0.42 * vol,
+          lowpassHz: 6000,
+          attackSec: 0.006,
+        });
+      }
+    }
     try {
       if (isSubBeat) {
         if (!this.drumGroove) return;
@@ -1324,17 +1497,53 @@ export class TrainerAudio {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(isDown ? 185 : 980, now);
       osc.frequency.exponentialRampToValueAtTime(isDown ? 52 : 520, now + (isDown ? 0.09 : 0.03));
-      g.gain.setValueAtTime((isDown ? 0.24 : 0.09) * vol, now);
+      g.gain.setValueAtTime((isDown ? 0.22 : 0.08) * vol, now);
       g.gain.exponentialRampToValueAtTime(0.001, now + (isDown ? 0.11 : 0.04));
       osc.connect(g); g.connect(ctx.destination);
       osc.start(now); osc.stop(now + 0.12);
     } catch {}
   }
 
-  playHit(isSide = false, isCatch = false, isCritical = false) {
+  playHit(isSide = false, isCatch = false, isCritical = false, lane = 0, keyMode = 4, measureIdx = 0) {
     if (!this.hitsoundEnabled || this.hitsoundVolume <= 0.001) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+
+    if (this.voicePack && this.voicePack !== 'off') {
+      let played = false;
+      if (isSide) {
+        const sideKey = lane === TRAINER_SIDE_R ? 'sideR' : 'sideL';
+        const sBuf = this._voiceBuffers.get(sideKey);
+        if (sBuf) {
+          played = this._playVoiceBuffer(sBuf, {
+            rate: 1.0,
+            volume: Math.min(0.85, this.hitsoundVolume * 0.92),
+          });
+        }
+      } else {
+        const chosenId = this.voicePack === 'mix'
+          ? MIX_POOL[Math.abs((Number(lane) || 0) + (Number(measureIdx) || 0)) % MIX_POOL.length]
+          : this.voicePack;
+        const buf = this._voiceBuffers.get(chosenId) || this._voiceBuffers.get('jiang');
+        if (buf) {
+          const st = this._semitoneForLane(lane, keyMode, measureIdx);
+          const rate = Math.pow(2, st / 12);
+          played = this._playVoiceBuffer(buf, {
+            rate,
+            volume: Math.min(0.85, this.hitsoundVolume * (isCritical ? 0.94 : 0.80)),
+          });
+        }
+      }
+      if (played) {
+        // 叠加极轻瞬态打击底音，保持高 BPM 踩音颗粒感
+        const clickVol = this.hitsoundVolume * 0.22;
+        if (isCritical) this._synth.playCritical(this.hitsoundPack, isSide, clickVol);
+        else if (isCatch) this._synth.playCatch(this.hitsoundPack, clickVol);
+        else this._synth.playTap(this.hitsoundPack, isSide, clickVol);
+        return;
+      }
+    }
+
     if (isCritical) this._synth.playCritical(this.hitsoundPack, isSide, this.hitsoundVolume);
     else if (isCatch) this._synth.playCatch(this.hitsoundPack, this.hitsoundVolume);
     else this._synth.playTap(this.hitsoundPack, isSide, this.hitsoundVolume);
@@ -1441,6 +1650,7 @@ export class PatternTrainerSession {
     this.generator.reset();
     this.judge.reset(this.params.platform, this.params.keyMode);
     this.audio.ensureContext();
+    this.audio.preloadVoices();
     this._generatedMeasures = 0;
     this._lastEvalMeasure = -1;
     this._lastRampMeasure = -1;
@@ -1509,8 +1719,10 @@ export class PatternTrainerSession {
     if (halfBeat > this._lastMetroHalfBeat) {
       this._lastMetroHalfBeat = halfBeat;
       const isSub = (halfBeat % 2 + 2) % 2 === 1;
-      const beatInM = (Math.floor(halfBeat / 2) % BEATS_PER_MEASURE + BEATS_PER_MEASURE) % BEATS_PER_MEASURE;
-      this.audio.playBeat(beatInM, isSub);
+      const beatNum = Math.floor(halfBeat / 2);
+      const beatInM = (beatNum % BEATS_PER_MEASURE + BEATS_PER_MEASURE) % BEATS_PER_MEASURE;
+      const mIdx = Math.max(0, Math.floor(beatNum / BEATS_PER_MEASURE));
+      this.audio.playBeat(beatInM, isSub, mIdx);
     }
 
     // 漏判 & 长条完成判定（DJMAX 宽松尾判：按住至尾端即满分）
@@ -1610,7 +1822,14 @@ export class PatternTrainerSession {
       best.state = 'hit';
       best.isJudged = true;
     }
-    this.audio.playHit(isSideLane(best.lane), best.type === 'catch', best.type === 'critical');
+    this.audio.playHit(
+      isSideLane(best.lane),
+      best.type === 'catch',
+      best.type === 'critical',
+      best.lane,
+      this.params.platform === 'mobile' ? 8 : this.params.keyMode,
+      best.measureIndex || 0
+    );
     const ev = this.judge.recordHit(best.lane, pct, diffMs);
     this.onEvent('judge', ev);
   }
@@ -1625,7 +1844,7 @@ export class PatternTrainerSession {
         n.state = 'hit';
         n.isJudged = true;
         n.judgePct = 100;
-        this.audio.playHit(false, true, false);
+        this.audio.playHit(false, true, false, n.lane, 8, n.measureIndex || 0);
         const ev = this.judge.recordHit(n.lane, 100, 0);
         this.onEvent('judge', ev);
       }

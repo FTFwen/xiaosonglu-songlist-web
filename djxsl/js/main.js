@@ -20,7 +20,7 @@ import { DJMaxGameEngine } from './game-engine.js?v=29';
 import { ChartEditor, formatEditorStats } from './chart-editor.js?v=11';
 import { LyricsSyncController } from './lyrics-sync.js?v=2';
 import { VoiceEasterController } from './voice-easter.js?v=1';
-import { TrainerViewController } from './trainer-view.js?v=4';
+import { TrainerViewController } from './trainer-view.js?v=6';
 import {
   DECK_STYLES,
   DEFAULT_MOBILE_THEME,

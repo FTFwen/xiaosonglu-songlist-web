@@ -15,7 +15,7 @@ import {
   evaluatePatternDifficulty,
   isSideLane,
   loadTrainerHistory,
-} from './trainer-engine.js?v=2';
+} from './trainer-engine.js?v=4';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -72,6 +72,7 @@ export class TrainerViewController {
       'trainerSideCheck', 'trainerSideOptions', 'trainerSideDensityRange', 'trainerSideDensityVal',
       'trainerMirrorCheck', 'trainerSwingRange', 'trainerSwingVal', 'trainerShuffleCheck',
       'trainerMetronomeCheck', 'trainerStrictSideCheck', 'trainerLaneMasks', 'trainerLanePresets',
+      'trainerVoicePackSelect', 'trainerVoiceBgCheck',
       'trainerBtnCustomGrid', 'trainerBtnStart', 'trainerBtnPause', 'trainerBtnStop',
       'trainerCanvasBox', 'trainerCanvas', 'trainerHudCanvas', 'trainerMobIdleCta',
       'trainerTiltRow', 'trainerTiltRange', 'trainerTiltVal',
@@ -94,6 +95,11 @@ export class TrainerViewController {
     this._updateHistoryChart();
     this._updateModeVisibility();
     this._syncAudioAndKeybindings();
+    // 平台默认策略：PC 默认开启完整原声「酱~」+ 每小节一次背景声；手机默认关闭可一键切换
+    this.session.audio.voicePack = this.isMobile ? 'off' : 'jiang';
+    this.session.audio.voiceBgEnabled = !this.isMobile;
+    if (this.els.trainerVoicePackSelect) this.els.trainerVoicePackSelect.value = this.session.audio.voicePack;
+    if (this.els.trainerVoiceBgCheck) this.els.trainerVoiceBgCheck.checked = this.session.audio.voiceBgEnabled;
     this._bindEvents();
     this._renderCanvas();
   }
@@ -101,6 +107,9 @@ export class TrainerViewController {
   activate() {
     this.active = true;
     this._syncAudioAndKeybindings();
+    if (this.session.audio.voicePack && this.session.audio.voicePack !== 'off') {
+      this.session.audio.preloadVoices();
+    }
     window.addEventListener('keydown', this._boundKeyDown);
     window.addEventListener('keyup', this._boundKeyUp);
     this._renderLaneMasks();
@@ -447,6 +456,16 @@ export class TrainerViewController {
       if (this.els.trainerSwingVal) this.els.trainerSwingVal.textContent = `${Math.round(v * 100)}%`;
     });
     this.els.trainerMetronomeCheck?.addEventListener('change', () => { this.session.audio.metronomeEnabled = Boolean(this.els.trainerMetronomeCheck.checked); });
+    this.els.trainerVoicePackSelect?.addEventListener('change', () => {
+      const val = this.els.trainerVoicePackSelect.value || 'off';
+      this.session.audio.voicePack = val;
+      if (val !== 'off') {
+        this.session.audio.playVoicePreview(val);
+      }
+    });
+    this.els.trainerVoiceBgCheck?.addEventListener('change', () => {
+      this.session.audio.voiceBgEnabled = Boolean(this.els.trainerVoiceBgCheck.checked);
+    });
     this.els.trainerStrictSideCheck?.addEventListener('change', () => { this.session.judge.strictSideBreak = Boolean(this.els.trainerStrictSideCheck.checked); });
 
     this.els.trainerLaneMasks?.addEventListener('click', (e) => {
