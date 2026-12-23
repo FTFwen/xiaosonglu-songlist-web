@@ -52,20 +52,34 @@ PC_PATTERN_TAXONOMY: List[dict] = [
     {"id": "custom",          "cat": "ln_side", "name": "自点键型",    "base_diff": 8.0,  "min_diff": "HARD",    "requires_side": False, "instruments": ("other",)},
 ]
 
-# ── 2. 手机 M8 12 类触控键型词典（PJSK / Phigros / Cytus / Deemo）──
+# ── 2. 手机 M8 24 类触控与多指魔王键型词典（PJSK APPEND / Phigros AT / Arcaea BYD / Cytus / Deemo）──
 MOBILE_PATTERN_TAXONOMY: List[dict] = [
-    {"id": "m_trill",        "cat": "m_basic",  "name": "基础双指交互", "base_diff": 4.5,  "min_diff": "NORMAL",  "instruments": ("snare", "hihat", "vocals")},
-    {"id": "m_grand_stairs", "cat": "m_basic",  "name": "跨手大楼梯",   "base_diff": 6.2,  "min_diff": "NORMAL",  "instruments": ("other", "vocals")},
-    {"id": "m_sweep_stairs", "cat": "m_basic",  "name": "折返扫键楼梯", "base_diff": 7.4,  "min_diff": "HARD",    "instruments": ("vocals", "other")},
-    {"id": "m_wide_chord",   "cat": "m_basic",  "name": "宽键双押对拍", "base_diff": 5.2,  "min_diff": "NORMAL",  "instruments": ("kick", "snare")},
-    {"id": "m_catch_snake",  "cat": "m_flow",   "name": "绿条蛇形滑链", "base_diff": 6.0,  "min_diff": "NORMAL",  "instruments": ("vocals", "other")},
-    {"id": "m_catch_weave",  "cat": "m_flow",   "name": "双轨交错滑键", "base_diff": 11.4, "min_diff": "MAXIMUM", "instruments": ("other", "vocals")},
-    {"id": "m_lock_hold",    "cat": "m_flow",   "name": "锁手压键拆指", "base_diff": 8.8,  "min_diff": "HARD",    "instruments": ("bass", "vocals")},
-    {"id": "m_hold_catch",   "cat": "m_flow",   "name": "拖打滑键混合", "base_diff": 12.2, "min_diff": "MAXIMUM", "instruments": ("bass", "other")},
-    {"id": "m_hand_switch",  "cat": "m_tech",   "name": "换手引导阶梯", "base_diff": 10.6, "min_diff": "MAXIMUM", "instruments": ("vocals", "snare")},
-    {"id": "m_jack_trill",   "cat": "m_tech",   "name": "纵连转交互",   "base_diff": 12.8, "min_diff": "MAXIMUM", "instruments": ("kick", "snare")},
-    {"id": "m_crit_sync",    "cat": "m_tech",   "name": "黄金重音切分", "base_diff": 11.8, "min_diff": "HARD",    "instruments": ("kick", "snare")},
-    {"id": "m_custom",       "cat": "m_custom", "name": "M8自点网格",   "base_diff": 7.0,  "min_diff": "HARD",    "instruments": ("other",)},
+    {"id": "m_trill",            "cat": "m_basic",  "name": "基础双指交互",       "base_diff": 4.5,  "min_diff": "NORMAL",  "fingers": 2, "instruments": ("snare", "hihat", "vocals")},
+    {"id": "m_grand_stairs",     "cat": "m_basic",  "name": "跨手大楼梯",         "base_diff": 6.2,  "min_diff": "NORMAL",  "fingers": 2, "instruments": ("other", "vocals")},
+    {"id": "m_sweep_stairs",     "cat": "m_basic",  "name": "折返扫键楼梯",       "base_diff": 7.4,  "min_diff": "HARD",    "fingers": 2, "instruments": ("vocals", "other")},
+    {"id": "m_wide_chord",       "cat": "m_basic",  "name": "宽键双押对拍",       "base_diff": 5.2,  "min_diff": "NORMAL",  "fingers": 2, "instruments": ("kick", "snare")},
+    {"id": "m_catch_snake",      "cat": "m_flow",   "name": "绿条蛇形滑链",       "base_diff": 6.0,  "min_diff": "NORMAL",  "fingers": 2, "instruments": ("vocals", "other")},
+    {"id": "m_catch_weave",      "cat": "m_flow",   "name": "双轨交错滑键",       "base_diff": 11.4, "min_diff": "MAXIMUM", "fingers": 2, "instruments": ("other", "vocals")},
+    {"id": "m_lock_hold",        "cat": "m_flow",   "name": "锁手压键拆指",       "base_diff": 8.8,  "min_diff": "HARD",    "fingers": 2, "instruments": ("bass", "vocals")},
+    {"id": "m_hold_catch",       "cat": "m_flow",   "name": "拖打滑键混合",       "base_diff": 12.2, "min_diff": "MAXIMUM", "fingers": 2, "instruments": ("bass", "other")},
+    {"id": "m_hand_switch",      "cat": "m_tech",   "name": "换手引导阶梯",       "base_diff": 10.6, "min_diff": "MAXIMUM", "fingers": 2, "instruments": ("vocals", "snare")},
+    {"id": "m_jack_trill",       "cat": "m_tech",   "name": "纵连转交互",         "base_diff": 12.8, "min_diff": "MAXIMUM", "fingers": 2, "instruments": ("kick", "snare")},
+    {"id": "m_crit_sync",        "cat": "m_tech",   "name": "黄金重音切分",       "base_diff": 11.8, "min_diff": "HARD",    "fingers": 2, "instruments": ("kick", "snare")},
+    # 多押爆发（3-4 指）
+    {"id": "m_chord_3k",         "cat": "m_chord",  "name": "三押轮转节拍",       "base_diff": 12.2, "min_diff": "HARD",    "fingers": 3, "instruments": ("kick", "snare", "other")},
+    {"id": "m_chord_4k",         "cat": "m_chord",  "name": "四押重拍轰炸",       "base_diff": 14.0, "min_diff": "MAXIMUM", "fingers": 4, "instruments": ("kick", "snare")},
+    {"id": "m_chord_trill",      "cat": "m_chord",  "name": "双押高速交互海",     "base_diff": 14.6, "min_diff": "MAXIMUM", "fingers": 4, "instruments": ("kick", "snare", "hihat")},
+    {"id": "m_dual_stairs",      "cat": "m_chord",  "name": "双轨同步双楼梯",     "base_diff": 15.0, "min_diff": "MAXIMUM", "fingers": 4, "instruments": ("other", "vocals")},
+    {"id": "m_micro_jack_chord", "cat": "m_chord",  "name": "微纵连转多押爆发",   "base_diff": 15.4, "min_diff": "SC",      "fingers": 4, "instruments": ("kick", "snare")},
+    {"id": "m_24th_burst",       "cat": "m_chord",  "name": "24分高速阶梯爆发",   "base_diff": 16.0, "min_diff": "SC",      "fingers": 4, "instruments": ("other", "hihat")},
+    # 交错魔王（3-5 指）
+    {"id": "m_scissor_cross",    "cat": "m_boss",   "name": "剪刀反向交错流",     "base_diff": 15.2, "min_diff": "MAXIMUM", "fingers": 4, "instruments": ("other", "vocals")},
+    {"id": "m_cross_excursion",  "cat": "m_boss",   "name": "反手出张换手轴",     "base_diff": 14.8, "min_diff": "HARD",    "fingers": 3, "instruments": ("vocals", "snare")},
+    {"id": "m_dual_hold_trill",  "cat": "m_boss",   "name": "双长条锁手+双指交互", "base_diff": 15.6, "min_diff": "MAXIMUM", "fingers": 4, "instruments": ("bass", "snare")},
+    {"id": "m_hold_burst",       "cat": "m_boss",   "name": "长条底押+单手拆指",  "base_diff": 15.0, "min_diff": "HARD",    "fingers": 3, "instruments": ("bass", "other")},
+    {"id": "m_tap_catch_hell",   "cat": "m_boss",   "name": "点划地狱复合",       "base_diff": 15.8, "min_diff": "MAXIMUM", "fingers": 4, "instruments": ("vocals", "other", "hihat")},
+    {"id": "m_boss_medley",      "cat": "m_boss",   "name": "全能魔王综合发狂",   "base_diff": 17.0, "min_diff": "SC",      "fingers": 5, "instruments": ("kick", "snare", "vocals", "other")},
+    {"id": "m_custom",           "cat": "m_custom", "name": "M8自点网格",         "base_diff": 7.0,  "min_diff": "HARD",    "fingers": 6, "instruments": ("other",)},
 ]
 
 PC_PATTERN_BY_ID: Dict[str, dict] = {p["id"]: p for p in PC_PATTERN_TAXONOMY}
@@ -236,7 +250,7 @@ def select_m8_measure_pattern(
     difficulty: str,
     measure_idx: int,
 ) -> dict:
-    """第三步核心（手游 M8）：按主导乐器与段落挑选最适合双指触控的 M8 键型。"""
+    """第三步核心（手游 M8）：按主导乐器、段落与难度挑选最贴合的 24 类触控/多指魔王键型。"""
     diff = difficulty.upper()
     diff_rank = _DIFF_RANK.get(diff, 1)
     dom = measure_info["dominant"]
@@ -254,15 +268,21 @@ def select_m8_measure_pattern(
         sc = 1.0
         if dom in p["instruments"]:
             sc += 3.0
-        if section_label == "chorus" and pid in ("m_catch_weave", "m_jack_trill", "m_crit_sync", "m_sweep_stairs", "m_hand_switch"):
+        if diff == "SC" and section_label in ("chorus", "pre-chorus") and p["cat"] in ("m_chord", "m_boss"):
+            sc += 2.6
+        elif diff == "MAXIMUM" and section_label == "chorus" and p["cat"] in ("m_chord", "m_boss"):
+            sc += 2.0
+        elif diff == "HARD" and section_label == "chorus" and pid in ("m_chord_3k", "m_hold_burst", "m_cross_excursion", "m_crit_sync"):
+            sc += 1.9
+        elif section_label == "chorus" and pid in ("m_catch_weave", "m_jack_trill", "m_crit_sync", "m_sweep_stairs", "m_hand_switch"):
+            sc += 1.4
+        elif section_label in ("intro", "bridge", "outro") and pid in ("m_catch_snake", "m_lock_hold", "m_dual_hold_trill", "m_wide_chord", "m_grand_stairs"):
             sc += 1.6
-        elif section_label in ("intro", "bridge", "outro") and pid in ("m_catch_snake", "m_lock_hold", "m_wide_chord", "m_grand_stairs"):
-            sc += 1.6
-        phase_bonus = 0.35 * ((measure_idx + len(pid)) % 3 == 0)
+        phase_bonus = 0.4 * ((measure_idx + len(pid)) % 3 == 0)
         scored.append((sc + phase_bonus, p))
 
     scored.sort(key=lambda kv: kv[0], reverse=True)
-    top_k = scored[:min(3, len(scored))]
+    top_k = scored[:min(4, len(scored))]
     return top_k[measure_idx % len(top_k)][1]
 
 

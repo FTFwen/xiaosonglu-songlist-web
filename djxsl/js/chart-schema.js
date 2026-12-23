@@ -228,6 +228,15 @@ export function normalizeChart(raw) {
   return result;
 }
 
+export function maxHandsForM8Difficulty(difficulty) {
+  const d = String(difficulty || '').toUpperCase();
+  if (d === 'NORMAL') return 2;
+  if (d === 'HARD') return 3;
+  if (d === 'MAXIMUM') return 4;
+  if (d === 'SC') return 6;
+  return 4;
+}
+
 export function validateChart(chart) {
   const errors = [];
   if (!chart || typeof chart !== 'object') return ['谱面不是有效的 JSON 对象'];
@@ -284,8 +293,9 @@ export function validateChart(chart) {
     }
   }
 
-  // M8 任意时刻同时在线手指数 <= 2（连续相邻 catch 滑链 dt <= 240ms 且轨距 <= 2 计 1 指）
+  // M8 分难度同时在线手指数上限：NORMAL<=2，HARD<=3，MAXIMUM<=4，SC<=6（全面放开）；连续相邻 catch 滑链 dt <= 240ms 且轨距 <= 2 计 1 指
   if (isM8) {
+    const maxAllowedHands = maxHandsForM8Difficulty(chart.difficulty);
     const sortedCatches = catches.slice().sort((a, b) => a.timeMs - b.timeMs || a.lane - b.lane);
     const chains = [];
     for (const c of sortedCatches) {
@@ -324,9 +334,9 @@ export function validateChart(chart) {
     let reportedTime = -1;
     for (const ev of events) {
       active += ev.delta;
-      if (active > 2 && ev.time !== reportedTime) {
+      if (active > maxAllowedHands && ev.time !== reportedTime) {
         reportedTime = ev.time;
-        errors.push(`M8 在 ${ev.time}ms 同时需要 ${active} 根手指（上限 2 指）`);
+        errors.push(`M8 ${chart.difficulty || ''} 在 ${ev.time}ms 同时需要 ${active} 根手指（上限 ${maxAllowedHands} 指）`);
       }
     }
   }

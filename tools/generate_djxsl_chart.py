@@ -793,8 +793,10 @@ def validate_chart(chart: dict) -> dict:
     max_hands = 0
     if is_m8:
         max_hands = check_m8_max_hands(notes)
-        if max_hands > 2:
-            raise ValueError(f"M8 谱面存在超过 2 指同时在线冲突: maxHands={max_hands} (id={chart.get('id')})")
+        diff_u = str(chart.get("difficulty") or "").upper()
+        max_allowed = {"NORMAL": 2, "HARD": 3, "MAXIMUM": 4, "SC": 6}.get(diff_u, 4)
+        if max_hands > max_allowed:
+            raise ValueError(f"M8 {diff_u} 谱面超过 {max_allowed} 指同时在线上限: maxHands={max_hands} (id={chart.get('id')})")
 
     total = len(notes)
     return {
@@ -1659,6 +1661,147 @@ def _fill_one_song_v06(args_tuple: tuple) -> dict:
     return {"songId": sid, "pc": pc_charts, "mobile": mob_charts}
 
 
+def _upgrade_mob_song_v07(args_tuple: tuple) -> dict:
+    root_str, song, jobs = args_tuple
+    root = Path(root_str)
+    sid = int(song["song_id"])
+    sing_count = int(song.get("sing_count") or 1)
+    features, hop_ms, duration_ms = _load_song_features_cached(root, song)
+    bpm_hint = KNOWN_BPM_HINTS.get(sid)
+    bpm, offset_ms = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+    sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
+    phrases = load_lyric_phrases(root, sid)
+    backend = str(features.get("backend") or "stereo-ms-hpss")
+
+    out_pack: dict = {}
+    out_sc: list = []
+    for kind, cid, diff, target_lv, sc_tier, fname, bpm_ovr, off_ovr in jobs:
+        u_bpm = float(bpm_ovr) if bpm_ovr is not None else bpm
+        u_off = float(off_ovr) if off_ovr is not None else offset_ms
+        u_sec = build_sections(features["rms"], hop_ms, u_bpm, u_off, duration_ms) if bpm_ovr is not None else sections
+        notes, lv, const, comment, st = generate_mobile_m8_chart(
+            features, hop_ms, u_bpm, u_off, duration_ms,
+            diff, u_sec, phrases, song["display_song_name"],
+            song_id=sid, target_level=target_lv, sc_tier=sc_tier,
+            seed=(sid * 97 + (target_lv or 14) * 13) if diff == "SC" else None,
+        )
+        sv = list(st.get("scrollChanges") or [])
+        if kind == "standalone":
+            sv = build_soflan_scroll_changes(sid, u_sec, u_bpm, u_off, duration_ms) or sv
+        full = {
+            "schemaVersion": 3,
+            "id": cid,
+            "platform": "mobile",
+            "songId": sid,
+            "songName": song["song_name"],
+            "displaySongName": song["display_song_name"],
+            "rowKey": song["row_key"],
+            "artist": song["artist"],
+            "language": song["language"],
+            "type": song["type"],
+            "singCount": sing_count,
+            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+            "audioSha256": song.get("audioSha256") or "",
+            "mode": "M8",
+            "difficulty": diff,
+            "level": int(lv),
+            "constant": float(const),
+            "bpm": u_bpm,
+            "offsetMs": u_off,
+            "durationMs": duration_ms,
+            "generator": f"m8-v07+{backend}",
+            "handcrafted": kind == "standalone",
+            "author": f"DJ.xsl v0.7 M8 Multi-Finger ({backend})",
+            "chartComment": comment,
+            "sections": u_sec,
+            "notes": notes,
+        }
+        if sv:
+            full["scrollChanges"] = sv
+        validate_chart(full)
+        if kind == "standalone":
+            out_sc.append((fname, full, st["avgNps"], st["peak1s"], st["maxHands"]))
+        else:
+            compact = dict(full)
+            compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+            out_pack[cid] = (compact, diff, st["avgNps"], st["peak1s"], st["maxHands"])
+    return {"songId": sid, "pack": out_pack, "sc": out_sc}
+
+
+def run_upgrade_mobile_boss_v07(root: Path, workers: int | None = None) -> dict:
+    """v0.7 仅升级手机端 M8 HARD(3指)/MAXIMUM(4指)/SC(全面放开)，严格不动 PC 谱面与手机 NORMAL。"""
+    snap = json.loads((root / "djxsl" / "data" / "song-snapshot.json").read_text(encoding="utf-8"))
+    by_id = {int(s["song_id"]): s for s in snap["songs"]}
+    packs_dir = root / "djxsl" / "charts" / "packs"
+    charts_dir = root / "djxsl" / "charts"
+
+    mob_packs = {i: json.loads((packs_dir / f"mob-{i:02d}.json").read_text(encoding="utf-8")) for i in range(PACK_COUNT)}
+    jobs_by_song: dict[int, list] = {}
+
+    for i in range(PACK_COUNT):
+        for cid, ch in (mob_packs[i].get("charts") or {}).items():
+            diff = str(ch.get("difficulty") or "").upper()
+            if diff not in ("HARD", "MAXIMUM", "SC"):
+                continue
+            sid = int(ch.get("songId") or 0)
+            if sid not in by_id:
+                continue
+            tlv = int(ch.get("level") or 16) if diff == "SC" else None
+            sc_tier = "boss" if (tlv or 0) >= 18 else ("high" if (tlv or 0) >= 16 else "mid")
+            jobs_by_song.setdefault(sid, []).append(("pack", cid, diff, tlv, sc_tier if diff == "SC" else None, None, None, None))
+
+    for fname, cid, sid, mode, target_lv, sc_tier, bpm_ovr, off_ovr in SC_V05_SPECS:
+        if mode != "M8" or sid not in by_id:
+            continue
+        jobs_by_song.setdefault(sid, []).append(("standalone", cid, "SC", target_lv, sc_tier, fname, bpm_ovr, off_ovr))
+
+    tasks = [(str(root), by_id[sid], jobs) for sid, jobs in sorted(jobs_by_song.items())]
+    max_workers = max(1, workers or min(8, (os.cpu_count() or 4)))
+    stat_by_diff: dict[str, dict] = {
+        d: {"count": 0, "nps": [], "pk": [], "maxHands": {}} for d in ("HARD", "MAXIMUM", "SC")
+    }
+
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+        for idx_done, res in enumerate(pool.map(_upgrade_mob_song_v07, tasks), 1):
+            shard = int(res["songId"]) % PACK_COUNT
+            for cid, (compact, diff, avg_n, pk, mh) in res["pack"].items():
+                mob_packs[shard]["charts"][cid] = compact
+                s = stat_by_diff[diff]
+                s["count"] += 1
+                s["nps"].append(avg_n)
+                s["pk"].append(pk)
+                s["maxHands"][str(mh)] = s["maxHands"].get(str(mh), 0) + 1
+            for fname, full, avg_n, pk, mh in res["sc"]:
+                _write_json_lf(charts_dir / fname, full, compact=False)
+                s = stat_by_diff["SC"]
+                s["count"] += 1
+                s["nps"].append(avg_n)
+                s["pk"].append(pk)
+                s["maxHands"][str(mh)] = s["maxHands"].get(str(mh), 0) + 1
+            if idx_done % 50 == 0 or idx_done == len(tasks):
+                print(f"[upgrade-mobile-v07] {idx_done}/{len(tasks)} songs done", flush=True)
+
+    max_pack_bytes = 0
+    for i in range(PACK_COUNT):
+        mp = packs_dir / f"mob-{i:02d}.json"
+        _write_json_lf(mp, mob_packs[i], compact=True)
+        max_pack_bytes = max(max_pack_bytes, mp.stat().st_size)
+
+    idx_info = rebuild_index(root)
+    summary = {}
+    for d, s in stat_by_diff.items():
+        avg_nps = sum(s["nps"]) / max(1, len(s["nps"]))
+        summary[d] = {
+            "count": s["count"],
+            "avgNps": round(avg_nps, 2),
+            "maxNps": round(max(s["nps"]) if s["nps"] else 0.0, 2),
+            "avgPeak1s": round(sum(s["pk"]) / max(1, len(s["pk"])), 1),
+            "maxPeak1s": max(s["pk"]) if s["pk"] else 0,
+            "maxHandsDist": dict(sorted(s["maxHands"].items())),
+        }
+    return {"ok": True, "songs": len(tasks), "maxPackBytes": max_pack_bytes, "stats": summary, "index": idx_info}
+
+
 def run_fill_sparse_v06(root: Path, workers: int | None = None) -> dict:
     """
     v0.6 增量补齐少谱曲目：
@@ -2084,6 +2227,7 @@ def main() -> None:
     parser.add_argument("--batch-v04", action="store_true", help="多核并行生成 355 首全库双端分片包并重建 v3 索引")
     parser.add_argument("--batch-v05", action="store_true", help="v0.5 三步管线：消费 4 轨特征缓存 + PC/M8 分端引擎 + 全库与 22 张 SC 重制（Lv.1-18）")
     parser.add_argument("--fill-sparse-v06", action="store_true", help="v0.6 增量补齐：保留全部既有谱面与手写 SC，补齐少谱曲目的 4B/6B/M8 MAXIMUM 与精选 SC（含段落动态变速）")
+    parser.add_argument("--upgrade-mobile-boss-v07", action="store_true", help="v0.7 仅升级手机端 M8 HARD(3指)/MAXIMUM(4指)/SC(全面放开) 多指魔王谱面")
     parser.add_argument("--sc-only", action="store_true", help="搭配 --batch-v05 仅重制 22 张精选 SC 谱面并重建索引")
     parser.add_argument("--mobile-only", action="store_true", help="搭配 --batch-v04 仅重生成手机端 M8 分片包，保持 PC 谱面不动")
     parser.add_argument("--workers", type=int, default=None, help="batch-v04/v05 并行进程数")
@@ -2116,6 +2260,10 @@ def main() -> None:
     if args.update_song:
         ffmpeg = find_ffmpeg(args.ffmpeg)
         print(json.dumps(update_single_song(root, ffmpeg, args.update_song), ensure_ascii=False, indent=2))
+        return
+
+    if args.upgrade_mobile_boss_v07:
+        print(json.dumps(run_upgrade_mobile_boss_v07(root, workers=args.workers), ensure_ascii=False, indent=2))
         return
 
     if args.fill_sparse_v06:

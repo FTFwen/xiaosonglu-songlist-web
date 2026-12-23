@@ -58,27 +58,43 @@ export const PC_PATTERN_CATALOG = Object.freeze([
   { id: 'custom', cat: 'ln_side', name: '自点键型', bpm: 120, baseDiff: 8.0, instruments: ['other'], desc: '打开 16 步可视化网格自定义任意 4B/6B+侧轨组合。' },
 ]);
 
-// ── 2. 手机 M8 12 类触控键型词典（PJSK / Phigros / Cytus / Deemo）──
+// ── 2. 手机 M8 24 类触控与多指魔王键型词典（PJSK APPEND / Phigros AT / Arcaea BYD / Cytus / Deemo）──
 export const MOBILE_TRAINER_CATEGORIES = Object.freeze([
   { id: 'm_basic', name: '基础触控' },
   { id: 'm_flow', name: '滑键锁手' },
   { id: 'm_tech', name: '进阶拆指' },
+  { id: 'm_chord', name: '多押爆发' },
+  { id: 'm_boss', name: '交错魔王' },
   { id: 'm_custom', name: '自定义' },
 ]);
 
 export const MOBILE_PATTERN_CATALOG = Object.freeze([
-  { id: 'm_trill', cat: 'm_basic', name: '基础双指交互', bpm: 128, baseDiff: 4.5, instruments: ['snare', 'hihat', 'vocals'], desc: '左右半区匀速交替，严守双指舒适跨距。' },
-  { id: 'm_grand_stairs', cat: 'm_basic', name: '跨手大楼梯', bpm: 120, baseDiff: 6.2, instruments: ['other', 'vocals'], desc: '1→8 宽轨顺阶接力，熟悉横屏 M8 全域视野。' },
-  { id: 'm_sweep_stairs', cat: 'm_basic', name: '折返扫键楼梯', bpm: 124, baseDiff: 7.4, instruments: ['vocals', 'other'], desc: '往返 V 型楼梯，锻炼拇指/食指横向移动精准度。' },
-  { id: 'm_wide_chord', cat: 'm_basic', name: '宽键双押对拍', bpm: 118, baseDiff: 5.2, instruments: ['kick', 'snare'], desc: 'Deemo 风格 2x 宽琴键对称双押与节奏交替。' },
-  { id: 'm_catch_snake', cat: 'm_flow', name: '绿条蛇形滑链', bpm: 126, baseDiff: 6.0, instruments: ['vocals', 'other'], desc: 'Phigros/Cytus 风格连续 Catch 弧线，一指顺滑跟划不断连。' },
-  { id: 'm_catch_weave', cat: 'm_flow', name: '双轨交错滑键', bpm: 122, baseDiff: 11.4, instruments: ['other', 'vocals'], desc: '左右两手交替接力蛇形滑链，保持节奏切换不漏判。' },
-  { id: 'm_lock_hold', cat: 'm_flow', name: '锁手压键拆指', bpm: 116, baseDiff: 8.8, instruments: ['bass', 'vocals'], desc: 'PJSK 经典配置：一手按住长条锁定，另一手击打散点。' },
-  { id: 'm_hold_catch', cat: 'm_flow', name: '拖打滑键混合', bpm: 120, baseDiff: 12.2, instruments: ['bass', 'other'], desc: '一手稳定按住 Hold，另一手横扫 Catch 滑键弧。' },
-  { id: 'm_hand_switch', cat: 'm_tech', name: '换手引导阶梯', bpm: 124, baseDiff: 10.6, instruments: ['vocals', 'snare'], desc: '跨中线引导阶梯，练习自然左右换手分摊速度。' },
-  { id: 'm_jack_trill', cat: 'm_tech', name: '纵连转交互', bpm: 118, baseDiff: 12.8, instruments: ['kick', 'snare'], desc: '安全双指短重拍转高速交替（严守 0 单指震颤 Vibro）。' },
-  { id: 'm_crit_sync', cat: 'm_tech', name: '黄金重音切分', bpm: 122, baseDiff: 11.8, instruments: ['kick', 'snare'], desc: '反拍切分融合 Critical 黄金重音，建立爆发节拍感。' },
-  { id: 'm_custom', cat: 'm_custom', name: 'M8自点网格', bpm: 120, baseDiff: 7.0, instruments: ['other'], desc: '可视化 8 轨 × 16 步自定义 Tap/Hold/Catch 触控练习。' },
+  { id: 'm_trill', cat: 'm_basic', name: '基础双指交互', bpm: 128, baseDiff: 4.5, fingers: 2, instruments: ['snare', 'hihat', 'vocals'], desc: '左右半区匀速交替，严守双指舒适跨距。' },
+  { id: 'm_grand_stairs', cat: 'm_basic', name: '跨手大楼梯', bpm: 120, baseDiff: 6.2, fingers: 2, instruments: ['other', 'vocals'], desc: '1→8 宽轨顺阶接力，熟悉横屏 M8 全域视野。' },
+  { id: 'm_sweep_stairs', cat: 'm_basic', name: '折返扫键楼梯', bpm: 124, baseDiff: 7.4, fingers: 2, instruments: ['vocals', 'other'], desc: '往返 V 型楼梯，锻炼拇指/食指横向移动精准度。' },
+  { id: 'm_wide_chord', cat: 'm_basic', name: '宽键双押对拍', bpm: 118, baseDiff: 5.2, fingers: 2, instruments: ['kick', 'snare'], desc: 'Deemo 风格 2x 宽琴键对称双押与节奏交替。' },
+  { id: 'm_catch_snake', cat: 'm_flow', name: '绿条蛇形滑链', bpm: 126, baseDiff: 6.0, fingers: 2, instruments: ['vocals', 'other'], desc: 'Phigros/Cytus 风格连续 Catch 弧线，一指顺滑跟划不断连。' },
+  { id: 'm_catch_weave', cat: 'm_flow', name: '双轨交错滑键', bpm: 122, baseDiff: 11.4, fingers: 2, instruments: ['other', 'vocals'], desc: '左右两手交替接力蛇形滑链，保持节奏切换不漏判。' },
+  { id: 'm_lock_hold', cat: 'm_flow', name: '锁手压键拆指', bpm: 116, baseDiff: 8.8, fingers: 2, instruments: ['bass', 'vocals'], desc: 'PJSK 经典配置：一手按住长条锁定，另一手击打散点。' },
+  { id: 'm_hold_catch', cat: 'm_flow', name: '拖打滑键混合', bpm: 120, baseDiff: 12.2, fingers: 2, instruments: ['bass', 'other'], desc: '一手稳定按住 Hold，另一手横扫 Catch 滑键弧。' },
+  { id: 'm_hand_switch', cat: 'm_tech', name: '换手引导阶梯', bpm: 124, baseDiff: 10.6, fingers: 2, instruments: ['vocals', 'snare'], desc: '跨中线引导阶梯，练习自然左右换手分摊速度。' },
+  { id: 'm_jack_trill', cat: 'm_tech', name: '纵连转交互', bpm: 118, baseDiff: 12.8, fingers: 2, instruments: ['kick', 'snare'], desc: '安全双指短重拍转高速交替（严守 0 单指震颤 Vibro）。' },
+  { id: 'm_crit_sync', cat: 'm_tech', name: '黄金重音切分', bpm: 122, baseDiff: 11.8, fingers: 2, instruments: ['kick', 'snare'], desc: '反拍切分融合 Critical 黄金重音，建立爆发节拍感。' },
+  // ── 新增：多押爆发（3–4 指）──
+  { id: 'm_chord_3k', cat: 'm_chord', name: '三押轮转节拍', bpm: 136, baseDiff: 12.2, fingers: 3, instruments: ['kick', 'snare', 'other'], desc: '3 键同时下落并持续轮换指型（1+4+7 → 2+5+8），强化三指独立落点。' },
+  { id: 'm_chord_4k', cat: 'm_chord', name: '四押重拍轰炸', bpm: 132, baseDiff: 14.0, fingers: 4, instruments: ['kick', 'snare'], desc: '4 键齐落（1+3+6+8 ↔ 2+4+5+7）穿插 3 押切分与黄金重音，防吃音防歪手。' },
+  { id: 'm_chord_trill', cat: 'm_chord', name: '双押高速交互海', bpm: 144, baseDiff: 14.6, fingers: 4, instruments: ['kick', 'snare', 'hihat'], desc: '左手双押 ↔ 右手双押 16 分高速交替并内外收放，对标 Phigros AT 双押海。' },
+  { id: 'm_dual_stairs', cat: 'm_chord', name: '双轨同步双楼梯', bpm: 142, baseDiff: 15.0, fingers: 4, instruments: ['other', 'vocals'], desc: '左右手同时各打一条楼梯（向内对撞/向外展开），锻炼双线读谱与四指轮指。' },
+  { id: 'm_micro_jack_chord', cat: 'm_chord', name: '微纵连转多押爆发', bpm: 146, baseDiff: 15.4, fingers: 4, instruments: ['kick', 'snare'], desc: '可控二连/三连微纵连转 3 押/4 押 Critical 爆点，魔王曲常见高能节奏。' },
+  { id: 'm_24th_burst', cat: 'm_chord', name: '24分高速阶梯爆发', bpm: 156, baseDiff: 16.0, fingers: 4, instruments: ['other', 'hihat'], desc: '16 分主干突入 24 分跨屏六连/十二连阶梯爆发，对标 What\'s up? Pop! 副歌段。' },
+  // ── 新增：交错魔王（3–5 指）──
+  { id: 'm_scissor_cross', cat: 'm_boss', name: '剪刀反向交错流', bpm: 140, baseDiff: 15.2, fingers: 4, instruments: ['other', 'vocals'], desc: '双流自左右两端反向交叉穿过中线（1→8 与 8→1），强化视觉剥离与交错抗干扰。' },
+  { id: 'm_cross_excursion', cat: 'm_boss', name: '反手出张换手轴', bpm: 138, baseDiff: 14.8, fingers: 3, instruments: ['vocals', 'snare'], desc: '一手定拍/短长条锚定，另一手跨中线大跨度反手出张，对标 Arcaea/Phigros 反手。' },
+  { id: 'm_dual_hold_trill', cat: 'm_boss', name: '双长条锁手+双指交互', bpm: 136, baseDiff: 15.6, fingers: 4, instruments: ['bass', 'snare'], desc: '4 指分脑终极题：外侧双 Hold 锁死，中间四轨高速 16 分交互与小楼梯。' },
+  { id: 'm_hold_burst', cat: 'm_boss', name: '长条底押+单手拆指', bpm: 140, baseDiff: 15.0, fingers: 3, instruments: ['bass', 'other'], desc: '一手长按不动，另一手食指+中指完成单手楼梯与局部双押，半小节换手。' },
+  { id: 'm_tap_catch_hell', cat: 'm_boss', name: '点划地狱复合', bpm: 144, baseDiff: 15.8, fingers: 4, instruments: ['vocals', 'other', 'hihat'], desc: 'Catch 蛇形滑链与高频 Tap/双押同步交错下落，并频繁左右职责互换。' },
+  { id: 'm_boss_medley', cat: 'm_boss', name: '全能魔王综合发狂', bpm: 152, baseDiff: 17.0, fingers: 5, instruments: ['kick', 'snare', 'vocals', 'other'], desc: '4 小节魔王串烧：4/5 押重拍 → 剪刀交错 → 双长条夹交互 → 点划地狱 + 24 分尾杀。' },
+  { id: 'm_custom', cat: 'm_custom', name: 'M8自点网格', bpm: 120, baseDiff: 7.0, fingers: 6, instruments: ['other'], desc: '可视化 8 轨 × 16 步自定义多指 Tap/Hold/Catch 触控练习（支持 6 指同押）。' },
 ]);
 
 const PC_BY_ID = new Map(PC_PATTERN_CATALOG.map((p) => [p.id, p]));
@@ -104,9 +120,14 @@ export function evaluatePatternDifficulty({
   const subFactor = (sub - 2) * 1.1;
   const modeFactor = platform !== 'mobile' && keyMode === '6B' ? 1.2 : 0;
   const sideFactor = platform !== 'mobile' && sideEnabled ? clamp(sideDensity, 0, 1) * 1.0 : 0;
-  const score = clamp(Math.round((base + bpmFactor + subFactor + modeFactor + sideFactor + diffMult) * 10) / 10, 1.0, 18.0);
+  const fingerCount = platform === 'mobile' ? Math.max(2, Number(entry?.fingers) || 2) : 2;
+  const multiFingerFactor = platform === 'mobile' && fingerCount >= 3 ? (fingerCount - 2) * 0.75 : 0;
+  const score = clamp(Math.round((base + bpmFactor + subFactor + modeFactor + sideFactor + multiFingerFactor + diffMult) * 10) / 10, 1.0, 18.0);
   const tier = score < 6 ? '入门' : score < 11 ? '进阶' : score < 14.5 ? '高难' : '魔王';
-  const mult = /hs|chord/.test(patternId) ? 1.35 : /js|double/.test(patternId) ? 1.2 : 1.0;
+  const mult = /chord_4k|boss_medley/.test(patternId) ? 2.2
+    : /chord_3k|chord_trill|dual_stairs|scissor_cross|tap_catch_hell|micro_jack_chord|24th_burst/.test(patternId) ? 1.75
+      : /hs|chord|dual_hold/.test(patternId) ? 1.35
+        : /js|double/.test(patternId) ? 1.2 : 1.0;
   const stride = difficulty === 1 ? 2 : 1;
   const npsEst = Math.round((safeBpm / 60) * (sub / stride) * mult * 10) / 10;
   return {
@@ -115,6 +136,7 @@ export function evaluatePatternDifficulty({
     score,
     tier,
     npsEst,
+    fingers: fingerCount,
   };
 }
 
@@ -150,7 +172,7 @@ export function createDefaultM8CustomGrid() {
 
 // ── 4. 物理可玩性卫士（移植 PlayabilityGuard.gd + M8 双指/零 Vibro 守卫）──
 export class PlayabilityGuard {
-  static sanitizeMeasure(notes, { platform = 'pc', keyMode = 4, laneBusyUntil = new Map(), allowSameHandSideChord = true } = {}) {
+  static sanitizeMeasure(notes, { platform = 'pc', keyMode = 4, laneBusyUntil = new Map(), allowSameHandSideChord = true, maxMobileHands = 2, minSameLaneBeats = 0.24 } = {}) {
     const EPS = 0.005;
     const MIN_POST_HOLD_GAP_BEATS = 0.25;
     const sorted = [...notes].sort((a, b) => {
@@ -179,15 +201,16 @@ export class PlayabilityGuard {
       const group = beatGroups.get(qKey);
 
       if (platform === 'mobile') {
-        // M8 严守 maxHands <= 2（同时活跃不超过 2 个音符/Hold）
+        // M8 按键型放开多指上限（基础 2 指 / 进阶 3 指 / 爆发 4 指 / 魔王综合与自点 5-6 指）
+        const mobCap = Math.max(2, Math.min(6, Number(maxMobileHands) || 2));
         let activeFingers = group.length;
         for (const prev of accepted) {
           if ((prev.type === 'hold') && prev.beatStart < n.beatStart - EPS && prev.beatEnd > n.beatStart + EPS) {
             activeFingers += 1;
           }
         }
-        if (activeFingers >= 2) continue;
-        // 严禁同轨过密 overlap
+        if (activeFingers >= mobCap) continue;
+        // 严禁同轨同拍重叠
         const span = Math.max(1, Math.min(3, Number(n.span) || 1));
         if (n.lane + span > 8) n.span = 8 - n.lane;
         const collides = group.some((ex) => {
@@ -230,7 +253,7 @@ export class PlayabilityGuard {
       if (isHold) {
         laneBusyUntil.set(n.lane, n.beatEnd + MIN_POST_HOLD_GAP_BEATS);
       } else {
-        laneBusyUntil.set(n.lane, n.beatStart + (platform === 'mobile' ? 0.24 : 0.12));
+        laneBusyUntil.set(n.lane, n.beatStart + (platform === 'mobile' ? minSameLaneBeats : 0.12));
       }
     }
     return accepted;
@@ -429,11 +452,16 @@ export class TrainerPatternGenerator {
       this._applyMirror(raw, platform === 'mobile' ? 8 : (params.keyMode === 6 ? 6 : 4));
     }
 
+    const mobMeta = platform === 'mobile' ? M8_BY_ID.get(params.patternId) : null;
+    const maxMobileHands = mobMeta ? Math.max(2, Number(mobMeta.fingers) || 2) : 6;
+    const minSameLaneBeats = ['m_micro_jack_chord', 'm_boss_medley', 'm_24th_burst', 'm_chord_4k', 'm_chord_trill', 'm_custom'].includes(params.patternId) ? 0.15 : 0.24;
     const clean = PlayabilityGuard.sanitizeMeasure(raw, {
       platform,
       keyMode: params.keyMode === 6 ? 6 : 4,
       laneBusyUntil: this._laneBusyUntil,
       allowSameHandSideChord: true,
+      maxMobileHands,
+      minSameLaneBeats,
     });
     for (const n of clean) n.id = this._nextNoteId++;
     return clean;
@@ -891,6 +919,187 @@ export class TrainerPatternGenerator {
       offs.forEach((off, i) => {
         out.push(this._tap(lns[i], sb + off, mIdx, { type: i === 0 || i === 3 ? 'critical' : 'tap', span: 2 }));
       });
+      return out;
+    }
+    // ── 多押爆发（3–4 指）──
+    if (pid === 'm_chord_3k') {
+      const shapes = [
+        [0, 3, 6], [1, 4, 7], [0, 2, 5], [2, 5, 7],
+        [1, 3, 6], [0, 4, 7], [2, 4, 6], [1, 5, 7],
+      ];
+      const chordStep = params.difficulty === 1 ? 1.0 : 0.5;
+      let k = 0;
+      for (let off = 0; off < 4; off += chordStep) {
+        const shape = shapes[(k + mIdx * 2) % shapes.length];
+        const isCrit = off === 0 || off === 2;
+        shape.forEach((ln) => out.push(this._tap(ln, sb + off, mIdx, { type: isCrit ? 'critical' : 'tap', span: 1 })));
+        if (params.difficulty === 3 && off + 0.25 < 4) {
+          out.push(this._tap((k % 2 === 0 ? 3 : 4), sb + off + 0.25, mIdx, { span: 1 }));
+        }
+        k++;
+      }
+      return out;
+    }
+    if (pid === 'm_chord_4k') {
+      const quads = [
+        [0, 2, 5, 7], [1, 3, 4, 6], [0, 3, 4, 7], [1, 2, 5, 6],
+      ];
+      const tri = [[0, 3, 6], [1, 4, 7]];
+      const chordStep = params.difficulty === 1 ? 1.0 : 0.5;
+      let k = 0;
+      for (let off = 0; off < 4; off += chordStep) {
+        const useTri = k % 4 === 3;
+        const set = useTri ? tri[(k + mIdx) % tri.length] : quads[(k + mIdx) % quads.length];
+        const t = off === 0 || off === 2 ? 'critical' : 'tap';
+        set.forEach((ln) => out.push(this._tap(ln, sb + off, mIdx, { type: t, span: 1 })));
+        k++;
+      }
+      return out;
+    }
+    if (pid === 'm_chord_trill') {
+      const leftPairs = [[0, 2], [1, 3], [0, 3], [1, 2]];
+      const rightPairs = [[5, 7], [4, 6], [4, 7], [5, 6]];
+      const pairStep = params.difficulty === 1 ? 0.5 : 0.25;
+      let k = 0;
+      for (let off = 0; off < 4; off += pairStep) {
+        const pair = k % 2 === 0
+          ? leftPairs[(Math.floor(k / 4) + mIdx) % leftPairs.length]
+          : rightPairs[(Math.floor(k / 4) + mIdx) % rightPairs.length];
+        const tp = off % 1 === 0 ? 'critical' : 'tap';
+        pair.forEach((ln) => out.push(this._tap(ln, sb + off, mIdx, { type: tp, span: 1 })));
+        k++;
+      }
+      return out;
+    }
+    if (pid === 'm_dual_stairs') {
+      const even = mIdx % 2 === 0;
+      const lSeq = even ? [0, 1, 2, 3, 2, 1, 0, 1] : [0, 1, 2, 3, 0, 1, 2, 3];
+      const rSeq = even ? [7, 6, 5, 4, 5, 6, 7, 6] : [4, 5, 6, 7, 4, 5, 6, 7];
+      const st = params.difficulty === 1 ? 0.5 : 0.25;
+      let k = 0;
+      for (let off = 0; off < 4; off += st) {
+        const l = lSeq[k % lSeq.length];
+        const r = rSeq[k % rSeq.length];
+        const tp = k % 4 === 0 ? 'critical' : 'tap';
+        out.push(this._tap(l, sb + off, mIdx, { type: tp, span: 1 }));
+        out.push(this._tap(r, sb + off, mIdx, { type: tp, span: 1 }));
+        k++;
+      }
+      return out;
+    }
+    if (pid === 'm_micro_jack_chord') {
+      // 可控 16 分二连/三连微纵连接 3/4 押 Critical 爆点
+      const jackL = mIdx % 2 === 0 ? 1 : 2;
+      const jackR = mIdx % 2 === 0 ? 6 : 5;
+      [0, 0.25, 0.5].forEach((off) => out.push(this._tap(jackL, sb + off, mIdx, { span: 1 })));
+      [0, 3, 5, 7].forEach((ln) => out.push(this._tap(ln, sb + 1.0, mIdx, { type: 'critical', span: 1 })));
+      [1.5, 1.75].forEach((off) => out.push(this._tap(jackR, sb + off, mIdx, { span: 1 })));
+      [0, 2, 5, 7].forEach((ln) => out.push(this._tap(ln, sb + 2.0, mIdx, { type: 'critical', span: 1 })));
+      [2.5, 2.75, 3.0].forEach((off) => out.push(this._tap(jackL, sb + off, mIdx, { span: 1 })));
+      [1, 3, 4, 6].forEach((ln) => out.push(this._tap(ln, sb + 3.5, mIdx, { type: 'critical', span: 1 })));
+      return out;
+    }
+    if (pid === 'm_24th_burst') {
+      // 前 2 拍 16 分蓄力 -> 后 2 拍 24 分跨屏爆发接 4 押
+      const intro = [0, 4, 2, 6, 1, 5, 3, 7];
+      intro.forEach((ln, i) => out.push(this._tap(ln, sb + i * 0.25, mIdx, { span: 1 })));
+      const burst = mIdx % 2 === 0
+        ? [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3]
+        : [7, 6, 5, 4, 3, 2, 1, 0, 1, 2, 3, 4];
+      burst.forEach((ln, i) => out.push(this._tap(ln, sb + 2.0 + i * (1 / 6), mIdx, { type: i === 0 || i === 6 ? 'critical' : 'tap', span: 1 })));
+      [0, 2, 5, 7].forEach((ln) => out.push(this._tap(ln, sb + 3.75, mIdx, { type: 'critical', span: 1 })));
+      return out;
+    }
+    // ── 交错魔王（3–5 指）──
+    if (pid === 'm_scissor_cross') {
+      const a = [0, 1, 2, 3, 4, 5, 6, 7];
+      const b = [7, 6, 5, 4, 3, 2, 1, 0];
+      const st = params.difficulty === 1 ? 0.5 : 0.25;
+      let k = 0;
+      for (let off = 0; off < 4; off += st) {
+        const la = a[(k + mIdx) % a.length];
+        const lb = b[(k + mIdx) % b.length];
+        out.push(this._tap(la, sb + off, mIdx, { type: la === lb ? 'critical' : 'tap', span: 1 }));
+        if (lb !== la) out.push(this._tap(lb, sb + off, mIdx, { type: 'tap', span: 1 }));
+        k++;
+      }
+      return out;
+    }
+    if (pid === 'm_cross_excursion') {
+      // 一手定拍/短 Hold 锚定，另一手跨中线反手出张打击
+      const anchorLeft = mIdx % 2 === 0;
+      out.push(this._hold(anchorLeft ? 1 : 6, sb, sb + 1.5, mIdx, { span: 1 }));
+      const excA = anchorLeft ? [6, 4, 2, 5, 7, 3, 0, 5] : [1, 3, 5, 2, 0, 4, 7, 2];
+      excA.forEach((ln, i) => out.push(this._tap(ln, sb + i * 0.25, mIdx, { type: i === 2 || i === 6 ? 'critical' : 'tap', span: 1 })));
+      out.push(this._hold(anchorLeft ? 6 : 1, sb + 2.0, sb + 3.5, mIdx, { span: 1 }));
+      const excB = anchorLeft ? [1, 3, 5, 2, 0, 4, 7, 3] : [6, 4, 2, 5, 7, 3, 0, 4];
+      excB.forEach((ln, i) => out.push(this._tap(ln, sb + 2.0 + i * 0.25, mIdx, { type: i === 2 || i === 6 ? 'critical' : 'tap', span: 1 })));
+      return out;
+    }
+    if (pid === 'm_dual_hold_trill') {
+      // 外侧双 Hold 锁死，中间 2/3/4/5 轨 16 分高速交互与小楼梯
+      const outL = mIdx % 2 === 0 ? 0 : 1;
+      const outR = mIdx % 2 === 0 ? 7 : 6;
+      out.push(this._hold(outL, sb, sb + 3.6, mIdx, { span: 1 }));
+      out.push(this._hold(outR, sb, sb + 3.6, mIdx, { span: 1 }));
+      const mid = mIdx % 2 === 0 ? [2, 5, 3, 4, 2, 4, 3, 5] : [2, 3, 4, 5, 5, 4, 3, 2];
+      for (let i = 0; i < 16; i++) {
+        out.push(this._tap(mid[i % mid.length], sb + i * 0.25, mIdx, { type: i % 4 === 0 ? 'critical' : 'tap', span: 1 }));
+      }
+      return out;
+    }
+    if (pid === 'm_hold_burst') {
+      // 半小节换手：一手长按，另一手单手楼梯 + 局部双押
+      out.push(this._hold(0, sb, sb + 1.6, mIdx, { span: 1 }));
+      [3, 4, 5, 6].forEach((ln, i) => out.push(this._tap(ln, sb + i * 0.25, mIdx, { span: 1 })));
+      [4, 6].forEach((ln) => out.push(this._tap(ln, sb + 1.0, mIdx, { type: 'critical', span: 1 })));
+      [3, 5].forEach((ln) => out.push(this._tap(ln, sb + 1.5, mIdx, { span: 1 })));
+      out.push(this._hold(7, sb + 2.0, sb + 3.6, mIdx, { span: 1 }));
+      [4, 3, 2, 1].forEach((ln, i) => out.push(this._tap(ln, sb + 2.0 + i * 0.25, mIdx, { span: 1 })));
+      [1, 3].forEach((ln) => out.push(this._tap(ln, sb + 3.0, mIdx, { type: 'critical', span: 1 })));
+      [2, 4].forEach((ln) => out.push(this._tap(ln, sb + 3.5, mIdx, { span: 1 })));
+      return out;
+    }
+    if (pid === 'm_tap_catch_hell') {
+      // 点划地狱：Catch 滑链与双指 Tap/双押同步交错下落
+      for (let i = 0; i < 4; i++) {
+        out.push(this._tap(i, sb + i * 0.25, mIdx, { type: i === 0 ? 'tap' : 'catch', span: 1 }));
+      }
+      [5, 7].forEach((ln) => out.push(this._tap(ln, sb + 0.0, mIdx, { type: 'critical', span: 1 })));
+      out.push(this._tap(6, sb + 0.5, mIdx, { span: 1 }));
+      [4, 6].forEach((ln) => out.push(this._tap(ln, sb + 1.0, mIdx, { span: 1 })));
+      out.push(this._tap(7, sb + 1.5, mIdx, { span: 1 }));
+      for (let i = 0; i < 4; i++) {
+        out.push(this._tap(7 - i, sb + 2.0 + i * 0.25, mIdx, { type: i === 0 ? 'tap' : 'catch', span: 1 }));
+      }
+      [0, 2].forEach((ln) => out.push(this._tap(ln, sb + 2.0, mIdx, { type: 'critical', span: 1 })));
+      out.push(this._tap(1, sb + 2.5, mIdx, { span: 1 }));
+      [1, 3].forEach((ln) => out.push(this._tap(ln, sb + 3.0, mIdx, { span: 1 })));
+      out.push(this._tap(0, sb + 3.5, mIdx, { span: 1 }));
+      return out;
+    }
+    if (pid === 'm_boss_medley') {
+      const phase = mIdx % 4;
+      if (phase === 0) {
+        // 4/5 押重拍轰炸
+        [0, 2, 4, 6, 7].forEach((ln) => out.push(this._tap(ln, sb + 0.0, mIdx, { type: 'critical', span: 1 })));
+        [1, 3, 5].forEach((ln) => out.push(this._tap(ln, sb + 0.5, mIdx, { span: 1 })));
+        [0, 3, 5, 7].forEach((ln) => out.push(this._tap(ln, sb + 1.0, mIdx, { type: 'critical', span: 1 })));
+        [1, 2, 4, 6].forEach((ln) => out.push(this._tap(ln, sb + 1.5, mIdx, { span: 1 })));
+        [0, 2, 5, 7].forEach((ln) => out.push(this._tap(ln, sb + 2.0, mIdx, { type: 'critical', span: 1 })));
+        [0, 1, 3, 5, 6].forEach((ln) => out.push(this._tap(ln, sb + 3.0, mIdx, { type: 'critical', span: 1 })));
+        [2, 4, 7].forEach((ln) => out.push(this._tap(ln, sb + 3.5, mIdx, { span: 1 })));
+        return out;
+      }
+      if (phase === 1) return this._generateMobileMeasure(mIdx, sb, { ...params, patternId: 'm_scissor_cross' });
+      if (phase === 2) return this._generateMobileMeasure(mIdx, sb, { ...params, patternId: 'm_dual_hold_trill' });
+      // 点划地狱 + 24 分尾杀
+      const burst = [0, 1, 2, 3, 4, 5, 6, 7, 5, 3, 1, 0];
+      for (let i = 0; i < 4; i++) out.push(this._tap(i, sb + i * 0.25, mIdx, { type: i === 0 ? 'tap' : 'catch', span: 1 }));
+      [5, 7].forEach((ln) => out.push(this._tap(ln, sb + 0.0, mIdx, { type: 'critical', span: 1 })));
+      [4, 6].forEach((ln) => out.push(this._tap(ln, sb + 0.5, mIdx, { span: 1 })));
+      burst.forEach((ln, i) => out.push(this._tap(ln, sb + 1.5 + i * (1 / 6), mIdx, { type: i === 0 ? 'critical' : 'tap', span: 1 })));
+      [0, 2, 4, 6, 7].forEach((ln) => out.push(this._tap(ln, sb + 3.75, mIdx, { type: 'critical', span: 1 })));
       return out;
     }
     if (pid === 'm_custom') {

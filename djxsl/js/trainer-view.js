@@ -15,7 +15,7 @@ import {
   evaluatePatternDifficulty,
   isSideLane,
   loadTrainerHistory,
-} from './trainer-engine.js?v=1';
+} from './trainer-engine.js?v=2';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -188,13 +188,14 @@ export class TrainerViewController {
         sideDensity: this.session.params.sideDensity,
       });
       const active = this.session.params.patternId === p.id;
+      const fingerTag = this.isMobile ? `${p.fingers || 2}指${(p.fingers || 2) >= 4 ? '魔王' : ''} · ` : '';
       return `
         <button type="button" class="trainer-pattern-card${active ? ' active' : ''}" data-tpat="${p.id}">
           <div class="trainer-pat-head">
             <span class="trainer-pat-name">${p.name}</span>
             <span class="trainer-tier-chip is-${evalRes.tier === '入门' ? 'easy' : evalRes.tier === '进阶' ? 'mid' : evalRes.tier === '高难' ? 'high' : 'boss'}">Lv.${evalRes.score.toFixed(1)}</span>
           </div>
-          <div class="trainer-pat-meta">推荐 ${p.bpm} BPM · ${evalRes.tier}</div>
+          <div class="trainer-pat-meta">${fingerTag}推荐 ${p.bpm} BPM · ${evalRes.tier}</div>
         </button>
       `;
     }).join('');

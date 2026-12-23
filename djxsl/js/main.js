@@ -14,13 +14,13 @@ import {
   platformForMode,
   resolveAudioUrl,
   validateChart,
-} from './chart-schema.js?v=11';
+} from './chart-schema.js?v=12';
 import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=10';
 import { DJMaxGameEngine } from './game-engine.js?v=29';
 import { ChartEditor, formatEditorStats } from './chart-editor.js?v=11';
 import { LyricsSyncController } from './lyrics-sync.js?v=2';
 import { VoiceEasterController } from './voice-easter.js?v=1';
-import { TrainerViewController } from './trainer-view.js?v=3';
+import { TrainerViewController } from './trainer-view.js?v=4';
 import {
   DECK_STYLES,
   DEFAULT_MOBILE_THEME,

@@ -39,6 +39,8 @@ except ImportError:
 M8_LEVEL_SPECS: Dict[str, dict] = {
     "NORMAL": {
         "lv_range": (2, 5),
+        "max_hands": 2,
+        "min_same_lane_dt": 132,
         "allow_16th": False,
         "allow_critical": False,
         "max_hold_ratio": 0.11,
@@ -48,29 +50,35 @@ M8_LEVEL_SPECS: Dict[str, dict] = {
     },
     "HARD": {
         "lv_range": (6, 10),
+        "max_hands": 3,
+        "min_same_lane_dt": 130,
         "allow_16th": True,
         "allow_critical": True,
         "max_hold_ratio": 0.135,
         "hold_cooldown_beats": 2.0,
-        "wide_prob": 0.36,
+        "wide_prob": 0.32,
         "catch_arc_len": (3, 6),
     },
     "MAXIMUM": {
         "lv_range": (11, 14),
+        "max_hands": 4,
+        "min_same_lane_dt": 112,
         "allow_16th": True,
         "allow_critical": True,
         "max_hold_ratio": 0.145,
         "hold_cooldown_beats": 1.6,
-        "wide_prob": 0.22,
+        "wide_prob": 0.16,
         "catch_arc_len": (4, 7),
     },
     "SC": {
         "lv_range": (15, 18),
+        "max_hands": 6,
+        "min_same_lane_dt": 96,
         "allow_16th": True,
         "allow_critical": True,
-        "max_hold_ratio": 0.135,
-        "hold_cooldown_beats": 1.5,
-        "wide_prob": 0.18,
+        "max_hold_ratio": 0.14,
+        "hold_cooldown_beats": 1.4,
+        "wide_prob": 0.10,
         "catch_arc_len": (4, 8),
     },
 }
@@ -161,10 +169,12 @@ def check_m8_max_hands(notes: List[dict]) -> int:
 
 
 class _M8Timeline:
-    """带实时 2 指上限与零重叠守卫的 M8 时间线管理器。"""
+    """带分难度多指上限（NORMAL<=2 / HARD<=3 / MAXIMUM<=4 / SC<=6）与零重叠守卫的 M8 时间线管理器。"""
 
-    def __init__(self, duration_ms: int) -> None:
+    def __init__(self, duration_ms: int, max_hands: int = 2, min_same_lane_dt: int = 132) -> None:
         self.duration_ms = duration_ms
+        self.max_hands = max(2, min(6, int(max_hands)))
+        self.min_same_lane_dt = int(min_same_lane_dt)
         self.notes: List[dict] = []
         self.lane_intervals: List[List[Tuple[int, int]]] = [[] for _ in range(8)]
         self.hold_intervals: List[Tuple[int, int]] = []
@@ -183,13 +193,14 @@ class _M8Timeline:
                     return False
         return True
 
-    def _single_lane_no_vibro(self, lane: int, span: int, t: int, ntype: str, min_same_lane_dt: int = 132) -> bool:
-        """彻底禁止单轨 dt <= 125ms 高频叠键/Vibro（catch 滑链自身除外）。"""
+    def _single_lane_no_vibro(self, lane: int, span: int, t: int, ntype: str, min_same_lane_dt: Optional[int] = None) -> bool:
+        """按难度拦截单轨高频叠键（NORMAL/HARD>=130ms 严格 0 Vibro；MAXIMUM/SC 允许可控微纵连）。"""
         if ntype == "catch":
             return True
+        lim = self.min_same_lane_dt if min_same_lane_dt is None else int(min_same_lane_dt)
         for ln in range(lane, lane + span):
             for s0, e0 in self.lane_intervals[ln]:
-                if abs(t - s0) <= min_same_lane_dt or abs(t - e0) <= min_same_lane_dt:
+                if abs(t - s0) <= lim or abs(t - e0) <= lim:
                     return False
         return True
 
@@ -221,18 +232,18 @@ class _M8Timeline:
             # 延展已有滑链不新增手指
             return True
         if ntype == "hold":
-            # 检查整个长条期间不会超 2 指
-            if self._active_hands_at(t) >= 2:
+            # 检查整个长条期间不会超当前难度手指上限
+            if self._active_hands_at(t) >= self.max_hands:
                 return False
             for s0, pcnt in self.point_counts.items():
-                if t < s0 <= e and self._active_hands_at(s0) >= 2:
+                if t < s0 <= e and self._active_hands_at(s0) >= self.max_hands:
                     return False
             for hs, he in self.hold_intervals:
                 overlap_t = max(t, hs)
-                if overlap_t < min(e, he) and self._active_hands_at(overlap_t + 1) >= 2:
+                if overlap_t < min(e, he) and self._active_hands_at(overlap_t + 1) >= self.max_hands:
                     return False
             return True
-        return self._active_hands_at(t) < 2
+        return self._active_hands_at(t) < self.max_hands
 
     def add_note(
         self,
@@ -336,8 +347,9 @@ def _compute_m8_stats(notes: List[dict], duration_ms: int) -> dict:
         by_t[int(n["timeMs"])] = by_t.get(int(n["timeMs"]), 0) + 1
     chords = sum(1 for c in by_t.values() if c >= 2)
 
-    # 检测非法单轨 vibro（non-catch, dt <= 125ms）
+    # 检测非法单轨 vibro（non-catch, dt <= 125ms；高难允许可控微纵连 >= 95ms）
     vibros = 0
+    hard_overlaps = 0
     lane_times: Dict[int, List[int]] = {}
     for n in notes:
         if n["type"] == "catch":
@@ -348,8 +360,11 @@ def _compute_m8_stats(notes: List[dict], duration_ms: int) -> dict:
     for ts in lane_times.values():
         ts.sort()
         for i in range(1, len(ts)):
-            if ts[i] - ts[i - 1] <= 125:
+            dt = ts[i] - ts[i - 1]
+            if dt <= 125:
                 vibros += 1
+            if dt <= 85:
+                hard_overlaps += 1
 
     max_h = check_m8_max_hands(notes)
     return {
@@ -362,6 +377,7 @@ def _compute_m8_stats(notes: List[dict], duration_ms: int) -> dict:
         "chordRatio": round(chords / max(1, len(by_t)), 3),
         "criticals": criticals,
         "vibros": vibros,
+        "hardOverlaps": hard_overlaps,
         "maxHands": max_h,
     }
 
@@ -395,32 +411,32 @@ def _calibrate_m8_level(
         return lv, const
 
     if difficulty == "HARD":
-        score = 5.4 + (avg - 3.0) * 1.45 + max(0, pk - 7) * 0.14 + cr * 1.1
+        score = 5.8 + (avg - 3.6) * 1.15 + max(0, pk - 8) * 0.12 + cr * 1.2 + max(0, stats.get("maxHands", 2) - 2) * 0.45
         lv = forced_level if forced_level is not None else int(round(score))
         lv = max(6, min(10, lv))
         frac = max(0.0, min(0.9, score - lv + 0.45))
         return lv, round(lv + frac, 1)
 
     if difficulty == "MAXIMUM":
-        score = 10.6 + (avg - 5.8) * 1.05 + max(0, pk - 12) * 0.14 + cr * 1.3
+        score = 10.6 + (avg - 7.6) * 0.85 + max(0, pk - 14) * 0.12 + cr * 1.4 + max(0, stats.get("maxHands", 2) - 2) * 0.45
         lv = forced_level if forced_level is not None else int(round(score))
         lv = max(11, min(14, lv))
         frac = max(0.0, min(0.9, score - lv + 0.45))
         return lv, round(lv + frac, 1)
 
-    # M8 SC: Lv.15-18 (avg 9.0-12.5+)
+    # M8 SC 魔王级: Lv.15-18 (avg 12.0-17.5+, peak 20-28+)
     if forced_level is not None:
         lv = max(15, min(18, forced_level))
     else:
-        if avg >= 11.8 and pk >= 19:
+        if avg >= 15.2 and pk >= 23:
             lv = 18
-        elif avg >= 10.8 and pk >= 17:
+        elif avg >= 13.8 and pk >= 20:
             lv = 17
-        elif avg >= 9.8:
+        elif avg >= 12.4:
             lv = 16
         else:
             lv = 15
-    sub = (avg - 8.8) * 0.22 + (pk - 15) * 0.04 + cr * 0.5
+    sub = (avg - 11.8) * 0.18 + (pk - 18) * 0.03 + cr * 0.55
     frac = max(0.1, min(0.9, 0.22 + (sub % 0.65)))
     return lv, round(lv + frac, 1)
 
@@ -500,10 +516,14 @@ def generate_mobile_m8_chart(
         1.24 if target_level <= 2 else (1.62 if target_level == 3 else (2.08 if target_level == 4 else 2.58))
     )
     normal_budget = int(round(normal_cap_nps * max(1.0, duration_ms / 1000.0)))
-    hard_cap_nps = 5.75
-    max_cap_nps = 8.45
+    hard_cap_nps = 6.9
+    max_cap_nps = 11.8
 
-    tl = _M8Timeline(duration_ms)
+    tl = _M8Timeline(
+        duration_ms,
+        max_hands=spec["max_hands"],
+        min_same_lane_dt=spec["min_same_lane_dt"],
+    )
     n_bars = max(1, int(math.ceil((play_end - offset_ms) / bar_ms)))
     last_side_half = 0  # 0=左(0..3), 1=右(4..7)
     last_lane = 2
@@ -583,6 +603,97 @@ def generate_mobile_m8_chart(
                         tl.add_note(opp_lane, int(round(arc_start)), "tap", span=1)
                     if diff == "NORMAL":
                         continue
+
+        # v0.7 多指魔王乐句注入（HD 3指 / MX 4指 / SC 全面放开 4-5指 + 24分爆发 + 双长条夹交互 + 剪刀交错）
+        if diff in ("MAXIMUM", "SC") and (is_chorus or is_pre) and bar_rms_e >= rms_floor * 1.15:
+            phrase_roll = (bar + song_id) % (6 if diff == "SC" else 8)
+            if diff == "SC" and is_chorus and phrase_roll == 0:
+                # 4/5 押重拍轰炸 + 局部 3 押切分
+                bombs = [
+                    (0, [0, 2, 4, 6, 7], "critical"),
+                    (2, [1, 3, 5], "tap"),
+                    (4, [0, 2, 5, 7], "critical"),
+                    (6, [1, 3, 4, 6], "tap"),
+                    (8, [0, 3, 5, 7], "critical"),
+                    (10, [1, 2, 4, 6], "tap"),
+                    (12, [0, 1, 3, 5, 6], "critical"),
+                    (14, [2, 4, 7], "tap"),
+                ]
+                for sl, lns, tp in bombs:
+                    ti = int(round(bar_start + sl * step_ms))
+                    if play_start <= ti <= play_end:
+                        for ln in lns:
+                            tl.add_note(ln, ti, tp, span=1)
+                continue
+            elif phrase_roll == 1:
+                # 双轨同步双楼梯 / 剪刀反向交错流
+                scissor = (bar % 2 == 1)
+                seq_l = [0, 1, 2, 3, 4, 5, 6, 7] if scissor else [0, 1, 2, 3, 2, 1, 0, 1]
+                seq_r = [7, 6, 5, 4, 3, 2, 1, 0] if scissor else [7, 6, 5, 4, 5, 6, 7, 6]
+                stride = 1 if (diff == "SC" or is_chorus) else 2
+                for idx_s, sl in enumerate(range(0, 16, stride)):
+                    ti = int(round(bar_start + sl * step_ms))
+                    if play_start <= ti <= play_end:
+                        la = seq_l[idx_s % len(seq_l)]
+                        lb = seq_r[idx_s % len(seq_r)]
+                        tp = "critical" if sl in (0, 8) else "tap"
+                        tl.add_note(la, ti, tp, span=1)
+                        if lb != la:
+                            tl.add_note(lb, ti, "tap", span=1)
+                continue
+            elif phrase_roll == 2 and hold_ratio_ok() and bar_start + bar_ms <= play_end:
+                # 双长条锁手 + 内轨高速 16 分交互（4 指分脑）
+                tl.add_note(0, int(round(bar_start)), "hold", end_ms=int(round(bar_start + beat_ms * 3.5)), span=1)
+                tl.add_note(7, int(round(bar_start)), "hold", end_ms=int(round(bar_start + beat_ms * 3.5)), span=1)
+                mid_seq = [2, 5, 3, 4, 2, 4, 3, 5] if (bar % 2 == 0) else [2, 3, 4, 5, 5, 4, 3, 2]
+                for sl in range(16):
+                    ti = int(round(bar_start + sl * step_ms))
+                    if play_start <= ti <= play_end:
+                        tl.add_note(mid_seq[sl % len(mid_seq)], ti, "critical" if sl in (0, 8) else "tap", span=1)
+                last_hold_ms = bar_start
+                continue
+            elif phrase_roll == 3 and (diff == "SC" or is_chorus):
+                # 双押高速交互海（左手双押 ↔ 右手双押）
+                lp = [[0, 2], [1, 3]]
+                rp = [[5, 7], [4, 6]]
+                st_ch = 2 if diff == "MAXIMUM" else 1
+                for k_c, sl in enumerate(range(0, 16, st_ch)):
+                    ti = int(round(bar_start + sl * step_ms))
+                    if play_start <= ti <= play_end:
+                        pair = lp[(k_c // 2) % 2] if k_c % 2 == 0 else rp[(k_c // 2) % 2]
+                        for ln in pair:
+                            tl.add_note(ln, ti, "critical" if sl in (0, 8) else "tap", span=1)
+                continue
+            elif diff == "SC" and phrase_roll == 4 and is_chorus:
+                # 24 分高速跨屏阶梯爆发（后 2 拍）接 4 押爆点
+                for i in range(8):
+                    ti = int(round(bar_start + i * step_ms))
+                    if play_start <= ti <= play_end:
+                        tl.add_note([0, 4, 2, 6, 1, 5, 3, 7][i], ti, "tap", span=1)
+                burst = [0, 1, 2, 3, 4, 5, 6, 7, 5, 3, 1, 0] if bar % 2 == 0 else [7, 6, 5, 4, 3, 2, 1, 0, 2, 4, 6, 7]
+                dt24 = beat_ms / 6.0
+                for i, ln in enumerate(burst):
+                    ti = int(round(bar_start + beat_ms * 2.0 + i * dt24))
+                    if play_start <= ti <= play_end:
+                        tl.add_note(ln, ti, "critical" if i == 0 else "tap", span=1)
+                t_end = int(round(bar_start + beat_ms * 3.75))
+                if play_start <= t_end <= play_end:
+                    for ln in (0, 2, 5, 7):
+                        tl.add_note(ln, t_end, "critical", span=1)
+                continue
+            elif diff == "SC" and phrase_roll == 5:
+                # 可控微纵连转 4 押爆发 + 点划复合
+                jl = 1 if bar % 2 == 0 else 6
+                for sl in (0, 1, 2):
+                    tl.add_note(jl, int(round(bar_start + sl * step_ms)), "tap", span=1, min_gap=32)
+                for ln in (0, 3, 5, 7):
+                    tl.add_note(ln, int(round(bar_start + beat_ms * 1.0)), "critical", span=1)
+                tl.add_catch_arc(bar_start + beat_ms * 1.5, max(80.0, step_ms * 0.9), [2, 3, 4, 5, 6], span=1)
+                for sl in (8, 10, 12):
+                    tl.add_note(0 if sl != 10 else 1, int(round(bar_start + sl * step_ms)), "tap", span=1)
+                for ln in (0, 2, 5, 7):
+                    tl.add_note(ln, int(round(bar_start + beat_ms * 3.5)), "critical", span=1)
+                continue
 
         # 规划左右半区双指交替楼梯
         if diff in ("HARD", "MAXIMUM", "SC") and not active_cross and (is_chorus or is_pre):
@@ -696,24 +807,38 @@ def generate_mobile_m8_chart(
 
             ntype = "critical" if (spec["allow_critical"] and is_downbeat and is_chorus and (k_e > 0.34 or v_e > 0.36)) else "tap"
 
-            # 非对称双手双押（严格 2 指，左右半区分开防手指打架）
+            # 多指非对称多押（HARD 3指 / MAXIMUM 4指 / SC 4-5指全面放开）
             want_chord = False
+            chord_size = 2
             if diff == "HARD":
-                want_chord = is_downbeat and is_chorus and k_e > 0.36
+                if is_downbeat and is_chorus and k_e > 0.30:
+                    want_chord = True
+                    chord_size = 3 if rng.random() < 0.45 else 2
             elif diff == "MAXIMUM":
-                want_chord = (is_downbeat or (is_chorus and is_backbeat)) and (k_e > 0.30 or s_e > 0.30)
+                if (is_downbeat or (is_chorus and is_backbeat)) and (k_e > 0.24 or s_e > 0.26):
+                    want_chord = True
+                    chord_size = 4 if (is_downbeat and is_chorus and rng.random() < 0.38) else (3 if rng.random() < 0.55 else 2)
             elif diff == "SC":
-                want_chord = (is_downbeat or (is_chorus and sub == 0 and rng.random() < 0.65) or (is_chorus and sub == 2 and sc_intensity >= 0.8 and rng.random() < 0.36))
+                if is_downbeat or (is_chorus and sub == 0 and rng.random() < 0.78) or (is_chorus and sub == 2 and rng.random() < 0.50):
+                    want_chord = True
+                    chord_size = 5 if (is_downbeat and is_chorus and sc_intensity >= 0.9 and rng.random() < 0.28) else (4 if (is_downbeat or rng.random() < 0.42) else 3)
 
             if want_chord:
-                sp_l = 2 if (is_downbeat and rng.random() < 0.30) else 1
-                left_l = max(0, min(3 - (sp_l - 1), rng.randint(0, 2)))
-                right_l = max(4, min(8 - sp_l, rng.randint(5, 7)))
-                ok_l = tl.add_note(left_l, t_i, ntype, span=sp_l)
-                ok_r = tl.add_note(right_l, t_i, ntype, span=sp_l)
-                if ok_l or ok_r:
+                if chord_size >= 5:
+                    pick = rng.choice([(0, 2, 4, 6, 7), (0, 1, 3, 5, 7), (0, 2, 3, 5, 7)])
+                elif chord_size == 4:
+                    pick = rng.choice([(0, 2, 5, 7), (1, 3, 4, 6), (0, 3, 4, 7), (1, 2, 5, 6)])
+                elif chord_size == 3:
+                    pick = rng.choice([(0, 3, 6), (1, 4, 7), (0, 2, 5), (2, 5, 7), (1, 3, 6)])
+                else:
+                    pick = (rng.randint(0, 2), rng.randint(5, 7))
+                ok_any = False
+                for cl in pick:
+                    if tl.add_note(cl, t_i, ntype, span=1):
+                        ok_any = True
+                if ok_any:
                     last_t_ms = t_ms
-                    last_lane = right_l if ok_r else left_l
+                    last_lane = pick[-1]
                     continue
 
             if tl.add_note(lane, t_i, ntype, span=span):
@@ -726,14 +851,14 @@ def generate_mobile_m8_chart(
                     last_t_ms = t_ms
                     last_lane = alt
 
-    # M8 密度校验补强（MAXIMUM >= 6.0，SC >= 9.0，严格遵守 maxHands<=2 & vibro==0）
+    # v0.7 多指密度补强（HARD>=4.6 / MAXIMUM>=8.6 / SC>=12.8~15.6，严格遵守本难度 max_hands 与零重叠）
     target_min = 0.0
     if diff == "SC":
-        target_min = 9.2 if sc_intensity < 0.72 else (10.3 if sc_intensity < 0.90 else 11.4)
+        target_min = 12.6 if sc_intensity < 0.72 else (14.2 if sc_intensity < 0.90 else 15.6)
     elif diff == "MAXIMUM":
-        target_min = 6.2
+        target_min = 8.6
     elif diff == "HARD":
-        target_min = 3.7
+        target_min = 4.6
 
     dur_s = max(1.0, duration_ms / 1000.0)
     if target_min > 0 and (tl.count_notes() / dur_s) < target_min:
@@ -743,31 +868,37 @@ def generate_mobile_m8_chart(
             t_ms = offset_ms + s * step_ms
             if t_ms < play_start or t_ms > play_end:
                 continue
-            if diff == "HARD" and s % 2 == 1:
+            if diff == "HARD" and s % 2 == 1 and _wmax(drm_on, hop_ms, t_ms - 25, t_ms + 25) < q_drm * 0.9:
                 continue
-            if _wavg(rms, hop_ms, t_ms - 25, t_ms + 35) < rms_floor * 1.1:
+            if _wavg(rms, hop_ms, t_ms - 25, t_ms + 35) < rms_floor * 0.95:
                 continue
             sec_l = _section_at(sections, t_ms)
             e = _wmax(drm_on, hop_ms, t_ms - 25, t_ms + 25) * 0.45 + _wmax(voc_on, hop_ms, t_ms - 25, t_ms + 25) * 0.35 + _wmax(oth_on, hop_ms, t_ms - 25, t_ms + 25) * 0.20
-            boost = 0.4 if sec_l == "chorus" else (0.18 if sec_l == "pre-chorus" else 0.0)
+            boost = 0.45 if sec_l == "chorus" else (0.22 if sec_l == "pre-chorus" else 0.0)
             cands.append((e + boost, int(round(t_ms))))
         cands.sort(key=lambda x: x[0], reverse=True)
         added = 0
-        for _, t_i in cands:
+        # 允许多轮补足多押（先单点 -> 后双/三/四押）
+        for _pass in range(2 if diff == "HARD" else 3):
             if added >= need:
                 break
-            # 优先左右半区交替单点，或者副歌补双指非对称双押
-            order = list(range(4)) + list(range(4, 8))
-            rng.shuffle(order)
-            for ln in order:
-                if tl.add_note(ln, t_i, "tap", span=1):
-                    added += 1
+            for _, t_i in cands:
+                if added >= need:
                     break
+                order = list(range(8))
+                rng.shuffle(order)
+                for ln in order:
+                    if tl.add_note(ln, t_i, "tap", span=1):
+                        added += 1
+                        break
 
     notes = tl.export()
     stats = _compute_m8_stats(notes, duration_ms)
-    assert stats["maxHands"] <= 2, f"M8 maxHands={stats['maxHands']} > 2!"
-    assert stats["vibros"] == 0, f"M8 vibros={stats['vibros']} != 0!"
+    assert stats["maxHands"] <= spec["max_hands"], f"M8 {diff} maxHands={stats['maxHands']} > {spec['max_hands']}!"
+    if diff in ("NORMAL", "HARD"):
+        assert stats["vibros"] == 0, f"M8 {diff} vibros={stats['vibros']} != 0!"
+    else:
+        assert stats["hardOverlaps"] == 0, f"M8 {diff} hardOverlaps={stats['hardOverlaps']} != 0!"
     level, constant = _calibrate_m8_level(diff, bpm, stats, forced_level=target_level)
 
     # v0.6 三步管线：小节级乐器采音 -> 12 类 M8 触控键型映射 + 高难动态变速
@@ -805,18 +936,18 @@ def generate_mobile_m8_chart(
         )
     elif diff == "HARD":
         comment = (
-            f"【手机 M8 HARD · Lv.{level}】顺滑 Catch 滑键弧 + 左右半区交替流 + 非对称双押，严格 ≤2 指 0 Vibro，"
-            f"平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}"
+            f"【手机 M8 HARD · Lv.{level}】3 指进阶多押（实测峰值 {stats['maxHands']} 指）、顺滑 Catch 弧与交替流，"
+            f"严格 0 Vibro，平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}"
         )
     elif diff == "MAXIMUM":
         comment = (
-            f"【手机 M8 MAXIMUM · Lv.{level}】高速双指交替楼梯、跨轨 Catch 弧与重音宽键冲击，严格 ≤2 指 0 Vibro，"
-            f"平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}{sv_note}"
+            f"【手机 M8 MAXIMUM · Lv.{level}】4 指多押高难（实测峰值 {stats['maxHands']} 指）："
+            f"双押交互海、双楼梯、剪刀交错与双长条锁手，平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}{sv_note}"
         )
     else:
         comment = (
-            f"【特制手机 M8 SC · Lv.{constant:.1f}】4 轨剥离重制触控旗舰（{features.get('backend', 'stem')}）："
-            f"大跨度双指交替楼梯、复杂 Catch 弧线与非对称双押（严格 ≤2 指、0 Vibro），"
+            f"【手机 M8 SC 魔王 · Lv.{constant:.1f}】多指全面放开（实测峰值 {stats['maxHands']} 指）："
+            f"4/5 押重拍轰炸、剪刀交错、双长条夹交互、点划地狱与 24 分爆发，"
             f"平均 {stats['avgNps']:.2f} / 1s 峰值 {stats['peak1s']} NPS。{pat_note}{sv_note}"
         )
     return notes, level, constant, comment, stats

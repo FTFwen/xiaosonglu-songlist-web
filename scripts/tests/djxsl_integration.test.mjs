@@ -264,7 +264,7 @@ function maxDeadSpiralRunOf(notes) {
   return maxSpiral;
 }
 
-function countM8Vibro(notes) {
+function countM8Vibro(notes, dtLimit = 125) {
   const byLane = new Map();
   for (const n of notes || []) {
     if (n.type === 'catch' || typeof n.lane !== 'number') continue;
@@ -279,7 +279,7 @@ function countM8Vibro(notes) {
   for (const ts of byLane.values()) {
     ts.sort((a, b) => a - b);
     for (let i = 1; i < ts.length; i += 1) {
-      if (ts[i] - ts[i - 1] <= 125) vibros += 1;
+      if (ts[i] - ts[i - 1] <= dtLimit) vibros += 1;
     }
   }
   return vibros;
@@ -474,7 +474,8 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
         }
       } else {
         mobPackCatches += counts.catches;
-        mobPackVibros += countM8Vibro(normalized.notes);
+        const limit = (normalized.difficulty === 'NORMAL' || normalized.difficulty === 'HARD') ? 125 : 85;
+        mobPackVibros += countM8Vibro(normalized.notes, limit);
       }
 
       const maxSpiral = maxDeadSpiralRunOf(normalized.notes);
@@ -494,7 +495,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.equal(pcNmHdPackSides, 0, `PC NM/HD packs must contain 0 side/side_hold notes, found ${pcNmHdPackSides}`);
   assert.ok(pcMaxPackSides > 0, 'PC MAXIMUM packs must keep side/side_hold notes');
   assert.ok(mobPackCatches > 0, 'Mobile M8 packs must keep catch notes');
-  assert.equal(mobPackVibros, 0, `Mobile M8 packs must have 0 vibro (dt<=125ms), found ${mobPackVibros}`);
+  assert.equal(mobPackVibros, 0, `Mobile M8 packs must have 0 illegal vibro/overlap, found ${mobPackVibros}`);
   assert.ok(pcChordHoldGroups >= 1000, `PC packs should include rich multi-key chord holds (>=1000 groups), got ${pcChordHoldGroups}`);
   assert.ok(indexPc.charts.every((c) => Number(c.counts?.catches || 0) === 0), 'index-pc.json must report 0 catch notes for every PC chart');
   assert.ok(globalMaxSpiral < 10, `expected zero dead-loop spirals >=10, got ${globalMaxSpiral}`);
@@ -505,10 +506,10 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.ok(normalAvgHold <= 0.12, `NORMAL avg hold ratio ${normalAvgHold.toFixed(4)} must be <= 0.12`);
   assert.ok(hardAvgHold <= 0.145, `HARD avg hold ratio ${hardAvgHold.toFixed(4)} must be <= 0.145`);
 
-  // 手机 M8 难度梯度断言（释放 Lv.3-4 入门简单谱，同时守住 HARD / MAXIMUM 下限）
+  // 手机 M8 难度梯度断言（v0.7 多指魔王体系：NORMAL<=2 / HARD<=3 / MAXIMUM<=4 / SC<=6）
   assert.ok(avg(mobNps.NORMAL) >= 1.4 && avg(mobNps.NORMAL) <= 2.9, `M8 NORMAL avg NPS ${avg(mobNps.NORMAL).toFixed(2)} must be in [1.4, 2.9]`);
-  assert.ok(avg(mobNps.HARD) >= 3.6, `M8 HARD avg NPS ${avg(mobNps.HARD).toFixed(2)} must be >= 3.6`);
-  assert.ok(avg(mobNps.MAXIMUM) >= 6.0, `M8 MAXIMUM avg NPS ${avg(mobNps.MAXIMUM).toFixed(2)} must be >= 6.0`);
+  assert.ok(avg(mobNps.HARD) >= 4.5, `M8 HARD avg NPS ${avg(mobNps.HARD).toFixed(2)} must be >= 4.5`);
+  assert.ok(avg(mobNps.MAXIMUM) >= 8.0, `M8 MAXIMUM avg NPS ${avg(mobNps.MAXIMUM).toFixed(2)} must be >= 8.0`);
 
   // 校验全部 42 张独立精选 SC 谱面（18 4B SC + 8 6B SC + 16 M8 SC）
   const chartDirEntries = await readdir(new URL('djxsl/charts/', root));
@@ -535,8 +536,13 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
     }
     if (file.startsWith('mob-sc-')) {
       assert.ok(normalized.level >= 15 && normalized.level <= 18, `${file} level ${normalized.level} must be in 15..18`);
-      assert.ok(nps >= 8.5, `${file} M8 SC NPS ${nps.toFixed(2)} must be >= 8.5`);
-      assert.equal(countM8Vibro(normalized.notes), 0, `${file} M8 SC must have 0 vibro`);
+      assert.ok(nps >= 12.0, `${file} M8 SC boss NPS ${nps.toFixed(2)} must be >= 12.0`);
+      assert.equal(countM8Vibro(normalized.notes, 85), 0, `${file} M8 SC must have 0 hard overlap (dt<=85ms)`);
+      // 确认真实存在 4 指以上多押爆发配置
+      const byT = new Map();
+      for (const n of normalized.notes) byT.set(n.timeMs, (byT.get(n.timeMs) || 0) + 1);
+      const maxChord = Math.max(0, ...byT.values());
+      assert.ok(maxChord >= 4, `${file} M8 SC must include >=4-key chords, got ${maxChord}`);
     } else {
       assert.ok((rawChart.notes || []).every((n) => String(n?.type || '').toLowerCase() !== 'catch'), `PC SC ${file} must have 0 catch notes`);
       assert.ok(normalized.level >= 14 && normalized.level <= 18, `${file} PC SC level ${normalized.level} must be in 14..18`);
@@ -560,7 +566,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   }
   assert.ok(pcScChordHoldGroups >= 100, `PC SC charts should include multi-key chord holds (>=100 groups), got ${pcScChordHoldGroups}`);
   assert.ok(pcScSides > 0, 'PC SC charts must keep side/side_hold notes');
-  assert.equal(svScCount, 8, `expected 8 SOFLAN scroll-change SC charts (3 songs across PC+M8), got ${svScCount}`);
+  assert.ok(svScCount >= 20 && svScCount <= 42, `expected 20..42 SOFLAN scroll-change SC charts (v0.7 M8 SC + PC SC), got ${svScCount}`);
 
   // 验证 SOFLAN scrollChanges 规范化、校验与分段线性积分
   const svChart = normalizeChart({
@@ -1146,15 +1152,16 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=36"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=39"/);
-  assert.match(djHtml, /小松绿音游 · v0\.6/);
-  // v0.6 双端键型练习器 & 可调变速预警 DOM 契约
+  assert.match(djHtml, /href="style\.css\?v=37"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=40"/);
+  assert.match(djHtml, /小松绿音游 · v0\.7/);
+  // v0.6/v0.7 双端键型练习器 & 可调变速预警 DOM 契约
   assert.match(djHtml, /data-view="trainer"/);
   assert.match(djHtml, /id="view-trainer"/);
   assert.match(djHtml, /id="trainerMobOpenDrawerBtn"/);
   assert.match(djHtml, /id="trainerHudCanvas"/);
   assert.match(djHtml, /id="trainerTiltRange"/);
+  assert.match(djHtml, /id="trainerBpmRange"[^>]*max="280"/);
   assert.match(djHtml, /id="scrollWarnRange"/);
   assert.match(djHtml, /id="mobileScrollWarnRange"/);
   assert.match(djHtml, /id="pcMvLyricsLayer"/);
@@ -1201,10 +1208,10 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（v0.6：game-engine.js?v=29，trainer-view.js?v=3）
+  // main.js import 版本号（v0.7：chart-schema.js?v=12，game-engine.js?v=29，trainer-view.js?v=4）
   assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=29'/);
-  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=3'/);
-  assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=11'/);
+  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=4'/);
+  assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=12'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=9'/);
   assert.match(djMain, /from\s+'\.\/lyrics-sync\.js\?v=2'/);
@@ -1897,9 +1904,9 @@ test('v0.5 community charts API strict pending isolation, mine visibility, and a
 // 8. v0.6 双端键型练习器（PC 27 + M8 12）、难度评估器与可调变速预警测试
 // =============================================================================
 
-test('v0.6 pattern trainer engine, 27 PC + 12 M8 patterns, difficulty evaluator, and configurable SOFLAN warning lead', () => {
+test('v0.6/v0.7 pattern trainer engine, 27 PC + 24 M8 patterns, multi-finger chords, difficulty evaluator, and configurable SOFLAN warning lead', () => {
   assert.equal(PC_PATTERN_CATALOG.length, 27, 'PC trainer must have exactly 27 patterns');
-  assert.equal(MOBILE_PATTERN_CATALOG.length, 12, 'Mobile M8 trainer must have exactly 12 patterns');
+  assert.equal(MOBILE_PATTERN_CATALOG.length, 24, 'Mobile M8 trainer must have exactly 24 patterns');
 
   const gen = new TrainerPatternGenerator();
 
@@ -1938,7 +1945,15 @@ test('v0.6 pattern trainer engine, 27 PC + 12 M8 patterns, difficulty evaluator,
     }
   }
 
-  // 遍历全部 12 种手机 M8 键型
+  // 遍历全部 24 种手机 M8 键型（验证多指爆发与交错魔王键型真实输出）
+  const maxSimultaneous = (list) => {
+    const m = new Map();
+    for (const n of list) {
+      const k = Math.round(n.beatStart * 48);
+      m.set(k, (m.get(k) || 0) + 1);
+    }
+    return Math.max(0, ...m.values());
+  };
   for (const pat of MOBILE_PATTERN_CATALOG) {
     gen.reset();
     const notes = gen.generateMeasure(0, 0, {
@@ -1962,6 +1977,11 @@ test('v0.6 pattern trainer engine, 27 PC + 12 M8 patterns, difficulty evaluator,
       difficulty: 2,
     });
     assert.ok(diff.score >= 1 && diff.score <= 18, `M8 difficulty score out of range for ${pat.id}: ${diff.score}`);
+    if (pat.id === 'm_chord_3k') assert.ok(maxSimultaneous(notes) >= 3, 'm_chord_3k must contain >=3-key chords');
+    if (pat.id === 'm_chord_4k') assert.ok(maxSimultaneous(notes) >= 4, 'm_chord_4k must contain >=4-key chords');
+    if (pat.id === 'm_dual_hold_trill') assert.ok(notes.filter((n) => n.type === 'hold').length >= 2, 'm_dual_hold_trill must contain dual holds');
+    if (pat.id === 'm_boss_medley') assert.ok(maxSimultaneous(notes) >= 4 && diff.score >= 14.5, `m_boss_medley must be boss tier >=14.5 with >=4-key chords (got ${diff.score})`);
+    if (pat.id === 'm_scissor_cross') assert.ok(diff.score >= 14.5, `m_scissor_cross must be boss tier >=14.5 (got ${diff.score})`);
   }
 
   // 无缝 BPM 切换连续性

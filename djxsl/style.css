@@ -6791,7 +6791,7 @@ body[data-platform="mobile"] .trainer-desc { padding: 5px 8px; font-size: 11px; 
 body[data-platform="mobile"] .hall-tabs.trainer-cat-tabs {
   flex: 0 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   overflow: visible;
 }
