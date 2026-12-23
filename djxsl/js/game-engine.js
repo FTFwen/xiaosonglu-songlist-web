@@ -11,7 +11,7 @@ import {
   getNoteSkin,
   getPlayTheme,
   getSideAlertStyle,
-} from './play-themes.js?v=9';
+} from './play-themes.js?v=10';
 import { HitsoundSynth } from './hitsound-packs.js?v=1';
 
 const SKIN_SPRITE_URLS = Object.freeze(collectAllSkinSpriteUrls());
@@ -1155,7 +1155,7 @@ export class DJMaxGameEngine {
 
     if (bestNote.type === 'catch') {
       this.playCatchSound();
-      const catchTier = { maxAbs: 130, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+      const catchTier = { maxAbs: 130, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
       this.applyJudgment(catchTier, bestDiff, bestNote, false);
       return;
     }
@@ -1586,7 +1586,7 @@ export class DJMaxGameEngine {
 
     if (bestNote.type === 'catch') {
       this.playCatchSound();
-      const catchTier = { maxAbs: 130, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+      const catchTier = { maxAbs: 130, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
       this.applyJudgment(catchTier, bestDiff, bestNote, false);
       return;
     }
@@ -1653,7 +1653,7 @@ export class DJMaxGameEngine {
       if (hit) {
         n.headJudged = true;
         this.playCatchSound();
-        const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+        const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
         this.applyJudgment(catchTier, judgeTime - n.timeMs, n, false);
       }
     }
@@ -2193,7 +2193,7 @@ export class DJMaxGameEngine {
         if (caught) {
           n.headJudged = true;
           this.playCatchSound();
-          const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#34d399', breaksCombo: false };
+          const catchTier = { maxAbs: 75, label: 'MAX 100%', key: 'j100', value: 1.0, color: '#ff5c97', breaksCombo: false };
           this.applyJudgment(catchTier, judgeTime - n.timeMs, n, false);
           continue;
         }
@@ -3394,6 +3394,73 @@ export class DJMaxGameEngine {
     return Boolean(note && (note.missed || note.releasedEarly || note.headBroken));
   }
 
+  _drawM8CatchPrism(ctx, cx, y, rw, rh, mPal) {
+    // 方案 A · 绯樱菱晶：高饱和玫红双翼菱梭 + 深樱外描边 + 珍珠白内边 + 亮白菱晶核
+    const hw = Math.max(12, rw * 1.02);
+    const hh = Math.max(8, rh * 0.88);
+    const cTop = mPal?.catchTop || '#ff9ec2';
+    const cMid = mPal?.catchFill || '#ff3b82';
+    const cBot = mPal?.catchBot || '#be185d';
+    const cStroke = mPal?.catchStroke || '#fff1f5';
+    const cRim = mPal?.catchDarkRim || '#831843';
+    const cCore = mPal?.catchCore || '#ffffff';
+
+    if (typeof ctx.createRadialGradient === 'function') {
+      const glowR = Math.max(hw + 6, hh + 10);
+      const glow = ctx.createRadialGradient(cx, y, hh * 0.2, cx, y, glowR);
+      glow.addColorStop(0, 'rgba(244, 63, 94, 0.34)');
+      glow.addColorStop(1, 'rgba(244, 63, 94, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(cx - glowR, y - glowR, glowR * 2, glowR * 2);
+    }
+
+    const traceWing = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx, y - hh - 2.5);
+      ctx.lineTo(cx + hw * 0.72, y - hh * 0.36);
+      ctx.lineTo(cx + hw + 3, y);
+      ctx.lineTo(cx + hw * 0.72, y + hh * 0.36);
+      ctx.lineTo(cx, y + hh + 2.5);
+      ctx.lineTo(cx - hw * 0.72, y + hh * 0.36);
+      ctx.lineTo(cx - hw - 3, y);
+      ctx.lineTo(cx - hw * 0.72, y - hh * 0.36);
+      ctx.closePath();
+    };
+
+    traceWing();
+    ctx.strokeStyle = cRim;
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    traceWing();
+    if (typeof ctx.createLinearGradient === 'function') {
+      const cg = ctx.createLinearGradient(cx, y - hh - 2.5, cx, y + hh + 2.5);
+      cg.addColorStop(0, cTop);
+      cg.addColorStop(0.45, cMid);
+      cg.addColorStop(1, cBot);
+      ctx.fillStyle = cg;
+    } else {
+      ctx.fillStyle = cMid;
+    }
+    ctx.fill();
+
+    ctx.strokeStyle = cStroke;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+
+    // 中央亮白菱晶核心
+    const kh = Math.max(3.8, hh * 0.50);
+    const kw = Math.max(5.2, kh * 1.25);
+    ctx.beginPath();
+    ctx.moveTo(cx, y - kh);
+    ctx.lineTo(cx + kw, y);
+    ctx.lineTo(cx, y + kh);
+    ctx.lineTo(cx - kw, y);
+    ctx.closePath();
+    ctx.fillStyle = cCore;
+    ctx.fill();
+  }
+
   _drawStyledHoldBody(ctx, lx, topY, lw, bodyH, yHead, capH, holding, isDimmed, isSideHold, theme, holdStyle, now, noteSkin = this.noteSkin, showHeadCap = true) {
     const baseFill = isSideHold
       ? (holding ? theme.sideHoldActive : theme.sideHoldBody)
@@ -3916,13 +3983,10 @@ export class DJMaxGameEngine {
       }
     }
 
-    // 仅移动端 M8 绘制相邻异轨 catch 滑轨引导连线；PC 模式已取消滑键
+    // 仅移动端 M8 绘制相邻异轨 catch 绯樱双层流光引导滑轨；PC 模式已取消滑键
     if (geo.isM8) {
       const activeCatches = this.notesState.filter((n) => n.type === 'catch');
-      ctx.save();
-      ctx.strokeStyle = 'rgba(52, 211, 153, 0.52)';
-      ctx.lineWidth = Math.max(10, geo.laneW * 0.28);
-      ctx.lineCap = 'round';
+      const segs = [];
       for (let i = 1; i < activeCatches.length; i++) {
         const a = activeCatches[i - 1];
         const b = activeCatches[i];
@@ -3933,12 +3997,36 @@ export class DJMaxGameEngine {
         const ya = yOf(a.timeMs);
         const yb = yOf(b.timeMs);
         if (Math.min(ya, yb) > H + 40 || Math.max(ya, yb) < -40) continue;
-        ctx.beginPath();
-        ctx.moveTo(this._laneCenterX(a, geo), ya);
-        ctx.lineTo(this._laneCenterX(b, geo), yb);
-        ctx.stroke();
+        segs.push([this._laneCenterX(a, geo), ya, this._laneCenterX(b, geo), yb]);
       }
-      ctx.restore();
+      if (segs.length > 0) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = mPal?.catchTrack || 'rgba(244, 63, 94, 0.42)';
+        ctx.lineWidth = Math.max(11, geo.laneW * 0.30);
+        ctx.beginPath();
+        for (const [xa, ya, xb, yb] of segs) {
+          ctx.moveTo(xa, ya);
+          ctx.lineTo(xb, yb);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = mPal?.catchTrackDash || 'rgba(255, 255, 255, 0.78)';
+        ctx.lineWidth = 2.2;
+        if (typeof ctx.setLineDash === 'function') {
+          ctx.setLineDash([6, 7]);
+          ctx.lineDashOffset = this.reducedMotion ? 0 : -((now * 0.045) % 13);
+        }
+        ctx.beginPath();
+        for (const [xa, ya, xb, yb] of segs) {
+          ctx.moveTo(xa, ya);
+          ctx.lineTo(xb, yb);
+        }
+        ctx.stroke();
+        if (typeof ctx.setLineDash === 'function') ctx.setLineDash([]);
+        ctx.restore();
+      }
     }
 
     // 多键同按 Hold 同步连接高光线（仅 PC 模式：同时起按的 DF / JK 等双押长条）
@@ -4081,7 +4169,7 @@ export class DJMaxGameEngine {
       ctx.restore();
     }
 
-    // 仅移动端 M8 绘制滑键 / 接音（catch）：金边圆润滑键节点
+    // 仅移动端 M8 绘制滑键 / 接音（catch）：方案 A · 绯樱菱晶双翼滑梭
     if (geo.isM8) {
       for (const n of this.notesState) {
         if (n.type !== 'catch' || n.headJudged || n.missed) continue;
@@ -4095,42 +4183,7 @@ export class DJMaxGameEngine {
         const cx = this._laneCenterX(n, geo);
         const rw = geo.laneW * span * 0.44;
         const rh = 11 * noteScaleY;
-        if (isStyledM8 && mPal.catchShape === 'diamond') {
-          const dr = Math.min(rw, 16) * 1.15;
-          const dh = Math.min(rh * 1.5, 16);
-          ctx.fillStyle = mPal.catchFill;
-          ctx.beginPath();
-          ctx.moveTo(cx, y - dh);
-          ctx.lineTo(cx + dr, y);
-          ctx.lineTo(cx, y + dh);
-          ctx.lineTo(cx - dr, y);
-          ctx.closePath();
-          ctx.fill();
-          ctx.strokeStyle = mPal.catchStroke;
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.fillStyle = mPal.catchCore;
-          ctx.beginPath();
-          ctx.arc(cx, y, Math.max(3, dh * 0.34), 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.fillStyle = isStyledM8 ? mPal.catchFill : '#34d399';
-          ctx.beginPath();
-          ctx.ellipse(cx, y, rw, rh, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = isStyledM8 ? mPal.catchStroke : '#fde68a';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.fillStyle = isStyledM8 ? mPal.catchCore : '#ecfdf5';
-          ctx.beginPath();
-          ctx.ellipse(cx, y, rw * 0.45, rh * 0.42, 0, 0, Math.PI * 2);
-          ctx.fill();
-          if (isStyledM8 && mPal.catchShape === 'star-orb') {
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(cx - 1, y - rh * 0.72, 2, rh * 1.44);
-            ctx.fillRect(cx - rw * 0.42, y - 1, rw * 0.84, 2);
-          }
-        }
+        this._drawM8CatchPrism(ctx, cx, y, rw, rh, mPal);
         ctx.restore();
       }
     }

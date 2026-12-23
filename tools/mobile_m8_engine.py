@@ -169,18 +169,70 @@ def check_m8_max_hands(notes: List[dict]) -> int:
 
 
 class _M8Timeline:
-    """带分难度多指上限（NORMAL<=2 / HARD<=3 / MAXIMUM<=4 / SC<=6）与零重叠守卫的 M8 时间线管理器。"""
+    """带分难度多指上限（NORMAL<=2 / HARD<=3 / MAXIMUM<=4 / SC<=6）、滑块防撞走廊与零重叠守卫的 M8 时间线管理器。"""
 
     def __init__(self, duration_ms: int, max_hands: int = 2, min_same_lane_dt: int = 132) -> None:
         self.duration_ms = duration_ms
         self.max_hands = max(2, min(6, int(max_hands)))
         self.min_same_lane_dt = int(min_same_lane_dt)
+        self.catch_same_lane_gap: int = 110 if self.min_same_lane_dt < 105 else 135
+        self.catch_adj_time_pad: int = 75
+        self.catch_corridor_time_pad: int = 85
         self.notes: List[dict] = []
         self.lane_intervals: List[List[Tuple[int, int]]] = [[] for _ in range(8)]
         self.hold_intervals: List[Tuple[int, int]] = []
         self.point_counts: Dict[int, int] = {}
         self.catch_chains: List[Tuple[int, int, int]] = []  # (start, end, lastLane)
+        self.catch_notes: List[Tuple[int, int, int]] = []  # (t, l0, l1)
+        self.non_catch_notes: List[Tuple[int, int, int, int]] = []  # (s, e, l0, l1)
+        self.catch_corridors: List[Tuple[int, int, int, int]] = []  # (t_a, t_b, lmin, lmax)
         self._seq = 1
+
+    def _corridor_clear_of_non_catch(self, ta: int, tb: int, cmin: int, cmax: int) -> bool:
+        t0 = ta - self.catch_corridor_time_pad
+        t1 = tb + self.catch_corridor_time_pad
+        for os, oe, ol0, ol1 in self.non_catch_notes:
+            if max(cmin, ol0) < min(cmax, ol1) and os <= t1 and oe >= t0:
+                return False
+        return True
+
+    def _catch_tap_clear(self, lane: int, span: int, s: int, e: int, ntype: str) -> bool:
+        """双向防重叠：确保 catch 与 tap/hold/critical 同轨留足 gap、同窗 ±75ms 至少空 1 轨且滑块弧走廊干净。"""
+        l0 = int(lane)
+        l1 = l0 + int(span)
+        gap = self.catch_same_lane_gap
+        adj_pad = self.catch_adj_time_pad
+        cor_pad = self.catch_corridor_time_pad
+        if ntype == "catch":
+            for os, oe, ol0, ol1 in self.non_catch_notes:
+                if max(l0, ol0) < min(l1, ol1):
+                    # 同轨或跨 span 重叠：时间间距 >= gap
+                    if not (s >= oe + gap or s + gap <= os):
+                        return False
+                elif l1 == ol0 or ol1 == l0:
+                    # 紧邻轨道：±75ms 窗内留 1 轨缓冲防触控热区互抢
+                    if s <= oe + adj_pad and s >= os - adj_pad:
+                        return False
+            # 防止与先前独立 catch 节点形成 0<dt<=240 & |Δlane|<=2 的隐式连线走廊穿过已有 Tap/Hold
+            for pt, pl0, pl1 in self.catch_notes:
+                dt_c = abs(s - pt)
+                if 0 < dt_c <= 240 and abs(l0 - pl0) <= 2:
+                    if not self._corridor_clear_of_non_catch(min(s, pt), max(s, pt), min(l0, pl0), max(l1, pl1)):
+                        return False
+            return True
+
+        for ct, cl0, cl1 in self.catch_notes:
+            if max(l0, cl0) < min(l1, cl1):
+                if not (e + gap <= ct or s >= ct + gap):
+                    return False
+            elif l1 == cl0 or cl1 == l0:
+                if not (e + adj_pad < ct or s > ct + adj_pad):
+                    return False
+        for ta, tb, cmin, cmax in self.catch_corridors:
+            if max(l0, cmin) < min(l1, cmax):
+                if not (e + cor_pad < ta or s > tb + cor_pad):
+                    return False
+        return True
 
     def _lane_free(self, lane: int, span: int, s: int, e: int, min_gap: int = 36) -> bool:
         if lane < 0 or span < 1 or span > 3 or lane + span > 8:
@@ -228,6 +280,8 @@ class _M8Timeline:
             return False
         if not self._single_lane_no_vibro(lane, span, t, ntype):
             return False
+        if not self._catch_tap_clear(lane, span, t, e, ntype):
+            return False
         if joins_chain_idx is not None:
             # 延展已有滑链不新增手指
             return True
@@ -264,14 +318,22 @@ class _M8Timeline:
         if ntype == "hold":
             note["endMs"] = e
             self.hold_intervals.append((t, e))
+            self.non_catch_notes.append((t, e, int(lane), int(lane) + int(span)))
             self.point_counts[t] = self.point_counts.get(t, 0) + 1
         elif ntype == "catch":
+            new_l0, new_l1 = int(lane), int(lane) + int(span)
+            for pt, pl0, pl1 in self.catch_notes:
+                dt_c = abs(t - pt)
+                if 0 < dt_c <= 240 and abs(new_l0 - pl0) <= 2:
+                    self.catch_corridors.append((min(t, pt), max(t, pt), min(new_l0, pl0), max(new_l1, pl1)))
+            self.catch_notes.append((t, new_l0, new_l1))
             if joins_chain_idx is not None:
                 cs, _, _ = self.catch_chains[joins_chain_idx]
                 self.catch_chains[joins_chain_idx] = (cs, t, int(lane))
             else:
                 self.catch_chains.append((t, t, int(lane)))
         else:
+            self.non_catch_notes.append((t, e, int(lane), int(lane) + int(span)))
             self.point_counts[t] = self.point_counts.get(t, 0) + 1
         if span > 1:
             note["span"] = int(span)
@@ -287,13 +349,22 @@ class _M8Timeline:
         lanes: List[int],
         span: int = 1,
     ) -> int:
-        """原子性或渐进添加一条顺滑 Catch 滑键弧（占 1 指）。"""
+        """原子性添加顺滑 Catch 滑键弧（占 1 指），且确保弧首段与后续走廊无拦截 Tap/Hold。"""
         if len(lanes) < 2:
             return 0
-        # 预先校验起手不会超 2 指
         t0 = int(round(start_t))
         l0 = max(0, min(8 - span, int(lanes[0])))
+        t1 = int(round(start_t + dt))
+        l1 = max(0, min(8 - span, int(lanes[1])))
+        if t1 - t0 > 230 or t1 - t0 < 68 or abs(l1 - l0) > 2:
+            return 0
+        # 原子性预判：前 2 颗节点与首段走廊均可无撞放入时才开始写入，避免残存孤立单点 catch
         if not self.can_add_note(l0, t0, "catch", span=span, joins_chain_idx=None, min_gap=36):
+            return 0
+        if not self.can_add_note(l1, t1, "catch", span=span, joins_chain_idx=None, min_gap=36):
+            return 0
+        c0_min, c0_max = min(l0, l1), max(l0 + span, l1 + span)
+        if not self._corridor_clear_of_non_catch(t0, t1, c0_min, c0_max):
             return 0
         chain_idx = len(self.catch_chains)
         if not self.add_note(l0, t0, "catch", span=span, joins_chain_idx=None, min_gap=36):
@@ -306,9 +377,13 @@ class _M8Timeline:
             li = max(0, min(8 - span, int(lanes[idx])))
             if ti - prev_t > 230 or ti - prev_t < 68 or abs(li - prev_l) > 2:
                 break
+            cmin, cmax = min(prev_l, li), max(prev_l + span, li + span)
+            if not self._corridor_clear_of_non_catch(prev_t, ti, cmin, cmax):
+                break
             if not self.can_add_note(li, ti, "catch", span=span, joins_chain_idx=chain_idx, min_gap=36):
                 break
             if self.add_note(li, ti, "catch", span=span, joins_chain_idx=chain_idx, min_gap=36):
+                self.catch_corridors.append((prev_t, ti, cmin, cmax))
                 added += 1
                 prev_t, prev_l = ti, li
         return added
@@ -326,7 +401,60 @@ class _M8Timeline:
         return self.notes
 
 
-def _compute_m8_stats(notes: List[dict], duration_ms: int) -> dict:
+def count_m8_catch_tap_overlaps(notes: List[dict], same_lane_gap: int = 135, adj_pad: int = 75, corridor_pad: int = 85) -> int:
+    """与自动化测试完全同口径的 M8 catch 与 tap/hold/critical 重叠、紧邻及走廊碰撞审计。"""
+    catches = sorted((n for n in notes if n.get("type") == "catch"), key=lambda x: int(x["timeMs"]))
+    others = sorted((n for n in notes if n.get("type") != "catch"), key=lambda x: int(x["timeMs"]))
+    if not catches or not others:
+        return 0
+    hits = 0
+    j = 0
+    for c in catches:
+        ct = int(c["timeMs"])
+        cl0 = int(c["lane"])
+        cl1 = cl0 + int(c.get("span") or 1)
+        while j < len(others) and int(others[j].get("endMs", others[j]["timeMs"])) < ct - same_lane_gap:
+            j += 1
+        k = j
+        while k < len(others) and int(others[k]["timeMs"]) <= ct + same_lane_gap:
+            o = others[k]
+            k += 1
+            os = int(o["timeMs"])
+            oe = int(o.get("endMs", os)) if o.get("type") == "hold" else os
+            ol0 = int(o["lane"])
+            ol1 = ol0 + int(o.get("span") or 1)
+            if max(cl0, ol0) < min(cl1, ol1):
+                if not (ct >= oe + same_lane_gap or ct + same_lane_gap <= os):
+                    hits += 1
+            elif cl1 == ol0 or ol1 == cl0:
+                if ct <= oe + adj_pad and ct >= os - adj_pad:
+                    hits += 1
+    # 滑块弧走廊碰撞检测
+    import bisect
+    ot_starts = [int(o["timeMs"]) for o in others]
+    for i in range(1, len(catches)):
+        a = catches[i - 1]
+        b = catches[i]
+        dt = int(b["timeMs"]) - int(a["timeMs"])
+        if 0 < dt <= 240 and abs(int(b["lane"]) - int(a["lane"])) <= 2:
+            cmin = min(int(a["lane"]), int(b["lane"]))
+            cmax = max(int(a["lane"]) + int(a.get("span") or 1), int(b["lane"]) + int(b.get("span") or 1))
+            t0 = int(a["timeMs"]) - corridor_pad
+            t1 = int(b["timeMs"]) + corridor_pad
+            lo = bisect.bisect_left(ot_starts, t0 - 4000)
+            hi = bisect.bisect_right(ot_starts, t1)
+            for k in range(lo, hi):
+                o = others[k]
+                os = int(o["timeMs"])
+                oe = int(o.get("endMs", os)) if o.get("type") == "hold" else os
+                ol0 = int(o["lane"])
+                ol1 = ol0 + int(o.get("span") or 1)
+                if max(cmin, ol0) < min(cmax, ol1) and os <= t1 and oe >= t0:
+                    hits += 1
+    return hits
+
+
+def _compute_m8_stats(notes: List[dict], duration_ms: int, catch_gap: int = 135) -> dict:
     dur_s = max(1.0, duration_ms / 1000.0)
     total = len(notes)
     avg_nps = total / dur_s
@@ -367,6 +495,7 @@ def _compute_m8_stats(notes: List[dict], duration_ms: int) -> dict:
                 hard_overlaps += 1
 
     max_h = check_m8_max_hands(notes)
+    catch_ov = count_m8_catch_tap_overlaps(notes, same_lane_gap=catch_gap)
     return {
         "total": total,
         "avgNps": round(avg_nps, 2),
@@ -378,6 +507,7 @@ def _compute_m8_stats(notes: List[dict], duration_ms: int) -> dict:
         "criticals": criticals,
         "vibros": vibros,
         "hardOverlaps": hard_overlaps,
+        "catchTapOverlaps": catch_ov,
         "maxHands": max_h,
     }
 
@@ -599,8 +729,10 @@ def generate_mobile_m8_chart(
                 if added_c >= 2:
                     last_catch_end = arc_start + added_c * arc_dt
                     if diff in ("MAXIMUM", "SC") and rng.random() < 0.58:
-                        opp_lane = rng.randint(5, 7) if lanes[0] <= 2 else rng.randint(0, 2)
-                        tl.add_note(opp_lane, int(round(arc_start)), "tap", span=1)
+                        arc_used = lanes[:added_c]
+                        safe_opps = [ln for ln in range(8) if min(abs(ln - al) for al in arc_used) >= 2]
+                        if safe_opps:
+                            tl.add_note(rng.choice(safe_opps), int(round(arc_start)), "tap", span=1)
                     if diff == "NORMAL":
                         continue
 
@@ -690,7 +822,7 @@ def generate_mobile_m8_chart(
                     tl.add_note(ln, int(round(bar_start + beat_ms * 1.0)), "critical", span=1)
                 tl.add_catch_arc(bar_start + beat_ms * 1.5, max(80.0, step_ms * 0.9), [2, 3, 4, 5, 6], span=1)
                 for sl in (8, 10, 12):
-                    tl.add_note(0 if sl != 10 else 1, int(round(bar_start + sl * step_ms)), "tap", span=1)
+                    tl.add_note(0, int(round(bar_start + sl * step_ms)), "tap", span=1)
                 for ln in (0, 2, 5, 7):
                     tl.add_note(ln, int(round(bar_start + beat_ms * 3.5)), "critical", span=1)
                 continue
@@ -893,8 +1025,9 @@ def generate_mobile_m8_chart(
                         break
 
     notes = tl.export()
-    stats = _compute_m8_stats(notes, duration_ms)
+    stats = _compute_m8_stats(notes, duration_ms, catch_gap=tl.catch_same_lane_gap)
     assert stats["maxHands"] <= spec["max_hands"], f"M8 {diff} maxHands={stats['maxHands']} > {spec['max_hands']}!"
+    assert stats["catchTapOverlaps"] == 0, f"M8 {diff} catchTapOverlaps={stats['catchTapOverlaps']} != 0!"
     if diff in ("NORMAL", "HARD"):
         assert stats["vibros"] == 0, f"M8 {diff} vibros={stats['vibros']} != 0!"
     else:

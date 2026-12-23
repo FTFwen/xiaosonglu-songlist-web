@@ -15,7 +15,7 @@ import {
   evaluatePatternDifficulty,
   isSideLane,
   loadTrainerHistory,
-} from './trainer-engine.js?v=5';
+} from './trainer-engine.js?v=6';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -961,6 +961,41 @@ export class TrainerViewController {
       }
 
       const noteH = persp.active ? 16 : 12;
+      // 手机端 M8：先绘制连续 catch 绯樱双层引导滑轨
+      if (g.isM8) {
+        const catches = this.session.activeNotes.filter((x) => x.type === 'catch');
+        const segs = [];
+        for (let i = 1; i < catches.length; i++) {
+          const a = catches[i - 1];
+          const b = catches[i];
+          const dt = b.timeStartMs - a.timeStartMs;
+          if (dt <= 0 || dt > 240) continue;
+          if (Math.abs(b.lane - a.lane) > 2) continue;
+          if (a.state === 'hit' && b.state === 'hit') continue;
+          const ya = g.judgeY - (a.timeStartMs - tMs) * pxPerMs;
+          const yb = g.judgeY - (b.timeStartMs - tMs) * pxPerMs;
+          if (Math.min(ya, yb) > g.judgeY + 30 || Math.max(ya, yb) < g.top - 30) continue;
+          const xa = g.left + (a.lane + (a.span || 1) * 0.5) * g.laneW;
+          const xb = g.left + (b.lane + (b.span || 1) * 0.5) * g.laneW;
+          segs.push([xa, ya, xb, yb]);
+        }
+        if (segs.length > 0) {
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.strokeStyle = 'rgba(244, 63, 94, 0.42)';
+          ctx.lineWidth = Math.max(10, g.laneW * 0.28);
+          ctx.beginPath();
+          for (const [xa, ya, xb, yb] of segs) { ctx.moveTo(xa, ya); ctx.lineTo(xb, yb); }
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (const [xa, ya, xb, yb] of segs) { ctx.moveTo(xa, ya); ctx.lineTo(xb, yb); }
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
       for (const n of this.session.activeNotes) {
         const isHold = n.type === 'hold' || n.type === 'side_hold';
         const isDimmedHold = isHold && (n.state === 'missed' || n.state === 'released_early');
@@ -1013,14 +1048,50 @@ export class TrainerViewController {
         }
         const headY = yHead;
         if (headY >= g.top - 10 && headY <= g.judgeY + 18) {
-          ctx.fillStyle = isSideLane(n.lane) ? '#f59e0b'
-            : n.type === 'catch' ? '#34d399'
+          if (n.type === 'catch') {
+            // 方案 A · 绯樱菱晶双翼滑梭
+            const cx = nx + nw * 0.5;
+            const hw = Math.max(10, nw * 0.50);
+            const hh = Math.max(7.5, noteH * 0.62);
+            const traceWing = () => {
+              ctx.beginPath();
+              ctx.moveTo(cx, headY - hh - 2);
+              ctx.lineTo(cx + hw * 0.72, headY - hh * 0.36);
+              ctx.lineTo(cx + hw + 2.5, headY);
+              ctx.lineTo(cx + hw * 0.72, headY + hh * 0.36);
+              ctx.lineTo(cx, headY + hh + 2);
+              ctx.lineTo(cx - hw * 0.72, headY + hh * 0.36);
+              ctx.lineTo(cx - hw - 2.5, headY);
+              ctx.lineTo(cx - hw * 0.72, headY - hh * 0.36);
+              ctx.closePath();
+            };
+            traceWing();
+            ctx.strokeStyle = '#831843';
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+            traceWing();
+            ctx.fillStyle = '#ff3b82';
+            ctx.fill();
+            ctx.strokeStyle = '#fff1f5';
+            ctx.lineWidth = 1.6;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(cx, headY - hh * 0.52);
+            ctx.lineTo(cx + hh * 0.66, headY);
+            ctx.lineTo(cx, headY + hh * 0.52);
+            ctx.lineTo(cx - hh * 0.66, headY);
+            ctx.closePath();
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+          } else {
+            ctx.fillStyle = isSideLane(n.lane) ? '#f59e0b'
               : n.type === 'critical' ? '#fbbf24'
                 : (n.lane === 0 || n.lane === km - 1 || (km === 6 && (n.lane === 2 || n.lane === 3))) ? '#e6f0da' : '#6fb7f0';
-          ctx.fillRect(nx, headY - noteH / 2, nw, noteH);
-          ctx.strokeStyle = 'rgba(255,255,255,0.72)';
-          ctx.lineWidth = 1;
-          ctx.strokeRect(nx, headY - noteH / 2, nw, noteH);
+            ctx.fillRect(nx, headY - noteH / 2, nw, noteH);
+            ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(nx, headY - noteH / 2, nw, noteH);
+          }
         }
       }
     } else if (!this.isMobile) {

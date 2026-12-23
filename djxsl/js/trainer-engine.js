@@ -1508,42 +1508,7 @@ export class TrainerAudio {
     if (!this.hitsoundEnabled || this.hitsoundVolume <= 0.001) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
-
-    if (this.voicePack && this.voicePack !== 'off') {
-      let played = false;
-      if (isSide) {
-        const sideKey = lane === TRAINER_SIDE_R ? 'sideR' : 'sideL';
-        const sBuf = this._voiceBuffers.get(sideKey);
-        if (sBuf) {
-          played = this._playVoiceBuffer(sBuf, {
-            rate: 1.0,
-            volume: Math.min(0.85, this.hitsoundVolume * 0.92),
-          });
-        }
-      } else {
-        const chosenId = this.voicePack === 'mix'
-          ? MIX_POOL[Math.abs((Number(lane) || 0) + (Number(measureIdx) || 0)) % MIX_POOL.length]
-          : this.voicePack;
-        const buf = this._voiceBuffers.get(chosenId) || this._voiceBuffers.get('jiang');
-        if (buf) {
-          const st = this._semitoneForLane(lane, keyMode, measureIdx);
-          const rate = Math.pow(2, st / 12);
-          played = this._playVoiceBuffer(buf, {
-            rate,
-            volume: Math.min(0.85, this.hitsoundVolume * (isCritical ? 0.94 : 0.80)),
-          });
-        }
-      }
-      if (played) {
-        // 叠加极轻瞬态打击底音，保持高 BPM 踩音颗粒感
-        const clickVol = this.hitsoundVolume * 0.22;
-        if (isCritical) this._synth.playCritical(this.hitsoundPack, isSide, clickVol);
-        else if (isCatch) this._synth.playCatch(this.hitsoundPack, clickVol);
-        else this._synth.playTap(this.hitsoundPack, isSide, clickVol);
-        return;
-      }
-    }
-
+    // 小松绿原声仅用于节拍器（playBeat）；普通击打踩音保持纯净打击音效
     if (isCritical) this._synth.playCritical(this.hitsoundPack, isSide, this.hitsoundVolume);
     else if (isCatch) this._synth.playCatch(this.hitsoundPack, this.hitsoundVolume);
     else this._synth.playTap(this.hitsoundPack, isSide, this.hitsoundVolume);

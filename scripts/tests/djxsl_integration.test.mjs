@@ -1156,7 +1156,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
   assert.match(djHtml, /href="style\.css\?v=38"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=43"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=44"/);
   assert.match(djHtml, /id="trainerVoicePackSelect"/);
   assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
@@ -1213,15 +1213,17 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js / index.html / trainer-view.js 静态版本号契约（v0.8：game-engine.js?v=30，trainer-view.js?v=7，trainer-engine.js?v=5，main.js?v=43）
+  // main.js / index.html / game-engine.js / trainer-view.js 静态版本号契约（v0.9：play-themes.js?v=10，game-engine.js?v=31，trainer-view.js?v=8，trainer-engine.js?v=6，main.js?v=44）
   const djTrainerView = await readFile(new URL('djxsl/js/trainer-view.js', root), 'utf8');
-  assert.match(djHtml, /src="js\/main\.js\?v=43"/);
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=30'/);
-  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=7'/);
-  assert.match(djTrainerView, /from\s+'\.\/trainer-engine\.js\?v=5'/);
+  const djGameEngine = await readFile(new URL('djxsl/js/game-engine.js', root), 'utf8');
+  assert.match(djHtml, /src="js\/main\.js\?v=44"/);
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=31'/);
+  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=8'/);
+  assert.match(djTrainerView, /from\s+'\.\/trainer-engine\.js\?v=6'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=12'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
-  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=9'/);
+  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=10'/);
+  assert.match(djGameEngine, /from\s+'\.\/play-themes\.js\?v=10'/);
   assert.match(djMain, /from\s+'\.\/lyrics-sync\.js\?v=2'/);
   assert.match(djMain, /from\s+'\.\/voice-easter\.js\?v=1'/);
   assert.match(djMain, /scrollWarnSec:\s*1\.8,/);
@@ -2370,4 +2372,157 @@ test('v0.8 failed holds (missed / early release / head BREAK) remain dimmed whil
     session.tick(800);
     assert.equal(session.judge.breaks, breaksAfterMiss + 1);
   }
+});
+
+test('v0.9 mobile M8 catch-vs-tap/hold zero-overlap and arc corridor clearance audit', async () => {
+  const mobPacks = (await readdir(new URL('djxsl/charts/packs/', root)))
+    .filter((f) => /^mob-\d+\.json$/.test(f))
+    .sort();
+  assert.equal(mobPacks.length, 16, 'must have 16 mobile shard packs');
+  const mobScFiles = (await readdir(new URL('djxsl/charts/', root)))
+    .filter((f) => /^mob-sc-.+\.json$/.test(f))
+    .sort();
+  assert.equal(mobScFiles.length, 16, 'must have 16 standalone mobile SC charts');
+
+  let checkedCharts = 0;
+  let totalCatches = 0;
+  let sameLaneViolations = 0;
+  let adjViolations = 0;
+  let corridorViolations = 0;
+
+  const auditMobChart = (label, raw) => {
+    const ch = normalizeChart(raw);
+    if (ch.platform !== 'mobile' || ch.mode !== 'M8') return;
+    checkedCharts += 1;
+    const gap = ch.difficulty === 'SC' ? 110 : 135;
+    const adjPad = 75;
+    const corPad = 85;
+
+    const catches = ch.notes.filter((n) => n.type === 'catch').sort((a, b) => a.timeMs - b.timeMs);
+    const others = ch.notes.filter((n) => n.type !== 'catch').sort((a, b) => a.timeMs - b.timeMs);
+    totalCatches += catches.length;
+
+    let j = 0;
+    for (const c of catches) {
+      const ct = c.timeMs;
+      const cl0 = c.lane;
+      const cl1 = cl0 + Math.max(1, Number(c.span) || 1);
+      while (j < others.length && ((others[j].type === 'hold' ? others[j].endMs : others[j].timeMs) < ct - gap)) {
+        j += 1;
+      }
+      for (let k = j; k < others.length && others[k].timeMs <= ct + gap; k += 1) {
+        const o = others[k];
+        const os = o.timeMs;
+        const oe = o.type === 'hold' ? (o.endMs || os) : os;
+        const ol0 = o.lane;
+        const ol1 = ol0 + Math.max(1, Number(o.span) || 1);
+        if (Math.max(cl0, ol0) < Math.min(cl1, ol1)) {
+          if (!(ct >= oe + gap || ct + gap <= os)) sameLaneViolations += 1;
+        } else if (cl1 === ol0 || ol1 === cl0) {
+          if (ct <= oe + adjPad && ct >= os - adjPad) adjViolations += 1;
+        }
+      }
+    }
+
+    // 连续 catch 引导连线走廊检查
+    for (let i = 1; i < catches.length; i += 1) {
+      const a = catches[i - 1];
+      const b = catches[i];
+      const dt = b.timeMs - a.timeMs;
+      if (dt <= 0 || dt > 240 || Math.abs(b.lane - a.lane) > 2) continue;
+      const cmin = Math.min(a.lane, b.lane);
+      const cmax = Math.max(
+        a.lane + Math.max(1, Number(a.span) || 1),
+        b.lane + Math.max(1, Number(b.span) || 1)
+      );
+      const t0 = a.timeMs - corPad;
+      const t1 = b.timeMs + corPad;
+      for (const o of others) {
+        const os = o.timeMs;
+        if (os > t1) break;
+        const oe = o.type === 'hold' ? (o.endMs || os) : os;
+        if (oe < t0) continue;
+        const ol0 = o.lane;
+        const ol1 = ol0 + Math.max(1, Number(o.span) || 1);
+        if (Math.max(cmin, ol0) < Math.min(cmax, ol1)) {
+          corridorViolations += 1;
+        }
+      }
+    }
+  };
+
+  for (const file of mobPacks) {
+    const pack = JSON.parse(await readFile(new URL(`djxsl/charts/packs/${file}`, root), 'utf8'));
+    for (const [cid, raw] of Object.entries(pack.charts || {})) {
+      auditMobChart(`${file}:${cid}`, raw);
+    }
+  }
+  for (const file of mobScFiles) {
+    const raw = JSON.parse(await readFile(new URL(`djxsl/charts/${file}`, root), 'utf8'));
+    auditMobChart(file, raw);
+  }
+
+  assert.equal(checkedCharts, 1093, 'must audit all 1093 M8 charts');
+  assert.ok(totalCatches > 50000, `expected rich M8 catch notes, got ${totalCatches}`);
+  assert.equal(sameLaneViolations, 0, `expected 0 same-lane catch-vs-tap/hold violations, found ${sameLaneViolations}`);
+  assert.equal(adjViolations, 0, `expected 0 adjacent-lane ±75ms violations, found ${adjViolations}`);
+  assert.equal(corridorViolations, 0, `expected 0 catch arc corridor ±85ms violations, found ${corridorViolations}`);
+});
+
+test('v0.9 mobile M8 scheme-A magenta-rose prism catch styling across all 4 themes and metronome-only trainer voice', async () => {
+  assert.equal(MOBILE_THEMES.length, 4);
+  for (const theme of MOBILE_THEMES) {
+    assert.equal(theme.palette.catchShape, 'prism-wing', `${theme.id} must use scheme-A prism-wing catch`);
+    assert.equal(theme.palette.catchFill, '#ff3b82', `${theme.id} must use magenta-rose catchFill`);
+    assert.ok(theme.palette.catchTrack, `${theme.id} must define catchTrack`);
+    assert.ok(theme.palette.catchTrackDash, `${theme.id} must define catchTrackDash`);
+  }
+
+  await createEngineHarness(async () => {
+    const c = createMockCanvas();
+    const baseCtx = c.getContext('2d');
+    let roseStrokes = 0;
+    let dashCalls = 0;
+    const origStroke = baseCtx.stroke.bind(baseCtx);
+    baseCtx.stroke = () => {
+      if (String(baseCtx.strokeStyle || '').includes('244, 63, 94')) roseStrokes += 1;
+      return origStroke();
+    };
+    baseCtx.setLineDash = (arr) => { if (arr.length > 0) dashCalls += 1; };
+    baseCtx.ellipse = () => {};
+    c.getContext = () => baseCtx;
+
+    const engine = new DJMaxGameEngine({ canvas: c });
+    engine.setChart(normalizeChart({
+      id: 'm8-prism-wing-render',
+      songId: 1,
+      mode: 'M8',
+      durationMs: 6000,
+      notes: [
+        { id: 'c1', timeMs: 1200, lane: 1, type: 'catch' },
+        { id: 'c2', timeMs: 1360, lane: 2, type: 'catch' },
+        { id: 'c3', timeMs: 1520, lane: 3, type: 'catch' },
+        { id: 't1', timeMs: 1360, lane: 6, type: 'tap' },
+      ],
+    }));
+    engine.currentSongMs = 950;
+    for (const theme of MOBILE_THEMES) {
+      engine.setMobileTheme(theme.id);
+      for (const reduced of [false, true]) {
+        engine.reducedMotion = reduced;
+        roseStrokes = 0;
+        dashCalls = 0;
+        engine.renderFrame();
+        assert.ok(roseStrokes > 0, `${theme.id} (reduced=${reduced}) must stroke rose catch track`);
+        assert.ok(dashCalls > 0, `${theme.id} (reduced=${reduced}) must stroke dashed center track`);
+      }
+    }
+  });
+
+  // 确认键型练习引擎 playHit 不再使用小松绿语音覆盖普通击打踩音
+  const taSrc = await readFile(new URL('djxsl/js/trainer-engine.js', root), 'utf8');
+  const playHitBody = sourceBetween(taSrc, 'playHit(', 'playRampUp(');
+  assert.doesNotMatch(playHitBody, /_playVoiceBuffer|_voiceBuffers/, 'trainer playHit must keep pure hitsound, voice is metronome-only');
+  const playBeatBody = sourceBetween(taSrc, 'playBeat(', 'playHit(');
+  assert.match(playBeatBody, /_playVoiceBuffer/, 'trainer playBeat metronome must retain Xiaosonglu voice');
 });
