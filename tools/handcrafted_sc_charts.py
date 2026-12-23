@@ -12,13 +12,13 @@ DJ.xsl 手写 DJMAX RESPECT V 风格 4B / 6B SC 编排引擎与专属剧本库
   * return_stair_4b / double_stair_4b : 音高折返楼梯与 2K 双楼梯（[0,1]-[1,2]-[2,3]-[1,2]）
   * chordstream_4b : 16 分 Jumpstream + 强拍 3K Handstream 锚点
   * jack_4b : 受控 16 分 2–3 连短叠键与 Chordjack（硬上限 <= 3 连）
-  * ln_tech_4b : 单/双押长按 LN + 另手 16 分楼梯/交互 + LN Release 放手接对侧重击/Side
-  * side_stream_4b : DJMAX 标志性「侧轨融入连打流」（L/R Side 与 side_hold 配合异手主轨切分）
+  * ln_tech_4b : 单/双押长按 LN + 另手 16 分楼梯/交互 + 副手流畅衔接
+  * side_stream_4b : DJMAX 风格交错主轨切分节奏型，并由统一侧键模块在重拍/段落转折处克制点缀
   * anchor_synco_4b : 主歌/Rap 单手锚点 + 16 分反拍切分留白
 - 6B:
   * denim_6b : [0,2,4]<->[1,3,5] 与 0-3-1-4-2-5 错位交错瀑布流
   * stair_6b / sym_frame_6b : 6 轨大扫折返楼梯、[0,5]-[1,4]-[2,3] 对称收张与 1-6 外框夹心
-  * ln_tech_6b / side_stream_6b : 6 轨 LN 控手与侧轨流式穿插
+  * ln_tech_6b / side_stream_6b : 6 轨 LN 控手与交错主轨节奏型（搭配克制侧轨重拍点缀）
 """
 
 from __future__ import annotations
@@ -40,6 +40,7 @@ try:
         _section_at,
         _wavg,
         _wmax,
+        place_restrained_pc_sides,
     )
 except ImportError:
     from tools.pc_chart_engine import (
@@ -52,6 +53,7 @@ except ImportError:
         _section_at,
         _wavg,
         _wmax,
+        place_restrained_pc_sides,
     )
 
 
@@ -70,8 +72,8 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "title": "アイドル · 4B SC Lv.18 Boss（DJMAX 综合魔王谱）",
         "comment": (
             "【手写 4B SC Lv.18 Boss】对标 DJMAX RESPECT V 4B 顶尖 SC："
-            "主歌切分锚点+侧轨呼应、预副歌双楼梯爬升、三段副歌递进演变为 "
-            "Jump Trill / Handstream / Chordjack / Side 流穿插，桥段 LN 放手接对侧重击，"
+            "主歌切分锚点与克制侧轨重拍点缀、预副歌双楼梯爬升、三段副歌递进演变为 "
+            "Jump Trill / Handstream / Chordjack 综合连打，桥段 LN 控手过渡，"
             "终副歌爆发 4B 极限综合交互。"
         ),
         "chorus_seq": [
@@ -102,7 +104,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "comment": (
             "【手写 4B SC Lv.18 Boss】围绕 166 BPM 澎湃鼓点与古风长乐句编排："
             "副歌以 2K 双楼梯、3K Handstream 与受控 16 分 Chordjack 为骨架，"
-            "穿插双押 LN 长音控手与左右侧轨强袭，尾段密集切分收束。"
+            "穿插双押 LN 长音控手与克制左右侧轨重拍点缀，尾段密集切分收束。"
         ),
         "chorus_seq": [
             ["double_stair", "chordstream", "side_stream", "handstream_peak"],
@@ -132,7 +134,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "comment": (
             "【手写 4B SC Lv.18 Boss】充分发挥 170.9 BPM 极速优势："
             "副歌采用高密度跨手大交互（0-2 / 1-3）、Jump Trill 与折返双楼梯无缝衔接，"
-            "主歌留白配合 Side Hold 与短叠键呼吸，考验高速耐力与水平读谱。"
+            "主歌留白配合克制侧轨点缀与短叠键呼吸，考验高速耐力与水平读谱。"
         ),
         "chorus_seq": [
             ["jump_trill", "trill", "chordstream", "side_stream"],
@@ -159,10 +161,10 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "scTier": "high",
         "minAvg": 11.6,
         "minPeak": 22,
-        "title": "Starlight Prologue · 4B SC Lv.17（闪耀楼梯与 Side 流）",
+        "title": "Starlight Prologue · 4B SC Lv.17（闪耀楼梯与双押流）",
         "comment": (
             "【手写 4B SC Lv.17】165.3 BPM 偶像舞台疾速谱：以流畅 4B 折返楼梯、"
-            "清爽双押流与标志性 Side Track 穿插为核心，副歌二/三段叠加 Jump Trill 与 3K 锚点。"
+            "清爽双押流与克制侧轨重拍点缀为核心，副歌二/三段叠加 Jump Trill 与 3K 锚点。"
         ),
         "chorus_seq": [
             ["return_stair", "chordstream", "side_stream", "double_stair"],
@@ -191,7 +193,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "title": "Mystic Light Quest · 4B SC Lv.17（电音切分与 LN 控手）",
         "comment": (
             "【手写 4B SC Lv.17】方舟电音 160.2 BPM 特制谱："
-            "强调 LN Release 放手拍点接对侧 Side 重击、合成器 16 分切分锚点与跳跃双押流。"
+            "强调 LN 长音控手、合成器 16 分切分锚点、跳跃双押流与克制侧轨重拍点缀。"
         ),
         "chorus_seq": [
             ["ln_tech", "chordstream", "side_stream", "jump_trill"],
@@ -250,7 +252,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "title": "九九八十一 · 4B SC Lv.17（疾走双楼梯与交错交互）",
         "comment": (
             "【手写 4B SC Lv.17】148.8 BPM 长曲耐力综合谱："
-            "以连续折返楼梯、2K 双楼梯和跨手 Trill 为主干，副歌逐轮递进强化双押密度与 Side 流。"
+            "以连续折返楼梯、2K 双楼梯和跨手 Trill 为主干，副歌逐轮递进强化双押密度并以克制侧轨重拍点缀乐段转折。"
         ),
         "chorus_seq": [
             ["double_stair", "return_stair", "chordstream", "side_stream"],
@@ -280,7 +282,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "title": "バレリーコ · 4B SC Lv.16（跳拍切分与摇摆双押）",
         "comment": (
             "【手写 4B SC Lv.16】149.8 BPM 轻快摇摆风：主歌突出 16 分切分锚点与单手 LN 滑落，"
-            "副歌以明快折返楼梯、跳跃双押与轻盈 Side Track 营造舞蹈律动。"
+            "副歌以明快折返楼梯、跳跃双押与克制侧轨重拍点缀营造舞蹈律动。"
         ),
         "chorus_seq": [
             ["return_stair", "chordstream", "anchor_synco", "side_stream"],
@@ -308,7 +310,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "title": "CLEAR · 4B SC Lv.16（清透高速流与 LN 过渡）",
         "comment": (
             "【手写 4B SC Lv.16】164.1 BPM 通透疾速谱：强调纯净 16 分交互流、顺滑折返楼梯与 "
-            "清爽 LN 控手过渡，副歌二段起加入 Jump Trill 与侧轨呼应。"
+            "清爽 LN 控手过渡，副歌二段起加入 Jump Trill 与克制侧轨重拍点缀。"
         ),
         "chorus_seq": [
             ["return_stair", "trill", "chordstream", "side_stream"],
@@ -336,7 +338,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "title": "酸橙色信笺 · 4B SC Lv.16（高速单押流与侧轨点缀）",
         "comment": (
             "【手写 4B SC Lv.16】160.2 BPM 清新高速流式入门 SC："
-            "大量运用易读的顺/折返楼梯、单手 LN 与精准 Side Track 节奏点缀，手感顺滑流畅。"
+            "大量运用易读的顺/折返楼梯、单手 LN 与克制侧轨重拍点缀，手感顺滑流畅。"
         ),
         "chorus_seq": [
             ["return_stair", "chordstream", "trill", "side_stream"],
@@ -366,7 +368,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "comment": (
             "【手写 6B SC Lv.18 Boss】对标 DJMAX RESPECT V 6B 顶尖 SC："
             "副歌融合错位 Denim 瀑布（[0,2,4]<->[1,3,5] / 0-3-1-4-2-5）、"
-            "6 轨对称收张（1-6 夹心）、高密 Side 流与 LN Release 控手。"
+            "6 轨对称收张（1-6 夹心）、LN 控手与克制侧轨重拍点缀。"
         ),
         "chorus_seq": [
             ["denim_6b", "side_stream", "sym_frame_6b", "chordstream"],
@@ -396,7 +398,7 @@ HANDCRAFTED_SC_BLUEPRINTS: Dict[str, dict] = {
         "comment": (
             "【手写 6B SC Lv.18 Boss】充分发挥 6 轨横向空间："
             "编排 6 轨全幅大扫折返楼梯、[0,5]-[1,4]-[2,3] 对称收张、"
-            "Denim 交错瀑布与双侧轨重锤，还原古风管弦史诗压迫感。"
+            "Denim 交错瀑布与克制双侧轨重拍点缀，还原古风管弦史诗压迫感。"
         ),
         "chorus_seq": [
             ["stair_6b", "denim_6b", "sym_frame_6b", "side_stream"],
@@ -630,20 +632,16 @@ def build_handcrafted_djmax_sc(
     rms_floor = max(0.052, float(np.percentile(active_rms_vals, 8)) * 0.70) if active_rms_vals.size else 0.058
 
     tl = _PCTimeline(mode, duration_ms)
-    last_side_ms = -99999.0
-    side_toggle = 0
     last_hold_ms = -99999.0
     hold_budget = 0.145
     chorus_visit = -1
     prev_sec_label = ""
-    pending_release_sides: List[Tuple[int, str]] = []
 
     for bar_idx in range(total_bars):
         bar_start = offset_ms + bar_idx * bar_ms
         if bar_start + bar_ms < play_start or bar_start > play_end:
             continue
         sec_label = _section_at(sections, bar_start + bar_ms * 0.35)
-        is_sec_head = sec_label != prev_sec_label
         if sec_label == "chorus" and prev_sec_label != "chorus":
             chorus_visit += 1
         prev_sec_label = sec_label
@@ -683,7 +681,7 @@ def build_handcrafted_djmax_sc(
             tot = max(1, tl.count_notes())
             return (tl.count_holds() / tot) < hold_budget
 
-        # LN Tech 小节：在首拍放 1 轨长按或双押 LN，并于 Release 放手拍点预约对侧 Side
+        # LN Tech 小节：在首拍放 1 轨长按或双押 LN（侧键统一在主轨完成后克制投放）
         if tech == "ln_tech" and hold_ratio_ok() and bar_start >= play_start:
             end_beats = 2.0 if not is_chorus else 1.5
             ln_end = int(round(bar_start + end_beats * beat_ms - step_ms * 0.45))
@@ -696,15 +694,6 @@ def build_handcrafted_djmax_sc(
                     for p in h_pair:
                         tl.add(p, int(round(bar_start)), "hold", ln_end, min_gap=lane_min_dt)
                     last_hold_ms = bar_start
-                    if bp.get("ln_release_side"):
-                        pending_release_sides.append((ln_end, "R" if h_lane < lc // 2 else "L"))
-
-        # 触发预约的 LN Release 对侧 Side
-        while pending_release_sides and pending_release_sides[0][0] <= bar_start + bar_ms:
-            rel_t, rel_side = pending_release_sides.pop(0)
-            if play_start <= rel_t <= play_end and rel_t - last_side_ms >= 550.0:
-                if tl.add(rel_side, int(round(rel_t)), "side"):
-                    last_side_ms = rel_t
 
         for slot in range(16):
             t_ms = bar_start + slot * step_ms
@@ -717,34 +706,12 @@ def build_handcrafted_djmax_sc(
             t_i = int(round(t_ms))
             sub = slot % 4
             is_downbeat = slot == 0
-            is_backbeat = slot in (4, 12)
             v_e = _wmax(voc_on, hop_ms, t_ms - 28, t_ms + 28)
             d_e = _wmax(drm_on, hop_ms, t_ms - 26, t_ms + 26)
             k_e = _wmax(kick_on, hop_ms, t_ms - 28, t_ms + 28)
-            s_e = _wmax(snare_on, hop_ms, t_ms - 26, t_ms + 26)
-            hh_e = _wmax(hihat_on, hop_ms, t_ms - 24, t_ms + 24)
             o_e = _wmax(oth_on, hop_ms, t_ms - 28, t_ms + 28)
             v_sus = _wavg(voc_sus, hop_ms, t_ms, t_ms + 120)
             b_sus = _wavg(bas_sus, hop_ms, t_ms, t_ms + 120)
-
-            # DJMAX SC 标志性「侧轨融入连打流」
-            side_gap = 680.0 if tech == "side_stream" else (1100.0 if is_chorus else 1650.0)
-            want_side = (
-                (is_sec_head and sec_label in ("chorus", "pre-chorus", "bridge"))
-                or (tech == "side_stream" and slot in (0, 6, 12) and (d_e > 0.14 or hh_e > 0.14 or rng.random() < bp["side_density"]))
-                or (is_chorus and slot in (0, 8) and (k_e > 0.24 or hh_e > 0.24 or rng.random() < bp["side_density"] * 0.6))
-                or (is_pre and is_backbeat and s_e > 0.30 and rng.random() < 0.40)
-            )
-            if want_side and t_ms - last_side_ms >= side_gap:
-                sl = "L" if side_toggle % 2 == 0 else "R"
-                side_toggle += 1
-                if is_downbeat and (b_sus >= 0.50 or v_sus >= 0.54) and hold_ratio_ok() and t_ms + beat_ms * 1.5 <= play_end:
-                    sh_len = beat_ms * 1.5
-                    if tl.add(sl, t_i, "side_hold", int(round(t_ms + sh_len))):
-                        last_side_ms = t_ms + sh_len
-                else:
-                    if tl.add(sl, t_i, "side"):
-                        last_side_ms = t_ms
 
             target_lanes = list(pattern[slot])
             # 静音呼吸 / 低能段落避免过度密集
@@ -850,7 +817,7 @@ def build_handcrafted_djmax_sc(
     )
     stats = _compute_pc_stats(notes, duration_ms, bpm)
     if stats["peak1s"] < min_peak:
-        # 找到能量最高副歌窗口补 2-3 个合法 3K 强拍锚点（严守 rapid_run<=3 且避开 Hold 区间）
+        # 找到能量最高的副歌小节，温和补强 2K 双押 / 3K Handstream 锚点（严守 rapid_run<=3 且避开 Hold 区间）
         by_t: Dict[int, set] = {}
         spans_by_lane: Dict[int, List[Tuple[int, int]]] = {ln: [] for ln in range(lc)}
         for n in notes:
@@ -859,38 +826,100 @@ def build_handcrafted_djmax_sc(
                 e0 = int(n.get("endMs", t0))
                 by_t.setdefault(t0, set()).add(int(n["lane"]))
                 spans_by_lane[int(n["lane"])].append((t0, e0))
-        # 扫最高能副歌
-        best_bar_start = play_start
-        best_e = -1.0
+
+        # 峰值补强允许受控 16 分 2 连短 Jack（间距 >= 84ms 且严格守住 rapid_run<=3，不破坏手感与测试守卫）
+        peak_lane_dt = max(84, int(round(step_ms * 0.88)))
+
+        def can_add_peak_note(cand_ln: int, t_i: int) -> bool:
+            if any(s0 - peak_lane_dt < t_i < e0 + peak_lane_dt for s0, e0 in spans_by_lane[cand_ln]):
+                return False
+            # 校验加入后单轨 dt<=145ms 连续纵连不超过 max_rapid_run
+            ts = sorted([s0 for s0, _ in spans_by_lane[cand_ln]] + [t_i])
+            pos = ts.index(t_i)
+            l_run = 0
+            cur = t_i
+            for k in range(pos - 1, -1, -1):
+                if cur - ts[k] <= 145:
+                    l_run += 1
+                    cur = ts[k]
+                else:
+                    break
+            r_run = 0
+            cur = t_i
+            for k in range(pos + 1, len(ts)):
+                if ts[k] - cur <= 145:
+                    r_run += 1
+                    cur = ts[k]
+                else:
+                    break
+            return (l_run + 1 + r_run) <= max_rapid_run
+
+        chorus_bars: List[Tuple[float, float]] = []
         for b in range(total_bars):
             bs = offset_ms + b * bar_ms
             if bs < play_start or bs + bar_ms > play_end:
                 continue
             if _section_at(sections, bs + bar_ms * 0.5) != "chorus":
                 continue
-            be = _wavg(rms, hop_ms, bs, bs + bar_ms)
-            if be > best_e:
-                best_e = be
-                best_bar_start = bs
+            chorus_bars.append((_wavg(rms, hop_ms, bs, bs + bar_ms), bs))
+        chorus_bars.sort(key=lambda x: x[0], reverse=True)
+        if not chorus_bars:
+            chorus_bars = [(1.0, play_start)]
+
         nid = len(notes) + 1
-        for s in range(0, 16, 2):
-            t_i = int(round(best_bar_start + s * step_ms))
-            used = by_t.setdefault(t_i, set())
-            if len(used) >= 3:
-                continue
-            for cand in range(lc):
-                if cand in used:
-                    continue
-                if any(s0 - lane_min_dt < t_i < e0 + lane_min_dt for s0, e0 in spans_by_lane[cand]):
-                    continue
-                notes.append({"id": f"n{nid}", "timeMs": t_i, "lane": cand, "type": "tap"})
-                nid += 1
-                used.add(cand)
-                spans_by_lane[cand].append((t_i, t_i))
+        # 在能量最高的副歌小节中，先补齐 2K 双押，再按需补 3K 强拍锚点，达标即停
+        for _, best_bar_start in chorus_bars[:3]:
+            for max_sim_cap, slot_order in (
+                (2, [0, 4, 8, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15]),
+                (3, [0, 4, 8, 12, 2, 6, 10, 14, 1, 5, 9, 13]),
+            ):
+                for s in slot_order:
+                    t_i = int(round(best_bar_start + s * step_ms))
+                    if t_i < play_start or t_i > play_end:
+                        continue
+                    used = by_t.setdefault(t_i, set())
+                    if len(used) >= max_sim_cap:
+                        continue
+                    # 优先选择异手空闲轨以保持舒适交互手感
+                    cands = [c for c in range(lc) if c not in used and can_add_peak_note(c, t_i)]
+                    if not cands:
+                        continue
+                    if used:
+                        first_u = next(iter(used))
+                        opp = [c for c in cands if (c < lc // 2) != (first_u < lc // 2)]
+                        if opp:
+                            cands = opp
+                    chosen_c = cands[0]
+                    notes.append({"id": f"n{nid}", "timeMs": t_i, "lane": chosen_c, "type": "tap"})
+                    nid += 1
+                    used.add(chosen_c)
+                    spans_by_lane[chosen_c].append((t_i, t_i))
+                    if _compute_pc_stats(notes, duration_ms, bpm)["peak1s"] >= min_peak:
+                        break
+                if _compute_pc_stats(notes, duration_ms, bpm)["peak1s"] >= min_peak:
+                    break
+            if _compute_pc_stats(notes, duration_ms, bpm)["peak1s"] >= min_peak:
                 break
-        notes = _break_dead_dna_loops(notes, lc, min_lane_dt=lane_min_dt)
-        notes = _cap_rapid_lane_runs(notes, lc, max_run=max_rapid_run, min_lane_dt=lane_min_dt, dt_limit=145)
-        stats = _compute_pc_stats(notes, duration_ms, bpm)
+
+        notes = _break_dead_dna_loops(notes, lc, min_lane_dt=peak_lane_dt)
+        notes = _cap_rapid_lane_runs(notes, lc, max_run=max_rapid_run, min_lane_dt=peak_lane_dt, dt_limit=145)
+
+    # 主轨与峰值补强完成后，统一调用克制侧键算法（杜绝高频切指与同侧手硬撞）
+    notes = place_restrained_pc_sides(
+        notes,
+        mode=mode,
+        diff="SC",
+        features=features,
+        hop_ms=hop_ms,
+        bpm=bpm,
+        offset_ms=offset_ms,
+        duration_ms=duration_ms,
+        sections=sections,
+        play_start=play_start,
+        play_end=play_end,
+        rng=rng,
+    )
+    stats = _compute_pc_stats(notes, duration_ms, bpm)
 
     level, constant = _calibrate_pc_level("SC", mode, bpm, stats, forced_level=target_lv)
     sides = sum(1 for n in notes if n.get("type") in ("side", "side_hold"))

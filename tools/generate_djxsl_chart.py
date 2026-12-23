@@ -1802,6 +1802,221 @@ def run_upgrade_mobile_boss_v07(root: Path, workers: int | None = None) -> dict:
     return {"ok": True, "songs": len(tasks), "maxPackBytes": max_pack_bytes, "stats": summary, "index": idx_info}
 
 
+def _rebalance_pc_song_v08(args_tuple: tuple) -> dict:
+    """v0.8 纯 PC 侧键极致克制重算单曲 Worker（仅处理 MAXIMUM / SC，绝不触碰 NM/HD 与 M8）。"""
+    root_str, song, jobs = args_tuple
+    root = Path(root_str)
+    sid = int(song["song_id"])
+    sing_count = int(song.get("sing_count") or 1)
+    features, hop_ms, duration_ms = _load_song_features_cached(root, song)
+    bpm_hint = KNOWN_BPM_HINTS.get(sid)
+    det_bpm, det_off = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+    det_sec = build_sections(features["rms"], hop_ms, det_bpm, det_off, duration_ms)
+    phrases = load_lyric_phrases(root, sid)
+    backend = str(features.get("backend") or "stereo-ms-hpss")
+
+    out_pack: dict = {}
+    out_sc: list = []
+    for kind, cid, mode, diff, target_lv, sc_tier, fname, bpm_ovr, off_ovr, preserved_sv in jobs:
+        u_bpm = float(bpm_ovr) if bpm_ovr is not None else det_bpm
+        u_off = float(off_ovr) if off_ovr is not None else det_off
+        u_sec = (
+            build_sections(features["rms"], hop_ms, u_bpm, u_off, duration_ms)
+            if (bpm_ovr is not None or off_ovr is not None)
+            else det_sec
+        )
+
+        if kind == "standalone":
+            if cid in HANDCRAFTED_SC_BLUEPRINTS:
+                notes, lv, const, comment, st = build_handcrafted_djmax_sc(
+                    cid, features, hop_ms, u_bpm, u_off, duration_ms,
+                    u_sec, phrases, song["display_song_name"],
+                    seed=sid * 131 + int(target_lv) * 19 + (7 if mode == "6B" else 0),
+                )
+                gen_name = f"handcrafted-djmax-sc-v08+{backend}"
+                author_name = f"DJ.xsl 手写 DJMAX SC 特制谱 ({backend})"
+            else:
+                notes, lv, const, comment, st = generate_pc_chart(
+                    features, hop_ms, u_bpm, u_off, duration_ms,
+                    mode, "SC", u_sec, phrases, song["display_song_name"],
+                    song_id=sid, target_level=target_lv, sc_tier=sc_tier,
+                    seed=sid * 131 + int(target_lv) * 17 + (7 if mode == "6B" else 0),
+                )
+                gen_name = f"sc-pc-v08+{backend}"
+                author_name = f"DJ.xsl v0.8 SC Remaster ({backend})"
+            sv = preserved_sv if preserved_sv else build_soflan_scroll_changes(sid, u_sec, u_bpm, u_off, duration_ms)
+            if sv:
+                sv_desc = " / ".join(f"{int(e['timeMs'])//1000}s:{float(e['speedMult']):.2f}x" for e in sv)
+                comment = f"{comment} · 含 DJMAX 变速(SOFLAN): {sv_desc}"
+            full = {
+                "schemaVersion": 3,
+                "id": cid,
+                "platform": "pc",
+                "songId": sid,
+                "songName": song["song_name"],
+                "displaySongName": song["display_song_name"],
+                "rowKey": song["row_key"],
+                "artist": song["artist"],
+                "language": song["language"],
+                "type": song["type"],
+                "singCount": sing_count,
+                "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+                "audioSha256": song.get("audioSha256") or "",
+                "mode": mode,
+                "difficulty": "SC",
+                "level": int(lv),
+                "constant": float(const),
+                "bpm": u_bpm,
+                "offsetMs": u_off,
+                "durationMs": duration_ms,
+                "handcrafted": True,
+                "generator": gen_name,
+                "author": author_name,
+                "chartComment": comment,
+                "sections": u_sec,
+                "notes": notes,
+            }
+            if sv:
+                full["scrollChanges"] = sv
+            validate_chart(full)
+            sides_cnt = sum(1 for n in notes if n.get("type") in ("side", "side_hold"))
+            out_sc.append((fname, full, mode, st["avgNps"], st["peak1s"], sides_cnt))
+        else:
+            notes, lv, const, comment, st = generate_pc_chart(
+                features, hop_ms, u_bpm, u_off, duration_ms,
+                mode, diff, u_sec, phrases, song["display_song_name"],
+                song_id=sid, target_level=target_lv, sc_tier=sc_tier,
+            )
+            full = {
+                "schemaVersion": 3,
+                "id": cid,
+                "platform": "pc",
+                "songId": sid,
+                "songName": song["song_name"],
+                "displaySongName": song["display_song_name"],
+                "rowKey": song["row_key"],
+                "artist": song["artist"],
+                "language": song["language"],
+                "type": song["type"],
+                "singCount": sing_count,
+                "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+                "audioSha256": song.get("audioSha256") or "",
+                "mode": mode,
+                "difficulty": diff,
+                "level": int(lv),
+                "constant": float(const),
+                "bpm": u_bpm,
+                "offsetMs": u_off,
+                "durationMs": duration_ms,
+                "generator": f"pc-v08+{backend}",
+                "handcrafted": False,
+                "author": f"DJ.xsl v0.8 Restrained Side ({backend})",
+                "chartComment": comment,
+                "sections": u_sec,
+                "notes": notes,
+            }
+            if preserved_sv:
+                full["scrollChanges"] = preserved_sv
+            validate_chart(full)
+            sides_cnt = sum(1 for n in notes if n.get("type") in ("side", "side_hold"))
+            compact = dict(full)
+            compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+            out_pack[cid] = (compact, mode, diff, st["avgNps"], st["peak1s"], sides_cnt)
+
+    return {"songId": sid, "pack": out_pack, "sc": out_sc}
+
+
+def run_rebalance_pc_side_v08(root: Path, workers: int | None = None) -> dict:
+    """v0.8 纯 PC 侧键极致克制全量重跑：
+    - 仅重生成 pc-00..15.json 中 difficulty in ("MAXIMUM", "SC") 的谱面（完整保留 level/sc_tier/scrollChanges 及全部 NORMAL/HARD）；
+    - 仅重生成 SC_V05_SPECS 中 mode != "M8" 的 26 张 PC 独立 SC 谱面（保留 scrollChanges）；
+    - 严禁读取修改或写入任何 mob-*.json / mob-sc-*.json；
+    - 完成后调用 rebuild_index(root) 重建索引。
+    """
+    snap = json.loads((root / "djxsl" / "data" / "song-snapshot.json").read_text(encoding="utf-8"))
+    by_id = {int(s["song_id"]): s for s in snap["songs"]}
+    packs_dir = root / "djxsl" / "charts" / "packs"
+    charts_dir = root / "djxsl" / "charts"
+
+    pc_packs = {i: json.loads((packs_dir / f"pc-{i:02d}.json").read_text(encoding="utf-8")) for i in range(PACK_COUNT)}
+    jobs_by_song: dict[int, list] = {}
+
+    for i in range(PACK_COUNT):
+        for cid, ch in (pc_packs[i].get("charts") or {}).items():
+            diff = str(ch.get("difficulty") or "").upper()
+            if diff not in ("MAXIMUM", "SC"):
+                continue
+            sid = int(ch.get("songId") or 0)
+            if sid not in by_id:
+                continue
+            mode = str(ch.get("mode") or "4B").upper()
+            tlv = int(ch.get("level") or (15 if diff == "SC" else 12))
+            sc_tier = ("boss" if tlv >= 18 else ("high" if tlv >= 16 else "mid")) if diff == "SC" else None
+            orig_sv = list(ch["scrollChanges"]) if isinstance(ch.get("scrollChanges"), list) and ch["scrollChanges"] else None
+            orig_bpm = ch.get("bpm")
+            orig_off = ch.get("offsetMs")
+            jobs_by_song.setdefault(sid, []).append((
+                "pack", cid, mode, diff, tlv, sc_tier, None, orig_bpm, orig_off, orig_sv
+            ))
+
+    for fname, cid, sid, mode, target_lv, sc_tier, bpm_ovr, off_ovr in SC_V05_SPECS:
+        if mode == "M8" or sid not in by_id:
+            continue
+        sc_path = charts_dir / fname
+        orig_sv = None
+        if sc_path.is_file():
+            old_sc = json.loads(sc_path.read_text(encoding="utf-8"))
+            if isinstance(old_sc.get("scrollChanges"), list) and old_sc["scrollChanges"]:
+                orig_sv = list(old_sc["scrollChanges"])
+        jobs_by_song.setdefault(sid, []).append((
+            "standalone", cid, mode, "SC", target_lv, sc_tier, fname, bpm_ovr, off_ovr, orig_sv
+        ))
+
+    tasks = [(str(root), by_id[sid], jobs) for sid, jobs in sorted(jobs_by_song.items())]
+    max_workers = max(1, workers or min(8, (os.cpu_count() or 4)))
+    stat_buckets: dict[str, dict] = {}
+
+    def rec_stat(key: str, avg_n: float, pk: int, scnt: int) -> None:
+        b = stat_buckets.setdefault(key, {"count": 0, "nps": [], "pk": [], "sides": []})
+        b["count"] += 1
+        b["nps"].append(avg_n)
+        b["pk"].append(pk)
+        b["sides"].append(scnt)
+
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+        for idx_done, res in enumerate(pool.map(_rebalance_pc_song_v08, tasks), 1):
+            shard = int(res["songId"]) % PACK_COUNT
+            for cid, (compact, mode, diff, avg_n, pk, scnt) in res["pack"].items():
+                pc_packs[shard]["charts"][cid] = compact
+                rec_stat(f"{mode}_{diff}", avg_n, pk, scnt)
+            for fname, full, mode, avg_n, pk, scnt in res["sc"]:
+                _write_json_lf(charts_dir / fname, full, compact=False)
+                rec_stat(f"{mode}_SC_standalone", avg_n, pk, scnt)
+            if idx_done % 50 == 0 or idx_done == len(tasks):
+                print(f"[rebalance-pc-side-v08] {idx_done}/{len(tasks)} songs done", flush=True)
+
+    max_pack_bytes = 0
+    for i in range(PACK_COUNT):
+        pp = packs_dir / f"pc-{i:02d}.json"
+        _write_json_lf(pp, pc_packs[i], compact=True)
+        max_pack_bytes = max(max_pack_bytes, pp.stat().st_size)
+
+    idx_info = rebuild_index(root)
+    summary = {}
+    for k, b in sorted(stat_buckets.items()):
+        s_sorted = sorted(b["sides"])
+        mid = s_sorted[len(s_sorted) // 2] if s_sorted else 0
+        summary[k] = {
+            "count": b["count"],
+            "sideMin": min(s_sorted) if s_sorted else 0,
+            "sideMedian": mid,
+            "sideMax": max(s_sorted) if s_sorted else 0,
+            "minNps": round(min(b["nps"]), 2) if b["nps"] else 0.0,
+            "minPeak1s": min(b["pk"]) if b["pk"] else 0,
+        }
+    return {"ok": True, "songs": len(tasks), "maxPackBytes": max_pack_bytes, "stats": summary, "index": idx_info}
+
+
 def run_fill_sparse_v06(root: Path, workers: int | None = None) -> dict:
     """
     v0.6 增量补齐少谱曲目：
@@ -2228,6 +2443,7 @@ def main() -> None:
     parser.add_argument("--batch-v05", action="store_true", help="v0.5 三步管线：消费 4 轨特征缓存 + PC/M8 分端引擎 + 全库与 22 张 SC 重制（Lv.1-18）")
     parser.add_argument("--fill-sparse-v06", action="store_true", help="v0.6 增量补齐：保留全部既有谱面与手写 SC，补齐少谱曲目的 4B/6B/M8 MAXIMUM 与精选 SC（含段落动态变速）")
     parser.add_argument("--upgrade-mobile-boss-v07", action="store_true", help="v0.7 仅升级手机端 M8 HARD(3指)/MAXIMUM(4指)/SC(全面放开) 多指魔王谱面")
+    parser.add_argument("--rebalance-pc-side", action="store_true", help="v0.8 纯 PC 侧键极致克制全量重跑（仅更新 PC MAXIMUM/SC 与 26 张独立 PC SC，不动 NM/HD 与 M8）")
     parser.add_argument("--sc-only", action="store_true", help="搭配 --batch-v05 仅重制 22 张精选 SC 谱面并重建索引")
     parser.add_argument("--mobile-only", action="store_true", help="搭配 --batch-v04 仅重生成手机端 M8 分片包，保持 PC 谱面不动")
     parser.add_argument("--workers", type=int, default=None, help="batch-v04/v05 并行进程数")
@@ -2264,6 +2480,10 @@ def main() -> None:
 
     if args.upgrade_mobile_boss_v07:
         print(json.dumps(run_upgrade_mobile_boss_v07(root, workers=args.workers), ensure_ascii=False, indent=2))
+        return
+
+    if args.rebalance_pc_side:
+        print(json.dumps(run_rebalance_pc_side_v08(root, workers=args.workers), ensure_ascii=False, indent=2))
         return
 
     if args.fill_sparse_v06:

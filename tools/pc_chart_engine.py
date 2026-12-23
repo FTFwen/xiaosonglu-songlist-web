@@ -21,6 +21,7 @@ from __future__ import annotations
 import math
 import random
 from typing import Dict, List, Optional, Tuple
+import bisect
 
 import numpy as np
 
@@ -544,6 +545,338 @@ def _cap_rapid_lane_runs(
     return notes
 
 
+def place_restrained_pc_sides(
+    notes: List[dict],
+    mode: str,
+    diff: str,
+    features: dict,
+    hop_ms: float,
+    bpm: float,
+    offset_ms: float,
+    duration_ms: int,
+    sections: List[dict],
+    play_start: float,
+    play_end: float,
+    rng: random.Random,
+) -> List[dict]:
+    """为 PC 4B/6B MAXIMUM 与 SC 谱面投放极致克制且顺手的侧轨音符（L/R）。
+
+    规则要点：
+    1. NORMAL / HARD 严守 0 侧键，直接原样返回；
+    2. 按模式与难度控制硬上限与最小冷却间隔，杜绝高频切指；
+    3. 优先在段落首拍（chorus/pre-chorus/bridge/outro）与小节首拍重拍处投放；
+    4. 自动择手避让同侧手主轨（4B: L={0,1}/R={2,3}; 6B: L={0,1,2}/R={3,4,5}），
+       绝不在同侧 Hold 区间内投放，且严格遵守 ±85ms 同侧零硬撞红线；
+    5. 仅在长音延音强且该侧全程空闲时少量升级为 side_hold（整曲最多 2~3 颗）。
+    """
+    diff_u = str(diff or "").upper()
+    if diff_u in ("NORMAL", "HARD"):
+        return notes
+
+    # 先清理可能残留的任何侧轨音符，确保所有侧轨均由本函数统一规划
+    main_notes = [n for n in notes if n.get("type") not in ("side", "side_hold")]
+    if diff_u not in ("MAXIMUM", "SC"):
+        return main_notes
+
+    mode_u = str(mode or "4B").upper()
+    lc = 6 if mode_u == "6B" else 4
+    left_lanes = {0, 1} if lc == 4 else {0, 1, 2}
+    right_lanes = {2, 3} if lc == 4 else {3, 4, 5}
+
+    dur_min = max(0.5, float(duration_ms) / 60000.0)
+    safe_bpm = max(40.0, float(bpm))
+    beat_ms = 60000.0 / safe_bpm
+    bar_ms = beat_ms * 4.0
+
+    # 按模式与难度计算预算硬上限、下限目标与最小间隔
+    if diff_u == "MAXIMUM":
+        if mode_u == "6B":
+            max_cap = min(12, max(4, int(round(dur_min * 2.8))))
+            min_gap_ms = max(6500.0, beat_ms * 10.0)
+            min_floor = min(max_cap, 4)
+        else:
+            max_cap = min(10, max(4, int(round(dur_min * 2.4))))
+            min_gap_ms = max(7500.0, beat_ms * 12.0)
+            min_floor = min(max_cap, 4)
+        max_side_holds = 2
+    else:  # SC
+        if mode_u == "6B":
+            max_cap = min(20, max(10, int(round(dur_min * 4.8))))
+            min_gap_ms = max(4200.0, beat_ms * 7.0)
+            min_floor = min(max_cap, 10)
+        else:
+            max_cap = min(18, max(8, int(round(dur_min * 4.2))))
+            min_gap_ms = max(4800.0, beat_ms * 8.0)
+            min_floor = min(max_cap, 8)
+        max_side_holds = 3
+
+    # 构建左右手主轨占用索引（单点时间戳 + Hold 区间）
+    hand_points: Dict[str, List[int]] = {"L": [], "R": []}
+    hand_holds: Dict[str, List[Tuple[int, int]]] = {"L": [], "R": []}
+    for n in main_notes:
+        ln = n.get("lane")
+        if not isinstance(ln, int):
+            continue
+        side_key = "L" if ln in left_lanes else ("R" if ln in right_lanes else None)
+        if side_key is None:
+            continue
+        t0 = int(n["timeMs"])
+        hand_points[side_key].append(t0)
+        if n.get("type") == "hold":
+            e0 = int(n.get("endMs", t0))
+            hand_holds[side_key].append((t0, e0))
+    hand_points["L"].sort()
+    hand_points["R"].sort()
+    hand_holds["L"].sort()
+    hand_holds["R"].sort()
+
+    def count_conflicts(side_key: str, t_i: int, half_win: int) -> int:
+        pts = hand_points[side_key]
+        lo = bisect.bisect_left(pts, t_i - half_win)
+        hi = bisect.bisect_right(pts, t_i + half_win)
+        cnt = hi - lo
+        for hs, he in hand_holds[side_key]:
+            if hs - half_win <= t_i <= he + half_win:
+                cnt += 1
+        return cnt
+
+    def in_hold_window(side_key: str, t_i: int, pad: int) -> bool:
+        for hs, he in hand_holds[side_key]:
+            if hs - pad <= t_i <= he + pad:
+                return True
+        return False
+
+    def is_side_clean(side_key: str, t_i: int, win: int) -> bool:
+        # 严禁在同侧正在按住的 Hold 区间内投放，且同侧在 win 内零冲突
+        hard_hold_pad = max(win, 90)
+        if in_hold_window(side_key, t_i, hard_hold_pad):
+            return False
+        return count_conflicts(side_key, t_i, win) == 0
+
+    def is_hold_path_clear(side_key: str, t0: int, t1: int, pre_pad: int = 90, post_pad: int = 180) -> bool:
+        pts = hand_points[side_key]
+        lo = bisect.bisect_left(pts, t0 - pre_pad)
+        hi = bisect.bisect_right(pts, t1 + post_pad)
+        if hi > lo:
+            return False
+        for hs, he in hand_holds[side_key]:
+            if not (t1 + post_pad < hs or t0 - pre_pad > he):
+                return False
+        return True
+
+    # 读取音频特征，用于评估重拍打击感与延音长度
+    rms = _get_stem(features, "np_rms", "rms")
+    kick_on = _get_stem(features, "kick_onset", "np_perc_low")
+    snare_on = _get_stem(features, "snare_onset", "np_perc_mid")
+    hihat_on = _get_stem(features, "hihat_onset", "np_perc_high")
+    drm_on = _get_stem(features, "drums_onset", "np_perc_flux")
+    voc_sus = _get_stem(features, "vocals_sustain", "np_harm")
+    bas_sus = _get_stem(features, "bass_sustain", "low")
+
+    active_rms = rms[rms > 0.05]
+    rms_floor = max(0.055, float(np.percentile(active_rms, 10)) * 0.72) if active_rms.size else 0.06
+
+    # 识别关键乐段进入点（每个乐段首拍只匹配最近的一个小节首拍）
+    n_bars = max(1, int(math.ceil((play_end - offset_ms) / bar_ms)))
+    sec_head_bars: Dict[int, str] = {}
+    key_sec_labels = ("chorus", "pre-chorus", "bridge", "outro")
+    for sec in sections or []:
+        lbl = str(sec.get("label") or "")
+        if lbl not in key_sec_labels:
+            continue
+        sec_t = float(sec.get("startMs", 0.0))
+        if sec_t < play_start - beat_ms or sec_t > play_end - 250.0:
+            continue
+        nearest_bar = int(round((sec_t - offset_ms) / bar_ms))
+        if 0 <= nearest_bar < n_bars:
+            bar_t = offset_ms + nearest_bar * bar_ms
+            if abs(bar_t - sec_t) <= beat_ms * 1.5:
+                # 若同小节被多个乐段命中，优先保留 chorus
+                prev_lbl = sec_head_bars.get(nearest_bar)
+                if prev_lbl != "chorus":
+                    sec_head_bars[nearest_bar] = lbl
+
+    sec_head_bonus = {
+        "chorus": 2.40,
+        "pre-chorus": 1.65,
+        "bridge": 1.40,
+        "outro": 1.15,
+    }
+    sec_body_bonus = {
+        "chorus": 0.65,
+        "pre-chorus": 0.30,
+        "verse": 0.12,
+        "bridge": 0.10,
+        "intro": 0.05,
+        "outro": 0.05,
+    }
+
+    # 第一梯队候选：段落首拍 + 小节首拍（downbeat）
+    # 第二梯队候选：仅当极端密集满流曲主候选干净点不足下限时启用（第 3 拍 / 第 2,4 拍强重拍）
+    primary_cands: List[Tuple[float, int, bool, bool]] = []
+    secondary_cands: List[Tuple[float, int, bool, bool]] = []
+
+    safe_end = min(float(play_end) - 220.0, float(duration_ms) - 350.0)
+    for bar in range(n_bars):
+        bar_t = offset_ms + bar * bar_ms
+        if bar_t < play_start or bar_t > safe_end:
+            continue
+        local_rms = _wavg(rms, hop_ms, bar_t - 30.0, bar_t + 60.0)
+        if local_rms < rms_floor:
+            continue
+
+        sec_label = _section_at(sections, bar_t + beat_ms * 0.5)
+        head_lbl = sec_head_bars.get(bar)
+        is_sec_head = head_lbl is not None
+
+        k_e = _wmax(kick_on, hop_ms, bar_t - 32.0, bar_t + 32.0)
+        s_e = _wmax(snare_on, hop_ms, bar_t - 32.0, bar_t + 32.0)
+        hh_e = _wmax(hihat_on, hop_ms, bar_t - 28.0, bar_t + 28.0)
+        d_e = _wmax(drm_on, hop_ms, bar_t - 30.0, bar_t + 30.0)
+        accent = 0.45 * k_e + 0.30 * s_e + 0.25 * max(hh_e, d_e)
+
+        score = (
+            (sec_head_bonus.get(head_lbl, 0.0) if is_sec_head else 0.0)
+            + sec_body_bonus.get(sec_label, 0.08)
+            + accent * 1.25
+            + rng.uniform(0.0, 0.03)
+        )
+        t_i = int(round(bar_t))
+        if 0 <= t_i <= duration_ms - 200:
+            primary_cands.append((score, t_i, is_sec_head, True))
+
+        # 采集同小节内的次级正拍重音（仅作为满流 SC 干净点不足时的后备）
+        for beat_off, mult in ((2.0, 0.68), (1.0, 0.48), (3.0, 0.48)):
+            sub_t = bar_t + beat_off * beat_ms
+            if sub_t < play_start or sub_t > safe_end:
+                continue
+            sub_rms = _wavg(rms, hop_ms, sub_t - 25.0, sub_t + 50.0)
+            if sub_rms < rms_floor * 1.10:
+                continue
+            sk = _wmax(kick_on, hop_ms, sub_t - 30.0, sub_t + 30.0)
+            ss = _wmax(snare_on, hop_ms, sub_t - 30.0, sub_t + 30.0)
+            sh = _wmax(hihat_on, hop_ms, sub_t - 26.0, sub_t + 26.0)
+            sd = _wmax(drm_on, hop_ms, sub_t - 28.0, sub_t + 28.0)
+            s_acc = 0.40 * sk + 0.35 * ss + 0.25 * max(sh, sd)
+            s_score = (sec_body_bonus.get(sec_label, 0.08) + s_acc * 1.15) * mult + rng.uniform(0.0, 0.02)
+            st_i = int(round(sub_t))
+            if 0 <= st_i <= duration_ms - 200:
+                secondary_cands.append((s_score, st_i, False, False))
+
+    primary_cands.sort(key=lambda x: x[0], reverse=True)
+    secondary_cands.sort(key=lambda x: x[0], reverse=True)
+
+    # 选中的点列表: (timeMs, ok_L, ok_R, is_sec_head, is_downbeat)
+    selected: List[Tuple[int, bool, bool, bool, bool]] = []
+    selected_times: List[int] = []
+
+    def try_select(
+        cands: List[Tuple[float, int, bool, bool]],
+        req_win: int,
+        target_limit: int,
+    ) -> None:
+        for _, t_i, is_head, is_db in cands:
+            if len(selected) >= target_limit:
+                break
+            if any(abs(t_i - pt) < min_gap_ms for pt in selected_times):
+                continue
+            ok_l = is_side_clean("L", t_i, req_win)
+            ok_r = is_side_clean("R", t_i, req_win)
+            if not ok_l and not ok_r:
+                continue
+            selected.append((t_i, ok_l, ok_r, is_head, is_db))
+            selected_times.append(t_i)
+
+    # 阶段 1：严格 ±220ms 零冲突（优先在段落首拍与小节首拍择优）
+    try_select(primary_cands, req_win=220, target_limit=max_cap)
+
+    # 阶段 2：若干净点未达预算，放宽至 ±110ms（仍严格守住 ±90ms / ±85ms 零硬撞）
+    if len(selected) < max_cap:
+        try_select(primary_cands, req_win=110, target_limit=max_cap)
+    if len(selected) < min_floor:
+        try_select(secondary_cands, req_win=220, target_limit=min_floor)
+    if len(selected) < min_floor:
+        try_select(secondary_cands, req_win=110, target_limit=min_floor)
+
+    # 阶段 3：极端高速满流曲兜底，严守 ±90ms（高于 ±85ms 绝对红线）零硬撞
+    if len(selected) < min_floor:
+        try_select(primary_cands, req_win=90, target_limit=min_floor)
+    if len(selected) < min_floor:
+        try_select(secondary_cands, req_win=90, target_limit=min_floor)
+
+    # 按时间升序排列，再统一做左右手舒适交替分配与少量 side_hold 升级
+    selected.sort(key=lambda x: x[0])
+    assigned: List[Tuple[int, str, bool, bool]] = []
+    last_side: Optional[str] = None
+    for t_i, ok_l, ok_r, is_head, is_db in selected:
+        if ok_l and not ok_r:
+            chosen = "L"
+        elif ok_r and not ok_l:
+            chosen = "R"
+        else:
+            # 两侧均通过当前窗口时，优先选择 ±220ms 更空闲的一侧；同等空闲则 L/R 温和交替
+            c_l = count_conflicts("L", t_i, 220)
+            c_r = count_conflicts("R", t_i, 220)
+            if c_l < c_r:
+                chosen = "L"
+            elif c_r < c_l:
+                chosen = "R"
+            else:
+                if last_side == "L":
+                    chosen = "R"
+                elif last_side == "R":
+                    chosen = "L"
+                else:
+                    chosen = "L"
+        assigned.append((t_i, chosen, is_head, is_db))
+        last_side = chosen
+
+    # 升级少量 side_hold（整曲不超过 2~3 颗，且要求该侧长条全程无任何主轨占用）
+    side_notes: List[dict] = []
+    side_hold_count = 0
+    for idx, (t_i, chosen_side, is_head, is_db) in enumerate(assigned):
+        made_hold = False
+        if (is_db or is_head) and side_hold_count < max_side_holds:
+            b_sus = _wavg(bas_sus, hop_ms, float(t_i), float(t_i) + 120.0)
+            v_sus = _wavg(voc_sus, hop_ms, float(t_i), float(t_i) + 120.0)
+            if b_sus >= 0.54 or v_sus >= 0.58:
+                sh_len = int(round(min(beat_ms * 1.5, min_gap_ms * 0.35)))
+                end_i = t_i + sh_len
+                next_same_t = duration_ms + 99999
+                for nxt_t, nxt_side, _, _ in assigned[idx + 1:]:
+                    if nxt_side == chosen_side:
+                        next_same_t = nxt_t
+                        break
+                if (
+                    sh_len >= 180
+                    and end_i <= min(int(play_end) - 80, duration_ms - 80)
+                    and end_i + 350 < next_same_t
+                    and is_hold_path_clear(chosen_side, t_i, end_i, pre_pad=90, post_pad=180)
+                ):
+                    side_notes.append({
+                        "id": "",
+                        "timeMs": t_i,
+                        "lane": chosen_side,
+                        "type": "side_hold",
+                        "endMs": end_i,
+                    })
+                    side_hold_count += 1
+                    made_hold = True
+        if not made_hold:
+            side_notes.append({
+                "id": "",
+                "timeMs": t_i,
+                "lane": chosen_side,
+                "type": "side",
+            })
+
+    out = list(main_notes) + side_notes
+    out.sort(key=lambda n: (int(n["timeMs"]), str(n["lane"]), str(n.get("type", "tap"))))
+    for i, n in enumerate(out, 1):
+        n["id"] = f"n{i}"
+    return out
+
+
 def generate_pc_chart(
     features: dict,
     hop_ms: float,
@@ -667,7 +1000,6 @@ def generate_pc_chart(
     # 状态变量
     last_lane = 0
     last_t_ms = -99999.0
-    last_side_ms = -99999.0
     last_hold_ms = -99999.0
     last_chord_ms = -99999.0
     last_vibro_end = -99999.0
@@ -681,7 +1013,6 @@ def generate_pc_chart(
             if ws <= t_ms <= we:
                 return True
         return False
-    side_toggle = 0
     prev_pitch = 0.5
     stair_dir = 1
     stair_mode_remaining = 0
@@ -945,28 +1276,6 @@ def generate_pc_chart(
                 prev_slot_placed = False
                 continue
 
-            # 侧轨（L/R）：仅 MAXIMUM / SC 开放，NORMAL / HARD 不放置任何侧轨键
-            if spec["allow_side"] and (
-                (is_sec_head and sec_label in ("chorus", "pre-chorus", "bridge") and t_ms - last_side_ms >= 2200.0)
-                or (
-                    diff in ("MAXIMUM", "SC")
-                    and is_downbeat
-                    and (k_e > 0.36 or hh_e > 0.38)
-                    and t_ms - last_side_ms >= (1500.0 if diff == "SC" else 2600.0)
-                )
-                or (diff == "SC" and is_chorus and slot == 8 and hh_e > 0.30 and t_ms - last_side_ms >= 1400.0)
-            ):
-                sl = "L" if side_toggle % 2 == 0 else "R"
-                side_toggle += 1
-                # 高能长音处放 side_hold
-                if spec["allow_side_hold"] and is_downbeat and (b_sus >= 0.52 or v_sus >= 0.58) and hold_ratio_ok():
-                    sh_len = beat_ms * (2.0 if diff != "SC" else 1.5)
-                    if tl.add(sl, int(round(t_ms)), "side_hold", int(round(t_ms + sh_len))):
-                        last_side_ms = t_ms + sh_len
-                else:
-                    if tl.add(sl, int(round(t_ms)), "side"):
-                        last_side_ms = t_ms
-
             free = tl.free_lanes(int(round(t_ms)), pad=lane_min_dt)
             if not free:
                 continue
@@ -1188,6 +1497,21 @@ def generate_pc_chart(
         dt_limit=145,
         protected_windows=vibro_windows if diff == "SC" else None,
     )
+    # 主轨完成抗 DNA 与 rapid_run 修整后，统一投放极致克制且避让同侧主轨的侧键
+    notes = place_restrained_pc_sides(
+        notes,
+        mode=mode,
+        diff=diff,
+        features=features,
+        hop_ms=hop_ms,
+        bpm=bpm,
+        offset_ms=offset_ms,
+        duration_ms=duration_ms,
+        sections=sections,
+        play_start=play_start,
+        play_end=play_end,
+        rng=rng,
+    )
     if diff in ("NORMAL", "HARD"):
         assert all(n.get("type") not in ("side", "side_hold") for n in notes), (
             f"PC {mode} {diff} must never contain side tracks!"
@@ -1245,7 +1569,7 @@ def generate_pc_chart(
         vib_tag = "，Boss 段含克制短 Vibro" if stats["vibros"] > 0 else ""
         comment = (
             f"【特制 PC {mode} SC · Lv.{constant:.1f}】4 轨剥离重制硬核谱面（{features.get('backend', 'stem')}）："
-            f"JS/HS/Chordjack、音高折返楼梯、双押 Hold 与侧轨强袭{vib_tag}，"
+            f"JS/HS/Chordjack、音高折返楼梯、双押 Hold 与克制侧轨重拍点缀{vib_tag}，"
             f"平均 {stats['avgNps']:.2f} / 1s 峰值 {stats['peak1s']} NPS。{pat_note}{sv_note}"
         )
 

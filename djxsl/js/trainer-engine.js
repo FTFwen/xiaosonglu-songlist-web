@@ -1731,6 +1731,7 @@ export class PatternTrainerSession {
       if (n.isJudged) continue;
       if (n.state === 'pending' && tMs - n.timeStartMs > missMs) {
         n.state = 'missed';
+        n.releaseMs = n.timeStartMs;
         n.isJudged = true;
         n.judgePct = 0;
         if (!isSideLane(n.lane) || this.judge.strictSideBreak) {
@@ -1861,6 +1862,7 @@ export class PatternTrainerSession {
       // 提前松手判定（与主游戏一致：尾判宽容至尾端前 140ms）
       if (n.timeEndMs - tMs > 140) {
         n.state = 'released_early';
+        n.releaseMs = Math.max(n.timeStartMs, Math.min(n.timeEndMs, tMs));
         n.isJudged = true;
         n.judgePct = 0;
         const ev = this.judge.recordBreak(n.lane);

@@ -15,7 +15,7 @@ import {
   evaluatePatternDifficulty,
   isSideLane,
   loadTrainerHistory,
-} from './trainer-engine.js?v=4';
+} from './trainer-engine.js?v=5';
 
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -962,10 +962,17 @@ export class TrainerViewController {
 
       const noteH = persp.active ? 16 : 12;
       for (const n of this.session.activeNotes) {
-        if (n.state === 'hit' || n.state === 'missed' || n.state === 'released_early') continue;
-        const yHead = g.judgeY - (n.timeStartMs - tMs) * pxPerMs;
+        const isHold = n.type === 'hold' || n.type === 'side_hold';
+        const isDimmedHold = isHold && (n.state === 'missed' || n.state === 'released_early');
+        if (n.state === 'hit' || (!isDimmedHold && (n.state === 'missed' || n.state === 'released_early'))) continue;
+
+        const headMs = n.state === 'released_early'
+          ? Math.max(n.timeStartMs, Math.min(n.timeEndMs, n.releaseMs ?? n.timeStartMs))
+          : n.timeStartMs;
+        const yHead = n.state === 'holding' ? g.judgeY : (g.judgeY - (headMs - tMs) * pxPerMs);
         const yTail = g.judgeY - (n.timeEndMs - tMs) * pxPerMs;
-        if (yTail > g.judgeY + 24 || yHead < g.top - 24) continue;
+        const bottomClipY = isDimmedHold ? (cssH + 24) : (g.judgeY + 24);
+        if (yTail > bottomClipY || yHead < g.top - 24) continue;
 
         let nx = g.left;
         let nw = g.laneW;
@@ -973,16 +980,38 @@ export class TrainerViewController {
         else if (n.lane === TRAINER_SIDE_R) { nx = g.sideRightX + 2; nw = g.sideW - 4; }
         else { nx = g.left + n.lane * g.laneW + 2; nw = g.laneW * (n.span || 1) - 4; }
 
-        const isHold = n.type === 'hold' || n.type === 'side_hold';
+        if (isDimmedHold) {
+          const topY = Math.max(g.top, yTail);
+          const botY = Math.min(cssH + 24, yHead);
+          const bodyX = nx + 4;
+          const bodyW = Math.max(6, nw - 8);
+          if (botY > topY) {
+            ctx.fillStyle = 'rgba(94, 102, 114, 0.48)';
+            ctx.fillRect(bodyX, topY, bodyW, botY - topY);
+            ctx.strokeStyle = 'rgba(150, 158, 170, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(bodyX, topY, bodyW, botY - topY);
+          }
+          if (yTail >= g.top - 6 && yTail <= cssH + 16) {
+            ctx.fillStyle = 'rgba(150, 158, 170, 0.55)';
+            ctx.fillRect(bodyX - 1, yTail - 1.5, bodyW + 2, 3);
+          }
+          if (yHead >= g.top - 10 && yHead <= cssH + 16) {
+            ctx.fillStyle = 'rgba(150, 158, 170, 0.55)';
+            ctx.fillRect(nx + 2, yHead - 2.5, Math.max(8, nw - 4), 5);
+          }
+          continue;
+        }
+
         if (isHold) {
           const topY = Math.max(g.top, yTail);
-          const botY = Math.min(g.judgeY, n.state === 'holding' ? g.judgeY : yHead);
+          const botY = Math.min(g.judgeY, yHead);
           if (botY > topY) {
             ctx.fillStyle = isSideLane(n.lane) ? 'rgba(245, 158, 11, 0.65)' : 'rgba(114, 194, 179, 0.72)';
             ctx.fillRect(nx + 4, topY, Math.max(6, nw - 8), botY - topY);
           }
         }
-        const headY = n.state === 'holding' ? g.judgeY : yHead;
+        const headY = yHead;
         if (headY >= g.top - 10 && headY <= g.judgeY + 18) {
           ctx.fillStyle = isSideLane(n.lane) ? '#f59e0b'
             : n.type === 'catch' ? '#34d399'

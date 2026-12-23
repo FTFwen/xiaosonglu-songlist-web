@@ -67,6 +67,7 @@ import {
   TrainerPatternGenerator,
   TrainerTimingClock,
   TrainerJudgeEngine,
+  PatternTrainerSession,
 } from '../../djxsl/js/trainer-engine.js';
 import { onRequestGet as favGet, onRequestPut as favPut } from '../../functions/api/fav/[name].js';
 import {
@@ -1155,7 +1156,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
   assert.match(djHtml, /href="style\.css\?v=38"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=42"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=43"/);
   assert.match(djHtml, /id="trainerVoicePackSelect"/);
   assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
@@ -1212,9 +1213,12 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（v0.7：chart-schema.js?v=12，game-engine.js?v=29，trainer-view.js?v=4）
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=29'/);
-  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=6'/);
+  // main.js / index.html / trainer-view.js 静态版本号契约（v0.8：game-engine.js?v=30，trainer-view.js?v=7，trainer-engine.js?v=5，main.js?v=43）
+  const djTrainerView = await readFile(new URL('djxsl/js/trainer-view.js', root), 'utf8');
+  assert.match(djHtml, /src="js\/main\.js\?v=43"/);
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=30'/);
+  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=7'/);
+  assert.match(djTrainerView, /from\s+'\.\/trainer-engine\.js\?v=5'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=12'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=9'/);
@@ -2045,4 +2049,325 @@ test('v0.7 Xiaosonglu trainer voice pack assets, harmony mapping, and graceful n
   ta.playBeat(0, false, 0);
   ta.playHit(false, false, false, 0, 4, 0);
   ta.playHit(true, false, false, 100, 4, 0);
+});
+
+test('v0.8 restrained PC side track budget, cooldown gap, and same-hand ±85ms collision-free audit', async () => {
+  const packFiles = (await readdir(new URL('djxsl/charts/packs/', root)))
+    .filter((f) => /^pc-\d+\.json$/.test(f))
+    .sort();
+  assert.equal(packFiles.length, 16, 'must have 16 PC shard packs');
+  const scFiles = (await readdir(new URL('djxsl/charts/', root)))
+    .filter((f) => /^sc-.+\.json$/.test(f))
+    .sort();
+  assert.equal(scFiles.length, 26, 'must have 26 standalone PC SC charts');
+
+  const limits = {
+    '4B:MAXIMUM': { maxSides: 10, minGapMs: 7500 },
+    '6B:MAXIMUM': { maxSides: 12, minGapMs: 6500 },
+    '4B:SC': { maxSides: 18, minGapMs: 4800 },
+    '6B:SC': { maxSides: 20, minGapMs: 4200 },
+  };
+
+  let checkedPcCharts = 0;
+  let totalCheckedSides = 0;
+  let sameHandCollisions = 0;
+
+  const auditPcChart = (label, rawChart) => {
+    const ch = normalizeChart(rawChart);
+    if (ch.platform !== 'pc') return;
+    checkedPcCharts += 1;
+    const sides = ch.notes
+      .filter((n) => n.type === 'side' || n.type === 'side_hold')
+      .sort((a, b) => a.timeMs - b.timeMs);
+
+    if (ch.difficulty === 'NORMAL' || ch.difficulty === 'HARD') {
+      assert.equal(sides.length, 0, `${label} NM/HD must have 0 side notes, got ${sides.length}`);
+      return;
+    }
+
+    const key = `${ch.mode}:${ch.difficulty}`;
+    const lim = limits[key];
+    assert.ok(lim, `unexpected PC chart key ${key} for ${label}`);
+    assert.ok(
+      sides.length <= lim.maxSides,
+      `${label} (${key}) side count ${sides.length} exceeds restrained cap ${lim.maxSides}`
+    );
+
+    const lc = ch.mode === '6B' ? 6 : 4;
+    const half = lc / 2;
+    const mainNotes = ch.notes.filter((n) => typeof n.lane === 'number');
+
+    for (let i = 1; i < sides.length; i++) {
+      const gap = sides[i].timeMs - sides[i - 1].timeMs;
+      assert.ok(
+        gap >= lim.minGapMs - 2,
+        `${label} (${key}) side gap ${gap}ms < minGap ${lim.minGapMs}ms at ${sides[i].timeMs}ms`
+      );
+    }
+
+    for (const s of sides) {
+      totalCheckedSides += 1;
+      const isLeft = s.lane === 'L';
+      const sStart = s.timeMs;
+      const sEnd = s.type === 'side_hold' ? (s.endMs || s.timeMs) : s.timeMs;
+      for (const m of mainNotes) {
+        const mLeft = m.lane < half;
+        if (mLeft !== isLeft) continue;
+        const mStart = m.timeMs;
+        const mEnd = m.type === 'hold' ? (m.endMs || m.timeMs) : m.timeMs;
+        if (mStart <= sEnd + 85 && mEnd >= sStart - 85) {
+          sameHandCollisions += 1;
+          break;
+        }
+      }
+    }
+  };
+
+  for (const file of packFiles) {
+    const pack = JSON.parse(await readFile(new URL(`djxsl/charts/packs/${file}`, root), 'utf8'));
+    for (const [cid, raw] of Object.entries(pack.charts || {})) {
+      auditPcChart(`${file}:${cid}`, raw);
+    }
+  }
+  for (const file of scFiles) {
+    const raw = JSON.parse(await readFile(new URL(`djxsl/charts/${file}`, root), 'utf8'));
+    auditPcChart(file, raw);
+  }
+
+  assert.equal(checkedPcCharts, 1470, 'must audit all 1470 PC charts');
+  assert.ok(totalCheckedSides > 0, 'PC MX/SC charts must retain restrained side accents');
+  assert.equal(sameHandCollisions, 0, `expected 0 same-hand ±85ms side collisions, found ${sameHandCollisions}`);
+});
+
+test('v0.8 failed holds (missed / early release / head BREAK) remain dimmed while scrolling past judgement line with zero double penalty', async () => {
+  const createTracingCanvas = () => {
+    const c = createMockCanvas();
+    const rawGetCtx = c.getContext.bind(c);
+    const baseCtx = rawGetCtx('2d');
+    const calls = { dimFills: 0 };
+    const origFillRect = baseCtx.fillRect.bind(baseCtx);
+    const origCreateLinear = baseCtx.createLinearGradient.bind(baseCtx);
+    baseCtx.createLinearGradient = (...args) => {
+      const grad = origCreateLinear(...args);
+      const origAdd = grad.addColorStop.bind(grad);
+      grad.addColorStop = (stop, color) => {
+        if (String(color).includes('76, 82, 92') || String(color).includes('112, 118, 128')) {
+          calls.dimFills += 1;
+        }
+        return origAdd(stop, color);
+      };
+      return grad;
+    };
+    baseCtx.fillRect = (...args) => {
+      const fs = String(baseCtx.fillStyle || '');
+      if (fs.includes('90, 96, 106') || fs.includes('148, 156, 168')) {
+        calls.dimFills += 1;
+      }
+      return origFillRect(...args);
+    };
+    c.getContext = () => baseCtx;
+    c._trace = calls;
+    return c;
+  };
+
+  await createEngineHarness(async ({ fakeAudioCtx }) => {
+    const sumCounts = (c) => c.j100 + c.j90 + c.j80 + c.j70 + c.j50 + c.j1 + c.brk + c.sideMiss;
+
+    // 1) 头部超时漏按（missed）：仅判 1 次 BREAK，变暗继续下落，直至尾部滑出屏幕后才停止绘制
+    {
+      const canvas = createTracingCanvas();
+      const engine = new DJMaxGameEngine({ canvas });
+      const chart = normalizeChart({
+        id: 'dim-hold-missed',
+        songId: 0,
+        mode: '4B',
+        durationMs: 10000,
+        notes: [{ id: 'h1', timeMs: 1000, lane: 1, type: 'hold', endMs: 2400 }],
+      });
+      engine.setChart(chart);
+      engine.ensureAudioContext();
+      engine.running = true;
+      engine.paused = false;
+      engine.audioStarted = true;
+      engine.currentSongMs = 1250; // > 1000 + JUDGE_WINDOW_MAX_MS(180)
+      engine.updateGameplay(0.016);
+
+      const h1 = engine.notesState[0];
+      assert.equal(h1.missed, true);
+      assert.equal(h1.tailDone, true);
+      assert.equal(h1.failMs, 1000);
+      assert.equal(engine._isHoldDimmed(h1), true);
+      assert.equal(engine.counts.brk, 1);
+      assert.equal(sumCounts(engine.counts), engine.judgedUnits);
+
+      canvas._trace.dimFills = 0;
+      engine.renderFrame();
+      assert.ok(canvas._trace.dimFills > 0, 'missed hold must still render in dimmed gray style while on screen');
+
+      // 继续推进至长条中段与尾端后，绝不追加第二次 BREAK
+      engine.currentSongMs = 2000;
+      engine.updateGameplay(0.016);
+      assert.equal(engine.counts.brk, 1, 'missed hold must never trigger duplicate BREAK');
+      canvas._trace.dimFills = 0;
+      engine.renderFrame();
+      assert.ok(canvas._trace.dimFills > 0, 'missed hold must keep rendering until tail exits screen');
+
+      // 尾部彻底滚出屏幕底部后停止绘制
+      engine.currentSongMs = 6000;
+      engine.updateGameplay(0.016);
+      assert.equal(engine.counts.brk, 1);
+      canvas._trace.dimFills = 0;
+      engine.renderFrame();
+      assert.equal(canvas._trace.dimFills, 0, 'missed hold should stop drawing once tail scrolls off screen');
+    }
+
+    // 2) 中途提前松手（releasedEarly）：hold & side_hold 均记录 failMs 并以暗灰继续下落、零重复扣分
+    {
+      const canvas = createTracingCanvas();
+      const engine = new DJMaxGameEngine({ canvas });
+      const chart = normalizeChart({
+        id: 'dim-hold-early-release',
+        songId: 0,
+        mode: '4B',
+        durationMs: 10000,
+        notes: [
+          { id: 'h1', timeMs: 1000, lane: 1, type: 'hold', endMs: 2600 },
+          { id: 'sh1', timeMs: 1000, lane: 'L', type: 'side_hold', endMs: 2600 },
+        ],
+      });
+      engine.setChart(chart);
+      engine.ensureAudioContext();
+      engine.running = true;
+      engine.paused = false;
+      engine.audioStarted = true;
+      engine.startSongMs = 1000;
+      engine.startCtxTime = 0;
+      fakeAudioCtx.currentTime = 0;
+      engine.handleLanePress(1);
+      engine.handleLanePress('L');
+      fakeAudioCtx.currentTime = 0.5; // 1500ms 提前松手
+      engine.handleLaneRelease(1);
+      engine.handleLaneRelease('L');
+
+      const [h1, sh1] = engine.notesState;
+      assert.equal(h1.releasedEarly, true);
+      assert.equal(sh1.releasedEarly, true);
+      assert.ok(h1.failMs >= 1490 && h1.failMs <= 1510, `expected h1.failMs ~1500, got ${h1.failMs}`);
+      assert.ok(sh1.failMs >= 1490 && sh1.failMs <= 1510, `expected sh1.failMs ~1500, got ${sh1.failMs}`);
+      assert.equal(engine._isHoldDimmed(h1), true);
+      assert.equal(engine._isHoldDimmed(sh1), true);
+      assert.equal(engine.counts.brk, 1);
+      assert.equal(engine.counts.sideMiss, 1);
+      assert.equal(sumCounts(engine.counts), engine.judgedUnits);
+
+      engine.currentSongMs = 1800;
+      engine.updateGameplay(0.016);
+      assert.equal(engine.counts.brk, 1);
+      assert.equal(engine.counts.sideMiss, 1);
+      canvas._trace.dimFills = 0;
+      engine.renderFrame();
+      assert.ok(canvas._trace.dimFills >= 2, 'both early-released hold and side_hold must render in dimmed gray');
+    }
+
+    // 3) 起按直接判 BREAK（headBroken）：同样变暗下落，不重复扣分
+    {
+      const canvas = createTracingCanvas();
+      const engine = new DJMaxGameEngine({ canvas });
+      const chart = normalizeChart({
+        id: 'dim-hold-head-broken',
+        songId: 0,
+        mode: '4B',
+        durationMs: 10000,
+        notes: [{ id: 'h1', timeMs: 1000, lane: 2, type: 'hold', endMs: 2600 }],
+      });
+      engine.setChart(chart);
+      engine.ensureAudioContext();
+      engine.running = true;
+      engine.paused = false;
+      engine.audioStarted = true;
+      engine.startSongMs = 1000;
+      engine.startCtxTime = 0;
+      fakeAudioCtx.currentTime = 0.165; // abs=165ms -> BREAK (150..180ms)
+      engine.handleLanePress(2);
+
+      const h1 = engine.notesState[0];
+      assert.equal(h1.headBroken, true);
+      assert.equal(h1.tailDone, true);
+      assert.equal(engine._isHoldDimmed(h1), true);
+      assert.equal(engine.counts.brk, 1);
+      engine.currentSongMs = 1600;
+      engine.updateGameplay(0.016);
+      assert.equal(engine.counts.brk, 1, 'headBroken hold must never trigger duplicate BREAK');
+      canvas._trace.dimFills = 0;
+      engine.renderFrame();
+      assert.ok(canvas._trace.dimFills > 0, 'headBroken hold must continue rendering in dimmed gray');
+    }
+
+    // 4) 正常按完的长条（tailDone && !_isHoldDimmed）：到尾端正常消失，不画暗灰
+    {
+      const canvas = createTracingCanvas();
+      const engine = new DJMaxGameEngine({ canvas });
+      const chart = normalizeChart({
+        id: 'normal-hold-complete',
+        songId: 0,
+        mode: '4B',
+        durationMs: 10000,
+        notes: [{ id: 'h1', timeMs: 1000, lane: 0, type: 'hold', endMs: 1800 }],
+      });
+      engine.setChart(chart);
+      engine.ensureAudioContext();
+      engine.running = true;
+      engine.paused = false;
+      engine.audioStarted = true;
+      engine.startSongMs = 1000;
+      engine.startCtxTime = 0;
+      fakeAudioCtx.currentTime = 0;
+      engine.handleLanePress(0);
+      engine.currentSongMs = 1850;
+      engine.updateGameplay(0.016);
+
+      const h1 = engine.notesState[0];
+      assert.equal(h1.tailDone, true);
+      assert.equal(engine._isHoldDimmed(h1), false);
+      canvas._trace.dimFills = 0;
+      engine.renderFrame();
+      assert.equal(canvas._trace.dimFills, 0, 'completed hold must vanish normally without dimmed fill');
+    }
+  });
+
+  // 5) 键型练习引擎 PatternTrainerSession 长条漏按与提前松手均写入 releaseMs 且不重复扣分
+  {
+    const session = new PatternTrainerSession();
+    session.start({ platform: 'pc', keyMode: 4, patternId: 'side_hold_mix', bpm: 120 });
+    const now = session.clock.getCachedTimeMs();
+    const missedHold = {
+      id: 'th-miss', lane: 0, type: 'hold', span: 1,
+      timeStartMs: now + 200, timeEndMs: now + 1200,
+      state: 'pending', isJudged: false,
+    };
+    const earlyHold = {
+      id: 'th-early', lane: 1, type: 'hold', span: 1,
+      timeStartMs: now + 200, timeEndMs: now + 1400,
+      state: 'holding', isJudged: false,
+    };
+    session.activeNotes = [missedHold, earlyHold];
+    // 模拟时间推进使 missedHold 超时漏按、earlyHold 在中段提前松手
+    session.clock._cachedTimeMs = now + 500;
+    session.clock.tick = () => now + 500;
+    session.tick(500);
+    assert.equal(missedHold.state, 'missed');
+    assert.equal(missedHold.releaseMs, missedHold.timeStartMs);
+    assert.equal(missedHold.isJudged, true);
+
+    const breaksAfterMiss = session.judge.breaks;
+    session.handleLaneRelease(1);
+    assert.equal(earlyHold.state, 'released_early');
+    assert.equal(earlyHold.releaseMs, now + 500);
+    assert.equal(earlyHold.isJudged, true);
+    assert.equal(session.judge.breaks, breaksAfterMiss + 1);
+
+    // 再次 tick 不重复扣分
+    session.tick(800);
+    assert.equal(session.judge.breaks, breaksAfterMiss + 1);
+  }
 });

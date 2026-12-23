@@ -804,6 +804,8 @@ export class DJMaxGameEngine {
           missed: false,
           holding: false,
           releasedEarly: false,
+          headBroken: false,
+          failMs: null,
           tailDone: n.type !== 'hold' && n.type !== 'side_hold',
         };
       });
@@ -1173,14 +1175,19 @@ export class DJMaxGameEngine {
         bestNote.holding = true;
         this.activeHolds.set(lane, bestNote);
       } else {
-        // 起按已 BREAK：直接完结，绝不再追加第二次 BREAK
+        // 起按已 BREAK：进入变暗下落态并直接完结，绝不再追加第二次 BREAK
+        bestNote.headBroken = true;
+        bestNote.failMs = bestNote.timeMs;
         bestNote.tailDone = true;
       }
     }
   }
 
-  penalizeHoldEarlyRelease(hold) {
+  penalizeHoldEarlyRelease(hold, releaseMs = null) {
     if (!hold || hold.tailDone || hold.releasedEarly) return;
+    const rawFailMs = Number.isFinite(releaseMs) ? releaseMs : (this.getClockMs() - this.userOffsetMs);
+    const endBound = Number.isFinite(hold.endMs) ? hold.endMs : hold.timeMs;
+    hold.failMs = Math.max(hold.timeMs, Math.min(endBound, rawFailMs));
     hold.releasedEarly = true;
     hold.tailDone = true;
     hold.holding = false;
@@ -1230,7 +1237,7 @@ export class DJMaxGameEngine {
       if (judgeTime >= hold.endMs - HOLD_TAIL_FORGIVENESS_MS) {
         hold.tailDone = true;
       } else {
-        this.penalizeHoldEarlyRelease(hold);
+        this.penalizeHoldEarlyRelease(hold, judgeTime);
       }
     }
   }
@@ -1600,6 +1607,8 @@ export class DJMaxGameEngine {
         bestNote.pointerId = pointerId;
         this.activeHolds.set(bestNote.id, bestNote);
       } else {
+        bestNote.headBroken = true;
+        bestNote.failMs = bestNote.timeMs;
         bestNote.tailDone = true;
       }
     }
@@ -1617,7 +1626,7 @@ export class DJMaxGameEngine {
           if (judgeTime >= hold.endMs - HOLD_TAIL_FORGIVENESS_MS) {
             hold.tailDone = true;
           } else {
-            this.penalizeHoldEarlyRelease(hold);
+            this.penalizeHoldEarlyRelease(hold, judgeTime);
           }
         }
       }
@@ -2214,6 +2223,7 @@ export class DJMaxGameEngine {
           );
         }
         if (n.type === 'hold' || n.type === 'side_hold') {
+          n.failMs = n.timeMs;
           n.tailDone = true;
         }
       } else if ((n.type === 'hold' || n.type === 'side_hold') && n.headJudged && !n.tailDone) {
@@ -3380,7 +3390,11 @@ export class DJMaxGameEngine {
     ctx.restore();
   }
 
-  _drawStyledHoldBody(ctx, lx, topY, lw, bodyH, yHead, capH, holding, releasedEarly, isSideHold, theme, holdStyle, now, noteSkin = this.noteSkin) {
+  _isHoldDimmed(note) {
+    return Boolean(note && (note.missed || note.releasedEarly || note.headBroken));
+  }
+
+  _drawStyledHoldBody(ctx, lx, topY, lw, bodyH, yHead, capH, holding, isDimmed, isSideHold, theme, holdStyle, now, noteSkin = this.noteSkin, showHeadCap = true) {
     const baseFill = isSideHold
       ? (holding ? theme.sideHoldActive : theme.sideHoldBody)
       : (holding ? theme.holdBodyActive : theme.holdBody);
@@ -3391,9 +3405,49 @@ export class DJMaxGameEngine {
     const hasRadial = typeof ctx.createRadialGradient === 'function';
 
     ctx.save();
-    if (releasedEarly) ctx.globalAlpha = 0.28;
-    else if (!holding) ctx.globalAlpha = 0.78; // 中低透明度防遮挡
-    else ctx.globalAlpha = 0.92;
+    const baseAlpha = Number.isFinite(ctx.globalAlpha) ? ctx.globalAlpha : 1;
+    if (isDimmed) {
+      // 失活/漏按/提前松手/起按 BREAK 长条：静止低饱和暗灰继续随谱下落，不放流光/脉冲/光晕，天然兼容 prefers-reduced-motion
+      ctx.globalAlpha = baseAlpha * 0.56;
+      if (hasLinear) {
+        const dimGrad = ctx.createLinearGradient(lx, topY, lx + lw, topY);
+        dimGrad.addColorStop(0, 'rgba(76, 82, 92, 0.34)');
+        dimGrad.addColorStop(0.5, 'rgba(112, 118, 128, 0.48)');
+        dimGrad.addColorStop(1, 'rgba(76, 82, 92, 0.34)');
+        ctx.fillStyle = dimGrad;
+      } else {
+        ctx.fillStyle = 'rgba(90, 96, 106, 0.44)';
+      }
+      ctx.fillRect(lx, topY, lw, bodyH);
+
+      // 居中极淡细线
+      ctx.fillStyle = 'rgba(176, 184, 196, 0.22)';
+      ctx.fillRect(lx + lw * 0.5 - 1, topY, 2, bodyH);
+
+      // 双侧暗灰边轨
+      ctx.fillStyle = 'rgba(148, 156, 168, 0.50)';
+      ctx.fillRect(lx, topY, 2, bodyH);
+      ctx.fillRect(lx + lw - 2, topY, 2, bodyH);
+
+      // 低调暗灰尾帽（无白高光，保留明确收尾边界辅助读谱）
+      if (bodyH > 12 && topY < yHead - 8) {
+        const tailCapH = Math.max(3, capH * 0.36);
+        ctx.fillStyle = 'rgba(148, 156, 168, 0.52)';
+        ctx.fillRect(lx - 1, topY - tailCapH * 0.5, lw + 2, tailCapH);
+      }
+
+      // 柔和暗灰残断端边（仅在底边裁剪范围内绘制）
+      if (showHeadCap) {
+        const brokenCapH = Math.max(3.5, capH * 0.42);
+        ctx.fillStyle = 'rgba(148, 156, 168, 0.52)';
+        ctx.fillRect(lx - 1.5, yHead - brokenCapH * 0.5, lw + 3, brokenCapH);
+      }
+
+      ctx.restore();
+      return;
+    }
+
+    ctx.globalAlpha = baseAlpha * (holding ? 0.92 : 0.78); // 未按中低透明度防遮挡
 
     if (holdStyle === 'pulse') {
       // 霓虹脉冲：半透明主体 + 居中激光芯 + 向上流动光节 + 双侧霓虹边
@@ -3488,7 +3542,7 @@ export class DJMaxGameEngine {
       ctx.fillRect(lx + lw - 2, topY, 2, bodyH);
     }
 
-    if (!releasedEarly) {
+    if (!isDimmed) {
       const headCx = lx + lw * 0.5;
       const isCircleSkin = noteSkin === 'circle' && !isSideHold;
 
@@ -3773,23 +3827,30 @@ export class DJMaxGameEngine {
 
     // （侧键高亮预警已移至最上层：所有音符、长条、粒子绘制完成后渲染，避免被长条遮挡）
 
-    // 绘制独立左右外侧轨飞翼长按（side_hold，无尾判）
+    // 绘制独立左右外侧轨飞翼长按（side_hold，无尾判；失活后变暗灰继续随谱下落至底边）
     if (!geo.isM8) {
       for (const n of this.notesState) {
-        if (n.type !== 'side_hold' || n.tailDone || n.missed) continue;
-        const headT = n.holding ? Math.max(visualSongMs, n.timeMs) : n.timeMs;
+        const isDimmed = this._isHoldDimmed(n);
+        if (n.type !== 'side_hold' || (n.tailDone && !isDimmed)) continue;
+        const headT = n.holding
+          ? Math.max(visualSongMs, n.timeMs)
+          : (n.releasedEarly && Number.isFinite(n.failMs)
+            ? Math.max(n.timeMs, Math.min(n.endMs, n.failMs))
+            : n.timeMs);
         const yHead = yOf(headT);
         const yTail = yOf(n.endMs);
-        if (yTail > H + 20 || yHead < -40) continue;
-        const visA = this._noteVisibilityAlpha(yHead, laneTopY, geo.judgeY);
+        if (yTail > H + 30 || yHead < -40) continue;
+        const visA = this._noteVisibilityAlpha(isDimmed ? Math.min(yHead, geo.judgeY) : yHead, laneTopY, geo.judgeY);
         if (visA <= 0.01) continue;
         const sx = (n.lane === 'L' ? geo.sideLeftX : geo.sideRightX) + 4;
         const sw = Math.max(12, geo.sideW - 8);
-        const topY = Math.min(yHead, yTail);
-        const bodyH = Math.max(10, Math.abs(yHead - yTail));
+        const drawHeadY = Math.min(yHead, H + 30);
+        const topY = Math.min(drawHeadY, yTail);
+        const bodyH = Math.max(8, Math.abs(drawHeadY - yTail));
+        const showHeadCap = yHead <= H + 16;
         ctx.save();
         if (visA < 0.999) ctx.globalAlpha = visA;
-        this._drawStyledHoldBody(ctx, sx, topY, sw, bodyH, yHead, 13, n.holding, n.releasedEarly, true, theme, holdStyle, now, noteSkin);
+        this._drawStyledHoldBody(ctx, sx, topY, sw, bodyH, yHead, 13, n.holding, isDimmed, true, theme, holdStyle, now, noteSkin, showHeadCap);
         ctx.restore();
       }
 
@@ -3915,20 +3976,27 @@ export class DJMaxGameEngine {
       ctx.restore();
     }
 
-    // 绘制 Hold 长条（支持 4 套长条样式，M8 支持 span 1..3，兼容 Hidden/Sudden）
+    // 绘制 Hold 长条（支持 4 套长条样式，M8 支持 span 1..3，兼容 Hidden/Sudden；失活后变暗灰继续随谱下落至底边）
     for (const n of this.notesState) {
-      if (n.type !== 'hold' || n.tailDone || n.missed) continue;
+      const isDimmed = this._isHoldDimmed(n);
+      if (n.type !== 'hold' || (n.tailDone && !isDimmed)) continue;
       const span = geo.isM8 ? Math.max(1, Number(n.span) || 1) : 1;
-      const headT = n.holding ? Math.max(visualSongMs, n.timeMs) : n.timeMs;
+      const headT = n.holding
+        ? Math.max(visualSongMs, n.timeMs)
+        : (n.releasedEarly && Number.isFinite(n.failMs)
+          ? Math.max(n.timeMs, Math.min(n.endMs, n.failMs))
+          : n.timeMs);
       const yHead = yOf(headT);
       const yTail = yOf(n.endMs);
-      if (yTail > H + 20 || yHead < -40) continue;
-      const visA = this._noteVisibilityAlpha(yHead, laneTopY, geo.judgeY);
+      if (yTail > H + 30 || yHead < -40) continue;
+      const visA = this._noteVisibilityAlpha(isDimmed ? Math.min(yHead, geo.judgeY) : yHead, laneTopY, geo.judgeY);
       if (visA <= 0.01) continue;
       const lx = geo.left + n.lane * geo.laneW + 6;
       const lw = geo.laneW * span - 12;
-      const topY = Math.min(yHead, yTail);
-      const bodyH = Math.max(8, Math.abs(yHead - yTail));
+      const drawHeadY = Math.min(yHead, H + 30);
+      const topY = Math.min(drawHeadY, yTail);
+      const bodyH = Math.max(8, Math.abs(drawHeadY - yTail));
+      const showHeadCap = yHead <= H + 16;
       ctx.save();
       if (visA < 0.999) ctx.globalAlpha = visA;
       const holdTheme = isStyledM8
@@ -3941,7 +4009,7 @@ export class DJMaxGameEngine {
           }
         : theme;
       const effHoldStyle = isStyledM8 ? (mPal.noteStyle === 'halo-glass' ? 'crystal' : 'ribbon') : holdStyle;
-      this._drawStyledHoldBody(ctx, lx, topY, lw, bodyH, yHead, 12 * noteScaleY, n.holding, n.releasedEarly, false, holdTheme, effHoldStyle, now, noteSkin);
+      this._drawStyledHoldBody(ctx, lx, topY, lw, bodyH, yHead, 12 * noteScaleY, n.holding, isDimmed, false, holdTheme, effHoldStyle, now, noteSkin, showHeadCap);
       ctx.restore();
     }
 
