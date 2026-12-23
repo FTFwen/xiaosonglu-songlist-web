@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +19,7 @@
         <img src="../assets/xiaosonglu-logo.png" alt="" class="brand-logo" width="32" height="32">
       </div>
       <span class="brand-title">DJ.xsl</span>
-      <span class="brand-badge">小松绿音游 · v0.4</span>
+      <span class="brand-badge">小松绿音游 · v0.5</span>
     </div>
 
     <nav class="mode-nav" aria-label="功能切换">
@@ -27,7 +27,7 @@
       <button type="button" class="mode-btn" data-view="play">游玩模式</button>
       <button type="button" class="mode-btn" data-view="editor">谱面编辑器</button>
       <button type="button" class="mode-btn" data-view="rank">排行与段位</button>
-      <button type="button" class="mode-btn pc-only-nav" data-view="theme">主题与外观</button>
+      <button type="button" class="mode-btn" data-view="theme">主题与外观</button>
     </nav>
 
     <div class="topbar-meta">
@@ -262,6 +262,11 @@
     <section class="view-panel" id="view-play" aria-label="游玩模式">
       <div class="play-stage" id="playStage">
         <div class="play-bg-layer" id="playBgLayer" aria-hidden="true"></div>
+        <div class="pc-mv-lyrics-layer is-empty" id="pcMvLyricsLayer" aria-hidden="true">
+          <div class="pc-mv-lyric-main" id="pcLyricCurrent"></div>
+          <div class="pc-mv-lyric-sub" id="pcLyricNext"></div>
+        </div>
+        <div class="play-bg-person" id="playBgPerson" aria-hidden="true"></div>
         <div class="play-bg-scrim" id="playBgScrim" aria-hidden="true"></div>
 
         <canvas id="gameCanvas" aria-label="DJ.xsl 音游游玩画布"></canvas>
@@ -351,6 +356,19 @@
               <span>判定偏移（Offset）: <strong id="mobileOffsetValue">0 ms</strong></span>
               <input type="range" id="mobileOffsetRange" min="-200" max="200" step="5" value="0">
             </label>
+            <label class="setting-row">
+              <span>舞台主题</span>
+              <select class="field-select compact-select" id="mobileThemeQuickSelect" aria-label="手机舞台主题">
+                <option value="mobile-minimal">极简森系（默认）</option>
+                <option value="mobile-forest-firefly">森系萤火物语</option>
+                <option value="mobile-halo-horizon">星穹全息终端</option>
+                <option value="mobile-starlit-grand">星海钢琴沙龙</option>
+              </select>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="mobileLyricsSyncCheck" checked>
+              <span>舞台同步歌词字幕</span>
+            </label>
             <div class="mobile-pause-actions">
               <button type="button" class="btn btn-primary" id="mobileResumeBtn">继续游玩</button>
               <button type="button" class="btn" id="mobileRestartBtn">重新开始</button>
@@ -366,6 +384,18 @@
             <p class="overlay-sub key-summary-line" id="startKeySummary">
               4B: <strong>D F J K</strong> · 6B: <strong>S D F J K L</strong> · 左右侧轨：<strong>L⇧ / R⇧</strong>（漏按只扣准度不断连） · 支持<strong>多键同按长条（如 DF / JK）</strong>，按住至尾端满分，提前松手判 BREAK · 重音：主轨键（±48ms 宽判 + 2.2× Fever）
             </p>
+
+            <!-- 玩法修饰器快捷切换 -->
+            <div class="mod-bar-wrap">
+              <div class="mod-bar" id="startModBar" role="group" aria-label="玩法修饰器">
+                <button type="button" class="mod-pill" data-mod="mirror" aria-pressed="false" title="左右镜像反转">镜像 Mirror</button>
+                <button type="button" class="mod-pill" data-mod="random" aria-pressed="false" title="随机重排轨道（不计段位与榜单）">随机 Random</button>
+                <button type="button" class="mod-pill" data-mod="autoplay" aria-pressed="false" title="全自动演示看谱（不计分与段位）">演示 Auto</button>
+                <button type="button" class="mod-pill" data-mod="hidden" aria-pressed="false" title="判定线上方渐隐">渐隐 Hidden</button>
+                <button type="button" class="mod-pill" data-mod="sudden" aria-pressed="false" title="上方遮蔽晚现">晚现 Sudden</button>
+              </div>
+              <div class="mod-hint-line" id="startModHint" hidden></div>
+            </div>
 
             <!-- 同步的排位开关与过简单提示 -->
             <div class="ranked-toggle-box overlay-ranked-box" id="startRankedBox">
@@ -418,6 +448,7 @@
           <div class="overlay-card result-card">
             <div class="result-top-badges">
               <span class="new-record-badge" id="resultNewRecordBadge" hidden>NEW RECORD!</span>
+              <span class="sync-status-badge" id="resultModBadge" hidden></span>
               <span class="sync-status-badge" id="resultSyncBadge" hidden></span>
             </div>
             <h2 id="resultSongTitle">演奏结束</h2>
@@ -564,6 +595,21 @@
           <button type="button" class="btn btn-sm" id="editorImportBtn">导入 JSON 谱面…</button>
           <input type="file" id="editorImportFile" accept="application/json,.json" hidden>
         </div>
+
+        <div class="editor-section editor-community-box">
+          <div class="editor-section-title">☁ 上传自制谱（待审）</div>
+          <label class="field-label">
+            <span>谱师署名</span>
+            <input type="text" class="field-input" id="editorCharterInput" placeholder="例如：小松绿小粉丝" maxlength="24">
+          </label>
+          <label class="field-label">
+            <span>谱面简介（选填）</span>
+            <input type="text" class="field-input" id="editorRemarkInput" placeholder="例如：副歌双押练手 / 变速体验" maxlength="120">
+          </label>
+          <button type="button" class="btn btn-sm btn-primary" id="editorUploadCommunityBtn">☁ 上传至服务器等待审核</button>
+          <div class="editor-upload-status" id="editorUploadStatusText">上传后默认仅自己可见，待管理员审核通过后全服公开。</div>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnOpenCommunityReview">🛡 管理员审核社区谱面</button>
+        </div>
       </aside>
 
       <div class="editor-main">
@@ -696,7 +742,15 @@
 
         <div class="theme-studio-body">
           <div class="theme-config-pane">
-            <div class="theme-section-card">
+            <div class="theme-section-card mobile-only-block" id="mobileThemeSection">
+              <div class="theme-section-head">
+                <h3>手机横屏 M8 舞台皮肤</h3>
+                <span>默认极简 · 另含 3 套原画 1:1 主题</span>
+              </div>
+              <div class="theme-option-grid theme-preset-grid" id="mobileThemeGrid" role="radiogroup" aria-label="手机横屏 M8 舞台皮肤"></div>
+            </div>
+
+            <div class="theme-section-card pc-only-block">
               <div class="theme-section-head">
                 <h3>打歌机台主题</h3>
                 <span>6 套整套主题 · 一键联动底座 / Fever / 音符</span>
@@ -704,7 +758,7 @@
               <div class="theme-option-grid theme-preset-grid" id="themePresetGrid" role="radiogroup" aria-label="打歌机台主题"></div>
             </div>
 
-            <div class="theme-section-card">
+            <div class="theme-section-card pc-only-block">
               <div class="theme-section-head">
                 <h3>机台底座与键位仪表</h3>
                 <span>6 套造型 · 透明分层自适应 4B / 6B</span>
@@ -712,7 +766,7 @@
               <div class="theme-option-grid" id="deckStyleGrid" role="radiogroup" aria-label="机台底座与键位仪表"></div>
             </div>
 
-            <div class="theme-section-card">
+            <div class="theme-section-card pc-only-block">
               <div class="theme-section-head">
                 <h3>侧翼与 Fever 能量槽</h3>
                 <span>6 套创意 · 告别单一双直管</span>
@@ -720,7 +774,7 @@
               <div class="theme-option-grid" id="feverStyleGrid" role="radiogroup" aria-label="侧翼与 Fever 能量槽"></div>
             </div>
 
-            <div class="theme-section-card">
+            <div class="theme-section-card pc-only-block">
               <div class="theme-section-head">
                 <h3>掉落音符样式</h3>
                 <span>6 套双色精灵 · 外轨银白 / 内轨彩核</span>
@@ -728,7 +782,7 @@
               <div class="theme-option-grid" id="noteSkinGrid" role="radiogroup" aria-label="掉落音符样式"></div>
             </div>
 
-            <div class="theme-section-card">
+            <div class="theme-section-card pc-only-block">
               <div class="theme-section-head">
                 <h3>长条与滑块样式</h3>
                 <span>4 套纹理 · Hold / Side Hold</span>
@@ -736,7 +790,7 @@
               <div class="theme-option-grid" id="holdStyleGrid" role="radiogroup" aria-label="长条与滑块样式"></div>
             </div>
 
-            <div class="theme-section-card">
+            <div class="theme-section-card pc-only-block">
               <div class="theme-section-head">
                 <h3>侧键高亮预警风格</h3>
                 <span>4 套样式 · 最上层醒目提醒</span>
@@ -902,6 +956,22 @@
           <input type="range" id="hitVolumeRange" min="0" max="100" step="5" value="70">
         </label>
 
+        <div class="setting-row">
+          <div class="setting-inline-head">
+            <label for="hitsoundPackSelect">打击音效包</label>
+            <button type="button" class="btn btn-xs" id="btnPreviewHitsound">试听音效</button>
+          </div>
+          <select class="field-select compact-select" id="hitsoundPackSelect" aria-label="打击音效包">
+            <option value="auto">跟随当前机台主题（自动）</option>
+            <option value="forest-crisp">森系清脆 · Crisp Wood (Deemo)</option>
+            <option value="pjsk-flick">星光亮脆 · Bright Chime (PJSK/Cytus)</option>
+            <option value="osu-drum">鼓组重拍 · Taiko Drum (osu!/太鼓)</option>
+            <option value="arcade-micro">街机微动 · Micro Switch (IIDX/EZ2ON)</option>
+            <option value="piano-felt">钢琴毛毡 · Felt Hammer (钢琴厅)</option>
+            <option value="cyber-pulse">电音脉冲 · Cyber Pulse (DJMAX/Arcaea)</option>
+          </select>
+        </div>
+
         <label class="checkbox-row">
           <input type="checkbox" id="autoFeverCheck" checked>
           <span>Auto Fever（取消勾选后按 Space 触发）</span>
@@ -910,10 +980,42 @@
           <input type="checkbox" id="hitSoundCheck" checked>
           <span>按键打击音效</span>
         </label>
+        <div class="checkbox-inline-row">
+          <label class="checkbox-row">
+            <input type="checkbox" id="lyricsSyncCheck" checked>
+            <span>舞台同步歌词（MV 人物后方浮现）</span>
+          </label>
+          <div class="pc-lyrics-controls" aria-label="歌词时间偏移微调">
+            <button type="button" class="pc-lyric-nudge" id="btnLyricMinus" title="歌词提前 0.5 秒">-0.5s</button>
+            <span class="pc-lyric-offset" id="pcLyricOffsetLabel">+0.0s</span>
+            <button type="button" class="pc-lyric-nudge" id="btnLyricPlus" title="歌词延后 0.5 秒">+0.5s</button>
+          </div>
+        </div>
+        <div class="checkbox-inline-row">
+          <label class="checkbox-row">
+            <input type="checkbox" id="voiceEasterCheck" checked>
+            <span>小松绿语音彩蛋（结算/达成时播放）</span>
+          </label>
+          <button type="button" class="btn btn-xs" id="btnPreviewVoiceEaster">试听彩蛋</button>
+        </div>
         <label class="checkbox-row">
           <input type="checkbox" id="showJudgeHudCheck">
           <span>在左下角显示实时判定明细</span>
         </label>
+
+        <div class="setting-row">
+          <span class="settings-section-title" style="margin-top:6px;">玩法修饰器</span>
+          <div class="mod-bar" id="settingsModBar" role="group" aria-label="游玩设置修饰器">
+            <button type="button" class="mod-pill" data-mod="mirror" aria-pressed="false">镜像 Mirror</button>
+            <button type="button" class="mod-pill" data-mod="random" aria-pressed="false">随机 Random</button>
+            <button type="button" class="mod-pill" data-mod="autoplay" aria-pressed="false">演示 Auto</button>
+            <button type="button" class="mod-pill" data-mod="hidden" aria-pressed="false">渐隐 Hidden</button>
+            <button type="button" class="mod-pill" data-mod="sudden" aria-pressed="false">晚现 Sudden</button>
+          </div>
+          <span class="setting-scale-hint">Random 不计段位/榜单；AutoPlay 为演示模式不计分。</span>
+        </div>
+
+        <button type="button" class="btn btn-sm btn-ghost" id="btnOpenPcTutorial" style="margin-top:4px;">📖 查看 PC 新手键位与侧轨引导</button>
       </div>
 
       <div class="settings-section">
@@ -994,9 +1096,84 @@
     </div>
   </div>
 
+  <!-- 原生对话框 5：PC 首局新手引导 -->
+  <dialog id="pcTutorialDialog" class="xsl-dialog dialog-compact" closedby="any" aria-labelledby="pcTutorialTitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="pcTutorialTitle">欢迎来到 DJ.xsl · 快速上手指南</h2>
+        <p class="dialog-sub">掌握 4 个核心操作，轻松驾驭森系音乐舞台！</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="关闭新手引导">×</button>
+      </form>
+    </div>
+    <div class="tutorial-grid">
+      <div class="tutorial-card">
+        <strong>① 主轨击打</strong>
+        <p>4B 使用 <kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd>，6B 使用 <kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>，可在设置中自由改键。</p>
+      </div>
+      <div class="tutorial-card">
+        <strong>② 独立左右侧轨</strong>
+        <p>外侧琥珀轨道使用 <kbd>L⇧</kbd> / <kbd>R⇧</kbd>，漏按仅小幅扣准度、<strong>不断连</strong>！</p>
+      </div>
+      <div class="tutorial-card">
+        <strong>③ Hold 长条规则</strong>
+        <p><strong>无尾判</strong>：按住到结尾即满分；若中途松开超过宽容时间则判 BREAK。</p>
+      </div>
+      <div class="tutorial-card">
+        <strong>④ 重音 & Fever</strong>
+        <p>黄金重音判定更宽并加速 <strong>2.2×</strong> Fever 充能；攒满自动触发加分倍率。</p>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-primary btn-sm" id="btnClosePcTutorial">知道了，开始打歌！</button>
+    </div>
+  </dialog>
+
+  <!-- 原生对话框 6：管理员社区谱面审核台 -->
+  <dialog id="communityReviewDialog" class="xsl-dialog review-dialog" closedby="any" aria-labelledby="communityReviewTitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="communityReviewTitle">🛡 社区自制谱审核台</h2>
+        <p class="dialog-sub">玩家上传的自制谱默认仅本人可见，经管理员审核通过后才会全服公开。</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="关闭审核台">×</button>
+      </form>
+    </div>
+
+    <div id="reviewLoginBox" class="review-login-box">
+      <p class="dialog-sub">请使用站点管理员账号登录（复用按钮墙鉴权凭证）。</p>
+      <div class="review-login-row">
+        <input type="text" class="field-input" id="reviewUserInput" placeholder="管理员账号" autocomplete="username">
+        <input type="password" class="field-input" id="reviewPassInput" placeholder="管理员密码" autocomplete="current-password">
+        <button type="button" class="btn btn-primary btn-sm" id="btnReviewLogin">登录</button>
+      </div>
+      <div class="dialog-inline-error" id="reviewLoginErr" role="alert" hidden></div>
+    </div>
+
+    <div id="reviewPanelBox" hidden>
+      <div class="review-toolbar">
+        <div class="hall-tabs" id="reviewTabs" role="tablist" aria-label="审核状态筛选">
+          <button type="button" class="hall-tab active" data-review-tab="pending">待审核 <span class="tab-count" id="reviewCountPending">0</span></button>
+          <button type="button" class="hall-tab" data-review-tab="approved">已公开 <span class="tab-count" id="reviewCountApproved">0</span></button>
+          <button type="button" class="hall-tab" data-review-tab="rejected">已驳回 <span class="tab-count" id="reviewCountRejected">0</span></button>
+        </div>
+        <div class="review-toolbar-actions">
+          <button type="button" class="btn btn-xs" id="btnReviewRefresh">刷新</button>
+          <button type="button" class="btn btn-xs btn-ghost" id="btnReviewLogout">退出登录</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewListContainer">
+        <div class="rank-empty">加载中…</div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="voice-easter-toast" id="voiceEasterToast" role="status" aria-live="polite" hidden></div>
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=31"></script>
+  <script type="module" src="js/main.js?v=35"></script>
 </body>
 </html>

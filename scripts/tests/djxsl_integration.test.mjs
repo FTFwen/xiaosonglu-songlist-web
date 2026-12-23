@@ -30,7 +30,12 @@ import {
   PLAY_THEMES,
   SIDE_ALERT_STYLES,
   SIDE_NOTE_ASSET_URL,
+  MOBILE_THEMES,
+  DEFAULT_MOBILE_THEME,
+  getMobileTheme,
 } from '../../djxsl/js/play-themes.js';
+import { HITSOUND_PACKS, HitsoundSynth, resolveHitsoundPackId } from '../../djxsl/js/hitsound-packs.js';
+import { LyricsSyncController } from '../../djxsl/js/lyrics-sync.js';
 import { ChartEditor } from '../../djxsl/js/chart-editor.js';
 import {
   DAN_TIERS,
@@ -59,6 +64,14 @@ import {
   onRequestPut as lbPut,
   onRequestOptions as lbOptions,
 } from '../../functions/api/djxsl/leaderboard.js';
+import {
+  onRequestGet as cmGet,
+  onRequestPost as cmPost,
+  onRequestPatch as cmPatch,
+  onRequestDelete as cmDelete,
+  onRequestOptions as cmOptions,
+} from '../../functions/api/djxsl/community-charts.js';
+import { makeToken } from '../../functions/_auth.js';
 import { createTestBucket } from './_test-r2.mjs';
 
 const root = new URL('../../', import.meta.url);
@@ -1114,8 +1127,15 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=25"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=31"/);
+  assert.match(djHtml, /href="style\.css\?v=30"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=35"/);
+  assert.match(djHtml, /小松绿音游 · v0\.5/);
+  assert.match(djHtml, /id="pcMvLyricsLayer"/);
+  assert.match(djHtml, /id="playBgPerson"/);
+  assert.match(djHtml, /id="btnLyricMinus"/);
+  assert.match(djHtml, /id="btnLyricPlus"/);
+  assert.match(djHtml, /id="pcLyricOffsetLabel"/);
+  assert.doesNotMatch(djHtml, /id="pcLyricsCard"/);
   assert.match(djHtml, /<meta\s+name="color-scheme"\s+content="light"/i);
   // 主题与外观独立页、机台底座 / 非直管 Fever 选配区与 12.0x 流速上限契约
   assert.match(djHtml, /data-view="theme"/);
@@ -1154,11 +1174,13 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（game-engine.js?v=24，play-themes ?v=8，chart-schema/chart-editor ?v=11，audio-preloader/archive-store ?v=10，dan-rating ?v=9）
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=24'/);
+  // main.js import 版本号（v0.5：game-engine.js?v=27，play-themes ?v=9，lyrics-sync ?v=2，voice-easter ?v=1）
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=27'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
-  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=8'/);
+  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=9'/);
+  assert.match(djMain, /from\s+'\.\/lyrics-sync\.js\?v=2'/);
+  assert.match(djMain, /from\s+'\.\/voice-easter\.js\?v=1'/);
   // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
   assert.match(djMain, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
   assert.match(djMain, /querySelector\('\.keybind-slot\.listening'\)/);
@@ -1452,4 +1474,392 @@ test('high scroll speeds (10x/12x), audio output latency compensation, SIDE TRAC
       }
     }
   });
+});
+
+// =============================================================================
+// 7. v0.5 修饰器、音效包、同步歌词、手机 M8 四主题与社区制谱审核严格隔离测试
+// =============================================================================
+
+test('v0.5 modifiers, 6 hitsound packs, and LyricsSyncController', async () => {
+  await createEngineHarness(async ({ fakeAudioCtx }) => {
+    const engine = new DJMaxGameEngine({ canvas: createMockCanvas() });
+
+    // MIRROR：4B [0, 1, L, R] -> [3, 2, R, L]
+    const pcChart = normalizeChart({
+      id: 'mod-pc-test',
+      songId: 0,
+      mode: '4B',
+      durationMs: 6000,
+      notes: [
+        { id: 'n0', timeMs: 1000, lane: 0, type: 'tap' },
+        { id: 'n1', timeMs: 1500, lane: 1, type: 'tap' },
+        { id: 'n2', timeMs: 2000, lane: 'L', type: 'side' },
+        { id: 'n3', timeMs: 2500, lane: 'R', type: 'side' },
+      ],
+    });
+    engine.setChart(pcChart);
+    engine.setModifiers({ mirror: true });
+    assert.deepEqual(
+      engine.notesState.map((s) => s.lane),
+      [3, 2, 'R', 'L']
+    );
+
+    // MIRROR：M8 span=2 lane=0 -> lane=6
+    const m8Chart = normalizeChart({
+      id: 'mod-m8-test',
+      songId: 0,
+      mode: 'M8',
+      durationMs: 6000,
+      notes: [
+        { id: 'm0', timeMs: 1000, lane: 0, span: 2, type: 'tap' },
+      ],
+    });
+    engine.setChart(m8Chart);
+    engine.setModifiers({ mirror: true });
+    assert.equal(engine.notesState[0].lane, 6);
+
+    // RANDOM：4B 保持相同物量与合法轨道，且生成非恒等置换
+    engine.setChart(pcChart);
+    engine.setModifiers({ random: true });
+    const mainNotes = engine.notesState.filter((n) => typeof n.lane === 'number');
+    assert.equal(mainNotes.length, 2);
+    assert.ok(mainNotes.every((n) => n.lane >= 0 && n.lane <= 3));
+    const perm = engine._buildRandomLanePerm(4);
+    assert.equal(new Set(perm).size, 4);
+    assert.ok(perm.some((v, idx) => v !== idx), 'random perm must not be identity');
+
+    // HIDDEN / SUDDEN / AUTOPLAY 渲染不报错
+    engine.setModifiers({ hidden: true, sudden: true, autoplay: true });
+    engine.currentSongMs = 1200;
+    engine.renderFrame();
+
+    // 6 套音效包 + auto 联动主题
+    assert.equal(HITSOUND_PACKS.length, 7);
+    assert.equal(resolveHitsoundPackId('auto', 'cyber-respect'), 'cyber-pulse');
+    assert.equal(resolveHitsoundPackId('auto', 'piano-concert'), 'piano-felt');
+    assert.equal(resolveHitsoundPackId('unknown-pack'), 'forest-crisp');
+
+    const synth = new HitsoundSynth(() => fakeAudioCtx);
+    for (const pack of HITSOUND_PACKS) {
+      if (pack.id === 'auto') continue;
+      synth.playTap(pack.id, false, 0.7);
+      synth.playTap(pack.id, true, 0.7);
+      synth.playCritical(pack.id, false, 0.7);
+      synth.playCatch(pack.id, 0.7);
+      synth.playHoldEnd(pack.id, false, 0.7);
+      synth.playFever(pack.id, 0.7);
+    }
+  });
+
+  // LyricsSyncController：使用磁盘真实 data/lyrics/tracks/song-1.json 与对应 source
+  const trackText = await readFile(new URL('data/lyrics/tracks/song-1.json', root), 'utf8');
+  const trackJson = JSON.parse(trackText);
+  const sourceId = Number(trackJson?.match?.sourceId);
+  assert.ok(Number.isSafeInteger(sourceId) && sourceId > 0, 'song-1 must have matched sourceId');
+  const sourceText = await readFile(new URL(`data/lyrics/sources/${sourceId}.json`, root), 'utf8');
+
+  await withPatchedGlobals(
+    {
+      fetch: async (url) => {
+        const u = String(url);
+        if (u.endsWith('data/lyrics/tracks/song-1.json')) {
+          return new Response(trackText, { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+        if (u.endsWith(`data/lyrics/sources/${sourceId}.json`)) {
+          return new Response(sourceText, { status: 200, headers: { 'content-type': 'application/json' } });
+        }
+        return new Response('not found', { status: 404 });
+      },
+    },
+    async () => {
+      const ctrl = new LyricsSyncController();
+      const res = await ctrl.loadForSong({ songId: 1 });
+      assert.equal(res.ok, true);
+      assert.equal(ctrl.status, 'ready');
+      assert.ok(ctrl.lines.length >= 2);
+
+      // 前奏阶段返回 isIntro
+      const intro = ctrl.getActiveLine(0);
+      assert.equal(intro.isIntro, true);
+      assert.equal(intro.currentText, '');
+      assert.ok(intro.nextText.length > 0);
+
+      // 曲中某个有效时间点返回非空歌词
+      const sampleLine = ctrl.lines[Math.min(5, ctrl.lines.length - 1)];
+      const sampleMs = Math.max(0, (Number(sampleLine.t) + 0.5 + (ctrl.useLocalAlignment ? 0 : ctrl.offsetSec)) * 1000);
+      const mid = ctrl.getActiveLine(sampleMs);
+      assert.ok(mid.currentText.length > 0, `expected non-empty lyric at ${sampleMs}ms`);
+
+      // ±0.5s 微调与重置
+      assert.equal(ctrl.adjustOffset(0.5), 0.5);
+      assert.equal(ctrl.adjustOffset(-0.5), 0);
+      ctrl.adjustOffset(1.5);
+      ctrl.resetUserAdjust();
+      assert.equal(ctrl.userAdjustSec, 0);
+    }
+  );
+});
+
+test('v0.5 mobile M8 4 themes asset integrity and renderFrame', async () => {
+  assert.equal(DEFAULT_MOBILE_THEME, 'mobile-minimal');
+  assert.deepEqual(
+    MOBILE_THEMES.map((t) => t.id),
+    ['mobile-minimal', 'mobile-forest-firefly', 'mobile-halo-horizon', 'mobile-starlit-grand']
+  );
+
+  for (const theme of MOBILE_THEMES) {
+    assert.equal(getMobileTheme(theme.id).id, theme.id);
+    if (theme.bgUrl) {
+      const rel = theme.bgUrl.split('?')[0];
+      assert.ok(existsSync(new URL(`djxsl/${rel}`, root)), `missing mobile theme bgUrl: ${rel}`);
+    }
+    if (theme.conceptUrl) {
+      const rel = theme.conceptUrl.split('?')[0];
+      assert.ok(existsSync(new URL(`djxsl/${rel}`, root)), `missing mobile theme conceptUrl: ${rel}`);
+    }
+  }
+
+  await createEngineHarness(async () => {
+    const engine = new DJMaxGameEngine({ canvas: createMockCanvas() });
+    engine.setChart(normalizeChart({
+      id: 'm8-themes-render',
+      songId: 1,
+      mode: 'M8',
+      durationMs: 8000,
+      notes: [
+        { id: 't1', timeMs: 1200, lane: 0, span: 2, type: 'tap' },
+        { id: 'h1', timeMs: 1800, lane: 2, span: 2, type: 'hold', endMs: 2600 },
+        { id: 'c1', timeMs: 3000, lane: 4, span: 2, type: 'catch' },
+        { id: 'k1', timeMs: 3400, lane: 6, span: 2, type: 'critical' },
+      ],
+    }));
+    engine.setLyricsState({ show: true, line: { currentText: '测试歌词', nextText: '下一句' } });
+    engine.currentSongMs = 1500;
+    for (const theme of MOBILE_THEMES) {
+      engine.setMobileTheme(theme.id);
+      for (const tilt of [0, 42]) {
+        engine.perspectiveTilt = tilt;
+        engine.renderFrame();
+      }
+    }
+  });
+});
+
+test('v0.5 community charts API strict pending isolation, mine visibility, and admin review flow', async () => {
+  const bucket = createTestBucket();
+  const env = {
+    xsl_buttons: bucket,
+    BUTTONS_ADMIN_SECRET: 'test-secret-0123456789',
+    BUTTONS_ADMIN_USER: 'admin',
+    BUTTONS_ADMIN_PASS: 'pass1234',
+  };
+  const adminToken = await makeToken(env, 'admin', 'pass1234');
+  assert.ok(adminToken, 'adminToken must be minted');
+
+  const visitorA = 'visitor-alpha-0123456789';
+  const visitorB = 'visitor-bravo-9876543210';
+
+  const makeNotes = (count = 12) => Array.from({ length: count }, (_, i) => ({
+    id: `n${i + 1}`,
+    timeMs: 1000 + i * 350,
+    lane: i % 4,
+    type: 'tap',
+  }));
+
+  const validChart = {
+    songId: 1,
+    songTitle: '测试社区曲目',
+    artist: '小松绿',
+    mode: '4B',
+    level: 6,
+    bpm: 128,
+    durationMs: 25000,
+    notes: makeNotes(12),
+  };
+
+  const req = (url, opts = {}) => new Request(url, opts);
+
+  // OPTIONS -> 204
+  const optRes = await cmOptions();
+  assert.equal(optRes.status, 204);
+
+  // POST 缺少 visitor -> 400
+  const noVisitor = await cmPost({
+    request: req('https://example.test/api/djxsl/community-charts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chart: validChart }),
+    }),
+    env,
+  });
+  assert.equal(noVisitor.status, 400);
+
+  // POST 音符不足 (<10) -> 400
+  const tooFew = await cmPost({
+    request: req('https://example.test/api/djxsl/community-charts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-djxsl-visitor': visitorA },
+      body: JSON.stringify({ chart: { ...validChart, notes: makeNotes(5) } }),
+    }),
+    env,
+  });
+  assert.equal(tooFew.status, 400);
+
+  // POST 伪造 status: 'approved' 仍强制 pending，且不泄露 visitorHash
+  const createRes = await cmPost({
+    request: req('https://example.test/api/djxsl/community-charts', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-djxsl-visitor': visitorA },
+      body: JSON.stringify({
+        title: '测试投稿',
+        charter: '谱师A',
+        status: 'approved',
+        chart: { ...validChart, status: 'approved' },
+      }),
+    }),
+    env,
+  });
+  assert.equal(createRes.status, 201);
+  const createText = await createRes.text();
+  assert.equal(createText.includes('visitorHash'), false);
+  const created = JSON.parse(createText);
+  assert.equal(created.ok, true);
+  assert.equal(created.item.status, 'pending');
+  const chartId = created.item.id;
+  assert.ok(chartId);
+
+  // 公开 GET 严禁返回 pending
+  const pub0 = await (await cmGet({ request: req('https://example.test/api/djxsl/community-charts'), env })).json();
+  assert.equal(pub0.items.length, 0);
+
+  // GET ?mine=1 仅本人可见
+  const mineA = await (await cmGet({
+    request: req('https://example.test/api/djxsl/community-charts?mine=1', { headers: { 'x-djxsl-visitor': visitorA } }),
+    env,
+  })).text();
+  assert.equal(mineA.includes('visitorHash'), false);
+  assert.equal(JSON.parse(mineA).items.length, 1);
+
+  const mineB = await (await cmGet({
+    request: req('https://example.test/api/djxsl/community-charts?mine=1', { headers: { 'x-djxsl-visitor': visitorB } }),
+    env,
+  })).json();
+  assert.equal(mineB.items.length, 0);
+
+  // GET ?id= 匿名 / Visitor B -> 403；Visitor A -> 200
+  const idAnon = await cmGet({ request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`), env });
+  assert.equal(idAnon.status, 403);
+  const idB = await cmGet({
+    request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`, { headers: { 'x-djxsl-visitor': visitorB } }),
+    env,
+  });
+  assert.equal(idB.status, 403);
+  const idA = await cmGet({
+    request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`, { headers: { 'x-djxsl-visitor': visitorA } }),
+    env,
+  });
+  assert.equal(idA.status, 200);
+  const idAData = await idA.json();
+  assert.equal(idAData.chart.notes.length, 12);
+
+  // 未授权 admin scope / PATCH -> 401
+  assert.equal((await cmGet({ request: req('https://example.test/api/djxsl/community-charts?scope=admin'), env })).status, 401);
+  assert.equal((await cmPatch({
+    request: req('https://example.test/api/djxsl/community-charts', {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id: chartId, action: 'approve' }),
+    }),
+    env,
+  })).status, 401);
+
+  // 管理员读取待审列表与单谱 -> 200
+  const adminList = await (await cmGet({
+    request: req('https://example.test/api/djxsl/community-charts?scope=admin', {
+      headers: { authorization: `Bearer ${adminToken}` },
+    }),
+    env,
+  })).json();
+  assert.equal(adminList.items.length, 1);
+  assert.equal((await cmGet({
+    request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`, {
+      headers: { authorization: `Bearer ${adminToken}` },
+    }),
+    env,
+  })).status, 200);
+
+  // 管理员 approve -> 全服公开
+  const approveRes = await (await cmPatch({
+    request: req('https://example.test/api/djxsl/community-charts', {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({ id: chartId, action: 'approve' }),
+    }),
+    env,
+  })).json();
+  assert.equal(approveRes.item.status, 'approved');
+  const pub1 = await (await cmGet({ request: req('https://example.test/api/djxsl/community-charts'), env })).json();
+  assert.equal(pub1.items.length, 1);
+  assert.equal((await cmGet({ request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`), env })).status, 200);
+
+  // 已公开谱面本人不可直接删除 -> 403
+  assert.equal((await cmDelete({
+    request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`, {
+      method: 'DELETE',
+      headers: { 'x-djxsl-visitor': visitorA },
+    }),
+    env,
+  })).status, 403);
+
+  // 管理员 unpublish -> 回到 pending，公开列表清零
+  const unpubRes = await (await cmPatch({
+    request: req('https://example.test/api/djxsl/community-charts', {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({ id: chartId, action: 'unpublish' }),
+    }),
+    env,
+  })).json();
+  assert.equal(unpubRes.item.status, 'pending');
+  assert.equal((await (await cmGet({ request: req('https://example.test/api/djxsl/community-charts'), env })).json()).items.length, 0);
+
+  // 管理员 reject -> 本人 mine=1 可见驳回原因
+  const rejRes = await (await cmPatch({
+    request: req('https://example.test/api/djxsl/community-charts', {
+      method: 'PATCH',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({ id: chartId, action: 'reject', rejectReason: '节奏需微调' }),
+    }),
+    env,
+  })).json();
+  assert.equal(rejRes.item.status, 'rejected');
+  assert.equal((await (await cmGet({ request: req('https://example.test/api/djxsl/community-charts'), env })).json()).items.length, 0);
+  const mineARej = await (await cmGet({
+    request: req('https://example.test/api/djxsl/community-charts?mine=1', { headers: { 'x-djxsl-visitor': visitorA } }),
+    env,
+  })).json();
+  assert.equal(mineARej.items[0].status, 'rejected');
+  assert.equal(mineARej.items[0].rejectReason, '节奏需微调');
+
+  // Visitor B DELETE -> 403；Visitor A DELETE -> 200
+  assert.equal((await cmDelete({
+    request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`, {
+      method: 'DELETE',
+      headers: { 'x-djxsl-visitor': visitorB },
+    }),
+    env,
+  })).status, 403);
+  const delA = await cmDelete({
+    request: req(`https://example.test/api/djxsl/community-charts?id=${chartId}`, {
+      method: 'DELETE',
+      headers: { 'x-djxsl-visitor': visitorA },
+    }),
+    env,
+  });
+  assert.equal(delA.status, 200);
+  const mineAAfter = await (await cmGet({
+    request: req('https://example.test/api/djxsl/community-charts?mine=1', { headers: { 'x-djxsl-visitor': visitorA } }),
+    env,
+  })).json();
+  assert.equal(mineAAfter.items.length, 0);
 });
