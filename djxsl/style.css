@@ -4972,77 +4972,76 @@ body[data-platform="mobile"] #view-select {
   gap: 5px;
 }
 
-body[data-platform="mobile"] .hall-toolbar {
-  padding: 4px 8px;
-  gap: 4px;
+body[data-platform="mobile"] #view-select .hall-toolbar {
+  padding: 4px 7px;
+  gap: 0;
 }
 
-body[data-platform="mobile"] .hall-toolbar-top {
+body[data-platform="mobile"] #view-select .hall-toolbar-top {
   flex-wrap: nowrap;
-  gap: 6px;
+  align-items: center;
+  gap: 5px;
 }
 
-body[data-platform="mobile"] .hall-tabs {
-  flex: 1 1 auto;
+body[data-platform="mobile"] #view-select .hall-tabs {
+  flex: 0 0 auto;
   min-width: 0;
   flex-wrap: nowrap;
-  overflow-x: auto;
-  gap: 3px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
+  overflow: visible;
+  gap: 0;
 }
 
-body[data-platform="mobile"] .hall-tabs::-webkit-scrollbar {
+body[data-platform="mobile"] #view-select .hall-tabs::-webkit-scrollbar {
   display: none;
 }
 
-body[data-platform="mobile"] .hall-tab {
+body[data-platform="mobile"] #view-select .hall-tab {
   flex-shrink: 0;
   padding: 3px 8px;
   font-size: 11px;
   min-height: 28px !important;
+  white-space: nowrap;
 }
 
-body[data-platform="mobile"] .hall-search-controls {
+body[data-platform="mobile"] #view-select .hall-tab:not([data-tab="favorite"]) {
+  display: none !important;
+}
+
+body[data-platform="mobile"] #view-select .hall-search-controls {
+  flex: 1 1 auto;
+  min-width: 0;
   flex-wrap: nowrap;
-  flex-shrink: 0;
   gap: 4px;
 }
 
-body[data-platform="mobile"] .search-input {
-  width: 112px;
-  padding: 4px 8px;
+body[data-platform="mobile"] #view-select .search-input {
+  flex: 1 1 110px;
+  width: auto;
+  min-width: 78px;
+  padding: 3px 8px;
   font-size: 11.5px;
   min-height: 28px;
 }
 
-body[data-platform="mobile"] .compact-select {
+body[data-platform="mobile"] #view-select .compact-select {
+  flex: 0 0 auto;
   min-width: 68px;
+  max-width: 96px;
   padding: 3px 6px;
   font-size: 11px;
   min-height: 28px;
 }
 
-body[data-platform="mobile"] #randomSongBtn {
+body[data-platform="mobile"] #view-select #randomSongBtn {
+  flex: 0 0 auto;
+  white-space: nowrap;
   padding: 3px 7px;
   font-size: 11px;
   min-height: 28px !important;
 }
 
-body[data-platform="mobile"] .hall-toolbar-sub {
-  flex-wrap: nowrap;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-body[data-platform="mobile"] .hall-toolbar-sub::-webkit-scrollbar {
-  display: none;
-}
-
-body[data-platform="mobile"] .hall-filter-chips {
-  flex-wrap: nowrap;
-  gap: 6px;
+body[data-platform="mobile"] #view-select .hall-toolbar-sub {
+  display: none !important;
 }
 
 body[data-platform="mobile"] .filter-summary {
@@ -5070,7 +5069,13 @@ body[data-platform="mobile"] .hall-list-pane {
   overflow-y: auto;
   min-height: 0;
   max-height: none;
+  padding: 3px 8px 6px 3px;
+  gap: 5px;
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body[data-platform="mobile"] .song-list {
+  gap: 5px;
 }
 
 body[data-platform="mobile"] .hall-preview-pane {
@@ -5086,14 +5091,62 @@ body[data-platform="mobile"] .song-row {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
-  padding: 7px 10px 7px 13px;
+  gap: 3px;
+  padding: 5px 9px 5px 12px;
+  border-radius: 10px;
+  box-shadow:
+    0 2px 8px rgba(96, 114, 48, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+body[data-platform="mobile"] .song-row:hover,
+body[data-platform="mobile"] .song-row.selected {
+  translate: 2px 0;
+  scale: 1;
+}
+
+body[data-platform="mobile"] .song-row-main {
+  gap: 0;
+}
+
+body[data-platform="mobile"] .song-row-title {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+body[data-platform="mobile"] .song-row-sub,
+body[data-platform="mobile"] .sing-count-badge,
+body[data-platform="mobile"] .song-row-sc-mark,
+body[data-platform="mobile"] .song-row-badges .duration-chip,
+body[data-platform="mobile"] .song-row-badges .grade-chip,
+body[data-platform="mobile"] .song-row-badges .lamp-mini,
+body[data-platform="mobile"] .song-row-badges .diff-chip.is-draft {
+  display: none !important;
 }
 
 body[data-platform="mobile"] .song-row-badges {
   justify-content: flex-start;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
   gap: 4px;
+}
+
+body[data-platform="mobile"] .song-row-badges::-webkit-scrollbar {
+  display: none;
+}
+
+body[data-platform="mobile"] .song-row-badges .diff-chip {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+body[data-platform="mobile"] .song-row-badges .diff-chip.is-empty {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.56);
+  border-color: var(--line-strong);
 }
 
 body[data-platform="mobile"] .stage-deck {

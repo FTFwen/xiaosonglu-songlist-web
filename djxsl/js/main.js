@@ -241,6 +241,17 @@ function formatDiffShort(mode, difficulty, level) {
   return `${mode || '4B'} ${tag} Lv.${level || 1}`;
 }
 
+function formatDiffMobileCompact(difficulty, level) {
+  const diff = String(difficulty || 'NORMAL').toUpperCase();
+  let tag = diff.slice(0, 2);
+  if (diff === 'NORMAL') tag = 'NM';
+  else if (diff === 'HARD') tag = 'HD';
+  else if (diff === 'MAXIMUM' || diff === 'MAX') tag = 'MX';
+  else if (diff === 'EASY') tag = 'EZ';
+  else if (diff === 'SPECIAL' || diff === 'SC') tag = 'SC';
+  return `${tag} Lv.${level || 1}`;
+}
+
 function formatGeneratorLabel(gen, handcrafted) {
   if (handcrafted) return '✦ AI 特制手写谱';
   const key = String(gen || '').trim();
@@ -1352,6 +1363,24 @@ function buildSongRowHtml(s) {
   if (hasSc) classes.push('has-sc');
   if (hasDraft) classes.push('has-draft');
   if (isSelected) classes.push('selected');
+
+  // 手机端极简曲目卡：只保留歌名（收藏♥）与全部难度列表，释放纵向空间
+  if (IS_MOBILE_PLATFORM) {
+    const mobileBadges = displayBuiltins.length
+      ? displayBuiltins.map((ch) => `<span class="diff-chip ${getDiffCssClass(ch.difficulty)}">${esc(formatDiffMobileCompact(ch.difficulty, ch.level))}</span>`)
+      : ['<span class="diff-chip is-empty">暂无谱面</span>'];
+    return `
+      <button type="button" class="${classes.join(' ')}" role="option" aria-selected="${isSelected ? 'true' : 'false'}" data-song-id="${s.song_id}">
+        <div class="song-row-main">
+          <div class="song-row-title-line">
+            <span class="song-row-title">${esc(s.display_song_name || s.song_name)}</span>
+            ${fav ? '<span class="song-row-fav" title="中意收藏">♥</span>' : ''}
+          </div>
+        </div>
+        <div class="song-row-badges">${mobileBadges.join('')}</div>
+      </button>
+    `;
+  }
 
   const metaParts = [s.artist || '歌手未填写', s.last_sing_at || ''].filter(Boolean);
   const langChip = s.language
@@ -3174,9 +3203,14 @@ function bindUiEvents() {
   // 选曲大厅筛选与排序
   document.querySelectorAll('.hall-tab[data-tab]').forEach((tabBtn) => {
     tabBtn.addEventListener('click', () => {
-      state.activeTab = tabBtn.dataset.tab;
+      // 手机端仅保留「中意收藏」按钮，再次点击切换回全部曲目
+      if (IS_MOBILE_PLATFORM && tabBtn.dataset.tab === 'favorite') {
+        state.activeTab = state.activeTab === 'favorite' ? 'all' : 'favorite';
+      } else {
+        state.activeTab = tabBtn.dataset.tab;
+      }
       document.querySelectorAll('.hall-tab[data-tab]').forEach((b) => {
-        const active = b === tabBtn;
+        const active = b.dataset.tab === state.activeTab;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', active ? 'true' : 'false');
       });
@@ -4426,7 +4460,7 @@ async function init() {
   bindDomRefs();
   // 严格按本端隔离 UI：编辑器模式下拉仅暴露本端模式，绝不提供跨端切换
   if (IS_MOBILE_PLATFORM) {
-    els.mobileModeBanner.hidden = false;
+    els.mobileModeBanner.hidden = true;
     if (els.previewChartBlockTitle) {
       els.previewChartBlockTitle.textContent = '可用谱面 / 难度（M8 触控）';
     }

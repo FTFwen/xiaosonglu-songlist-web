@@ -1155,8 +1155,8 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=39"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=45"/);
+  assert.match(djHtml, /href="style\.css\?v=40"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=46"/);
   assert.match(djHtml, /id="trainerVoicePackSelect"/);
   assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
@@ -1213,10 +1213,10 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js / index.html / game-engine.js / trainer-view.js 静态版本号契约（v0.10：game-engine.js?v=32，trainer-view.js?v=9，trainer-engine.js?v=7，main.js?v=45）
+  // main.js / index.html / game-engine.js / trainer-view.js 静态版本号契约（v0.11：style.css?v=40，main.js?v=46，game-engine.js?v=32，trainer-view.js?v=9，trainer-engine.js?v=7）
   const djTrainerView = await readFile(new URL('djxsl/js/trainer-view.js', root), 'utf8');
   const djGameEngine = await readFile(new URL('djxsl/js/game-engine.js', root), 'utf8');
-  assert.match(djHtml, /src="js\/main\.js\?v=45"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=46"/);
   assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=32'/);
   assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=9'/);
   assert.match(djTrainerView, /from\s+'\.\/trainer-engine\.js\?v=7'/);
@@ -2718,4 +2718,24 @@ test('v0.10 dual-platform judgement tiers (PC 5-word+% / Mobile M8 4-tier) with 
     const src = await readFile(new URL(rel, root), 'utf8');
     assert.doesNotMatch(src, /MAX (90|80|70|50|1)%/, `${rel} must not contain legacy MAX % labels`);
   }
+});
+
+test('v0.11 mobile select-hall minimal toolbar and compact full-difficulty song rows', async () => {
+  const djCss = await readFile(new URL('djxsl/style.css', root), 'utf8');
+  const djMain = await readFile(new URL('djxsl/js/main.js', root), 'utf8');
+
+  // 1) CSS 严格限定在 body[data-platform="mobile"] #view-select，隐藏多余分类与次级筛选条，未误伤 .trainer-cat-tabs
+  assert.match(djCss, /body\[data-platform="mobile"\]\s+#view-select\s+\.hall-tab:not\(\[data-tab="favorite"\]\)\s*\{\s*display:\s*none\s*!important;/);
+  assert.match(djCss, /body\[data-platform="mobile"\]\s+#view-select\s+\.hall-toolbar-sub\s*\{\s*display:\s*none\s*!important;/);
+  assert.match(djCss, /body\[data-platform="mobile"\]\s+\.song-row-sub,[\s\S]*?display:\s*none\s*!important;/);
+  assert.doesNotMatch(djCss, /body\[data-platform="mobile"\]\s+\.trainer-cat-tabs\s+\.hall-tab:not/);
+
+  // 2) main.js：手机端「中意收藏」再次点击切回 all，buildSongRowHtml 手机分支列举全部难度且无副行/唱过次数
+  assert.match(djMain, /IS_MOBILE_PLATFORM\s*&&\s*tabBtn\.dataset\.tab\s*===\s*'favorite'/);
+  assert.match(djMain, /state\.activeTab\s*=\s*state\.activeTab\s*===\s*'favorite'\s*\?\s*'all'\s*:\s*'favorite'/);
+
+  const rowSrc = sourceBetween(djMain, 'function buildSongRowHtml(', 'function renderSongList(');
+  const mobileBranch = sourceBetween(rowSrc, 'if (IS_MOBILE_PLATFORM) {', 'const metaParts =');
+  assert.match(mobileBranch, /displayBuiltins\.map\(/, 'mobile row must list all difficulties without .slice(0, 3)');
+  assert.doesNotMatch(mobileBranch, /\.slice\(|song-row-sub|sing-count-badge|duration-chip|grade-chip|lamp-mini|is-draft/);
 });
