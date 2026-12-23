@@ -1584,6 +1584,187 @@ def run_sc_v05(root: Path) -> dict:
     return {"ok": True, "scCount": len(summary_rows), "charts": summary_rows}
 
 
+def _fill_one_song_v06(args_tuple: tuple) -> dict:
+    root_str, song, need_pc_jobs, need_mob_jobs = args_tuple
+    root = Path(root_str)
+    sid = int(song["song_id"])
+    sing_count = int(song.get("sing_count") or 1)
+    features, hop_ms, duration_ms = _load_song_features_cached(root, song)
+    bpm_hint = KNOWN_BPM_HINTS.get(sid)
+    bpm, offset_ms = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+    sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
+    phrases = load_lyric_phrases(root, sid)
+    backend = str(features.get("backend") or "stereo-ms-hpss")
+
+    def pack_chart(cid: str, plat: str, mode: str, diff: str, level: int, constant: float, comment: str, notes: list, gen_name: str, scroll_changes: list) -> dict:
+        full = {
+            "schemaVersion": 3,
+            "id": cid,
+            "platform": plat,
+            "songId": sid,
+            "songName": song["song_name"],
+            "displaySongName": song["display_song_name"],
+            "rowKey": song["row_key"],
+            "artist": song["artist"],
+            "language": song["language"],
+            "type": song["type"],
+            "singCount": sing_count,
+            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+            "audioSha256": song["audioSha256"],
+            "mode": mode,
+            "difficulty": diff,
+            "level": int(level),
+            "constant": float(constant),
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "generator": gen_name,
+            "handcrafted": False,
+            "author": f"DJ.xsl v0.6 ({gen_name})",
+            "chartComment": comment,
+            "sections": sections,
+            "notes": notes,
+        }
+        if scroll_changes:
+            full["scrollChanges"] = scroll_changes
+        validate_chart(full)
+        compact = dict(full)
+        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+        return compact
+
+    pc_charts: dict = {}
+    for cid, mode, diff in need_pc_jobs:
+        notes, lv, const, comment, st = generate_pc_chart(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            mode, diff, sections, phrases, song["display_song_name"],
+            song_id=sid,
+            target_level=(15 if diff == "SC" and mode == "4B" else (16 if diff == "SC" else None)),
+            sc_tier=("mid" if diff == "SC" else None),
+        )
+        sv = list(st.get("scrollChanges") or [])
+        pc_charts[cid] = pack_chart(cid, "pc", mode, diff, lv, const, comment, notes, f"pc-v06+{backend}", sv)
+
+    mob_charts: dict = {}
+    for cid, mode, diff in need_mob_jobs:
+        notes, lv, const, comment, st = generate_mobile_m8_chart(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            diff, sections, phrases, song["display_song_name"],
+            song_id=sid,
+            target_level=(15 if diff == "SC" else None),
+            sc_tier=("mid" if diff == "SC" else None),
+        )
+        sv = list(st.get("scrollChanges") or [])
+        mob_charts[cid] = pack_chart(cid, "mobile", mode, diff, lv, const, comment, notes, f"m8-v06+{backend}", sv)
+
+    return {"songId": sid, "pc": pc_charts, "mobile": mob_charts}
+
+
+def run_fill_sparse_v06(root: Path, workers: int | None = None) -> dict:
+    """
+    v0.6 增量补齐少谱曲目：
+    - 严禁覆盖已有 NM / HD 谱面与任何独立手写 SC 谱面
+    - 为缺少 4B MX / 6B MX 的 PC 曲目补齐 4B MAXIMUM + 6B MAXIMUM（含段落动态变速）
+    - 为缺少 M8 MX 的手机曲目补齐 M8 MAXIMUM
+    - 额外精选最多 12 首高动态/高能量且暂无 SC 的曲目补充 4B SC + 6B SC + M8 SC
+    """
+    snap = json.loads((root / "djxsl" / "data" / "song-snapshot.json").read_text(encoding="utf-8"))
+    songs = snap["songs"]
+    packs_dir = root / "djxsl" / "charts" / "packs"
+
+    pc_packs: dict[int, dict] = {}
+    mob_packs: dict[int, dict] = {}
+    existing_pc_ids: set[str] = set()
+    existing_mob_ids: set[str] = set()
+    existing_sc_songs: set[int] = set()
+
+    for i in range(PACK_COUNT):
+        pp = packs_dir / f"pc-{i:02d}.json"
+        mp = packs_dir / f"mob-{i:02d}.json"
+        pc_packs[i] = json.loads(pp.read_text(encoding="utf-8"))
+        mob_packs[i] = json.loads(mp.read_text(encoding="utf-8"))
+        for cid, ch in (pc_packs[i].get("charts") or {}).items():
+            existing_pc_ids.add(cid)
+            if ch.get("difficulty") == "SC":
+                existing_sc_songs.add(int(ch.get("songId") or 0))
+        for cid, ch in (mob_packs[i].get("charts") or {}).items():
+            existing_mob_ids.add(cid)
+            if ch.get("difficulty") == "SC":
+                existing_sc_songs.add(int(ch.get("songId") or 0))
+
+    # 扫独立 SC 文件，避免重复生成
+    for sf in (root / "djxsl" / "charts").glob("*.json"):
+        if sf.name in ("index.json", "index-pc.json", "index-mobile.json") or sf.name.startswith("gen-"):
+            continue
+        ch = json.loads(sf.read_text(encoding="utf-8"))
+        existing_sc_songs.add(int(ch.get("songId") or 0))
+
+    # 精选最多 12 首尚无 SC 的高动态/高唱次曲目额外补充 SC
+    sc_candidates = sorted(
+        [s for s in songs if int(s["song_id"]) not in existing_sc_songs],
+        key=lambda s: (int(s.get("sing_count") or 1), int(s["song_id"])),
+        reverse=True,
+    )[:12]
+    bonus_sc_ids = {int(s["song_id"]) for s in sc_candidates}
+
+    tasks = []
+    for song in songs:
+        sid = int(song["song_id"])
+        need_pc = []
+        need_mob = []
+        if f"gen-{sid}-4b-maximum" not in existing_pc_ids:
+            need_pc.append((f"gen-{sid}-4b-maximum", "4B", "MAXIMUM"))
+        if f"gen-{sid}-6b-maximum" not in existing_pc_ids:
+            need_pc.append((f"gen-{sid}-6b-maximum", "6B", "MAXIMUM"))
+        if f"mob-gen-{sid}-m8-maximum" not in existing_mob_ids:
+            need_mob.append((f"mob-gen-{sid}-m8-maximum", "M8", "MAXIMUM"))
+        if sid in bonus_sc_ids:
+            if f"gen-{sid}-4b-sc" not in existing_pc_ids:
+                need_pc.append((f"gen-{sid}-4b-sc", "4B", "SC"))
+            if f"gen-{sid}-6b-sc" not in existing_pc_ids:
+                need_pc.append((f"gen-{sid}-6b-sc", "6B", "SC"))
+            if f"mob-gen-{sid}-m8-sc" not in existing_mob_ids:
+                need_mob.append((f"mob-gen-{sid}-m8-sc", "M8", "SC"))
+        if need_pc or need_mob:
+            tasks.append((str(root), song, need_pc, need_mob))
+
+    max_workers = max(1, workers or min(8, (os.cpu_count() or 4)))
+    added_pc = 0
+    added_mob = 0
+    sv_charts = 0
+
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+        for done_idx, res in enumerate(pool.map(_fill_one_song_v06, tasks), 1):
+            sid = int(res["songId"])
+            shard = sid % PACK_COUNT
+            for cid, ch in res["pc"].items():
+                pc_packs[shard]["charts"][cid] = ch
+                added_pc += 1
+                if ch.get("scrollChanges"):
+                    sv_charts += 1
+            for cid, ch in res["mobile"].items():
+                mob_packs[shard]["charts"][cid] = ch
+                added_mob += 1
+                if ch.get("scrollChanges"):
+                    sv_charts += 1
+            if done_idx % 50 == 0 or done_idx == len(tasks):
+                print(f"[fill-sparse-v06] {done_idx}/{len(tasks)} songs (pc+={added_pc}, mob+={added_mob}, sv={sv_charts})", flush=True)
+
+    for i in range(PACK_COUNT):
+        _write_json_lf(packs_dir / f"pc-{i:02d}.json", pc_packs[i], compact=True)
+        _write_json_lf(packs_dir / f"mob-{i:02d}.json", mob_packs[i], compact=True)
+
+    idx_res = rebuild_index(root)
+    return {
+        "ok": True,
+        "songsProcessed": len(tasks),
+        "addedPcCharts": added_pc,
+        "addedMobileCharts": added_mob,
+        "bonusScSongs": sorted(bonus_sc_ids),
+        "newChartsWithScrollChanges": sv_charts,
+        "index": idx_res,
+    }
+
+
 def run_batch_v05(root: Path, workers: int | None = None, sc_only: bool = False) -> dict:
     if sc_only:
         sc_res = run_sc_v05(root)
@@ -1902,6 +2083,7 @@ def main() -> None:
     parser.add_argument("--update-song", default=None, help="显式更新单首曲目快照并重制双端谱面")
     parser.add_argument("--batch-v04", action="store_true", help="多核并行生成 355 首全库双端分片包并重建 v3 索引")
     parser.add_argument("--batch-v05", action="store_true", help="v0.5 三步管线：消费 4 轨特征缓存 + PC/M8 分端引擎 + 全库与 22 张 SC 重制（Lv.1-18）")
+    parser.add_argument("--fill-sparse-v06", action="store_true", help="v0.6 增量补齐：保留全部既有谱面与手写 SC，补齐少谱曲目的 4B/6B/M8 MAXIMUM 与精选 SC（含段落动态变速）")
     parser.add_argument("--sc-only", action="store_true", help="搭配 --batch-v05 仅重制 22 张精选 SC 谱面并重建索引")
     parser.add_argument("--mobile-only", action="store_true", help="搭配 --batch-v04 仅重生成手机端 M8 分片包，保持 PC 谱面不动")
     parser.add_argument("--workers", type=int, default=None, help="batch-v04/v05 并行进程数")
@@ -1934,6 +2116,10 @@ def main() -> None:
     if args.update_song:
         ffmpeg = find_ffmpeg(args.ffmpeg)
         print(json.dumps(update_single_song(root, ffmpeg, args.update_song), ensure_ascii=False, indent=2))
+        return
+
+    if args.fill_sparse_v06:
+        print(json.dumps(run_fill_sparse_v06(root, workers=args.workers), ensure_ascii=False, indent=2))
         return
 
     if args.batch_v05:

@@ -566,7 +566,7 @@ if (-not $CommittedOnly) {
                 throw "Deployment overlay file must not be a link or reparse point: $($file.FullName)"
             }
             $relative = $file.FullName.Substring($rootPath.Length + 1)
-            if ($relative -like 'djxsl\audio-vault\*') { continue }
+            if ($relative -like 'djxsl\audio-vault\*' -or $relative -like 'djxsl\cache\*') { continue }
             $destination = Join-Path $stagePath $relative
             $parent = Split-Path -Parent $destination
             if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
@@ -631,7 +631,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Removing transient staged lyrics evidence fail
 # Defense in depth: downloaded videos, internal docs and transient review files can never enter the stage.
 $blockedDirectories = @(
     'assets\video', 'assets\videos', 'data\xiaosonglu\videos',
-    'docs', 'scripts', 'xsl-web-tools', 'tools', 'workers', 'djxsl\audio-vault'
+    'docs', 'scripts', 'xsl-web-tools', 'tools', 'workers', 'djxsl\audio-vault', 'djxsl\cache'
 )
 foreach ($relative in $blockedDirectories) {
     $candidate = Join-Path $stagePath $relative

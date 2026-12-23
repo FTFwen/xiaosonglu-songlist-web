@@ -58,6 +58,14 @@ import {
   favoriteMapSignature as archiveFavoriteMapSignature,
   mergeScoreRecords,
 } from '../../djxsl/js/archive-store.js';
+import {
+  PC_PATTERN_CATALOG,
+  MOBILE_PATTERN_CATALOG,
+  evaluatePatternDifficulty,
+  TrainerPatternGenerator,
+  TrainerTimingClock,
+  TrainerJudgeEngine,
+} from '../../djxsl/js/trainer-engine.js';
 import { onRequestGet as favGet, onRequestPut as favPut } from '../../functions/api/fav/[name].js';
 import {
   onRequestGet as lbGet,
@@ -364,20 +372,31 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.equal(indexAll.schemaVersion, 3);
   assert.equal(indexAll.totalSongs, 355);
   assert.equal(Object.keys(indexAll.songs || {}).length, 355);
-  assert.equal(indexPc.charts.length, 980);
-  assert.equal(indexMob.charts.length, 848);
+  assert.equal(indexPc.charts.length, 1470);
+  assert.equal(indexMob.charts.length, 1093);
   assert.ok(indexPc.charts.every((c) => c.platform === 'pc' && (c.mode === '4B' || c.mode === '6B')));
   assert.ok(indexMob.charts.every((c) => c.platform === 'mobile' && c.mode === 'M8'));
-  // NM / HD 彻底移除侧轨硬断言；4B SC / M8 SC 数量守卫
+  // 全库补谱覆盖底线：355 曲每首 PC>=4 张、Mobile>=3 张
+  const pcPerSong = new Map();
+  const mobPerSong = new Map();
+  for (const c of indexPc.charts) pcPerSong.set(c.songId, (pcPerSong.get(c.songId) || 0) + 1);
+  for (const c of indexMob.charts) mobPerSong.set(c.songId, (mobPerSong.get(c.songId) || 0) + 1);
+  for (const sid of Object.keys(indexAll.songs || {}).map(Number)) {
+    assert.ok((pcPerSong.get(sid) || 0) >= 4, `song ${sid} must have >=4 PC charts, got ${pcPerSong.get(sid) || 0}`);
+    assert.ok((mobPerSong.get(sid) || 0) >= 3, `song ${sid} must have >=3 Mobile charts, got ${mobPerSong.get(sid) || 0}`);
+  }
+  // NM / HD 彻底移除侧轨硬断言；4B SC / 6B SC / M8 SC 数量守卫
   const pcNmHdWithSide = indexPc.charts.filter(
     (c) => (c.difficulty === 'NORMAL' || c.difficulty === 'HARD')
       && (Number(c.counts?.sides || 0) > 0 || Number(c.counts?.sideHolds || 0) > 0)
   );
   assert.equal(pcNmHdWithSide.length, 0, `PC NM/HD must have 0 side notes in index-pc.json, got ${pcNmHdWithSide.length}`);
   const pc4bScCount = indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'SC').length;
+  const pc6bScCount = indexPc.charts.filter((c) => c.mode === '6B' && c.difficulty === 'SC').length;
   const mobScCount = indexMob.charts.filter((c) => c.mode === 'M8' && c.difficulty === 'SC').length;
-  assert.equal(pc4bScCount, 18, `expected 18 PC 4B SC charts, got ${pc4bScCount}`);
-  assert.equal(mobScCount, 16, `expected 16 Mobile M8 SC charts, got ${mobScCount}`);
+  assert.equal(pc4bScCount, 30, `expected 30 PC 4B SC charts, got ${pc4bScCount}`);
+  assert.equal(pc6bScCount, 20, `expected 20 PC 6B SC charts, got ${pc6bScCount}`);
+  assert.equal(mobScCount, 28, `expected 28 Mobile M8 SC charts, got ${mobScCount}`);
   // Lv.3-4 入门简单谱充足性守卫 & 4B MAXIMUM 断层补齐守卫
   const pcNormalLv34 = indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'NORMAL' && (c.level === 3 || c.level === 4));
   const mobNormalLv34 = indexMob.charts.filter((c) => c.mode === 'M8' && c.difficulty === 'NORMAL' && (c.level === 3 || c.level === 4));
@@ -470,7 +489,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       }
     }
   }
-  assert.equal(packChartCount, 1786, '32 packs should contain 1786 generated charts');
+  assert.equal(packChartCount, 2521, '32 packs should contain 2521 generated charts');
   assert.equal(pcPackCatches, 0, `PC packs must contain 0 catch notes, found ${pcPackCatches}`);
   assert.equal(pcNmHdPackSides, 0, `PC NM/HD packs must contain 0 side/side_hold notes, found ${pcNmHdPackSides}`);
   assert.ok(pcMaxPackSides > 0, 'PC MAXIMUM packs must keep side/side_hold notes');
@@ -599,8 +618,8 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       const mobManifest = await loadChartManifest(undefined, { platform: 'mobile' });
       assert.equal(pcManifest.platform, 'pc');
       assert.equal(mobManifest.platform, 'mobile');
-      assert.equal(pcManifest.charts.length, 980);
-      assert.equal(mobManifest.charts.length, 848);
+      assert.equal(pcManifest.charts.length, 1470);
+      assert.equal(mobManifest.charts.length, 1093);
       assert.ok(pcManifest.charts.every((c) => c.platform === 'pc'));
       assert.ok(mobManifest.charts.every((c) => c.platform === 'mobile'));
     }
@@ -1127,9 +1146,17 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=30"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=35"/);
-  assert.match(djHtml, /小松绿音游 · v0\.5/);
+  assert.match(djHtml, /href="style\.css\?v=36"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=39"/);
+  assert.match(djHtml, /小松绿音游 · v0\.6/);
+  // v0.6 双端键型练习器 & 可调变速预警 DOM 契约
+  assert.match(djHtml, /data-view="trainer"/);
+  assert.match(djHtml, /id="view-trainer"/);
+  assert.match(djHtml, /id="trainerMobOpenDrawerBtn"/);
+  assert.match(djHtml, /id="trainerHudCanvas"/);
+  assert.match(djHtml, /id="trainerTiltRange"/);
+  assert.match(djHtml, /id="scrollWarnRange"/);
+  assert.match(djHtml, /id="mobileScrollWarnRange"/);
   assert.match(djHtml, /id="pcMvLyricsLayer"/);
   assert.match(djHtml, /id="playBgPerson"/);
   assert.match(djHtml, /id="btnLyricMinus"/);
@@ -1174,13 +1201,15 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js import 版本号（v0.5：game-engine.js?v=27，play-themes ?v=9，lyrics-sync ?v=2，voice-easter ?v=1）
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=27'/);
+  // main.js import 版本号（v0.6：game-engine.js?v=29，trainer-view.js?v=3）
+  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=29'/);
+  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=3'/);
   assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
   assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=9'/);
   assert.match(djMain, /from\s+'\.\/lyrics-sync\.js\?v=2'/);
   assert.match(djMain, /from\s+'\.\/voice-easter\.js\?v=1'/);
+  assert.match(djMain, /scrollWarnSec:\s*1\.8,/);
   // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
   assert.match(djMain, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
   assert.match(djMain, /querySelector\('\.keybind-slot\.listening'\)/);
@@ -1862,4 +1891,108 @@ test('v0.5 community charts API strict pending isolation, mine visibility, and a
     env,
   })).json();
   assert.equal(mineAAfter.items.length, 0);
+});
+
+// =============================================================================
+// 8. v0.6 双端键型练习器（PC 27 + M8 12）、难度评估器与可调变速预警测试
+// =============================================================================
+
+test('v0.6 pattern trainer engine, 27 PC + 12 M8 patterns, difficulty evaluator, and configurable SOFLAN warning lead', () => {
+  assert.equal(PC_PATTERN_CATALOG.length, 27, 'PC trainer must have exactly 27 patterns');
+  assert.equal(MOBILE_PATTERN_CATALOG.length, 12, 'Mobile M8 trainer must have exactly 12 patterns');
+
+  const gen = new TrainerPatternGenerator();
+
+  // 遍历全部 27 种 PC 键型（4B & 6B）
+  for (const pat of PC_PATTERN_CATALOG) {
+    for (const keyMode of [4, 6]) {
+      gen.reset();
+      const notes = gen.generateMeasure(0, 0, {
+        platform: 'pc',
+        patternId: pat.id,
+        keyMode,
+        bpm: pat.bpm,
+        subdivision: 4,
+        difficulty: 2,
+        sideEnabled: true,
+        sideLEnabled: true,
+        sideREnabled: true,
+        sideDensity: 0.5,
+        enabledMainLanes: Array(keyMode).fill(true),
+        mirror: false,
+        swingRatio: 0,
+        shuffleEvery4Measures: false,
+      });
+      assert.ok(Array.isArray(notes) && notes.length > 0, `PC pattern ${pat.id} (${keyMode}B) must generate notes`);
+      const diff = evaluatePatternDifficulty({
+        platform: 'pc',
+        keyMode: `${keyMode}B`,
+        patternId: pat.id,
+        bpm: pat.bpm,
+        subdivision: 4,
+        difficulty: 2,
+        sideEnabled: true,
+        sideDensity: 0.5,
+      });
+      assert.ok(diff.score >= 1 && diff.score <= 18, `PC difficulty score out of range for ${pat.id}: ${diff.score}`);
+    }
+  }
+
+  // 遍历全部 12 种手机 M8 键型
+  for (const pat of MOBILE_PATTERN_CATALOG) {
+    gen.reset();
+    const notes = gen.generateMeasure(0, 0, {
+      platform: 'mobile',
+      patternId: pat.id,
+      keyMode: 8,
+      bpm: pat.bpm,
+      subdivision: 4,
+      difficulty: 2,
+      mirror: false,
+      swingRatio: 0,
+      enabledMainLanes: Array(8).fill(true),
+    });
+    assert.ok(Array.isArray(notes) && notes.length > 0, `Mobile M8 pattern ${pat.id} must generate notes`);
+    const diff = evaluatePatternDifficulty({
+      platform: 'mobile',
+      keyMode: 'M8',
+      patternId: pat.id,
+      bpm: pat.bpm,
+      subdivision: 4,
+      difficulty: 2,
+    });
+    assert.ok(diff.score >= 1 && diff.score <= 18, `M8 difficulty score out of range for ${pat.id}: ${diff.score}`);
+  }
+
+  // 无缝 BPM 切换连续性
+  const clock = new TrainerTimingClock();
+  clock.start(120);
+  const t4Before = clock.beatToMs(4);
+  assert.equal(Math.round(t4Before), 2000);
+  clock.scheduleBpmChange(4, 150);
+  assert.equal(Math.round(clock.beatToMs(4)), 2000, 'anchor beat time must stay continuous');
+  assert.equal(Math.round(clock.beatToMs(8)), 3600, '4 beats at 150 BPM must take 1600ms');
+  assert.ok(Math.abs(clock.msToBeat(3600) - 8) < 1e-6);
+
+  // 判定窗严格度与弱点轨道诊断
+  const judge = new TrainerJudgeEngine();
+  judge.reset('pc', 4);
+  judge.tier = 'normal';
+  assert.equal(judge.evaluateOffset(18), 100);
+  judge.tier = 'max';
+  assert.ok(judge.evaluateOffset(18) < 100, 'max tier window must be stricter than normal');
+  judge.recordHit(0, 100, -2);
+  judge.recordHit(2, 70, 22);
+  judge.recordBreak(2);
+  const weak = judge.getWeakestLanes(1);
+  assert.equal(weak[0]?.lane, 2, 'lane 2 must be flagged as weakest');
+
+  // DJMaxGameEngine 默认 1.8s 变速预警 & 自定义提前时间
+  const svEng = new DJMaxGameEngine(createMockCanvas(), { mode: '4B' });
+  assert.equal(svEng.scrollWarnLeadMs, 1800);
+  svEng._buildScrollMap([{ timeMs: 5000, speedMult: 1.5 }]);
+  assert.equal(svEng.getUpcomingScrollChange(3000), null, '2000ms away must be outside default 1800ms window');
+  assert.equal(svEng.getUpcomingScrollChange(3300)?.speedMult, 1.5, '1700ms away must trigger default 1800ms warning');
+  svEng.scrollWarnLeadMs = 3000;
+  assert.equal(svEng.getUpcomingScrollChange(2100)?.speedMult, 1.5, '2900ms away must trigger custom 3000ms warning');
 });

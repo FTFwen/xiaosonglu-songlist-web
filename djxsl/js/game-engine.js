@@ -177,6 +177,7 @@ export class DJMaxGameEngine {
     this.perspectiveTilt = 0; // 0..52 deg（手机横屏 M8 斜面透视倾角，PC 保持 0）
     this._persp = { active: false };
     this.userOffsetMs = 0;
+    this.scrollWarnLeadMs = 1800; // 默认 1.8s，支持玩家自由调节 500..5000ms
     this.autoFever = true;
     this.hitSound = true;
     this.hitVolume = 0.7; // 0..1
@@ -309,7 +310,7 @@ export class DJMaxGameEngine {
     return segs[lo].mult;
   }
 
-  getUpcomingScrollChange(tMs, leadMs = 1200) {
+  getUpcomingScrollChange(tMs, leadMs = this.scrollWarnLeadMs) {
     const segs = this._scrollSegments;
     if (!segs || segs.length < 2) return null;
     for (let i = 1; i < segs.length; i++) {
@@ -318,6 +319,7 @@ export class DJMaxGameEngine {
       const dt = seg.timeMs - tMs;
       if (dt > 0 && dt <= leadMs && Math.abs(seg.mult - prev.mult) >= 0.01) {
         return {
+          timeMs: seg.timeMs,
           dt,
           speedMult: seg.mult,
           prevMult: prev.mult,
@@ -353,6 +355,7 @@ export class DJMaxGameEngine {
     this.laneFlash.clear();
     this.pointerLanes.clear();
     this.activePointers.clear();
+    this._lastScrollWarnTimeMs = -1;
   }
 
   get bgDim() {
@@ -1000,6 +1003,29 @@ export class DJMaxGameEngine {
   playHoldEndSound(isSide = false) {
     if (!this.hitSound || !this.audioCtx) return;
     this._hitsoundSynth.playHoldEnd(this._resolveEffectivePack(), isSide, this.hitVolume);
+  }
+
+  playScrollWarningCue(isSlow = false) {
+    if (!this.hitSound || !this.audioCtx || this.hitVolume <= 0.001) return;
+    try {
+      const ctx = this.audioCtx;
+      const now = ctx.currentTime;
+      const vol = clamp(this.hitVolume * 0.24, 0.04, 0.22);
+      const freqs = isSlow ? [660, 494] : [523.25, 783.99];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        const t0 = now + idx * 0.065;
+        osc.frequency.setValueAtTime(f, t0);
+        g.gain.setValueAtTime(vol, t0);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.14);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.15);
+      });
+    } catch {}
   }
 
   activateFever() {
@@ -2466,32 +2492,38 @@ export class DJMaxGameEngine {
       hudCtx.fillText(`READY · ${Math.ceil(Math.abs(songMs) / 1000)}`, centerX, readyY);
     }
 
-    // SOFLAN 变速前置醒目双层预警横幅（PC 与手机 M8 共用平面 HUD 层，提前 1800ms 强提示）
+    // SOFLAN 变速前置醒目双层预警横幅（PC 与手机 M8 共用平面 HUD 层，默认提前 1.8s，支持玩家自调 0.5s–5.0s）
     if (this._scrollSegments && this._scrollSegments.length > 1) {
       const visualSongMs = songMs - (Number(this.userOffsetMs) || 0);
-      const leadMs = 1800;
+      const leadMs = clamp(Number(this.scrollWarnLeadMs) || 1800, 500, 5000);
       const upcoming = this.getUpcomingScrollChange(visualSongMs, leadMs);
       const curMult = this.getScrollMultAt(visualSongMs);
       if (upcoming) {
         const isSlow = upcoming.speedMult < upcoming.prevMult;
+        if (this.running && !this.paused && this._lastScrollWarnTimeMs !== upcoming.timeMs) {
+          this._lastScrollWarnTimeMs = upcoming.timeMs;
+          this.playScrollWarningCue(isSlow);
+        }
         const prog = clamp(upcoming.dt / leadMs, 0, 1);
-        const pulse = this.reducedMotion ? 1 : 0.86 + 0.14 * Math.sin(now * 0.018);
+        const pulse = this.reducedMotion ? 1 : 0.9 + 0.1 * Math.sin(now * 0.016);
         const arrow = isSlow ? '▼▼▼' : '▲▲▲';
-        const titleTxt = isSlow ? `减速预警  SLOW ${upcoming.speedMult.toFixed(2)}×` : `加速预警  SPEED UP ${upcoming.speedMult.toFixed(2)}×`;
-        const subTxt = `${upcoming.prevMult.toFixed(2)}× → ${upcoming.speedMult.toFixed(2)}×  ·  ${(upcoming.dt / 1000).toFixed(1)}s`;
-        const pillW = Math.min(Math.max(206, hudW * 0.44), 278);
-        const pillH = 44;
+        const secLeft = (upcoming.dt / 1000).toFixed(1);
+        const titleTxt = `⚡ 变速预警 · ${secLeft}s 后${isSlow ? '减速' : '加速'}`;
+        const tag = upcoming.label || (isSlow ? 'SLOW' : 'SPEED UP');
+        const subTxt = `${upcoming.prevMult.toFixed(2)}× → ${upcoming.speedMult.toFixed(2)}×  (${tag})`;
+        const pillW = Math.min(Math.max(246, hudW * 0.48), 320);
+        const pillH = 48;
         const pillX = centerX - pillW * 0.5;
         const pillY = Math.max(16, Math.min(hudH * 0.14, 78));
         hudCtx.save();
         hudCtx.globalAlpha = pulse;
         if (!this.reducedMotion) {
-          hudCtx.shadowColor = isSlow ? 'rgba(56, 189, 248, 0.55)' : 'rgba(251, 146, 60, 0.62)';
-          hudCtx.shadowBlur = 16;
+          hudCtx.shadowColor = isSlow ? 'rgba(56, 189, 248, 0.58)' : 'rgba(251, 146, 60, 0.66)';
+          hudCtx.shadowBlur = 18;
         }
-        hudCtx.fillStyle = isSlow ? 'rgba(10, 32, 50, 0.94)' : 'rgba(58, 22, 12, 0.94)';
+        hudCtx.fillStyle = isSlow ? 'rgba(10, 32, 50, 0.95)' : 'rgba(58, 22, 12, 0.95)';
         hudCtx.strokeStyle = isSlow ? '#7dd3fc' : '#fdba74';
-        hudCtx.lineWidth = 2.0;
+        hudCtx.lineWidth = 2.2;
         if (typeof hudCtx.roundRect === 'function') {
           hudCtx.beginPath();
           hudCtx.roundRect(pillX, pillY, pillW, pillH, 12);
@@ -2503,34 +2535,49 @@ export class DJMaxGameEngine {
         }
         hudCtx.shadowBlur = 0;
         // 底部倒计时收缩进度条
-        const barPad = 10;
+        const barPad = 12;
         const barMaxW = pillW - barPad * 2;
         hudCtx.fillStyle = 'rgba(255,255,255,0.18)';
-        hudCtx.fillRect(pillX + barPad, pillY + pillH - 6, barMaxW, 3);
+        hudCtx.fillRect(pillX + barPad, pillY + pillH - 6, barMaxW, 3.5);
         hudCtx.fillStyle = isSlow ? '#7dd3fc' : '#fb923c';
-        hudCtx.fillRect(pillX + barPad, pillY + pillH - 6, barMaxW * prog, 3);
+        hudCtx.fillRect(pillX + barPad, pillY + pillH - 6, barMaxW * prog, 3.5);
         // 左右动态三箭头 + 居中双行醒目文案
         hudCtx.textAlign = 'center';
         hudCtx.textBaseline = 'middle';
         hudCtx.fillStyle = isSlow ? '#bae6fd' : '#fed7aa';
-        hudCtx.font = '900 10px ui-monospace, Menlo, monospace';
-        hudCtx.fillText(arrow, pillX + 22, pillY + pillH * 0.44);
-        hudCtx.fillText(arrow, pillX + pillW - 22, pillY + pillH * 0.44);
+        hudCtx.font = '900 10.5px ui-monospace, Menlo, monospace';
+        hudCtx.fillText(arrow, pillX + 24, pillY + pillH * 0.44);
+        hudCtx.fillText(arrow, pillX + pillW - 24, pillY + pillH * 0.44);
         hudCtx.fillStyle = isSlow ? '#f0f9ff' : '#fff7ed';
-        hudCtx.font = '900 13px "Microsoft YaHei", ui-monospace, Menlo, monospace';
-        hudCtx.fillText(titleTxt, centerX, pillY + 14, pillW - 68);
+        hudCtx.font = '900 13.5px "Microsoft YaHei", ui-monospace, Menlo, monospace';
+        hudCtx.fillText(titleTxt, centerX, pillY + 15, pillW - 72);
         hudCtx.fillStyle = isSlow ? '#7dd3fc' : '#fdba74';
-        hudCtx.font = '700 10px ui-monospace, Menlo, monospace';
-        hudCtx.fillText(subTxt, centerX, pillY + 29, pillW - 68);
+        hudCtx.font = '700 10.5px ui-monospace, Menlo, monospace';
+        hudCtx.fillText(subTxt, centerX, pillY + 31, pillW - 72);
         hudCtx.restore();
-      } else if (Math.abs(curMult - 1) >= 0.02 && this.chart?.mode === 'M8') {
+      } else if (Math.abs(curMult - 1) >= 0.02) {
         const isSlow = curMult < 1;
+        const badgeW = 92;
+        const badgeH = 22;
+        const bx = centerX - badgeW * 0.5;
+        const by = Math.max(14, Math.min(hudH * 0.075, 40)) - badgeH * 0.5;
         hudCtx.save();
-        hudCtx.fillStyle = isSlow ? 'rgba(125, 211, 252, 0.92)' : 'rgba(253, 186, 116, 0.94)';
+        hudCtx.fillStyle = isSlow ? 'rgba(10, 32, 50, 0.84)' : 'rgba(58, 22, 12, 0.86)';
+        hudCtx.strokeStyle = isSlow ? 'rgba(125, 211, 252, 0.85)' : 'rgba(253, 186, 116, 0.88)';
+        hudCtx.lineWidth = 1.25;
+        if (typeof hudCtx.roundRect === 'function') {
+          hudCtx.beginPath();
+          hudCtx.roundRect(bx, by, badgeW, badgeH, 999);
+          hudCtx.fill();
+          hudCtx.stroke();
+        } else {
+          hudCtx.fillRect(bx, by, badgeW, badgeH);
+        }
+        hudCtx.fillStyle = isSlow ? '#bae6fd' : '#fed7aa';
         hudCtx.font = '800 11.5px ui-monospace, Menlo, monospace';
         hudCtx.textAlign = 'center';
         hudCtx.textBaseline = 'middle';
-        hudCtx.fillText(`SV ×${curMult.toFixed(2)}`, centerX, Math.max(16, Math.min(hudH * 0.075, 42)));
+        hudCtx.fillText(`SV ×${curMult.toFixed(2)}`, centerX, by + badgeH * 0.5 + 0.5);
         hudCtx.restore();
       }
     }

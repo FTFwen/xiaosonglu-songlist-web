@@ -10,7 +10,7 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +19,7 @@
         <img src="../assets/xiaosonglu-logo.png" alt="" class="brand-logo" width="32" height="32">
       </div>
       <span class="brand-title">DJ.xsl</span>
-      <span class="brand-badge">小松绿音游 · v0.5</span>
+      <span class="brand-badge">小松绿音游 · v0.6</span>
     </div>
 
     <nav class="mode-nav" aria-label="功能切换">
@@ -28,12 +28,16 @@
       <button type="button" class="mode-btn" data-view="editor">谱面编辑器</button>
       <button type="button" class="mode-btn" data-view="rank">排行与段位</button>
       <button type="button" class="mode-btn" data-view="theme">主题与外观</button>
+      <button type="button" class="mode-btn" data-view="trainer">键型练习</button>
     </nav>
 
     <div class="topbar-meta">
       <button type="button" class="dan-pill" id="danStatusBtn" title="查看段位生涯与世界排行榜">
         <span class="dan-dot" id="danStatusDot" aria-hidden="true"></span>
         <span id="danStatusText">新芽 III · 0 RP</span>
+      </button>
+      <button type="button" class="dan-pill trainer-topbar-btn" id="trainerMobOpenDrawerBtn" hidden title="打开键型与练习设置">
+        ⚙ 键型与设置
       </button>
       <button type="button" class="archive-pill is-unbound" id="archiveStatusBtn" title="管理云端成绩与中意存档">
         ⚠ 未绑定存档 · 点击设置
@@ -355,6 +359,10 @@
             <label class="setting-row">
               <span>判定偏移（Offset）: <strong id="mobileOffsetValue">0 ms</strong></span>
               <input type="range" id="mobileOffsetRange" min="-200" max="200" step="5" value="0">
+            </label>
+            <label class="setting-row">
+              <span>变速预警提前: <strong id="mobileScrollWarnValue">1.8s</strong></span>
+              <input type="range" id="mobileScrollWarnRange" min="0.5" max="5.0" step="0.1" value="1.8">
             </label>
             <label class="setting-row">
               <span>舞台主题</span>
@@ -817,7 +825,218 @@
         </div>
       </div>
     </section>
+
+    <!-- 视图 6：键型练习器（PC 27 键型 4B/6B+侧轨 × 手机 M8 12 键型触控） -->
+    <section class="view-panel" id="view-trainer" aria-label="键型练习器">
+      <div class="trainer-workbench" id="trainerWorkbench" data-mdtab="patterns">
+        <!-- 手机端浮窗遮罩与切换顶栏（PC 自动隐藏） -->
+        <div class="trainer-mob-backdrop" id="trainerMobDrawerBackdrop" hidden></div>
+        <div class="trainer-mob-drawer-header" id="trainerMobDrawerHeader" hidden>
+          <div class="trainer-mob-drawer-tabs" role="tablist">
+            <button type="button" class="mode-chip active" data-mdtab="patterns">🎯 选择键型</button>
+            <button type="button" class="mode-chip" data-mdtab="settings">⚙ 参数与诊断</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-xs" id="trainerMobCloseDrawerBtn">✓ 收起开练</button>
+        </div>
+
+        <!-- 左栏：分类 + 键型卡片 + 训练模式 -->
+        <aside class="trainer-panel trainer-left" aria-label="键型与模式选择">
+          <div class="trainer-panel-head">
+            <h2 class="trainer-title">键型特训工坊</h2>
+            <span class="trainer-diff-badge" id="trainerDiffBadge">单向楼梯 · Lv.3.5 (入门)</span>
+          </div>
+          <div class="hall-tabs trainer-cat-tabs" id="trainerCategoryTabs" role="tablist"></div>
+          <div class="trainer-pattern-list" id="trainerPatternList"></div>
+          <p class="trainer-desc" id="trainerPatternDesc">选择键型后点击「开始练习」进行针对性训练。</p>
+
+          <div class="trainer-sub-group">
+            <span class="trainer-label">训练循环模式</span>
+            <div class="mode-pills" id="trainerModeGroup">
+              <button type="button" class="mode-chip active" data-tmode="endless">自由无尽</button>
+              <button type="button" class="mode-chip" data-tmode="auto_ramp">阶梯提速</button>
+              <button type="button" class="mode-chip" data-tmode="measure_drill">定长测验</button>
+            </div>
+          </div>
+
+          <div class="trainer-sub-group" id="trainerRampRow" hidden>
+            <span class="trainer-label">自动提速参数 (BPM)</span>
+            <div class="trainer-inline-inputs">
+              <label>起始<input type="number" id="trainerRampStartInput" class="field-input" min="50" max="260" value="110"></label>
+              <label>上限<input type="number" id="trainerRampMaxInput" class="field-input" min="60" max="280" value="185"></label>
+              <label>步进<input type="number" id="trainerRampStepInput" class="field-input" min="1" max="20" value="5"></label>
+            </div>
+          </div>
+
+          <div class="trainer-sub-group" id="trainerMeasuresRow" hidden>
+            <label class="field-label">
+              <span>测验小节数</span>
+              <select id="trainerDrillMeasuresSelect" class="field-select">
+                <option value="8">8 小节（短练）</option>
+                <option value="16" selected>16 小节（标准）</option>
+                <option value="32">32 小节（耐力）</option>
+                <option value="64">64 小节（长跑）</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="trainer-action-row">
+            <button type="button" class="btn btn-primary btn-sm" id="trainerBtnStart">▶ 开始练习 (F5)</button>
+            <button type="button" class="btn btn-sm" id="trainerBtnPause" disabled>⏸ 暂停</button>
+            <button type="button" class="btn btn-sm" id="trainerBtnStop" disabled>■ 停止 (F7)</button>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" id="trainerBtnCustomGrid">▦ 编辑 16 步自点键型网格</button>
+        </aside>
+
+        <!-- 中栏：实时下落轨道 + HUD + Error Bar -->
+        <div class="trainer-stage-wrap">
+          <div class="trainer-hud-strip">
+            <div class="trainer-stat"><span class="ts-lbl">BPM</span><strong id="trainerHudBpm">125</strong></div>
+            <div class="trainer-stat"><span class="ts-lbl">ACC</span><strong id="trainerHudAcc">100.00%</strong></div>
+            <div class="trainer-stat"><span class="ts-lbl">COMBO</span><strong id="trainerHudCombo">0</strong></div>
+            <div class="trainer-stat"><span class="ts-lbl">小节</span><strong id="trainerHudMeasure">0</strong></div>
+            <div class="trainer-stat is-brk"><span class="ts-lbl">BREAK</span><strong id="trainerHudBreak">0</strong></div>
+          </div>
+          <div class="trainer-canvas-box" id="trainerCanvasBox">
+            <canvas id="trainerCanvas" aria-label="键型练习实时轨道画布"></canvas>
+            <canvas id="trainerHudCanvas" aria-hidden="true"></canvas>
+            <button type="button" class="btn btn-primary trainer-mob-idle-cta" id="trainerMobIdleCta" hidden>▶ 开始练习</button>
+          </div>
+          <div class="trainer-summary-bar" id="trainerLastSummary">PC 快捷键：F1/F2 调速 · F3/F4 ±5 BPM · F5 开始/暂停 · F6 重开 · F7 停止 · F8 镜像</div>
+        </div>
+
+        <!-- 右栏：键位/难度参数 + 逐轨弱点热力 + 历史 BPM 走势 -->
+        <aside class="trainer-panel trainer-right" aria-label="参数与诊断面板">
+          <div class="trainer-sub-group" id="trainerKeyModeGroup">
+            <span class="trainer-label">PC 键位模式</span>
+            <div class="mode-pills">
+              <button type="button" class="mode-chip active" data-tkm="4">4B + 侧轨</button>
+              <button type="button" class="mode-chip" data-tkm="6">6B + 侧轨</button>
+            </div>
+          </div>
+
+          <p class="trainer-mobile-tip" id="trainerMobileNoteTip" hidden>手机横屏 M8 专属 12 键型（PJSK / Phigros / Cytus / Deemo 手法），严格 ≤2 指、0 单指震颤。</p>
+
+          <div class="trainer-sub-group">
+            <div class="setting-inline-head">
+              <span class="trainer-label">BPM：<strong id="trainerBpmVal">125</strong></span>
+              <span class="trainer-label">流速：<strong id="trainerSpeedVal">3.2x</strong></span>
+            </div>
+            <input type="range" id="trainerBpmRange" min="60" max="240" step="1" value="125" aria-label="练习 BPM">
+            <input type="range" id="trainerSpeedRange" min="1.4" max="8.0" step="0.2" value="3.2" aria-label="练习流速">
+          </div>
+
+          <label class="setting-row mobile-only-block" id="trainerTiltRow" hidden>
+            <span>斜面倾斜（3D 透视）：<strong id="trainerTiltVal">42°</strong></span>
+            <input type="range" id="trainerTiltRange" min="0" max="52" step="2" value="42" aria-label="练习轨道 3D 斜面倾斜角度">
+          </label>
+
+          <div class="field-grid">
+            <label class="field-label">
+              <span>节拍细分</span>
+              <select id="trainerSubdivSelect" class="field-select">
+                <option value="2">1/8 八分</option>
+                <option value="3">1/12 三连</option>
+                <option value="4" selected>1/16 十六分</option>
+              </select>
+            </label>
+            <label class="field-label">
+              <span>密度档位</span>
+              <select id="trainerDiffLevelSelect" class="field-select">
+                <option value="1">入门</option>
+                <option value="2" selected>标准</option>
+                <option value="3">强化</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field-label">
+            <span>判定严格度</span>
+            <select id="trainerJudgeTierSelect" class="field-select">
+              <option value="normal" selected>Normal (±41.67ms)</option>
+              <option value="hard">Hard (±20.83ms)</option>
+              <option value="max">Max (±10.42ms)</option>
+            </select>
+          </label>
+
+          <div id="trainerPcOnlyControls" class="trainer-pc-controls">
+            <div class="trainer-sub-group">
+              <span class="trainer-label">靶向轨道开关</span>
+              <div class="trainer-lane-masks" id="trainerLaneMasks"></div>
+              <div class="trainer-lane-presets" id="trainerLanePresets">
+                <button type="button" class="btn btn-xs" data-tpreset="all">全轨</button>
+                <button type="button" class="btn btn-xs" data-tpreset="left">左手</button>
+                <button type="button" class="btn btn-xs" data-tpreset="right">右手</button>
+                <button type="button" class="btn btn-xs" data-tpreset="inner">内轨</button>
+                <button type="button" class="btn btn-xs" data-tpreset="outer">外轨</button>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="trainerSideCheck" checked>
+              <span>启用左右 Shift 侧轨</span>
+            </label>
+            <div id="trainerSideOptions" class="trainer-sub-group">
+              <span class="trainer-label">侧轨密度：<strong id="trainerSideDensityVal">50%</strong></span>
+              <input type="range" id="trainerSideDensityRange" min="0" max="1" step="0.05" value="0.5">
+              <label class="checkbox-row">
+                <input type="checkbox" id="trainerStrictSideCheck" checked>
+                <span>漏侧轨直接计 BREAK</span>
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="trainerShuffleCheck">
+              <span>每 4 小节同手换轨防背谱</span>
+            </label>
+          </div>
+
+          <div class="trainer-inline-checks">
+            <label class="checkbox-row"><input type="checkbox" id="trainerMirrorCheck"><span>镜像</span></label>
+            <label class="checkbox-row"><input type="checkbox" id="trainerMetronomeCheck" checked><span>节拍器</span></label>
+          </div>
+          <label class="setting-row">
+            <span>Swing 摇摆：<strong id="trainerSwingVal">0%</strong></span>
+            <input type="range" id="trainerSwingRange" min="0" max="0.5" step="0.05" value="0">
+          </label>
+
+          <div class="trainer-sub-group">
+            <span class="trainer-label">逐轨准确度热力诊断</span>
+            <div class="trainer-lane-heatmap" id="trainerLaneHeatmap"></div>
+            <div class="trainer-weakest" id="trainerWeakestHint">开始练习后实时诊断薄弱轨道与偏快/偏慢倾向。</div>
+          </div>
+
+          <div class="trainer-sub-group">
+            <span class="trainer-label">历史最高稳定 BPM 走势</span>
+            <svg id="trainerHistorySvg" class="trainer-history-svg" viewBox="0 0 220 64" role="img" aria-label="历史稳定 BPM 曲线"></svg>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
+
+  <!-- 原生对话框：键型练习 16 步自点网格 -->
+  <dialog id="trainerCustomGridDialog" class="xsl-dialog trainer-grid-dialog" closedby="any" aria-labelledby="trainerGridTitle">
+    <div class="dialog-header">
+      <div>
+        <h2 id="trainerGridTitle">16 步可视化自点键型网格</h2>
+        <p class="dialog-sub">单击添加/删除音符；按住 Shift 单击或再次点击已有格可拉长为 Hold 长条。</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn" aria-label="关闭自点网格">×</button>
+      </form>
+    </div>
+    <div class="note-type-picker" id="trainerGridTypeRow" hidden>
+      <button type="button" class="btn btn-xs active" data-gtype="tap">Tap</button>
+      <button type="button" class="btn btn-xs" data-gtype="hold">Hold</button>
+      <button type="button" class="btn btn-xs" data-gtype="catch">Catch 滑键</button>
+      <button type="button" class="btn btn-xs" data-gtype="critical">Critical</button>
+    </div>
+    <div class="trainer-grid-table" id="trainerGridTable"></div>
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-sm" id="trainerGridClearBtn">清空</button>
+      <button type="button" class="btn btn-sm" id="trainerGridPresetBtn">恢复示例</button>
+      <button type="button" class="btn btn-primary btn-sm" id="trainerGridApplyBtn">✓ 应用并开始</button>
+    </div>
+  </dialog>
 
   <!-- 原生对话框 1：存档绑定 / 切换 / 新建 -->
   <dialog id="archivePromptDialog" class="xsl-dialog" closedby="any" aria-labelledby="archiveDialogTitle">
@@ -949,6 +1168,12 @@
         <label class="setting-row">
           <span>轨道上挡板（Lane Cover）: <strong id="laneCoverValue">0%</strong></span>
           <input type="range" id="laneCoverRange" min="0" max="60" step="2" value="0">
+        </label>
+
+        <label class="setting-row">
+          <span>变速预警提前时间（SV Alert）: <strong id="scrollWarnValue">1.8s</strong></span>
+          <input type="range" id="scrollWarnRange" min="0.5" max="5.0" step="0.1" value="1.8">
+          <span class="setting-scale-hint">默认 1.8s，可按读谱习惯自由调节 0.5s – 5.0s</span>
         </label>
 
         <label class="setting-row">
@@ -1174,6 +1399,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=35"></script>
+  <script type="module" src="js/main.js?v=39"></script>
 </body>
 </html>

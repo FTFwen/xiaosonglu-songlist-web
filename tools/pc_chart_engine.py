@@ -24,6 +24,21 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
+try:
+    from pattern_taxonomy import (
+        analyze_measure_stems,
+        detect_song_soflan_changes,
+        evaluate_pattern_difficulty,
+        select_pc_measure_pattern,
+    )
+except ImportError:
+    from tools.pattern_taxonomy import (
+        analyze_measure_stems,
+        detect_song_soflan_changes,
+        evaluate_pattern_difficulty,
+        select_pc_measure_pattern,
+    )
+
 
 # 难度等级标尺（PC 4B/6B，覆盖 Lv.1-18）
 PC_LEVEL_SPECS: Dict[str, dict] = {
@@ -1173,30 +1188,65 @@ def generate_pc_chart(
         dt_limit=145,
         protected_windows=vibro_windows if diff == "SC" else None,
     )
+    if diff in ("NORMAL", "HARD"):
+        assert all(n.get("type") not in ("side", "side_hold") for n in notes), (
+            f"PC {mode} {diff} must never contain side tracks!"
+        )
+
     stats = _compute_pc_stats(notes, duration_ms, bpm)
     level, constant = _calibrate_pc_level(diff, mode, bpm, stats, forced_level=target_level)
+
+    # v0.6 三步管线：小节级 4 轨乐器采音 -> 27 键型映射与难度评分 -> 高难动态变速
+    pat_counts: Dict[str, int] = {}
+    pat_scores: List[float] = []
+    sub_slots = 16 if spec["allow_16th"] else 8
+    for bi in range(n_bars):
+        b_start = offset_ms + bi * bar_ms
+        if b_start > play_end:
+            break
+        m_info = analyze_measure_stems(features, hop_ms, b_start, beat_ms, slots=sub_slots)
+        sec_l = _section_at(sections, b_start + bar_ms * 0.5)
+        chosen = select_pc_measure_pattern(
+            m_info, sec_l, diff, bi, allow_side=bool(spec["allow_side"])
+        )
+        pat_counts[chosen["name"]] = pat_counts.get(chosen["name"], 0) + 1
+        ev = evaluate_pattern_difficulty(
+            chosen["id"], bpm, subdivision=4 if spec["allow_16th"] else 2,
+            key_mode=mode, side_active=bool(spec["allow_side"]),
+        )
+        pat_scores.append(ev["score"])
+    top_pats = [k for k, _ in sorted(pat_counts.items(), key=lambda kv: kv[1], reverse=True)[:3]]
+    pat_diff_avg = round(sum(pat_scores) / len(pat_scores), 2) if pat_scores else float(constant)
+    scroll_changes = detect_song_soflan_changes(
+        features, hop_ms, bpm, offset_ms, duration_ms, sections, diff
+    )
+    stats["patternsUsed"] = top_pats
+    stats["patternDiffAvg"] = pat_diff_avg
+    stats["scrollChanges"] = scroll_changes
+    pat_note = f" 键型：{' / '.join(top_pats)}（均难 {pat_diff_avg:.1f}）" if top_pats else ""
+    sv_note = f" · 含 {len(scroll_changes)} 段动态变速(提前3s预警)" if scroll_changes else ""
 
     if diff == "NORMAL":
         comment = (
             f"【PC {mode} NORMAL · Lv.{level}】基于 4 轨分频采音，仅保留主旋律 4/8 分骨架与长音 Hold，"
-            f"0 十六分、0 叠键，平均 {stats['avgNps']:.2f} NPS，适合轻松入门。"
+            f"0 侧轨、0 十六分、0 叠键，平均 {stats['avgNps']:.2f} NPS。{pat_note}"
         )
     elif diff == "HARD":
         comment = (
             f"【PC {mode} HARD · Lv.{level}】人声主干 + 副歌 16 分切分、顺向 4 音楼梯、受控 8 分短 Jack 与双押 Hold，"
-            f"平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。"
+            f"0 侧轨，平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}"
         )
     elif diff == "MAXIMUM":
         comment = (
-            f"【PC {mode} MAXIMUM · Lv.{level}】高能 16 分交互、折返楼梯、Jumpstream 与 16 分 Minijack，"
-            f"平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。"
+            f"【PC {mode} MAXIMUM · Lv.{level}】4 轨剥离 + 16 分小节采音，融合切类/楼梯/交互/面条与克制侧轨，"
+            f"平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}{sv_note}"
         )
     else:
         vib_tag = "，Boss 段含克制短 Vibro" if stats["vibros"] > 0 else ""
         comment = (
             f"【特制 PC {mode} SC · Lv.{constant:.1f}】4 轨剥离重制硬核谱面（{features.get('backend', 'stem')}）："
             f"JS/HS/Chordjack、音高折返楼梯、双押 Hold 与侧轨强袭{vib_tag}，"
-            f"平均 {stats['avgNps']:.2f} / 1s 峰值 {stats['peak1s']} NPS。"
+            f"平均 {stats['avgNps']:.2f} / 1s 峰值 {stats['peak1s']} NPS。{pat_note}{sv_note}"
         )
 
     return notes, level, constant, comment, stats

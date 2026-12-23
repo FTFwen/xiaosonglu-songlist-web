@@ -16,10 +16,11 @@ import {
   validateChart,
 } from './chart-schema.js?v=11';
 import { AudioPreloader, OffsetCalibrator } from './audio-preloader.js?v=10';
-import { DJMaxGameEngine } from './game-engine.js?v=27';
+import { DJMaxGameEngine } from './game-engine.js?v=29';
 import { ChartEditor, formatEditorStats } from './chart-editor.js?v=11';
 import { LyricsSyncController } from './lyrics-sync.js?v=2';
 import { VoiceEasterController } from './voice-easter.js?v=1';
+import { TrainerViewController } from './trainer-view.js?v=3';
 import {
   DECK_STYLES,
   DEFAULT_MOBILE_THEME,
@@ -98,6 +99,7 @@ const DEFAULT_SETTINGS = {
     sudden: false,
   },
   laneCover: 0, // 0..60
+  scrollWarnSec: 1.8, // 0.5..5.0s（变速预警默认 1.8s，可玩家自调）
   bgBrightness: 65, // 0..100（默认 65% 通透森系原画）
   showJudgeHud: false,
   rankedEnabled: true,
@@ -280,6 +282,16 @@ const preloader = new AudioPreloader({ maxEntries: 8 });
 const calibrator = new OffsetCalibrator({ bpm: 120, countInBeats: 4, sampleBeats: 8 });
 const lyricsSync = new LyricsSyncController();
 const voiceEaster = new VoiceEasterController();
+const trainerView = new TrainerViewController({
+  platform: PLATFORM,
+  getSettings: () => state.settings,
+  onStatus: (msg) => showToast(msg),
+  onTiltChange: (deg) => {
+    state.settings.perspectiveTilt = clampNum(deg, 0, 52, DEFAULT_SETTINGS.perspectiveTilt);
+    applySettingsToEngineAndUi();
+    saveSettings();
+  },
+});
 
 function getVisitorId() {
   try {
@@ -509,6 +521,7 @@ function loadSettings() {
         sudden: Boolean(parsed.modifiers?.sudden),
       },
       laneCover: clampNum(parsed.laneCover, 0, 60, DEFAULT_SETTINGS.laneCover),
+      scrollWarnSec: clampNum(parsed.scrollWarnSec, 0.5, 5.0, DEFAULT_SETTINGS.scrollWarnSec),
       bgBrightness: clampNum(rawBrightness, 0, 100, DEFAULT_SETTINGS.bgBrightness),
       showJudgeHud: Boolean(parsed.showJudgeHud),
       rankedEnabled: parsed.rankedEnabled !== false,
@@ -551,6 +564,7 @@ function applySettingsToEngineAndUi() {
   engine.setLyricsState({ show: Boolean(s.lyricsSync) });
   updatePcMvLyrics(lyricsSync.getActiveLine(Math.max(0, engine.currentSongMs || 0)));
   engine.laneCover = s.laneCover / 100;
+  engine.scrollWarnLeadMs = Math.round(clampNum(s.scrollWarnSec, 0.5, 5.0, 1.8) * 1000);
   if (els.hitsoundPackSelect) els.hitsoundPackSelect.value = s.hitsoundPack || 'auto';
   if (els.lyricsSyncCheck) els.lyricsSyncCheck.checked = Boolean(s.lyricsSync);
   if (els.mobileLyricsSyncCheck) els.mobileLyricsSyncCheck.checked = Boolean(s.lyricsSync);
@@ -611,6 +625,11 @@ function applySettingsToEngineAndUi() {
   els.hitVolumeValue.textContent = `${s.hitVolume}%`;
   els.laneCoverRange.value = String(s.laneCover);
   els.laneCoverValue.textContent = `${s.laneCover}%`;
+  const swText = `${clampNum(s.scrollWarnSec, 0.5, 5.0, 1.8).toFixed(1)}s`;
+  if (els.scrollWarnRange) els.scrollWarnRange.value = String(s.scrollWarnSec);
+  if (els.scrollWarnValue) els.scrollWarnValue.textContent = swText;
+  if (els.mobileScrollWarnRange) els.mobileScrollWarnRange.value = String(s.scrollWarnSec);
+  if (els.mobileScrollWarnValue) els.mobileScrollWarnValue.textContent = swText;
   els.bgBrightnessRange.value = String(s.bgBrightness);
   els.bgBrightnessValue.textContent = `${s.bgBrightness}%`;
   els.autoFeverCheck.checked = s.autoFever;
@@ -1008,7 +1027,12 @@ function updatePcPauseOverlay(show) {
 
 function switchView(name) {
   state.view = name;
+  document.body.dataset.view = name;
   document.body.classList.toggle('in-play-view', name === 'play');
+  const mobTrainerBtn = document.getElementById('trainerMobOpenDrawerBtn');
+  if (mobTrainerBtn) {
+    mobTrainerBtn.hidden = !(IS_MOBILE_PLATFORM && name === 'trainer');
+  }
   document.querySelectorAll('.mode-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.view === name);
   });
@@ -1022,6 +1046,7 @@ function switchView(name) {
     els.mobilePauseSheet.hidden = true;
   }
   updatePcPauseOverlay(false);
+  if (name !== 'trainer') trainerView.deactivate();
   if (name === 'play') {
     stopThemePreviewLoop();
     stopPreviewAudio();
@@ -1045,6 +1070,12 @@ function switchView(name) {
     renderThemeStudioCards();
     syncThemeStudioUi();
     startThemePreviewLoop();
+  } else if (name === 'trainer') {
+    stopThemePreviewLoop();
+    stopPreviewAudio();
+    engine.stop();
+    editor.stop();
+    trainerView.activate();
   } else {
     stopThemePreviewLoop();
     engine.stop();
@@ -3009,7 +3040,7 @@ function bindDomRefs() {
     'pcPauseOverlay', 'pcPauseMeta', 'btnPcResume', 'btnPcPauseSettings', 'btnPcPauseRestart', 'btnPcPauseExit',
     'mobilePlayHud', 'mobileHudSong', 'mobileHudMeta', 'mobileHudFeverMult', 'mobileHudFeverFill',
     'mobileHudScore', 'mobileHudRate', 'mobileHudCombo', 'mobilePauseBtn', 'mobilePauseSheet',
-    'mobileSpeedValue', 'mobileSpeedRange', 'mobileTiltValue', 'mobileTiltRange', 'mobileOffsetValue', 'mobileOffsetRange', 'mobileThemeQuickSelect', 'mobileLyricsSyncCheck',
+    'mobileSpeedValue', 'mobileSpeedRange', 'mobileTiltValue', 'mobileTiltRange', 'mobileOffsetValue', 'mobileOffsetRange', 'mobileScrollWarnValue', 'mobileScrollWarnRange', 'mobileThemeQuickSelect', 'mobileLyricsSyncCheck',
     'startMobileSettings', 'startSpeedValue', 'startSpeedRange', 'startTiltValue', 'startTiltRange', 'startOffsetValue', 'startOffsetRange',
     'startModBar', 'startModHint', 'settingsModBar',
     'mobileResumeBtn', 'mobileRestartBtn', 'mobileExitToSelectBtn',
@@ -3028,7 +3059,7 @@ function bindDomRefs() {
     'speedValue', 'speedRange', 'speedDecFastBtn', 'speedDecBtn', 'speedIncBtn', 'speedIncFastBtn',
     'bgBrightnessValue', 'bgBrightnessRange',
     'offsetValue', 'offsetRange', 'audioLatencyHint', 'openOffsetCalibBtn',
-    'hitVolumeValue', 'hitVolumeRange', 'laneCoverValue', 'laneCoverRange',
+    'hitVolumeValue', 'hitVolumeRange', 'laneCoverValue', 'laneCoverRange', 'scrollWarnValue', 'scrollWarnRange',
     'hitsoundPackSelect', 'btnPreviewHitsound',
     'autoFeverCheck', 'hitSoundCheck', 'lyricsSyncCheck', 'voiceEasterCheck', 'btnPreviewVoiceEaster', 'showJudgeHudCheck', 'btnOpenPcTutorial',
     'btnPauseGame', 'btnRestartGame',
@@ -3608,6 +3639,15 @@ function bindUiEvents() {
     engine.renderFrame();
     saveSettings();
   });
+  const bindScrollWarnInput = (inputEl) => {
+    inputEl?.addEventListener('input', () => {
+      state.settings.scrollWarnSec = Math.round(clampNum(inputEl.value, 0.5, 5.0, DEFAULT_SETTINGS.scrollWarnSec) * 10) / 10;
+      applySettingsToEngineAndUi();
+      saveSettings();
+    });
+  };
+  bindScrollWarnInput(els.scrollWarnRange);
+  bindScrollWarnInput(els.mobileScrollWarnRange);
   els.bgBrightnessRange.addEventListener('input', () => {
     state.settings.bgBrightness = clampNum(els.bgBrightnessRange.value, 0, 100, DEFAULT_SETTINGS.bgBrightness);
     applySettingsToEngineAndUi();
@@ -4356,6 +4396,7 @@ async function loadCommunityIndexes() {
 
 async function init() {
   document.body.dataset.platform = PLATFORM;
+  document.body.dataset.view = state.view;
   state.settings = loadSettings();
   bindDomRefs();
   // 严格按本端隔离 UI：编辑器模式下拉仅暴露本端模式，绝不提供跨端切换
@@ -4375,6 +4416,7 @@ async function init() {
   setupReducedMotionSync();
   applySettingsToEngineAndUi();
   bindUiEvents();
+  trainerView.mount();
   updateArchiveStatusUi();
   updateLandscapeGate();
 
