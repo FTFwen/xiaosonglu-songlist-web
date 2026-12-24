@@ -76,6 +76,10 @@
     return !!(document.documentElement && document.documentElement.classList.contains('memes-pip'));
   }
 
+  function hasLightingV2() {
+    return !!(document.documentElement && document.documentElement.dataset && document.documentElement.dataset.lightingV2 === 'on');
+  }
+
   // ===== 1. 节日皮肤注册表 =====
   const SKINS = {
     default: {
@@ -1805,21 +1809,56 @@
       if (isXmas) {
         if (icon) icon.innerHTML = LUCIDE_TREE_PINE_SVG;
         if (label) label.textContent = '圣诞';
-        if (badge) badge.textContent = pref === 'auto' ? '节气' : '开启';
+        if (badge) {
+          badge.textContent = pref === 'auto' ? '节气' : '开启';
+          badge.hidden = false;
+        }
         btn.classList.add('active');
+        btn.title = '节日皮肤切换';
         btn.setAttribute('aria-label', '当前皮肤：圣诞·雪松暖冬');
       } else if (isMid) {
         if (icon) icon.textContent = '🥮';
         if (label) label.textContent = '中秋';
-        if (badge) badge.textContent = pref === 'auto' ? '节气' : '开启';
+        if (badge) {
+          badge.textContent = pref === 'auto' ? '节气' : '开启';
+          badge.hidden = false;
+        }
         btn.classList.add('active');
+        btn.title = '节日皮肤切换';
         btn.setAttribute('aria-label', '当前皮肤：中秋·月满桂香');
       } else {
-        if (icon) icon.textContent = '🌿';
-        if (label) label.textContent = '皮肤';
-        if (badge) badge.textContent = '常态';
-        btn.classList.remove('active');
-        btn.setAttribute('aria-label', '当前皮肤：常态·绿意森林');
+        const lightingMeta = hasLightingV2() &&
+          window.XSLLighting &&
+          typeof window.XSLLighting.getTriggerMeta === 'function'
+          ? window.XSLLighting.getTriggerMeta()
+          : null;
+        if (lightingMeta) {
+          const rawLabel = lightingMeta.label || '光影';
+          const badgeText = lightingMeta.badge !== undefined
+            ? lightingMeta.badge
+            : (lightingMeta.phaseLabel && !rawLabel.includes(lightingMeta.phaseLabel)
+              ? lightingMeta.phaseLabel
+              : '');
+          if (icon) icon.textContent = lightingMeta.icon || '🌿';
+          if (label) label.textContent = rawLabel;
+          if (badge) {
+            badge.textContent = badgeText;
+            badge.hidden = !badgeText;
+          }
+          btn.classList.remove('active');
+          btn.title = lightingMeta.title || '光影与皮肤中心';
+          btn.setAttribute('aria-label', lightingMeta.ariaLabel || lightingMeta.title || `当前光影：${rawLabel}`);
+        } else {
+          if (icon) icon.textContent = '🌿';
+          if (label) label.textContent = '皮肤';
+          if (badge) {
+            badge.textContent = '常态';
+            badge.hidden = false;
+          }
+          btn.classList.remove('active');
+          btn.title = '节日皮肤切换';
+          btn.setAttribute('aria-label', '当前皮肤：常态·绿意森林');
+        }
       }
     });
 
@@ -1839,11 +1878,11 @@
     popoverEl.id = 'festivalSkinPopover';
     popoverEl.className = 'skin-popover-menu';
     popoverEl.setAttribute('role', 'dialog');
-    popoverEl.setAttribute('aria-label', '节日皮肤与主题选择');
+    popoverEl.setAttribute('aria-label', hasLightingV2() ? '光影与皮肤中心' : '节日皮肤与主题选择');
 
+    document.body.appendChild(popoverEl);
     buildPopoverDom();
     renderPopoverContent();
-    document.body.appendChild(popoverEl);
 
     popoverEl.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1853,9 +1892,10 @@
       if (!popoverEl.classList.contains('open')) return;
       if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
       const items = Array.from(
-        popoverEl.querySelectorAll('.skin-option-item, .skin-motion-toggle')
+        popoverEl.querySelectorAll('.lighting-phase-btn, .lighting-motion-toggle, .skin-option-item, .skin-motion-toggle')
       ).filter((el) => {
-        const sec = el.closest && el.closest('.skin-motion-section');
+        if (el.hidden || el.disabled) return false;
+        const sec = el.closest && el.closest('.skin-motion-section, .lighting-popover-slot');
         return !(sec && sec.hidden);
       });
       if (!items.length) return;
@@ -1894,11 +1934,18 @@
     if (!popoverEl || popoverBuilt) return;
     popoverBuilt = true;
 
+    const lightingEnabled = hasLightingV2();
+    const popoverTitle = lightingEnabled ? '✨ 光影与皮肤中心' : '✨ 节日皮肤与氛围';
+    const lightingSlotMarkup = lightingEnabled
+      ? '<div class="lighting-popover-slot" id="lightingPopoverSlot"></div><div class="skin-section-label">节日与主题皮肤</div>'
+      : '';
+
     popoverEl.innerHTML = `
       <div class="skin-popover-header">
-        <span class="skin-popover-title">✨ 节日皮肤与氛围</span>
+        <span class="skin-popover-title">${popoverTitle}</span>
         <button type="button" class="skin-popover-close" id="skinPopoverCloseBtn" title="关闭" aria-label="关闭">✕</button>
       </div>
+      ${lightingSlotMarkup}
       <div class="skin-option-list" role="menu" aria-label="皮肤切换列表">
         <button type="button" class="skin-option-item" role="menuitemradio" aria-checked="false" data-skin-target="christmas">
           <span class="skin-option-icon" aria-hidden="true">🎄</span>
@@ -1998,15 +2045,28 @@
         }
       });
     });
+
+    if (lightingEnabled) {
+      const slot = popoverEl.querySelector('#lightingPopoverSlot');
+      if (slot) {
+        window.dispatchEvent(new CustomEvent('xsl-skin-popover-ready', {
+          detail: { popover: popoverEl, slot }
+        }));
+      }
+    }
   }
 
   function positionSkinPopover(anchorBtn) {
     if (!popoverEl || !anchorBtn || typeof anchorBtn.getBoundingClientRect !== 'function') return;
     const rect = anchorBtn.getBoundingClientRect();
     const isMobile = isMobileViewport();
-    const popW = 290;
+    const hasLightingSlot = !!(popoverEl.querySelector && popoverEl.querySelector('#lightingPopoverSlot'));
+    const measuredW = popoverEl.offsetWidth || 0;
+    const popW = measuredW > 0 ? measuredW : (hasLightingSlot ? 316 : 290);
     const measuredH = popoverEl.offsetHeight || 0;
-    const estH = measuredH > 0 ? measuredH : (getActiveSkinId() === 'christmas' ? 416 : 340);
+    const estH = measuredH > 0
+      ? measuredH
+      : (hasLightingSlot ? 470 : (getActiveSkinId() === 'christmas' ? 416 : 340));
 
     if (isMobile) {
       const left = Math.max(10, (window.innerWidth - popW) / 2);
@@ -2198,6 +2258,9 @@
     }
 
     updateSkinButtonsUI();
+    if (popoverEl) {
+      renderPopoverContent();
+    }
 
     window.dispatchEvent(new CustomEvent('xsl-skin-changed', {
       detail: { skin: resolvedSkin, pref: getPreference() }
@@ -2234,6 +2297,10 @@
         christmasEngine.syncMotionPref(nextMotion);
         renderPopoverContent();
       }
+    });
+
+    window.addEventListener('xsl-lighting-changed', () => {
+      updateSkinButtonsUI();
     });
 
     try {
@@ -2292,6 +2359,8 @@
     toggle,
     applySkin,
     celebrateCopy,
+    getPopoverSlot: () => (popoverEl && popoverEl.querySelector ? popoverEl.querySelector('#lightingPopoverSlot') : null),
+    repositionPopover: () => positionSkinPopover(popoverAnchorBtn || document.getElementById('festivalSkinBtn')),
     startPetalParticles: () => petalEngine.start(),
     stopPetalParticles: () => petalEngine.stop(),
     startChristmasMotion: () => christmasEngine.start(),

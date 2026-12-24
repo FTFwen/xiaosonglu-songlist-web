@@ -17,17 +17,17 @@
     }
   </style>
   <link rel="stylesheet" href="css/00-layers.css?v=7">
-  <link rel="stylesheet" href="css/01-tokens.css?v=7">
-  <link rel="stylesheet" href="css/02-lighting.css?v=8" media="(min-width: 769px)">
+  <link rel="stylesheet" href="css/01-tokens.css?v=8">
+  <link rel="stylesheet" href="css/02-lighting.css?v=9" media="(min-width: 769px)">
   <link rel="stylesheet" href="css/03-grid.css?v=8" media="(min-width: 769px)">
-  <link rel="stylesheet" href="css/04-components.css?v=8" media="(min-width: 769px)">
+  <link rel="stylesheet" href="css/04-components.css?v=9" media="(min-width: 769px)">
   <link rel="stylesheet" href="css/midautumn-skin.css?v=12" media="(min-width: 769px)">
   <link rel="stylesheet" href="css/christmas-skin.css?v=7" media="(min-width: 769px)">
   <!-- 3) 原生 Import Map：一次性为全量模块绑定缓存版本号，彻底穿透 7 天强缓存并防双单例 -->
   <script type="importmap">
     {
       "imports": {
-        "#core/app": "./js/core/app.js?v=5",
+        "#core/app": "./js/core/app.js?v=6",
         "#core/audio-hub": "./js/core/audio-hub.js?v=4",
         "#core/dialog-utils": "./js/core/dialog-utils.js?v=2",
         "#core/idb-media": "./js/core/idb-media.js?v=2",
@@ -35,12 +35,12 @@
         "#core/migration": "./js/core/migration.js?v=5",
         "#core/presets": "./js/core/presets.js?v=5",
         "#core/specimen-hub": "./js/core/specimen-hub.js?v=2",
-        "#core/store": "./js/core/store.js?v=4",
+        "#core/store": "./js/core/store.js?v=5",
         "#core/url-safety": "./js/core/url-safety.js?v=2",
         "#core/weather-hub": "./js/core/weather-hub.js?v=3",
-        "#lighting/engine": "./js/lighting/engine.js?v=4",
+        "#lighting/engine": "./js/lighting/engine.js?v=5",
         "#lighting/skin-bridge": "./js/lighting/skin-bridge.js?v=2",
-        "#grid/engine": "./js/grid/engine.js?v=3",
+        "#grid/engine": "./js/grid/engine.js?v=4",
         "#grid/keyboard-nav": "./js/grid/keyboard-nav.js?v=2",
         "#grid/smart-stack": "./js/grid/smart-stack.js?v=2",
         "#ui/command-palette": "./js/ui/command-palette.js?v=4",
@@ -160,9 +160,16 @@
           if (a.gridGap != null) root.style.setProperty('--grid-gap', a.gridGap + 'px');
           if (a.lightIntensity != null) root.style.setProperty('--light-intensity', String(a.lightIntensity));
           if (a.wallpaperDim != null) root.style.setProperty('--wallpaper-dim', String(a.wallpaperDim));
-          if (a.adaptiveSeedFromWallpaper && boot.seedHue != null) root.style.setProperty('--seed-hue', String(boot.seedHue));
+          if (a.adaptiveSeedFromWallpaper) {
+            root.setAttribute('data-adaptive-seed', 'true');
+            if (boot.seedHue != null) root.style.setProperty('--seed-hue', String(boot.seedHue));
+          }
           if (a.dockPosition === 'left') root.setAttribute('data-dock-position', 'left');
           if (a.dockAutoHide) root.setAttribute('data-dock-autohide', 'true');
+        }
+        if (boot && boot.lighting && boot.lighting.motionPaused) {
+          root.setAttribute('data-motion-paused', 'true');
+          root.classList.add('motion-paused');
         }
         var wpMap = {
           '1': { id: 'wp-1', file: 'assets/wallpapers/wallpaper-01.jpg', w: 960, h: 1280 },
@@ -174,9 +181,14 @@
         var wpFile = previewWp ? previewWp.file : (boot && boot.wallpaper ? (boot.wallpaper.source === 'custom' ? '' : (boot.wallpaper.file || 'assets/wallpapers/wallpaper-02.jpg')) : 'assets/wallpapers/wallpaper-02.jpg');
         var activeSkin = root.getAttribute('data-skin');
         if (!activeSkin) {
+          var savedMode = boot && boot.lighting && boot.lighting.timeMode;
           var mins = new Date().getHours() * 60 + new Date().getMinutes();
-          var period = (mins >= 300 && mins < 510) ? 'dawn' : (mins >= 510 && mins < 990) ? 'noon' : (mins >= 990 && mins < 1170) ? 'sunset' : 'night';
+          var period = (savedMode === 'dawn' || savedMode === 'noon' || savedMode === 'sunset' || savedMode === 'night')
+            ? savedMode
+            : ((mins >= 330 && mins < 540) ? 'dawn' : (mins >= 540 && mins < 990) ? 'noon' : (mins >= 990 && mins < 1170) ? 'sunset' : 'night');
           root.setAttribute('data-time', period);
+          var metaCs = document.querySelector('meta[name="color-scheme"]');
+          if (metaCs) metaCs.content = 'light';
           if (/^assets\/wallpapers\/wallpaper-(?:(?:01|02|16)\.jpg|(?:19|20)\.webp)$/.test(wpFile)) {
             var link = document.createElement('link');
             link.rel = 'preload';
@@ -420,7 +432,7 @@
           </button>
           <button type="button" class="topbar-btn atmosphere-trigger-btn" id="lightingMenuBtn" popovertarget="lightingPopover" aria-controls="lightingPopover" aria-expanded="false" title="氛围与皮肤中心：节日皮肤、四时段天光与壁纸速换">
             <span class="atmosphere-trigger-icon" id="lightingBtnIcon" aria-hidden="true">🌿</span>
-            <span id="lightingBtnLabel">晴昼</span>
+            <span id="lightingBtnLabel">晴午</span>
           </button>
           <button type="button" class="topbar-btn" id="zenViewBtn" title="临时纯享赏图态 (Z)">
             <svg class="icon-svg" aria-hidden="true"><use href="#icon-zen"></use></svg>
@@ -474,9 +486,9 @@
             <div class="wp-sub-options" id="lightingTimeModeGroup" role="group" aria-label="时段光源模式">
               <button type="button" class="wp-chip-btn" data-time-mode="auto">自动</button>
               <button type="button" class="wp-chip-btn" data-time-mode="dawn">晨露</button>
-              <button type="button" class="wp-chip-btn" data-time-mode="noon">晴昼</button>
-              <button type="button" class="wp-chip-btn" data-time-mode="sunset">暮色</button>
-              <button type="button" class="wp-chip-btn" data-time-mode="night">星夜</button>
+              <button type="button" class="wp-chip-btn" data-time-mode="noon">晴午</button>
+              <button type="button" class="wp-chip-btn" data-time-mode="sunset">暮金</button>
+              <button type="button" class="wp-chip-btn" data-time-mode="night">林夜</button>
             </div>
             <div class="site-dock-config">
               <label class="drawer-checkbox-row">

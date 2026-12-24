@@ -40,17 +40,37 @@ import { mountSiteDock } from '#widgets/site-dock';
 
 const TIME_META = Object.freeze({
   dawn: { icon: '🌅', label: '晨露' },
-  noon: { icon: '🌿', label: '晴昼' },
-  sunset: { icon: '🌇', label: '暮色' },
-  night: { icon: '🌙', label: '星夜' },
+  noon: { icon: '🌿', label: '晴午' },
+  sunset: { icon: '🌇', label: '暮金' },
+  night: { icon: '🌙', label: '林夜' },
 });
+
+const CROSS_PAGE_LIGHTING_KEY = 'xsl_lighting_pref_v2';
+const VALID_CROSS_PAGE_PHASES = new Set(['dawn', 'noon', 'sunset', 'night']);
 
 function resolveCurrentTimePeriod() {
   const mins = new Date().getHours() * 60 + new Date().getMinutes();
-  if (mins >= 300 && mins < 510) return 'dawn';
-  if (mins >= 510 && mins < 990) return 'noon';
+  if (mins >= 330 && mins < 540) return 'dawn';
+  if (mins >= 540 && mins < 990) return 'noon';
   if (mins >= 990 && mins < 1170) return 'sunset';
   return 'night';
+}
+
+function readCrossPageLightingPref() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(CROSS_PAGE_LIGHTING_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    const mode = parsed.mode === 'manual' ? 'manual' : (parsed.mode === 'auto' ? 'auto' : null);
+    const time = VALID_CROSS_PAGE_PHASES.has(parsed.time) ? parsed.time : null;
+    const motion = parsed.motion === 'static' ? 'static' : (parsed.motion === 'dynamic' ? 'dynamic' : null);
+    if (!mode && !motion) return null;
+    return { mode, time, motion, raw };
+  } catch (_) {
+    return null;
+  }
 }
 
 let booted = false;
@@ -66,11 +86,69 @@ export async function bootDesktop() {
   const bootCtx = (typeof window !== 'undefined' && window.__XSL_BOOT__) || {};
 
   // 1. Hydrate Local-First store (auto-migrates v1 keys or seeds Day-1 defaults)
-  const initialState = store.init();
+  let initialState = store.init();
   if (store.isStorageRestricted()) {
     showToast('当前处于隐私存储受限环境，修改仅本次会话有效，可随时导出 JSON 备份', {
       duration: 5000,
     });
+  }
+
+  let isApplyingCrossPagePref = false;
+  let lastMirroredCrossPageJson = '';
+
+  function mirrorCrossPageLightingPref(lighting = {}) {
+    if (isApplyingCrossPagePref) return;
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return;
+      const timeMode = lighting.timeMode || 'auto';
+      const isAuto = timeMode === 'auto';
+      const resolvedPeriod = isAuto
+        ? resolveCurrentTimePeriod()
+        : (VALID_CROSS_PAGE_PHASES.has(timeMode) ? timeMode : resolveCurrentTimePeriod());
+      const serialized = JSON.stringify({
+        mode: isAuto ? 'auto' : 'manual',
+        time: resolvedPeriod,
+        motion: lighting.motionPaused ? 'static' : 'dynamic',
+      });
+      if (serialized === lastMirroredCrossPageJson) return;
+      if (window.localStorage.getItem(CROSS_PAGE_LIGHTING_KEY) === serialized) {
+        lastMirroredCrossPageJson = serialized;
+        return;
+      }
+      lastMirroredCrossPageJson = serialized;
+      window.localStorage.setItem(CROSS_PAGE_LIGHTING_KEY, serialized);
+    } catch (_) {}
+  }
+
+  // Reconcile cross-page lighting pref on boot (preserves weatherCoupling/particlesEnabled/interactiveFx)
+  const bootCrossPref = readCrossPageLightingPref();
+  if (bootCrossPref) {
+    lastMirroredCrossPageJson = bootCrossPref.raw || '';
+    const curLighting = initialState.lighting || {};
+    const nextTimeMode = bootCrossPref.mode === 'auto'
+      ? 'auto'
+      : (bootCrossPref.mode === 'manual' && bootCrossPref.time
+          ? bootCrossPref.time
+          : (curLighting.timeMode || 'auto'));
+    const nextMotionPaused = bootCrossPref.motion === 'static'
+      ? true
+      : (bootCrossPref.motion === 'dynamic' ? false : Boolean(curLighting.motionPaused));
+    if (nextTimeMode !== curLighting.timeMode || nextMotionPaused !== Boolean(curLighting.motionPaused)) {
+      isApplyingCrossPagePref = true;
+      try {
+        initialState = store.updateSlice(
+          'lighting',
+          (prev) => ({
+            ...prev,
+            timeMode: nextTimeMode,
+            motionPaused: nextMotionPaused,
+          }),
+          { silent: true }
+        );
+      } finally {
+        isApplyingCrossPagePref = false;
+      }
+    }
   }
 
   // Session-only URL ?wp=1..3 preview (never overwrites persisted custom wallpaper)
@@ -160,8 +238,13 @@ export async function bootDesktop() {
       root.style.setProperty('--wallpaper-dim', String(appearance.wallpaperDim));
     }
 
-    const effectiveHue = appearance.adaptiveSeedFromWallpaper ? seedHue : 108;
-    root.style.setProperty('--seed-hue', String(effectiveHue));
+    if (appearance.adaptiveSeedFromWallpaper) {
+      root.dataset.adaptiveSeed = 'true';
+      root.style.setProperty('--seed-hue', String(seedHue));
+    } else {
+      root.removeAttribute('data-adaptive-seed');
+      root.style.setProperty('--seed-hue', '108');
+    }
 
     if (appearance.dockPosition === 'left') {
       root.setAttribute('data-dock-position', 'left');
@@ -520,7 +603,7 @@ export async function bootDesktop() {
     }
 
     let icon = '🌿';
-    let label = '晴昼';
+    let label = '晴午';
     if (activeSkin === 'christmas') {
       icon = '🎄';
       label = '圣诞';
@@ -609,8 +692,24 @@ export async function bootDesktop() {
     const btn = e.target.closest('[data-time-mode]');
     if (!btn) return;
     const mode = btn.dataset.timeMode;
+    const prevSkin = skinBridge.getActiveSkin();
+
     store.updateSlice('lighting', (prev) => ({ ...prev, timeMode: mode }));
     lightingEngine.setTimeMode(mode);
+    mirrorCrossPageLightingPref(store.getState().lighting);
+
+    if (prevSkin !== 'default') {
+      skinBridge.setSkin('default');
+      const prevSkinName = prevSkin === 'christmas' ? '圣诞皮肤' : (prevSkin === 'midautumn' ? '中秋皮肤' : '节日皮肤');
+      const modeLabel = mode === 'auto'
+        ? `自动 · ${TIME_META[resolveCurrentTimePeriod()]?.label || '自然'}`
+        : (TIME_META[mode]?.label || btn.textContent.trim());
+      showToast(`已暂离${prevSkinName}，切换为「${modeLabel}」光影`);
+    }
+
+    if (currentZones) {
+      gridEngine.applyZoneTones(currentZones);
+    }
     announceStatus(`光源时段已切换为${btn.textContent}`);
   });
 
@@ -638,6 +737,7 @@ export async function bootDesktop() {
     const nextPaused = !cur;
     store.updateSlice('lighting', (prev) => ({ ...prev, motionPaused: nextPaused }));
     lightingEngine.setMotionPaused(nextPaused);
+    mirrorCrossPageLightingPref(store.getState().lighting);
     announceStatus(nextPaused ? '已暂停所有桌面背景动态效果' : '已开启桌面背景动态效果');
   });
 
@@ -843,6 +943,55 @@ export async function bootDesktop() {
     }
   });
 
+  // Re-apply 3x2 widget tones & topbar label whenever LightingEngine transitions phase (incl. auto clock ticks)
+  window.addEventListener('xsl-lighting-period-changed', () => {
+    syncAtmosphereTrigger(store.getState().lighting);
+    if (currentZones) {
+      gridEngine.applyZoneTones(currentZones);
+    }
+  });
+
+  // Live cross-tab sync when main site (index/buttons/memes) updates shared lighting pref on same origin
+  window.addEventListener('storage', (e) => {
+    if (!e || e.key !== CROSS_PAGE_LIGHTING_KEY) return;
+    if (e.newValue === lastMirroredCrossPageJson) return;
+    let parsed = null;
+    try {
+      parsed = e.newValue ? JSON.parse(e.newValue) : null;
+    } catch (_) {
+      return;
+    }
+    if (!parsed || typeof parsed !== 'object') return;
+    const mode = parsed.mode === 'manual' ? 'manual' : (parsed.mode === 'auto' ? 'auto' : null);
+    const time = VALID_CROSS_PAGE_PHASES.has(parsed.time) ? parsed.time : null;
+    const motion = parsed.motion === 'static' ? 'static' : (parsed.motion === 'dynamic' ? 'dynamic' : null);
+    if (!mode && !motion) return;
+
+    const curLighting = store.getState().lighting || {};
+    const nextTimeMode = mode === 'auto'
+      ? 'auto'
+      : (mode === 'manual' && time ? time : (curLighting.timeMode || 'auto'));
+    const nextMotionPaused = motion === 'static'
+      ? true
+      : (motion === 'dynamic' ? false : Boolean(curLighting.motionPaused));
+
+    lastMirroredCrossPageJson = e.newValue || '';
+    if (nextTimeMode === curLighting.timeMode && nextMotionPaused === Boolean(curLighting.motionPaused)) {
+      return;
+    }
+
+    isApplyingCrossPagePref = true;
+    try {
+      store.updateSlice('lighting', (prev) => ({
+        ...prev,
+        timeMode: nextTimeMode,
+        motionPaused: nextMotionPaused,
+      }));
+    } finally {
+      isApplyingCrossPagePref = false;
+    }
+  });
+
   // Mount independent edge site dock
   const siteDockInstance = dockEl ? mountSiteDock(dockEl, { store }) : null;
 
@@ -886,6 +1035,9 @@ export async function bootDesktop() {
       prevLightingJson = nextLightingJson;
       applyLightingState(nextState);
       syncLightingControls(nextState.lighting);
+      if (currentZones) {
+        gridEngine.applyZoneTones(currentZones);
+      }
     }
 
     const nextLayoutJson = JSON.stringify(nextState.layout);

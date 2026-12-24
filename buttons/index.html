@@ -70,6 +70,58 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    (function () {
+      try {
+        if (document.documentElement.classList && document.documentElement.classList.contains('memes-pip')) return;
+        if (!window.matchMedia || !window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)').matches) return;
+        const root = document.documentElement;
+        root.setAttribute('data-lighting-v2', 'on');
+        let mode = 'auto';
+        let savedTime = 'noon';
+        let savedMotion = 'dynamic';
+        try {
+          const raw = localStorage.getItem('xsl_lighting_pref_v2');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              if (parsed.mode === 'manual' || parsed.mode === 'auto') mode = parsed.mode;
+              if (parsed.time === 'dawn' || parsed.time === 'noon' || parsed.time === 'sunset' || parsed.time === 'night') savedTime = parsed.time;
+              if (parsed.motion === 'static' || parsed.motion === 'dynamic') savedMotion = parsed.motion;
+            }
+          }
+        } catch (e) {}
+        const now = new Date();
+        const mins = now.getHours() * 60 + now.getMinutes();
+        const clockTime = (mins >= 330 && mins < 540) ? 'dawn'
+          : (mins >= 540 && mins < 990) ? 'noon'
+          : (mins >= 990 && mins < 1170) ? 'sunset'
+          : 'night';
+        const time = mode === 'manual' ? savedTime : clockTime;
+        const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const motion = (reduced || savedMotion === 'static') ? 'static' : 'dynamic';
+        const activeSkin = root.getAttribute('data-skin');
+        if (activeSkin === 'christmas' || activeSkin === 'midautumn') {
+          root.setAttribute('data-lighting-yield', 'true');
+          root.setAttribute('data-lighting-mode', mode);
+          root.setAttribute('data-lighting-motion', motion);
+          root.removeAttribute('data-lighting-time');
+          return;
+        }
+        root.setAttribute('data-lighting-yield', 'false');
+        root.setAttribute('data-lighting-time', time);
+        root.setAttribute('data-lighting-mode', mode);
+        root.setAttribute('data-lighting-motion', motion);
+        let metaCs = document.querySelector('meta[name="color-scheme"]');
+        if (!metaCs && document.head && typeof document.createElement === 'function') {
+          metaCs = document.createElement('meta');
+          metaCs.setAttribute('name', 'color-scheme');
+          document.head.appendChild(metaCs);
+        }
+        if (metaCs) metaCs.content = 'light';
+      } catch (e) {}
+    })();
+  </script>
   <style>
     /* 标题可爱字体：站酷快乐体（ZCOOL KuaiLe），与主站一致 */
     @font-face {
@@ -1272,8 +1324,9 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../css/motion.css?v=21">
+  <link rel="stylesheet" href="../css/motion.css?v=23">
   <link rel="stylesheet" href="../css/cross-page-player.css?v=6">
+  <link rel="stylesheet" href="../css/lighting.css?v=4" media="(min-width: 769px) and (hover: hover) and (pointer: fine)">
   <link rel="stylesheet" href="../css/midautumn-skin.css?v=6">
   <link rel="stylesheet" href="../css/christmas-skin.css?v=2">
 </head>
@@ -1323,7 +1376,7 @@
         <a class="icon-only" href="../24xsl/" title="24点"><img src="../assets/24xsl-title.webp" alt="24点"></a>
         <a href="../djxsl/"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v5a3 3 0 0 0 3 3h2v-7H5v-1a7 7 0 0 1 14 0v1h-3v7h2a3 3 0 0 0 3-3v-5a9 9 0 0 0-9-9zm-2.5 11h1.4v4.5H9.5V14zm1.8-2.5h1.4v7h-1.4v-7zm1.8 2h1.4v5h-1.4v-5z"/></svg> DJ小松绿</a>
       </div>
-      <button class="skin-switch-btn" id="festivalSkinBtn" type="button" title="节日皮肤切换"><span class="skin-switch-icon" aria-hidden="true">🥮</span><span class="skin-switch-label">中秋</span><span class="skin-switch-badge">限定</span></button>
+      <button class="skin-switch-btn" id="festivalSkinBtn" type="button" title="节日皮肤切换"><span class="skin-switch-icon" aria-hidden="true">🌿</span><span class="skin-switch-label">皮肤</span><span class="skin-switch-badge">常态</span></button>
       <button class="admin-login-btn" id="adminLoginBtn"><svg class="icon" aria-hidden="true"><use href="#icon-sound"></use></svg> 管理员</button>
     </div>
   </div>
@@ -1433,7 +1486,8 @@
   <script src="jszip.min.js"></script>
   <script src="buttons.js?v=35"></script>
   <script src="../js/cross-page-player.js?v=9" defer></script>
-  <script src="../js/motion.js?v=21" defer></script>
-  <script src="../js/midautumn-skin.js?v=7" defer></script>
+  <script src="../js/motion.js?v=23" defer></script>
+  <script src="../js/midautumn-skin.js?v=8" defer></script>
+  <script src="../js/lighting.js?v=6" defer></script>
 </body>
 </html>

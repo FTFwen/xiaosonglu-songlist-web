@@ -24,6 +24,9 @@
   // 长列表页与触屏设备优先保证滚动帧率：窄屏或粗指针不启动常驻逐帧环境动效。
   const useLiteMotion = () => window.innerWidth <= 768 || !isFinePointer();
 
+  // 主站桌面端旗舰光影系统（index.html 独占）启用时，让渡重复背景/微尘/水波/通用白光斑
+  const hasLightingV2 = () => document.documentElement.dataset.lightingV2 === 'on';
+
   // 桌面长列表滚动时冻结装饰层，停下来后恢复；不改变卡片样式。
   let scrolling = false;
   let scrollIdleTimer = null;
@@ -45,6 +48,7 @@
      1. 清晨极光柔光呼吸背景注入 (Ambient Aurora Glow Layer)
      ========================================================================== */
   function initAmbientAurora() {
+    if (hasLightingV2()) return;
     if (prefersReducedMotion() || useLiteMotion() || document.getElementById('ambientAuroraBg')) return;
     const auroraWrap = document.createElement('div');
     auroraWrap.id = 'ambientAuroraBg';
@@ -62,6 +66,11 @@
   function initCard3DTilt() {
     if (useLiteMotion() || prefersReducedMotion()) return;
 
+    const isLightingV2Static = () =>
+      hasLightingV2() &&
+      !document.documentElement.dataset.skin &&
+      document.documentElement.dataset.lightingMotion === 'static';
+
     let activeCard = null;
     let cardRect = null;
     let rafId = null;
@@ -76,6 +85,10 @@
 
     function updateCardTransform() {
       rafId = null;
+      if (prefersReducedMotion() || isLightingV2Static()) {
+        clearActive();
+        return;
+      }
       if (!activeCard || !activeCard.isConnected) {
         activeCard = null;
         cardRect = null;
@@ -107,9 +120,13 @@
       activeCard.style.setProperty('--rx', `${rx}deg`);
       activeCard.style.setProperty('--ry', `${ry}deg`);
       activeCard.style.setProperty('--sc', '1.012');
-      activeCard.style.setProperty('--glare-opacity', '0.85');
-      activeCard.style.setProperty('--glare-x', `${glareX}%`);
-      activeCard.style.setProperty('--glare-y', `${glareY}%`);
+      if (hasLightingV2() && !document.documentElement.dataset.skin) {
+        activeCard.style.setProperty('--glare-opacity', '0');
+      } else {
+        activeCard.style.setProperty('--glare-opacity', '0.85');
+        activeCard.style.setProperty('--glare-x', `${glareX}%`);
+        activeCard.style.setProperty('--glare-y', `${glareY}%`);
+      }
     }
 
     function resetCard(card) {
@@ -117,7 +134,9 @@
       card.classList.remove('motion-tilt-active');
       card.style.setProperty('--card-trans-dur', '0.38s');
       card.style.setProperty('--card-trans-ease', 'cubic-bezier(0.22, 1, 0.36, 1)');
-      card.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease';
+      card.style.transition = (hasLightingV2() && !document.documentElement.dataset.skin)
+        ? ''
+        : 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease';
       card.style.setProperty('--tx', '0px');
       card.style.setProperty('--ty', '0px');
       card.style.setProperty('--tz', '0px');
@@ -147,9 +166,13 @@
     window.addEventListener('resize', updateActiveRect, { passive: true });
 
     document.addEventListener('mousemove', function (e) {
-      if (scrolling || prefersReducedMotion() || useLiteMotion()) return;
+      if (scrolling || useLiteMotion()) return;
+      if (prefersReducedMotion() || isLightingV2Static()) {
+        clearActive();
+        return;
+      }
       const card = e.target && e.target.closest
-        ? e.target.closest('.song-item, .sound-btn, .history-item, .favorite-item, .operator-btn, .action-btn, .bookmark-item, .masthead ~ main .card, .masthead ~ section .card')
+        ? e.target.closest('.song-item, .sound-btn, .history-item, .favorite-item, .fav-item, .operator-btn, .action-btn, .bookmark-item, .masthead ~ main .card, .masthead ~ section .card')
         : null;
 
       if (!card) {
@@ -165,7 +188,11 @@
         cardRect = card.getBoundingClientRect();
         card.style.setProperty('--card-trans-dur', '0.12s');
         card.style.setProperty('--card-trans-ease', 'cubic-bezier(0.2, 0.8, 0.25, 1)');
-        card.style.transition = 'transform 0.12s cubic-bezier(0.2, 0.8, 0.25, 1), box-shadow 0.25s ease-out';
+        if (hasLightingV2() && !document.documentElement.dataset.skin) {
+          card.style.transition = '';
+        } else {
+          card.style.transition = 'transform 0.12s cubic-bezier(0.2, 0.8, 0.25, 1), box-shadow 0.25s ease-out';
+        }
       }
 
       mousePos.x = e.clientX;
@@ -181,12 +208,19 @@
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) clearActive();
     }, { passive: true });
+    window.addEventListener('xsl-skin-changed', function () {
+      if (hasLightingV2() && !document.documentElement.dataset.skin) clearActive();
+    });
+    window.addEventListener('xsl-lighting-changed', function () {
+      if (isLightingV2Static()) clearActive();
+    });
   }
 
   /* ==========================================================================
      3. 指尖星光光标拖尾特效 (Sparkle Cursor Dust Trail)
      ========================================================================== */
   function initCursorDust() {
+    if (hasLightingV2()) return;
     if (useLiteMotion() || prefersReducedMotion()) return;
 
     let lastTime = 0;
@@ -439,6 +473,7 @@
     function render() {
       animId = null;
       if (isPaused || scrolling || document.documentElement.dataset.skin) return;
+      if (hasLightingV2()) return;
       if (prefersReducedMotion() || useLiteMotion() || !ctx) return;
       ctx.clearRect(0, 0, width, height);
       time++;
@@ -453,6 +488,10 @@
 
     function syncBreezeState() {
       if (prefersReducedMotion() || useLiteMotion() || document.documentElement.dataset.skin) {
+        stopBreeze(true);
+        return;
+      }
+      if (hasLightingV2()) {
         stopBreeze(true);
         return;
       }
@@ -528,6 +567,12 @@
     const COLORS = ['#8a9a4e', '#6f7d3d', '#e8b890', '#b57d1c', '#f4ce62'];
     const XMAS_NOTES = ['❄', '✦', '★', '🎄', '♪'];
     const XMAS_COLORS = ['#d4af37', '#f2dc9b', '#fff5dc', '#9e2a2b', '#c9a227'];
+    const LIGHTING_NOTE_COLORS = {
+      dawn: ['#5f8d9a', '#c9986b', '#7fa7b0'],
+      noon: ['#6a8c52', '#a8b870', '#84a064'],
+      sunset: ['#b46c54', '#d69d6e', '#9c6b74'],
+      night: ['#557190', '#c99442', '#7d98b6']
+    };
 
     setInterval(() => {
       if (document.hidden || scrolling || prefersReducedMotion() || useLiteMotion()) return;
@@ -541,7 +586,10 @@
       const note = document.createElement('span');
       const isChristmas = document.documentElement.dataset.skin === 'christmas';
       const activeNotes = isChristmas ? XMAS_NOTES : NOTES;
-      const activeColors = isChristmas ? XMAS_COLORS : COLORS;
+      const lightingPalette = (hasLightingV2() && !document.documentElement.dataset.skin)
+        ? LIGHTING_NOTE_COLORS[document.documentElement.dataset.lightingTime]
+        : null;
+      const activeColors = isChristmas ? XMAS_COLORS : (lightingPalette || COLORS);
       note.className = 'ambient-melody-note';
       note.textContent = activeNotes[Math.floor(Math.random() * activeNotes.length)];
       note.style.color = activeColors[Math.floor(Math.random() * activeColors.length)];
@@ -1193,6 +1241,7 @@
      13. 全局触感晨露水波纹 (Zen Water Ripple on Click)
      ========================================================================== */
   function initClickRipple() {
+    if (hasLightingV2()) return;
     // 触摸滚动也会先触发 pointerdown，轻量模式禁用全局 fixed 水波 DOM。
     if (prefersReducedMotion() || useLiteMotion()) return;
 
@@ -1309,6 +1358,7 @@
      15. 斑驳林间树影滤镜层 (Dappled Sunlight Caustics)
      ========================================================================== */
   function initDappledSunlight() {
+    if (hasLightingV2()) return;
     if (prefersReducedMotion() || useLiteMotion()) return;
     if (document.getElementById('dappledSunlight')) return;
 

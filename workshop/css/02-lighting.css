@@ -250,317 +250,353 @@
 }
 
 @layer tokens {
-  /* 4-Period Solar/Lunar Direction, Color Temperature & Adaptive Optical Bare-Text Tokens */
-  html[data-time="dawn"],
-  html[data-ambience-time="dawn"] {
-    --light-angle: 135deg;
-    --light-tint: #fde3c4;
-    --bare-halo: rgb(255 246 232 / 0.82);
+  /* 4-Period Solar/Lunar Direction & Color Temperature Alignment (:not([data-skin]) protected) */
+  html[data-time="dawn"]:not([data-skin]):not([data-midautumn-skin="true"]),
+  html[data-ambience-time="dawn"]:not([data-skin]):not([data-midautumn-skin="true"]) {
+    --light-angle: 122deg;
+    --light-tint: #fde4c8;
   }
 
-  html[data-time="noon"],
-  html[data-ambience-time="noon"] {
-    --light-angle: 180deg;
-    --light-tint: #f8f7de;
-    --bare-halo: rgb(252 253 246 / 0.82);
+  html[data-time="noon"]:not([data-skin]):not([data-midautumn-skin="true"]),
+  html[data-ambience-time="noon"]:not([data-skin]):not([data-midautumn-skin="true"]) {
+    --light-angle: 158deg;
+    --light-tint: #f8f6da;
   }
 
-  html[data-time="sunset"],
-  html[data-ambience-time="sunset"] {
-    --light-angle: 225deg;
-    --light-tint: #f2be8f;
-    --bare-halo: rgb(255 240 218 / 0.8);
+  html[data-time="sunset"]:not([data-skin]):not([data-midautumn-skin="true"]),
+  html[data-ambience-time="sunset"]:not([data-skin]):not([data-midautumn-skin="true"]) {
+    --light-angle: 232deg;
+    --light-tint: #f5c694;
   }
 
-  html[data-time="night"],
-  html[data-ambience-time="night"],
-  html[data-time="night"] .grid-widget,
-  html[data-ambience-time="night"] .grid-widget {
-    --light-angle: 160deg;
-    --light-tint: #c8d8f0;
-    --bare-ink: #f4f8ee;
-    --bare-ink-muted: #d2dec6;
-    --bare-halo: rgb(8 14 22 / 0.76);
-    --bare-text-shadow:
-      0 2px 18px rgb(6 12 20 / 0.84),
-      0 0 28px rgb(6 12 20 / 0.52),
-      0 1px 2px rgb(4 8 14 / 0.92);
-    --bare-pill-bg: rgb(14 22 30 / 0.46);
-    --bare-pill-border: rgb(216 232 248 / 0.24);
-  }
-
-  @supports (color: light-dark(white, black)) {
-    html[data-time="dawn"] .grid-widget,
-    html[data-ambience-time="dawn"] .grid-widget {
-      --bare-halo: light-dark(rgb(255 246 232 / 0.84), rgb(16 14 10 / 0.76));
-      --bare-text-shadow:
-        0 1px 16px light-dark(rgb(255 245 230 / 0.86), rgb(14 12 8 / 0.78)),
-        0 0 28px light-dark(rgb(255 242 220 / 0.56), rgb(14 12 8 / 0.48)),
-        0 1px 2px light-dark(rgb(255 252 244 / 0.7), rgb(8 8 6 / 0.88));
-    }
-
-    html[data-time="sunset"] .grid-widget,
-    html[data-ambience-time="sunset"] .grid-widget {
-      --bare-halo: light-dark(rgb(255 240 218 / 0.82), rgb(22 12 10 / 0.78));
-      --bare-text-shadow:
-        0 1px 16px light-dark(rgb(255 238 214 / 0.84), rgb(20 10 8 / 0.8)),
-        0 0 28px light-dark(rgb(255 232 202 / 0.54), rgb(20 10 8 / 0.5)),
-        0 1px 2px light-dark(rgb(255 248 236 / 0.68), rgb(12 6 6 / 0.9));
-    }
+  html[data-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]),
+  html[data-ambience-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]) {
+    --light-angle: 148deg;
+    --light-tint: #e8cf9c;
   }
 }
 
 @layer components {
-  @keyframes komorebiRaysSway {
+  /* Compositor-only (GPU opacity) coprime atmospheric light breaths */
+  @keyframes lightingAmbientBreath {
     0% {
-      opacity: 0.64;
-      transform: translate3d(-1.4%, -0.6%, 0) scale(1.045) rotate(-0.55deg);
+      opacity: 0.84;
     }
     50% {
-      opacity: 0.94;
-      transform: translate3d(1.6%, 0.9%, 0) scale(1.08) rotate(0.55deg);
+      opacity: 1;
     }
     100% {
+      opacity: 0.88;
+    }
+  }
+
+  @keyframes lightingBeamsBreath {
+    0% {
       opacity: 0.72;
-      transform: translate3d(-0.6%, 0.35%, 0) scale(1.055) rotate(-0.2deg);
-    }
-  }
-
-  @keyframes dawnGlowBreathe {
-    0% {
-      opacity: 0.74;
-      transform: translate3d(-0.8%, -0.5%, 0) scale(1.02);
     }
     50% {
-      opacity: 1;
-      transform: translate3d(1%, 0.6%, 0) scale(1.055);
+      opacity: 0.96;
     }
     100% {
-      opacity: 0.82;
-      transform: translate3d(-0.3%, 0.25%, 0) scale(1.03);
-    }
-  }
-
-  @keyframes sunsetRayPulse {
-    0% {
-      opacity: 0.76;
-      transform: translate3d(0.9%, -0.4%, 0) scale(1.025);
-    }
-    50% {
-      opacity: 1;
-      transform: translate3d(-1.1%, 0.7%, 0) scale(1.06);
-    }
-    100% {
-      opacity: 0.84;
-      transform: translate3d(0.4%, 0.2%, 0) scale(1.035);
-    }
-  }
-
-  @keyframes nightVeilShimmer {
-    0% {
       opacity: 0.78;
-      transform: translate3d(0, 0, 0) scale(1.015);
-    }
-    50% {
-      opacity: 0.98;
-      transform: translate3d(-0.7%, 0.45%, 0) scale(1.045);
-    }
-    100% {
-      opacity: 0.84;
-      transform: translate3d(0.5%, -0.25%, 0) scale(1.025);
     }
   }
 
-  /* Dawn (05:00-08:30): low oblique peach-gold glow + soft morning sunbeams & lower mist */
-  html[data-time="dawn"] .lighting-layer::before,
-  html[data-ambience-time="dawn"] .lighting-layer::before {
+  /* Night Clear Starry Twilight Scrim: transforms bright daytime wallpapers into serene
+     藍鼠/紺鼠 starlit twilight on the left (crisp luminous Hero Clock contrast) while
+     keeping the right portrait crisp and moonlit — zero blur, zero muddy olive cast! */
+  html[data-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]) .wallpaper-dim-scrim,
+  html[data-ambience-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]) .wallpaper-dim-scrim {
+    background:
+      radial-gradient(
+        ellipse 58% 72% at 78% 58%,
+        rgb(24 38 60 / 0.24) 0%,
+        rgb(20 32 52 / 0.44) 72%
+      ),
+      linear-gradient(
+        168deg var(--in-oklab),
+        rgb(22 34 54 / 0.34) 0%,
+        rgb(18 30 48 / 0.42) 100%
+      ),
+      rgb(14 22 36 / var(--wallpaper-dim, 0.08));
+  }
+
+  /* 1. Dawn (晨露 · 曙色薄霞 × 秘色朝露, 122deg): oblique upper-left warm peach-apricot
+        sunrise glow (10% 8%) + subtle lower-right misty celadon air (92% 88%) + feathery 122deg
+        sunbeams, zero milky fog */
+  html[data-time="dawn"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
+  html[data-ambience-time="dawn"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
     inset: -4%;
     background:
-      radial-gradient(ellipse 68% 58% at 14% 12%, rgb(255 224 182 / 0.46) 0%, rgb(232 184 144 / 0.16) 45%, transparent 74%),
-      linear-gradient(
-        128deg,
-        transparent 8%,
-        rgb(255 236 204 / 0.14) 20%,
-        transparent 31%,
-        rgb(255 228 188 / 0.11) 46%,
-        transparent 60%
+      radial-gradient(
+        ellipse 68% 56% at 10% 8%,
+        rgb(255 212 178 / 0.44) 0%,
+        rgb(255 234 210 / 0.18) 44%,
+        transparent 74%
       ),
-      linear-gradient(135deg var(--in-oklab), rgb(255 236 206 / 0.24) 0%, transparent 54%);
-  }
-
-  html[data-time="dawn"] .lighting-layer::after,
-  html[data-ambience-time="dawn"] .lighting-layer::after {
-    background: linear-gradient(
-      to top var(--in-oklab),
-      rgb(244 246 232 / 0.36) 0%,
-      rgb(244 246 232 / 0.11) 28%,
-      transparent 58%
-    );
-  }
-
-  /* Noon (08:30-16:30): Pure CSS Volumetric Komorebi Tyndall Light Rays + Dappled Canopy Bokeh */
-  html:not([data-time]) .lighting-layer::before,
-  html[data-time="noon"] .lighting-layer::before,
-  html[data-ambience-time="noon"] .lighting-layer::before {
-    background:
-      radial-gradient(ellipse 76% 44% at 48% -6%, rgb(255 253 234 / 0.4) 0%, rgb(216 234 178 / 0.12) 48%, transparent 78%),
-      radial-gradient(ellipse 42% 32% at 14% 8%, rgb(255 252 222 / 0.22) 0%, transparent 72%);
-  }
-
-  html:not([data-time]) .lighting-layer::after,
-  html[data-time="noon"] .lighting-layer::after,
-  html[data-ambience-time="noon"] .lighting-layer::after {
-    inset: -6% -8%;
-    transform-origin: 36% 8%;
-    background:
-      /* Soft angled Komorebi Tyndall sunbeam shafts */
-      linear-gradient(
-        118deg,
-        transparent 6%,
-        rgb(255 253 228 / 0.14) 15%,
-        rgb(255 253 228 / 0.04) 20%,
-        transparent 27%,
-        rgb(248 253 218 / 0.12) 38%,
-        transparent 47%,
-        rgb(255 252 224 / 0.11) 61%,
-        rgb(242 252 208 / 0.05) 68%,
+      radial-gradient(
+        ellipse 58% 48% at 92% 88%,
+        rgb(198 222 230 / 0.26) 0%,
+        rgb(210 230 236 / 0.1) 48%,
         transparent 76%
       ),
       linear-gradient(
-        125deg,
-        transparent 18%,
-        rgb(255 254 236 / 0.1) 26%,
-        transparent 34%,
-        rgb(246 252 214 / 0.09) 52%,
-        transparent 62%
-      ),
-      /* Dappled canopy bokeh pools */
-      radial-gradient(ellipse 26% 18% at 18% 22%, rgb(255 252 224 / 0.3) 0%, transparent 72%),
-      radial-gradient(ellipse 22% 16% at 44% 14%, rgb(246 252 216 / 0.26) 0%, transparent 70%),
-      radial-gradient(ellipse 30% 20% at 72% 28%, rgb(255 250 220 / 0.22) 0%, transparent 74%),
-      radial-gradient(ellipse 20% 15% at 30% 42%, rgb(244 250 214 / 0.18) 0%, transparent 68%),
-      radial-gradient(ellipse 24% 16% at 60% 46%, rgb(255 252 226 / 0.14) 0%, transparent 70%);
-    opacity: 0.78;
+        122deg var(--in-oklab),
+        rgb(255 234 206 / 0.16) 0%,
+        transparent 48%
+      );
   }
 
-  /* Sunset (16:30-19:30): rich warm amber-apricot golden-hour wash & oblique backlight shafts */
-  html[data-time="sunset"] .lighting-layer::before,
-  html[data-ambience-time="sunset"] .lighting-layer::before {
+  html[data-time="dawn"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after,
+  html[data-ambience-time="dawn"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
+    inset: -6%;
+    background:
+      linear-gradient(
+        122deg var(--in-oklab),
+        transparent 0%,
+        transparent 7%,
+        rgb(255 218 178 / 0.21) 13%,
+        rgb(255 226 192 / 0.17) 20%,
+        transparent 27%,
+        transparent 34%,
+        rgb(255 236 212 / 0.15) 40%,
+        rgb(255 240 220 / 0.12) 47%,
+        transparent 54%,
+        transparent 60%,
+        rgb(255 244 226 / 0.1) 65%,
+        rgb(226 242 246 / 0.08) 71%,
+        transparent 78%,
+        transparent 100%
+      ),
+      radial-gradient(ellipse 38% 26% at 12% 10%, rgb(255 222 186 / 0.22) 0%, transparent 72%),
+      radial-gradient(ellipse 24% 16% at 26% 24%, rgb(255 240 218 / 0.14) 0%, transparent 70%);
+    opacity: 0.84;
+  }
+
+  /* 2. Noon (晴午 · 木漏日和紙 × 柳染抹茶, 158deg): crisp 158deg Komorebi Tyndall sunbeams
+        + delicate warm champagne dappled bokeh pools across upper margins */
+  html:not([data-time]):not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
+  html[data-time="noon"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
+  html[data-ambience-time="noon"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
+    background:
+      radial-gradient(
+        ellipse 72% 46% at 32% -2%,
+        rgb(255 253 230 / 0.36) 0%,
+        rgb(236 248 214 / 0.14) 44%,
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 54% 34% at 8% 92%,
+        rgb(218 234 192 / 0.16) 0%,
+        transparent 72%
+      );
+  }
+
+  html:not([data-time]):not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after,
+  html[data-time="noon"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after,
+  html[data-ambience-time="noon"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
+    inset: -6%;
+    background:
+      linear-gradient(
+        158deg var(--in-oklab),
+        transparent 0%,
+        transparent 8%,
+        rgb(255 253 232 / 0.21) 13%,
+        rgb(255 253 232 / 0.17) 19%,
+        transparent 25%,
+        transparent 32%,
+        rgb(255 253 232 / 0.15) 37%,
+        rgb(255 253 232 / 0.12) 44%,
+        transparent 50%,
+        transparent 56%,
+        rgb(255 253 232 / 0.11) 61%,
+        rgb(246 250 218 / 0.09) 67%,
+        transparent 73%,
+        transparent 100%
+      ),
+      radial-gradient(ellipse 28% 19% at 16% 12%, rgb(255 253 228 / 0.24) 0%, rgb(248 252 220 / 0.08) 54%, transparent 76%),
+      radial-gradient(ellipse 24% 16% at 44% 7%, rgb(255 252 222 / 0.2) 0%, transparent 74%),
+      radial-gradient(ellipse 26% 17% at 72% 11%, rgb(250 252 218 / 0.19) 0%, transparent 74%),
+      radial-gradient(ellipse 22% 15% at 88% 20%, rgb(244 249 212 / 0.16) 0%, transparent 74%);
+    opacity: 0.84;
+  }
+
+  /* 3. Sunset (暮金 · 薄柿霞空 × 淡香和紙, 232deg): airy upper-right peach-amber sunset bloom
+        (88% 12%) + 232deg grazing golden shafts + whisper-light bottom-left wisteria-rose
+        (zero muddy brown wash!) */
+  html[data-time="sunset"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
+  html[data-ambience-time="sunset"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
     inset: -4%;
     background:
-      radial-gradient(ellipse 84% 68% at 86% 18%, rgb(255 166 86 / 0.62) 0%, rgb(244 134 76 / 0.34) 44%, rgb(196 102 96 / 0.16) 72%, transparent 92%),
-      linear-gradient(
-        232deg,
-        transparent 6%,
-        rgb(255 204 132 / 0.24) 20%,
-        transparent 32%,
-        rgb(250 176 110 / 0.2) 48%,
-        transparent 62%
+      radial-gradient(
+        ellipse 72% 58% at 88% 12%,
+        rgb(255 196 132 / 0.42) 0%,
+        rgb(246 168 144 / 0.2) 44%,
+        transparent 74%
+      ),
+      radial-gradient(
+        ellipse 58% 52% at 10% 88%,
+        rgb(164 128 148 / 0.14) 0%,
+        rgb(178 142 162 / 0.07) 50%,
+        transparent 78%
       ),
       linear-gradient(
-        208deg var(--in-oklab),
-        rgb(255 174 96 / 0.42) 0%,
-        rgb(242 138 88 / 0.3) 45%,
-        rgb(154 88 106 / 0.28) 84%,
-        rgb(92 56 76 / 0.3) 100%
+        218deg var(--in-oklab),
+        rgb(255 204 148 / 0.18) 0%,
+        transparent 50%
       );
   }
 
-  html[data-time="sunset"] .lighting-layer::after,
-  html[data-ambience-time="sunset"] .lighting-layer::after {
+  html[data-time="sunset"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after,
+  html[data-ambience-time="sunset"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
+    inset: -6%;
     background:
-      radial-gradient(ellipse 56% 42% at 82% 20%, rgb(255 212 138 / 0.3) 0%, transparent 72%),
       linear-gradient(
-        to top var(--in-oklab),
-        rgb(96 48 44 / 0.3) 0%,
-        rgb(224 128 80 / 0.18) 38%,
-        transparent 68%
-      );
+        232deg var(--in-oklab),
+        transparent 0%,
+        transparent 8%,
+        rgb(255 206 144 / 0.22) 13%,
+        rgb(255 210 152 / 0.18) 21%,
+        transparent 28%,
+        transparent 35%,
+        rgb(255 206 144 / 0.16) 40%,
+        rgb(250 188 148 / 0.13) 49%,
+        transparent 56%,
+        transparent 62%,
+        rgb(248 176 142 / 0.11) 67%,
+        rgb(232 168 164 / 0.09) 74%,
+        transparent 81%,
+        transparent 100%
+      ),
+      radial-gradient(ellipse 40% 26% at 88% 12%, rgb(255 208 146 / 0.22) 0%, rgb(248 178 144 / 0.09) 50%, transparent 74%),
+      radial-gradient(ellipse 26% 18% at 74% 24%, rgb(255 218 168 / 0.14) 0%, transparent 72%);
+    opacity: 0.84;
   }
 
-  /* Night (19:30-05:00): serene pine-indigo moonlit veil + subtle lunar shimmer */
-  html[data-time="night"] .lighting-layer::before,
-  html[data-ambience-time="night"] .lighting-layer::before {
+  /* 4. Night (林夜 · 藍鼠星穹 × 和紙暖灯): clear, zero-fog velvety 藍鼠/紺鼠 starlit twilight
+        glaze + tight upper-right cool silver-moonlight halo (88% 10%) + ultra-clean 212deg
+        faint silver moonbeams (zero muddy green/olive cast!) */
+  html[data-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
+  html[data-ambience-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
     inset: -3%;
     background:
-      radial-gradient(ellipse 64% 48% at 78% 14%, rgb(194 218 248 / 0.22) 0%, rgb(146 184 226 / 0.08) 42%, transparent 68%),
-      linear-gradient(170deg var(--in-oklab), rgb(10 18 28 / 0.46) 0%, rgb(14 22 18 / 0.56) 100%);
+      radial-gradient(
+        ellipse 44% 34% at 88% 10%,
+        rgb(214 230 248 / 0.16) 0%,
+        rgb(176 204 236 / 0.06) 44%,
+        transparent 68%
+      ),
+      linear-gradient(
+        168deg var(--in-oklab),
+        rgb(24 38 60 / 0.34) 0%,
+        rgb(22 36 54 / 0.42) 100%
+      );
   }
 
-  html[data-time="night"] .lighting-layer::after,
-  html[data-ambience-time="night"] .lighting-layer::after {
+  html[data-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after,
+  html[data-ambience-time="night"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
+    inset: -6%;
     background:
-      radial-gradient(ellipse 52% 36% at 76% 18%, rgb(186 218 244 / 0.12) 0%, transparent 66%),
-      radial-gradient(ellipse 80% 50% at 24% 85%, rgb(22 38 30 / 0.28) 0%, transparent 70%);
+      linear-gradient(
+        212deg var(--in-oklab),
+        transparent 0%,
+        transparent 10%,
+        rgb(214 232 252 / 0.085) 14%,
+        rgb(214 232 252 / 0.07) 20%,
+        transparent 25%,
+        transparent 36%,
+        rgb(214 232 252 / 0.055) 40%,
+        rgb(202 224 248 / 0.045) 47%,
+        transparent 53%,
+        transparent 100%
+      ),
+      radial-gradient(ellipse 34% 24% at 86% 12%, rgb(214 232 252 / 0.1) 0%, transparent 68%);
+    opacity: 0.86;
   }
 
+  /* Gentle Coprime GPU Opacity Breaths (13s ambient / 19s sunbeam & moonbeam layer) */
   @media (prefers-reduced-motion: no-preference) {
-    html:not([data-time]):where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::after,
-    html[data-time="noon"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::after,
-    html[data-ambience-time="noon"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::after {
-      animation: komorebiRaysSway 15s var(--ease-ambient, ease-in-out) infinite alternate;
+    html:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]):not([data-midautumn-skin="true"])) .lighting-layer::before {
+      animation: lightingAmbientBreath 13s var(--ease-ambient, ease-in-out) infinite alternate;
     }
 
-    html[data-time="dawn"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before,
-    html[data-ambience-time="dawn"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before {
-      animation: dawnGlowBreathe 14s var(--ease-ambient, ease-in-out) infinite alternate;
-    }
-
-    html[data-time="sunset"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before,
-    html[data-ambience-time="sunset"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before {
-      animation: sunsetRayPulse 16s var(--ease-ambient, ease-in-out) infinite alternate;
-    }
-
-    html[data-time="night"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before,
-    html[data-ambience-time="night"]:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin])) .lighting-layer::before {
-      animation: nightVeilShimmer 18s var(--ease-ambient, ease-in-out) infinite alternate;
+    html:where(:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]):not([data-midautumn-skin="true"])) .lighting-layer::after {
+      animation: lightingBeamsBreath 19s var(--ease-ambient, ease-in-out) infinite alternate;
     }
   }
 
-  /* Weather Optical Modulation (clear / cloudy / mist / rain / snow) */
-  html[data-weather="cloudy"] .lighting-layer::after {
+  /* Weather Optical Modulation (clear / cloudy / mist / rain / snow — :not([data-skin]) protected) */
+  html[data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
     inset: 0;
     opacity: 0.28;
     animation: none;
   }
 
-  html[data-weather="cloudy"] .lighting-layer::before {
+  html[data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
     inset: 0;
     animation: none;
     background:
       linear-gradient(180deg var(--in-oklab), rgb(176 190 184 / 0.22) 0%, rgb(144 160 154 / 0.1) 52%, transparent 100%);
   }
 
-  html[data-weather="mist"] .lighting-layer::after {
+  html[data-time="night"][data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
+  html[data-ambience-time="night"][data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
+    background:
+      linear-gradient(180deg var(--in-oklab), rgb(24 38 60 / 0.44) 0%, rgb(20 32 50 / 0.5) 100%);
+  }
+
+  html[data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
     inset: 0;
     animation: none;
     opacity: 0.85;
     background:
-      linear-gradient(to top var(--in-oklab), rgb(236 242 234 / 0.46) 0%, rgb(228 236 228 / 0.22) 38%, transparent 74%);
+      linear-gradient(to top var(--in-oklab), rgb(236 242 234 / 0.42) 0%, rgb(228 236 228 / 0.18) 38%, transparent 72%);
   }
 
-  html[data-weather="rain"] .lighting-layer::before {
+  /* Night-safe cool-silver mist: never dumps harsh bright white over starry night */
+  html[data-time="night"][data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after,
+  html[data-ambience-time="night"][data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
+    inset: 0;
+    animation: none;
+    opacity: 0.82;
+    background:
+      linear-gradient(
+        to top var(--in-oklab),
+        rgb(164 190 220 / 0.2) 0%,
+        rgb(132 160 194 / 0.09) 36%,
+        transparent 70%
+      );
+  }
+
+  html[data-weather="rain"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
     inset: 0;
     animation: none;
     background:
-      linear-gradient(180deg var(--in-oklab), rgb(44 68 78 / 0.34) 0%, rgb(34 54 58 / 0.22) 55%, rgb(20 34 38 / 0.28) 100%);
+      linear-gradient(180deg var(--in-oklab), rgb(38 58 72 / 0.34) 0%, rgb(30 48 60 / 0.24) 55%, rgb(20 34 46 / 0.3) 100%);
   }
 
-  html[data-weather="rain"] .lighting-layer::after {
+  html[data-weather="rain"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
     inset: 0;
     opacity: 0.15;
     animation: none;
   }
 
-  html[data-weather="snow"] .lighting-layer::before {
+  html[data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
     inset: 0;
     animation: none;
     background:
-      radial-gradient(ellipse 80% 50% at 50% 0%, rgb(226 240 252 / 0.28) 0%, transparent 68%),
-      linear-gradient(180deg var(--in-oklab), rgb(184 206 226 / 0.16) 0%, transparent 56%);
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgb(226 240 252 / 0.26) 0%, transparent 68%),
+      linear-gradient(180deg var(--in-oklab), rgb(184 206 226 / 0.15) 0%, transparent 56%);
   }
 
-  html[data-weather="snow"] .lighting-layer::after {
+  html[data-time="night"][data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
+  html[data-ambience-time="night"][data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
+    background:
+      radial-gradient(ellipse 72% 44% at 52% 0%, rgb(206 226 248 / 0.18) 0%, transparent 64%),
+      linear-gradient(180deg var(--in-oklab), rgb(24 38 60 / 0.36) 0%, rgb(20 34 54 / 0.44) 100%);
+  }
+
+  html[data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
     inset: 0;
     opacity: 0.22;
     animation: none;

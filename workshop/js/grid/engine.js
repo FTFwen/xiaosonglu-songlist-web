@@ -1706,8 +1706,10 @@ export class GridEngine {
         (document.documentElement.dataset.time === 'night' ||
          document.documentElement.dataset.ambienceTime === 'night');
 
-      // `zone.y` is linear CIE luminance (sRGB 50% mid-grey ≈ 0.214, daylight sky ≈ 0.39)
-      const tone = isNight || avgY < 0.22 ? 'dark' : 'light';
+      // Night uses 「外夜内暖灯」 warm oat-washi lamp-lit glass (`color-scheme: light`),
+      // so widgets stay `light` rather than flipping to dark charcoal; during dawn/noon/sunset,
+      // probe linear CIE luminance (`zone.y`, sRGB 50% mid-grey ≈ 0.214, daylight sky ≈ 0.39).
+      const tone = isNight ? 'light' : (avgY < 0.22 ? 'dark' : 'light');
       const busyness = Math.max(0, Math.min(1, (avgStd - 0.1) / 0.22));
 
       el.dataset.tone = tone;

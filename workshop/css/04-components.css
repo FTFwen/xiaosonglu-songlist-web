@@ -2614,12 +2614,9 @@
 
   .grid-widget:has(:is(.w-weather, .widget-weather)) > .widget-surface {
     background: var(--glass-top-sheen), var(--surface-clear-bg);
-    backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 22px)) saturate(1.42);
-    -webkit-backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 22px)) saturate(1.42);
-    box-shadow:
-      var(--glass-inner-glow),
-      0 8px 24px rgb(16 24 10 / 0.075),
-      0 1px 3px rgb(16 24 10 / 0.04);
+    backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 22px)) saturate(var(--glass-saturate, 1.42));
+    -webkit-backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 22px)) saturate(var(--glass-saturate, 1.42));
+    box-shadow: var(--glass-inner-glow), var(--shadow-sm);
   }
 
   .grid-widget.is-detail-open:has(:is(.w-weather, .widget-weather)) > .widget-surface {
@@ -3213,7 +3210,7 @@
   .weather-hourly-rain {
     font-size: 0.625rem;
     font-weight: 600;
-    color: #3a82bd;
+    color: #2b6b9e;
     min-block-size: 0.875rem;
     line-height: 1.2;
     white-space: nowrap;
@@ -3265,7 +3262,7 @@
   .weather-daily-rain {
     font-size: 0.625rem;
     font-weight: 600;
-    color: #3a82bd;
+    color: #2b6b9e;
     text-align: center;
     white-space: nowrap;
   }
@@ -9827,12 +9824,23 @@
     padding: 0.1875rem 0.75rem;
     border-radius: 999px;
     background: var(--surface-subtle);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-primary);
     font-size: 0.8125rem;
+    font-weight: 500;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .wp-chip-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
   }
 
   .wp-chip-btn.is-active {
     background: var(--accent-strong);
     color: var(--accent-on);
+    border-color: transparent;
+    font-weight: 600;
   }
 
   .wp-custom-preview {
@@ -9899,6 +9907,149 @@
   .pos-span-pill.is-active {
     background: var(--accent-strong);
     color: var(--accent-on);
+  }
+
+  /* ========================================================================
+     8B. Soft-Natural 4-Phase & Night「外夜内暖灯」Component Contrast Polish
+         (:not([data-skin]) protected; ZERO display: on closed popovers)
+     ======================================================================== */
+  @supports (color: light-dark(white, black)) {
+    html:not([data-time="night"]):not([data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) [data-tone="dark"] .weather-hourly-rain,
+    html:not([data-time="night"]):not([data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) [data-tone="dark"] .weather-daily-rain {
+      color: #8cc4f0;
+    }
+  }
+
+  /* Night Bare Hero Clock / Date / Greeting / Focus Pill & Bare Bookmark Labels over Starry Sky */
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) :is(
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-time,
+    .hero-time
+  ) {
+    color: #faf7f0;
+    text-shadow:
+      0 2px 14px rgb(12 20 38 / 0.62),
+      0 0 26px rgb(12 20 38 / 0.44),
+      0 1px 3px rgb(8 14 28 / 0.84);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) :is(
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-seconds,
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-date-line,
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-lunar-pill,
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-greeting,
+    .hero-date,
+    .hero-greeting,
+    .hero-focus-trigger
+  ) {
+    color: #faf7f0;
+    text-shadow:
+      0 2px 14px rgb(12 20 38 / 0.62),
+      0 1px 3px rgb(8 14 28 / 0.84);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-mit-bar {
+    --ink-primary: #faf7f0;
+    --ink-secondary: #e2e8f2;
+    --ink-muted: #c6d2e4;
+    --accent-strong: #f0cb7e;
+    --accent-on: #1e2b40;
+    --surface-hover: rgb(240 202 128 / 0.18);
+    background: linear-gradient(180deg, rgb(24 38 60 / 0.72) 0%, rgb(20 32 52 / 0.66) 100%);
+    border-color: rgb(240 202 128 / 0.44);
+    color: #faf7f0;
+    box-shadow:
+      inset 0 1px 0 rgb(255 248 224 / 0.18),
+      0 6px 20px rgb(10 18 32 / 0.36);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-mit-bar:hover,
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-mit-bar:focus-within {
+    background: rgb(28 44 68 / 0.86);
+    border-color: rgb(240 202 128 / 0.68);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])
+    :is(.w-clock, .widget-clock):is(.clock-style-hero, [data-style="hero"], [data-clock-style="hero"]) .clock-prefs-btn:hover {
+    background: rgb(28 44 68 / 0.86);
+    border-color: rgb(240 202 128 / 0.64);
+    color: #faf7f0;
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])
+    :is(.w-bookmarks, .widget-bookmarks).is-frameless .bm-label {
+    color: #faf7f0;
+    text-shadow:
+      0 2px 14px rgb(12 20 38 / 0.62),
+      0 1px 3px rgb(8 14 28 / 0.84);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])
+    :is(.w-bookmarks, .widget-bookmarks).is-frameless .bm-avatar {
+    border-color: rgb(240 202 128 / 0.42);
+    box-shadow:
+      inset 0 1px 0 rgb(255 253 246 / 0.46),
+      0 10px 24px rgb(10 18 34 / 0.42);
+  }
+
+  /* Night Warm Oat-Washi Lamp-Lit Glass Chrome (Search Bar, Topbar, Dock, Popovers, Radio Glow)
+     Wrapped in :where() so :hover / :focus-within / [data-autohide] / [data-zen="true"] rules win cleanly */
+  :where(html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])) .smart-search-bar {
+    border-color: rgb(240 202 128 / 0.62);
+    box-shadow:
+      var(--glass-inner-glow),
+      var(--shadow-md);
+  }
+
+  :where(html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])) .topbar-capsule {
+    opacity: 0.92;
+    border-color: rgb(240 202 128 / 0.56);
+    box-shadow: var(--glass-inner-glow), var(--shadow-sm);
+  }
+
+  :where(html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"])) .site-dock {
+    opacity: 0.94;
+    border-color: rgb(240 202 128 / 0.56);
+    box-shadow: var(--glass-inner-glow), var(--shadow-sm);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) :is(
+    .atmosphere-popover,
+    .weather-detail-popover,
+    .radio-queue-popover,
+    .radio-mood-popover,
+    .bookmarks-folder-popover,
+    .widget-context-menu,
+    .smart-search-dropdown,
+    .edit-mode-bar,
+    .global-audio-pill,
+    .zen-micro-clock,
+    .zen-hint,
+    dialog
+  ) {
+    border-color: rgb(220 182 114 / 0.56);
+    box-shadow: var(--glass-inner-glow), var(--shadow-lg);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) .w-mini-radio.is-playing .radio-vinyl,
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) .radio-vinyl.is-playing {
+    border-color: var(--lantern-gold, #c99442);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 248 228 / 0.22),
+      0 0 16px rgb(201 148 66 / 0.36),
+      var(--shadow-sm);
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) .weather-detail-tip {
+    background: rgb(201 148 66 / 0.14);
+    border-color: rgb(201 148 66 / 0.38);
+    color: #2b2926;
+  }
+
+  html:is([data-time="night"], [data-ambience-time="night"]):not([data-skin]):not([data-midautumn-skin="true"]) .weather-temp-bar-fill {
+    background: linear-gradient(90deg, #4b749e 0%, #c99442 56%, #b86842 100%);
   }
 
   /* ========================================================================

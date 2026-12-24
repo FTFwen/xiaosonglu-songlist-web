@@ -45,6 +45,7 @@ export const EVICTABLE_CACHE_KEYS = Object.freeze([
 
 const BUS_CHANNEL_NAME = 'xsl_home_bus_v2';
 const MAX_UNDO_STEPS = 30;
+const VALID_BOOT_TIME_MODES = new Set(['auto', 'dawn', 'noon', 'sunset', 'night']);
 
 function generateTabId() {
   try {
@@ -293,6 +294,10 @@ function buildBootSnapshot(currentState, extra = {}) {
       fitMode: wp.fitMode,
       focalAlign: wp.focalAlign,
       coverPos: wp.coverPos,
+    },
+    lighting: {
+      timeMode: VALID_BOOT_TIME_MODES.has(currentState.lighting?.timeMode) ? currentState.lighting.timeMode : 'auto',
+      motionPaused: Boolean(currentState.lighting?.motionPaused),
     },
     seedHue,
     bleedLqip,
