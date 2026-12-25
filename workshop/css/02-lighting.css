@@ -51,12 +51,16 @@
     transition: opacity 280ms ease, transform 380ms var(--ease-settle, ease-out);
   }
 
-  /* Smooth GPU-Composited Wallpaper Depth Parallax (driven by damped RAF --parallax-x/y) */
+  /* Smooth GPU-Composited Wallpaper Depth Parallax (driven by damped RAF --parallax-x/y;
+     will-change is only promoted while .is-parallax-active is moving to keep idle GPU lean) */
   @media (prefers-reduced-motion: no-preference) {
     html:not([data-edit-mode="true"]):not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]) .wallpaper-stage .wallpaper-subject {
       transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(1.016);
-      will-change: transform;
       transition: opacity 280ms ease;
+    }
+
+    html:not([data-edit-mode="true"]):not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]) .wallpaper-stage.is-parallax-active .wallpaper-subject {
+      will-change: transform;
     }
 
     html:not([data-edit-mode="true"]):not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]) .wallpaper-stage .wallpaper-bleed-bg {
@@ -65,8 +69,11 @@
         calc(var(--parallax-y, 0px) * -0.35),
         0
       ) scale(1.08);
-      will-change: transform;
       transition: opacity 320ms ease;
+    }
+
+    html:not([data-edit-mode="true"]):not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]) .wallpaper-stage.is-parallax-active .wallpaper-bleed-bg {
+      will-change: transform;
     }
   }
 
@@ -220,19 +227,44 @@
   }
 
   .lighting-layer::before,
-  .lighting-layer::after {
-    content: "";
+  .lighting-layer::after,
+  .lighting-weather-veil {
     position: absolute;
     inset: 0;
     pointer-events: none;
     transition: opacity 480ms ease;
   }
 
-  /* Foreground Interactive Particle & Botanical Sky Canvas
-     Sits cleanly above .desktop-main (z:10) so bursts/notes/trails stay unoccluded,
-     and below .site-dock (z:40), .desktop-topbar (z:50), and top-layer popovers/dialogs. */
+  .lighting-layer::before,
+  .lighting-layer::after {
+    content: "";
+  }
+
+  .lighting-weather-veil {
+    z-index: 2;
+    opacity: 0;
+  }
+
+  /* Dual-Canvas Botanical Sky & Interactive FX Architecture (driven by single RAF):
+     - #lightingCanvas (z:4): Ambient atmospheric particles (leaves/dew/bokeh/stars/rain/snow)
+       sit cleanly ABOVE the wallpaper & optical beams (z:0..1) and BELOW widget cards (.desktop-main z:10)
+       so weather and ambient motes never obscure widget text or inputs.
+     - #lightingFxCanvas (z:35): Transient foreground cursor trails, click dew ripples, celebration bursts,
+       and vinyl notes float crisply over widgets and stay below .site-dock (z:40) & topbar (z:50). */
   .lighting-canvas,
   #lightingCanvas {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    z-index: 4;
+    pointer-events: none;
+    display: block;
+    contain: strict;
+  }
+
+  .lighting-fx-canvas,
+  #lightingFxCanvas {
     position: fixed;
     inset: 0;
     inline-size: 100%;
@@ -244,7 +276,9 @@
   }
 
   .lighting-canvas[hidden],
-  #lightingCanvas[hidden] {
+  #lightingCanvas[hidden],
+  .lighting-fx-canvas[hidden],
+  #lightingFxCanvas[hidden] {
     display: none;
   }
 }
@@ -525,40 +559,42 @@
     }
   }
 
-  /* Weather Optical Modulation (clear / cloudy / mist / rain / snow — :not([data-skin]) protected) */
+  /* Weather Optical Modulation (clear / cloudy / mist / rain / snow — :not([data-skin]) protected)
+     Composited on dedicated .lighting-weather-veil so Dawn / Noon / Sunset / Night sky color
+     temperatures on ::before stay intact while directional sunbeams/moonbeams (::after) soften naturally. */
   html[data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
-    inset: 0;
-    opacity: 0.28;
+    opacity: 0.24;
     animation: none;
   }
 
-  html[data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
-    inset: 0;
-    animation: none;
+  html[data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 1;
     background:
-      linear-gradient(180deg var(--in-oklab), rgb(176 190 184 / 0.22) 0%, rgb(144 160 154 / 0.1) 52%, transparent 100%);
+      linear-gradient(180deg var(--in-oklab), rgb(176 190 184 / 0.22) 0%, rgb(144 160 154 / 0.1) 54%, transparent 100%);
   }
 
-  html[data-time="night"][data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
-  html[data-ambience-time="night"][data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
+  html[data-time="night"][data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil,
+  html[data-ambience-time="night"][data-weather="cloudy"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 1;
     background:
-      linear-gradient(180deg var(--in-oklab), rgb(24 38 60 / 0.44) 0%, rgb(20 32 50 / 0.5) 100%);
+      linear-gradient(180deg var(--in-oklab), rgb(22 36 58 / 0.24) 0%, rgb(18 30 48 / 0.3) 100%);
   }
 
   html[data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
-    inset: 0;
+    opacity: 0.38;
     animation: none;
-    opacity: 0.85;
+  }
+
+  html[data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 0.92;
     background:
       linear-gradient(to top var(--in-oklab), rgb(236 242 234 / 0.42) 0%, rgb(228 236 228 / 0.18) 38%, transparent 72%);
   }
 
-  /* Night-safe cool-silver mist: never dumps harsh bright white over starry night */
-  html[data-time="night"][data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after,
-  html[data-ambience-time="night"][data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
-    inset: 0;
-    animation: none;
-    opacity: 0.82;
+  /* Night-safe cool-silver mist: preserves starlit twilight while adding low cool ground haze */
+  html[data-time="night"][data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil,
+  html[data-ambience-time="night"][data-weather="mist"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 0.86;
     background:
       linear-gradient(
         to top var(--in-oklab),
@@ -568,38 +604,44 @@
       );
   }
 
-  html[data-weather="rain"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
-    inset: 0;
-    animation: none;
-    background:
-      linear-gradient(180deg var(--in-oklab), rgb(38 58 72 / 0.34) 0%, rgb(30 48 60 / 0.24) 55%, rgb(20 34 46 / 0.3) 100%);
-  }
-
   html[data-weather="rain"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
-    inset: 0;
-    opacity: 0.15;
+    opacity: 0.14;
     animation: none;
   }
 
-  html[data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
-    inset: 0;
+  html[data-weather="rain"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 1;
+    background:
+      linear-gradient(180deg var(--in-oklab), rgb(38 58 72 / 0.3) 0%, rgb(30 48 60 / 0.22) 55%, rgb(20 34 46 / 0.28) 100%);
+  }
+
+  /* Night + Rain: deep slate-indigo nocturnal drizzle over existing twilight sky (never lightens night) */
+  html[data-time="night"][data-weather="rain"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil,
+  html[data-ambience-time="night"][data-weather="rain"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 1;
+    background:
+      radial-gradient(ellipse 68% 48% at 50% 0%, rgb(20 34 56 / 0.32) 0%, transparent 72%),
+      linear-gradient(180deg var(--in-oklab), rgb(16 28 46 / 0.36) 0%, rgb(14 24 40 / 0.42) 100%);
+  }
+
+  html[data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
+    opacity: 0.22;
     animation: none;
+  }
+
+  html[data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 1;
     background:
       radial-gradient(ellipse 80% 50% at 50% 0%, rgb(226 240 252 / 0.26) 0%, transparent 68%),
       linear-gradient(180deg var(--in-oklab), rgb(184 206 226 / 0.15) 0%, transparent 56%);
   }
 
-  html[data-time="night"][data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before,
-  html[data-ambience-time="night"][data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::before {
+  html[data-time="night"][data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil,
+  html[data-ambience-time="night"][data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-weather-veil {
+    opacity: 1;
     background:
       radial-gradient(ellipse 72% 44% at 52% 0%, rgb(206 226 248 / 0.18) 0%, transparent 64%),
-      linear-gradient(180deg var(--in-oklab), rgb(24 38 60 / 0.36) 0%, rgb(20 34 54 / 0.44) 100%);
-  }
-
-  html[data-weather="snow"]:not([data-skin]):not([data-midautumn-skin="true"]) .lighting-layer::after {
-    inset: 0;
-    opacity: 0.22;
-    animation: none;
+      linear-gradient(180deg var(--in-oklab), rgb(20 34 56 / 0.24) 0%, rgb(16 28 48 / 0.3) 100%);
   }
 
   /* WCAG 2.2.2 Explicit Motion Pause Control */
@@ -623,12 +665,14 @@
      Mounted strictly on inner .glass-surface / .widget-surface (never outer .grid-widget). */
   .glass-surface {
     position: relative;
+    --ptr-rim-alpha: 0;
     border-radius: var(--card-radius);
     background: var(--glass-top-sheen), var(--surface-chrome-bg);
     backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 24px)) saturate(var(--glass-saturate, 1.38));
     -webkit-backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 24px)) saturate(var(--glass-saturate, 1.38));
     box-shadow: var(--glass-inner-glow), var(--shadow-sm);
     transition:
+      --ptr-rim-alpha 220ms var(--ease-caustic, ease),
       background-color 220ms ease,
       box-shadow var(--dur-hover, 260ms) var(--ease-settle, ease),
       transform var(--dur-hover, 260ms) var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1));
@@ -641,14 +685,29 @@
     -webkit-backdrop-filter: blur(clamp(0px, var(--glass-blur, 18px), 20px)) saturate(1.32);
   }
 
-  /* 1px Directional Specular Refraction Rim + Pointer-Tracked Border Spotlight */
+  /* 1px Directional Specular Refraction Rim + Smoothly Fading Pointer Border Spotlight */
   .glass-surface::before {
     content: "";
     position: absolute;
     inset: 0;
     padding: 1px;
     border-radius: inherit;
-    background: var(--specular-rim);
+    background:
+      radial-gradient(
+        circle 180px at var(--ptr-x, 50%) var(--ptr-y, 50%),
+        color-mix(
+          in oklab,
+          var(--ptr-rim-color, rgb(255 255 252 / 0.94)) calc(var(--ptr-rim-alpha, 0) * 100%),
+          transparent
+        ) 0%,
+        color-mix(
+          in oklab,
+          var(--ptr-caustic-accent, rgb(214 240 176 / 0.22)) calc(var(--ptr-rim-alpha, 0) * 62%),
+          transparent
+        ) 40%,
+        transparent 72%
+      ),
+      var(--specular-rim);
     pointer-events: none;
     z-index: 3;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -658,19 +717,8 @@
     transition: opacity 220ms ease;
   }
 
-  .widget-surface[data-ptr-active="true"]::before {
-    background:
-      radial-gradient(
-        circle 180px at var(--ptr-x, 50%) var(--ptr-y, 50%),
-        var(--ptr-rim-color, rgb(255 255 252 / 0.94)) 0%,
-        color-mix(
-          in oklab,
-          var(--ptr-rim-color, rgb(255 255 252 / 0.94)) 54%,
-          var(--ptr-caustic-accent, rgb(214 240 176 / 0.16))
-        ) 36%,
-        transparent 72%
-      ),
-      var(--specular-rim);
+  .widget-surface[data-ptr-active="true"] {
+    --ptr-rim-alpha: 1;
   }
 
   /* Pointer-Tracked Soft Surface Caustic Specular Gleam (sits cleanly behind widget content) */
@@ -703,7 +751,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    html:not([data-motion-paused="true"]):not(.motion-paused) .widget-surface[data-ptr-active="true"]::after {
+    html:not([data-motion-paused="true"]):not(.motion-paused):not([data-skin]) .widget-surface[data-ptr-active="true"]::after {
       opacity: 1;
     }
 
@@ -720,18 +768,46 @@
       display: none;
     }
 
-    .widget-surface[data-ptr-active="true"]::before {
-      background: var(--specular-rim);
+    .widget-surface[data-ptr-active="true"] {
+      --ptr-rim-alpha: 0;
     }
   }
 
   html[data-motion-paused="true"] .widget-surface::after,
-  html.motion-paused .widget-surface::after {
+  html.motion-paused .widget-surface::after,
+  html[data-skin] .widget-surface::after {
     opacity: 0;
   }
 
-  html[data-motion-paused="true"] .widget-surface[data-ptr-active="true"]::before,
-  html.motion-paused .widget-surface[data-ptr-active="true"]::before {
-    background: var(--specular-rim);
+  html[data-motion-paused="true"] .widget-surface[data-ptr-active="true"],
+  html.motion-paused .widget-surface[data-ptr-active="true"],
+  html[data-skin] .widget-surface[data-ptr-active="true"] {
+    --ptr-rim-alpha: 0;
+  }
+}
+
+@layer utilities {
+  /* Smooth 360ms View Transition crossfade for 4-phase lighting switches (default skin only) */
+  html[data-lighting-transition="true"] {
+    view-transition-name: xsl-lighting-phase;
+  }
+
+  html[data-lighting-transition="true"] .grid-widget[data-widget-type] {
+    view-transition-name: none;
+  }
+
+  ::view-transition-group(xsl-lighting-phase),
+  ::view-transition-old(xsl-lighting-phase),
+  ::view-transition-new(xsl-lighting-phase) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--ease-settle, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(xsl-lighting-phase),
+    ::view-transition-old(xsl-lighting-phase),
+    ::view-transition-new(xsl-lighting-phase) {
+      animation: none;
+    }
   }
 }

@@ -74,6 +74,8 @@ export function mount(containerEl, ctx) {
     showSeconds: false,
     showGreeting: true,
     showInlineMit: true,
+    hour12: false,
+    colonPulse: true,
     ...(ctx.viewPrefs || {}),
   };
   let timerId = null;
@@ -174,11 +176,24 @@ export function mount(containerEl, ctx) {
     return { lbl, cb };
   }
 
+  const hour12Toggle = createToggle('h12', '12 小时制 (AM/PM)', (checked) => {
+    currentPrefs = { ...currentPrefs, hour12: checked };
+    ctx.setViewPrefs?.({ hour12: checked });
+    renderClock(true);
+    announceStatus(checked ? '时钟已切换为 12 小时制' : '时钟已切换为 24 小时制');
+  });
+
   const secondsToggle = createToggle('sec', '显示秒数', (checked) => {
     currentPrefs = { ...currentPrefs, showSeconds: checked };
     ctx.setViewPrefs?.({ showSeconds: checked });
     renderClock(true);
     restartTimer();
+  });
+
+  const colonPulseToggle = createToggle('pulse', '冒号呼吸闪烁', (checked) => {
+    currentPrefs = { ...currentPrefs, colonPulse: checked };
+    ctx.setViewPrefs?.({ colonPulse: checked });
+    syncPrefsUI();
   });
 
   const greetingToggle = createToggle('greet', '显示时段问候', (checked) => {
@@ -196,7 +211,9 @@ export function mount(containerEl, ctx) {
   prefsPopover.append(
     prefsHeading,
     styleRow,
+    hour12Toggle.lbl,
     secondsToggle.lbl,
+    colonPulseToggle.lbl,
     greetingToggle.lbl,
     mitToggle.lbl
   );
@@ -231,7 +248,11 @@ export function mount(containerEl, ctx) {
   secColonEl.textContent = ':';
   const secondsNode = document.createTextNode('');
 
-  timeRow.append(timeEl, secondsEl);
+  const meridiemEl = document.createElement('span');
+  meridiemEl.className = 'clock-meridiem';
+  meridiemEl.hidden = true;
+
+  timeRow.append(timeEl, secondsEl, meridiemEl);
 
   const zenHintEl = document.createElement('span');
   zenHintEl.className = 'clock-zen-hint';
@@ -294,12 +315,22 @@ export function mount(containerEl, ctx) {
     const s = now.getSeconds();
     const minKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${h}-${m}`;
 
-    const hh = pad2(h);
+    const use12h = Boolean(currentPrefs.hour12);
+    const displayH = use12h ? h % 12 || 12 : h;
+    const hh = pad2(displayH);
     const mm = pad2(m);
     const ss = pad2(s);
     if (hoursNode.nodeValue !== hh) hoursNode.nodeValue = hh;
     if (minutesNode.nodeValue !== mm) minutesNode.nodeValue = mm;
-    timeEl.setAttribute('datetime', `${hh}:${mm}:${ss}`);
+    timeEl.setAttribute('datetime', `${pad2(h)}:${mm}:${ss}`);
+
+    if (use12h) {
+      const mer = h >= 12 ? 'PM' : 'AM';
+      if (meridiemEl.textContent !== mer) meridiemEl.textContent = mer;
+      meridiemEl.hidden = false;
+    } else {
+      meridiemEl.hidden = true;
+    }
 
     if (currentPrefs.showSeconds) {
       secondsEl.hidden = false;
@@ -348,7 +379,7 @@ export function mount(containerEl, ctx) {
         ...base,
         mit: {
           text,
-          done: text ? false : false,
+          done: false,
           date: todayKey,
         },
       };
@@ -373,6 +404,7 @@ export function mount(containerEl, ctx) {
     const hasMitText = Boolean(mit.text && mit.text.trim());
 
     if (editingMit) {
+      let mitSettled = false;
       const inputId = `${uid}-mit-input`;
       const lbl = document.createElement('label');
       lbl.className = 'visually-hidden';
@@ -387,9 +419,35 @@ export function mount(containerEl, ctx) {
       inp.value = mit.text || '';
       inp.placeholder = '今天最想完成的一件事…（回车确认）';
 
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'clock-mit-save btn-nowrap';
+      saveBtn.textContent = '确定';
+      saveBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+      saveBtn.addEventListener('click', () => {
+        if (mitSettled) return;
+        mitSettled = true;
+        commitInlineMitText(inp.value);
+      });
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'clock-mit-cancel btn-nowrap';
+      cancelBtn.textContent = '取消';
+      cancelBtn.setAttribute('aria-label', '取消编辑今日主焦');
+      cancelBtn.addEventListener('pointerdown', (e) => e.preventDefault());
+      cancelBtn.addEventListener('click', () => {
+        if (mitSettled) return;
+        mitSettled = true;
+        editingMit = false;
+        renderMit();
+      });
+
       inp.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           e.preventDefault();
+          if (mitSettled) return;
+          mitSettled = true;
           editingMit = false;
           renderMit();
           return;
@@ -397,17 +455,27 @@ export function mount(containerEl, ctx) {
         if (e.key === 'Enter') {
           if (isImeComposing(e)) return;
           e.preventDefault();
+          if (mitSettled) return;
+          mitSettled = true;
           commitInlineMitText(inp.value);
         }
       });
 
-      const saveBtn = document.createElement('button');
-      saveBtn.type = 'button';
-      saveBtn.className = 'clock-mit-save btn-nowrap';
-      saveBtn.textContent = '确定';
-      saveBtn.addEventListener('click', () => commitInlineMitText(inp.value));
+      inp.addEventListener('blur', (e) => {
+        if (mitSettled || !editingMit) return;
+        if (e.relatedTarget === saveBtn || e.relatedTarget === cancelBtn) return;
+        mitSettled = true;
+        const nextVal = inp.value.trim();
+        const prevVal = (mit.text || '').trim();
+        if (nextVal !== prevVal) {
+          commitInlineMitText(nextVal);
+        } else {
+          editingMit = false;
+          renderMit();
+        }
+      });
 
-      mitBar.append(lbl, inp, saveBtn);
+      mitBar.append(lbl, inp, saveBtn, cancelBtn);
       requestAnimationFrame(() => inp.focus({ preventScroll: true }));
       return;
     }
@@ -511,7 +579,13 @@ export function mount(containerEl, ctx) {
     editorialBtn.classList.toggle('is-active', style === 'editorial');
     editorialBtn.setAttribute('aria-pressed', String(style === 'editorial'));
 
+    const colonPulse = currentPrefs.colonPulse !== false;
+    root.classList.toggle('is-colon-static', !colonPulse);
+    root.dataset.colonPulse = String(colonPulse);
+
+    hour12Toggle.cb.checked = Boolean(currentPrefs.hour12);
     secondsToggle.cb.checked = Boolean(currentPrefs.showSeconds);
+    colonPulseToggle.cb.checked = colonPulse;
     greetingToggle.cb.checked = currentPrefs.showGreeting !== false;
     mitToggle.cb.checked = currentPrefs.showInlineMit !== false;
 

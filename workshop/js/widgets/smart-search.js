@@ -16,10 +16,25 @@ import {
   showToast,
 } from '#core/dialog-utils';
 import { sanitizeHttpUrl } from '#core/url-safety';
+import { getPinyinInitials } from '#ui/command-palette';
+import { evaluateExpression, formatCalcResult } from '#widgets/calculator';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const HISTORY_LIMIT = 12;
 const HISTORY_ITEM_MAX_LEN = 80;
+const songPinyinCache = new WeakMap();
+
+async function copyTextQuietly(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fallback below
+  }
+  return false;
+}
 
 export const SEARCH_ENGINES = Object.freeze([
   {
@@ -126,6 +141,7 @@ export const SEARCH_BANGS = Object.freeze({
   },
 });
 
+const ALL_BANG_LIST = Object.freeze(Object.values(SEARCH_BANGS));
 const QUICK_BANG_HINTS = ['!s', '!b', '!gh', '!btn', '!meme'];
 
 function createSvgIcon(symbolId, className = 'icon') {
@@ -170,7 +186,19 @@ function openDestinationUrl(rawUrl, { openMode = 'smart', forceNewTab = false } 
   }
 }
 
-function scoreSongMatch(song, qLower) {
+function getSongPinyinEntry(song) {
+  let cached = songPinyinCache.get(song);
+  if (!cached) {
+    cached = {
+      name: getPinyinInitials(song.display_song_name || song.song_name || ''),
+      artist: getPinyinInitials(song.artist_search || song.artist || ''),
+    };
+    songPinyinCache.set(song, cached);
+  }
+  return cached;
+}
+
+function scoreSongMatch(song, qLower, qCompact = '') {
   const display = (song.display_song_name || song.song_name || '').toLowerCase();
   const rawName = (song.song_name || '').toLowerCase();
   const searchName = (song.search_name || '').toLowerCase();
@@ -181,8 +209,12 @@ function scoreSongMatch(song, qLower) {
   if (!qLower) return 1;
   if (display === qLower || rawName === qLower) return 100;
   if (display.startsWith(qLower) || rawName.startsWith(qLower)) return 85;
+
+  const py = qCompact ? getSongPinyinEntry(song) : null;
+  if (py && py.name.startsWith(qCompact)) return 80;
   if (display.includes(qLower) || rawName.includes(qLower) || searchName.includes(qLower)) return 70;
-  if (artist.includes(qLower)) return 50;
+  if (py && py.name.includes(qCompact)) return 60;
+  if (artist.includes(qLower) || (py && py.artist.startsWith(qCompact))) return 50;
   if (type.includes(qLower) || lang.includes(qLower)) return 30;
   return 0;
 }
@@ -308,6 +340,7 @@ export function mount(containerEl, ctx) {
   input.className = 'smart-search-input';
   input.autocomplete = 'off';
   input.spellcheck = false;
+  input.setAttribute('role', 'combobox');
   input.setAttribute('aria-controls', listboxId);
   input.setAttribute('aria-expanded', 'false');
   input.setAttribute('aria-autocomplete', 'list');
@@ -428,11 +461,21 @@ export function mount(containerEl, ctx) {
   }
   form.appendChild(hintsRow);
 
-  // Dropdown container for !s live song results or search history
+  // Dropdown container hosting a WAI-ARIA role="listbox" for !bangs, =calc, !s songs, or history
   const dropdown = document.createElement('div');
-  dropdown.id = listboxId;
   dropdown.className = 'smart-search-dropdown';
   dropdown.hidden = true;
+
+  function createListboxEl(extraClass, ariaLabel) {
+    const ul = document.createElement('ul');
+    ul.id = listboxId;
+    ul.className = `smart-search-listbox${extraClass ? ` ${extraClass}` : ''}`;
+    ul.setAttribute('role', 'listbox');
+    ul.setAttribute('aria-label', ariaLabel);
+    return ul;
+  }
+
+  dropdown.appendChild(createListboxEl('', '搜索建议'));
 
   root.append(form, dropdown, enginePopover, prefsPopover);
   containerEl.replaceChildren(root);
@@ -498,7 +541,7 @@ export function mount(containerEl, ctx) {
     bangChipText.textContent = `${bang.code} ${bang.label}`;
     bangChip.hidden = false;
     input.placeholder = bang.isSongSearch
-      ? '输入歌名、歌手或风格，回车播歌或前往歌单站…'
+      ? '输入歌名、歌手或拼音首字母（如 smgz），回车播歌…'
       : `在 ${bang.label} 中搜索…`;
     if (bang.isSongSearch) {
       ensureSongCatalogLoaded();
@@ -584,7 +627,7 @@ export function mount(containerEl, ctx) {
     activeIndex = -1;
     dropdownItems = [];
     dropdown.hidden = true;
-    dropdown.replaceChildren();
+    dropdown.replaceChildren(createListboxEl('', '搜索建议'));
     root.classList.remove('is-dropdown-open', 'is-dropdown-above');
     input.setAttribute('aria-expanded', 'false');
     input.removeAttribute('aria-activedescendant');
@@ -608,10 +651,159 @@ export function mount(containerEl, ctx) {
     });
   }
 
+  function renderBangPickerDropdown(rawVal) {
+    const qLower = String(rawVal || '').trim().toLowerCase();
+    const stem = qLower.slice(1);
+    const matches = ALL_BANG_LIST.filter(
+      (b) =>
+        !stem ||
+        b.code.startsWith(qLower) ||
+        b.label.toLowerCase().includes(stem) ||
+        b.shortLabel.toLowerCase().includes(stem)
+    );
+
+    if (matches.length === 0) {
+      closeDropdown();
+      return;
+    }
+
+    dropdown.replaceChildren();
+    dropdownItems = [];
+    activeIndex = -1;
+
+    const header = document.createElement('div');
+    header.className = 'smart-search-dropdown-header';
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = '快捷搜索范围 (!bangs · 回车 / 空格切换)';
+    header.append(titleSpan);
+    dropdown.appendChild(header);
+
+    const ul = createListboxEl('smart-search-bang-list', '快捷搜索范围');
+
+    matches.forEach((b, idx) => {
+      const li = document.createElement('li');
+      li.id = `${uid}-bang-${idx}`;
+      li.className = 'smart-search-bang-item';
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'smart-search-bang-btn';
+
+      const codeEl = document.createElement('code');
+      codeEl.className = 'smart-search-bang-code';
+      codeEl.textContent = b.code;
+
+      const labelEl = document.createElement('span');
+      labelEl.className = 'smart-search-bang-label';
+      labelEl.textContent = b.label;
+
+      btn.append(codeEl, labelEl);
+      btn.addEventListener(
+        'click',
+        () => {
+          input.value = '';
+          activateBang(b);
+          input.focus({ preventScroll: true });
+        },
+        { signal }
+      );
+
+      li.appendChild(btn);
+      ul.appendChild(li);
+
+      dropdownItems.push({
+        el: li,
+        isBangOption: true,
+        activate: () => {
+          input.value = '';
+          activateBang(b);
+          input.focus({ preventScroll: true });
+        },
+      });
+    });
+
+    dropdown.appendChild(ul);
+    openDropdownPanel();
+    setActiveDropdownIndex(0);
+  }
+
+  function renderCalcDropdown(rawVal) {
+    const expr = String(rawVal || '').slice(1).trim();
+    const val = expr ? evaluateExpression(expr) : null;
+
+    dropdown.replaceChildren();
+    dropdownItems = [];
+    activeIndex = -1;
+
+    const header = document.createElement('div');
+    header.className = 'smart-search-dropdown-header';
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = '行内速算（安全本地求值）';
+    header.append(titleSpan);
+    dropdown.appendChild(header);
+
+    const ul = createListboxEl('smart-search-calc-list', '行内速算结果');
+    const li = document.createElement('li');
+    li.id = `${uid}-calc-0`;
+    li.className = 'smart-search-calc-item';
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', 'false');
+
+    if (val !== null) {
+      const formatted = formatCalcResult(val);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'smart-search-calc-btn';
+
+      const valEl = document.createElement('span');
+      valEl.className = 'smart-search-calc-val tabular-nums';
+      valEl.textContent = `= ${formatted}`;
+
+      const exprEl = document.createElement('span');
+      exprEl.className = 'smart-search-calc-expr';
+      exprEl.textContent = `${expr} · 回车或点击复制`;
+
+      const copyResult = async () => {
+        const ok = await copyTextQuietly(formatted);
+        showToast(ok ? `已复制计算结果：${formatted}` : `计算结果：${formatted}`);
+        announceStatus(`计算结果 ${formatted}`);
+      };
+
+      btn.append(valEl, exprEl);
+      btn.addEventListener('click', copyResult, { signal });
+      li.appendChild(btn);
+      ul.appendChild(li);
+
+      dropdownItems.push({
+        el: li,
+        activate: () => {
+          copyResult();
+        },
+      });
+      dropdown.appendChild(ul);
+      openDropdownPanel();
+      setActiveDropdownIndex(0);
+    } else {
+      li.classList.add('is-hint');
+      const hintSpan = document.createElement('span');
+      hintSpan.className = 'smart-search-calc-hint';
+      hintSpan.textContent = expr
+        ? '等待完整算式…（支持 + - × ÷ ^ % 与括号）'
+        : '输入算式实时计算，例如 = (12 + 34) * 5';
+      li.appendChild(hintSpan);
+      ul.appendChild(li);
+      dropdown.appendChild(ul);
+      openDropdownPanel();
+    }
+  }
+
   function renderSongDropdown() {
     if (!activeBang?.isSongSearch) return;
     const rawQuery = input.value.trim();
     const qLower = rawQuery.toLowerCase();
+    const qCompact = qLower.replace(/\s+/g, '');
     const catalog = audioHub.getCatalog?.() || [];
 
     dropdown.replaceChildren();
@@ -622,8 +814,8 @@ export function mount(containerEl, ctx) {
     header.className = 'smart-search-dropdown-header';
     const titleSpan = document.createElement('span');
     titleSpan.textContent = rawQuery
-      ? `曲库匹配（共 ${catalog.length || 457} 首）`
-      : '小松绿直播曲库 · 输入关键词秒搜';
+      ? `曲库匹配（共 ${catalog.length || 457} 首 · 支持拼音）`
+      : '小松绿直播曲库 · 输入歌名或拼音首字母秒搜';
     const fullSiteLink = document.createElement('a');
     fullSiteLink.className = 'smart-search-dropdown-link';
     fullSiteLink.href = sanitizeHttpUrl(
@@ -639,14 +831,14 @@ export function mount(containerEl, ctx) {
       const loadingEl = document.createElement('p');
       loadingEl.className = 'smart-search-empty';
       loadingEl.textContent = '正在加载小松绿曲库…';
-      dropdown.appendChild(loadingEl);
+      dropdown.append(loadingEl, createListboxEl('smart-search-song-list', '曲库匹配结果'));
       openDropdownPanel();
       return;
     }
 
     const scored = [];
     for (const song of catalog) {
-      const score = scoreSongMatch(song, qLower);
+      const score = scoreSongMatch(song, qLower, qCompact);
       if (score > 0) {
         scored.push({ song, score });
       }
@@ -658,19 +850,19 @@ export function mount(containerEl, ctx) {
       const emptyEl = document.createElement('p');
       emptyEl.className = 'smart-search-empty';
       emptyEl.textContent = '没有找到匹配歌曲，按回车前往主站搜索。';
-      dropdown.appendChild(emptyEl);
+      dropdown.append(emptyEl, createListboxEl('smart-search-song-list', '曲库匹配结果'));
       openDropdownPanel();
       return;
     }
 
-    const ul = document.createElement('ul');
-    ul.className = 'smart-search-song-list';
-    ul.setAttribute('role', 'list');
+    const ul = createListboxEl('smart-search-song-list', '曲库匹配结果');
 
     matches.forEach((song, idx) => {
       const li = document.createElement('li');
       li.id = `${uid}-song-${idx}`;
       li.className = 'smart-search-song-item';
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
 
       const songTitle = song.display_song_name || song.song_name || '未命名曲目';
       const playable = Boolean(audioHub.hasPlayableAudio?.(song));
@@ -777,6 +969,21 @@ export function mount(containerEl, ctx) {
     openDropdownPanel();
   }
 
+  function activateHistoryTerm(term, { forceNewTab = false } = {}) {
+    const cleaned = String(term || '').trim();
+    const bangMatch = cleaned.match(/^(![a-z]+)(?:\s+(.*))?$/i);
+    if (bangMatch && SEARCH_BANGS[bangMatch[1].toLowerCase()]) {
+      const targetBang = SEARCH_BANGS[bangMatch[1].toLowerCase()];
+      const rest = (bangMatch[2] || '').trim();
+      clearBang();
+      input.value = rest ? `${targetBang.code} ${rest}` : targetBang.code;
+      executeSearch({ forceNewTab });
+      return;
+    }
+    input.value = cleaned;
+    executeSearch({ forceNewTab });
+  }
+
   function renderHistoryDropdown() {
     if (activeBang?.isSongSearch) {
       renderSongDropdown();
@@ -813,14 +1020,14 @@ export function mount(containerEl, ctx) {
     header.append(titleSpan, clearBtn);
     dropdown.appendChild(header);
 
-    const ul = document.createElement('ul');
-    ul.className = 'smart-search-history-list';
-    ul.setAttribute('role', 'list');
+    const ul = createListboxEl('smart-search-history-list', '最近搜索历史');
 
     visible.forEach((term, idx) => {
       const li = document.createElement('li');
       li.id = `${uid}-hist-${idx}`;
       li.className = 'smart-search-history-item';
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
 
       const pickBtn = document.createElement('button');
       pickBtn.type = 'button';
@@ -829,8 +1036,7 @@ export function mount(containerEl, ctx) {
       pickBtn.addEventListener(
         'click',
         () => {
-          input.value = term;
-          executeSearch({ forceNewTab: false });
+          activateHistoryTerm(term, { forceNewTab: false });
         },
         { signal }
       );
@@ -855,14 +1061,31 @@ export function mount(containerEl, ctx) {
       dropdownItems.push({
         el: li,
         activate: (forceNewTab) => {
-          input.value = term;
-          executeSearch({ forceNewTab });
+          activateHistoryTerm(term, { forceNewTab });
         },
       });
     });
 
     dropdown.appendChild(ul);
     openDropdownPanel();
+  }
+
+  function refreshDropdown() {
+    if (activeBang?.isSongSearch) {
+      ensureSongCatalogLoaded();
+      renderSongDropdown();
+      return;
+    }
+    const trimmed = input.value.trim();
+    if (!activeBang && trimmed.startsWith('=')) {
+      renderCalcDropdown(trimmed);
+      return;
+    }
+    if (!activeBang && /^![a-z]*$/i.test(trimmed)) {
+      renderBangPickerDropdown(trimmed);
+      return;
+    }
+    renderHistoryDropdown();
   }
 
   function tryConsumeBangPrefix(rawText) {
@@ -876,7 +1099,23 @@ export function mount(containerEl, ctx) {
   }
 
   function executeSearch({ forceNewTab = false } = {}) {
-    let query = input.value.trim();
+    const query = input.value.trim();
+
+    // Inline safe calculator submission (`= 2+3`)
+    if (!activeBang && query.startsWith('=')) {
+      const expr = query.slice(1).trim();
+      const val = expr ? evaluateExpression(expr) : null;
+      if (val !== null) {
+        const formatted = formatCalcResult(val);
+        copyTextQuietly(formatted).then((ok) => {
+          showToast(ok ? `已复制计算结果：${formatted}` : `计算结果：${formatted}`);
+        });
+        announceStatus(`计算结果 ${formatted}`);
+      } else {
+        showToast('请输入完整算式，如 = (12 + 34) * 5');
+      }
+      return;
+    }
 
     // Check inline "!code query" submitted directly without space conversion
     if (!activeBang && query.startsWith('!')) {
@@ -939,11 +1178,7 @@ export function mount(containerEl, ctx) {
           return;
         }
       }
-      if (activeBang?.isSongSearch) {
-        renderSongDropdown();
-      } else {
-        renderHistoryDropdown();
-      }
+      refreshDropdown();
     },
     { signal }
   );
@@ -951,12 +1186,7 @@ export function mount(containerEl, ctx) {
   input.addEventListener(
     'focus',
     () => {
-      if (activeBang?.isSongSearch) {
-        ensureSongCatalogLoaded();
-        renderSongDropdown();
-      } else {
-        renderHistoryDropdown();
-      }
+      refreshDropdown();
     },
     { signal }
   );
@@ -971,10 +1201,20 @@ export function mount(containerEl, ctx) {
         return;
       }
 
-      // Space or Tab converts an exact !bang token (NEVER hijacks bare Tab on empty/normal input!)
+      // Space or Tab converts an exact !bang token or highlighted bang option (NEVER hijacks bare Tab!)
       if ((e.key === ' ' || e.key === 'Tab') && !activeBang && input.value.trim().startsWith('!')) {
         if (tryConsumeBangPrefix(input.value)) {
           e.preventDefault();
+          return;
+        }
+        if (
+          e.key === 'Tab' &&
+          isDropdownOpen &&
+          activeIndex >= 0 &&
+          dropdownItems[activeIndex]?.isBangOption
+        ) {
+          e.preventDefault();
+          dropdownItems[activeIndex].activate(false);
           return;
         }
       }
@@ -1068,8 +1308,8 @@ export function mount(containerEl, ctx) {
     }
     renderEngineUI(getActiveEngine());
     syncPrefsUI();
-    if (isDropdownOpen && !activeBang?.isSongSearch) {
-      renderHistoryDropdown();
+    if (isDropdownOpen) {
+      refreshDropdown();
     }
   }
 

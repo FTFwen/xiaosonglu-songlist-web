@@ -21,6 +21,15 @@
   --shadow-glow-primary: 0 0 0 2.5px rgba(138, 154, 78, 0.35), 0 8px 24px rgba(138, 154, 78, 0.22);
 }
 
+/* 渐进增强：原生 CSS linear() 阻尼弹簧曲线（旧版浏览器自动回退上方 cubic-bezier 令牌） */
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring-sticker: linear(0, 0.012 1.8%, 0.052 3.8%, 0.189 8%, 0.538 16%, 0.844 24%, 1.016 32%, 1.084 40%, 1.092 45%, 1.076 51%, 1.032 61%, 1.003 71%, 0.993 80%, 0.997 90%, 1);
+    --ease-spring-soft: linear(0, 0.014 2%, 0.056 4.2%, 0.214 9%, 0.585 18%, 0.872 28%, 1.004 39%, 1.038 48%, 1.032 56%, 1.012 68%, 1.001 80%, 0.999 90%, 1);
+    --ease-gentle-bounce: linear(0, 0.013 2%, 0.054 4%, 0.201 8.5%, 0.562 17%, 0.858 26%, 1.011 35%, 1.064 44%, 1.067 48%, 1.045 57%, 1.013 68%, 0.997 79%, 0.998 90%, 1);
+  }
+}
+
 /* ==========================================================================
    1. 非触发式常驻装饰特效：清晨极光与光晕 (Ambient Aurora Glow Orbs)
    ========================================================================== */
@@ -298,8 +307,15 @@
 .song-item.motion-tilt-active,
 .history-item.motion-tilt-active,
 .favorite-item.motion-tilt-active,
+.fav-item.motion-tilt-active,
 .sound-btn.motion-tilt-active,
-.bookmark-item.motion-tilt-active {
+.bookmark-item.motion-tilt-active,
+.song-item.motion-tilt-settling,
+.history-item.motion-tilt-settling,
+.favorite-item.motion-tilt-settling,
+.fav-item.motion-tilt-settling,
+.sound-btn.motion-tilt-settling,
+.bookmark-item.motion-tilt-settling {
   will-change: transform;
   transform-style: preserve-3d;
   transform: perspective(1000px)
@@ -403,18 +419,18 @@
   animation: ambient-pulse 1.8s var(--ease-breath) infinite;
 }
 
-/* 音频跳动柱 (Equalizer Bars) 拟真律动 */
+/* 音频跳动柱 (Equalizer Bars) 拟真律动（合成层 transform: scaleY，零布局重排） */
 @keyframes wave-dance-1 {
-  0%, 100% { height: 4px; }
-  50% { height: 16px; }
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
 }
 @keyframes wave-dance-2 {
-  0%, 100% { height: 15px; }
-  50% { height: 5px; }
+  0%, 100% { transform: scaleY(0.94); }
+  50% { transform: scaleY(0.31); }
 }
 @keyframes wave-dance-3 {
-  0%, 100% { height: 7px; }
-  50% { height: 16px; }
+  0%, 100% { transform: scaleY(0.44); }
+  50% { transform: scaleY(1); }
 }
 
 .playing-bars {
@@ -428,9 +444,12 @@
 
 .playing-bars .bar {
   width: 3px;
+  height: 100%;
   background: linear-gradient(to top, var(--primary, #8a9a4e), #f4ce62);
   border-radius: 999px;
   display: block;
+  transform-origin: bottom;
+  transform: scaleY(0.35);
 }
 
 .playing-bars .bar:nth-child(1) {
@@ -1201,14 +1220,15 @@ html[data-skin="christmas"] .companion-badge {
 
 .spectrum-bar {
   width: 3px;
-  height: 4px;
+  height: 100%;
   background: linear-gradient(to top, var(--primary, #8a9a4e), #f4ce62);
   border-radius: 999px;
   transform-origin: bottom;
-  transition: height 0.2s ease;
+  transform: scaleY(0.2);
+  transition: transform 0.2s ease;
 }
 
-/* 音乐正在播放时触发交错律动 */
+/* 音乐正在播放时触发交错律动（合成层 transform: scaleY，零布局重排） */
 .player-audio-spectrum.active .spectrum-bar:nth-child(1) { animation: spectrum-jump 0.55s ease-in-out infinite alternate; }
 .player-audio-spectrum.active .spectrum-bar:nth-child(2) { animation: spectrum-jump 0.72s ease-in-out infinite alternate 0.1s; }
 .player-audio-spectrum.active .spectrum-bar:nth-child(3) { animation: spectrum-jump 0.48s ease-in-out infinite alternate 0.2s; }
@@ -1218,9 +1238,9 @@ html[data-skin="christmas"] .companion-badge {
 .player-audio-spectrum.active .spectrum-bar:nth-child(7) { animation: spectrum-jump 0.68s ease-in-out infinite alternate 0.3s; }
 
 @keyframes spectrum-jump {
-  0% { height: 4px; opacity: 0.55; }
-  50% { height: 16px; opacity: 0.95; }
-  100% { height: 20px; opacity: 1; }
+  0% { transform: scaleY(0.2); opacity: 0.55; }
+  50% { transform: scaleY(0.8); opacity: 0.95; }
+  100% { transform: scaleY(1); opacity: 1; }
 }
 
 @media (max-width: 768px) {
@@ -1231,15 +1251,10 @@ html[data-skin="christmas"] .companion-badge {
   }
   .spectrum-bar {
     width: 2.2px;
-    height: 3px;
+    height: 100%;
   }
   .player-audio-spectrum.active .spectrum-bar:nth-child(n+6) {
     display: none; /* 手机端保留 5 根核心频谱柱，紧凑不占空间 */
-  }
-  @keyframes spectrum-jump {
-    0% { height: 3px; opacity: 0.55; }
-    50% { height: 11px; opacity: 0.95; }
-    100% { height: 15px; opacity: 1; }
   }
 }
 
@@ -1783,8 +1798,15 @@ html[data-skin="christmas"] .click-water-ripple {
   .song-item.motion-tilt-active,
   .history-item.motion-tilt-active,
   .favorite-item.motion-tilt-active,
+  .fav-item.motion-tilt-active,
   .sound-btn.motion-tilt-active,
-  .bookmark-item.motion-tilt-active {
+  .bookmark-item.motion-tilt-active,
+  .song-item.motion-tilt-settling,
+  .history-item.motion-tilt-settling,
+  .favorite-item.motion-tilt-settling,
+  .fav-item.motion-tilt-settling,
+  .sound-btn.motion-tilt-settling,
+  .bookmark-item.motion-tilt-settling {
     transform: none !important;
   }
 }
@@ -1799,6 +1821,17 @@ html[data-skin="christmas"] .click-water-ripple {
   .motion-scrolling .aurora-orb,
   .motion-scrolling #dappledSunlight {
     animation-play-state: paused !important;
+  }
+  html.motion-scrolling .banner-main h1,
+  html.motion-scrolling .header-brand h1 {
+    animation-play-state: paused !important;
+  }
+  .song-item:focus-within,
+  .history-item:focus-within,
+  .favorite-item:focus-within,
+  .fav-item:focus-within {
+    box-shadow: var(--shadow-sticker-hover) !important;
+    z-index: 2;
   }
 }
 
@@ -1878,9 +1911,15 @@ html[data-skin="christmas"] .click-water-ripple {
   .song-item:hover,
   .history-item:hover,
   .favorite-item:hover,
-  .song-item.selected,
-  .song-item.now-playing {
+  .song-item.selected {
     background: var(--surface) !important;
+    box-shadow: none !important;
+  }
+  /* 手机端正在播放卡：静态左侧强调竖条与柔绿底色，零动画零重绘且辨识度清晰 */
+  .song-item.now-playing {
+    background: var(--primary-light, #f3f7ec) !important;
+    border-color: var(--primary) !important;
+    border-left: 3.5px solid var(--primary) !important;
     box-shadow: none !important;
   }
   /* 黑胶微封面：手机端静态（不旋转、不响应 hover 缩放） */

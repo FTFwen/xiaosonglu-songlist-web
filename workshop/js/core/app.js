@@ -102,8 +102,9 @@ export async function bootDesktop() {
       if (typeof window === 'undefined' || !window.localStorage) return;
       const timeMode = lighting.timeMode || 'auto';
       const isAuto = timeMode === 'auto';
+      const existing = readCrossPageLightingPref();
       const resolvedPeriod = isAuto
-        ? resolveCurrentTimePeriod()
+        ? (existing?.time || resolveCurrentTimePeriod())
         : (VALID_CROSS_PAGE_PHASES.has(timeMode) ? timeMode : resolveCurrentTimePeriod());
       const serialized = JSON.stringify({
         mode: isAuto ? 'auto' : 'manual',
@@ -171,6 +172,7 @@ export async function bootDesktop() {
   const wallpaperSubjectImg = document.getElementById('wallpaperSubjectImg');
   const lightingLayer = document.getElementById('lightingLayer');
   const lightingCanvas = document.getElementById('lightingCanvas');
+  const lightingFxCanvas = document.getElementById('lightingFxCanvas');
   const gridEl = document.getElementById('desktopGrid');
   const dockEl = document.getElementById('siteDock');
 
@@ -206,13 +208,18 @@ export async function bootDesktop() {
   const globalAudioLabel = document.getElementById('globalAudioLabel');
   const globalAudioMuteBtn = document.getElementById('globalAudioMuteBtn');
 
-  // Shared Lightbox dialog
+  // Shared Lightbox dialog (single image & multi-slide carousel)
   const sharedLightboxDialog = document.getElementById('sharedLightboxDialog');
   const sharedLightboxTitle = document.getElementById('sharedLightboxTitle');
   const sharedLightboxImg = document.getElementById('sharedLightboxImg');
   const sharedLightboxSubtitle = document.getElementById('sharedLightboxSubtitle');
   const sharedLightboxExtLink = document.getElementById('sharedLightboxExtLink');
   const sharedLightboxCloseBtn = document.getElementById('sharedLightboxCloseBtn');
+  const sharedLightboxPrevBtn = document.getElementById('sharedLightboxPrevBtn');
+  const sharedLightboxNextBtn = document.getElementById('sharedLightboxNextBtn');
+  const sharedLightboxCounter = document.getElementById('sharedLightboxCounter');
+  const sharedLightboxDownloadBtn = document.getElementById('sharedLightboxDownloadBtn');
+  const sharedLightboxSetWpBtn = document.getElementById('sharedLightboxSetWpBtn');
 
   // ---------------------------------------------------------------------------
   // Appearance & Dock Attribute Synchronization
@@ -259,35 +266,221 @@ export async function bootDesktop() {
   }
 
   // ---------------------------------------------------------------------------
-  // Shared Lightbox Controller
+  // Shared Lightbox Controller (Single Image & Multi-Slide Carousel)
   // ---------------------------------------------------------------------------
-  if (sharedLightboxDialog) {
-    setupDialogEnhancements(sharedLightboxDialog);
-    sharedLightboxCloseBtn?.addEventListener('click', () => {
-      closeDialogAnimated(sharedLightboxDialog);
-    });
+  let lightboxSlides = [];
+  let lightboxIndex = 0;
+
+  function resolveSafeLightboxDownloadUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return '';
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return '';
+    if (/^assets\/[a-zA-Z0-9/_\-.]+$/.test(trimmed) && !trimmed.includes('..')) {
+      return trimmed;
+    }
+    return sanitizeHttpUrl(trimmed);
   }
 
-  function openLightbox(opts = {}) {
-    if (!sharedLightboxDialog || !sharedLightboxImg) return;
-    const src = typeof opts.src === 'string' ? opts.src : '';
-    if (!src) return;
-    if (sharedLightboxTitle) sharedLightboxTitle.textContent = opts.title || '原图预览';
+  function deriveDownloadFilename(url, title) {
+    const cleanUrl = String(url || '').split(/[?#]/)[0];
+    const extMatch = /\.(png|jpe?g|webp|gif|avif)$/i.exec(cleanUrl);
+    const ext = extMatch ? extMatch[0].toLowerCase() : '.jpg';
+    const base = String(title || 'xiaosonglu-artwork')
+      .replace(/[\\/:*?"<>|]+/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 64) || 'xiaosonglu-artwork';
+    return `${base}${ext}`;
+  }
+
+  function applyPresetWallpaperFromId(presetWp) {
+    if (!presetWp) return;
+    sessionPreviewWp = null;
+    const patch = {
+      source: 'preset',
+      id: presetWp.id,
+      coverPos: presetWp.defaultCoverPos || (presetWp.orientation === 'landscape' ? 'center center' : 'center 18%'),
+    };
+    if (presetWp.defaultFitMode) {
+      patch.fitMode = presetWp.defaultFitMode;
+    } else if (presetWp.orientation === 'landscape') {
+      patch.fitMode = 'cover';
+    } else {
+      patch.fitMode = 'ambient-bleed';
+    }
+    store.updateSlice('wallpaper', (prev) => ({ ...(prev || {}), ...patch }));
+    syncQuickWallpapers(store.getState().wallpaper);
+    showToast(`已切换壁纸：${presetWp.title} 🌿`);
+    announceStatus(`已切换壁纸为 ${presetWp.title}`);
+  }
+
+  function renderLightboxSlide() {
+    if (!sharedLightboxImg) return;
+    const slide = lightboxSlides[lightboxIndex];
+    if (!slide) return;
+
+    if (sharedLightboxTitle) sharedLightboxTitle.textContent = slide.title || '原图预览';
     // Must set no-referrer BEFORE assigning .src so Bilibili hdslb.com fan arts never 403
     sharedLightboxImg.referrerPolicy = 'no-referrer';
-    sharedLightboxImg.src = src;
-    sharedLightboxImg.alt = opts.alt || opts.title || '';
-    if (sharedLightboxSubtitle) sharedLightboxSubtitle.textContent = opts.subtitle || '';
+    sharedLightboxImg.src = slide.src;
+    sharedLightboxImg.alt = slide.alt || slide.title || '';
+    if (sharedLightboxSubtitle) sharedLightboxSubtitle.textContent = slide.subtitle || '';
+
     if (sharedLightboxExtLink) {
-      const safeUrl = opts.linkUrl ? sanitizeHttpUrl(opts.linkUrl) : '';
+      const safeUrl = slide.linkUrl ? sanitizeHttpUrl(slide.linkUrl) : '';
       if (safeUrl) {
         sharedLightboxExtLink.href = safeUrl;
-        sharedLightboxExtLink.textContent = opts.linkLabel || '查看原动态 →';
+        sharedLightboxExtLink.textContent = slide.linkLabel || '查看原动态 →';
         sharedLightboxExtLink.hidden = false;
       } else {
         sharedLightboxExtLink.hidden = true;
       }
     }
+
+    const hasMultiple = lightboxSlides.length > 1;
+    if (sharedLightboxPrevBtn) sharedLightboxPrevBtn.hidden = !hasMultiple;
+    if (sharedLightboxNextBtn) sharedLightboxNextBtn.hidden = !hasMultiple;
+    if (sharedLightboxCounter) {
+      sharedLightboxCounter.hidden = !hasMultiple;
+      sharedLightboxCounter.textContent = hasMultiple
+        ? `${lightboxIndex + 1} / ${lightboxSlides.length}`
+        : '';
+    }
+
+    if (sharedLightboxDownloadBtn) {
+      const dlUrl = resolveSafeLightboxDownloadUrl(slide.downloadUrl || slide.src);
+      if (dlUrl) {
+        sharedLightboxDownloadBtn.hidden = false;
+        const filename = slide.downloadName || deriveDownloadFilename(dlUrl, slide.title);
+        sharedLightboxDownloadBtn.dataset.downloadUrl = dlUrl;
+        sharedLightboxDownloadBtn.dataset.downloadName = filename;
+        if (sharedLightboxDownloadBtn.tagName === 'A') {
+          sharedLightboxDownloadBtn.href = dlUrl;
+          sharedLightboxDownloadBtn.referrerPolicy = 'no-referrer';
+          sharedLightboxDownloadBtn.rel = 'noopener noreferrer';
+          if (/^https?:\/\//i.test(dlUrl)) {
+            sharedLightboxDownloadBtn.target = '_blank';
+            sharedLightboxDownloadBtn.removeAttribute('download');
+          } else {
+            sharedLightboxDownloadBtn.removeAttribute('target');
+            sharedLightboxDownloadBtn.setAttribute('download', filename);
+          }
+        }
+      } else {
+        sharedLightboxDownloadBtn.hidden = true;
+      }
+    }
+
+    if (sharedLightboxSetWpBtn) {
+      const presetWp = slide.wallpaperId ? findPresetWallpaperById(slide.wallpaperId) : null;
+      if (presetWp) {
+        const curWp = store.getState()?.wallpaper || {};
+        const isCurrent = !sessionPreviewWp && curWp.source !== 'custom' && curWp.id === presetWp.id;
+        sharedLightboxSetWpBtn.hidden = false;
+        sharedLightboxSetWpBtn.disabled = isCurrent;
+        sharedLightboxSetWpBtn.textContent = isCurrent ? '已是当前壁纸' : '设为壁纸';
+      } else {
+        sharedLightboxSetWpBtn.hidden = true;
+      }
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (lightboxSlides.length <= 1) return;
+    lightboxIndex = (lightboxIndex + delta + lightboxSlides.length) % lightboxSlides.length;
+    renderLightboxSlide();
+    const cur = lightboxSlides[lightboxIndex];
+    announceStatus(
+      `第 ${lightboxIndex + 1} 张，共 ${lightboxSlides.length} 张${cur?.title ? `：${cur.title}` : ''}`,
+      { debounceMs: 120 }
+    );
+  }
+
+  if (sharedLightboxDialog) {
+    setupDialogEnhancements(sharedLightboxDialog);
+    sharedLightboxCloseBtn?.addEventListener('click', () => {
+      closeDialogAnimated(sharedLightboxDialog);
+    });
+    sharedLightboxPrevBtn?.addEventListener('click', () => stepLightbox(-1));
+    sharedLightboxNextBtn?.addEventListener('click', () => stepLightbox(1));
+    sharedLightboxDownloadBtn?.addEventListener('click', (e) => {
+      if (sharedLightboxDownloadBtn.tagName === 'A') return;
+      e.preventDefault();
+      const dlUrl = sharedLightboxDownloadBtn.dataset.downloadUrl || '';
+      const filename = sharedLightboxDownloadBtn.dataset.downloadName || 'xiaosonglu-artwork.jpg';
+      if (!dlUrl) return;
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.referrerPolicy = 'no-referrer';
+      a.rel = 'noopener noreferrer';
+      if (/^https?:\/\//i.test(dlUrl)) {
+        a.target = '_blank';
+      } else {
+        a.download = filename;
+      }
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+    sharedLightboxSetWpBtn?.addEventListener('click', () => {
+      const slide = lightboxSlides[lightboxIndex];
+      const presetWp = slide?.wallpaperId ? findPresetWallpaperById(slide.wallpaperId) : null;
+      if (!presetWp) return;
+      applyPresetWallpaperFromId(presetWp);
+      renderLightboxSlide();
+    });
+    sharedLightboxDialog.addEventListener('keydown', (e) => {
+      if (!sharedLightboxDialog.open || lightboxSlides.length <= 1) return;
+      if (isImeComposing(e) || isEditableTarget(e)) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
+      }
+    });
+  }
+
+  function openLightbox(opts = {}) {
+    if (!sharedLightboxDialog || !sharedLightboxImg) return;
+    let normalizedSlides = [];
+    if (Array.isArray(opts.slides) && opts.slides.length > 0) {
+      normalizedSlides = opts.slides
+        .filter((item) => item && typeof item.src === 'string' && item.src.trim())
+        .map((item) => ({
+          src: item.src,
+          alt: item.alt || item.title || '',
+          title: item.title || opts.title || '原图预览',
+          subtitle: item.subtitle ?? opts.subtitle ?? '',
+          linkUrl: item.linkUrl ?? opts.linkUrl ?? '',
+          linkLabel: item.linkLabel || opts.linkLabel || '查看原动态 →',
+          downloadUrl: item.downloadUrl || item.src,
+          downloadName: item.downloadName || '',
+          wallpaperId: item.wallpaperId || '',
+        }));
+    } else if (typeof opts.src === 'string' && opts.src.trim()) {
+      normalizedSlides = [
+        {
+          src: opts.src,
+          alt: opts.alt || opts.title || '',
+          title: opts.title || '原图预览',
+          subtitle: opts.subtitle || '',
+          linkUrl: opts.linkUrl || '',
+          linkLabel: opts.linkLabel || '查看原动态 →',
+          downloadUrl: opts.downloadUrl || opts.src,
+          downloadName: opts.downloadName || '',
+          wallpaperId: opts.wallpaperId || '',
+        },
+      ];
+    }
+    if (normalizedSlides.length === 0) return;
+
+    lightboxSlides = normalizedSlides;
+    const requestedIdx = Number.isInteger(opts.index) ? opts.index : Number(opts.index || 0);
+    lightboxIndex = Math.max(0, Math.min(normalizedSlides.length - 1, Number.isFinite(requestedIdx) ? Math.floor(requestedIdx) : 0));
+    renderLightboxSlide();
+
     if (!sharedLightboxDialog.open) {
       sharedLightboxDialog.showModal();
     }
@@ -454,6 +647,7 @@ export async function bootDesktop() {
 
   const gridEngine = new GridEngine(gridEl, {
     store,
+    lightingEngine,
     onEditModeChange: (editing) => syncEditModeControls(editing),
     onOpenDrawer: (tab) => openWidgetDrawer(tab || 'catalog'),
     onResetLayout: () => resetDefaultLayoutWithTransition(),
@@ -669,23 +863,7 @@ export async function bootDesktop() {
     const wpId = btn.dataset.quickWpId;
     const presetWp = findPresetWallpaperById(wpId);
     if (!presetWp) return;
-    sessionPreviewWp = null;
-    const patch = {
-      source: 'preset',
-      id: presetWp.id,
-      coverPos: presetWp.defaultCoverPos || (presetWp.orientation === 'landscape' ? 'center center' : 'center 18%'),
-    };
-    if (presetWp.defaultFitMode) {
-      patch.fitMode = presetWp.defaultFitMode;
-    } else if (presetWp.orientation === 'landscape') {
-      patch.fitMode = 'cover';
-    } else {
-      patch.fitMode = 'ambient-bleed';
-    }
-    store.updateSlice('wallpaper', (prev) => ({ ...(prev || {}), ...patch }));
-    syncQuickWallpapers(store.getState().wallpaper);
-    showToast(`已切换壁纸：${presetWp.title} 🌿`);
-    announceStatus(`已切换壁纸为 ${presetWp.title}`);
+    applyPresetWallpaperFromId(presetWp);
   });
 
   lightingTimeModeGroup?.addEventListener('click', (e) => {
@@ -693,24 +871,36 @@ export async function bootDesktop() {
     if (!btn) return;
     const mode = btn.dataset.timeMode;
     const prevSkin = skinBridge.getActiveSkin();
+    const prevMode = store.getState()?.lighting?.timeMode || 'auto';
 
-    store.updateSlice('lighting', (prev) => ({ ...prev, timeMode: mode }));
-    lightingEngine.setTimeMode(mode);
-    mirrorCrossPageLightingPref(store.getState().lighting);
+    const applyPhaseSwitch = () => {
+      store.updateSlice('lighting', (prev) => ({ ...prev, timeMode: mode }));
+      lightingEngine.setTimeMode(mode);
+      mirrorCrossPageLightingPref(store.getState().lighting);
 
-    if (prevSkin !== 'default') {
-      skinBridge.setSkin('default');
-      const prevSkinName = prevSkin === 'christmas' ? '圣诞皮肤' : (prevSkin === 'midautumn' ? '中秋皮肤' : '节日皮肤');
-      const modeLabel = mode === 'auto'
-        ? `自动 · ${TIME_META[resolveCurrentTimePeriod()]?.label || '自然'}`
-        : (TIME_META[mode]?.label || btn.textContent.trim());
-      showToast(`已暂离${prevSkinName}，切换为「${modeLabel}」光影`);
+      if (prevSkin !== 'default') {
+        skinBridge.setSkin('default');
+        const prevSkinName = prevSkin === 'christmas' ? '圣诞皮肤' : (prevSkin === 'midautumn' ? '中秋皮肤' : '节日皮肤');
+        const modeLabel = mode === 'auto'
+          ? `自动 · ${TIME_META[resolveCurrentTimePeriod()]?.label || '自然'}`
+          : (TIME_META[mode]?.label || btn.textContent.trim());
+        showToast(`已暂离${prevSkinName}，切换为「${modeLabel}」光影`);
+      }
+
+      if (currentZones) {
+        gridEngine.applyZoneTones(currentZones);
+      }
+      announceStatus(`光源时段已切换为${btn.textContent}`);
+    };
+
+    if (prevSkin === 'default' && prevMode !== mode) {
+      root.dataset.lightingTransition = 'true';
+      safeViewTransition(applyPhaseSwitch, () => {
+        delete root.dataset.lightingTransition;
+      });
+    } else {
+      applyPhaseSwitch();
     }
-
-    if (currentZones) {
-      gridEngine.applyZoneTones(currentZones);
-    }
-    announceStatus(`光源时段已切换为${btn.textContent}`);
   });
 
   lightingWeatherCoupling?.addEventListener('change', () => {
@@ -931,8 +1121,29 @@ export async function bootDesktop() {
     );
   }
 
-  lightingEngine.init({ layerEl: lightingLayer, canvasEl: lightingCanvas });
+  lightingEngine.init({
+    layerEl: lightingLayer,
+    canvasEl: lightingCanvas,
+    fxCanvasEl: lightingFxCanvas,
+  });
   applyLightingState(initialState);
+
+  // Lightweight passive viewport scroll-freeze controller (pauses canvas RAF during scroll on compact viewports)
+  let scrollIdleTimer = null;
+  const onViewportScroll = () => {
+    if (!root.classList.contains('motion-scrolling')) {
+      root.classList.add('motion-scrolling');
+    }
+    if (scrollIdleTimer) {
+      window.clearTimeout(scrollIdleTimer);
+    }
+    scrollIdleTimer = window.setTimeout(() => {
+      scrollIdleTimer = null;
+      root.classList.remove('motion-scrolling');
+      document.dispatchEvent(new Event('motion-scroll-idle'));
+    }, 140);
+  };
+  window.addEventListener('scroll', onViewportScroll, { passive: true });
 
   skinBridge.init({ lightingEngine });
   syncAtmosphereTrigger(initialState.lighting);
@@ -1070,6 +1281,11 @@ export async function bootDesktop() {
   });
 
   window.addEventListener('pagehide', () => {
+    if (scrollIdleTimer) {
+      window.clearTimeout(scrollIdleTimer);
+      scrollIdleTimer = null;
+      root.classList.remove('motion-scrolling');
+    }
     idbMedia.revokeManagedUrls();
   });
 }

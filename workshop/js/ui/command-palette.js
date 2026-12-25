@@ -107,14 +107,19 @@ async function copyResultText(text) {
   return false;
 }
 
-function flattenBookmarks(list) {
+export function flattenBookmarks(list) {
   const out = [];
   if (!Array.isArray(list)) return out;
   for (const item of list) {
     if (!item || typeof item !== 'object') continue;
-    if (item.type === 'folder' && Array.isArray(item.children)) {
+    const folderChildren = Array.isArray(item.items)
+      ? item.items
+      : Array.isArray(item.children)
+        ? item.children
+        : null;
+    if (item.type === 'folder' || folderChildren) {
       const folderName = item.title || item.name || '文件夹';
-      for (const child of item.children) {
+      for (const child of folderChildren || []) {
         const url = sanitizeHttpUrl(child?.url || '');
         if (!url) continue;
         const title = String(child.title || child.name || url).trim();
@@ -583,7 +588,7 @@ export function createCommandPalette(opts = {}) {
     const topBar = document.createElement('div');
     topBar.className = 'cmd-palette-header cmd-input-row';
 
-    const heading = document.createElement('h1');
+    const heading = document.createElement('h2');
     heading.id = 'cmdPaletteHeading';
     heading.className = 'visually-hidden';
     heading.textContent = '全局命令面板与曲库搜索';
@@ -654,16 +659,6 @@ export function createCommandPalette(opts = {}) {
         e.preventDefault();
         if (results.length > 0) {
           setActiveIndex((activeIndex - 1 + results.length) % results.length);
-        }
-      } else if (e.key === 'Home') {
-        if (results.length > 0) {
-          e.preventDefault();
-          setActiveIndex(0);
-        }
-      } else if (e.key === 'End') {
-        if (results.length > 0) {
-          e.preventDefault();
-          setActiveIndex(results.length - 1);
         }
       } else if (e.key === 'Enter') {
         if (isImeComposing(e)) return;

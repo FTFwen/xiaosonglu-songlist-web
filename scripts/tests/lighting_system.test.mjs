@@ -933,30 +933,30 @@ test('1. index.html / buttons/index.html / memes/index.html 资源加载顺序�
 
   const festPos = head.indexOf('xsl_festival_skin_pref');
   const lightScriptPos = head.indexOf('xsl_lighting_pref_v2');
-  const motionCssPos = head.indexOf('css/motion.css?v=23');
+  const motionCssPos = head.indexOf('css/motion.css?v=24');
   assert.ok(festPos > 0 && lightScriptPos > festPos, 'index.html 光影预水合脚本必须紧跟在节日皮肤预水合脚本之后');
-  assert.ok(motionCssPos > lightScriptPos, 'index.html 光影预水合脚本必须位于 css/motion.css?v=23 之前');
+  assert.ok(motionCssPos > lightScriptPos, 'index.html 光影预水合脚本必须位于 css/motion.css?v=24 之前');
 
   const landscapePos = head.indexOf('<style id="mobileLandscapeCss">');
   const lastStyleClose = head.lastIndexOf('</style>');
-  const lightCssLinkMatch = /<link\s+rel="stylesheet"\s+href="css\/lighting\.css\?v=4"\s+media="\(min-width:\s*769px\)\s+and\s+\(hover:\s*hover\)\s+and\s+\(pointer:\s*fine\)"\s*>/i.exec(head);
-  assert.ok(lightCssLinkMatch, 'index.html 必须以精确桌面细指针 media 属性引入 css/lighting.css?v=4');
+  const lightCssLinkMatch = /<link\s+rel="stylesheet"\s+href="css\/lighting\.css\?v=5"\s+media="\(min-width:\s*769px\)\s+and\s+\(hover:\s*hover\)\s+and\s+\(pointer:\s*fine\)"\s*>/i.exec(head);
+  assert.ok(lightCssLinkMatch, 'index.html 必须以精确桌面细指针 media 属性引入 css/lighting.css?v=5');
   const lightCssPos = lightCssLinkMatch.index;
   const midCssPos = head.indexOf('css/midautumn-skin.css?v=6');
   const xmasCssPos = head.indexOf('css/christmas-skin.css?v=2');
   assert.ok(landscapePos > 0 && lastStyleClose > landscapePos, '存在 #mobileLandscapeCss 内联样式块');
-  assert.ok(lightCssPos > lastStyleClose, 'index.html css/lighting.css?v=4 必须位于内联 </style> 之后');
-  assert.ok(midCssPos > lightCssPos && xmasCssPos > lightCssPos, 'index.html css/lighting.css?v=4 必须位于节日皮肤样式表之前');
+  assert.ok(lightCssPos > lastStyleClose, 'index.html css/lighting.css?v=5 必须位于内联 </style> 之后');
+  assert.ok(midCssPos > lightCssPos && xmasCssPos > lightCssPos, 'index.html css/lighting.css?v=5 必须位于节日皮肤样式表之前');
 
-  assert.match(head, /css\/motion\.css\?v=23\b/);
+  assert.match(head, /css\/motion\.css\?v=24\b/);
   assert.match(head, /css\/listen-together\.css\?v=6\b/);
-  assert.match(body, /<script src="js\/app\.js\?v=123" defer><\/script>/);
-  const motionJsPos = body.indexOf('<script src="js/motion.js?v=23" defer></script>');
+  assert.match(body, /<script src="js\/app\.js\?v=124" defer><\/script>/);
+  const motionJsPos = body.indexOf('<script src="js/motion.js?v=24" defer></script>');
   const skinJsPos = body.indexOf('<script src="js/midautumn-skin.js?v=8" defer></script>');
-  const lightingJsPos = body.indexOf('<script src="js/lighting.js?v=6" defer></script>');
-  assert.ok(motionJsPos > 0, 'index.html 必须保持 js/motion.js?v=23');
+  const lightingJsPos = body.indexOf('<script src="js/lighting.js?v=7" defer></script>');
+  assert.ok(motionJsPos > 0, 'index.html 必须保持 js/motion.js?v=24');
   assert.ok(skinJsPos > motionJsPos, 'index.html 必须保持 js/midautumn-skin.js?v=8');
-  assert.ok(lightingJsPos > skinJsPos, 'index.html 必须在 js/midautumn-skin.js?v=8 之后挂载 js/lighting.js?v=6');
+  assert.ok(lightingJsPos > skinJsPos, 'index.html 必须在 js/midautumn-skin.js?v=8 之后挂载 js/lighting.js?v=7');
 
   // 1.2 按钮墙 buttons/index.html
   const buttonsHtml = readText('buttons/index.html');
@@ -970,17 +970,17 @@ test('1. index.html / buttons/index.html / memes/index.html 资源加载顺序�
   assert.ok(bFestPos > 0 && bLightScriptPos > bFestPos, 'buttons/index.html 光影预水合脚本必须紧跟节日皮肤预水合脚本之后');
   assert.ok(bStyleOpenPos > bLightScriptPos, 'buttons/index.html 光影预水合脚本必须位于内联 <style> 之前');
 
-  const bMotionCssPos = bHead.indexOf('../css/motion.css?v=23');
+  const bMotionCssPos = bHead.indexOf('../css/motion.css?v=24');
   const bCrossCssPos = bHead.indexOf('../css/cross-page-player.css?v=6');
-  const bLightCssMatch = /<link\s+rel="stylesheet"\s+href="\.\.\/css\/lighting\.css\?v=4"\s+media="\(min-width:\s*769px\)\s+and\s+\(hover:\s*hover\)\s+and\s+\(pointer:\s*fine\)"\s*>/i.exec(bHead);
-  assert.ok(bMotionCssPos > bLastStyleClose, 'buttons/index.html 必须引入 ../css/motion.css?v=23 并在内联 </style> 之后');
+  const bLightCssMatch = /<link\s+rel="stylesheet"\s+href="\.\.\/css\/lighting\.css\?v=5"\s+media="\(min-width:\s*769px\)\s+and\s+\(hover:\s*hover\)\s+and\s+\(pointer:\s*fine\)"\s*>/i.exec(bHead);
+  assert.ok(bMotionCssPos > bLastStyleClose, 'buttons/index.html 必须引入 ../css/motion.css?v=24 并在内联 </style> 之后');
   assert.ok(bCrossCssPos > bMotionCssPos, 'buttons/index.html ../css/cross-page-player.css?v=6 必须位于 motion.css 之后');
-  assert.ok(bLightCssMatch, 'buttons/index.html 必须以精确桌面细指针 media 属性引入 ../css/lighting.css?v=4');
+  assert.ok(bLightCssMatch, 'buttons/index.html 必须以精确桌面细指针 media 属性引入 ../css/lighting.css?v=5');
   const bLightCssPos = bLightCssMatch.index;
   const bMidCssPos = bHead.indexOf('../css/midautumn-skin.css?v=6');
   const bXmasCssPos = bHead.indexOf('../css/christmas-skin.css?v=2');
-  assert.ok(bLightCssPos > bCrossCssPos, 'buttons/index.html ../css/lighting.css?v=4 必须位于 cross-page-player.css 之后');
-  assert.ok(bMidCssPos > bLightCssPos && bXmasCssPos > bLightCssPos, 'buttons/index.html ../css/lighting.css?v=4 必须位于节日皮肤样式表之前');
+  assert.ok(bLightCssPos > bCrossCssPos, 'buttons/index.html ../css/lighting.css?v=5 必须位于 cross-page-player.css 之后');
+  assert.ok(bMidCssPos > bLightCssPos && bXmasCssPos > bLightCssPos, 'buttons/index.html ../css/lighting.css?v=5 必须位于节日皮肤样式表之前');
 
   const bSkinBtnMatch = /<button[^>]*id="festivalSkinBtn"[\s\S]*?<\/button>/.exec(bBody);
   assert.ok(
@@ -988,12 +988,12 @@ test('1. index.html / buttons/index.html / memes/index.html 资源加载顺序�
     'buttons/index.html #festivalSkinBtn 必须使用中性占位「🌿 皮肤 常态」避免首屏闪出中秋',
   );
 
-  const bMotionJsPos = bBody.indexOf('<script src="../js/motion.js?v=23" defer></script>');
+  const bMotionJsPos = bBody.indexOf('<script src="../js/motion.js?v=24" defer></script>');
   const bSkinJsPos = bBody.indexOf('<script src="../js/midautumn-skin.js?v=8" defer></script>');
-  const bLightingJsPos = bBody.indexOf('<script src="../js/lighting.js?v=6" defer></script>');
-  assert.ok(bMotionJsPos > 0, 'buttons/index.html 必须升级 ../js/motion.js?v=23');
+  const bLightingJsPos = bBody.indexOf('<script src="../js/lighting.js?v=7" defer></script>');
+  assert.ok(bMotionJsPos > 0, 'buttons/index.html 必须升级 ../js/motion.js?v=24');
   assert.ok(bSkinJsPos > bMotionJsPos, 'buttons/index.html 必须升级 ../js/midautumn-skin.js?v=8');
-  assert.ok(bLightingJsPos > bSkinJsPos, 'buttons/index.html 必须在 ../js/midautumn-skin.js?v=8 之后挂载 ../js/lighting.js?v=6');
+  assert.ok(bLightingJsPos > bSkinJsPos, 'buttons/index.html 必须在 ../js/midautumn-skin.js?v=8 之后挂载 ../js/lighting.js?v=7');
 
   // 1.3 烂梗库 memes/index.html
   const memesHtml = readText('memes/index.html');
@@ -1002,35 +1002,39 @@ test('1. index.html / buttons/index.html / memes/index.html 资源加载顺序�
 
   const mFestPos = mHead.indexOf('xsl_festival_skin_pref');
   const mLightScriptPos = mHead.indexOf('xsl_lighting_pref_v2');
-  const mMotionCssPos = mHead.indexOf('../css/motion.css?v=23');
+  const mMotionCssPos = mHead.indexOf('../css/motion.css?v=24');
   const mBankCssPos = mHead.indexOf('meme-bank.css?v=8');
   const mLastStyleClose = mHead.lastIndexOf('</style>');
-  const mLightCssMatch = /<link\s+rel="stylesheet"\s+href="\.\.\/css\/lighting\.css\?v=4"\s+media="\(min-width:\s*769px\)\s+and\s+\(hover:\s*hover\)\s+and\s+\(pointer:\s*fine\)"\s*>/i.exec(mHead);
+  const mLightCssMatch = /<link\s+rel="stylesheet"\s+href="\.\.\/css\/lighting\.css\?v=5"\s+media="\(min-width:\s*769px\)\s+and\s+\(hover:\s*hover\)\s+and\s+\(pointer:\s*fine\)"\s*>/i.exec(mHead);
   assert.ok(mFestPos > 0 && mLightScriptPos > mFestPos, 'memes/index.html 光影预水合脚本必须紧跟节日皮肤预水合脚本之后');
-  assert.ok(mMotionCssPos > mLightScriptPos, 'memes/index.html ../css/motion.css?v=23 必须位于光影预水合脚本之后');
+  assert.ok(mMotionCssPos > mLightScriptPos, 'memes/index.html ../css/motion.css?v=24 必须位于光影预水合脚本之后');
   assert.ok(mBankCssPos > mMotionCssPos && mLastStyleClose > mBankCssPos, 'memes/index.html 必须按 motion.css -> meme-bank.css -> 窄屏 <style> 顺序加载');
-  assert.ok(mLightCssMatch, 'memes/index.html 必须以精确桌面细指针 media 属性引入 ../css/lighting.css?v=4');
+  assert.ok(mLightCssMatch, 'memes/index.html 必须以精确桌面细指针 media 属性引入 ../css/lighting.css?v=5');
   const mLightCssPos = mLightCssMatch.index;
   const mMidCssPos = mHead.indexOf('../css/midautumn-skin.css?v=6');
   const mXmasCssPos = mHead.indexOf('../css/christmas-skin.css?v=2');
-  assert.ok(mLightCssPos > mLastStyleClose, 'memes/index.html ../css/lighting.css?v=4 必须位于 meme-bank.css 与窄屏 </style> 之后');
-  assert.ok(mMidCssPos > mLightCssPos && mXmasCssPos > mLightCssPos, 'memes/index.html ../css/lighting.css?v=4 必须位于节日皮肤样式表之前');
+  assert.ok(mLightCssPos > mLastStyleClose, 'memes/index.html ../css/lighting.css?v=5 必须位于 meme-bank.css 与窄屏 </style> 之后');
+  assert.ok(mMidCssPos > mLightCssPos && mXmasCssPos > mLightCssPos, 'memes/index.html ../css/lighting.css?v=5 必须位于节日皮肤样式表之前');
 
-  const mMotionJsPos = mBody.indexOf('<script src="../js/motion.js?v=23" defer></script>');
+  const mMotionJsPos = mBody.indexOf('<script src="../js/motion.js?v=24" defer></script>');
   const mSkinJsPos = mBody.indexOf('<script src="../js/midautumn-skin.js?v=8" defer></script>');
-  const mLightingJsPos = mBody.indexOf('<script src="../js/lighting.js?v=6" defer></script>');
-  assert.ok(mMotionJsPos > 0, 'memes/index.html 必须升级 ../js/motion.js?v=23');
+  const mLightingJsPos = mBody.indexOf('<script src="../js/lighting.js?v=7" defer></script>');
+  assert.ok(mMotionJsPos > 0, 'memes/index.html 必须升级 ../js/motion.js?v=24');
   assert.ok(mSkinJsPos > mMotionJsPos, 'memes/index.html 必须升级 ../js/midautumn-skin.js?v=8');
-  assert.ok(mLightingJsPos > mSkinJsPos, 'memes/index.html 必须在 ../js/midautumn-skin.js?v=8 之后挂载 ../js/lighting.js?v=6');
+  assert.ok(mLightingJsPos > mSkinJsPos, 'memes/index.html 必须在 ../js/midautumn-skin.js?v=8 之后挂载 ../js/lighting.js?v=7');
 
-  // 1.4 独立子页零侵入隔离（24xsl / calc / workshop / djxsl 保持完全独立）
-  for (const subPage of ['24xsl/index.html', 'calc/index.html', 'workshop/index.html', 'djxsl/index.html']) {
+  // 1.4 独立子页零侵入隔离（24xsl / calc / djxsl 完全零耦合；workshop 仅允许脚本 4B 预水合读取 xsl_lighting_pref_v2 跨页同步偏好，严禁引入主站 lighting CSS/JS/属性）
+  for (const subPage of ['24xsl/index.html', 'calc/index.html', 'djxsl/index.html']) {
     const subHtml = readText(subPage);
     assert.ok(!/css\/lighting\.css\b/.test(subHtml), `${subPage} 严禁引入主站 css/lighting.css`);
     assert.ok(!/js\/lighting\.js\b/.test(subHtml), `${subPage} 严禁引入主站 js/lighting.js`);
     assert.ok(!subHtml.includes('xsl_lighting_pref_v2'), `${subPage} 严禁包含 xsl_lighting_pref_v2`);
     assert.ok(!subHtml.includes('data-lighting-v2'), `${subPage} 严禁包含 data-lighting-v2`);
   }
+  const workshopHtml = readText('workshop/index.html');
+  assert.ok(!/css\/lighting\.css\b/.test(workshopHtml), 'workshop/index.html 严禁引入主站 css/lighting.css');
+  assert.ok(!/js\/lighting\.js\b/.test(workshopHtml), 'workshop/index.html 严禁引入主站 js/lighting.js');
+  assert.ok(!workshopHtml.includes('data-lighting-v2'), 'workshop/index.html 严禁包含主站 data-lighting-v2');
 });
 
 test('2. <head> 光影预水合脚本 VM 行为（全三页）：桌面门禁、PiP 隔离、四时段边界、FOUC 防闪、无障碍与节日皮肤完全让渡', () => {
@@ -1268,9 +1272,10 @@ test('3. js/motion.js 精准让渡守卫与 js/midautumn-skin.js 统一光影与
   assert.equal(songCard.style['--glare-opacity'], '0', 'lightingV2 常态下必须抑制通用白色光斑 (--glare-opacity: 0)');
   assert.equal(songCard.style['--glare-x'], undefined, 'lightingV2 常态下不得写入 --glare-x');
 
-  // dynamic 模式下悬停 .fav-item 中意清单卡片同步浮起
+  // dynamic 模式下悬停 .fav-item 中意清单卡片同步浮起，旧卡片进入 .motion-tilt-settling 弹性归位
   motionDom.doc.dispatchEvent({ type: 'mousemove', target: favCard, clientX: 250, clientY: 300 });
   assert.equal(songCard.classList.contains('motion-tilt-active'), false, '切至新卡片时应清理旧卡片倾斜状态');
+  assert.equal(songCard.classList.contains('motion-tilt-settling'), true, 'dynamic 模式下离开卡片应进入 .motion-tilt-settling 丝滑回弹（避免瞬跳）');
   assert.equal(favCard.classList.contains('motion-tilt-active'), true, 'dynamic 模式下 .fav-item 必须同步支持浮起');
   assert.equal(favCard.style.transition, '', '.fav-item 在 lightingV2 下同样严禁内联 box-shadow transition');
   flushMotionRafs();
@@ -1295,10 +1300,11 @@ test('3. js/motion.js 精准让渡守卫与 js/midautumn-skin.js 统一光影与
   assert.equal(pokerCard.classList.contains('motion-tilt-active'), false, '无 .masthead ~ section 祖先的独立 .card（如 24xsl 扑克牌）不得被误激活倾斜');
   motionDom.doc.dispatchEvent({ type: 'mousemove', target: favCard, clientX: 250, clientY: 300 });
 
-  // 切至 static 模式并派发 xsl-lighting-changed：立即 clearActive 并完全让渡
+  // 切至 static 模式并派发 xsl-lighting-changed：立即 clearActive + 清空 settling 并完全让渡
   motionDom.root.setAttribute('data-lighting-motion', 'static');
   motionDom.win.dispatchEvent(new motionDom.sandbox.CustomEvent('xsl-lighting-changed', { detail: { motion: 'static' } }));
   assert.equal(favCard.classList.contains('motion-tilt-active'), false, '切至 static 后 xsl-lighting-changed 必须立即清除 .motion-tilt-active');
+  assert.equal(favCard.classList.contains('motion-tilt-settling'), false, '切至 static 后必须立即清理 .motion-tilt-settling');
   assert.equal(favCard.style['--sc'], '1', 'clearActive 后 --sc 必须归位 1');
   motionDom.doc.dispatchEvent({ type: 'mousemove', target: songCard, clientX: 300, clientY: 230 });
   assert.equal(songCard.classList.contains('motion-tilt-active'), false, 'static 模式下 mousemove 必须完全让渡不激活倾斜');
@@ -1313,9 +1319,32 @@ test('3. js/motion.js 精准让渡守卫与 js/midautumn-skin.js 统一光影与
   motionDom.root.removeAttribute('data-skin');
   motionDom.win.dispatchEvent(new motionDom.sandbox.CustomEvent('xsl-skin-changed', { detail: { skin: 'default' } }));
 
-  // initMelodyNotesEmitter 四时段音符色盘联动校验
+  // WCAG 2.2.2 静态守卫回归：isLightingV2Static() 覆盖音符、频谱、星光爆发、歌签与按钮冲击波
+  for (const guardedFn of ['initMelodyNotesEmitter', 'initPlayerSpectrum', 'createStampBurst', 'openFortuneCard', 'initButtonShockwaves']) {
+    const fnPos = motionJs.indexOf(`function ${guardedFn}(`);
+    assert.ok(fnPos > 0, `缺少 ${guardedFn}`);
+    const nextFnPos = motionJs.indexOf('\n  function ', fnPos + 1);
+    const fnBody = nextFnPos > fnPos ? motionJs.slice(fnPos, nextFnPos) : motionJs.slice(fnPos);
+    assert.ok(
+      fnBody.includes('isLightingV2Static()'),
+      `${guardedFn} 必须接入 isLightingV2Static() 静态守卫`,
+    );
+  }
+
+  // initMelodyNotesEmitter：static 态必须严格静默，切回 dynamic 后按四时段音符色盘联动发射
   const melodyInterval = [...motionDom.intervals.values()].find(item => item.ms === 1800);
   assert.ok(melodyInterval, 'initMelodyNotesEmitter 应注册 1800ms 音符喷涌定时器');
+  motionDom.root.setAttribute('data-lighting-time', 'dawn');
+  const beforeStaticNotes = motionDom.body.querySelectorAll('.ambient-melody-note').length;
+  melodyInterval.fn();
+  assert.equal(
+    motionDom.body.querySelectorAll('.ambient-melody-note').length,
+    beforeStaticNotes,
+    'data-lighting-motion="static" 时 initMelodyNotesEmitter 必须静默不发射旋律音符',
+  );
+
+  // 恢复 dynamic 态再校验四时段色盘联动
+  motionDom.root.setAttribute('data-lighting-motion', 'dynamic');
   const expectedNotePalettes = {
     dawn: ['#5f8d9a', '#c9986b', '#7fa7b0'],
     noon: ['#6a8c52', '#a8b870', '#84a064'],
@@ -2175,6 +2204,7 @@ test('5. js/lighting.js 契约与 VM 行为：桌面门禁、单 RAF 离线精�
     ['.cross-page-song-player', glassXsp],
   ]) {
     rimDom.doc.dispatchEvent({ type: 'pointermove', pointerType: 'mouse', clientX: 148, clientY: 132, target: shell });
+    assert.ok(rimDom.activeRafs.size <= 1, `悬停玻璃壳体 ${label} 期间仍必须严格维持单 RAF（当前 ${rimDom.activeRafs.size}）`);
     flushAllRafs();
     assert.equal(shell.getAttribute('data-ptr-active'), 'true', `PointerRimTracker 必须在子页玻璃壳体 ${label} 上激活 data-ptr-active`);
     assert.equal(shell.style['--ptr-x'], '48px', `PointerRimTracker 必须在 ${label} 上写入相对 --ptr-x`);
@@ -2191,5 +2221,6 @@ test('5. js/lighting.js 契约与 VM 行为：桌面门禁、单 RAF 离线精�
     assert.equal(denseEl.getAttribute('data-ptr-active'), null, `PointerRimTracker 严禁在高密度卡片 ${label} 上激活边缘微光`);
   }
 
+  assert.match(lightingJs, /const\s+dt\s*=\s*Math\.min\(\s*0\.033\b/, 'js/lighting.js 必须统一将 dt 上限钳位在 0.033s');
   rimDom.win.XSLLighting.destroy();
 });

@@ -7,13 +7,14 @@
  */
 
 import { safeGetStorage, safeSetStorage } from '#core/store';
-import { showToast } from '#core/dialog-utils';
+import { announceStatus, showToast } from '#core/dialog-utils';
 import { getShanghaiParts } from '#core/lunar-solar';
 import { normalizeProtocolRelativeUrl, sanitizeHttpUrl } from '#core/url-safety';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const LIVE_ENDPOINT = 'https://viridis.love/api/live-status';
 const MAIN_SITE_URL = 'https://viridis.love/';
+const LIVE_ROOM_ID = '1727071052';
 
 function createUseIcon(symbolId, className = 'icon-svg') {
   const svg = document.createElementNS(SVG_NS, 'svg');
@@ -25,7 +26,7 @@ function createUseIcon(symbolId, className = 'icon-svg') {
   svg.appendChild(use);
   return svg;
 }
-const LIVE_ROOM_URL = 'https://live.bilibili.com/1727071052';
+const LIVE_ROOM_URL = `https://live.bilibili.com/${LIVE_ROOM_ID}`;
 const CACHE_KEY = 'xsl_live_cache_v2';
 const LOCK_NAME = 'xsl-poll-live-status';
 const CACHE_TTL_MS = 45 * 1000;
@@ -156,7 +157,7 @@ export function mount(containerEl, ctx = {}) {
   root.className = 'w-live-status is-loading';
   root.dataset.widgetType = 'live-status';
 
-  // Clean header row containing status pill, room ID, and refresh button (no dangling bottom button!)
+  // Clean header row containing status pill, copyable room ID, and refresh button
   const headRow = document.createElement('div');
   headRow.className = 'live-status-head live-status-top';
 
@@ -176,9 +177,31 @@ export function mount(containerEl, ctx = {}) {
   const headRight = document.createElement('div');
   headRight.className = 'live-status-head-right';
 
-  const roomMeta = document.createElement('span');
-  roomMeta.className = 'live-status-room hide-when-narrow tabular-nums';
-  roomMeta.textContent = 'B站 · 1727071052';
+  const roomMeta = document.createElement('button');
+  roomMeta.type = 'button';
+  roomMeta.className = 'live-status-room live-status-room-btn hide-when-narrow tabular-nums btn-nowrap';
+  roomMeta.textContent = `B站 · ${LIVE_ROOM_ID}`;
+  roomMeta.setAttribute('aria-label', `点击复制 B 站直播间号 ${LIVE_ROOM_ID}`);
+  roomMeta.title = `点击复制直播间号 ${LIVE_ROOM_ID}`;
+  roomMeta.addEventListener(
+    'click',
+    async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(LIVE_ROOM_ID);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      showToast(copied ? `已复制直播间号 ${LIVE_ROOM_ID} 📋` : `直播间号：${LIVE_ROOM_ID}`);
+      announceStatus(`已复制直播间号 ${LIVE_ROOM_ID}`);
+    },
+    { signal }
+  );
 
   const refreshBtn = document.createElement('button');
   refreshBtn.type = 'button';
@@ -286,6 +309,7 @@ export function mount(containerEl, ctx = {}) {
             subtitle,
             linkUrl: dynUrl,
             linkLabel: '前往 B 站查看置顶动态',
+            downloadUrl: src,
           });
           return;
         }
@@ -347,7 +371,14 @@ export function mount(containerEl, ctx = {}) {
         );
       }
     } else {
-      wasLive = false;
+      if (wasLive) {
+        wasLive = false;
+        window.dispatchEvent(
+          new CustomEvent('xsl-live-offline', {
+            detail: { title: status.title || '', fetchedAt: status.fetchedAt },
+          })
+        );
+      }
       root.classList.add('is-offline');
       avatarWrap.classList.add('is-offline');
       stateLabel.textContent = '未开播';

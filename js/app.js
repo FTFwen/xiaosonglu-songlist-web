@@ -1333,17 +1333,18 @@ function getSongCardHtml(song) {
   const waveHtml = isNowPlaying && !mobileLiteMode
     ? '<span class="playing-bars" aria-hidden="true"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>'
     : '';
+  const songLabel = String(song.display_song_name || song.song_name || '歌曲').trim();
   const playBtnHtml = audioUrl
-    ? `<button class="song-play-btn${isNowPlaying ? ' playing' : ''}" data-play-song="${song.song_id}" title="${isNowPlaying ? '暂停' : '播放音频'}">${iconSvg(isNowPlaying ? 'pause' : 'caret-right')}</button>`
+    ? `<button type="button" class="song-play-btn${isNowPlaying ? ' playing' : ''}" data-play-song="${song.song_id}" title="${isNowPlaying ? '暂停' : '播放音频'}" aria-label="${escHtml(isNowPlaying ? `暂停 ${songLabel}` : `播放 ${songLabel}`)}">${iconSvg(isNowPlaying ? 'pause' : 'caret-right')}</button>`
     : '';
   const inSomeSonglist = isSongInAnySonglist(song);
-  const songlistAddHtml = `<button class="songlist-add-btn${inSomeSonglist ? ' in-some' : ''}" data-songlist-pick="${song.song_id}" title="${inSomeSonglist ? '已在歌单中，点击管理' : '加入歌单'}">${iconSvg('folder-add')}</button>`;
+  const songlistAddHtml = `<button type="button" class="songlist-add-btn${inSomeSonglist ? ' in-some' : ''}" data-songlist-pick="${song.song_id}" title="${inSomeSonglist ? '已在歌单中，点击管理' : '加入歌单'}" aria-label="${escHtml(inSomeSonglist ? `管理歌单：${songLabel}` : `将 ${songLabel} 加入歌单`)}" aria-pressed="${inSomeSonglist ? 'true' : 'false'}">${iconSvg('folder-add')}</button>`;
   // 「下一首播放」锚点：歌词条右侧图标行下面的一枚小按钮，点击后这首歌会被插到
   // 播放列表里当前播放曲目的下一位。只有“已经在下一首”的那张卡片会点亮。
   const nextUpSong = player.queue === state.playlist && player.index >= 0 ? state.playlist[player.index + 1] : null;
   const isNextUp = !!(audioUrl && nextUpSong && String(nextUpSong.song_id) === String(song.song_id));
   const playNextHtml = audioUrl
-    ? `<button class="song-next-btn${isNextUp ? ' next-up' : ''}" data-play-next="${song.song_id}" title="${isNextUp ? '已经在播放列表的下一首' : '下一首播放：插到当前播放歌曲的下一位'}">${iconSvg('step-forward')}<span>下一首播放</span></button>`
+    ? `<button type="button" class="song-next-btn${isNextUp ? ' next-up' : ''}" data-play-next="${song.song_id}" title="${isNextUp ? '已经在播放列表的下一首' : '下一首播放：插到当前播放歌曲的下一位'}">${iconSvg('step-forward')}<span>下一首播放</span></button>`
     : '';
   const djxslPlayable = isSongDjxslPlayable(song);
   const djxslBadgeLabel = djxslPlayable ? buildDjxslBadgeLabel(song) : '';
@@ -1364,7 +1365,7 @@ function getSongCardHtml(song) {
   return `
     <div class="song-item${isNowPlaying ? ' now-playing' : ''}${state.selectedSong && state.selectedSong.song_id === song.song_id ? ' selected' : ''}${djxslPlayable ? ' djxsl-playable' : ''}" data-song-id="${song.song_id}"${ratingKey ? ` data-rating-key="${escHtml(ratingKey)}" data-rating-name="${escHtml(song.display_song_name || song.song_name || ratingKey)}"` : ''}>
       <div class="song-top">
-        <div class="song-vinyl-wrap${isNowPlaying && !mobileLiteMode ? ' spinning' : ''}" data-play-song="${song.song_id}" title="${audioUrl ? (isNowPlaying ? '暂停' : '点击播放') : '暂无试听音频'}">
+        <div class="song-vinyl-wrap${isNowPlaying && !mobileLiteMode ? ' spinning' : ''}${audioUrl ? '' : ' no-audio'}"${audioUrl ? ` data-play-song="${song.song_id}"` : ''} title="${audioUrl ? (isNowPlaying ? '暂停' : '点击播放') : '暂无试听音频'}">
           <div class="song-vinyl">
             <div class="vinyl-core">${isNowPlaying && !mobileLiteMode ? '🌻' : '🌱'}</div>
           </div>
@@ -1381,7 +1382,7 @@ function getSongCardHtml(song) {
           <div class="song-actions">
             ${playBtnHtml}
             ${songlistAddHtml}
-            <button class="favorite-star${favoriteActive ? ' active' : ''}" data-favorite-key="${escHtml(favoriteKey)}" ${canFavoriteSong(song) ? '' : 'disabled'} title="${favoriteActive ? '取消中意' : '加入中意'}">${iconSvg(favoriteActive ? 'heart-fill' : 'heart')}</button>
+            <button type="button" class="favorite-star${favoriteActive ? ' active' : ''}" data-favorite-key="${escHtml(favoriteKey)}" ${canFavoriteSong(song) ? '' : 'disabled'} title="${favoriteActive ? '取消中意' : '加入中意'}" aria-label="${escHtml(favoriteActive ? `取消中意 ${songLabel}` : `加入中意 ${songLabel}`)}" aria-pressed="${favoriteActive ? 'true' : 'false'}">${iconSvg(favoriteActive ? 'heart-fill' : 'heart')}</button>
           </div>
           ${subActionsHtml}
         </div>
@@ -1786,6 +1787,13 @@ function syncPlayingButton() {
     b.classList.remove('playing');
     b.innerHTML = iconSvg('caret-right');
     b.title = '播放音频';
+    if (typeof b.setAttribute === 'function') {
+      const cardEl = typeof b.closest === 'function' ? b.closest('.song-item') : null;
+      const nameText = cardEl && typeof cardEl.querySelector === 'function'
+        ? (cardEl.querySelector('.song-name-text')?.textContent || '').trim()
+        : '';
+      b.setAttribute('aria-label', nameText ? `播放 ${nameText}` : '播放音频');
+    }
   });
   const cur = player.current;
   if (cur && player.playing) {
@@ -1812,6 +1820,10 @@ function syncPlayingButton() {
         el.classList.add('playing');
         el.innerHTML = iconSvg('pause');
         el.title = '暂停';
+        if (typeof el.setAttribute === 'function') {
+          const curLabel = String(cur.display_song_name || cur.song_name || '').trim();
+          el.setAttribute('aria-label', curLabel ? `暂停 ${curLabel}` : '暂停');
+        }
       }
     }
   }
@@ -3044,11 +3056,24 @@ function renderSongs(errorMessage = '') {
   }
 
   if (state.filteredSongs.length === 0) {
+    const canReset = !!(
+      state.allSongs.length > 0 ||
+      (state.songFilters.query || '').trim() ||
+      (state.songFilters.languages && state.songFilters.languages.length) ||
+      (state.songFilters.tags && state.songFilters.tags.length) ||
+      state.songFilters.countMin !== null ||
+      state.songFilters.countMax !== null ||
+      state.songFilters.daysMin !== null ||
+      state.songFilters.daysMax !== null ||
+      state.songFilters.derivativeOnly ||
+      state.favoritesOnly
+    );
     dom.songListWrap.innerHTML = `
       <div class="card empty-card">
-        <div class="empty-icon-cute">🌻</div>
+        <div class="empty-icon-cute" aria-hidden="true">🌻</div>
         <div class="empty-title" style="font-size:15px; font-weight:700; color:var(--text); margin-bottom:6px;">没有找到匹配歌曲</div>
-        <div>可以试试换个关键词，或者点上方的「清空筛选」看看~</div>
+        <div>可以试试换个关键词，或者点下方按钮一键清空全部筛选条件~</div>
+        ${canReset ? '<div class="empty-actions" style="margin-top:12px;"><button type="button" class="tool-btn primary empty-reset-btn" data-empty-reset-filters>清空全部筛选</button></div>' : ''}
       </div>
     `;
     deselectSong(true);
@@ -3171,10 +3196,10 @@ function syncFilterSummary() {
     if (chips.length > 0) {
       dom.activeFiltersBar.style.display = 'flex';
       dom.activeChipsList.innerHTML = chips.map((c, idx) => `
-        <span class="active-chip" data-chip-idx="${idx}" title="点击移除此条件">
-          ${escHtml(c.label)}
-          <span class="chip-x">✕</span>
-        </span>
+        <button type="button" class="active-chip" data-chip-idx="${idx}" title="点击移除此条件" aria-label="移除筛选：${escHtml(c.label)}">
+          <span>${escHtml(c.label)}</span>
+          <span class="chip-x" aria-hidden="true">✕</span>
+        </button>
       `).join('');
 
       dom.activeChipsList.querySelectorAll('.active-chip').forEach(el => {
@@ -3201,14 +3226,31 @@ function selectSong(song) {
   dom.selectedSongCutWrap.innerHTML = cutUrl
     ? `歌切：<a href="${escHtml(cutUrl)}" target="_blank" rel="noreferrer" title="${escHtml(cutTitle || cutUrl)}">${escHtml(cutTitle || '打开对应视频')}</a>`
     : '歌切：暂时还没有补到对应视频';
-  renderSongs();
+  syncSelectedSongCard();
 }
 
 function deselectSong(silent = false) {
   state.selectedSong = null;
   dom.actionPanel.style.display = 'none';
   dom.selectedSongCutWrap.innerHTML = '歌切：暂时还没有补到对应视频';
-  if (!silent) renderSongs();
+  if (!silent) syncSelectedSongCard();
+}
+
+function syncSelectedSongCard() {
+  if (!dom.songListWrap) return;
+  const selectedId = state.selectedSong ? String(state.selectedSong.song_id) : '';
+  dom.songListWrap.querySelectorAll('.song-item.selected').forEach(el => {
+    if (!selectedId || String(el.dataset.songId) !== selectedId) {
+      el.classList.remove('selected');
+    }
+  });
+  if (selectedId) {
+    const escapedId = (typeof CSS !== 'undefined' && typeof CSS.escape === 'function')
+      ? CSS.escape(selectedId)
+      : selectedId.replace(/["\\]/g, '\\$&');
+    const card = dom.songListWrap.querySelector(`.song-item[data-song-id="${escapedId}"]`);
+    if (card) card.classList.add('selected');
+  }
 }
 
 async function doCopySong() {
@@ -3397,18 +3439,27 @@ function syncFavoriteViews({ song = null } = {}) {
       : String(song.song_id).replace(/["\\]/g, '\\$&');
     const card = dom.songListWrap.querySelector(`.song-item[data-song-id="${escapedId}"]`);
     if (card) {
+      const songLabel = String(song.display_song_name || song.song_name || '歌曲').trim();
       const favBtn = card.querySelector('.favorite-star');
       const active = isSongFavorited(song);
       if (favBtn) {
         favBtn.classList.toggle('active', active);
         favBtn.innerHTML = iconSvg(active ? 'heart-fill' : 'heart');
         favBtn.title = active ? '取消中意' : '加入中意';
+        if (typeof favBtn.setAttribute === 'function') {
+          favBtn.setAttribute('aria-label', active ? `取消中意 ${songLabel}` : `加入中意 ${songLabel}`);
+          favBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
       }
       const addBtn = card.querySelector('.songlist-add-btn');
       if (addBtn) {
         const inSome = isSongInAnySonglist(song);
         addBtn.classList.toggle('in-some', inSome);
         addBtn.title = inSome ? '已在歌单中，点击管理' : '加入歌单';
+        if (typeof addBtn.setAttribute === 'function') {
+          addBtn.setAttribute('aria-label', inSome ? `管理歌单：${songLabel}` : `将 ${songLabel} 加入歌单`);
+          addBtn.setAttribute('aria-pressed', inSome ? 'true' : 'false');
+        }
       }
       renderFavorites();
       renderSonglistPanel();
@@ -5216,6 +5267,12 @@ function bindDom() {
 async function handleSongListClick(event) {
   const target = event && event.target;
   if (!target || typeof target.closest !== 'function') return;
+
+  const emptyResetBtn = target.closest('[data-empty-reset-filters]');
+  if (emptyResetBtn) {
+    if (typeof resetSongFilters === 'function') resetSongFilters();
+    return;
+  }
 
   const songlistPickBtn = target.closest('[data-songlist-pick]');
   if (songlistPickBtn) {

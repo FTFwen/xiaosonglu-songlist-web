@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import moduleApi from 'node:module';
+import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 
 const REPO_ROOT = path.resolve('.');
@@ -98,8 +99,12 @@ const {
 const { describeUvIndex } = await import('#core/weather-hub');
 const { sanitizeHttpUrl, sanitizeColor } = await import('#core/url-safety');
 const { getSolarTermForDate, getShanghaiDateKey } = await import('#core/lunar-solar');
+const { LightingEngine } = await import('#lighting/engine');
 const { evaluateExpression } = await import('#widgets/calculator');
-const { getPinyinInitials } = await import('#ui/command-palette');
+const { resolveNextOccurrence } = await import('#widgets/countdown');
+const { parseFeedDocument } = await import('#widgets/feed-reader');
+const { matchBuiltinCities } = await import('#widgets/weather');
+const { getPinyinInitials, flattenBookmarks } = await import('#ui/command-palette');
 
 function listFilesRecursive(dir, extFilter = null) {
   const out = [];
@@ -1001,9 +1006,10 @@ test('5. 全站 CSS @layer 层序锁、100% 显式分层（0 未分层泄漏）�
 
   // Guard against [popover] base-class `display:` overriding UA `[popover]:not(:popover-open) { display: none }`
   const compCss = fs.readFileSync(path.join(WORKSHOP_DIR, 'css/04-components.css'), 'utf8');
+  assert.doesNotMatch(compCss.replace(/\/\*[\s\S]*?\*\//g, ''), /!important/i, '04-components.css 严禁残留任何 !important 声明');
   for (const [fname, cssText] of [['03-grid.css', gridCss], ['04-components.css', compCss]]) {
     const noComments = cssText.replace(/\/\*[\s\S]*?\*\//g, '');
-    const popoverBaseBlocks = noComments.matchAll(/\.(?:popover-panel|site-dock-popover|grid-position-popover|global-toast)\s*\{([^}]*)\}/g);
+    const popoverBaseBlocks = noComments.matchAll(/\.(?:popover-panel|site-dock-popover|grid-position-popover|radio-vol-popover|global-toast)\s*\{([^}]*)\}/g);
     for (const m of popoverBaseBlocks) {
       assert.doesNotMatch(
         m[1],
@@ -1118,4 +1124,292 @@ test('6. 安全 XSS 边界、IME 守卫、2026 芒种定气、零依赖拼音首
   assert.equal(sanitizeHdslbUrl('https://evil.example/a.jpg'), '');
   assert.equal(sanitizeBilibiliPostUrl('https://t.bilibili.com/123456'), 'https://t.bilibili.com/123456');
   assert.equal(sanitizeBilibiliPostUrl('https://evil.example/123'), '');
+});
+
+// ============================================================================
+// 7. Targeted Swarm Regressions (Bookmarks Folders, Weather Night+Rain & Pinyin,
+//    Feed dc:date, Calculator Implicit Multiply, Leap-Day Countdown, Dual-Canvas Lighting)
+// ============================================================================
+test('7. 核心回归校验：书签文件夹拍平、天气拼音与夜雨薄纱、dc:date、隐式乘法、闰日倒数与双画布光影', () => {
+  // 7.1 flattenBookmarks supports canonical `item.items` AND legacy `item.children`
+  const flattened = flattenBookmarks([
+    { id: 'b1', type: 'link', title: '歌单站', url: 'https://viridis.love/' },
+    {
+      id: 'f1',
+      type: 'folder',
+      title: '常用工具',
+      items: [
+        { id: 'b2', type: 'link', title: 'GitHub', url: 'https://github.com/' },
+      ],
+    },
+    {
+      id: 'f2',
+      type: 'folder',
+      title: '旧版目录',
+      children: [
+        { id: 'b3', type: 'link', title: 'Bilibili', url: 'https://www.bilibili.com/' },
+      ],
+    },
+  ]);
+  assert.equal(flattened.length, 3, 'flattenBookmarks 必须同时展开 canonical item.items 与兼容 item.children');
+  assert.deepEqual(
+    flattened.map((x) => [x.title, x.folder]),
+    [
+      ['歌单站', ''],
+      ['GitHub', '常用工具'],
+      ['Bilibili', '旧版目录'],
+    ],
+  );
+
+  // 7.2 Weather pinyin alias search (`c.aliases`) + Night+Rain independent `.lighting-weather-veil`
+  const bjHits = matchBuiltinCities('beijing');
+  assert.ok(bjHits.some((c) => c.name === '北京'), '天气城市搜索必须命中拼音别名 beijing -> 北京');
+  const shHits = matchBuiltinCities('shanghai');
+  assert.ok(shHits.some((c) => c.name === '上海'), '天气城市搜索必须命中拼音别名 shanghai -> 上海');
+
+  const lightingCss = fs.readFileSync(path.join(WORKSHOP_DIR, 'css/02-lighting.css'), 'utf8');
+  assert.ok(
+    lightingCss.includes('.lighting-weather-veil'),
+    '02-lighting.css 必须通过独立 .lighting-weather-veil 叠加气象薄纱而不覆盖四时段天光',
+  );
+  assert.match(
+    lightingCss,
+    /html\[data-time="night"\]\[data-weather="rain"\][\s\S]*?\.lighting-weather-veil\s*\{/,
+    '02-lighting.css 必须保留 night+rain 专属深靛蓝夜雨薄纱规则',
+  );
+
+  // 7.3 Feed Reader `dc:date` parsing (zero erroneous `dc\\:date` escape)
+  const feedSrc = fs.readFileSync(path.join(WORKSHOP_DIR, 'js/widgets/feed-reader.js'), 'utf8');
+  assert.ok(!feedSrc.includes("dc\\\\:date"), 'feed-reader.js 严禁使用错误的 getElementsByTagName(\'dc\\\\:date\')');
+  assert.ok(feedSrc.includes("getElementsByTagName('dc:date')"), 'feed-reader.js 必须使用 getElementsByTagName(\'dc:date\')');
+
+  const prevDOMParser = globalThis.DOMParser;
+  try {
+    globalThis.DOMParser = class StubDOMParser {
+      parseFromString() {
+        const makeEl = (text) => ({ textContent: text, getAttribute: () => '' });
+        const item = {
+          getElementsByTagName(tag) {
+            if (tag === 'title') return [makeEl('DC Date Entry')];
+            if (tag === 'link') return [makeEl('https://example.com/dc-post')];
+            if (tag === 'dc:date') return [makeEl('2026-12-25T08:00:00Z')];
+            return [];
+          },
+          getElementsByTagNameNS() {
+            return [];
+          },
+        };
+        return {
+          querySelector(sel) {
+            if (sel === 'parsererror') return null;
+            if (sel === 'channel > title') return makeEl('DC Feed');
+            return null;
+          },
+          getElementsByTagName(tag) {
+            return tag === 'item' ? [item] : [];
+          },
+        };
+      }
+    };
+    const parsedFeed = parseFeedDocument('<rss><channel><item/></channel></rss>', 'https://example.com/rss.xml');
+    assert.equal(parsedFeed.items.length, 1);
+    assert.equal(parsedFeed.items[0].title, 'DC Date Entry');
+    assert.equal(parsedFeed.items[0].dateMs, Date.parse('2026-12-25T08:00:00Z'), 'parseFeedDocument 必须正确解析 <dc:date>');
+  } finally {
+    globalThis.DOMParser = prevDOMParser;
+  }
+
+  // 7.4 Calculator implicit multiplication & floating-point precision (zero eval)
+  assert.equal(evaluateExpression('5(2+3)'), 25, '计算器必须支持 5(2+3) 隐式乘法');
+  assert.equal(evaluateExpression('(2)(3)'), 6, '计算器必须支持 (2)(3) 隐式乘法');
+  assert.equal(evaluateExpression('(2+3)4'), 20, '计算器必须支持 (2+3)4 隐式乘法');
+  assert.equal(evaluateExpression('2(3+4)(5)'), 70, '计算器必须支持连续括号隐式乘法');
+  assert.equal(evaluateExpression('0.1 + 0.2'), 0.3, '计算器必须保持 0.1 + 0.2 === 0.3');
+  assert.equal(evaluateExpression('alert(1)'), null, '计算器必须拦截非法标识符');
+
+  // 7.5 Countdown leap-day `02-29` annual rollover without corrupting stored MM-DD
+  assert.equal(resolveNextOccurrence('02-29', true, '2026-01-01').dateKey, '2026-02-28', '非闰年 02-29 应平滑钳位至 02-28');
+  assert.equal(resolveNextOccurrence('02-29', true, '2028-01-01').dateKey, '2028-02-29', '闰年 2028 必须恢复精准 02-29');
+
+  // 7.6 Quick Translate calls window.open() synchronously BEFORE async clipboard write
+  const qtSrc = fs.readFileSync(path.join(WORKSHOP_DIR, 'js/widgets/quick-translate.js'), 'utf8');
+  const launchFn = qtSrc.slice(qtSrc.indexOf('function launchProvider('), qtSrc.indexOf('for (const provider of PROVIDERS)'));
+  assert.ok(!/async\s+function\s+launchProvider/.test(qtSrc), 'launchProvider 必须同步执行避免丢失用户激活手势');
+  const openPos = launchFn.indexOf('window.open(');
+  const clipPos = launchFn.indexOf('clipboard');
+  assert.ok(openPos > 0 && (clipPos < 0 || openPos < clipPos), 'quick-translate.js 必须在剪贴板写入之前同步调用 window.open()');
+
+  // 7.7 Dual-canvas Workshop LightingEngine: ambient (#lightingCanvas) + FX (#lightingFxCanvas) + single-canvas fallback + _pointerFlushHook
+  const makeMockCtx = () => ({
+    clearRectCount: 0,
+    drawImageCount: 0,
+    strokeCount: 0,
+    arcCount: 0,
+    globalAlpha: 1,
+    strokeStyle: '',
+    lineWidth: 1,
+    lineCap: 'butt',
+    setTransform() {},
+    clearRect() { this.clearRectCount += 1; },
+    drawImage() { this.drawImageCount += 1; },
+    beginPath() {},
+    moveTo() {},
+    lineTo() {},
+    arc() { this.arcCount += 1; },
+    stroke() { this.strokeCount += 1; },
+    save() {},
+    restore() {},
+    translate() {},
+    rotate() {},
+  });
+  const makeMockCanvas = (ctx) => ({
+    width: 0,
+    height: 0,
+    hidden: false,
+    style: {},
+    getContext() { return ctx; },
+  });
+
+  const prevWin = globalThis.window;
+  const prevDoc = globalThis.document;
+  const prevRaf = globalThis.requestAnimationFrame;
+  const prevCaf = globalThis.cancelAnimationFrame;
+  try {
+    const rootDataset = {};
+    const rootClasses = new Set();
+    globalThis.document = {
+      hidden: false,
+      visibilityState: 'visible',
+      documentElement: {
+        dataset: rootDataset,
+        classList: {
+          contains: (c) => rootClasses.has(c),
+          toggle: (c, v) => (v ? rootClasses.add(c) : rootClasses.delete(c)),
+          add: (c) => rootClasses.add(c),
+          remove: (c) => rootClasses.delete(c),
+        },
+        style: { setProperty() {}, removeProperty() {}, colorScheme: 'light' },
+        setAttribute() {},
+        removeAttribute() {},
+        getAttribute() { return null; },
+        addEventListener() {},
+        removeEventListener() {},
+      },
+      getElementById() { return null; },
+      querySelector() { return null; },
+      addEventListener() {},
+      removeEventListener() {},
+    };
+    const scheduledRafs = [];
+    globalThis.requestAnimationFrame = (cb) => {
+      scheduledRafs.push(cb);
+      return scheduledRafs.length;
+    };
+    globalThis.cancelAnimationFrame = () => {};
+    globalThis.window = {
+      innerWidth: 1440,
+      innerHeight: 900,
+      devicePixelRatio: 1,
+      matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
+      addEventListener() {},
+      removeEventListener() {},
+      dispatchEvent() {},
+    };
+
+    // Dual-canvas path: rain ambient strokes (<= 3 batched calls) go to bgCtx, click ripple goes to fxCtx, pointerFlushHook runs once per tick
+    let eng = null;
+    let soloEng = null;
+    try {
+      const bgCtx = makeMockCtx();
+      const fxCtx = makeMockCtx();
+      const bgCanvas = makeMockCanvas(bgCtx);
+      const fxCanvas = makeMockCanvas(fxCtx);
+      eng = new LightingEngine();
+      eng.init({ canvasEl: bgCanvas, fxCanvasEl: fxCanvas, force: true });
+      let pointerFlushes = 0;
+      eng.setPointerFlushHook(() => { pointerFlushes += 1; });
+      eng._particleMode = 'rain';
+      eng._particles = [
+        { kind: 'raindrop', layer: 0, x: 100, y: 100, vx: -40, vy: 520, windVx: 0, len: 18, splashY: 9999 },
+        { kind: 'raindrop', layer: 1, x: 200, y: 200, vx: -50, vy: 620, windVx: 0, len: 22, splashY: 9999 },
+        { kind: 'raindrop', layer: 2, x: 300, y: 300, vx: -60, vy: 720, windVx: 0, len: 26, splashY: 9999 },
+        { kind: 'raindrop', layer: 2, x: 350, y: 310, vx: -60, vy: 720, windVx: 0, len: 26, splashY: 9999 },
+      ];
+      eng._clickRipples = [{
+        x: 500, y: 400, age: 0, life: 0.43, bloomLife: 0.26, innerDelay: 0.065,
+        bloomAlpha: 0.35, outerAlpha: 0.35, innerAlpha: 0.25,
+        haloRgb: '255, 255, 255', coreRgb: '255, 255, 255',
+      }];
+      eng._lastTs = 1000;
+      eng._tick(1016);
+
+      assert.equal(pointerFlushes, 1, 'LightingEngine._tick 必须同帧调用一次 _pointerFlushHook 维持单 RAF');
+      assert.equal(bgCtx.strokeCount, 3, '4 滴跨 3 深度层的雨丝必须在背景画布合批为 3 次 stroke()');
+      assert.ok(fxCtx.arcCount > 0 && fxCtx.strokeCount > 0, '点击涟漪交互 FX 必须渲染至前景 #lightingFxCanvas');
+      assert.equal(bgCtx.arcCount, 0, '双画布模式下前景点击涟漪不得绘制到背景 #lightingCanvas');
+
+      // Automatic single-canvas fallback when _fxCanvasEl is absent
+      const soloCtx = makeMockCtx();
+      const soloCanvas = makeMockCanvas(soloCtx);
+      soloEng = new LightingEngine();
+      soloEng.init({ canvasEl: soloCanvas, force: true });
+      soloEng._particleMode = 'none';
+      soloEng._particles = [];
+      soloEng._clickRipples = [{
+        x: 420, y: 320, age: 0, life: 0.43, bloomLife: 0.26, innerDelay: 0.065,
+        bloomAlpha: 0.35, outerAlpha: 0.35, innerAlpha: 0.25,
+        haloRgb: '255, 255, 255', coreRgb: '255, 255, 255',
+      }];
+      soloEng._lastTs = 2000;
+      soloEng._tick(2016);
+      assert.ok(soloCtx.arcCount > 0 && soloCtx.strokeCount > 0, '缺少 #lightingFxCanvas 时必须自动回退单画布渲染交互 FX');
+    } finally {
+      eng?.destroy();
+      soloEng?.destroy();
+    }
+  } finally {
+    globalThis.window = prevWin;
+    globalThis.document = prevDoc;
+    globalThis.requestAnimationFrame = prevRaf;
+    globalThis.cancelAnimationFrame = prevCaf;
+  }
+
+  // 7.8 Workshop Script 4B cross-page lighting pre-hydration (`xsl_lighting_pref_v2`)
+  const head = WORKSHOP_HTML.slice(0, WORKSHOP_HTML.indexOf('</head>'));
+  const inlineScripts = [...head.matchAll(/<script(?![^>]*\b(?:src|type)=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+  const attrs = new Map();
+  const classSet = new Set();
+  const styleProps = new Map();
+  const bootSandbox = {
+    localStorage: {
+      getItem(k) {
+        if (k === 'xsl_lighting_pref_v2') return JSON.stringify({ mode: 'manual', time: 'sunset', motion: 'static' });
+        return null;
+      },
+    },
+    location: { search: '' },
+    URLSearchParams,
+    window: { innerWidth: 1440, matchMedia: () => ({ matches: false }) },
+    document: {
+      documentElement: {
+        setAttribute(k, v) { attrs.set(k, String(v)); },
+        getAttribute(k) { return attrs.get(k) || null; },
+        removeAttribute(k) { attrs.delete(k); },
+        classList: { add: (c) => classSet.add(c) },
+        style: { setProperty: (k, v) => styleProps.set(k, v) },
+      },
+      querySelector() { return { content: '' }; },
+      createElement() { return { setAttribute() {} }; },
+      head: { appendChild() {} },
+    },
+    Date,
+    JSON,
+    Boolean,
+    String,
+    Array,
+    Math,
+  };
+  vm.runInNewContext(inlineScripts[1], bootSandbox);
+  assert.equal(attrs.get('data-time'), 'sunset', 'Script 4B 应优先预水合跨页手动时段 sunset');
+  assert.equal(attrs.get('data-motion-paused'), 'true', 'Script 4B 应优先预水合跨页 static 静默态');
 });

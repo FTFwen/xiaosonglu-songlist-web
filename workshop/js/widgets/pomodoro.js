@@ -10,6 +10,7 @@
  */
 
 import { store as defaultStore, safeGetStorage, safeSetStorage } from '#core/store';
+import { getShanghaiDateKey } from '#core/lunar-solar';
 import { showToast, announceStatus } from '#core/dialog-utils';
 
 const STORAGE_KEY = 'xsl_pomodoro_state_v2';
@@ -23,6 +24,8 @@ const PHASES = Object.freeze({
   'short-break': { id: 'short-break', label: '短休' },
   'long-break': { id: 'long-break', label: '长休' },
 });
+
+const PHASE_CYCLE = Object.freeze(['focus', 'short-break', 'long-break']);
 
 export const POMODORO_PRESETS = Object.freeze([
   Object.freeze({ id: '15-3', label: '15/3', focusMinutes: 15, breakMinutes: 3, longBreakMinutes: 9 }),
@@ -63,6 +66,7 @@ function getPhaseDurationMs(phase, focusMinutes = DEFAULT_FOCUS_MINUTES, breakMi
 }
 
 function defaultPomoState() {
+  const todayDate = getShanghaiDateKey(new Date());
   return {
     phase: 'focus',
     status: 'idle', // 'idle' | 'running' | 'paused'
@@ -71,9 +75,14 @@ function defaultPomoState() {
     focusMinutes: DEFAULT_FOCUS_MINUTES,
     breakMinutes: DEFAULT_BREAK_MINUTES,
     hasSavedDurations: false,
+    todayDate,
+    todayCount: 0,
+    totalCount: 0,
     completedCount: 0,
     linkAmbient: false,
+    muteChime: false,
     lastChimeEpochMs: null,
+    pendingCompletion: null,
   };
 }
 
@@ -102,6 +111,30 @@ function loadPomoState() {
         ? Math.max(0, parsed.remainingMsWhenPaused)
         : getPhaseDurationMs(phase, focusMinutes, breakMinutes);
 
+    const todayKey = getShanghaiDateKey(new Date());
+    const storedTotal = Number.isFinite(parsed.totalCount)
+      ? Math.max(0, Math.floor(parsed.totalCount))
+      : Number.isFinite(parsed.completedCount)
+        ? Math.max(0, Math.floor(parsed.completedCount))
+        : 0;
+    const storedTodayDate =
+      typeof parsed.todayDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.todayDate)
+        ? parsed.todayDate
+        : '';
+    const todayCount =
+      storedTodayDate === todayKey && Number.isFinite(parsed.todayCount)
+        ? Math.max(0, Math.floor(parsed.todayCount))
+        : 0;
+
+    const pendingRaw = parsed.pendingCompletion;
+    const pendingCompletion =
+      pendingRaw &&
+      typeof pendingRaw === 'object' &&
+      typeof pendingRaw.epoch === 'number' &&
+      Number.isFinite(pendingRaw.epoch)
+        ? { phase: normalizePhase(pendingRaw.phase), epoch: pendingRaw.epoch }
+        : null;
+
     return {
       phase,
       status: status === 'running' && endAtEpochMs === null ? 'idle' : status,
@@ -110,9 +143,14 @@ function loadPomoState() {
       focusMinutes,
       breakMinutes,
       hasSavedDurations,
-      completedCount: Number.isFinite(parsed.completedCount) ? Math.max(0, parsed.completedCount) : 0,
+      todayDate: todayKey,
+      todayCount,
+      totalCount: storedTotal,
+      completedCount: todayCount,
       linkAmbient: Boolean(parsed.linkAmbient),
+      muteChime: Boolean(parsed.muteChime),
       lastChimeEpochMs: typeof parsed.lastChimeEpochMs === 'number' ? parsed.lastChimeEpochMs : null,
+      pendingCompletion,
     };
   } catch {
     return fallback;
@@ -201,7 +239,12 @@ class PomodoroController {
       }
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
-          this._tick();
+          this._ensureTodayBucket();
+          const completed = this._reconcileDeadline(true);
+          const flushed = this._flushPendingCompletion();
+          if (completed || flushed || this.state.status === 'running') {
+            this._emit();
+          }
         }
       });
     }
@@ -221,11 +264,55 @@ class PomodoroController {
     this._syncGlobals();
   }
 
+  _ensureTodayBucket() {
+    const todayKey = getShanghaiDateKey(new Date());
+    if (this.state.todayDate !== todayKey) {
+      this.state = {
+        ...this.state,
+        todayDate: todayKey,
+        todayCount: 0,
+        completedCount: 0,
+      };
+      savePomoState(this.state);
+      return true;
+    }
+    return false;
+  }
+
+  _fireCompletionNotice(finishedPhase, finishedEpoch) {
+    if (this.state.lastChimeEpochMs === finishedEpoch) return false;
+    this.state = {
+      ...this.state,
+      lastChimeEpochMs: finishedEpoch,
+      pendingCompletion: null,
+    };
+    savePomoState(this.state);
+
+    if (!this.state.muteChime) {
+      playHarmonicChime();
+    }
+    const msg =
+      finishedPhase === 'focus'
+        ? '本轮番茄专注完成！起来喝口水放松一下吧 🌿'
+        : '休息结束，准备进入下一轮专注 ✨';
+    showToast(msg);
+    announceStatus(msg);
+    return true;
+  }
+
+  _flushPendingCompletion() {
+    const pending = this.state.pendingCompletion;
+    if (!pending || typeof pending.epoch !== 'number') return false;
+    if (typeof document !== 'undefined' && document.hidden) return false;
+    return this._fireCompletionNotice(normalizePhase(pending.phase), pending.epoch);
+  }
+
   isRunning() {
     return this.state.status === 'running' && getRemainingMs(this.state) > 0;
   }
 
   getState() {
+    this._ensureTodayBucket();
     const remainingMs = getRemainingMs(this.state);
     const durationMs = getPhaseDurationMs(
       this.state.phase,
@@ -314,19 +401,20 @@ class PomodoroController {
     const now = Date.now();
     if (now < this.state.endAtEpochMs) return false;
 
+    this._ensureTodayBucket();
     const finishedEpoch = this.state.endAtEpochMs;
     const finishedPhase = normalizePhase(this.state.phase);
-    const shouldRing =
-      allowChime &&
-      this.state.lastChimeEpochMs !== finishedEpoch &&
-      typeof document !== 'undefined' &&
-      document.visibilityState === 'visible';
+    const isVisible = typeof document !== 'undefined' && !document.hidden && document.visibilityState === 'visible';
+    const canNotifyNow = allowChime && this.state.lastChimeEpochMs !== finishedEpoch && isVisible;
+    const shouldDeferNotice = allowChime && this.state.lastChimeEpochMs !== finishedEpoch && !isVisible;
 
-    let nextCompleted = this.state.completedCount;
+    let nextTodayCount = this.state.todayCount;
+    let nextTotalCount = this.state.totalCount;
     let nextPhase = 'focus';
     if (finishedPhase === 'focus') {
-      nextCompleted += 1;
-      nextPhase = nextCompleted % 4 === 0 ? 'long-break' : 'short-break';
+      nextTodayCount += 1;
+      nextTotalCount += 1;
+      nextPhase = nextTodayCount % 4 === 0 ? 'long-break' : 'short-break';
     } else {
       nextPhase = 'focus';
     }
@@ -341,15 +429,21 @@ class PomodoroController {
         this.state.focusMinutes,
         this.state.breakMinutes
       ),
-      completedCount: nextCompleted,
-      lastChimeEpochMs: finishedEpoch,
+      todayDate: getShanghaiDateKey(new Date()),
+      todayCount: nextTodayCount,
+      totalCount: nextTotalCount,
+      completedCount: nextTodayCount,
+      lastChimeEpochMs: canNotifyNow ? finishedEpoch : (allowChime ? this.state.lastChimeEpochMs : finishedEpoch),
+      pendingCompletion: shouldDeferNotice ? { phase: finishedPhase, epoch: finishedEpoch } : null,
     };
     savePomoState(this.state);
     this._syncLoop();
     this._syncAmbientLink(false);
 
-    if (shouldRing) {
-      playHarmonicChime();
+    if (canNotifyNow) {
+      if (!this.state.muteChime) {
+        playHarmonicChime();
+      }
       const msg =
         finishedPhase === 'focus'
           ? '本轮番茄专注完成！起来喝口水放松一下吧 🌿'
@@ -362,6 +456,7 @@ class PomodoroController {
 
   _tick() {
     const completed = this._reconcileDeadline(true);
+    this._flushPendingCompletion();
     this._emit();
     return completed;
   }
@@ -377,6 +472,7 @@ class PomodoroController {
       status: 'running',
       endAtEpochMs: Date.now() + remaining,
       remainingMsWhenPaused: remaining,
+      pendingCompletion: null,
     };
     savePomoState(this.state);
     this._syncLoop();
@@ -419,6 +515,7 @@ class PomodoroController {
       status: 'idle',
       endAtEpochMs: null,
       remainingMsWhenPaused: duration,
+      pendingCompletion: null,
     };
     savePomoState(this.state);
     this._syncLoop();
@@ -440,6 +537,7 @@ class PomodoroController {
       status: 'idle',
       endAtEpochMs: null,
       remainingMsWhenPaused: duration,
+      pendingCompletion: null,
     };
     savePomoState(this.state);
     this._syncLoop();
@@ -449,7 +547,8 @@ class PomodoroController {
 
   skipPhase() {
     const curPhase = normalizePhase(this.state.phase);
-    const nextPhase = curPhase === 'focus' ? 'short-break' : 'focus';
+    const curIdx = PHASE_CYCLE.indexOf(curPhase);
+    const nextPhase = PHASE_CYCLE[(curIdx + 1) % PHASE_CYCLE.length];
     const duration = getPhaseDurationMs(
       nextPhase,
       this.state.focusMinutes,
@@ -461,6 +560,7 @@ class PomodoroController {
       status: 'idle',
       endAtEpochMs: null,
       remainingMsWhenPaused: duration,
+      pendingCompletion: null,
     };
     savePomoState(this.state);
     this._syncLoop();
@@ -515,6 +615,16 @@ class PomodoroController {
       this._syncAmbientLink(true);
     }
     this._emit();
+  }
+
+  setMuteChime(muted) {
+    this.state = {
+      ...this.state,
+      muteChime: Boolean(muted),
+    };
+    savePomoState(this.state);
+    this._emit();
+    announceStatus(this.state.muteChime ? '番茄结束提示音已静音' : '番茄结束提示音已开启');
   }
 }
 
@@ -634,8 +744,12 @@ export function mount(containerEl, ctx = {}) {
   const mainBody = document.createElement('div');
   mainBody.className = 'pomo-main';
 
-  const ringWrap = document.createElement('div');
-  ringWrap.className = 'pomo-ring-wrap';
+  const ringWrap = document.createElement('button');
+  ringWrap.type = 'button';
+  ringWrap.className = 'pomo-ring-wrap pomo-ring-btn';
+  ringWrap.setAttribute('aria-label', '开始番茄计时');
+  ringWrap.title = '点击开始 / 暂停计时';
+  ringWrap.addEventListener('click', () => pomodoroController.toggle());
 
   const radius = 44;
   const circumference = 2 * Math.PI * radius;
@@ -732,12 +846,25 @@ export function mount(containerEl, ctx = {}) {
   ambientSpan.textContent = '联动白噪音';
   ambientLabel.append(ambientCb, ambientSpan);
 
+  const chimeBtn = document.createElement('button');
+  chimeBtn.type = 'button';
+  chimeBtn.className = 'pomo-chime-btn btn-nowrap';
+  chimeBtn.textContent = '🔔';
+  chimeBtn.title = '切换番茄结束提示音';
+  chimeBtn.setAttribute('aria-label', '番茄结束提示音开关');
+  chimeBtn.addEventListener('click', () => {
+    const nextMuted = !pomodoroController.getState().muteChime;
+    pomodoroController.setMuteChime(nextMuted);
+    lastViewPrefs = { ...lastViewPrefs, muteChime: nextMuted };
+    ctx.setViewPrefs?.({ muteChime: nextMuted });
+  });
+
   const countNote = document.createElement('span');
   countNote.className = 'pomo-completed-note btn-nowrap hide-when-narrow tabular-nums';
 
   const metaRow = document.createElement('div');
   metaRow.className = 'pomo-meta-row hide-when-compact';
-  metaRow.append(ambientLabel, countNote);
+  metaRow.append(ambientLabel, chimeBtn, countNote);
 
   sideCol.append(mitChip, controlsRow, metaRow);
   mainBody.append(ringWrap, sideCol);
@@ -774,15 +901,39 @@ export function mount(containerEl, ctx = {}) {
     linearFill.style.transform = `scaleX(${ps.progress.toFixed(4)})`;
     linearFill.style.setProperty('--progress', `${Math.round(ps.progress * 100)}%`);
 
+    ringWrap.setAttribute(
+      'aria-label',
+      `${cfg.label} ${formatClock(ps.remainingMs)}，点击${ps.running ? '暂停' : '开始'}计时`
+    );
+    ringWrap.setAttribute('aria-pressed', ps.running ? 'true' : 'false');
+    ringWrap.title = ps.running ? '点击暂停计时' : '点击开始计时';
+
     toggleBtn.textContent = ps.running ? '暂停' : ps.status === 'paused' ? '继续' : '开始';
     toggleBtn.setAttribute('aria-pressed', ps.running ? 'true' : 'false');
 
-    const nextLabel = phase === 'focus' ? '休息' : '专注';
+    const nextIdx = (PHASE_CYCLE.indexOf(phase) + 1) % PHASE_CYCLE.length;
+    const nextLabel = (PHASES[PHASE_CYCLE[nextIdx]] || PHASES.focus).label;
     skipBtn.title = `跳过当前阶段，进入${nextLabel}`;
     skipBtn.setAttribute('aria-label', `跳过当前阶段，进入${nextLabel}`);
 
     ambientCb.checked = ps.linkAmbient;
-    countNote.textContent = ps.completedCount > 0 ? `🍅 ×${ps.completedCount}` : '';
+    const chimeMuted = Boolean(ps.muteChime);
+    chimeBtn.textContent = chimeMuted ? '🔕' : '🔔';
+    chimeBtn.classList.toggle('is-muted', chimeMuted);
+    chimeBtn.setAttribute('aria-pressed', chimeMuted ? 'true' : 'false');
+    chimeBtn.title = chimeMuted ? '提示音已静音，点击开启' : '提示音已开启，点击静音';
+    chimeBtn.setAttribute('aria-label', chimeMuted ? '开启番茄结束提示音' : '静音番茄结束提示音');
+
+    if (ps.todayCount > 0) {
+      countNote.textContent = `今日 🍅×${ps.todayCount}`;
+      countNote.title = `今日完成 ${ps.todayCount} 轮 · 累计 ${ps.totalCount} 轮`;
+    } else if (ps.totalCount > 0) {
+      countNote.textContent = `累计 🍅×${ps.totalCount}`;
+      countNote.title = `今日尚未完成 · 累计 ${ps.totalCount} 轮`;
+    } else {
+      countNote.textContent = '';
+      countNote.title = '';
+    }
 
     for (const [pid, btn] of phaseBtns) {
       const active = pid === phase;

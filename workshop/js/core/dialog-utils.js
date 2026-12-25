@@ -435,26 +435,156 @@ export function setupDialogEnhancements(dialogEl) {
   };
 }
 
+let popoverAnchorSeq = 0;
+
+function getNativeAnchorConfig(placement, gap) {
+  switch (placement) {
+    case 'bottom-end':
+      return {
+        area: 'block-end span-inline-start',
+        fallbacks: 'flip-block, flip-inline, flip-block flip-inline',
+        margin: `${gap}px 0 0 0`,
+        origin: 'top right',
+      };
+    case 'top-start':
+      return {
+        area: 'block-start span-inline-end',
+        fallbacks: 'flip-block, flip-inline, flip-block flip-inline',
+        margin: `0 0 ${gap}px 0`,
+        origin: 'bottom left',
+      };
+    case 'top-end':
+      return {
+        area: 'block-start span-inline-start',
+        fallbacks: 'flip-block, flip-inline, flip-block flip-inline',
+        margin: `0 0 ${gap}px 0`,
+        origin: 'bottom right',
+      };
+    case 'right-start':
+      return {
+        area: 'inline-end span-block-end',
+        fallbacks: 'flip-inline, flip-block, flip-inline flip-block',
+        margin: `0 0 0 ${gap}px`,
+        origin: 'top left',
+      };
+    case 'right-end':
+      return {
+        area: 'inline-end span-block-start',
+        fallbacks: 'flip-inline, flip-block, flip-inline flip-block',
+        margin: `0 0 0 ${gap}px`,
+        origin: 'bottom left',
+      };
+    case 'left-start':
+      return {
+        area: 'inline-start span-block-end',
+        fallbacks: 'flip-inline, flip-block, flip-inline flip-block',
+        margin: `0 ${gap}px 0 0`,
+        origin: 'top right',
+      };
+    case 'left-end':
+      return {
+        area: 'inline-start span-block-start',
+        fallbacks: 'flip-inline, flip-block, flip-inline flip-block',
+        margin: `0 ${gap}px 0 0`,
+        origin: 'bottom right',
+      };
+    case 'bottom-start':
+    default:
+      return {
+        area: 'block-end span-inline-end',
+        fallbacks: 'flip-block, flip-inline, flip-block flip-inline',
+        margin: `${gap}px 0 0 0`,
+        origin: 'top left',
+      };
+  }
+}
+
 /**
  * Bind a `[popover]` panel to its trigger button:
  *  - Syncs `aria-expanded` on the trigger via `toggle` event (fills invokers-polyfill ARIA gap)
- *  - Provides 25-line viewport-aware coordinate flip fallback on browsers lacking CSS Anchor Positioning
+ *  - Assigns an explicit unique `--xsl-pop-anchor-<n>` via `anchor-name` / `position-anchor`
+ *    whenever CSS Anchor Positioning is supported so programmatic `.showPopover()` calls never
+ *    detach to viewport origin on Chrome 129+
+ *  - Supports static or dynamic (`() => placement`) placements including `'right-start'` / `'right-end'`
+ *  - Provides viewport-aware coordinate flip fallback on browsers lacking CSS Anchor Positioning
  */
 export function setupPopoverPositioning(triggerEl, popoverEl, opts = {}) {
   if (!triggerEl || !popoverEl) return () => {};
 
   const {
-    placement = 'bottom-start', // 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'
+    placement = 'bottom-start', // 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end' | 'right-start' | 'right-end' | 'left-start' | 'left-end' | () => string
     gap = 8,
     viewportPadding = 12,
   } = opts;
 
-  const hasNativeAnchor = Boolean(
+  const supportsAnchorName = Boolean(
     typeof window !== 'undefined' &&
     window.CSS &&
     typeof window.CSS.supports === 'function' &&
+    window.CSS.supports('anchor-name', '--a')
+  );
+
+  const hasNativeAnchor = Boolean(
+    supportsAnchorName &&
     window.CSS.supports('position-area', 'block-end')
   );
+
+  let anchorIdent = '';
+  let ownsTriggerAnchorName = false;
+
+  function resolvePlacement() {
+    if (typeof placement === 'function') {
+      const dynamic = placement();
+      if (typeof dynamic === 'string' && dynamic) return dynamic;
+    }
+    if (popoverEl.dataset?.placement) {
+      return popoverEl.dataset.placement;
+    }
+    return typeof placement === 'string' && placement ? placement : 'bottom-start';
+  }
+
+  function applyNativeAnchorBinding() {
+    if (!supportsAnchorName) return;
+    const existing = triggerEl.style.getPropertyValue('anchor-name').trim();
+    if (existing) {
+      anchorIdent = existing;
+    } else {
+      popoverAnchorSeq += 1;
+      anchorIdent = `--xsl-pop-anchor-${popoverAnchorSeq}`;
+      triggerEl.style.setProperty('anchor-name', anchorIdent);
+      ownsTriggerAnchorName = true;
+    }
+    popoverEl.style.setProperty('position-anchor', anchorIdent);
+
+    if (hasNativeAnchor) {
+      const activePlacement = resolvePlacement();
+      const cfg = getNativeAnchorConfig(activePlacement, gap);
+      popoverEl.style.setProperty('inset', 'auto');
+      popoverEl.style.setProperty('position-area', cfg.area);
+      popoverEl.style.setProperty('position-try-fallbacks', cfg.fallbacks);
+      popoverEl.style.setProperty('margin', cfg.margin);
+      popoverEl.style.setProperty('--origin', cfg.origin);
+    }
+  }
+
+  function clearNativeAnchorBinding() {
+    if (!supportsAnchorName) return;
+    if (anchorIdent && popoverEl.style.getPropertyValue('position-anchor').trim() === anchorIdent) {
+      popoverEl.style.removeProperty('position-anchor');
+    }
+    if (hasNativeAnchor) {
+      popoverEl.style.removeProperty('inset');
+      popoverEl.style.removeProperty('position-area');
+      popoverEl.style.removeProperty('position-try-fallbacks');
+      popoverEl.style.removeProperty('margin');
+    }
+    if (ownsTriggerAnchorName && anchorIdent && triggerEl.style.getPropertyValue('anchor-name').trim() === anchorIdent) {
+      triggerEl.style.removeProperty('anchor-name');
+    }
+    ownsTriggerAnchorName = false;
+  }
+
+  applyNativeAnchorBinding();
 
   function positionFallback() {
     if (hasNativeAnchor) return;
@@ -467,30 +597,63 @@ export function setupPopoverPositioning(triggerEl, popoverEl, opts = {}) {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
 
-    const preferTop = placement.startsWith('top');
-    const preferEnd = placement.endsWith('end');
+    const activePlacement = resolvePlacement();
+    let left;
+    let top;
+    let originX;
+    let originY;
 
-    let top = preferTop ? trigRect.top - popH - gap : trigRect.bottom + gap;
-    let originY = preferTop ? 'bottom' : 'top';
-    if (!preferTop && top + popH > vh - viewportPadding && trigRect.top - popH - gap >= viewportPadding) {
-      top = trigRect.top - popH - gap;
-      originY = 'bottom';
-    } else if (preferTop && top < viewportPadding && trigRect.bottom + popH + gap <= vh - viewportPadding) {
-      top = trigRect.bottom + gap;
-      originY = 'top';
-    }
-    top = Math.max(viewportPadding, Math.min(top, vh - popH - viewportPadding));
+    if (activePlacement.startsWith('right') || activePlacement.startsWith('left')) {
+      const preferLeft = activePlacement.startsWith('left');
+      const preferEnd = activePlacement.endsWith('end');
 
-    let left = preferEnd ? trigRect.right - popW : trigRect.left;
-    let originX = preferEnd ? 'right' : 'left';
-    if (!preferEnd && left + popW > vw - viewportPadding) {
-      left = trigRect.right - popW;
-      originX = 'right';
-    } else if (preferEnd && left < viewportPadding) {
-      left = trigRect.left;
-      originX = 'left';
+      left = preferLeft ? trigRect.left - popW - gap : trigRect.right + gap;
+      originX = preferLeft ? 'right' : 'left';
+      if (!preferLeft && left + popW > vw - viewportPadding && trigRect.left - popW - gap >= viewportPadding) {
+        left = trigRect.left - popW - gap;
+        originX = 'right';
+      } else if (preferLeft && left < viewportPadding && trigRect.right + popW + gap <= vw - viewportPadding) {
+        left = trigRect.right + gap;
+        originX = 'left';
+      }
+      left = Math.max(viewportPadding, Math.min(left, vw - popW - viewportPadding));
+
+      top = preferEnd ? trigRect.bottom - popH : trigRect.top;
+      originY = preferEnd ? 'bottom' : 'top';
+      if (!preferEnd && top + popH > vh - viewportPadding) {
+        top = trigRect.bottom - popH;
+        originY = 'bottom';
+      } else if (preferEnd && top < viewportPadding) {
+        top = trigRect.top;
+        originY = 'top';
+      }
+      top = Math.max(viewportPadding, Math.min(top, vh - popH - viewportPadding));
+    } else {
+      const preferTop = activePlacement.startsWith('top');
+      const preferEnd = activePlacement.endsWith('end');
+
+      top = preferTop ? trigRect.top - popH - gap : trigRect.bottom + gap;
+      originY = preferTop ? 'bottom' : 'top';
+      if (!preferTop && top + popH > vh - viewportPadding && trigRect.top - popH - gap >= viewportPadding) {
+        top = trigRect.top - popH - gap;
+        originY = 'bottom';
+      } else if (preferTop && top < viewportPadding && trigRect.bottom + popH + gap <= vh - viewportPadding) {
+        top = trigRect.bottom + gap;
+        originY = 'top';
+      }
+      top = Math.max(viewportPadding, Math.min(top, vh - popH - viewportPadding));
+
+      left = preferEnd ? trigRect.right - popW : trigRect.left;
+      originX = preferEnd ? 'right' : 'left';
+      if (!preferEnd && left + popW > vw - viewportPadding) {
+        left = trigRect.right - popW;
+        originX = 'right';
+      } else if (preferEnd && left < viewportPadding) {
+        left = trigRect.left;
+        originX = 'left';
+      }
+      left = Math.max(viewportPadding, Math.min(left, vw - popW - viewportPadding));
     }
-    left = Math.max(viewportPadding, Math.min(left, vw - popW - viewportPadding));
 
     popoverEl.style.position = 'fixed';
     popoverEl.style.inset = 'auto';
@@ -518,7 +681,9 @@ export function setupPopoverPositioning(triggerEl, popoverEl, opts = {}) {
   const onBeforeToggle = (e) => {
     if (e.newState === 'open') {
       popoverEl.removeAttribute('data-closing');
-      if (!hasNativeAnchor) {
+      if (hasNativeAnchor) {
+        applyNativeAnchorBinding();
+      } else {
         requestAnimationFrame(positionFallback);
       }
     }
@@ -528,7 +693,9 @@ export function setupPopoverPositioning(triggerEl, popoverEl, opts = {}) {
     const isOpen = e.newState === 'open';
     triggerEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     if (isOpen) {
-      if (!hasNativeAnchor) {
+      if (hasNativeAnchor) {
+        applyNativeAnchorBinding();
+      } else {
         positionFallback();
         window.addEventListener('resize', onViewportChange, { passive: true });
         window.addEventListener('scroll', onViewportChange, { passive: true, capture: true });
@@ -550,5 +717,6 @@ export function setupPopoverPositioning(triggerEl, popoverEl, opts = {}) {
     window.removeEventListener('resize', onViewportChange);
     window.removeEventListener('scroll', onViewportChange, true);
     clearFallbackStyles();
+    clearNativeAnchorBinding();
   };
 }

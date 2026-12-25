@@ -16,6 +16,12 @@
   }
 }
 
+@property --ptr-rim-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 /* ==========================================================================
    1. 四相昼夜光学令牌矩阵 (4-Phase Optical Token Matrix)
    - 特异性 (0,5,0) 稳压 index.html 内联 :root.theme-xiaosonglu (0,2,0)
@@ -112,6 +118,8 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-time=
 
   --bevel-inset: inset 0 1px 0 rgb(255 255 244 / 0.92), inset 0 -1px 0 rgb(186 212 156 / 0.24), inset 0 -8px 16px -12px rgb(196 222 162 / 0.20);
   --row-bevel: inset 0 1px 0 rgb(255 255 248 / 0.84), inset 0 -1px 0 rgb(48 64 36 / 0.05);
+  --row-hover-bevel: inset 0 1px 0 rgb(255 255 250 / 0.96), inset 1px 0 0 rgb(255 255 244 / 0.58), inset 0 -1px 0 rgb(118 148 86 / 0.18);
+  --row-hover-glow: var(--shadow-elev-2), 0 0 0 1px rgb(255 255 244 / 0.72), 0 8px 22px -6px rgb(132 160 100 / 0.24);
   --rim-bright: rgb(255 255 244 / 0.94);
   --rim-mid: rgb(58 82 44 / 0.13);
   --rim-bounce: rgb(214 234 186 / 0.48);
@@ -255,6 +263,8 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-time=
 
   --bevel-inset: inset 0 1px 0 rgb(255 242 224 / 0.88), inset 0 -1px 0 rgb(166 208 218 / 0.34), inset 0 -8px 18px -12px rgb(168 212 224 / 0.28);
   --row-bevel: inset 0 1px 0 rgb(255 251 246 / 0.84), inset 0 -1px 0 rgb(48 76 86 / 0.05);
+  --row-hover-bevel: inset 0 1px 0 rgb(255 248 238 / 0.96), inset 1.5px 0 0 rgb(255 232 204 / 0.72), inset 0 -1px 0 rgb(112 154 166 / 0.18);
+  --row-hover-glow: var(--shadow-elev-2), 0 0 0 1px rgb(255 244 228 / 0.78), 0 8px 22px -6px rgb(112 154 166 / 0.22), 0 -1px 12px -4px rgb(255 218 178 / 0.24);
   --rim-bright: rgb(255 238 216 / 0.92);
   --rim-mid: rgb(62 96 108 / 0.13);
   --rim-bounce: rgb(186 222 232 / 0.56);
@@ -398,6 +408,8 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-time=
 
   --bevel-inset: inset 0 1px 0 rgb(255 236 202 / 0.88), inset 0 -1px 0 rgb(240 190 174 / 0.30), inset 0 -8px 18px -12px rgb(228 176 168 / 0.24);
   --row-bevel: inset 0 1px 0 rgb(255 246 234 / 0.82), inset 0 -1px 0 rgb(104 68 62 / 0.06);
+  --row-hover-bevel: inset 0 1px 0 rgb(255 240 216 / 0.96), inset -1.5px 0 0 rgb(255 216 164 / 0.74), inset 0 -1px 0 rgb(182 114 82 / 0.20);
+  --row-hover-glow: var(--shadow-elev-2), 0 0 0 1px rgb(255 236 206 / 0.78), 0 8px 24px -6px rgb(198 132 100 / 0.26), 0 -1px 14px -4px rgb(255 206 144 / 0.22);
   --rim-bright: rgb(255 224 166 / 0.92);
   --rim-mid: rgb(124 84 82 / 0.14);
   --rim-bounce: rgb(246 196 168 / 0.42);
@@ -537,6 +549,8 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-time=
 
   --bevel-inset: inset 0 1px 0 rgb(255 253 246 / 0.88), inset 0 -1px 0 rgb(128 106 72 / 0.08);
   --row-bevel: inset 0 1px 0 rgb(255 253 247 / 0.86), inset 0 -1px 0 rgb(134 110 74 / 0.07);
+  --row-hover-bevel: inset 0 1px 0 rgb(255 248 224 / 0.96), inset 0 -1px 0 rgb(201 148 66 / 0.28), inset 0 10px 18px -14px rgb(246 212 142 / 0.36);
+  --row-hover-glow: var(--shadow-elev-2), 0 0 0 1px rgb(246 216 152 / 0.58), 0 10px 28px -6px rgb(214 166 86 / 0.30), 0 0 18px -2px rgb(236 198 134 / 0.24);
   --rim-bright: rgb(236 198 134 / 0.78);
   --rim-mid: rgb(61 84 110 / 0.16);
   --rim-bounce: rgb(224 196 146 / 0.40);
@@ -853,60 +867,139 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
   border-radius: inherit;
   pointer-events: none;
   z-index: 3;
-  background: linear-gradient(
+  background: var(--rim-base-bg, linear-gradient(
     var(--light-angle) var(--in-oklab),
     var(--rim-bright) 0%,
     var(--rim-mid) 46%,
     var(--rim-bounce) 100%
-  );
+  ));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
 
-/* 克制型鼠标棱线微光（仅作用于 1px 边框遮罩内部；静态模式 / 减动效 / 滚动中不启用） */
+/* 克制型鼠标棱线微光（仅作用于 1px 边框遮罩内部；通过 @property --ptr-rim-alpha 实现 220ms 柔滑淡入淡出） */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="dynamic"]:not(.motion-scrolling) :is(
-    .header,
-    .tabs,
-    .sticky-toolbar .controls-card,
-    .history-toolbar,
-    .favorites-toolbar,
-    .filter-card,
-    .player-bar,
-    .songlist-panel,
-    .playlist-panel,
-    .modal,
-    .dialog,
-    .picker-panel,
-    .timer-popover,
-    .action-panel,
-    .rating-pop,
-    .listen-together-dialog,
-    .skin-popover-menu,
-    .fortune-card,
-    .banner,
-    .player-card,
-    .admin-panel .admin-card,
-    .edit-float,
-    .masthead,
-    .filters,
-    #submission-dialog,
-    .cross-page-song-player
-  )[data-ptr-active="true"]::before {
-    background:
-      radial-gradient(
-        circle 160px at var(--ptr-x, 50%) var(--ptr-y, 50%),
-        var(--ptr-rim-color) 0%,
-        transparent 72%
-      ),
-      linear-gradient(
-        var(--light-angle) var(--in-oklab),
-        var(--rim-bright) 0%,
-        var(--rim-mid) 46%,
-        var(--rim-bounce) 100%
-      );
+  @supports (color: color-mix(in oklab, white 50%, transparent)) {
+    html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="dynamic"]:not(.motion-scrolling) :is(
+      .header,
+      .tabs,
+      .sticky-toolbar .controls-card,
+      .history-toolbar,
+      .favorites-toolbar,
+      .filter-card,
+      .player-bar,
+      .songlist-panel,
+      .playlist-panel,
+      .modal,
+      .dialog,
+      .picker-panel,
+      .timer-popover,
+      .action-panel,
+      .rating-pop,
+      .listen-together-dialog,
+      .skin-popover-menu,
+      .fortune-card,
+      .banner,
+      .player-card,
+      .admin-panel .admin-card,
+      .edit-float,
+      .masthead,
+      .filters,
+      #submission-dialog,
+      .cross-page-song-player
+    )::before {
+      --ptr-rim-alpha: 0;
+      transition: --ptr-rim-alpha 220ms ease;
+      background:
+        radial-gradient(
+          circle 160px at var(--ptr-x, 50%) var(--ptr-y, 50%),
+          color-mix(in oklab, var(--ptr-rim-color) calc(var(--ptr-rim-alpha) * 100%), transparent) 0%,
+          transparent 72%
+        ),
+        var(--rim-base-bg, linear-gradient(
+          var(--light-angle) var(--in-oklab),
+          var(--rim-bright) 0%,
+          var(--rim-mid) 46%,
+          var(--rim-bounce) 100%
+        ));
+    }
+
+    html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="dynamic"]:not(.motion-scrolling) :is(
+      .header,
+      .tabs,
+      .sticky-toolbar .controls-card,
+      .history-toolbar,
+      .favorites-toolbar,
+      .filter-card,
+      .player-bar,
+      .songlist-panel,
+      .playlist-panel,
+      .modal,
+      .dialog,
+      .picker-panel,
+      .timer-popover,
+      .action-panel,
+      .rating-pop,
+      .listen-together-dialog,
+      .skin-popover-menu,
+      .fortune-card,
+      .banner,
+      .player-card,
+      .admin-panel .admin-card,
+      .edit-float,
+      .masthead,
+      .filters,
+      #submission-dialog,
+      .cross-page-song-player
+    )[data-ptr-active="true"]::before {
+      --ptr-rim-alpha: 1;
+    }
+  }
+
+  @supports not (color: color-mix(in oklab, white 50%, transparent)) {
+    html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="dynamic"]:not(.motion-scrolling) :is(
+      .header,
+      .tabs,
+      .sticky-toolbar .controls-card,
+      .history-toolbar,
+      .favorites-toolbar,
+      .filter-card,
+      .player-bar,
+      .songlist-panel,
+      .playlist-panel,
+      .modal,
+      .dialog,
+      .picker-panel,
+      .timer-popover,
+      .action-panel,
+      .rating-pop,
+      .listen-together-dialog,
+      .skin-popover-menu,
+      .fortune-card,
+      .banner,
+      .player-card,
+      .admin-panel .admin-card,
+      .edit-float,
+      .masthead,
+      .filters,
+      #submission-dialog,
+      .cross-page-song-player
+    )[data-ptr-active="true"]::before {
+      background:
+        radial-gradient(
+          circle 160px at var(--ptr-x, 50%) var(--ptr-y, 50%),
+          var(--ptr-rim-color) 0%,
+          transparent 72%
+        ),
+        var(--rim-base-bg, linear-gradient(
+          var(--light-angle) var(--in-oklab),
+          var(--rim-bright) 0%,
+          var(--rim-mid) 46%,
+          var(--rim-bounce) 100%
+        ));
+    }
   }
 }
 
@@ -927,18 +1020,15 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .header {
 }
 
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-time="night"] .header {
-  border-color: rgb(236 198 134 / 0.34) !important;
-  box-shadow: inset 0 1px 0 rgb(246 218 164 / 0.26), inset 0 -1px 0 rgb(14 22 36 / 0.30), var(--shadow-elev-2) !important;
-  color: #f9f7f2;
-}
-
-html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-time="night"] .header::before {
-  background: linear-gradient(
+  --rim-base-bg: linear-gradient(
     142deg var(--in-oklab),
     rgb(236 198 134 / 0.56) 0%,
     rgb(184 210 242 / 0.24) 50%,
     rgb(236 198 134 / 0.34) 100%
   );
+  border-color: rgb(236 198 134 / 0.34) !important;
+  box-shadow: inset 0 1px 0 rgb(246 218 164 / 0.26), inset 0 -1px 0 rgb(14 22 36 / 0.30), var(--shadow-elev-2) !important;
+  color: #f9f7f2;
 }
 
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .header .title-icon {
@@ -1546,7 +1636,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
   transition: transform var(--card-trans-dur, 220ms) var(--card-trans-ease, var(--ease-smooth)), border-color 180ms ease, background-color 180ms ease !important;
 }
 
-/* 零重绘悬浮阴影层（复写 motion.css 的白色光斑 ::after，切至 z-index: -1 仅过渡 opacity） */
+/* 零重绘悬浮阴影层（复写 motion.css 的白色光斑 ::after，切至 z-index: -1 仅过渡 opacity，林夜自带暖灯微光） */
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
   .song-item,
   .history-item,
@@ -1560,7 +1650,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
   pointer-events: none;
   z-index: -1;
   background: none;
-  box-shadow: var(--shadow-elev-2);
+  box-shadow: var(--row-hover-glow, var(--shadow-elev-2));
   opacity: 0;
   transition: opacity 220ms var(--ease-smooth);
 }
@@ -1570,11 +1660,11 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
   .history-item,
   .favorite-item,
   .fav-item
-):hover {
+):is(:hover, :focus-within) {
   background-color: var(--row-hover-bg) !important;
   background-image: none !important;
   border-color: var(--row-hover-border) !important;
-  box-shadow: var(--row-bevel, var(--bevel-inset)), var(--shadow-elev-1) !important;
+  box-shadow: var(--row-hover-bevel, var(--row-bevel, var(--bevel-inset))), var(--shadow-elev-1) !important;
   transform: translateY(-2px) !important;
   z-index: 2;
 }
@@ -1595,12 +1685,27 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motio
   z-index: 2;
 }
 
+html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="dynamic"] :is(
+  .song-item,
+  .history-item,
+  .favorite-item,
+  .fav-item
+).motion-tilt-settling:not(:active) {
+  will-change: transform;
+  transform-style: flat;
+  transform: perspective(1000px)
+             translate3d(var(--tx, 0px), var(--ty, 0px), var(--tz, 0px))
+             rotateX(var(--rx, 0deg))
+             rotateY(var(--ry, 0deg))
+             scale(var(--sc, 1)) !important;
+}
+
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
   .song-item,
   .history-item,
   .favorite-item,
   .fav-item
-):hover::after {
+):is(:hover, :focus-within)::after {
   opacity: 1;
 }
 
@@ -1636,6 +1741,10 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .song-item.now-play
   box-shadow: var(--row-bevel, var(--bevel-inset)), var(--shadow-elev-1) !important;
 }
 
+html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .song-item.now-playing:hover {
+  box-shadow: var(--row-hover-bevel, var(--row-bevel, var(--bevel-inset))), var(--shadow-elev-1) !important;
+}
+
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .song-item.now-playing::after {
   box-shadow: var(--playing-bounce-shadow);
   opacity: 1;
@@ -1649,11 +1758,11 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .song-item.djxsl-pl
   box-shadow: var(--row-bevel, var(--bevel-inset)), var(--shadow-elev-1) !important;
 }
 
-html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .song-item.djxsl-playable:not(.now-playing):hover {
+html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .song-item.djxsl-playable:not(.now-playing):is(:hover, :focus-within) {
   background-color: var(--row-hover-bg) !important;
   background-image: var(--djxsl-row-hover-bg) !important;
   border-color: var(--accent) !important;
-  box-shadow: var(--row-bevel, var(--bevel-inset)), var(--shadow-elev-1) !important;
+  box-shadow: var(--row-hover-bevel, var(--row-bevel, var(--bevel-inset))), var(--shadow-elev-1) !important;
 }
 
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .song-item.djxsl-playable::before {
@@ -3749,7 +3858,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .sound-btn:not(.pla
   pointer-events: none;
   z-index: -1;
   background: none;
-  box-shadow: var(--shadow-elev-2);
+  box-shadow: var(--row-hover-glow, var(--shadow-elev-2));
   opacity: 0;
   transition: opacity 220ms var(--ease-smooth);
 }
@@ -3758,7 +3867,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .sound-btn:hover {
   background-color: var(--row-hover-bg) !important;
   background-image: none !important;
   border-color: var(--row-hover-border) !important;
-  box-shadow: var(--row-bevel, var(--bevel-inset)), var(--shadow-elev-1) !important;
+  box-shadow: var(--row-hover-bevel, var(--row-bevel, var(--bevel-inset))), var(--shadow-elev-1) !important;
   transform: translateY(-2px) !important;
   z-index: 2;
 }
@@ -3776,6 +3885,16 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motio
              rotateY(var(--ry, 0deg))
              scale(var(--sc, 1.012)) !important;
   z-index: 2;
+}
+
+html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="dynamic"] .sound-btn:not(.roulette-sweep).motion-tilt-settling:not(:active) {
+  will-change: transform;
+  transform-style: flat;
+  transform: perspective(1000px)
+             translate3d(var(--tx, 0px), var(--ty, 0px), var(--tz, 0px))
+             rotateX(var(--rx, 0deg))
+             rotateY(var(--ry, 0deg))
+             scale(var(--sc, 1)) !important;
 }
 
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .sound-btn:active {
@@ -4138,7 +4257,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .masthead ~ section
   pointer-events: none;
   z-index: -1;
   background: none;
-  box-shadow: var(--shadow-elev-2);
+  box-shadow: var(--row-hover-glow, var(--shadow-elev-2));
   opacity: 0;
   transition: opacity 220ms var(--ease-smooth);
 }
@@ -4148,7 +4267,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .masthead ~ section
   background-color: var(--row-hover-bg) !important;
   background-image: none !important;
   border-color: var(--row-hover-border) !important;
-  box-shadow: var(--row-bevel, var(--bevel-inset)), var(--shadow-elev-1) !important;
+  box-shadow: var(--row-hover-bevel, var(--row-bevel, var(--bevel-inset))), var(--shadow-elev-1) !important;
   transform: translateY(-2px) !important;
   z-index: 2;
 }
@@ -4167,6 +4286,16 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motio
              rotateY(var(--ry, 0deg))
              scale(var(--sc, 1.012)) !important;
   z-index: 2;
+}
+
+html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="dynamic"] .masthead ~ section .card.motion-tilt-settling:not(:active) {
+  will-change: transform;
+  transform-style: flat;
+  transform: perspective(1000px)
+             translate3d(var(--tx, 0px), var(--ty, 0px), var(--tz, 0px))
+             rotateX(var(--rx, 0deg))
+             rotateY(var(--ry, 0deg))
+             scale(var(--sc, 1)) !important;
 }
 
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .masthead ~ section .card:active {
@@ -4530,7 +4659,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motio
   .favorite-item,
   .fav-item,
   .sound-btn
-):hover,
+):is(:hover, :focus-within),
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="static"] :is(
   .song-item,
   .history-item,
@@ -4545,13 +4674,49 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motio
   .fav-item,
   .sound-btn
 ).motion-tilt-active,
+html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="static"] :is(
+  .song-item,
+  .history-item,
+  .favorite-item,
+  .fav-item,
+  .sound-btn
+).motion-tilt-settling,
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="static"] .sound-btn.roulette-sweep,
 html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="static"] .cat-badge:is(:hover, :active),
-html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="static"] .masthead ~ section .card:is(:hover, :focus-within, :active, .motion-tilt-active) {
+html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="static"] .masthead ~ section .card:is(:hover, :focus-within, :active, .motion-tilt-active, .motion-tilt-settling) {
   transform: none !important;
 }
 
-html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motion="static"] .sound-btn.playing::after {
+/* WCAG 2.2.2 静态模式补全：停止 motion.css 残留的常驻装饰性无限循环动画（绝不对业务元素设 display: none） */
+html[data-lighting-v2="on"][data-lighting-motion="static"]:not([data-skin]):not(.memes-pip) :is(
+  .title-icon,
+  .banner-icon img,
+  .header-brand .logo,
+  .brand-lockup .cat-mark,
+  .banner-main h1,
+  .header-brand h1,
+  .tab-emoji,
+  .empty-icon-cute,
+  .site-tabs .site-tab,
+  .companion-pet,
+  .companion-pet.pet-bouncing,
+  .companion-badge,
+  .song-vinyl-wrap.spinning::before,
+  .song-vinyl-wrap.spinning::after,
+  .song-vinyl-wrap.spinning .song-vinyl,
+  .song-vinyl-wrap.spinning .vinyl-core,
+  .song-item.now-playing::before,
+  .playing-bars .bar,
+  .player-audio-spectrum .spectrum-bar,
+  .sound-btn.playing::after,
+  .sound-btn.btn-punched,
+  .song-play-btn.playing,
+  .favorite-star.active,
+  .favorite-star.anim-pop,
+  #playerFavBtn.active,
+  .song-next-btn.anim-pop,
+  .player-timer-btn.running
+) {
   animation: none !important;
 }
 
@@ -4614,7 +4779,7 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motio
     .favorite-item,
     .fav-item,
     .sound-btn
-  ):hover,
+  ):is(:hover, :focus-within),
   html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
     .song-item,
     .history-item,
@@ -4629,9 +4794,16 @@ html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip)[data-lighting-motio
     .fav-item,
     .sound-btn
   ).motion-tilt-active,
+  html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) :is(
+    .song-item,
+    .history-item,
+    .favorite-item,
+    .fav-item,
+    .sound-btn
+  ).motion-tilt-settling,
   html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .sound-btn.roulette-sweep,
   html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .cat-badge:is(:hover, :active),
-  html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .masthead ~ section .card:is(:hover, :focus-within, :active, .motion-tilt-active) {
+  html[data-lighting-v2="on"]:not([data-skin]):not(.memes-pip) .masthead ~ section .card:is(:hover, :focus-within, :active, .motion-tilt-active, .motion-tilt-settling) {
     transform: none !important;
   }
 

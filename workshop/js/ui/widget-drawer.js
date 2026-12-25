@@ -14,10 +14,12 @@ import { WIDGET_SUITES, WIDGET_REGISTRY, getWidgetsBySuite } from '#widgets/regi
 import {
   setupDialogEnhancements,
   closeDialogAnimated,
+  isImeComposing,
   safeViewTransition,
   showToast,
   announceStatus,
 } from '#core/dialog-utils';
+import { getPinyinInitials } from '#ui/command-palette';
 
 const GRID_COLS = 24;
 const GRID_ROWS = 12;
@@ -164,6 +166,33 @@ function countPlacedType(widgets, type) {
   return count;
 }
 
+function findPlacedInstances(widgets, type) {
+  const hits = [];
+  for (const w of widgets || []) {
+    if (w.type === type) {
+      hits.push({ widgetId: w.id, containerId: w.id, inStack: false, stackChildIdx: -1 });
+    } else if (w.type === 'smart-stack' && Array.isArray(w.children)) {
+      w.children.forEach((ch, idx) => {
+        if (ch.type === type) {
+          hits.push({ widgetId: ch.id, containerId: w.id, inStack: true, stackChildIdx: idx });
+        }
+      });
+    }
+  }
+  return hits;
+}
+
+function matchesWidgetSearch(meta, suiteName, qLower, qCompact) {
+  if (!qLower) return true;
+  const hay = `${meta.name || ''} ${meta.title || ''} ${meta.description || ''} ${meta.type || ''} ${suiteName || ''}`.toLowerCase();
+  if (hay.includes(qLower)) return true;
+  if (qCompact) {
+    const py = `${getPinyinInitials(meta.name || '')} ${getPinyinInitials(meta.description || '')} ${getPinyinInitials(suiteName || '')}`;
+    if (py.includes(qCompact)) return true;
+  }
+  return false;
+}
+
 export function createWidgetDrawer(opts = {}) {
   const store = opts.store || defaultStore;
   let callbacks = { ...opts };
@@ -177,6 +206,10 @@ export function createWidgetDrawer(opts = {}) {
   let dockPosRadios = new Map();
   let dockAutoHideCb = null;
   let backupStatusEl = null;
+  let catalogSearchInput = null;
+  let catalogListHost = null;
+  let catalogQuery = '';
+  let locateHighlightTimer = null;
 
   function ensureDialogDom() {
     if (dialogEl && dialogEl.isConnected) return dialogEl;
@@ -200,7 +233,7 @@ export function createWidgetDrawer(opts = {}) {
     const header = document.createElement('header');
     header.className = 'dialog-header drawer-header';
 
-    const titleEl = document.createElement('h1');
+    const titleEl = document.createElement('h2');
     titleEl.id = 'widgetDrawerTitle';
     titleEl.className = 'dialog-title drawer-title';
     titleEl.textContent = '桌面定制与组件库';
@@ -268,6 +301,7 @@ export function createWidgetDrawer(opts = {}) {
     shell.append(header, tablist, bodyWrap);
     dialogEl.append(shell);
 
+    buildCatalogPanel(tabPanels.get('catalog'));
     buildAppearancePanel(tabPanels.get('appearance'));
     buildBackupPanel(tabPanels.get('backup'));
 
@@ -282,6 +316,53 @@ export function createWidgetDrawer(opts = {}) {
     }
 
     return dialogEl;
+  }
+
+  function buildCatalogPanel(panel) {
+    if (!panel) return;
+    panel.replaceChildren();
+
+    const searchWrap = document.createElement('div');
+    searchWrap.className = 'drawer-search-wrap';
+
+    const searchId = 'drawerCatalogSearch';
+    const searchLabel = document.createElement('label');
+    searchLabel.htmlFor = searchId;
+    searchLabel.className = 'visually-hidden';
+    searchLabel.textContent = '搜索全部 21 个组件';
+
+    catalogSearchInput = document.createElement('input');
+    catalogSearchInput.id = searchId;
+    catalogSearchInput.type = 'search';
+    catalogSearchInput.className = 'drawer-search-input';
+    catalogSearchInput.placeholder = '搜索全部 21 个组件（名称 / 简介 / 拼音）…';
+    catalogSearchInput.autocomplete = 'off';
+    catalogSearchInput.spellcheck = false;
+    catalogSearchInput.value = catalogQuery;
+
+    catalogSearchInput.addEventListener('input', () => {
+      catalogQuery = catalogSearchInput.value;
+      renderCatalogPanel();
+    });
+    catalogSearchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (isImeComposing(e)) return;
+        e.preventDefault();
+      } else if (e.key === 'Escape' && catalogSearchInput.value) {
+        e.preventDefault();
+        e.stopPropagation();
+        catalogSearchInput.value = '';
+        catalogQuery = '';
+        renderCatalogPanel();
+      }
+    });
+
+    searchWrap.append(searchLabel, catalogSearchInput);
+
+    catalogListHost = document.createElement('div');
+    catalogListHost.className = 'drawer-catalog-list-host';
+
+    panel.append(searchWrap, catalogListHost);
   }
 
   function selectTab(tabId) {
@@ -299,22 +380,151 @@ export function createWidgetDrawer(opts = {}) {
     refreshActiveContent();
   }
 
+  function locateWidgetOnCanvas(meta) {
+    const state = store.getState();
+    const placedWidgets = Array.isArray(state?.layout?.widgets) ? state.layout.widgets : [];
+    const hits = findPlacedInstances(placedWidgets, meta.type);
+    const target = hits[0];
+    if (!target) {
+      showToast(`桌面上暂未放置「${meta.name}」`);
+      return;
+    }
+
+    // If inside a smart-stack, ensure the target child tab is visible
+    if (target.inStack) {
+      const nextWidgets = structuredClone(placedWidgets);
+      const stack = nextWidgets.find((w) => w.id === target.containerId && w.type === 'smart-stack');
+      if (stack) {
+        stack.viewPrefs = { ...(stack.viewPrefs || {}), activeIndex: target.stackChildIdx };
+        store.commitLayout(nextWidgets, { recordUndo: false });
+      }
+    }
+
+    close();
+
+    requestAnimationFrame(() => {
+      const safeId =
+        typeof window !== 'undefined' && window.CSS && typeof window.CSS.escape === 'function'
+          ? window.CSS.escape(target.containerId)
+          : target.containerId;
+      const safeType =
+        typeof window !== 'undefined' && window.CSS && typeof window.CSS.escape === 'function'
+          ? window.CSS.escape(meta.type)
+          : meta.type;
+      const node =
+        document.querySelector(`.grid-widget[data-widget-id="${safeId}"]`) ||
+        document.querySelector(`.grid-widget[data-widget-type="${safeType}"]`);
+      if (!node) return;
+
+      node.scrollIntoView?.({ behavior: 'smooth', block: 'center', inline: 'center' });
+      document.querySelectorAll('.grid-widget.is-located').forEach((el) => el.classList.remove('is-located'));
+      void node.offsetWidth;
+      node.classList.add('is-located');
+
+      if (locateHighlightTimer !== null) window.clearTimeout(locateHighlightTimer);
+      locateHighlightTimer = window.setTimeout(() => {
+        locateHighlightTimer = null;
+        node.classList.remove('is-located');
+      }, 1600);
+    });
+
+    showToast(`已定位「${meta.name}」`);
+    announceStatus(`已在桌面定位组件 ${meta.name}`);
+  }
+
+  function removeWidgetFromCanvas(meta) {
+    const state = store.getState();
+    const currentWidgets = Array.isArray(state?.layout?.widgets) ? state.layout.widgets : [];
+    const nextWidgets = structuredClone(currentWidgets);
+
+    let removed = false;
+    // Prefer removing a top-level widget of this type (most recent first)
+    for (let i = nextWidgets.length - 1; i >= 0; i -= 1) {
+      if (nextWidgets[i].type === meta.type) {
+        nextWidgets.splice(i, 1);
+        removed = true;
+        break;
+      }
+    }
+
+    // Fallback: remove from inside a smart-stack (unwrapping if only 1 child remains)
+    if (!removed) {
+      for (let i = nextWidgets.length - 1; i >= 0; i -= 1) {
+        const w = nextWidgets[i];
+        if (w.type === 'smart-stack' && Array.isArray(w.children)) {
+          const chIdx = w.children.findIndex((c) => c.type === meta.type);
+          if (chIdx !== -1) {
+            w.children.splice(chIdx, 1);
+            if (w.children.length === 1) {
+              const lone = w.children[0];
+              nextWidgets[i] = {
+                ...lone,
+                x: w.x,
+                y: w.y,
+                w: w.w,
+                h: w.h,
+                viewPrefs: { ...(lone.viewPrefs || {}) },
+              };
+            } else if (w.children.length === 0) {
+              nextWidgets.splice(i, 1);
+            } else {
+              const curActive = Number(w.viewPrefs?.activeIndex) || 0;
+              w.viewPrefs = {
+                ...(w.viewPrefs || {}),
+                activeIndex: Math.min(curActive, w.children.length - 1),
+              };
+            }
+            removed = true;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!removed) return;
+
+    store.commitLayout(nextWidgets, { recordUndo: true });
+    showToast(`已从桌面移除「${meta.name}」`, {
+      actionLabel: '撤销',
+      onAction: () => store.undo(),
+    });
+    announceStatus(`已从桌面移除组件 ${meta.name}`);
+    renderCatalogPanel();
+  }
+
   function renderCatalogPanel() {
-    const panel = tabPanels.get('catalog');
-    if (!panel) return;
+    const host = catalogListHost || tabPanels.get('catalog');
+    if (!host) return;
     const state = store.getState();
     const placedWidgets = state?.layout?.widgets || [];
+    const qTrim = String(catalogQuery || '').trim();
+    const qLower = qTrim.toLowerCase();
+    const qCompact = qLower.replace(/\s+/g, '');
 
     const frag = document.createDocumentFragment();
+    let totalShown = 0;
 
-    for (const suite of WIDGET_SUITES) {
-      const suiteWidgets = getWidgetsBySuite(suite.id);
+    const suitesToRender = [...WIDGET_SUITES];
+    if (qLower && WIDGET_REGISTRY['smart-stack']) {
+      suitesToRender.push({
+        id: 'meta',
+        name: '智能容器',
+        icon: '⧉',
+        description: '拖拽同尺寸组件重叠自动合成的智能叠放容器',
+      });
+    }
+
+    for (const suite of suitesToRender) {
+      const suiteWidgets = getWidgetsBySuite(suite.id).filter((meta) =>
+        matchesWidgetSearch(meta, suite.name, qLower, qCompact)
+      );
       if (suiteWidgets.length === 0) continue;
+      totalShown += suiteWidgets.length;
 
       const section = document.createElement('div');
       section.className = 'drawer-suite-section';
 
-      const heading = document.createElement('h2');
+      const heading = document.createElement('h3');
       heading.className = 'drawer-suite-heading';
       heading.textContent = `${suite.icon} ${suite.name}`;
 
@@ -341,7 +551,7 @@ export function createWidgetDrawer(opts = {}) {
         const info = document.createElement('div');
         info.className = 'drawer-widget-info';
 
-        const nameEl = document.createElement('h3');
+        const nameEl = document.createElement('h4');
         nameEl.className = 'drawer-widget-name';
         nameEl.textContent = meta.name;
 
@@ -355,6 +565,8 @@ export function createWidgetDrawer(opts = {}) {
         const bottomRow = document.createElement('div');
         bottomRow.className = 'drawer-widget-card-bottom';
 
+        const placedCount = countPlacedType(placedWidgets, meta.type);
+
         const spanBadge = document.createElement('span');
         spanBadge.className = 'drawer-widget-spans';
         if (meta.kind === 'overlay') {
@@ -362,38 +574,76 @@ export function createWidgetDrawer(opts = {}) {
         } else if (meta.kind === 'dock') {
           spanBadge.textContent = '边缘专属停靠';
         } else if (meta.defaultSpan) {
-          spanBadge.textContent = `默认 ${meta.defaultSpan[0]}×${meta.defaultSpan[1]}`;
+          spanBadge.textContent =
+            placedCount > 0
+              ? `已在桌面 (${placedCount}) · ${meta.defaultSpan[0]}×${meta.defaultSpan[1]}`
+              : `默认 ${meta.defaultSpan[0]}×${meta.defaultSpan[1]}`;
         }
 
-        const actionBtn = document.createElement('button');
-        actionBtn.type = 'button';
-        actionBtn.className = 'drawer-widget-action-btn btn-secondary';
-
-        const placedCount = countPlacedType(placedWidgets, meta.type);
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'drawer-widget-actions';
 
         if (meta.type === 'command-palette') {
+          const actionBtn = document.createElement('button');
+          actionBtn.type = 'button';
+          actionBtn.className = 'drawer-widget-action-btn btn-secondary btn-nowrap';
           actionBtn.textContent = '立即唤起';
           actionBtn.addEventListener('click', () => {
             close();
             callbacks.onOpenCommandPalette?.();
           });
+          actionsWrap.append(actionBtn);
         } else if (meta.type === 'site-dock') {
+          const actionBtn = document.createElement('button');
+          actionBtn.type = 'button';
+          actionBtn.className = 'drawer-widget-action-btn btn-secondary btn-nowrap';
           actionBtn.textContent = '调整 Dock';
           actionBtn.addEventListener('click', () => selectTab('appearance'));
+          actionsWrap.append(actionBtn);
         } else if (!meta.addable) {
+          const actionBtn = document.createElement('button');
+          actionBtn.type = 'button';
+          actionBtn.className = 'drawer-widget-action-btn btn-secondary btn-nowrap';
           actionBtn.textContent = '内置容器';
           actionBtn.disabled = true;
-        } else if (meta.singleton && placedCount > 0) {
-          actionBtn.textContent = '已在桌面';
-          actionBtn.classList.add('is-placed');
-          actionBtn.disabled = true;
+          actionsWrap.append(actionBtn);
+        } else if (placedCount > 0) {
+          const locateBtn = document.createElement('button');
+          locateBtn.type = 'button';
+          locateBtn.className = 'drawer-widget-action-btn drawer-widget-locate-btn btn-secondary btn-nowrap';
+          locateBtn.textContent = '定位';
+          locateBtn.setAttribute('aria-label', `在桌面定位 ${meta.name}`);
+          locateBtn.addEventListener('click', () => locateWidgetOnCanvas(meta));
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'drawer-widget-action-btn drawer-widget-remove-btn btn-secondary btn-nowrap';
+          removeBtn.textContent = '移除';
+          removeBtn.setAttribute('aria-label', `从桌面移除 ${meta.name}`);
+          removeBtn.addEventListener('click', () => removeWidgetFromCanvas(meta));
+
+          actionsWrap.append(locateBtn, removeBtn);
+
+          if (!meta.singleton) {
+            const addMoreBtn = document.createElement('button');
+            addMoreBtn.type = 'button';
+            addMoreBtn.className = 'drawer-widget-action-btn btn-primary is-primary btn-nowrap';
+            addMoreBtn.textContent = '+ 再添';
+            addMoreBtn.title = `再添加一张「${meta.name}」`;
+            addMoreBtn.setAttribute('aria-label', `再添加一张 ${meta.name}`);
+            addMoreBtn.addEventListener('click', () => handleAddWidget(meta));
+            actionsWrap.append(addMoreBtn);
+          }
         } else {
-          actionBtn.textContent = placedCount > 0 ? `再添一张 (${placedCount})` : '+ 添加到桌面';
-          actionBtn.className = 'drawer-widget-action-btn btn-primary is-primary';
-          actionBtn.addEventListener('click', () => handleAddWidget(meta));
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'drawer-widget-action-btn btn-primary is-primary btn-nowrap';
+          addBtn.textContent = '+ 添加到桌面';
+          addBtn.addEventListener('click', () => handleAddWidget(meta));
+          actionsWrap.append(addBtn);
         }
 
-        bottomRow.append(spanBadge, actionBtn);
+        bottomRow.append(spanBadge, actionsWrap);
         li.append(topRow, bottomRow);
         grid.append(li);
       }
@@ -402,7 +652,14 @@ export function createWidgetDrawer(opts = {}) {
       frag.append(section);
     }
 
-    panel.replaceChildren(frag);
+    if (totalShown === 0) {
+      const emptyEl = document.createElement('p');
+      emptyEl.className = 'drawer-catalog-empty';
+      emptyEl.textContent = `未找到包含「${qTrim}」的组件，试试输入时钟、天气、待办、电台等关键词`;
+      frag.append(emptyEl);
+    }
+
+    host.replaceChildren(frag);
   }
 
   function handleAddWidget(meta) {
@@ -713,6 +970,10 @@ export function createWidgetDrawer(opts = {}) {
 
   function open(tab = 'catalog') {
     const dlg = ensureDialogDom();
+    if (catalogSearchInput && catalogQuery) {
+      catalogQuery = '';
+      catalogSearchInput.value = '';
+    }
     selectTab(TABS.some((t) => t.id === tab) ? tab : 'catalog');
     if (!dlg.open) {
       dlg.showModal();
@@ -736,6 +997,10 @@ export function createWidgetDrawer(opts = {}) {
 
   function destroy() {
     close();
+    if (locateHighlightTimer !== null) {
+      window.clearTimeout(locateHighlightTimer);
+      locateHighlightTimer = null;
+    }
     if (unsubStore) {
       unsubStore();
       unsubStore = null;

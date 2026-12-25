@@ -10,6 +10,7 @@
  */
 
 import { store as defaultStore } from '#core/store';
+import { getShanghaiDateKey } from '#core/lunar-solar';
 import { sanitizeHttpUrl } from '#core/url-safety';
 import { isImeComposing, showToast, announceStatus } from '#core/dialog-utils';
 
@@ -193,11 +194,11 @@ export function renderSafeMarkdown(markdownText, { onToggleTask } = {}) {
       continue;
     }
 
-    // 3. Headings # ~ ###
-    const headingMatch = line.match(/^\s*(#{1,3})\s+(.+)$/);
+    // 3. Headings # ~ ####
+    const headingMatch = line.match(/^\s*(#{1,4})\s+(.+)$/);
     if (headingMatch) {
       const level = headingMatch[1].length;
-      const tag = level === 1 ? 'h3' : level === 2 ? 'h4' : 'h5';
+      const tag = level === 1 ? 'h3' : level === 2 ? 'h4' : level === 3 ? 'h5' : 'h6';
       const h = document.createElement(tag);
       h.className = `md-heading md-h${level}`;
       renderInlineTokens(headingMatch[2].trim(), h);
@@ -296,7 +297,7 @@ export function renderSafeMarkdown(markdownText, { onToggleTask } = {}) {
     while (
       i < lines.length &&
       lines[i].trim() &&
-      !/^\s*(```|#{1,3}\s+|>\s?|[-*+]\s+|\d+\.\s+|(?:---+|\*\*\*+|___+)\s*$)/.test(lines[i])
+      !/^\s*(```|#{1,4}\s+|>\s?|[-*+]\s+|\d+\.\s+|(?:---+|\*\*\*+|___+)\s*$)/.test(lines[i])
     ) {
       paraLines.push(lines[i]);
       i += 1;
@@ -383,8 +384,15 @@ export function mount(containerEl, ctx = {}) {
   boldToolBtn.type = 'button';
   boldToolBtn.className = 'memo-tool-btn memo-tool-bold btn-nowrap';
   boldToolBtn.textContent = 'B';
-  boldToolBtn.title = '加粗 (**文字**)';
+  boldToolBtn.title = '加粗 (**文字**, Ctrl+B)';
   boldToolBtn.setAttribute('aria-label', '加粗');
+
+  const italicToolBtn = document.createElement('button');
+  italicToolBtn.type = 'button';
+  italicToolBtn.className = 'memo-tool-btn memo-tool-italic btn-nowrap';
+  italicToolBtn.textContent = 'I';
+  italicToolBtn.title = '斜体 (*文字*, Ctrl+I)';
+  italicToolBtn.setAttribute('aria-label', '斜体');
 
   const copyToolBtn = document.createElement('button');
   copyToolBtn.type = 'button';
@@ -393,7 +401,14 @@ export function mount(containerEl, ctx = {}) {
   copyToolBtn.title = '复制 Markdown 全文';
   copyToolBtn.setAttribute('aria-label', '复制 Markdown 全文');
 
-  toolGroup.append(taskToolBtn, boldToolBtn, copyToolBtn);
+  const exportToolBtn = document.createElement('button');
+  exportToolBtn.type = 'button';
+  exportToolBtn.className = 'memo-tool-btn memo-tool-export btn-nowrap';
+  exportToolBtn.textContent = '导出';
+  exportToolBtn.title = '导出为 .md 文件';
+  exportToolBtn.setAttribute('aria-label', '导出 Markdown 文件');
+
+  toolGroup.append(taskToolBtn, boldToolBtn, italicToolBtn, copyToolBtn, exportToolBtn);
 
   const toolbarMeta = document.createElement('div');
   toolbarMeta.className = 'memo-toolbar-right';
@@ -443,7 +458,7 @@ export function mount(containerEl, ctx = {}) {
   const textarea = document.createElement('textarea');
   textarea.id = textareaId;
   textarea.className = 'memo-textarea grid-widget-scroll';
-  textarea.placeholder = '写下灵感、待办 (- [ ] 项目) 或 Markdown 笔记…（Tab 缩进 · Esc 退出）';
+  textarea.placeholder = '写下灵感、待办 (- [ ] 项目) 或 Markdown 笔记…（Ctrl+B/I · Tab 缩进 · Esc 退出）';
   textarea.spellcheck = false;
   textarea.value = localDraft;
 
@@ -459,7 +474,7 @@ export function mount(containerEl, ctx = {}) {
   containerEl.replaceChildren(root);
 
   // Toolbar roving-tabindex fallback when native focusgroup is unsupported
-  const toolbarButtons = [taskToolBtn, boldToolBtn, copyToolBtn, modeBtn];
+  const toolbarButtons = [taskToolBtn, boldToolBtn, italicToolBtn, copyToolBtn, exportToolBtn, modeBtn];
   if (typeof HTMLElement !== 'undefined' && !('focusGroup' in HTMLElement.prototype)) {
     toolbarButtons.forEach((b, idx) => {
       b.tabIndex = idx === 0 ? 0 : -1;
@@ -642,32 +657,59 @@ export function mount(containerEl, ctx = {}) {
     applyTextareaMutation(nextVal, caret);
   });
 
-  // Toolbar: B (wrap or unwrap **bold**)
-  boldToolBtn.addEventListener('click', () => {
+  function wrapSelection(marker, placeholder) {
     ensureEditModeForTool();
     const val = textarea.value;
     const start = textarea.selectionStart ?? val.length;
     const end = textarea.selectionEnd ?? start;
     const selected = val.slice(start, end);
+    const mLen = marker.length;
+
+    const isExactMarkerAround = (s, e) => {
+      if (s < mLen || e + mLen > val.length) return false;
+      if (val.slice(s - mLen, s) !== marker || val.slice(e, e + mLen) !== marker) return false;
+      if (marker === '*') {
+        const beforeTwo = s >= 2 && val.slice(s - 2, s) === '**';
+        const afterTwo = e + 2 <= val.length && val.slice(e, e + 2) === '**';
+        const beforeThree = s >= 3 && val.slice(s - 3, s) === '***';
+        const afterThree = e + 3 <= val.length && val.slice(e, e + 3) === '***';
+        if (beforeTwo && afterTwo && !(beforeThree && afterThree)) return false;
+      }
+      return true;
+    };
 
     if (selected) {
-      if (selected.startsWith('**') && selected.endsWith('**') && selected.length > 4) {
-        const inner = selected.slice(2, -2);
+      const innerWrapped =
+        selected.length > mLen * 2 &&
+        selected.startsWith(marker) &&
+        selected.endsWith(marker) &&
+        (marker !== '*' || !(selected.startsWith('**') && selected.endsWith('**') && !selected.startsWith('***')));
+      if (innerWrapped) {
+        const inner = selected.slice(mLen, -mLen);
         const nextVal = val.slice(0, start) + inner + val.slice(end);
         applyTextareaMutation(nextVal, start, start + inner.length);
-      } else if (val.slice(Math.max(0, start - 2), start) === '**' && val.slice(end, end + 2) === '**') {
-        const nextVal = val.slice(0, start - 2) + selected + val.slice(end + 2);
-        applyTextareaMutation(nextVal, start - 2, end - 2);
+      } else if (isExactMarkerAround(start, end)) {
+        const nextVal = val.slice(0, start - mLen) + selected + val.slice(end + mLen);
+        applyTextareaMutation(nextVal, start - mLen, end - mLen);
       } else {
-        const wrapped = `**${selected}**`;
+        const wrapped = `${marker}${selected}${marker}`;
         const nextVal = val.slice(0, start) + wrapped + val.slice(end);
-        applyTextareaMutation(nextVal, start + 2, end + 2);
+        applyTextareaMutation(nextVal, start + mLen, end + mLen);
       }
     } else {
-      const placeholder = '粗体';
-      const nextVal = val.slice(0, start) + `**${placeholder}**` + val.slice(end);
-      applyTextareaMutation(nextVal, start + 2, start + 2 + placeholder.length);
+      const nextVal = val.slice(0, start) + `${marker}${placeholder}${marker}` + val.slice(end);
+      applyTextareaMutation(nextVal, start + mLen, start + mLen + placeholder.length);
     }
+  }
+
+  // Toolbar: B (wrap or unwrap **bold**)
+  boldToolBtn.addEventListener('click', () => {
+    wrapSelection('**', '粗体');
+  });
+
+  // Toolbar: I (wrap or unwrap *italic*)
+  italicToolBtn.addEventListener('click', () => {
+    wrapSelection('*', '斜体');
   });
 
   // Toolbar: 复制 (copy markdown to clipboard with toast)
@@ -698,6 +740,34 @@ export function mount(containerEl, ctx = {}) {
     } else {
       showToast('复制失败，请手动选中复制');
       announceStatus('复制失败');
+    }
+  });
+
+  // Toolbar: 导出 .md (download markdown file)
+  exportToolBtn.addEventListener('click', () => {
+    const content = localDraft;
+    if (!content.trim()) {
+      showToast('便签暂无内容可导出');
+      announceStatus('便签为空，暂无内容可导出');
+      return;
+    }
+    try {
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = getShanghaiDateKey(new Date());
+      a.href = url;
+      a.download = `xiaosonglu-memo-${stamp}.md`;
+      a.style.display = 'none';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`已导出 ${a.download} 📄`);
+      announceStatus('已导出 Markdown 便签文件');
+    } catch {
+      showToast('导出失败，请重试');
+      announceStatus('导出失败');
     }
   });
 
@@ -753,6 +823,23 @@ export function mount(containerEl, ctx = {}) {
   });
 
   textarea.addEventListener('keydown', (e) => {
+    // Ctrl/Cmd + B (Bold) & Ctrl/Cmd + I (Italic) markdown wrapping shortcuts
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
+      const lowerKey = typeof e.key === 'string' ? e.key.toLowerCase() : '';
+      if (lowerKey === 'b') {
+        if (isImeComposing(e) || isComposing) return;
+        e.preventDefault();
+        wrapSelection('**', '粗体');
+        return;
+      }
+      if (lowerKey === 'i') {
+        if (isImeComposing(e) || isComposing) return;
+        e.preventDefault();
+        wrapSelection('*', '斜体');
+        return;
+      }
+    }
+
     // Ctrl/Cmd + Enter toggles preview
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       if (isImeComposing(e) || isComposing) return;

@@ -488,7 +488,15 @@ export async function openPositionPopover(widgetId, triggerEl, gridEngine) {
   try {
     if (typeof popover.showPopover === 'function') {
       if (!popover.matches(':popover-open')) {
-        popover.showPopover();
+        if (triggerEl) {
+          try {
+            popover.showPopover({ source: triggerEl });
+          } catch (_) {
+            popover.showPopover();
+          }
+        } else {
+          popover.showPopover();
+        }
       }
     } else {
       popover.classList.add(':popover-open');

@@ -24,8 +24,14 @@
   // 长列表页与触屏设备优先保证滚动帧率：窄屏或粗指针不启动常驻逐帧环境动效。
   const useLiteMotion = () => window.innerWidth <= 768 || !isFinePointer();
 
-  // 主站桌面端旗舰光影系统（index.html 独占）启用时，让渡重复背景/微尘/水波/通用白光斑
+  // 主站桌面端旗舰光影系统（index.html / buttons / memes）启用时，让渡重复背景/微尘/水波/通用白光斑
   const hasLightingV2 = () => document.documentElement.dataset.lightingV2 === 'on';
+
+  // WCAG 2.2.2：常态光影切至静态模式时，全局静默装饰性动效（节日皮肤让位态不受影响）
+  const isLightingV2Static = () =>
+    hasLightingV2() &&
+    !document.documentElement.dataset.skin &&
+    document.documentElement.dataset.lightingMotion === 'static';
 
   // 桌面长列表滚动时冻结装饰层，停下来后恢复；不改变卡片样式。
   let scrolling = false;
@@ -66,7 +72,7 @@
   function initCard3DTilt() {
     if (useLiteMotion() || prefersReducedMotion()) return;
 
-    const isLightingV2Static = () =>
+    const isTiltStatic = () =>
       hasLightingV2() &&
       !document.documentElement.dataset.skin &&
       document.documentElement.dataset.lightingMotion === 'static';
@@ -75,6 +81,7 @@
     let cardRect = null;
     let rafId = null;
     let mousePos = { x: 0, y: 0 };
+    const settlingCards = new Map();
 
     function cancelPendingFrame() {
       if (rafId) {
@@ -83,10 +90,34 @@
       }
     }
 
+    function cancelCardSettle(card) {
+      if (!card) return;
+      const entry = settlingCards.get(card);
+      if (entry) {
+        clearTimeout(entry.timer);
+        if (typeof card.removeEventListener === 'function') {
+          card.removeEventListener('transitionend', entry.onEnd);
+        }
+        settlingCards.delete(card);
+      }
+      card.classList.remove('motion-tilt-settling');
+    }
+
+    function flushAllSettling() {
+      settlingCards.forEach((entry, card) => {
+        clearTimeout(entry.timer);
+        if (typeof card.removeEventListener === 'function') {
+          card.removeEventListener('transitionend', entry.onEnd);
+        }
+        card.classList.remove('motion-tilt-settling');
+      });
+      settlingCards.clear();
+    }
+
     function updateCardTransform() {
       rafId = null;
-      if (prefersReducedMotion() || isLightingV2Static()) {
-        clearActive();
+      if (prefersReducedMotion() || isTiltStatic()) {
+        clearActive(true);
         return;
       }
       if (!activeCard || !activeCard.isConnected) {
@@ -129,14 +160,16 @@
       }
     }
 
-    function resetCard(card) {
+    function resetCard(card, immediate = false) {
       if (!card) return;
+      cancelCardSettle(card);
+      const useSmoothSettle = !immediate && !prefersReducedMotion() && !isTiltStatic() && !scrolling;
       card.classList.remove('motion-tilt-active');
       card.style.setProperty('--card-trans-dur', '0.38s');
-      card.style.setProperty('--card-trans-ease', 'cubic-bezier(0.22, 1, 0.36, 1)');
+      card.style.setProperty('--card-trans-ease', 'var(--ease-spring-soft, cubic-bezier(0.22, 1, 0.36, 1))');
       card.style.transition = (hasLightingV2() && !document.documentElement.dataset.skin)
         ? ''
-        : 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease';
+        : 'transform 0.38s var(--ease-spring-soft, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 0.35s ease';
       card.style.setProperty('--tx', '0px');
       card.style.setProperty('--ty', '0px');
       card.style.setProperty('--tz', '0px');
@@ -144,13 +177,32 @@
       card.style.setProperty('--ry', '0deg');
       card.style.setProperty('--sc', '1');
       card.style.setProperty('--glare-opacity', '0');
+
+      if (useSmoothSettle) {
+        // 保留同构 perspective 3D 变换 380ms 完成弹性归位，避免立刻退回 transform: none 产生瞬跳
+        card.classList.add('motion-tilt-settling');
+        const finish = () => cancelCardSettle(card);
+        const onEnd = (e) => {
+          if (e && e.target !== card) return;
+          if (e && e.propertyName && e.propertyName !== 'transform') return;
+          finish();
+        };
+        if (typeof card.addEventListener === 'function') {
+          card.addEventListener('transitionend', onEnd);
+        }
+        const timer = setTimeout(finish, 400);
+        settlingCards.set(card, { timer, onEnd });
+      }
     }
 
-    function clearActive() {
+    function clearActive(immediate = false) {
       if (activeCard) {
-        resetCard(activeCard);
+        resetCard(activeCard, immediate);
         activeCard = null;
         cardRect = null;
+      }
+      if (immediate) {
+        flushAllSettling();
       }
       cancelPendingFrame();
     }
@@ -162,13 +214,13 @@
     }
 
     // 滚轮经过卡片时不要同步读取布局；先清除倾斜，下一次 mousemove 再重新测量。
-    window.addEventListener('scroll', clearActive, { passive: true });
+    window.addEventListener('scroll', () => clearActive(true), { passive: true });
     window.addEventListener('resize', updateActiveRect, { passive: true });
 
     document.addEventListener('mousemove', function (e) {
       if (scrolling || useLiteMotion()) return;
-      if (prefersReducedMotion() || isLightingV2Static()) {
-        clearActive();
+      if (prefersReducedMotion() || isTiltStatic()) {
+        clearActive(true);
         return;
       }
       const card = e.target && e.target.closest
@@ -176,12 +228,13 @@
         : null;
 
       if (!card) {
-        clearActive();
+        clearActive(false);
         return;
       }
 
       if (activeCard !== card) {
-        if (activeCard) resetCard(activeCard);
+        if (activeCard) resetCard(activeCard, false);
+        cancelCardSettle(card);
         cancelPendingFrame();
         activeCard = card;
         card.classList.add('motion-tilt-active');
@@ -203,16 +256,16 @@
       }
     }, { passive: true });
 
-    document.addEventListener('mouseleave', clearActive, { passive: true });
-    window.addEventListener('blur', clearActive, { passive: true });
+    document.addEventListener('mouseleave', () => clearActive(false), { passive: true });
+    window.addEventListener('blur', () => clearActive(true), { passive: true });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) clearActive();
+      if (document.hidden) clearActive(true);
     }, { passive: true });
     window.addEventListener('xsl-skin-changed', function () {
-      if (hasLightingV2() && !document.documentElement.dataset.skin) clearActive();
+      if (hasLightingV2() && !document.documentElement.dataset.skin) clearActive(true);
     });
     window.addEventListener('xsl-lighting-changed', function () {
-      if (isLightingV2Static()) clearActive();
+      if (isTiltStatic()) clearActive(true);
     });
   }
 
@@ -567,6 +620,8 @@
     const COLORS = ['#8a9a4e', '#6f7d3d', '#e8b890', '#b57d1c', '#f4ce62'];
     const XMAS_NOTES = ['❄', '✦', '★', '🎄', '♪'];
     const XMAS_COLORS = ['#d4af37', '#f2dc9b', '#fff5dc', '#9e2a2b', '#c9a227'];
+    const MIDAUTUMN_NOTES = ['♪', '♫', '🌕', '✦', '✨'];
+    const MIDAUTUMN_COLORS = ['#f5d57a', '#e8b94f', '#fff3c4', '#8aa0d6', '#d8a642'];
     const LIGHTING_NOTE_COLORS = {
       dawn: ['#5f8d9a', '#c9986b', '#7fa7b0'],
       noon: ['#6a8c52', '#a8b870', '#84a064'],
@@ -576,6 +631,7 @@
 
     setInterval(() => {
       if (document.hidden || scrolling || prefersReducedMotion() || useLiteMotion()) return;
+      if (isLightingV2Static()) return;
       const isPlaying = document.querySelector('.song-item.now-playing, .sound-btn.playing, .song-vinyl-wrap.spinning');
       if (!isPlaying) return;
 
@@ -584,12 +640,16 @@
 
       const rect = playerBar.getBoundingClientRect();
       const note = document.createElement('span');
-      const isChristmas = document.documentElement.dataset.skin === 'christmas';
-      const activeNotes = isChristmas ? XMAS_NOTES : NOTES;
-      const lightingPalette = (hasLightingV2() && !document.documentElement.dataset.skin)
+      const skin = document.documentElement.dataset.skin;
+      const isChristmas = skin === 'christmas';
+      const isMidautumn = skin === 'midautumn';
+      const activeNotes = isChristmas ? XMAS_NOTES : (isMidautumn ? MIDAUTUMN_NOTES : NOTES);
+      const lightingPalette = (hasLightingV2() && !skin)
         ? LIGHTING_NOTE_COLORS[document.documentElement.dataset.lightingTime]
         : null;
-      const activeColors = isChristmas ? XMAS_COLORS : (lightingPalette || COLORS);
+      const activeColors = isChristmas
+        ? XMAS_COLORS
+        : (isMidautumn ? MIDAUTUMN_COLORS : (lightingPalette || COLORS));
       note.className = 'ambient-melody-note';
       note.textContent = activeNotes[Math.floor(Math.random() * activeNotes.length)];
       note.style.color = activeColors[Math.floor(Math.random() * activeColors.length)];
@@ -612,13 +672,51 @@
   const SYMBOLS = ['★', '✦', '♥', '🌸', '✨', '🍃'];
   const XMAS_STAMP_COLORS = ['#d4af37', '#f2dc9b', '#fff5dc', '#9e2a2b', '#c9a227', '#e8d5a3'];
   const XMAS_STAMP_SYMBOLS = ['❄', '✦', '★', '🎄'];
+  const MIDAUTUMN_STAMP_COLORS = ['#f5d57a', '#e8b94f', '#fff3c4', '#4e6396', '#8aa0d6', '#d8a642'];
+  const MIDAUTUMN_STAMP_SYMBOLS = ['🥮', '🌕', '✦', '✨', '🌼'];
+  const LIGHTING_STAMP_PALETTES = {
+    dawn: {
+      colors: ['#3f7f92', '#df8542', '#709aa6', '#f5b876', '#a8cbd4', '#f8d2a8'],
+      symbols: ['✦', '★', '💧', '✨', '🌱'],
+      glow: '0 0 6px rgba(112, 154, 166, 0.36)'
+    },
+    noon: {
+      colors: ['#4d8036', '#d49a1e', '#84a064', '#b5d58f', '#f2d67c', '#6a8c52'],
+      symbols: ['★', '✦', '♥', '✨', '🍃'],
+      glow: '0 1px 4px rgba(77, 128, 54, 0.24)'
+    },
+    sunset: {
+      colors: ['#bd543c', '#e08a2a', '#d69d6e', '#f2a85c', '#e28f84', '#c98142'],
+      symbols: ['★', '✦', '♥', '✨', '🍂'],
+      glow: '0 0 6px rgba(224, 138, 42, 0.36)'
+    },
+    night: {
+      colors: ['#d49226', '#5a86b8', '#ffe59c', '#c4eeb2', '#8aa8d0', '#f6da9c'],
+      symbols: ['★', '✦', '🌙', '✨', '💫'],
+      glow: '0 0 6px rgba(212, 146, 38, 0.48)'
+    }
+  };
 
   function createStampBurst(x, y, count = 12) {
     if (prefersReducedMotion()) return;
+    if (isLightingV2Static()) return;
 
-    const isChristmas = document.documentElement.dataset.skin === 'christmas';
-    const activeColors = isChristmas ? XMAS_STAMP_COLORS : PASTEL_COLORS;
-    const activeSymbols = isChristmas ? XMAS_STAMP_SYMBOLS : SYMBOLS;
+    const skin = document.documentElement.dataset.skin;
+    const isChristmas = skin === 'christmas';
+    const isMidautumn = skin === 'midautumn';
+    const lightingPhase = (hasLightingV2() && !skin)
+      ? LIGHTING_STAMP_PALETTES[document.documentElement.dataset.lightingTime]
+      : null;
+
+    const activeColors = isChristmas
+      ? XMAS_STAMP_COLORS
+      : (isMidautumn ? MIDAUTUMN_STAMP_COLORS : (lightingPhase ? lightingPhase.colors : PASTEL_COLORS));
+    const activeSymbols = isChristmas
+      ? XMAS_STAMP_SYMBOLS
+      : (isMidautumn ? MIDAUTUMN_STAMP_SYMBOLS : (lightingPhase ? lightingPhase.symbols : SYMBOLS));
+    const activeGlow = isChristmas
+      ? '0 0 6px rgba(212, 175, 55, 0.5)'
+      : (isMidautumn ? '0 0 6px rgba(245, 213, 122, 0.52)' : (lightingPhase ? lightingPhase.glow : '0 1px 4px rgba(0,0,0,0.1)'));
 
     for (let i = 0; i < count; i++) {
       const particle = document.createElement('span');
@@ -634,9 +732,7 @@
         particle.style.width = `${size}px`;
         particle.style.height = `${size}px`;
         particle.style.backgroundColor = activeColors[Math.floor(Math.random() * activeColors.length)];
-        particle.style.boxShadow = isChristmas
-          ? '0 0 6px rgba(212, 175, 55, 0.5)'
-          : '0 1px 4px rgba(0,0,0,0.1)';
+        particle.style.boxShadow = activeGlow;
       }
 
       particle.style.left = `${x}px`;
@@ -808,13 +904,36 @@
       '喜欢这首歌的话，记得点亮小红心收藏起来呀！💖'
     ];
 
-    function syncCompanionSkinBadge() {
+    function syncCompanionSkinBadge(detail) {
       const badgeEl = companion.querySelector('.companion-badge');
       if (!badgeEl) return;
-      if (document.documentElement.dataset.skin === 'christmas') {
+      const skin = document.documentElement.dataset.skin;
+      if (skin === 'christmas') {
         badgeEl.textContent = '🎄';
         badgeEl.setAttribute('aria-label', '圣诞树');
-      } else if (badgeEl.textContent === '🎄') {
+        return;
+      }
+      if (skin === 'midautumn') {
+        badgeEl.textContent = '🥮';
+        badgeEl.setAttribute('aria-label', '中秋月饼');
+        return;
+      }
+      const weather = detail && detail.weather;
+      const time = (detail && detail.time) ||
+        (hasLightingV2() ? document.documentElement.dataset.lightingTime : '');
+      if (weather === 'rain') {
+        badgeEl.textContent = '🌧️';
+        badgeEl.setAttribute('aria-label', '雨天');
+      } else if (time === 'night') {
+        badgeEl.textContent = '🌙';
+        badgeEl.setAttribute('aria-label', '林夜');
+      } else if (time === 'sunset') {
+        badgeEl.textContent = '🌇';
+        badgeEl.setAttribute('aria-label', '暮金');
+      } else if (time === 'dawn') {
+        badgeEl.textContent = '🌅';
+        badgeEl.setAttribute('aria-label', '晨露');
+      } else {
         badgeEl.textContent = '🌱';
         badgeEl.removeAttribute('aria-label');
       }
@@ -861,8 +980,8 @@
         sessionStorage.setItem('xsl_companion_folded', 'false');
       }
 
-      // 果冻弹性跳跃与星光爆发（仅非减动效态播放）
-      if (!prefersReducedMotion()) {
+      // 果冻弹性跳跃与星光爆发（仅非减动效且非静态光影态播放）
+      if (!prefersReducedMotion() && !isLightingV2Static()) {
         pet.classList.remove('pet-bouncing');
         void pet.offsetWidth;
         pet.classList.add('pet-bouncing');
@@ -977,34 +1096,16 @@
       }
     }, 15000);
 
-    // ===== 监听节日皮肤切换联动 =====
-    window.addEventListener('xsl-skin-changed', syncCompanionSkinBadge);
+    // ===== 监听节日皮肤与自然光影四态切换联动 =====
+    window.addEventListener('xsl-skin-changed', () => syncCompanionSkinBadge());
+    window.addEventListener('xsl-lighting-changed', (e) => syncCompanionSkinBadge(e && e.detail));
 
     // ===== 监听时空光影系统联动 (Weather Ambience Linkage) =====
     window.addEventListener('xsl-ambience-changed', function (e) {
       if (!e.detail) return;
-      const badgeEl = companion.querySelector('.companion-badge');
-      if (document.documentElement.dataset.skin === 'christmas') {
-        if (badgeEl) {
-          badgeEl.textContent = '🎄';
-          badgeEl.setAttribute('aria-label', '圣诞树');
-        }
-        return;
-      }
-      const { time, weather, quote } = e.detail;
-      if (badgeEl) {
-        if (weather === 'rain') {
-          badgeEl.textContent = '🌧️';
-        } else if (time === 'night') {
-          badgeEl.textContent = '🌙';
-        } else if (time === 'sunset') {
-          badgeEl.textContent = '🌇';
-        } else if (time === 'dawn') {
-          badgeEl.textContent = '🌅';
-        } else {
-          badgeEl.textContent = '🌱';
-        }
-      }
+      syncCompanionSkinBadge(e.detail);
+      if (document.documentElement.dataset.skin) return;
+      const { quote } = e.detail;
       if (quote && !companion.classList.contains('companion-folded')) {
         showBubble(quote);
       }
@@ -1128,9 +1229,9 @@
     const playBtn = document.getElementById('fortunePlayBtn');
     playBtn.onclick = function () {
       closeFortuneCard(false);
-      createStampBurst(window.innerWidth / 2, window.innerHeight / 2, 16);
-      const scrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
-      const clickDelay = prefersReducedMotion() ? 0 : 300;
+      if (!isLightingV2Static()) createStampBurst(window.innerWidth / 2, window.innerHeight / 2, 16);
+      const scrollBehavior = isLightingV2Static() ? 'auto' : (prefersReducedMotion() ? 'auto' : 'smooth');
+      const clickDelay = (prefersReducedMotion() || isLightingV2Static()) ? 0 : 300;
 
       // 按钮墙：直接点击抽中的那枚按钮（播放对应按钮）
       if (chosenBtn) {
@@ -1159,7 +1260,7 @@
     };
 
     modal.classList.add('active');
-    createStampBurst(window.innerWidth / 2, window.innerHeight / 2, 8);
+    if (!isLightingV2Static()) createStampBurst(window.innerWidth / 2, window.innerHeight / 2, 8);
     if (playBtn && typeof playBtn.focus === 'function') {
       playBtn.focus({ preventScroll: true });
     }
@@ -1196,10 +1297,14 @@
       }
     }
 
-    // 监听播放状态（后台标签、减动效或缩窗移动端时跳过 DOM 查询）
+    window.addEventListener('xsl-lighting-changed', () => {
+      if (isLightingV2Static()) spectrum.classList.remove('active');
+    });
+
+    // 监听播放状态（后台标签、减动效、静态光影或缩窗移动端时跳过 DOM 查询）
     setInterval(() => {
       if (document.hidden) return;
-      if (prefersReducedMotion() || useLiteMotion()) {
+      if (prefersReducedMotion() || useLiteMotion() || isLightingV2Static()) {
         spectrum.classList.remove('active');
         return;
       }
@@ -1271,6 +1376,7 @@
   function initButtonShockwaves() {
     document.addEventListener('click', function (e) {
       if (prefersReducedMotion()) return;
+      if (isLightingV2Static()) return;
 
       // 1. 点击分类徽章盖章下压特效
       const catBadge = e.target.closest('.cat-badge');
@@ -1310,6 +1416,7 @@
       let sweepTimer = null;
       randomBtn.addEventListener('click', function () {
         if (prefersReducedMotion() || useLiteMotion()) return;
+        if (isLightingV2Static()) return;
         const allBtns = Array.from(document.querySelectorAll('.sound-btn'));
         if (allBtns.length < 2) return;
 
@@ -1323,7 +1430,7 @@
         const maxSweeps = 3;
         let lastTarget = null;
         sweepTimer = setInterval(() => {
-          if (prefersReducedMotion()) {
+          if (prefersReducedMotion() || isLightingV2Static()) {
             clearInterval(sweepTimer);
             sweepTimer = null;
             allBtns.forEach(b => b.classList.remove('roulette-sweep'));
@@ -1342,7 +1449,7 @@
             setTimeout(() => {
               if (lastTarget) {
                 lastTarget.classList.remove('roulette-sweep');
-                if (!prefersReducedMotion()) {
+                if (!prefersReducedMotion() && !isLightingV2Static()) {
                   const rect = lastTarget.getBoundingClientRect();
                   createStampBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
                 }

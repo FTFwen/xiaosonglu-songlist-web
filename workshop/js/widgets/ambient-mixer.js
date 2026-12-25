@@ -11,7 +11,7 @@
 
 import { store, TAB_ID, safeGetStorage, safeSetStorage } from '#core/store';
 import { audioHub } from '#core/audio-hub';
-import { announceStatus } from '#core/dialog-utils';
+import { announceStatus, showToast } from '#core/dialog-utils';
 
 const PREFS_KEY = 'xsl_ambient_prefs_v2';
 const RAMP_SEC = 0.4;
@@ -268,6 +268,10 @@ class AmbientMixerController {
     this.duckGain = null;
     this.trackGains = {};
     this.suspendTimer = null;
+    this.sleepEndAtEpochMs = null;
+    this.sleepDurationMin = 0;
+    this.sleepFading = false;
+    this.sleepTickTimer = null;
     this.listeners = new Set();
     this.startedByPomodoro = false;
 
@@ -316,15 +320,82 @@ class AmbientMixerController {
     return activeTracks.length === 1 ? activeTracks[0].id : null;
   }
 
+  _clearSleepTimer() {
+    if (this.sleepTickTimer !== null) {
+      window.clearInterval(this.sleepTickTimer);
+      this.sleepTickTimer = null;
+    }
+    this.sleepEndAtEpochMs = null;
+    this.sleepDurationMin = 0;
+    this.sleepFading = false;
+  }
+
+  _tickSleepTimer() {
+    if (!this.sleepEndAtEpochMs) {
+      this._clearSleepTimer();
+      return;
+    }
+    const remainingMs = this.sleepEndAtEpochMs - Date.now();
+    if (remainingMs <= 0) {
+      this._clearSleepTimer();
+      this.mute(300);
+      showToast('白噪音定时已到，已轻柔淡出静音 🌙');
+      announceStatus('白噪音定时关闭已完成');
+      return;
+    }
+    // Smooth Web Audio gain fade-out during the final 10 seconds
+    if (remainingMs <= 10_000 && !this.sleepFading) {
+      this.sleepFading = true;
+      if (this.audioCtx && this.masterGain && this.isActive()) {
+        rampParam(this.masterGain.gain, 0, this.audioCtx, Math.max(1, remainingMs / 1000));
+      }
+    }
+    this._emit();
+  }
+
+  setSleepTimer(minutes) {
+    const mins = Math.round(Number(minutes) || 0);
+    if (mins <= 0 || mins === this.sleepDurationMin) {
+      const wasActive = Boolean(this.sleepEndAtEpochMs);
+      const wasFading = this.sleepFading;
+      this._clearSleepTimer();
+      if (wasFading && this.isActive()) {
+        this._applyAudioState(400);
+      }
+      this._emit();
+      if (wasActive) {
+        announceStatus('已取消白噪音睡眠定时');
+      }
+      return;
+    }
+
+    this._clearSleepTimer();
+    if (!this.isActive()) {
+      this.unmute();
+    }
+    this.sleepDurationMin = mins;
+    this.sleepEndAtEpochMs = Date.now() + mins * 60_000;
+    this.sleepFading = false;
+    this.sleepTickTimer = window.setInterval(() => this._tickSleepTimer(), 1000);
+    this._emit();
+    showToast(`已设 ${mins} 分钟后淡出静音 🌙`);
+    announceStatus(`白噪音将在 ${mins} 分钟后淡出静音`);
+  }
+
   isActive() {
     return !this.state.muted && this.state.masterVolume > 0.001 && this._hasAnyNonZeroTrack();
   }
 
   getState() {
+    const sleepRemainingMs = this.sleepEndAtEpochMs
+      ? Math.max(0, this.sleepEndAtEpochMs - Date.now())
+      : 0;
     return {
       ...this.state,
       active: this.isActive(),
       soloTrackId: this._getSoloTrackId(),
+      sleepDurationMin: this.sleepDurationMin,
+      sleepRemainingMs,
       tracks: { ...this.state.tracks },
     };
   }
@@ -595,7 +666,9 @@ class AmbientMixerController {
 
   mute(fadeMs = 400) {
     this.startedByPomodoro = false;
+    this._clearSleepTimer();
     if (this.state.muted && (!this.audioCtx || this.audioCtx.state === 'suspended')) {
+      this._emit();
       return;
     }
     this.state.muted = true;
@@ -638,6 +711,7 @@ class AmbientMixerController {
       }
     } else if (!this._hasAnyNonZeroTrack()) {
       this.state.muted = true;
+      this._clearSleepTimer();
     }
 
     this._applyAudioState(400);
@@ -760,6 +834,7 @@ class AmbientMixerController {
     this.state.masterVolume = clamped;
     if (clamped <= 0.001) {
       this.state.muted = true;
+      this._clearSleepTimer();
     } else {
       this.lastNonZeroMaster = clamped;
       if (this.state.muted) {
@@ -806,6 +881,15 @@ class AmbientMixerController {
 
 export const ambientMixer = new AmbientMixerController();
 
+const SLEEP_PRESETS = Object.freeze([15, 30, 60]);
+
+function formatSleepCountdown(ms) {
+  const totalSec = Math.ceil(Math.max(0, ms) / 1000);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
 export function mount(containerEl, ctx = {}) {
   const widgetUid = ctx.widgetId || 'ambient-w';
   let destroyed = false;
@@ -840,6 +924,10 @@ export function mount(containerEl, ctx = {}) {
   duckBadge.title = '播歌时已自动压低 35%';
   duckBadge.hidden = true;
 
+  const sleepCountdownBadge = document.createElement('span');
+  sleepCountdownBadge.className = 'ambient-sleep-badge btn-nowrap tabular-nums';
+  sleepCountdownBadge.hidden = true;
+
   const powerBtn = document.createElement('button');
   powerBtn.type = 'button';
   powerBtn.className = 'ambient-power-btn btn-nowrap';
@@ -847,7 +935,7 @@ export function mount(containerEl, ctx = {}) {
     ambientMixer.toggleMute();
   });
 
-  headerRight.append(duckBadge, powerBtn);
+  headerRight.append(duckBadge, sleepCountdownBadge, powerBtn);
   header.append(titleGroup, headerRight);
 
   // 3 Preset pills
@@ -921,7 +1009,7 @@ export function mount(containerEl, ctx = {}) {
 
   masterRow.append(masterMuteBtn, masterSlider, masterValSpan);
 
-  // 4 Track sliders with interactive mute/solo track-label buttons
+  // 4 Track sliders with clean mute button + dedicated S (Solo) pill + subtle wave dot
   const tracksWrap = document.createElement('div');
   tracksWrap.className = 'ambient-tracks grid-widget-scroll';
 
@@ -935,25 +1023,31 @@ export function mount(containerEl, ctx = {}) {
     const labelBtn = document.createElement('button');
     labelBtn.type = 'button';
     labelBtn.className = 'ambient-track-label btn-nowrap';
-    labelBtn.title = `${track.name}：单击静音/恢复 · Alt+单击或双击独奏`;
-    labelBtn.setAttribute('aria-label', `${track.name}，单击静音或恢复，Alt加单击或双击独奏`);
+    labelBtn.title = `${track.name}：点击静音或恢复`;
+    labelBtn.setAttribute('aria-label', `${track.name}，点击静音或恢复`);
+
+    const waveDot = document.createElement('span');
+    waveDot.className = 'ambient-wave-dot';
+    waveDot.setAttribute('aria-hidden', 'true');
 
     const nameSpan = document.createElement('span');
     nameSpan.className = 'ambient-track-name';
     nameSpan.textContent = track.name;
-    labelBtn.append(createTrackIconSvg(track.id), nameSpan);
+    labelBtn.append(createTrackIconSvg(track.id), nameSpan, waveDot);
 
-    labelBtn.addEventListener('click', (e) => {
-      if (e.altKey) {
-        e.preventDefault();
-        ambientMixer.soloTrack(track.id);
-        return;
-      }
+    // Single click toggles track mute cleanly (no conflicting dblclick!)
+    labelBtn.addEventListener('click', () => {
       ambientMixer.toggleTrackMute(track.id);
     });
 
-    labelBtn.addEventListener('dblclick', (e) => {
-      e.preventDefault();
+    const soloBtn = document.createElement('button');
+    soloBtn.type = 'button';
+    soloBtn.className = 'ambient-solo-btn btn-nowrap';
+    soloBtn.textContent = 'S';
+    soloBtn.title = `独奏 ${track.name}`;
+    soloBtn.setAttribute('aria-label', `独奏 ${track.name}`);
+    soloBtn.setAttribute('aria-pressed', 'false');
+    soloBtn.addEventListener('click', () => {
       ambientMixer.soloTrack(track.id);
     });
 
@@ -976,14 +1070,41 @@ export function mount(containerEl, ctx = {}) {
       ambientMixer.setTrack(track.id, pct / 100);
     });
 
-    row.append(labelBtn, slider, valSpan);
+    row.append(labelBtn, soloBtn, slider, valSpan);
     tracksWrap.append(row);
-    trackControls.set(track.id, { row, labelBtn, slider, valSpan });
+    trackControls.set(track.id, { row, labelBtn, soloBtn, slider, valSpan });
   }
 
-  // Footer: Auto-ducking checkbox
+  // Footer: Sleep timer pills (15/30/60m) + Auto-ducking checkbox
   const footer = document.createElement('div');
   footer.className = 'ambient-footer hide-when-compact';
+
+  const sleepGroup = document.createElement('div');
+  sleepGroup.className = 'ambient-sleep-group';
+  sleepGroup.setAttribute('role', 'group');
+  sleepGroup.setAttribute('aria-label', '定时淡出关闭');
+
+  const sleepLabel = document.createElement('span');
+  sleepLabel.className = 'ambient-sleep-label btn-nowrap';
+  sleepLabel.textContent = '定时';
+  sleepGroup.append(sleepLabel);
+
+  const sleepBtns = new Map();
+  for (const mins of SLEEP_PRESETS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ambient-sleep-btn btn-nowrap tabular-nums';
+    btn.textContent = `${mins}m`;
+    btn.dataset.minutes = String(mins);
+    btn.title = `${mins} 分钟后淡出静音`;
+    btn.setAttribute('aria-label', `${mins} 分钟睡眠定时`);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => {
+      ambientMixer.setSleepTimer(mins);
+    });
+    sleepBtns.set(mins, btn);
+    sleepGroup.append(btn);
+  }
 
   const duckId = `${widgetUid}-duck`;
   const duckLabel = document.createElement('label');
@@ -999,10 +1120,11 @@ export function mount(containerEl, ctx = {}) {
   });
 
   const duckText = document.createElement('span');
-  duckText.textContent = '播歌时自动压低 35%';
+  duckText.textContent = '播歌压低';
+  duckLabel.title = '播歌时自动压低 35%';
 
   duckLabel.append(duckCheckbox, duckText);
-  footer.append(duckLabel);
+  footer.append(sleepGroup, duckLabel);
 
   root.append(header, presetsRow, masterRow, tracksWrap, footer);
   containerEl.replaceChildren(root);
@@ -1021,6 +1143,18 @@ export function mount(containerEl, ctx = {}) {
 
     duckBadge.hidden = !(s.active && s.ducked && s.autoDucking);
     duckCheckbox.checked = s.autoDucking;
+
+    const hasSleep = s.sleepRemainingMs > 0;
+    sleepCountdownBadge.hidden = !hasSleep;
+    if (hasSleep) {
+      sleepCountdownBadge.textContent = `🌙 ${formatSleepCountdown(s.sleepRemainingMs)}`;
+      sleepCountdownBadge.title = `剩余 ${formatSleepCountdown(s.sleepRemainingMs)} 后淡出静音`;
+    }
+    for (const [mins, btn] of sleepBtns) {
+      const isSelected = hasSleep && s.sleepDurationMin === mins;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    }
 
     // Master volume sync
     const masterPct = Math.round((s.masterVolume || 0) * 100);
@@ -1059,6 +1193,9 @@ export function mount(containerEl, ctx = {}) {
       ctrl.labelBtn.classList.toggle('is-active', isTrackActive);
       ctrl.labelBtn.classList.toggle('is-solo', isSolo);
       ctrl.labelBtn.setAttribute('aria-pressed', isTrackActive ? 'true' : 'false');
+      ctrl.soloBtn.classList.toggle('is-solo', isSolo);
+      ctrl.soloBtn.setAttribute('aria-pressed', isSolo ? 'true' : 'false');
+      ctrl.soloBtn.title = isSolo ? `取消独奏 ${track.name}` : `独奏 ${track.name}`;
 
       if (document.activeElement !== ctrl.slider) {
         ctrl.slider.value = String(pct);

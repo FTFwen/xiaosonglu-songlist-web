@@ -11,6 +11,12 @@
    - Three-tier .badge-adaptive contrast protection
    ========================================================================== */
 
+@property --ptr-rim-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 @layer tokens {
   :root {
     color-scheme: light dark;
@@ -273,7 +279,7 @@
       inset 0 1px 0 rgb(255 255 248 / 0.88),
       inset 0 -1px 0 rgb(186 212 156 / 0.22);
     --specular-rim: linear-gradient(
-      158deg var(--in-oklab),
+      var(--light-angle, 158deg) var(--in-oklab),
       rgb(255 255 244 / 0.9) 0%,
       rgb(58 82 44 / 0.12) 48%,
       rgb(214 234 186 / 0.44) 100%
@@ -371,7 +377,7 @@
         inset 0 1px 0 light-dark(rgb(255 255 248 / 0.88), rgb(236 248 220 / 0.2)),
         inset 0 -1px 0 light-dark(rgb(186 212 156 / 0.22), rgb(0 0 0 / 0.36));
       --specular-rim: linear-gradient(
-        158deg var(--in-oklab),
+        var(--light-angle, 158deg) var(--in-oklab),
         light-dark(rgb(255 255 244 / 0.9), rgb(212 234 176 / 0.44)) 0%,
         light-dark(rgb(58 82 44 / 0.12), rgb(180 212 142 / 0.14)) 48%,
         light-dark(rgb(214 234 186 / 0.44), rgb(180 212 142 / 0.24)) 100%
@@ -435,7 +441,7 @@
       inset 0 1px 0 rgb(255 246 234 / 0.86),
       inset 0 -1px 0 rgb(166 208 218 / 0.24);
     --specular-rim: linear-gradient(
-      122deg var(--in-oklab),
+      var(--light-angle, 122deg) var(--in-oklab),
       rgb(255 238 216 / 0.88) 0%,
       rgb(62 96 108 / 0.13) 48%,
       rgb(186 222 232 / 0.5) 100%
@@ -531,7 +537,7 @@
         inset 0 1px 0 light-dark(rgb(255 246 234 / 0.86), rgb(226 244 248 / 0.2)),
         inset 0 -1px 0 light-dark(rgb(166 208 218 / 0.24), rgb(0 0 0 / 0.36));
       --specular-rim: linear-gradient(
-        122deg var(--in-oklab),
+        var(--light-angle, 122deg) var(--in-oklab),
         light-dark(rgb(255 238 216 / 0.88), rgb(255 224 190 / 0.44)) 0%,
         light-dark(rgb(62 96 108 / 0.13), rgb(159 208 221 / 0.16)) 48%,
         light-dark(rgb(186 222 232 / 0.5), rgb(159 208 221 / 0.3)) 100%
@@ -595,7 +601,7 @@
       inset 0 1px 0 rgb(255 240 216 / 0.86),
       inset 0 -1px 0 rgb(232 184 168 / 0.24);
     --specular-rim: linear-gradient(
-      232deg var(--in-oklab),
+      var(--light-angle, 232deg) var(--in-oklab),
       rgb(255 224 166 / 0.88) 0%,
       rgb(124 84 82 / 0.14) 48%,
       rgb(246 196 168 / 0.44) 100%
@@ -691,7 +697,7 @@
         inset 0 1px 0 light-dark(rgb(255 240 216 / 0.86), rgb(255 228 202 / 0.2)),
         inset 0 -1px 0 light-dark(rgb(232 184 168 / 0.24), rgb(0 0 0 / 0.38));
       --specular-rim: linear-gradient(
-        232deg var(--in-oklab),
+        var(--light-angle, 232deg) var(--in-oklab),
         light-dark(rgb(255 224 166 / 0.88), rgb(255 210 156 / 0.48)) 0%,
         light-dark(rgb(124 84 82 / 0.14), rgb(240 182 142 / 0.16)) 48%,
         light-dark(rgb(246 196 168 / 0.44), rgb(240 182 142 / 0.28)) 100%
@@ -870,21 +876,22 @@
     --border-strong: rgb(186 144 78 / 0.56);
     --scrollbar-thumb: rgb(61 84 110 / 0.38);
 
-    /* 1px Warm Lantern-Gold Specular Rim & Cozy Lamp-Lit Sheen */
+    /* 1px Warm Lantern-Gold Specular Rim & Luminous Lamp-Lit Washi Sheen */
     --glass-top-sheen: linear-gradient(
       176deg,
-      rgb(255 252 242 / 0.62) 0%,
-      rgb(246 226 176 / 0.18) 30%,
-      transparent 58%
+      rgb(255 252 242 / 0.66) 0%,
+      rgb(248 228 178 / 0.24) 32%,
+      transparent 60%
     );
     --glass-inner-glow:
-      inset 0 1px 0 rgb(255 253 246 / 0.88),
-      inset 0 -1px 0 rgb(186 144 78 / 0.16);
+      inset 0 1px 0 rgb(255 253 246 / 0.92),
+      inset 0 0 18px rgb(246 214 148 / 0.14),
+      inset 0 -1px 0 rgb(186 144 78 / 0.22);
     --specular-rim: linear-gradient(
-      148deg var(--in-oklab),
-      rgb(240 202 128 / 0.78) 0%,
+      var(--light-angle, 148deg) var(--in-oklab),
+      rgb(246 210 136 / 0.86) 0%,
       rgb(61 84 110 / 0.18) 48%,
-      rgb(228 194 134 / 0.44) 100%
+      rgb(234 198 136 / 0.52) 100%
     );
     --ptr-gleam-color: rgb(252 232 178 / 0.34);
     --ptr-caustic-accent: rgb(201 148 66 / 0.16);

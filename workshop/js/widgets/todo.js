@@ -182,7 +182,22 @@ export function mount(containerEl, ctx = {}) {
   clearDoneBtn.setAttribute('aria-label', '清理已完成待办');
   clearDoneBtn.hidden = true;
 
-  headerActions.append(filterBar, clearDoneBtn);
+  const mitOnlyBtn = document.createElement('button');
+  mitOnlyBtn.type = 'button';
+  mitOnlyBtn.className = 'widget-icon-btn todo-mit-only-btn btn-nowrap';
+  mitOnlyBtn.textContent = '仅主焦';
+  mitOnlyBtn.title = '切换仅显示今日主焦模式';
+  mitOnlyBtn.setAttribute('aria-pressed', currentViewPrefs.compactMitOnly ? 'true' : 'false');
+  mitOnlyBtn.addEventListener('click', () => {
+    const nextCompact = !Boolean(currentViewPrefs.compactMitOnly);
+    currentViewPrefs = { ...currentViewPrefs, compactMitOnly: nextCompact };
+    ctx.setViewPrefs?.({ compactMitOnly: nextCompact });
+    editingItemId = null;
+    renderAll(lastState);
+    announceStatus(nextCompact ? '已切换为仅显示今日主焦' : '已展开完整待办清单');
+  });
+
+  headerActions.append(filterBar, clearDoneBtn, mitOnlyBtn);
   header.append(titleWrap, headerActions);
 
   // Ultra-thin completion progress hairline
@@ -626,14 +641,38 @@ export function mount(containerEl, ctx = {}) {
   });
 
   clearDoneBtn.addEventListener('click', () => {
+    const snapshot = normalizeTodos(store.getState()?.userData?.todos);
+    const removedCompleted = snapshot.items
+      .map((item, idx) => ({ item: { ...item }, idx }))
+      .filter((entry) => entry.item.done);
+    if (removedCompleted.length === 0) return;
+
     editingItemId = null;
     mutateTodos(
       (cur) => ({
         ...cur,
         items: cur.items.filter((i) => !i.done),
       }),
-      { checkCelebrate: false, announce: '已清理已完成待办' }
+      { checkCelebrate: false, announce: `已清理 ${removedCompleted.length} 条已完成待办` }
     );
+    showToast(`已清理 ${removedCompleted.length} 条已完成待办`, {
+      actionLabel: '撤销',
+      onAction: () => {
+        mutateTodos(
+          (cur) => {
+            const existingIds = new Set(cur.items.map((x) => x.id));
+            const next = [...cur.items];
+            for (const entry of removedCompleted) {
+              if (existingIds.has(entry.item.id)) continue;
+              const insertAt = Math.min(entry.idx, next.length);
+              next.splice(insertAt, 0, entry.item);
+            }
+            return { ...cur, items: next.slice(0, MAX_TODO_ITEMS) };
+          },
+          { checkCelebrate: false, announce: `已恢复 ${removedCompleted.length} 条已完成待办` }
+        );
+      },
+    });
   });
 
   function startInlineEdit(itemId) {
@@ -821,16 +860,35 @@ export function mount(containerEl, ctx = {}) {
         delBtn.title = '删除待办';
         delBtn.setAttribute('aria-label', `删除待办：${item.text}`);
         delBtn.addEventListener('click', () => {
+          const snapshotTodos = normalizeTodos(store.getState()?.userData?.todos);
+          const removedIndex = snapshotTodos.items.findIndex((x) => x.id === item.id);
+          const removedItem = { ...item };
+          // Deleting the last active item MUST NOT fire celebration
           mutateTodos(
             (cur) => ({
               ...cur,
               items: cur.items.filter((x) => x.id !== item.id),
             }),
             {
-              checkCelebrate: !item.done,
+              checkCelebrate: false,
               announce: `已删除待办：${item.text}`,
             }
           );
+          showToast(`已删除「${truncateLabel(removedItem.text, 16)}」`, {
+            actionLabel: '撤销',
+            onAction: () => {
+              mutateTodos(
+                (cur) => {
+                  if (cur.items.some((x) => x.id === removedItem.id)) return cur;
+                  const next = [...cur.items];
+                  const insertAt = removedIndex >= 0 ? Math.min(removedIndex, next.length) : 0;
+                  next.splice(insertAt, 0, removedItem);
+                  return { ...cur, items: next.slice(0, MAX_TODO_ITEMS) };
+                },
+                { checkCelebrate: false, announce: `已撤销删除：${removedItem.text}` }
+              );
+            },
+          });
         });
 
         actionsWrap.append(editBtn, delBtn);
@@ -882,6 +940,9 @@ export function mount(containerEl, ctx = {}) {
 
     filterBar.hidden = compactOnly;
     clearDoneBtn.hidden = compactOnly || doneRegularCount === 0;
+    mitOnlyBtn.classList.toggle('is-active', compactOnly);
+    mitOnlyBtn.setAttribute('aria-pressed', compactOnly ? 'true' : 'false');
+    mitOnlyBtn.title = compactOnly ? '展开完整待办清单' : '切换仅显示今日主焦模式';
 
     // MIT & rollover single-strip state
     const hasMit = Boolean(todos.mit.text.trim());
@@ -914,7 +975,7 @@ export function mount(containerEl, ctx = {}) {
     if (compactOnly) {
       compactSummaryText.textContent =
         activeRegularCount > 0
-          ? `另含 ${activeRegularCount} 条普通待办 · 拉大卡片可展开清单`
+          ? `另含 ${activeRegularCount} 条普通待办 · 点击「仅主焦」可展开清单`
           : todos.items.length > 0
             ? '普通待办已全部完成 ✨'
             : '今日轻装，聚焦一件事 🍃';

@@ -722,7 +722,14 @@ function atomicMoveNode(parent, node, refNode) {
   const openPopovers = [];
   node.querySelectorAll('[popover]').forEach((pop) => {
     try {
-      if (pop.matches(':popover-open')) openPopovers.push(pop);
+      if (pop.matches(':popover-open')) {
+        const invoker = pop.id
+          ? node.querySelector(
+              `[popovertarget="${typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(pop.id) : pop.id}"]`
+            )
+          : null;
+        openPopovers.push({ pop, invoker });
+      }
     } catch (_) {}
   });
 
@@ -732,10 +739,18 @@ function atomicMoveNode(parent, node, refNode) {
     sc.scrollTop = top;
     sc.scrollLeft = left;
   }
-  for (const pop of openPopovers) {
+  for (const { pop, invoker } of openPopovers) {
     try {
       if (typeof pop.showPopover === 'function' && !pop.matches(':popover-open')) {
-        pop.showPopover();
+        if (invoker) {
+          try {
+            pop.showPopover({ source: invoker });
+          } catch (_) {
+            pop.showPopover();
+          }
+        } else {
+          pop.showPopover();
+        }
       }
     } catch (_) {}
   }
@@ -834,6 +849,7 @@ export class GridEngine {
     // Lazy-loaded importmap dependencies
     this._deps = {
       store: opts.store || null,
+      lightingEngine: opts.lightingEngine || null,
       dialogUtils: opts.dialogUtils || null,
       registry: opts.registry || null,
       smartStack: opts.smartStack || null,
@@ -845,6 +861,7 @@ export class GridEngine {
     // Visual overlays managed inside gridEl
     this._dotOverlayEl = null;
     this._ghostEl = null;
+    this._resizeHudEl = null;
     this._snapGuideXEl = null;
     this._snapGuideYEl = null;
     this._emptyCardEl = null;
@@ -859,6 +876,8 @@ export class GridEngine {
     this._ptrRafId = null;
     this._pendingPtr = null;
     this._activePtrSurface = null;
+    this._activePtrRect = null;
+    this._activePtrRectTs = 0;
 
     // Native [popover="auto"] context menu & cursor anchor
     this._ctxAnchorEl = null;
@@ -930,6 +949,14 @@ export class GridEngine {
       this.gridEl.appendChild(this._ghostEl);
     }
 
+    if (!this._resizeHudEl) {
+      this._resizeHudEl = document.createElement('div');
+      this._resizeHudEl.className = 'grid-resize-hud';
+      this._resizeHudEl.setAttribute('aria-hidden', 'true');
+      this._resizeHudEl.hidden = true;
+      this.gridEl.appendChild(this._resizeHudEl);
+    }
+
     if (!this._snapGuideXEl) {
       this._snapGuideXEl = document.createElement('div');
       this._snapGuideXEl.className = 'snap-guide-line is-vertical';
@@ -992,15 +1019,18 @@ export class GridEngine {
       }
     };
 
-    // Single passive pointermove throttled via RAF for Liquid Glass specular glow (--ptr-x / --ptr-y)
+    // Single passive pointermove throttled via shared LightingEngine RAF (fallback to local RAF)
     const onGridPointerMove = (e) => {
-      if (prefersReducedMotion() || isMotionPaused()) {
+      if (prefersReducedMotion() || isMotionPaused() || document.documentElement.dataset.skin) {
         this._clearPointerGlow();
         return;
       }
       if (this._drag?.movedBeyondThreshold) return;
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       this._pendingPtr = { clientX: e.clientX, clientY: e.clientY, target: e.target };
+      if (this._deps.lightingEngine?.isCanvasLoopActive?.()) {
+        return;
+      }
       if (!this._ptrRafId) {
         this._ptrRafId = requestAnimationFrame(() => {
           this._ptrRafId = null;
@@ -1013,9 +1043,24 @@ export class GridEngine {
       this._clearPointerGlow();
     };
 
+    const onPtrViewportInvalidate = () => {
+      this._activePtrRect = null;
+      this._activePtrRectTs = 0;
+    };
+
+    if (typeof this._deps.lightingEngine?.setPointerFlushHook === 'function') {
+      this._deps.lightingEngine.setPointerFlushHook(() => {
+        if (this._pendingPtr) {
+          this._flushPointerGlow();
+        }
+      });
+    }
+
     this.gridEl.addEventListener('pointerdown', onPointerDown);
     this.gridEl.addEventListener('pointermove', onGridPointerMove, { passive: true });
     this.gridEl.addEventListener('pointerleave', onGridPointerLeave, { passive: true });
+    window.addEventListener('resize', onPtrViewportInvalidate, { passive: true });
+    window.addEventListener('scroll', onPtrViewportInvalidate, { passive: true, capture: true });
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerCancel);
@@ -1023,9 +1068,12 @@ export class GridEngine {
     this.gridEl.addEventListener('contextmenu', onContextMenu);
 
     this._cleanups.push(
+      () => this._deps.lightingEngine?.setPointerFlushHook?.(null),
       () => this.gridEl.removeEventListener('pointerdown', onPointerDown),
       () => this.gridEl.removeEventListener('pointermove', onGridPointerMove),
       () => this.gridEl.removeEventListener('pointerleave', onGridPointerLeave),
+      () => window.removeEventListener('resize', onPtrViewportInvalidate),
+      () => window.removeEventListener('scroll', onPtrViewportInvalidate, true),
       () => window.removeEventListener('pointermove', onPointerMove),
       () => window.removeEventListener('pointerup', onPointerUp),
       () => window.removeEventListener('pointercancel', onPointerCancel),
@@ -1037,7 +1085,7 @@ export class GridEngine {
   _flushPointerGlow() {
     const pt = this._pendingPtr;
     this._pendingPtr = null;
-    if (!pt || this._destroyed || prefersReducedMotion() || isMotionPaused()) {
+    if (!pt || this._destroyed || prefersReducedMotion() || isMotionPaused() || document.documentElement.dataset.skin) {
       this._clearPointerGlow();
       return;
     }
@@ -1045,11 +1093,22 @@ export class GridEngine {
     if (this._activePtrSurface && this._activePtrSurface !== surface) {
       delete this._activePtrSurface.dataset.ptrActive;
       this._activePtrSurface = null;
+      this._activePtrRect = null;
+      this._activePtrRectTs = 0;
     }
     if (!surface || !this.gridEl.contains(surface)) return;
 
-    const rect = surface.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
+    const now = typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now();
+    if (
+      this._activePtrSurface !== surface ||
+      !this._activePtrRect ||
+      now - (this._activePtrRectTs || 0) > 250
+    ) {
+      this._activePtrRect = surface.getBoundingClientRect();
+      this._activePtrRectTs = now;
+    }
+    const rect = this._activePtrRect;
+    if (!rect || rect.width <= 0 || rect.height <= 0) return;
     const px = Math.max(0, Math.min(100, ((pt.clientX - rect.left) / rect.width) * 100));
     const py = Math.max(0, Math.min(100, ((pt.clientY - rect.top) / rect.height) * 100));
     surface.style.setProperty('--ptr-x', `${px.toFixed(1)}%`);
@@ -1064,6 +1123,8 @@ export class GridEngine {
       this._ptrRafId = null;
     }
     this._pendingPtr = null;
+    this._activePtrRect = null;
+    this._activePtrRectTs = 0;
     if (this._activePtrSurface) {
       delete this._activePtrSurface.dataset.ptrActive;
       this._activePtrSurface = null;
@@ -1788,6 +1849,12 @@ export class GridEngine {
         this._applyWidgetCoords(this._ghostEl, drag.originRect);
         this._ghostEl.dataset.dropValid = 'true';
       }
+      if (drag.mode === 'resize' && this._resizeHudEl) {
+        this._applyWidgetCoords(this._resizeHudEl, drag.originRect);
+        this._resizeHudEl.textContent = `${drag.originRect.w} × ${drag.originRect.h}`;
+        this._resizeHudEl.dataset.valid = 'true';
+        this._resizeHudEl.hidden = false;
+      }
     }
 
     const intentDx = e.clientX - drag.lastClientX || dxPx;
@@ -1889,13 +1956,21 @@ export class GridEngine {
     const result = resolveResize(drag.baseLayout, drag.widgetId, { w: rawW, h: rawH }, supportedSpans);
     drag.lastResult = result;
 
+    const hudRect = result.valid
+      ? result.rect
+      : clampRect({ x: drag.originRect.x, y: drag.originRect.y, w: rawW, h: rawH });
+
     if (this._ghostEl) {
       this._ghostEl.hidden = false;
-      const ghostRect = result.valid
-        ? result.rect
-        : clampRect({ x: drag.originRect.x, y: drag.originRect.y, w: rawW, h: rawH });
-      this._applyWidgetCoords(this._ghostEl, ghostRect);
+      this._applyWidgetCoords(this._ghostEl, hudRect);
       this._ghostEl.dataset.dropValid = result.valid ? 'true' : 'false';
+    }
+
+    if (this._resizeHudEl) {
+      this._applyWidgetCoords(this._resizeHudEl, hudRect);
+      this._resizeHudEl.textContent = `${hudRect.w} × ${hudRect.h}`;
+      this._resizeHudEl.dataset.valid = result.valid ? 'true' : 'false';
+      this._resizeHudEl.hidden = false;
     }
 
     this.previewLayout(result.valid ? result.widgets : drag.baseLayout, null);
@@ -1966,6 +2041,10 @@ export class GridEngine {
     if (this._ghostEl) {
       this._ghostEl.hidden = true;
       delete this._ghostEl.dataset.dropValid;
+    }
+    if (this._resizeHudEl) {
+      this._resizeHudEl.hidden = true;
+      delete this._resizeHudEl.dataset.valid;
     }
   }
 
@@ -2787,9 +2866,11 @@ export class GridEngine {
     }
     this._cleanups = [];
     this._ghostEl?.remove();
+    this._resizeHudEl?.remove();
     this._snapGuideXEl?.remove();
     this._snapGuideYEl?.remove();
     this._ghostEl = null;
+    this._resizeHudEl = null;
     this._snapGuideXEl = null;
     this._snapGuideYEl = null;
   }

@@ -146,11 +146,16 @@ export function mount(containerEl, ctx = {}) {
   backdropImg.decoding = 'async';
   backdropImg.loading = 'eager';
 
+  // Shimmer loading skeleton shown until first artwork finishes decoding
+  const skeletonEl = document.createElement('div');
+  skeletonEl.className = 'art-skeleton xsl-shimmer';
+  skeletonEl.setAttribute('aria-hidden', 'true');
+
   // Clickable slide layer opening shared HD Lightbox
   const slideLayerBtn = document.createElement('button');
   slideLayerBtn.type = 'button';
   slideLayerBtn.className = 'art-slide-layer';
-  slideLayerBtn.setAttribute('aria-label', '点击放大欣赏高清原图');
+  slideLayerBtn.setAttribute('aria-label', '点击放大欣赏高清原图（空格键可暂停或继续轮播）');
 
   const slideImgs = [0, 1].map((idx) => {
     const img = document.createElement('img');
@@ -172,6 +177,18 @@ export function mount(containerEl, ctx = {}) {
     },
     { signal }
   );
+
+  function toggleAutoPlay() {
+    const nextAuto = !Boolean(currentPrefs.autoPlay);
+    currentPrefs = { ...currentPrefs, autoPlay: nextAuto };
+    ctx.setViewPrefs?.({ autoPlay: nextAuto });
+    if (nextAuto && isCurrentPinned()) {
+      unpinArtwork();
+    }
+    syncControlStates();
+    syncAutoPlayTimer(true);
+    announceStatus(nextAuto ? '已开启画框自动轮播' : '已暂停画框自动轮播');
+  }
 
   // Subtle floating top bar (Source/Sort pill + Counter + Play/Pause + Pin)
   const topBar = document.createElement('div');
@@ -209,22 +226,14 @@ export function mount(containerEl, ctx = {}) {
     'click',
     (e) => {
       e.stopPropagation();
-      const nextAuto = !Boolean(currentPrefs.autoPlay);
-      currentPrefs = { ...currentPrefs, autoPlay: nextAuto };
-      ctx.setViewPrefs?.({ autoPlay: nextAuto });
-      if (nextAuto && isCurrentPinned()) {
-        unpinArtwork();
-      }
-      syncControlStates();
-      syncAutoPlayTimer(true);
-      announceStatus(nextAuto ? '已开启画框自动轮播' : '已暂停画框自动轮播');
+      toggleAutoPlay();
     },
     { signal }
   );
 
   const pinBtn = document.createElement('button');
   pinBtn.type = 'button';
-  pinBtn.className = 'art-ctrl-btn art-pin-btn hide-when-narrow';
+  pinBtn.className = 'art-ctrl-btn art-pin-btn';
   pinBtn.setAttribute('aria-pressed', 'false');
   pinBtn.setAttribute('aria-label', '固定当前画作');
   pinBtn.appendChild(createUseIcon('icon-pin'));
@@ -393,9 +402,9 @@ export function mount(containerEl, ctx = {}) {
   progressBar.className = 'art-progress-bar';
   progressTrack.appendChild(progressBar);
 
-  stage.append(backdropImg, slideLayerBtn, topBar, prevBtn, nextBtn, captionOverlay, progressTrack);
+  stage.append(backdropImg, skeletonEl, slideLayerBtn, topBar, prevBtn, nextBtn, captionOverlay, progressTrack);
 
-  // Settings [popover="auto"] for Source / Sort / Fit / Interval
+  // Settings [popover="auto"] for Source / Sort / Fit / Interval / Pin
   const settingsPopover = document.createElement('div');
   settingsPopover.id = settingsPopId;
   settingsPopover.className = 'popover-panel art-settings-popover';
@@ -471,6 +480,8 @@ export function mount(containerEl, ctx = {}) {
 
   const fitGroup = document.createElement('div');
   fitGroup.className = 'art-opt-group';
+  fitGroup.setAttribute('role', 'group');
+  fitGroup.setAttribute('aria-label', '选择画面适配方式');
   const fitBtns = new Map();
   for (const opt of FIT_OPTIONS) {
     const btn = document.createElement('button');
@@ -494,6 +505,8 @@ export function mount(containerEl, ctx = {}) {
 
   const intervalGroup = document.createElement('div');
   intervalGroup.className = 'art-opt-group art-interval-group';
+  intervalGroup.setAttribute('role', 'group');
+  intervalGroup.setAttribute('aria-label', '选择自动轮播间隔');
   const intervalBtns = new Map();
   for (const sec of INTERVAL_OPTIONS) {
     const btn = document.createElement('button');
@@ -514,6 +527,20 @@ export function mount(containerEl, ctx = {}) {
     intervalGroup.appendChild(btn);
   }
 
+  const popPinBtn = document.createElement('button');
+  popPinBtn.type = 'button';
+  popPinBtn.className = 'art-opt-btn art-pop-pin-btn btn-nowrap';
+  popPinBtn.setAttribute('aria-pressed', 'false');
+  popPinBtn.textContent = '📌 固定当前画作';
+  popPinBtn.addEventListener(
+    'click',
+    () => {
+      togglePinCurrent();
+      closePopoverAnimated(settingsPopover);
+    },
+    { signal }
+  );
+
   const popExtLink = document.createElement('a');
   popExtLink.className = 'art-pop-ext-link';
   popExtLink.href = 'https://viridis.website';
@@ -529,6 +556,7 @@ export function mount(containerEl, ctx = {}) {
     fitHeading,
     fitGroup,
     intervalGroup,
+    popPinBtn,
     popExtLink
   );
 
@@ -630,7 +658,7 @@ export function mount(containerEl, ctx = {}) {
     { signal }
   );
 
-  // Keyboard navigation when focused inside carousel
+  // Keyboard navigation & Space pause/resume when focused inside carousel
   root.addEventListener(
     'keydown',
     (e) => {
@@ -641,6 +669,12 @@ export function mount(containerEl, ctx = {}) {
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         stepSlide(1, { userInitiated: true });
+      } else if (
+        (e.key === ' ' || e.code === 'Space') &&
+        (e.target === root || e.target === stage || e.target === slideLayerBtn)
+      ) {
+        e.preventDefault();
+        toggleAutoPlay();
       }
     },
     { signal }
@@ -874,6 +908,10 @@ export function mount(containerEl, ctx = {}) {
     pinBtn.classList.toggle('is-active', pinned);
     pinBtn.setAttribute('aria-pressed', String(pinned));
     pinBtn.setAttribute('aria-label', pinned ? '取消固定当前画作' : '固定当前画作');
+
+    popPinBtn.classList.toggle('is-active', pinned);
+    popPinBtn.setAttribute('aria-pressed', String(pinned));
+    popPinBtn.textContent = pinned ? '📌 已固定画作（点击取消）' : '📌 固定当前画作';
   }
 
   function renderCurrentSlide({ restartProgress = true } = {}) {
@@ -960,6 +998,7 @@ export function mount(containerEl, ctx = {}) {
           backdropImg.src = imgUrl;
         }
         root.classList.remove('is-loading');
+        skeletonEl.hidden = true;
         preloadNextSlide();
       };
 
@@ -992,6 +1031,8 @@ export function mount(containerEl, ctx = {}) {
       incoming.src = imgUrl;
     } else if (imgUrl) {
       applyRatioMatch(slideImgs[activeLayerIdx]);
+      root.classList.remove('is-loading');
+      skeletonEl.hidden = true;
       preloadNextSlide();
     }
 
@@ -1055,44 +1096,72 @@ export function mount(containerEl, ctx = {}) {
     }
   }
 
+  function buildLightboxSlide(item, itemIdx, totalItems, imgIdx = 0) {
+    const src = getSlideUrl(item, imgIdx);
+    const metaParts = [];
+    if (item.source === 'specimen') {
+      metaParts.push(`@${item.authorName}`);
+      if (item.likes > 0) metaParts.push(`♥ ${item.likes}`);
+      const d = formatDateShort(item.publishedAt);
+      if (d) metaParts.push(d);
+      if (item.imageCount > 1) metaParts.push(`图 ${imgIdx + 1}/${item.imageCount}`);
+    } else {
+      metaParts.push(`官方画集 · ${itemIdx + 1}/${totalItems}`);
+      if (item.width && item.height) metaParts.push(`${item.width}×${item.height}`);
+    }
+    const safeLink = item.source === 'specimen' && item.url ? sanitizeHttpUrl(item.url) : '';
+    return {
+      src,
+      alt: item.title,
+      title: item.title,
+      subtitle: metaParts.join(' · '),
+      linkUrl: safeLink,
+      linkLabel: '前往 B 站原动态 →',
+      downloadUrl: src,
+      referrerPolicy: 'no-referrer',
+      ...(item.source === 'official' ? { wallpaperId: item.id } : {}),
+    };
+  }
+
   function openArtworkLightbox(art) {
     const src = getSlideUrl(art, subImageIndex);
     if (!src) return;
-    const metaParts = [];
-    if (art.source === 'specimen') {
-      metaParts.push(`@${art.authorName}`);
-      if (art.likes > 0) metaParts.push(`♥ ${art.likes}`);
-      const d = formatDateShort(art.publishedAt);
-      if (d) metaParts.push(d);
-      if (art.imageCount > 1) metaParts.push(`图 ${subImageIndex + 1}/${art.imageCount}`);
-    } else {
-      metaParts.push(`官方画集 · ${currentIndex + 1}/${items.length}`);
-      if (art.width && art.height) metaParts.push(`${art.width}×${art.height}`);
-    }
 
-    const subtitle = metaParts.join(' · ');
-    const safeLink = art.source === 'specimen' && art.url ? sanitizeHttpUrl(art.url) : '';
+    const slides = [];
+    let activeSlideIdx = 0;
+    items.forEach((item, idx) => {
+      const imgs = Array.isArray(item.allImages) && item.allImages.length > 0
+        ? item.allImages
+        : item.imageUrl
+          ? [item.imageUrl]
+          : [];
+      imgs.forEach((_, subIdx) => {
+        if (idx === currentIndex && subIdx === subImageIndex) {
+          activeSlideIdx = slides.length;
+        }
+        slides.push(buildLightboxSlide(item, idx, items.length, subIdx));
+      });
+    });
+
+    const activeSlide =
+      slides[activeSlideIdx] || buildLightboxSlide(art, currentIndex, items.length, subImageIndex);
 
     if (typeof ctx.openLightbox === 'function') {
       ctx.openLightbox({
-        src,
-        alt: art.title,
-        title: art.title,
-        subtitle,
-        linkUrl: safeLink,
-        linkLabel: '前往 B 站原动态 →',
-        referrerPolicy: 'no-referrer',
+        ...activeSlide,
+        slides,
+        index: activeSlideIdx,
       });
       return;
     }
 
-    lbTitle.textContent = art.title;
+    lbTitle.textContent = activeSlide.title;
     lbImg.referrerPolicy = 'no-referrer';
-    lbImg.src = src;
-    lbImg.alt = art.title;
-    lbSub.textContent = subtitle;
-    if (safeLink) {
-      lbExtLink.href = safeLink;
+    lbImg.src = activeSlide.src;
+    lbImg.alt = activeSlide.title;
+    lbSub.textContent = activeSlide.subtitle;
+    if (activeSlide.linkUrl) {
+      lbExtLink.href = activeSlide.linkUrl;
       lbExtLink.hidden = false;
     } else {
       lbExtLink.hidden = true;

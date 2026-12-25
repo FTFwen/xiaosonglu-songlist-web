@@ -1980,15 +1980,6 @@
       this.lastSparkleY = -9999;
     }
 
-    computeFxColumnFactor(x, w) {
-      const width = Math.max(1, w || this.width || window.innerWidth || 1280);
-      const colW = this.contentWidth > 0 ? this.contentWidth : 1140;
-      const colLeft = Math.max(0, (width - colW) * 0.5);
-      const colRight = width - colLeft;
-      if (x <= colLeft || x >= colRight) return 1;
-      return 1;
-    }
-
     getFxSpriteIndices() {
       if (this.phase === 'night') {
         return {
@@ -3029,14 +3020,13 @@
       fxCtx.globalAlpha = 1;
 
       // 1. 柔和露滴水纹（主环 3.5→21px + 延迟 65ms 内回波 2→13px，双层羽化光学描边 + 中心柔雾露晕，430ms 钟形衰减）
-      for (let i = this.fxRipples.length - 1; i >= 0; i--) {
+      let rippleWrite = 0;
+      for (let i = 0; i < this.fxRipples.length; i++) {
         const r = this.fxRipples[i];
         r.age += dt;
         const t = r.age / r.life;
-        if (t >= 1) {
-          this.fxRipples.splice(i, 1);
-          continue;
-        }
+        if (t >= 1) continue;
+        this.fxRipples[rippleWrite++] = r;
 
         // 1a. 中心柔和露晕微光（复用预烘焙柔雾径向精灵，前 260ms 8px→15px 柔散，0 逐帧渐变）
         if (sprites && sprites.length && r.age < r.bloomLife) {
@@ -3096,31 +3086,27 @@
           }
         }
       }
+      this.fxRipples.length = rippleWrite;
 
-      // 2. 光标轻尘与点击微露（预烘焙羽化精灵 + 丝滑渐入缓释 + 中央阅读列 1.0× 清晰柔光，零逐帧渐变）
+      // 2. 光标轻尘与点击微露（预烘焙羽化精灵 + 丝滑渐入缓释，零逐帧渐变、零数组分配压缩）
       if (sprites && sprites.length) {
-        for (let i = this.fxSparkles.length - 1; i >= 0; i--) {
+        let sparkleWrite = 0;
+        for (let i = 0; i < this.fxSparkles.length; i++) {
           const s = this.fxSparkles[i];
           s.age += dt;
           const t = s.age / s.life;
-          if (t >= 1) {
-            this.fxSparkles.splice(i, 1);
-            continue;
-          }
+          if (t >= 1) continue;
           const dampFactor = Math.exp(-s.damp * dt);
           s.vx *= dampFactor;
           s.vy *= dampFactor;
           s.x += (s.vx + s.driftX) * dt;
           s.y += (s.vy + s.driftY) * dt;
-          if (s.x < -20 || s.x > w + 20 || s.y < -20 || s.y > h + 20) {
-            this.fxSparkles.splice(i, 1);
-            continue;
-          }
+          if (s.x < -20 || s.x > w + 20 || s.y < -20 || s.y > h + 20) continue;
+          this.fxSparkles[sparkleWrite++] = s;
           const env = s.isTrail
             ? Math.min(1, (smoothstep01(t / 0.10) * Math.pow(1 - t, 1.6)) / 0.847)
             : Math.min(1, (smoothstep01(t / 0.18) * Math.pow(1 - t, 1.9)) / 0.697);
-          const colFactor = s.isTrail ? this.computeFxColumnFactor(s.x, w) : 1;
-          const alpha = s.maxAlpha * env * colFactor;
+          const alpha = s.maxAlpha * env;
           if (alpha > 0.006) {
             const sprite = sprites[fxIdx[s.fxKind]] || sprites[fxIdx.dotA];
             if (sprite) {
@@ -3130,6 +3116,7 @@
             }
           }
         }
+        this.fxSparkles.length = sparkleWrite;
         fxCtx.globalAlpha = 1;
       }
     }
@@ -3147,7 +3134,7 @@
 
       const rawDt = this.lastTs > 0 ? (ts - this.lastTs) / 1000 : 0.016;
       this.lastTs = ts;
-      const dt = Math.min(0.05, Math.max(0, rawDt));
+      const dt = Math.min(0.033, Math.max(0, rawDt));
       this.elapsed += dt;
 
       const ctx = this.ctx;
@@ -3534,6 +3521,11 @@
         }
       }
 
+      // 复用粒子主控单 RAF 刷新玻璃壳体 1px 棱线指针坐标（悬停玻璃壳体期间仍严格维持单 RAF）
+      if (typeof pointerTracker !== 'undefined' && pointerTracker) {
+        pointerTracker.flushPending();
+      }
+
       if (this.canRun() && typeof requestAnimationFrame === 'function') {
         this.animId = requestAnimationFrame(this._boundTick);
       }
@@ -3571,20 +3563,24 @@
 
   const particleEngine = new LightingParticleEngine();
 
-  // ===== 5. 克制指针高光边缘跟踪（仅主玻璃壳体，单 rAF 节流） =====
+  // ===== 5. 克制指针高光边缘跟踪（仅主玻璃壳体，默认复用粒子主循环单 RAF + 250ms 矩形 TTL 校准） =====
+  const POINTER_RECT_TTL_MS = 250;
+
   class PointerRimTracker {
     constructor() {
       this.bound = false;
       this.activeShell = null;
       this.cachedRect = null;
+      this.cachedRectTs = 0;
       this.pendingShell = null;
       this.pendingX = 0;
       this.pendingY = 0;
+      this.dirty = false;
       this.rafId = null;
 
       this._onPointerMove = this.onPointerMove.bind(this);
-      this._onPointerLeave = this.clearActive.bind(this);
-      this._onBlur = this.clearActive.bind(this);
+      this._onPointerLeave = () => this.clearActive(false);
+      this._onBlur = () => this.clearActive(false);
       this._onResize = this.invalidateRect.bind(this);
       this._onFlush = this.flush.bind(this);
     }
@@ -3610,36 +3606,39 @@
 
     invalidateRect() {
       this.cachedRect = null;
+      this.cachedRectTs = 0;
     }
 
-    clearShellAttrs(el) {
+    clearShellAttrs(el, removeCoords) {
       if (!el) return;
       try {
         el.removeAttribute('data-ptr-active');
-        if (el.style && typeof el.style.removeProperty === 'function') {
+        if (removeCoords && el.style && typeof el.style.removeProperty === 'function') {
           el.style.removeProperty('--ptr-x');
           el.style.removeProperty('--ptr-y');
         }
       } catch (e) {}
     }
 
-    clearActive() {
+    clearActive(removeCoords) {
       if (this.rafId !== null) {
         cancelAnimationFrame(this.rafId);
         this.rafId = null;
       }
       if (this.activeShell) {
-        this.clearShellAttrs(this.activeShell);
+        this.clearShellAttrs(this.activeShell, !!removeCoords);
       }
       this.activeShell = null;
       this.pendingShell = null;
       this.cachedRect = null;
+      this.cachedRectTs = 0;
+      this.dirty = false;
     }
 
     onPointerMove(e) {
       if (!e || e.pointerType === 'touch') return;
       if (!this.canTrack()) {
-        if (this.activeShell || this.rafId !== null) this.clearActive();
+        if (this.activeShell || this.rafId !== null || this.dirty) this.clearActive(false);
         return;
       }
 
@@ -3653,37 +3652,62 @@
       this.pendingShell = shell;
       this.pendingX = e.clientX;
       this.pendingY = e.clientY;
+      this.dirty = true;
+
+      // 主粒子引擎 RAF 正在运行时合并到同一帧，仅在主循环休眠时退化为一次性 RAF
+      if (particleEngine && particleEngine.animId !== null) {
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        return;
+      }
 
       if (this.rafId === null && typeof requestAnimationFrame === 'function') {
         this.rafId = requestAnimationFrame(this._onFlush);
       }
     }
 
+    flushPending() {
+      if (!this.dirty) return;
+      if (this.rafId !== null) {
+        cancelAnimationFrame(this.rafId);
+        this.rafId = null;
+      }
+      this.flush();
+    }
+
     flush() {
       this.rafId = null;
+      this.dirty = false;
       if (!this.canTrack()) {
-        this.clearActive();
+        this.clearActive(false);
         return;
       }
 
       const nextShell = this.pendingShell;
       if (this.activeShell && this.activeShell !== nextShell) {
-        this.clearShellAttrs(this.activeShell);
+        this.clearShellAttrs(this.activeShell, false);
         this.activeShell = null;
         this.cachedRect = null;
+        this.cachedRectTs = 0;
       }
 
       if (!nextShell || !nextShell.isConnected) {
         this.activeShell = null;
         this.cachedRect = null;
+        this.cachedRectTs = 0;
         return;
       }
 
-      if (this.activeShell !== nextShell || !this.cachedRect || this.cachedRect.width <= 0) {
+      const now = nowMs();
+      const rectExpired = !this.cachedRect || (now - this.cachedRectTs >= POINTER_RECT_TTL_MS) || this.cachedRect.width <= 0;
+      if (this.activeShell !== nextShell || rectExpired) {
         this.activeShell = nextShell;
         this.cachedRect = typeof nextShell.getBoundingClientRect === 'function'
           ? nextShell.getBoundingClientRect()
           : null;
+        this.cachedRectTs = now;
       }
 
       if (!this.cachedRect || this.cachedRect.width <= 0 || this.cachedRect.height <= 0) {
@@ -3699,7 +3723,7 @@
     }
 
     destroy() {
-      this.clearActive();
+      this.clearActive(true);
       if (!this.bound) return;
       this.bound = false;
       document.removeEventListener('pointermove', this._onPointerMove);

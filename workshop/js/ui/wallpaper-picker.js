@@ -84,7 +84,7 @@ export function createWallpaperPicker(opts = {}) {
     const header = document.createElement('header');
     header.className = 'dialog-header wp-picker-header';
 
-    const titleEl = document.createElement('h1');
+    const titleEl = document.createElement('h2');
     titleEl.id = 'wpPickerTitle';
     titleEl.className = 'dialog-title wp-picker-title';
     titleEl.textContent = '壁纸与画幅剧场';
@@ -143,7 +143,7 @@ export function createWallpaperPicker(opts = {}) {
     const officialSec = document.createElement('section');
     officialSec.className = 'wp-section';
 
-    const officialHeading = document.createElement('h2');
+    const officialHeading = document.createElement('h3');
     officialHeading.className = 'wp-section-title';
     officialHeading.textContent = '官方精选绿图';
 
@@ -159,7 +159,7 @@ export function createWallpaperPicker(opts = {}) {
     const scenicSec = document.createElement('section');
     scenicSec.className = 'wp-section wp-scenic-section';
 
-    const scenicHeading = document.createElement('h2');
+    const scenicHeading = document.createElement('h3');
     scenicHeading.className = 'wp-section-title';
     scenicHeading.textContent = '16:9 宽屏花房场景（全新）';
 
@@ -175,7 +175,7 @@ export function createWallpaperPicker(opts = {}) {
     const gallerySec = document.createElement('section');
     gallerySec.className = 'wp-section wp-gallery-section';
 
-    const galleryHeading = document.createElement('h2');
+    const galleryHeading = document.createElement('h3');
     galleryHeading.className = 'wp-section-title';
     galleryHeading.textContent = '全套 18 张小松绿画廊壁纸';
 
@@ -191,7 +191,7 @@ export function createWallpaperPicker(opts = {}) {
     const fitSec = document.createElement('section');
     fitSec.className = 'wp-section';
 
-    const fitHeading = document.createElement('h2');
+    const fitHeading = document.createElement('h3');
     fitHeading.className = 'wp-section-title';
     fitHeading.textContent = '画幅呈现方式';
 
@@ -267,7 +267,7 @@ export function createWallpaperPicker(opts = {}) {
     const uploadSec = document.createElement('section');
     uploadSec.className = 'wp-section';
 
-    const uploadHeading = document.createElement('h2');
+    const uploadHeading = document.createElement('h3');
     uploadHeading.className = 'wp-section-title';
     uploadHeading.textContent = '本地自定义壁纸';
 
@@ -397,6 +397,8 @@ export function createWallpaperPicker(opts = {}) {
       patch.fitMode = wp.defaultFitMode;
     } else if (wp.orientation === 'landscape') {
       patch.fitMode = 'cover';
+    } else {
+      patch.fitMode = 'ambient-bleed';
     }
     updateWallpaperSlice(patch);
     showToast(`已切换壁纸：${wp.title} 🌿`);
@@ -466,7 +468,12 @@ export function createWallpaperPicker(opts = {}) {
 
       const cur = store.getState()?.wallpaper;
       if (cur?.source === 'custom') {
-        updateWallpaperSlice({ source: 'preset', id: 'wp-2' });
+        updateWallpaperSlice({
+          source: 'preset',
+          id: 'wp-2',
+          fitMode: 'ambient-bleed',
+          coverPos: 'center 18%',
+        });
       }
       showToast('已清除自定义壁纸，恢复精选绿图 🌿');
       announceStatus('已清除自定义壁纸');

@@ -10,7 +10,33 @@ import { isImeComposing, showToast, announceStatus } from '#core/dialog-utils';
 
 const MAX_EXPR_LENGTH = 200;
 const MAX_RECURSION_DEPTH = 64;
-const MAX_HISTORY = 8;
+const MAX_HISTORY = 12;
+const HISTORY_SESSION_KEY = 'xsl_calc_history_v2';
+
+function loadSessionHistory() {
+  try {
+    if (typeof sessionStorage === 'undefined') return [];
+    const raw = sessionStorage.getItem(HISTORY_SESSION_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((h) => h && typeof h.expr === 'string' && typeof h.result === 'string' && h.expr.trim())
+      .slice(0, MAX_HISTORY)
+      .map((h) => ({ expr: h.expr.slice(0, MAX_EXPR_LENGTH), result: h.result.slice(0, 64) }));
+  } catch {
+    return [];
+  }
+}
+
+function saveSessionHistory(items) {
+  try {
+    if (typeof sessionStorage === 'undefined') return;
+    sessionStorage.setItem(HISTORY_SESSION_KEY, JSON.stringify(items.slice(0, MAX_HISTORY)));
+  } catch {
+    // Ignore storage restriction
+  }
+}
 
 function normalizeExpr(raw) {
   return String(raw || '')
@@ -80,8 +106,30 @@ function tokenize(input) {
 }
 
 /**
+ * Insert implicit multiplication tokens for `5(2+3)`, `(2)(3)`, and `(2+3)4`.
+ */
+function insertImplicitMultiplication(rawTokens) {
+  const out = [];
+  for (let i = 0; i < rawTokens.length; i += 1) {
+    const cur = rawTokens[i];
+    if (i > 0) {
+      const prev = rawTokens[i - 1];
+      const prevEndsValue = prev.type === 'num' || (prev.type === 'op' && prev.value === ')');
+      const curStartsParen = cur.type === 'op' && cur.value === '(';
+      const curIsNumAfterParen = prev.type === 'op' && prev.value === ')' && cur.type === 'num';
+      if ((prevEndsValue && curStartsParen) || curIsNumAfterParen) {
+        out.push({ type: 'op', value: '*' });
+      }
+    }
+    out.push(cur);
+  }
+  return out;
+}
+
+/**
  * Pure safe recursive-descent arithmetic expression evaluator.
  * Zero dynamic code execution. Cleans floating point artifacts with Number(val.toPrecision(12)).
+ * Supports implicit multiplication (`5(2+3)`, `(2)(3)`).
  * @param {string} expr
  * @returns {number | null}
  */
@@ -89,8 +137,9 @@ export function evaluateExpression(expr) {
   const normalized = normalizeExpr(expr);
   if (!normalized || normalized.length > MAX_EXPR_LENGTH) return null;
 
-  const tokens = tokenize(normalized);
-  if (!tokens || tokens.length === 0) return null;
+  const rawTokens = tokenize(normalized);
+  if (!rawTokens || rawTokens.length === 0) return null;
+  const tokens = insertImplicitMultiplication(rawTokens);
 
   let pos = 0;
   let depth = 0;
@@ -345,12 +394,17 @@ const KEYPAD_ROWS = [
 
 export function mount(containerEl, ctx = {}) {
   const widgetUid = ctx.widgetId || 'calc-w';
-  let history = [];
+  let history = loadSessionHistory();
   let currentLiveResult = '';
+  let justEvaluated = false;
+  let lastSelStart = 0;
+  let lastSelEnd = 0;
+  let hasSavedSelection = false;
   let destroyed = false;
 
   const root = document.createElement('section');
   root.className = 'widget-calculator';
+  root.tabIndex = -1;
   root.setAttribute('aria-label', '轻量速算器');
 
   // Display area
@@ -371,6 +425,19 @@ export function mount(containerEl, ctx = {}) {
   exprInput.maxLength = MAX_EXPR_LENGTH;
   exprInput.autocomplete = 'off';
   exprInput.inputMode = 'decimal';
+
+  const recordSelection = () => {
+    lastSelStart = exprInput.selectionStart ?? exprInput.value.length;
+    lastSelEnd = exprInput.selectionEnd ?? lastSelStart;
+    hasSavedSelection = true;
+  };
+
+  exprInput.addEventListener('select', recordSelection);
+  exprInput.addEventListener('keyup', recordSelection);
+  exprInput.addEventListener('mouseup', recordSelection);
+  exprInput.addEventListener('pointerdown', () => {
+    justEvaluated = false;
+  });
 
   const previewRow = document.createElement('div');
   previewRow.className = 'calc-preview-row';
@@ -402,6 +469,96 @@ export function mount(containerEl, ctx = {}) {
   previewRow.append(previewCopyBtn);
   displayWrap.append(inputLabel, exprInput, previewRow);
 
+  function getSelectionBounds() {
+    const len = exprInput.value.length;
+    if (document.activeElement === exprInput && typeof exprInput.selectionStart === 'number') {
+      return {
+        start: Math.max(0, Math.min(exprInput.selectionStart, len)),
+        end: Math.max(0, Math.min(exprInput.selectionEnd ?? exprInput.selectionStart, len)),
+      };
+    }
+    if (hasSavedSelection) {
+      return {
+        start: Math.max(0, Math.min(lastSelStart, len)),
+        end: Math.max(0, Math.min(lastSelEnd, len)),
+      };
+    }
+    return { start: len, end: len };
+  }
+
+  function setInputValueAndCaret(nextVal, caretPos) {
+    const clamped = nextVal.slice(0, MAX_EXPR_LENGTH);
+    exprInput.value = clamped;
+    const pos = Math.max(0, Math.min(caretPos, clamped.length));
+    lastSelStart = pos;
+    lastSelEnd = pos;
+    hasSavedSelection = true;
+    if (document.activeElement === exprInput) {
+      try {
+        exprInput.setSelectionRange(pos, pos);
+      } catch {
+        // Ignore
+      }
+    }
+    updateLivePreview();
+  }
+
+  function clearExpression({ focus = false } = {}) {
+    justEvaluated = false;
+    setInputValueAndCaret('', 0);
+    if (focus) exprInput.focus();
+  }
+
+  function insertAtCursor(token, { isDigitLike = false, isOperator = false } = {}) {
+    if (justEvaluated) {
+      if (isDigitLike) {
+        justEvaluated = false;
+        const fresh = token === '.' ? '0.' : token;
+        setInputValueAndCaret(fresh, fresh.length);
+        return;
+      }
+      if (isOperator) {
+        justEvaluated = false;
+        const cur = exprInput.value;
+        const next = `${cur}${token}`;
+        setInputValueAndCaret(next, next.length);
+        return;
+      }
+      justEvaluated = false;
+    }
+
+    const val = exprInput.value;
+    const { start, end } = getSelectionBounds();
+    if (val.length - (end - start) + token.length > MAX_EXPR_LENGTH) return;
+    const nextVal = val.slice(0, start) + token + val.slice(end);
+    setInputValueAndCaret(nextVal, start + token.length);
+  }
+
+  function backspaceAtCursor() {
+    justEvaluated = false;
+    const val = exprInput.value;
+    const { start, end } = getSelectionBounds();
+    if (start !== end) {
+      const nextVal = val.slice(0, start) + val.slice(end);
+      setInputValueAndCaret(nextVal, start);
+    } else if (start > 0) {
+      const nextVal = val.slice(0, start - 1) + val.slice(end);
+      setInputValueAndCaret(nextVal, start - 1);
+    }
+  }
+
+  function insertSmartParenAtCursor() {
+    if (justEvaluated) {
+      justEvaluated = false;
+      setInputValueAndCaret('(', 1);
+      return;
+    }
+    const val = exprInput.value;
+    const { start } = getSelectionBounds();
+    const paren = smartNextParen(val.slice(0, start));
+    insertAtCursor(paren);
+  }
+
   // Keypad grid
   const keypad = document.createElement('div');
   keypad.className = 'calc-keypad compact-priority';
@@ -415,24 +572,17 @@ export function mount(containerEl, ctx = {}) {
       if (key.aria) btn.setAttribute('aria-label', key.aria);
       btn.addEventListener('click', () => {
         if (key.action === 'clear') {
-          exprInput.value = '';
-          updateLivePreview();
-          exprInput.focus();
+          clearExpression({ focus: true });
         } else if (key.action === 'back') {
-          exprInput.value = exprInput.value.slice(0, -1);
-          updateLivePreview();
+          backspaceAtCursor();
         } else if (key.action === 'paren') {
-          if (exprInput.value.length < MAX_EXPR_LENGTH) {
-            exprInput.value += smartNextParen(exprInput.value);
-            updateLivePreview();
-          }
+          insertSmartParenAtCursor();
         } else if (key.action === 'eval') {
           evaluateAndCommit();
         } else if (key.value) {
-          if (exprInput.value.length < MAX_EXPR_LENGTH) {
-            exprInput.value += key.value;
-            updateLivePreview();
-          }
+          const isOp = key.kind === 'op' || key.value === '%';
+          const isDigitLike = !isOp && /^[0-9.]$/.test(key.value);
+          insertAtCursor(key.value, { isDigitLike, isOperator: isOp });
         }
       });
       keypad.append(btn);
@@ -458,6 +608,7 @@ export function mount(containerEl, ctx = {}) {
   historyClearBtn.setAttribute('aria-label', '清空计算历史');
   historyClearBtn.addEventListener('click', () => {
     history = [];
+    saveSessionHistory(history);
     renderHistory();
     announceStatus('已清空计算历史');
   });
@@ -521,8 +672,8 @@ export function mount(containerEl, ctx = {}) {
 
       refillBtn.append(exprSpan, resSpan);
       refillBtn.addEventListener('click', () => {
-        exprInput.value = entry.expr;
-        updateLivePreview();
+        justEvaluated = false;
+        setInputValueAndCaret(entry.expr, entry.expr.length);
         exprInput.focus();
         announceStatus(`已回填算式 ${entry.expr}`);
       });
@@ -552,6 +703,7 @@ export function mount(containerEl, ctx = {}) {
     const val = evaluateExpression(raw);
     if (val === null) {
       currentLiveResult = '';
+      justEvaluated = false;
       previewOut.textContent = '算式无效';
       previewOut.classList.add('is-error');
       previewCopyBtn.classList.remove('is-has-result');
@@ -559,7 +711,12 @@ export function mount(containerEl, ctx = {}) {
     }
     const resultStr = formatCalcResult(val);
     history = [{ expr: raw, result: resultStr }, ...history.filter((h) => h.expr !== raw)].slice(0, MAX_HISTORY);
+    saveSessionHistory(history);
     exprInput.value = resultStr;
+    lastSelStart = resultStr.length;
+    lastSelEnd = resultStr.length;
+    hasSavedSelection = true;
+    justEvaluated = true;
     currentLiveResult = resultStr;
     previewOut.textContent = `= ${resultStr}`;
     previewOut.classList.remove('is-error');
@@ -568,17 +725,93 @@ export function mount(containerEl, ctx = {}) {
     announceStatus(`计算结果 ${resultStr}`);
   }
 
-  exprInput.addEventListener('input', updateLivePreview);
+  exprInput.addEventListener('input', () => {
+    justEvaluated = false;
+    recordSelection();
+    updateLivePreview();
+  });
+
   exprInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       if (isImeComposing(e)) return;
       e.preventDefault();
       evaluateAndCommit();
-    } else if (e.key === 'Escape') {
-      exprInput.value = '';
-      updateLivePreview();
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      clearExpression();
+      return;
+    }
+    if (e.key === '=' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (isImeComposing(e)) return;
+      e.preventDefault();
+      evaluateAndCommit();
+      return;
+    }
+    if (justEvaluated && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if (/^[0-9.(]$/.test(e.key)) {
+        justEvaluated = false;
+        exprInput.value = '';
+        lastSelStart = 0;
+        lastSelEnd = 0;
+      } else if (/^[+\-*/%^]$/.test(e.key)) {
+        justEvaluated = false;
+        const endPos = exprInput.value.length;
+        try {
+          exprInput.setSelectionRange(endPos, endPos);
+        } catch {
+          // Ignore
+        }
+      } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key.startsWith('Arrow')) {
+        justEvaluated = false;
+      }
     }
   });
+
+  // Capture digit/operator keys whenever focused anywhere inside the calculator widget
+  root.addEventListener('keydown', (e) => {
+    if (document.activeElement === exprInput) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || isImeComposing(e)) return;
+
+    if (/^[0-9.]$/.test(e.key)) {
+      e.preventDefault();
+      insertAtCursor(e.key, { isDigitLike: true });
+      return;
+    }
+    if (e.key === '(') {
+      e.preventDefault();
+      insertAtCursor('(', { isDigitLike: true });
+      return;
+    }
+    if (e.key === ')') {
+      e.preventDefault();
+      insertAtCursor(')', { isOperator: true });
+      return;
+    }
+    if (/^[+\-*/%^]$/.test(e.key)) {
+      e.preventDefault();
+      const displayOp = e.key === '*' ? '×' : e.key === '/' ? '÷' : e.key;
+      insertAtCursor(displayOp, { isOperator: true });
+      return;
+    }
+    if (e.key === '=') {
+      e.preventDefault();
+      evaluateAndCommit();
+      return;
+    }
+    if (e.key === 'Backspace') {
+      e.preventDefault();
+      backspaceAtCursor();
+      return;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      clearExpression();
+    }
+  });
+
+  renderHistory();
 
   return {
     update() {

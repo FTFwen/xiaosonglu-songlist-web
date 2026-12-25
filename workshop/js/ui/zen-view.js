@@ -17,6 +17,18 @@ import {
 } from '#core/dialog-utils';
 
 const HINT_SEEN_KEY = 'xsl_zen_hint_seen_v2';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function createUseIcon(symbolId, className = 'icon-svg') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', className);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', `#${symbolId}`);
+  svg.appendChild(use);
+  return svg;
+}
 
 function formatMicroTime(date = new Date()) {
   const hh = String(date.getHours()).padStart(2, '0');
@@ -52,8 +64,12 @@ export function createZenView(opts = {}) {
   let timeTextEl = null;
   let audioPillEl = null;
   let audioLabelEl = null;
+  let audioPlayBtn = null;
+  let audioNextBtn = null;
   let audioMuteBtn = null;
   let hintEl = null;
+  let zenSessionHadRadio = false;
+  let lastZenPlayIcon = null;
 
   function ensureZenDom() {
     if (barEl && barEl.isConnected) return;
@@ -86,7 +102,7 @@ export function createZenView(opts = {}) {
       exit();
     });
 
-    // Active mini-audio pill (only shown in Zen when audioHub or ambientMixer is playing)
+    // Active mini-audio sanctuary pill (Play/Pause + Next Track + Mute)
     audioPillEl = document.createElement('div');
     audioPillEl.className = 'global-audio-pill zen-audio-pill';
     audioPillEl.hidden = true;
@@ -98,13 +114,58 @@ export function createZenView(opts = {}) {
     audioLabelEl = document.createElement('span');
     audioLabelEl.className = 'global-audio-label';
 
+    const audioControls = document.createElement('div');
+    audioControls.className = 'zen-audio-controls';
+
+    audioPlayBtn = document.createElement('button');
+    audioPlayBtn.type = 'button';
+    audioPlayBtn.className = 'zen-audio-btn zen-audio-play-btn';
+    audioPlayBtn.setAttribute('aria-label', '暂停或继续播放');
+    audioPlayBtn.setAttribute('aria-pressed', 'false');
+    audioPlayBtn.title = '播放 / 暂停';
+    audioPlayBtn.appendChild(createUseIcon('icon-pause'));
+    lastZenPlayIcon = 'pause';
+    audioPlayBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      try {
+        if (!audioHub.getPlayableSongs?.()?.length) {
+          await audioHub.loadCatalog?.();
+        }
+        audioHub.togglePlay?.();
+      } catch {
+        // Ignore
+      }
+      syncAudioPill();
+    });
+
+    audioNextBtn = document.createElement('button');
+    audioNextBtn.type = 'button';
+    audioNextBtn.className = 'zen-audio-btn zen-audio-next-btn';
+    audioNextBtn.setAttribute('aria-label', '下一首歌曲');
+    audioNextBtn.title = '下一首';
+    audioNextBtn.appendChild(createUseIcon('icon-next'));
+    audioNextBtn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      try {
+        if (!audioHub.getPlayableSongs?.()?.length) {
+          await audioHub.loadCatalog?.();
+        }
+        zenSessionHadRadio = true;
+        audioHub.next?.();
+      } catch {
+        // Ignore
+      }
+      syncAudioPill();
+    });
+
     audioMuteBtn = document.createElement('button');
     audioMuteBtn.type = 'button';
     audioMuteBtn.className = 'global-audio-mute-btn';
     audioMuteBtn.textContent = '静音';
-    audioMuteBtn.setAttribute('aria-label', '暂停或静音当前音频');
+    audioMuteBtn.setAttribute('aria-label', '暂停并静音当前所有音频');
     audioMuteBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
+      zenSessionHadRadio = false;
       if (typeof audioHub.stopAll === 'function') audioHub.stopAll();
       else audioHub.pause(200);
       try {
@@ -116,10 +177,11 @@ export function createZenView(opts = {}) {
       syncAudioPill();
     });
 
+    audioControls.append(audioPlayBtn, audioNextBtn, audioMuteBtn);
     audioPillEl.addEventListener('click', (e) => {
       e.stopPropagation();
     });
-    audioPillEl.append(dot, audioLabelEl, audioMuteBtn);
+    audioPillEl.append(dot, audioLabelEl, audioControls);
     barEl.append(microClockBtn, audioPillEl);
 
     hintEl = document.getElementById('zenHint');
@@ -137,20 +199,44 @@ export function createZenView(opts = {}) {
     if (!audioPillEl || !audioLabelEl) return;
     const radioState = audioHub && typeof audioHub.getState === 'function' ? audioHub.getState() : null;
     const radioPlaying = Boolean(radioState && radioState.isPlaying);
+    const hasRadioSong = Boolean(radioState && radioState.currentSong);
     const ambientPlaying = Boolean(window.__xslAmbientActive || window.__xslAmbientPlaying);
 
-    if (!radioPlaying && !ambientPlaying) {
+    if (radioPlaying) {
+      zenSessionHadRadio = true;
+    }
+
+    const showRadioControls = radioPlaying || (zenSessionHadRadio && hasRadioSong);
+    if (!showRadioControls && !ambientPlaying) {
       audioPillEl.hidden = true;
       return;
     }
 
     audioPillEl.hidden = false;
-    if (radioPlaying) {
+    audioPillEl.classList.toggle('is-paused', !radioPlaying && !ambientPlaying);
+
+    if (audioPlayBtn) {
+      audioPlayBtn.hidden = !showRadioControls;
+      const desiredIcon = radioPlaying ? 'pause' : 'play';
+      if (lastZenPlayIcon !== desiredIcon) {
+        lastZenPlayIcon = desiredIcon;
+        audioPlayBtn.replaceChildren(createUseIcon(radioPlaying ? 'icon-pause' : 'icon-play'));
+      }
+      audioPlayBtn.setAttribute('aria-label', radioPlaying ? '暂停电台播放' : '继续电台播放');
+      audioPlayBtn.setAttribute('aria-pressed', String(radioPlaying));
+      audioPlayBtn.title = radioPlaying ? '暂停' : '继续播放';
+    }
+    if (audioNextBtn) {
+      audioNextBtn.hidden = !showRadioControls;
+    }
+
+    if (showRadioControls) {
       const songName =
         radioState.currentSong?.display_song_name ||
         radioState.currentSong?.song_name ||
         '黑胶电台';
-      audioLabelEl.textContent = ambientPlaying ? `♪ ${songName} + 声景` : `♪ ${songName}`;
+      const prefix = radioPlaying ? '♪' : '⏸';
+      audioLabelEl.textContent = ambientPlaying ? `${prefix} ${songName} + 声景` : `${prefix} ${songName}`;
     } else {
       audioLabelEl.textContent = '🍃 自然白噪音';
     }
@@ -231,12 +317,14 @@ export function createZenView(opts = {}) {
   }
 
   function applyEnterDom() {
+    zenSessionHadRadio = Boolean(audioHub?.getState?.()?.isPlaying);
     document.documentElement.setAttribute('data-zen', 'true');
     if (timeTextEl) timeTextEl.textContent = formatMicroTime();
     syncAudioPill();
   }
 
   function applyExitDom() {
+    zenSessionHadRadio = false;
     document.documentElement.removeAttribute('data-zen');
     hintEl?.classList.remove('is-visible');
   }

@@ -32,6 +32,22 @@ function msUntilNextShanghaiMidnight(now = new Date()) {
   return Math.max(1000, DAY_MS - elapsedMs + 1200);
 }
 
+function isLeapYear(year) {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+function resolveAnnualDateForYear(year, mmdd) {
+  const m = String(mmdd || '').match(/^(\d{2})-(\d{2})$/);
+  if (!m) return `${year}-01-01`;
+  const month = Math.max(1, Math.min(12, Number(m[1])));
+  const rawDay = Math.max(1, Math.min(31, Number(m[2])));
+  const maxDay = month === 2
+    ? (isLeapYear(year) ? 29 : 28)
+    : new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const clampedDay = Math.min(rawDay, maxDay);
+  return `${year}-${String(month).padStart(2, '0')}-${String(clampedDay).padStart(2, '0')}`;
+}
+
 function parseDateKeyLocal(dateKey) {
   const m = String(dateKey || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return null;
@@ -45,7 +61,7 @@ function diffDays(fromKey, toKey) {
   return Math.round((b.getTime() - a.getTime()) / DAY_MS);
 }
 
-function resolveNextOccurrence(targetDate, repeatYearly, todayKey) {
+export function resolveNextOccurrence(targetDate, repeatYearly, todayKey) {
   const today = parseDateKeyLocal(todayKey);
   if (!today) return { dateKey: targetDate, daysLeft: 0 };
 
@@ -53,15 +69,16 @@ function resolveNextOccurrence(targetDate, repeatYearly, todayKey) {
     return { dateKey: targetDate, daysLeft: diffDays(todayKey, targetDate) };
   }
 
-  const mmdd = String(targetDate || '').slice(5, 10);
+  const raw = String(targetDate || '').trim();
+  const mmdd = /^\d{2}-\d{2}$/.test(raw) ? raw : raw.slice(5, 10);
   if (!/^\d{2}-\d{2}$/.test(mmdd)) {
     return { dateKey: targetDate, daysLeft: 0 };
   }
   const thisYear = today.getFullYear();
-  let candidate = `${thisYear}-${mmdd}`;
+  let candidate = resolveAnnualDateForYear(thisYear, mmdd);
   let delta = diffDays(todayKey, candidate);
   if (delta < 0) {
-    candidate = `${thisYear + 1}-${mmdd}`;
+    candidate = resolveAnnualDateForYear(thisYear + 1, mmdd);
     delta = diffDays(todayKey, candidate);
   }
   return { dateKey: candidate, daysLeft: delta };
@@ -109,10 +126,15 @@ function resolveDynamicCountdown(entry, now, todayKey) {
     const dd = entry.day ? String(entry.day).padStart(2, '0') : '';
     const mmdd = entry.date && /^\d{2}-\d{2}$/.test(entry.date) ? entry.date : mm && dd ? `${mm}-${dd}` : '';
     if (!mmdd) return null;
-    const { dateKey, daysLeft } = resolveNextOccurrence(`2026-${mmdd}`, true, todayKey);
+    const { dateKey, daysLeft } = resolveNextOccurrence(mmdd, true, todayKey);
+    // Keep original MM-DD / leap-year anchor intact for editing without corrupting 02-29
+    const editableDate = /^\d{4}-\d{2}-\d{2}$/.test(String(entry.targetDate || ''))
+      ? entry.targetDate
+      : `2024-${mmdd}`;
     return {
       ...entry,
-      targetDate: dateKey,
+      targetDate: editableDate,
+      storedDate: entry.targetDate || entry.date || mmdd,
       resolvedDate: dateKey,
       repeatYearly: true,
       daysLeft,
@@ -124,15 +146,17 @@ function resolveDynamicCountdown(entry, now, todayKey) {
 
   const rawDate = entry.targetDate || entry.date || '';
   if (!entry.title || !rawDate) return null;
-  const normalizedTarget = /^\d{2}-\d{2}$/.test(rawDate) ? `2026-${rawDate}` : rawDate;
+  // Use leap year 2024 as editable anchor when stored as bare MM-DD so 02-29 stays valid in <input type="date">
+  const normalizedTarget = /^\d{2}-\d{2}$/.test(rawDate) ? `2024-${rawDate}` : rawDate;
   const repeatYearly = Boolean(entry.repeatYearly || /^\d{2}-\d{2}$/.test(rawDate));
-  const { dateKey, daysLeft } = resolveNextOccurrence(normalizedTarget, repeatYearly, todayKey);
+  const { dateKey, daysLeft } = resolveNextOccurrence(rawDate, repeatYearly, todayKey);
   const span = repeatYearly
     ? 365
     : Math.max(7, Math.abs(diffDays(entry.createdAt || todayKey, dateKey)) || 30);
   return {
     ...entry,
     targetDate: normalizedTarget,
+    storedDate: rawDate,
     resolvedDate: dateKey,
     repeatYearly,
     daysLeft,
@@ -198,6 +222,27 @@ export function mount(containerEl, ctx) {
   heading.className = 'widget-title';
   heading.textContent = '倒数日';
 
+  const headerActions = document.createElement('div');
+  headerActions.className = 'countdown-header-actions';
+
+  const builtinsBtn = document.createElement('button');
+  builtinsBtn.type = 'button';
+  builtinsBtn.className = 'countdown-builtins-btn btn-nowrap';
+  builtinsBtn.textContent = '内置';
+  builtinsBtn.title = '显示或隐藏内置倒数日（节气 / 周末 / 首播纪念日）';
+  builtinsBtn.setAttribute('aria-pressed', String(currentPrefs.showBuiltins !== false));
+  builtinsBtn.addEventListener(
+    'click',
+    () => {
+      const nextShow = currentPrefs.showBuiltins === false;
+      currentPrefs = { ...currentPrefs, showBuiltins: nextShow };
+      ctx.setViewPrefs?.({ showBuiltins: nextShow });
+      render();
+      announceStatus(nextShow ? '已显示内置倒数日' : '已隐藏内置倒数日');
+    },
+    { signal }
+  );
+
   const addBtn = document.createElement('button');
   addBtn.type = 'button';
   addBtn.className = 'countdown-add-btn btn-nowrap';
@@ -205,7 +250,8 @@ export function mount(containerEl, ctx) {
   addBtn.textContent = '＋ 添加';
   addBtn.addEventListener('click', () => openDialog(null), { signal });
 
-  header.append(heading, addBtn);
+  headerActions.append(builtinsBtn, addBtn);
+  header.append(heading, headerActions);
 
   // Compact hero block (highlights featured or nearest upcoming target)
   const hero = document.createElement('div');
@@ -303,10 +349,16 @@ export function mount(containerEl, ctx) {
 
   const swatchBtns = [];
   function syncSwatchSelection() {
+    let anyActive = false;
     for (const { btn, value } of swatchBtns) {
       const active = selectedColor === value;
+      if (active) anyActive = true;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-checked', String(active));
+      btn.tabIndex = active ? 0 : -1;
+    }
+    if (!anyActive && swatchBtns[0]) {
+      swatchBtns[0].btn.tabIndex = 0;
     }
   }
 
@@ -329,6 +381,32 @@ export function mount(containerEl, ctx) {
     swatchBtns.push({ btn, value: sw.value });
     colorSwatches.appendChild(btn);
   }
+
+  colorSwatches.addEventListener(
+    'keydown',
+    (e) => {
+      const idx = swatchBtns.findIndex((s) => s.btn === document.activeElement);
+      if (idx < 0) return;
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        nextIdx = (idx + 1) % swatchBtns.length;
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        nextIdx = (idx - 1 + swatchBtns.length) % swatchBtns.length;
+      } else if (e.key === 'Home') {
+        nextIdx = 0;
+      } else if (e.key === 'End') {
+        nextIdx = swatchBtns.length - 1;
+      }
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        selectedColor = swatchBtns[nextIdx].value;
+        syncSwatchSelection();
+        swatchBtns[nextIdx].btn.focus();
+      }
+    },
+    { signal }
+  );
+
   syncSwatchSelection();
   colorField.append(colorLabel, colorSwatches);
 
@@ -339,6 +417,24 @@ export function mount(containerEl, ctx) {
   const repeatText = document.createElement('span');
   repeatText.textContent = '每年重复（纪念日 / 生日）';
   repeatLabel.append(repeatCb, repeatText);
+
+  const builtinsLabel = document.createElement('label');
+  builtinsLabel.className = 'countdown-check-row';
+  const builtinsCb = document.createElement('input');
+  builtinsCb.type = 'checkbox';
+  builtinsCb.checked = currentPrefs.showBuiltins !== false;
+  builtinsCb.addEventListener(
+    'change',
+    () => {
+      currentPrefs = { ...currentPrefs, showBuiltins: builtinsCb.checked };
+      ctx.setViewPrefs?.({ showBuiltins: builtinsCb.checked });
+      render();
+    },
+    { signal }
+  );
+  const builtinsText = document.createElement('span');
+  builtinsText.textContent = '显示内置倒数日（下一节气 / 周末）';
+  builtinsLabel.append(builtinsCb, builtinsText);
 
   const debutLabel = document.createElement('label');
   debutLabel.className = 'countdown-check-row';
@@ -377,7 +473,7 @@ export function mount(containerEl, ctx) {
   saveBtn.textContent = '保存';
   actions.append(cancelBtn, saveBtn);
 
-  form.append(dlgHeading, nameField, dateField, colorField, repeatLabel, debutLabel, errEl, actions);
+  form.append(dlgHeading, nameField, dateField, colorField, repeatLabel, builtinsLabel, debutLabel, errEl, actions);
   dialog.appendChild(form);
 
   const cleanDialog = setupDialogEnhancements(dialog);
@@ -421,17 +517,21 @@ export function mount(containerEl, ctx) {
 
       const todayKey = getShanghaiDateKey(new Date());
       const safeColor = sanitizeColor(selectedColor, '');
+      const isRepeat = repeatCb.checked;
       ctx.store?.updateSlice?.('userData.countdowns', (prev) => {
         const arr = Array.isArray(prev) ? structuredClone(prev) : [];
         if (editingId) {
           const idx = arr.findIndex((c) => c.id === editingId);
           if (idx !== -1) {
+            const prevItem = arr[idx];
+            const keepMmdd = prevItem.kind === 'annual' && isRepeat;
+            const mmdd = targetDate.slice(5, 10);
             arr[idx] = {
-              ...arr[idx],
+              ...prevItem,
               title,
               targetDate,
-              date: targetDate,
-              repeatYearly: repeatCb.checked,
+              date: keepMmdd ? mmdd : targetDate,
+              repeatYearly: isRepeat,
               color: safeColor || undefined,
             };
             return arr;
@@ -442,7 +542,7 @@ export function mount(containerEl, ctx) {
           title,
           targetDate,
           date: targetDate,
-          repeatYearly: repeatCb.checked,
+          repeatYearly: isRepeat,
           color: safeColor || undefined,
           createdAt: todayKey,
         });
@@ -463,8 +563,14 @@ export function mount(containerEl, ctx) {
     editingId = existing?.id || null;
     dlgHeading.textContent = editingId ? '编辑倒数日' : '添加倒数日';
     nameInput.value = existing?.title || '';
-    dateInput.value = existing?.targetDate || existing?.date || getShanghaiDateKey(new Date());
+    const candidateDate = existing?.targetDate || existing?.date || '';
+    dateInput.value = /^\d{4}-\d{2}-\d{2}$/.test(candidateDate)
+      ? candidateDate
+      : /^\d{2}-\d{2}$/.test(candidateDate)
+        ? `2024-${candidateDate}`
+        : getShanghaiDateKey(new Date());
     repeatCb.checked = Boolean(existing?.repeatYearly);
+    builtinsCb.checked = currentPrefs.showBuiltins !== false;
     debutCb.checked = currentPrefs.showDebutAnniversary !== false;
     selectedColor = sanitizeColor(existing?.color, COUNTDOWN_COLOR_SWATCHES[0].value);
     syncSwatchSelection();
@@ -482,7 +588,14 @@ export function mount(containerEl, ctx) {
   }
 
   function removeCountdown(id) {
-    if (currentPrefs.featuredId === id) {
+    const rawList = Array.isArray(ctx.store?.getState?.()?.userData?.countdowns)
+      ? ctx.store.getState().userData.countdowns
+      : [];
+    const removedIdx = rawList.findIndex((c) => c && c.id === id);
+    const removedItem = removedIdx >= 0 ? structuredClone(rawList[removedIdx]) : null;
+    const wasFeatured = currentPrefs.featuredId === id;
+
+    if (wasFeatured) {
       currentPrefs = { ...currentPrefs, featuredId: null };
       ctx.setViewPrefs?.({ featuredId: null });
     }
@@ -490,7 +603,29 @@ export function mount(containerEl, ctx) {
       const arr = Array.isArray(prev) ? prev : [];
       return arr.filter((c) => c.id !== id);
     });
-    showToast('已删除倒数日');
+
+    if (removedItem) {
+      showToast(`已删除倒数日「${removedItem.title}」`, {
+        actionLabel: '撤销',
+        onAction: () => {
+          ctx.store?.updateSlice?.('userData.countdowns', (prev) => {
+            const arr = Array.isArray(prev) ? structuredClone(prev) : [];
+            if (arr.some((c) => c.id === removedItem.id)) return arr;
+            const insertAt = Math.min(removedIdx, arr.length);
+            arr.splice(insertAt, 0, removedItem);
+            return arr;
+          });
+          if (wasFeatured) {
+            currentPrefs = { ...currentPrefs, featuredId: removedItem.id };
+            ctx.setViewPrefs?.({ featuredId: removedItem.id });
+          }
+          announceStatus(`已撤销删除倒数日 ${removedItem.title}`);
+        },
+      });
+    } else {
+      showToast('已删除倒数日');
+    }
+    announceStatus(`已删除倒数日 ${removedItem?.title || ''}`);
   }
 
   function formatDaysPhrase(daysLeft) {
@@ -503,6 +638,11 @@ export function mount(containerEl, ctx) {
     const now = new Date();
     const todayKey = getShanghaiDateKey(now);
     lastRenderedDateKey = todayKey;
+
+    const showBuiltins = currentPrefs.showBuiltins !== false;
+    builtinsBtn.classList.toggle('is-active', showBuiltins);
+    builtinsBtn.setAttribute('aria-pressed', String(showBuiltins));
+
     const rawUser = Array.isArray(currentState?.userData?.countdowns)
       ? currentState.userData.countdowns
       : [];
@@ -511,16 +651,15 @@ export function mount(containerEl, ctx) {
       .filter((c) => {
         if (!c || c.enabled === false) return false;
         if (c.id === 'cd-debut' && currentPrefs.showDebutAnniversary === false) return false;
-        if (c.builtin && currentPrefs.showBuiltins === false) return false;
+        if (c.builtin && !showBuiltins) return false;
         return true;
       })
       .map((c) => resolveDynamicCountdown(c, now, todayKey))
       .filter(Boolean);
 
-    const builtins =
-      currentPrefs.showBuiltins === false
-        ? []
-        : buildBuiltinItems(now, todayKey, rawUser, currentPrefs.showDebutAnniversary !== false);
+    const builtins = !showBuiltins
+      ? []
+      : buildBuiltinItems(now, todayKey, rawUser, currentPrefs.showDebutAnniversary !== false);
 
     const allItems = [...resolvedUser, ...builtins].sort((a, b) => {
       // Upcoming (daysLeft >= 0) sorted ascending first, then past events
@@ -551,7 +690,8 @@ export function mount(containerEl, ctx) {
       heroDaysWrap.textContent = formatDaysPhrase(primary.daysLeft);
       heroDate.textContent = primary.resolvedDate || primary.targetDate || '';
 
-      if (!primary.builtin && allItems.length > 1) {
+      // Always keep custom hero countdown editable & deletable (even when allItems.length === 1 and in 4x2)
+      if (!primary.builtin) {
         const editHeroBtn = document.createElement('button');
         editHeroBtn.type = 'button';
         editHeroBtn.className = 'countdown-act-btn';
@@ -587,10 +727,8 @@ export function mount(containerEl, ctx) {
       heroDate.textContent = '点击 ＋ 添加纪念日';
     }
 
-    // Eliminate duplicate display of the #1 hero countdown in the list below when > 1 items exist
-    const listItems = allItems.length > 1 && primary
-      ? allItems.filter((it) => it.id !== primary.id)
-      : allItems;
+    // Eliminate duplicate display of the #1 hero countdown in the list below
+    const listItems = primary ? allItems.filter((it) => it.id !== primary.id) : [];
 
     listEl.replaceChildren();
     for (const item of listItems) {

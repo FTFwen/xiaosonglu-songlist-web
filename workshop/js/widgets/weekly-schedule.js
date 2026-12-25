@@ -49,11 +49,12 @@ export function mount(containerEl, ctx) {
   const { signal } = ac;
 
   let disposed = false;
-  let currentData = null;
+  let currentSlides = [];
+  let currentSlideIdx = 0;
   let loading = false;
 
   const root = document.createElement('div');
-  root.className = 'w-weekly-schedule';
+  root.className = 'w-weekly-schedule is-loading';
   root.dataset.widgetType = 'weekly-schedule';
 
   // Header
@@ -89,10 +90,18 @@ export function mount(containerEl, ctx) {
   headerRight.append(metaEl, refreshBtn);
   header.append(heading, headerRight);
 
+  // Stage container hosting preview trigger, shimmer skeleton, and multi-image controls
+  const stage = document.createElement('div');
+  stage.className = 'weekly-stage compact-priority';
+
+  const skeletonEl = document.createElement('div');
+  skeletonEl.className = 'weekly-skeleton xsl-shimmer';
+  skeletonEl.setAttribute('aria-hidden', 'true');
+
   // Preview trigger button (sets --weekly-thumb-url for soft ambient backdrop)
   const previewBtn = document.createElement('button');
   previewBtn.type = 'button';
-  previewBtn.className = 'weekly-preview-btn weekly-thumb-btn compact-priority';
+  previewBtn.className = 'weekly-preview-btn weekly-thumb-btn';
   previewBtn.setAttribute('aria-label', '点击放大查看高清周表');
 
   const imgEl = document.createElement('img');
@@ -100,6 +109,16 @@ export function mount(containerEl, ctx) {
   imgEl.alt = '小松绿本周直播周表预览';
   imgEl.loading = 'lazy';
   imgEl.decoding = 'async';
+
+  imgEl.addEventListener(
+    'load',
+    () => {
+      if (disposed) return;
+      root.classList.remove('is-loading');
+      skeletonEl.hidden = true;
+    },
+    { signal }
+  );
 
   imgEl.addEventListener(
     'error',
@@ -118,11 +137,63 @@ export function mount(containerEl, ctx) {
   previewBtn.addEventListener(
     'click',
     () => {
-      if (ctx.isEditMode?.() || !currentData) return;
+      if (ctx.isEditMode?.() || currentSlides.length === 0) return;
       openLightbox();
     },
     { signal }
   );
+
+  // Multi-image navigation controls (shown only when manifest.images.length > 1)
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'weekly-nav-btn weekly-prev-btn';
+  prevBtn.setAttribute('aria-label', '上一张周表图片');
+  prevBtn.appendChild(createUseIcon('icon-prev'));
+  prevBtn.hidden = true;
+  prevBtn.addEventListener(
+    'click',
+    (e) => {
+      e.stopPropagation();
+      stepSlide(-1);
+    },
+    { signal }
+  );
+
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'weekly-nav-btn weekly-next-btn';
+  nextBtn.setAttribute('aria-label', '下一张周表图片');
+  nextBtn.appendChild(createUseIcon('icon-next'));
+  nextBtn.hidden = true;
+  nextBtn.addEventListener(
+    'click',
+    (e) => {
+      e.stopPropagation();
+      stepSlide(1);
+    },
+    { signal }
+  );
+
+  const dotsWrap = document.createElement('div');
+  dotsWrap.className = 'weekly-dots';
+  dotsWrap.setAttribute('role', 'group');
+  dotsWrap.setAttribute('aria-label', '切换周表图片页码');
+  dotsWrap.hidden = true;
+  dotsWrap.addEventListener(
+    'click',
+    (e) => {
+      const btn = e.target?.closest?.('.weekly-dot-btn');
+      if (!btn) return;
+      e.stopPropagation();
+      const idx = Number(btn.dataset.slideIndex);
+      if (Number.isInteger(idx)) {
+        goToSlide(idx, true);
+      }
+    },
+    { signal }
+  );
+
+  stage.append(skeletonEl, previewBtn, prevBtn, nextBtn, dotsWrap);
 
   // Interactive retryable error state (never permanently locks disabled)
   const errorBox = document.createElement('div');
@@ -210,43 +281,119 @@ export function mount(containerEl, ctx) {
     { signal }
   );
 
-  root.append(header, previewBtn, errorBox, footer, dialog);
+  root.append(header, stage, errorBox, footer, dialog);
   containerEl.replaceChildren(root);
 
   function showErrorState(reason = '周表数据暂不可用') {
-    currentData = null;
-    root.classList.remove('is-ready');
+    currentSlides = [];
+    currentSlideIdx = 0;
+    root.classList.remove('is-ready', 'is-loading');
     root.classList.add('is-error');
+    skeletonEl.hidden = true;
     metaEl.textContent = '暂不可用';
     titleSpan.textContent = '周表加载失败，点击重试';
     errorMsg.textContent = reason;
-    previewBtn.hidden = true;
+    stage.hidden = true;
     errorBox.hidden = false;
     previewBtn.style.removeProperty('--weekly-thumb-url');
   }
 
+  function renderDots() {
+    dotsWrap.replaceChildren();
+    const multi = currentSlides.length > 1;
+    prevBtn.hidden = !multi;
+    nextBtn.hidden = !multi;
+    dotsWrap.hidden = !multi;
+    if (!multi) return;
+
+    for (let i = 0; i < currentSlides.length; i += 1) {
+      const active = i === currentSlideIdx;
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = active ? 'weekly-dot-btn is-active' : 'weekly-dot-btn';
+      dot.dataset.slideIndex = String(i);
+      dot.setAttribute('aria-label', `切换到第 ${i + 1} / ${currentSlides.length} 张周表`);
+      dot.setAttribute('aria-pressed', String(active));
+      if (active) dot.setAttribute('aria-current', 'true');
+      dotsWrap.appendChild(dot);
+    }
+  }
+
+  function applySlide(idx, announce = false) {
+    if (currentSlides.length === 0) return;
+    currentSlideIdx = ((idx % currentSlides.length) + currentSlides.length) % currentSlides.length;
+    const slide = currentSlides[currentSlideIdx];
+
+    let resolvedThumbHref = slide.src;
+    try {
+      resolvedThumbHref = new URL(slide.src, document.baseURI).href;
+    } catch {
+      // Fallback to relative path
+    }
+    previewBtn.style.setProperty(
+      '--weekly-thumb-url',
+      `url("${resolvedThumbHref.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}")`
+    );
+
+    imgEl.width = slide.width;
+    imgEl.height = slide.height;
+    imgEl.alt = slide.title;
+    if (imgEl.getAttribute('src') !== slide.src) {
+      imgEl.src = slide.src;
+    }
+    if (imgEl.complete && imgEl.naturalWidth > 0) {
+      root.classList.remove('is-loading');
+      skeletonEl.hidden = true;
+    }
+
+    renderDots();
+    if (announce) {
+      announceStatus(`已切换至第 ${currentSlideIdx + 1} / ${currentSlides.length} 张周表`);
+    }
+  }
+
+  function goToSlide(idx, announce = false) {
+    applySlide(idx, announce);
+  }
+
+  function stepSlide(delta) {
+    if (currentSlides.length <= 1) return;
+    applySlide(currentSlideIdx + delta, true);
+  }
+
   function openLightbox() {
-    if (!currentData) return;
-    const { src, title, subtitle, dynamicUrl } = currentData;
+    if (currentSlides.length === 0) return;
+    const active = currentSlides[currentSlideIdx] || currentSlides[0];
 
     if (typeof ctx.openLightbox === 'function') {
       ctx.openLightbox({
-        src,
-        alt: title,
-        title,
-        subtitle,
-        linkUrl: dynamicUrl,
-        linkLabel: '前往 B 站查看置顶动态',
+        src: active.src,
+        alt: active.title,
+        title: active.title,
+        subtitle: active.subtitle,
+        linkUrl: active.linkUrl,
+        linkLabel: active.linkLabel,
+        downloadUrl: active.downloadUrl,
+        slides: currentSlides.map((s) => ({
+          src: s.src,
+          alt: s.title,
+          title: s.title,
+          subtitle: s.subtitle,
+          linkUrl: s.linkUrl,
+          linkLabel: s.linkLabel,
+          downloadUrl: s.downloadUrl,
+        })),
+        index: currentSlideIdx,
       });
       return;
     }
 
-    lbTitle.textContent = title;
-    lbImg.src = src;
-    lbImg.alt = title;
-    lbSub.textContent = subtitle;
-    if (dynamicUrl) {
-      lbExtLink.href = dynamicUrl;
+    lbTitle.textContent = active.title;
+    lbImg.src = active.src;
+    lbImg.alt = active.title;
+    lbSub.textContent = active.subtitle;
+    if (active.linkUrl) {
+      lbExtLink.href = active.linkUrl;
       lbExtLink.hidden = false;
     } else {
       lbExtLink.hidden = true;
@@ -260,6 +407,10 @@ export function mount(containerEl, ctx) {
     const started = Date.now();
     refreshBtn.classList.add('is-spinning');
     retryBtn.disabled = true;
+    if (currentSlides.length === 0) {
+      root.classList.add('is-loading');
+      skeletonEl.hidden = false;
+    }
     try {
       const url = manual ? `data/weekly/manifest.json?t=${Date.now()}` : 'data/weekly/manifest.json';
       const res = await fetch(url, { cache: 'no-cache', signal });
@@ -267,54 +418,51 @@ export function mount(containerEl, ctx) {
       const manifest = await res.json();
       if (disposed) return;
 
-      const firstImg = Array.isArray(manifest?.images) ? manifest.images[0] : null;
-      const rawFile = firstImg?.file || 'current.jpg';
-      // Guard file name against traversal
-      const safeFile = /^[a-zA-Z0-9._-]+$/.test(rawFile) ? rawFile : 'current.jpg';
+      const rawImages =
+        Array.isArray(manifest?.images) && manifest.images.length > 0
+          ? manifest.images
+          : [{ file: 'current.jpg', width: 1920, height: 1080 }];
       const fingerprint = manifest?.fingerprint ? String(manifest.fingerprint) : '';
       const cacheQuery = fingerprint
         ? `?v=${encodeURIComponent(fingerprint)}${manual ? `&t=${Date.now()}` : ''}`
         : manual
           ? `?t=${Date.now()}`
           : '';
-      const src = `assets/weekly/${safeFile}${cacheQuery}`;
 
       const safeDynamicUrl = manifest?.dynamicUrl
         ? sanitizeHttpUrl(normalizeProtocolRelativeUrl(manifest.dynamicUrl))
         : '';
 
-      const title = manifest?.title ? `本周周表 · ${manifest.title}` : '小松绿本周直播周表';
+      const baseTitle = manifest?.title ? `本周周表 · ${manifest.title}` : '小松绿本周直播周表';
       const freshDateLabel = formatFreshUpdatedDate(manifest?.updatedAt);
       const updatedDetail = formatIsoDate(manifest?.updatedAt) || manifest?.title || manifest?.pubTime || '最新置顶';
 
-      currentData = {
-        src,
-        title,
-        subtitle: `同步于 ${updatedDetail}`,
-        dynamicUrl: safeDynamicUrl,
-        width: firstImg?.width || 1920,
-        height: firstImg?.height || 1080,
-      };
+      currentSlides = rawImages.map((imgInfo, idx) => {
+        const rawFile = imgInfo?.file || 'current.jpg';
+        const safeFile = /^[a-zA-Z0-9._-]+$/.test(rawFile) ? rawFile : 'current.jpg';
+        const src = `assets/weekly/${safeFile}${cacheQuery}`;
+        const slideTitle =
+          rawImages.length > 1 ? `${baseTitle} (${idx + 1}/${rawImages.length})` : baseTitle;
+        return {
+          src,
+          title: slideTitle,
+          subtitle: `同步于 ${updatedDetail}`,
+          linkUrl: safeDynamicUrl,
+          linkLabel: '前往 B 站查看置顶动态',
+          downloadUrl: src,
+          width: imgInfo?.width || 1920,
+          height: imgInfo?.height || 1080,
+        };
+      });
+      currentSlideIdx = 0;
 
       root.classList.remove('is-error');
       errorBox.hidden = true;
+      stage.hidden = false;
       previewBtn.hidden = false;
       previewBtn.disabled = false;
-      let resolvedThumbHref = src;
-      try {
-        resolvedThumbHref = new URL(src, document.baseURI).href;
-      } catch {
-        // Fallback to relative path if document.baseURI is unavailable
-      }
-      previewBtn.style.setProperty(
-        '--weekly-thumb-url',
-        `url("${resolvedThumbHref.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}")`
-      );
 
-      imgEl.width = currentData.width;
-      imgEl.height = currentData.height;
-      imgEl.src = src;
-      imgEl.alt = title;
+      applySlide(0, false);
 
       // Prefer fresh manifest.updatedAt over stale pubTime
       metaEl.textContent = freshDateLabel || manifest?.title || manifest?.pubTime || '最新置顶';
@@ -333,7 +481,6 @@ export function mount(containerEl, ctx) {
       }
     } catch {
       if (disposed) return;
-      currentData = null;
       showErrorState('周表清单暂时无法加载，请稍后重试');
       if (manual) showToast('周表清单暂时无法加载');
     } finally {

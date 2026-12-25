@@ -96,12 +96,46 @@ export async function drawFortuneSong(dailyDeterministic = true) {
   return { song, tier, date: today };
 }
 
+function createHeartSvg(className = 'icon-svg companion-heart-svg') {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', className);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute(
+    'd',
+    'M12 20.4l-1.35-1.23C5.8 14.78 2.6 11.88 2.6 8.32 2.6 5.42 4.88 3.2 7.75 3.2c1.64 0 3.22.77 4.25 1.98A5.64 5.64 0 0 1 16.25 3.2c2.87 0 5.15 2.22 5.15 5.12 0 3.56-3.2 6.46-8.05 10.86L12 20.4z'
+  );
+  svg.appendChild(path);
+  return svg;
+}
+
+function dispatchCompanionBurst(el, kind = 'sparkle') {
+  if (!el || typeof el.getBoundingClientRect !== 'function' || typeof window === 'undefined' || typeof CustomEvent !== 'function') {
+    return;
+  }
+  const rect = el.getBoundingClientRect();
+  if (!rect || (rect.width === 0 && rect.height === 0)) return;
+  window.dispatchEvent(
+    new CustomEvent('xsl-fx-burst', {
+      detail: {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+        kind,
+      },
+    })
+  );
+}
+
 export function mount(containerEl) {
   let destroyed = false;
   let moodTimer = null;
+  let greetingTimer = null;
+  let focusRetryTimer = null;
   let isFlipped = false;
   let isDrawing = false;
   let currentFortune = null;
+  let todayFortune = null;
   let currentReaction = '';
 
   const root = document.createElement('section');
@@ -158,7 +192,9 @@ export function mount(containerEl) {
   const frontCta = document.createElement('button');
   frontCta.type = 'button';
   frontCta.className = 'companion-draw-btn btn-nowrap';
-  frontCta.append(createUseIcon('icon-sparkle'), document.createTextNode('今日歌签'));
+  const frontCtaLabel = document.createElement('span');
+  frontCtaLabel.textContent = '今日歌签';
+  frontCta.append(createUseIcon('icon-sparkle'), frontCtaLabel);
 
   frontFace.append(avatarStage, bubbleEl, liveLink, frontCta);
 
@@ -174,13 +210,25 @@ export function mount(containerEl) {
   const fortuneRank = document.createElement('span');
   fortuneRank.className = 'companion-fortune-rank';
 
+  const headerActions = document.createElement('div');
+  headerActions.className = 'companion-fortune-header-actions';
+
+  const likeBtn = document.createElement('button');
+  likeBtn.type = 'button';
+  likeBtn.className = 'companion-like-btn';
+  likeBtn.setAttribute('aria-pressed', 'false');
+  likeBtn.setAttribute('aria-label', '红心收藏此签歌曲');
+  likeBtn.title = '红心收藏';
+  likeBtn.appendChild(createHeartSvg());
+
   const backCloseBtn = document.createElement('button');
   backCloseBtn.type = 'button';
   backCloseBtn.className = 'companion-back-btn btn-nowrap';
   backCloseBtn.textContent = '返回';
   backCloseBtn.setAttribute('aria-label', '合上今日好运歌签');
 
-  fortuneHeader.append(fortuneRank, backCloseBtn);
+  headerActions.append(likeBtn, backCloseBtn);
+  fortuneHeader.append(fortuneRank, headerActions);
 
   const songTitleEl = document.createElement('p');
   songTitleEl.className = 'companion-fortune-song';
@@ -206,7 +254,7 @@ export function mount(containerEl) {
   const redrawBtn = document.createElement('button');
   redrawBtn.type = 'button';
   redrawBtn.className = 'companion-redraw-btn btn-nowrap';
-  redrawBtn.textContent = '换一签';
+  redrawBtn.textContent = '重新抽签';
 
   const songLink = document.createElement('a');
   songLink.className = 'companion-song-link btn-nowrap';
@@ -220,6 +268,49 @@ export function mount(containerEl) {
   flipStage.append(frontFace, backFace);
   root.append(flipStage);
   containerEl.replaceChildren(root);
+
+  function clearFocusRetry() {
+    if (focusRetryTimer !== null) {
+      window.clearTimeout(focusRetryTimer);
+      focusRetryTimer = null;
+    }
+  }
+
+  function focusElementReliably(targetEl, shouldStillFocus) {
+    clearFocusRetry();
+    const attempt = () => {
+      if (destroyed || !shouldStillFocus()) return true;
+      targetEl.focus({ preventScroll: true });
+      return document.activeElement === targetEl;
+    };
+    if (attempt()) return;
+    requestAnimationFrame(() => {
+      if (attempt()) return;
+      requestAnimationFrame(() => {
+        if (attempt()) return;
+        focusRetryTimer = window.setTimeout(() => {
+          focusRetryTimer = null;
+          attempt();
+        }, 60);
+      });
+    });
+  }
+
+  function syncFrontCtaLabel() {
+    const today = getShanghaiDateKey(new Date());
+    const hasToday = Boolean(todayFortune && todayFortune.date === today);
+    frontCtaLabel.textContent = hasToday ? '查看今日签' : '今日歌签';
+    avatarBtn.setAttribute('aria-label', hasToday ? '查看今日好运歌签' : '翻开今日好运歌签');
+  }
+
+  function syncLikeButtonState() {
+    const song = currentFortune?.song || null;
+    const liked = Boolean(song && typeof audioHub.isLiked === 'function' && audioHub.isLiked(song));
+    likeBtn.classList.toggle('is-liked', liked);
+    likeBtn.setAttribute('aria-pressed', String(liked));
+    likeBtn.setAttribute('aria-label', liked ? '取消红心收藏' : '红心收藏此签歌曲');
+    likeBtn.title = liked ? '已红心收藏（点击取消）' : '加入红心收藏';
+  }
 
   function syncFaceAccessibility(flipped) {
     root.classList.toggle('is-flipped', flipped);
@@ -252,7 +343,13 @@ export function mount(containerEl) {
     }
   }
 
-  function showFortuneFace(fortune) {
+  function refreshCalmGreeting() {
+    if (destroyed || isFlipped || currentReaction) return;
+    bubbleEl.textContent = getTimeOfDayGreeting();
+    syncFrontCtaLabel();
+  }
+
+  function showFortuneFace(fortune, { focusPlay = true } = {}) {
     if (!fortune || !fortune.song) return;
     currentFortune = fortune;
     isFlipped = true;
@@ -286,18 +383,29 @@ export function mount(containerEl) {
     } else {
       songLink.hidden = true;
     }
+
+    syncLikeButtonState();
+    syncFrontCtaLabel();
+
+    if (focusPlay) {
+      focusElementReliably(playBtn, () => isFlipped);
+    }
   }
 
-  function showFrontFace() {
+  function showFrontFace({ focusAvatar = false } = {}) {
     isFlipped = false;
     syncFaceAccessibility(false);
+    syncFrontCtaLabel();
+    if (focusAvatar) {
+      focusElementReliably(avatarBtn, () => !isFlipped);
+    }
   }
 
-  async function handleDraw(dailyDeterministic) {
+  async function handleDraw(dailyDeterministic, burstOriginEl = root) {
     if (isDrawing || destroyed) return;
     isDrawing = true;
-    frontCta.disabled = true;
-    redrawBtn.disabled = true;
+    frontCta.setAttribute('aria-busy', 'true');
+    redrawBtn.setAttribute('aria-busy', 'true');
     try {
       const fortune = await drawFortuneSong(dailyDeterministic);
       if (destroyed) return;
@@ -305,24 +413,49 @@ export function mount(containerEl) {
         showToast('曲库正在加载中，稍后再试一次吧 🌿');
         return;
       }
-      showFortuneFace(fortune);
+      if (dailyDeterministic || !todayFortune || todayFortune.date !== fortune.date) {
+        todayFortune = fortune;
+      }
+      dispatchCompanionBurst(burstOriginEl || root, 'sparkle');
+      showFortuneFace(fortune, { focusPlay: true });
       const name = fortune.song.display_song_name || fortune.song.song_name;
       announceStatus(`今日好运歌签：${fortune.tier.rank}，推荐曲目《${name}》`);
     } catch {
       if (!destroyed) showToast('抽签失败，请稍后重试');
     } finally {
       isDrawing = false;
-      frontCta.disabled = false;
-      redrawBtn.disabled = false;
+      frontCta.removeAttribute('aria-busy');
+      redrawBtn.removeAttribute('aria-busy');
     }
   }
 
-  avatarBtn.addEventListener('click', () => handleDraw(currentFortune === null));
-  frontCta.addEventListener('click', () => handleDraw(currentFortune === null));
-  redrawBtn.addEventListener('click', () => handleDraw(false));
+  function handleOpenTodayFortune(originEl) {
+    const today = getShanghaiDateKey(new Date());
+    if (todayFortune && todayFortune.date === today) {
+      showFortuneFace(todayFortune, { focusPlay: true });
+      return;
+    }
+    handleDraw(true, originEl);
+  }
+
+  avatarBtn.addEventListener('click', () => handleOpenTodayFortune(avatarBtn));
+  frontCta.addEventListener('click', () => handleOpenTodayFortune(frontCta));
+  redrawBtn.addEventListener('click', () => handleDraw(false, redrawBtn));
   backCloseBtn.addEventListener('click', () => {
-    showFrontFace();
-    avatarBtn.focus();
+    showFrontFace({ focusAvatar: true });
+  });
+
+  likeBtn.addEventListener('click', () => {
+    if (!currentFortune?.song) return;
+    if (typeof audioHub.toggleLike === 'function') {
+      const nowLiked = audioHub.toggleLike(currentFortune.song);
+      if (nowLiked) {
+        dispatchCompanionBurst(likeBtn, 'heart');
+      }
+      syncLikeButtonState();
+      const name = currentFortune.song.display_song_name || currentFortune.song.song_name || '曲目';
+      announceStatus(nowLiked ? `已加入红心收藏：${name}` : `已取消红心收藏：${name}`);
+    }
   });
 
   playBtn.addEventListener('click', () => {
@@ -331,6 +464,38 @@ export function mount(containerEl) {
     const name = currentFortune.song.display_song_name || currentFortune.song.song_name;
     showToast(`正在为你播放《${name}》🎶`);
   });
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isFlipped) {
+      e.preventDefault();
+      e.stopPropagation();
+      showFrontFace({ focusAvatar: true });
+    }
+  });
+
+  function onDocumentKeydown(e) {
+    if (destroyed || !isFlipped || e.key !== 'Escape' || e.defaultPrevented) return;
+    if (document.documentElement?.getAttribute('data-zen') === 'true') return;
+    try {
+      if (document.querySelector('dialog[open], :popover-open')) return;
+    } catch {
+      if (document.querySelector('dialog[open]')) return;
+    }
+    const active = document.activeElement;
+    if (
+      active &&
+      !root.contains(active) &&
+      (active.tagName === 'INPUT' ||
+        active.tagName === 'TEXTAREA' ||
+        active.tagName === 'SELECT' ||
+        active.isContentEditable)
+    ) {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    showFrontFace({ focusAvatar: true });
+  }
 
   // Event-driven listeners (NO periodic auto-bounce!)
   function onTodoCelebrate() {
@@ -352,6 +517,17 @@ export function mount(containerEl) {
     setCalmState(`绿绿正在直播中${title}！快去看看吧 🟢`, 'live', 0);
   }
 
+  function onLiveOffline() {
+    if (destroyed) return;
+    if (currentReaction === 'live') {
+      currentReaction = '';
+      root.dataset.reaction = 'calm';
+      badgeEl.hidden = true;
+      liveLink.hidden = true;
+      bubbleEl.textContent = getTimeOfDayGreeting();
+    }
+  }
+
   function onSkinChanged(e) {
     if (destroyed) return;
     const skin = e?.detail?.skin || document.documentElement.getAttribute('data-skin') || 'default';
@@ -363,13 +539,46 @@ export function mount(containerEl) {
     }
   }
 
+  function stopGreetingTimer() {
+    if (greetingTimer !== null) {
+      window.clearInterval(greetingTimer);
+      greetingTimer = null;
+    }
+  }
+
+  function startGreetingTimer() {
+    stopGreetingTimer();
+    if (document.visibilityState === 'hidden') return;
+    greetingTimer = window.setInterval(refreshCalmGreeting, 60 * 1000);
+  }
+
+  function onVisibilityChange() {
+    if (document.visibilityState === 'hidden') {
+      stopGreetingTimer();
+    } else {
+      refreshCalmGreeting();
+      startGreetingTimer();
+    }
+  }
+
+  const unsubAudio = audioHub.subscribe?.(() => {
+    if (!destroyed && currentFortune?.song) {
+      syncLikeButtonState();
+    }
+  });
+
   window.addEventListener('xsl-todo-celebrate', onTodoCelebrate);
   window.addEventListener('xsl-live-online', onLiveOnline);
+  window.addEventListener('xsl-live-offline', onLiveOffline);
   window.addEventListener('xsl-skin-changed', onSkinChanged);
+  document.addEventListener('keydown', onDocumentKeydown);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+  startGreetingTimer();
 
   return {
     update() {
-      // Calm event-driven companion requires no polling or periodic re-render
+      syncLikeButtonState();
+      syncFrontCtaLabel();
     },
     destroy() {
       destroyed = true;
@@ -377,9 +586,15 @@ export function mount(containerEl) {
         window.clearTimeout(moodTimer);
         moodTimer = null;
       }
+      clearFocusRetry();
+      stopGreetingTimer();
+      unsubAudio?.();
       window.removeEventListener('xsl-todo-celebrate', onTodoCelebrate);
       window.removeEventListener('xsl-live-online', onLiveOnline);
+      window.removeEventListener('xsl-live-offline', onLiveOffline);
       window.removeEventListener('xsl-skin-changed', onSkinChanged);
+      document.removeEventListener('keydown', onDocumentKeydown);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       containerEl.replaceChildren();
     },
   };

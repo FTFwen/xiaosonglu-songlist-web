@@ -19,9 +19,11 @@ import {
   showToast,
 } from '#core/dialog-utils';
 import { sanitizeHttpUrl } from '#core/url-safety';
+import { getPinyinInitials } from '#ui/command-palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const VINYL_COVER_ASSET = 'assets/ui/vinyl-cover-default.webp';
+const catalogPinyinCache = new WeakMap();
 
 const MOOD_CHANNELS = Object.freeze([
   { id: 'healing', label: '治愈抒情' },
@@ -216,7 +218,19 @@ function buildCutTooltip(song) {
   return lines.length > 0 ? `B站原歌切\n${lines.join('\n')}` : '打开 B 站原歌切';
 }
 
-function scoreCatalogMatch(song, qLower) {
+function getCatalogPinyin(song) {
+  let cached = catalogPinyinCache.get(song);
+  if (!cached) {
+    cached = {
+      name: getPinyinInitials(song.display_song_name || song.song_name || ''),
+      artist: getPinyinInitials(song.artist_search || song.artist || ''),
+    };
+    catalogPinyinCache.set(song, cached);
+  }
+  return cached;
+}
+
+function scoreCatalogMatch(song, qLower, qCompact = '') {
   if (!song || !qLower) return 0;
   const disp = String(song.display_song_name || '').toLowerCase();
   const name = String(song.song_name || '').toLowerCase();
@@ -228,8 +242,11 @@ function scoreCatalogMatch(song, qLower) {
 
   if (disp === qLower || name === qLower) return 100;
   if (disp.startsWith(qLower) || name.startsWith(qLower)) return 85;
+  const py = qCompact ? getCatalogPinyin(song) : null;
+  if (py && py.name.startsWith(qCompact)) return 80;
   if (disp.includes(qLower) || name.includes(qLower) || search.includes(qLower)) return 70;
-  if (artist.includes(qLower)) return 50;
+  if (py && py.name.includes(qCompact)) return 60;
+  if (artist.includes(qLower) || (py && py.artist.startsWith(qCompact))) return 50;
   if (type.includes(qLower) || lang.includes(qLower)) return 30;
   if (remark.includes(qLower)) return 15;
   return 0;
@@ -429,11 +446,31 @@ export function mount(containerEl, ctx = {}) {
     const vol = pct / 100;
     volInput.value = String(pct);
     popoverVolInput.value = String(pct);
+    compactVolInput.value = String(pct);
+    compactVolPctEl.textContent = `${pct}%`;
+    const isMuted = pct <= 0;
+    popMuteBtn.classList.toggle('is-muted', isMuted);
+    compactVolMuteBtn.classList.toggle('is-muted', isMuted);
+    volCompactBtn.classList.toggle('is-muted', isMuted);
+    volCompactBtn.setAttribute('aria-label', isMuted ? '电台已静音（点击调节音量）' : `电台音量 ${pct}%（点击调节或静音）`);
+    volCompactBtn.title = isMuted ? '已静音（点击调节音量）' : `音量 ${pct}%`;
     audioHub.setVolume?.(vol);
     ctx.store?.updateSlice?.('userData.radio', (prev) => ({
       ...(prev || {}),
       volume: vol,
     }));
+  }
+
+  function toggleRadioMute() {
+    const curPct = Number(popoverVolInput.value) || 0;
+    if (curPct > 0) {
+      lastNonZeroVolPct = curPct;
+      applyVolumePercent(0);
+      announceStatus('电台已静音');
+    } else {
+      applyVolumePercent(lastNonZeroVolPct);
+      announceStatus(`电台音量已恢复至 ${lastNonZeroVolPct}%`);
+    }
   }
 
   async function handleFavArchiveSubmit(inputEl, submitEl, popoverEl) {
@@ -468,17 +505,30 @@ export function mount(containerEl, ctx = {}) {
   }
 
   // =========================================================================
-  // Tier 1: Top Deck (.radio-deck) — Vinyl + EQ + Title/Version/Artist + Like & Queue buttons
+  // Tier 1: Top Deck (.radio-deck) — Clickable Vinyl + EQ + Title->Details + Like & Queue
   // =========================================================================
   const deck = document.createElement('div');
   deck.className = 'radio-deck compact-priority';
 
-  const turntable = document.createElement('div');
+  const turntable = document.createElement('button');
+  turntable.type = 'button';
   turntable.className = 'radio-turntable';
-  turntable.setAttribute('aria-hidden', 'true');
+  turntable.setAttribute('aria-label', '点击黑胶唱盘播放或暂停');
+  turntable.setAttribute('aria-pressed', 'false');
+  turntable.title = '点击黑胶唱盘播放 / 暂停';
+  turntable.addEventListener(
+    'click',
+    async () => {
+      if (ctx.isEditMode?.()) return;
+      await ensureCatalogLoaded();
+      audioHub.togglePlay?.();
+    },
+    { signal }
+  );
 
   const vinylWrap = document.createElement('div');
   vinylWrap.className = 'radio-vinyl';
+  vinylWrap.setAttribute('aria-hidden', 'true');
 
   const vinylCore = document.createElement('span');
   vinylCore.className = 'radio-vinyl-core radio-vinyl-label';
@@ -516,7 +566,35 @@ export function mount(containerEl, ctx = {}) {
 
   const songTitleEl = document.createElement('h2');
   songTitleEl.className = 'radio-song-title';
-  songTitleEl.textContent = '小松绿黑胶电台';
+
+  const songTitleBtn = document.createElement('button');
+  songTitleBtn.type = 'button';
+  songTitleBtn.className = 'radio-title-btn';
+  songTitleBtn.textContent = '小松绿黑胶电台';
+  songTitleBtn.setAttribute('aria-label', '查看当前歌曲详情');
+  songTitleBtn.title = '点击查看歌曲详情与演唱记录';
+  songTitleBtn.addEventListener(
+    'click',
+    async () => {
+      if (ctx.isEditMode?.()) return;
+      await ensureCatalogLoaded();
+      activeQueueTab = 'details';
+      if (!isPopoverOpen(queuePopover)) {
+        try {
+          queuePopover.showPopover?.({ source: queueTriggerBtn });
+        } catch {
+          try {
+            queuePopover.showPopover?.();
+          } catch {
+            // ignore
+          }
+        }
+      }
+      setQueuePopoverTab('details');
+    },
+    { signal }
+  );
+  songTitleEl.appendChild(songTitleBtn);
 
   const versionTagEl = document.createElement('span');
   versionTagEl.className = 'radio-version-tag';
@@ -604,7 +682,7 @@ export function mount(containerEl, ctx = {}) {
   metaChipsRow.append(langChipEl, styleChipEl, countChipEl, cutLinkEl);
 
   // =========================================================================
-  // Tier 3: Scrubber Row (.radio-scrub-row) — live elapsed + range + duration (+ wide volume)
+  // Tier 3: Scrubber Row (.radio-scrub-row) — elapsed + seek + duration + wide vol / compact vol popover
   // =========================================================================
   const scrubRow = document.createElement('div');
   scrubRow.className = 'radio-scrub-row';
@@ -629,10 +707,41 @@ export function mount(containerEl, ctx = {}) {
   seekInput.value = '0';
   seekInput.style.setProperty('--seek-pct', '0%');
 
+  let activeSeekPointerId = null;
+
+  function finishSeek(e, commit = true) {
+    if (!isSeeking) return;
+    if (e && activeSeekPointerId !== null && e.pointerId !== undefined && e.pointerId !== activeSeekPointerId) {
+      return;
+    }
+    isSeeking = false;
+    if (activeSeekPointerId !== null) {
+      try {
+        if (seekInput.hasPointerCapture?.(activeSeekPointerId)) {
+          seekInput.releasePointerCapture(activeSeekPointerId);
+        }
+      } catch {
+        // ignore
+      }
+      activeSeekPointerId = null;
+    }
+    if (commit) {
+      audioHub.seekTo?.(Number(seekInput.value));
+    }
+  }
+
   seekInput.addEventListener(
     'pointerdown',
-    () => {
+    (e) => {
       isSeeking = true;
+      activeSeekPointerId = e.pointerId ?? null;
+      if (e.pointerId !== undefined) {
+        try {
+          seekInput.setPointerCapture?.(e.pointerId);
+        } catch {
+          // ignore
+        }
+      }
     },
     { signal }
   );
@@ -648,18 +757,16 @@ export function mount(containerEl, ctx = {}) {
     },
     { signal }
   );
-  seekInput.addEventListener(
-    'pointerup',
-    () => {
-      isSeeking = false;
-      audioHub.seekTo?.(Number(seekInput.value));
-    },
-    { signal }
-  );
+  seekInput.addEventListener('pointerup', (e) => finishSeek(e, true), { signal });
+  seekInput.addEventListener('pointercancel', (e) => finishSeek(e, false), { signal });
+  seekInput.addEventListener('lostpointercapture', (e) => finishSeek(e, true), { signal });
+  window.addEventListener('pointerup', (e) => finishSeek(e, true), { signal });
+  window.addEventListener('pointercancel', (e) => finishSeek(e, false), { signal });
   seekInput.addEventListener(
     'change',
     () => {
       isSeeking = false;
+      activeSeekPointerId = null;
       audioHub.seekTo?.(Number(seekInput.value));
     },
     { signal }
@@ -670,6 +777,7 @@ export function mount(containerEl, ctx = {}) {
   durationEl.textContent = '0:00';
 
   const initialVolPct = String(Math.round((currentState?.userData?.radio?.volume ?? 0.75) * 100));
+  let lastNonZeroVolPct = Math.max(10, Number(initialVolPct) || 75);
 
   const volWrap = document.createElement('div');
   volWrap.className = 'radio-vol-wrap hide-when-narrow';
@@ -691,7 +799,55 @@ export function mount(containerEl, ctx = {}) {
   volInput.addEventListener('input', () => applyVolumePercent(volInput.value), { signal });
 
   volWrap.append(volLabel, volInput);
-  scrubRow.append(elapsedEl, seekLabel, seekInput, durationEl, volWrap);
+
+  // Compact Volume / Mute Popover trigger (visible when narrow <=320px, e.g. default 5x3)
+  const volPopoverId = `${uid}-vol-pop`;
+  const volCompactBtn = document.createElement('button');
+  volCompactBtn.type = 'button';
+  volCompactBtn.className = 'radio-vol-compact-btn';
+  volCompactBtn.setAttribute('popovertarget', volPopoverId);
+  volCompactBtn.setAttribute('aria-expanded', 'false');
+  volCompactBtn.setAttribute('aria-label', `电台音量 ${initialVolPct}%（点击调节或静音）`);
+  volCompactBtn.title = `音量 ${initialVolPct}%`;
+  volCompactBtn.appendChild(createUseIcon('icon-volume', 'icon-svg'));
+
+  const volPopover = document.createElement('div');
+  volPopover.id = volPopoverId;
+  volPopover.className = 'popover-panel radio-vol-popover';
+  volPopover.setAttribute('popover', 'auto');
+  volPopover.dataset.align = 'end';
+
+  const compactVolMuteBtn = document.createElement('button');
+  compactVolMuteBtn.type = 'button';
+  compactVolMuteBtn.className = 'radio-vol-mute-btn radio-pop-mute-btn';
+  compactVolMuteBtn.setAttribute('aria-label', '静音或恢复音量');
+  compactVolMuteBtn.title = '静音 / 恢复音量';
+  compactVolMuteBtn.appendChild(createUseIcon('icon-volume', 'icon-svg'));
+  compactVolMuteBtn.addEventListener('click', () => toggleRadioMute(), { signal });
+
+  const compactVolId = `${uid}-cvol`;
+  const compactVolLbl = document.createElement('label');
+  compactVolLbl.className = 'visually-hidden';
+  compactVolLbl.setAttribute('for', compactVolId);
+  compactVolLbl.textContent = '调节电台音量';
+
+  const compactVolInput = document.createElement('input');
+  compactVolInput.id = compactVolId;
+  compactVolInput.type = 'range';
+  compactVolInput.className = 'radio-volume radio-compact-volume';
+  compactVolInput.min = '0';
+  compactVolInput.max = '100';
+  compactVolInput.step = '1';
+  compactVolInput.value = initialVolPct;
+  compactVolInput.addEventListener('input', () => applyVolumePercent(compactVolInput.value), { signal });
+
+  const compactVolPctEl = document.createElement('span');
+  compactVolPctEl.className = 'radio-vol-pct tabular-nums';
+  compactVolPctEl.textContent = `${initialVolPct}%`;
+
+  volPopover.append(compactVolMuteBtn, compactVolLbl, compactVolInput, compactVolPctEl);
+
+  scrubRow.append(elapsedEl, seekLabel, seekInput, durationEl, volWrap, volCompactBtn);
 
   // =========================================================================
   // Tier 4: Controls Footer (.radio-footer-bar)
@@ -931,22 +1087,7 @@ export function mount(containerEl, ctx = {}) {
   popMuteBtn.title = '静音 / 恢复音量';
   popMuteBtn.appendChild(createUseIcon('icon-volume', 'icon-svg'));
 
-  let lastNonZeroVolPct = Math.max(10, Number(initialVolPct) || 75);
-  popMuteBtn.addEventListener(
-    'click',
-    () => {
-      const curPct = Number(popoverVolInput.value) || 0;
-      if (curPct > 0) {
-        lastNonZeroVolPct = curPct;
-        applyVolumePercent(0);
-        announceStatus('电台已静音');
-      } else {
-        applyVolumePercent(lastNonZeroVolPct);
-        announceStatus(`电台音量已恢复至 ${lastNonZeroVolPct}%`);
-      }
-    },
-    { signal }
-  );
+  popMuteBtn.addEventListener('click', () => toggleRadioMute(), { signal });
 
   const popVolLabel = document.createElement('label');
   popVolLabel.className = 'visually-hidden';
@@ -992,6 +1133,7 @@ export function mount(containerEl, ctx = {}) {
   queueTabBtn.setAttribute('role', 'tab');
   queueTabBtn.setAttribute('aria-selected', 'true');
   queueTabBtn.setAttribute('aria-controls', panelQueueId);
+  queueTabBtn.tabIndex = 0;
   queueTabBtn.dataset.tab = 'queue';
   const queueTabLabel = document.createElement('span');
   queueTabLabel.textContent = '待播队列';
@@ -1006,6 +1148,7 @@ export function mount(containerEl, ctx = {}) {
   detailsTabBtn.setAttribute('role', 'tab');
   detailsTabBtn.setAttribute('aria-selected', 'false');
   detailsTabBtn.setAttribute('aria-controls', panelDetailsId);
+  detailsTabBtn.tabIndex = -1;
   detailsTabBtn.dataset.tab = 'details';
   detailsTabBtn.textContent = '歌曲详情';
 
@@ -1030,7 +1173,7 @@ export function mount(containerEl, ctx = {}) {
   qSearchInput.id = qSearchId;
   qSearchInput.type = 'search';
   qSearchInput.className = 'radio-queue-search';
-  qSearchInput.placeholder = '搜索 456 首曲库（歌名 / 歌手 / 语种 / 风格）…';
+  qSearchInput.placeholder = '搜索歌名 / 歌手 / 拼音…';
   qSearchInput.autocomplete = 'off';
   qSearchInput.spellcheck = false;
   qSearchInput.addEventListener(
@@ -1071,13 +1214,18 @@ export function mount(containerEl, ctx = {}) {
   detailsPanel.setAttribute('aria-labelledby', tabDetailsId);
   detailsPanel.hidden = true;
 
+  const qpopTabOrder = ['queue', 'details'];
+  const qpopTabButtons = { queue: queueTabBtn, details: detailsTabBtn };
+
   function setQueuePopoverTab(tab) {
     activeQueueTab = tab === 'details' ? 'details' : 'queue';
     const isQ = activeQueueTab === 'queue';
     queueTabBtn.classList.toggle('is-active', isQ);
     queueTabBtn.setAttribute('aria-selected', String(isQ));
+    queueTabBtn.tabIndex = isQ ? 0 : -1;
     detailsTabBtn.classList.toggle('is-active', !isQ);
     detailsTabBtn.setAttribute('aria-selected', String(!isQ));
+    detailsTabBtn.tabIndex = isQ ? -1 : 0;
     queuePanel.hidden = !isQ;
     detailsPanel.hidden = isQ;
 
@@ -1091,6 +1239,23 @@ export function mount(containerEl, ctx = {}) {
 
   queueTabBtn.addEventListener('click', () => setQueuePopoverTab('queue'), { signal });
   detailsTabBtn.addEventListener('click', () => setQueuePopoverTab('details'), { signal });
+  qpopTabs.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      const curIdx = qpopTabOrder.indexOf(activeQueueTab);
+      let nextIdx = curIdx;
+      if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % qpopTabOrder.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + qpopTabOrder.length) % qpopTabOrder.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = qpopTabOrder.length - 1;
+      const nextTab = qpopTabOrder[nextIdx];
+      setQueuePopoverTab(nextTab);
+      qpopTabButtons[nextTab]?.focus({ preventScroll: true });
+    },
+    { signal }
+  );
 
   queuePopover.append(qpopTabs, queuePanel, detailsPanel);
 
@@ -1207,6 +1372,7 @@ export function mount(containerEl, ctx = {}) {
     queueWrap,
     favPopover,
     moodPopover,
+    volPopover,
     queuePopover
   );
   containerEl.replaceChildren(root);
@@ -1215,6 +1381,7 @@ export function mount(containerEl, ctx = {}) {
     ? setupPopoverPositioning(favTriggerBtn, favPopover, { placement: 'top-end' })
     : null;
   const cleanMoodPos = setupPopoverPositioning(compactMoodBtn, moodPopover, { placement: 'top-end' });
+  const cleanVolPos = setupPopoverPositioning(volCompactBtn, volPopover, { placement: 'top-end' });
   const cleanQueuePos = setupPopoverPositioning(queueTriggerBtn, queuePopover, { placement: 'top-end' });
 
   favPopover.addEventListener(
@@ -1231,6 +1398,13 @@ export function mount(containerEl, ctx = {}) {
     'toggle',
     (e) => {
       compactMoodBtn.setAttribute('aria-expanded', String(e.newState === 'open'));
+    },
+    { signal }
+  );
+  volPopover.addEventListener(
+    'toggle',
+    (e) => {
+      volCompactBtn.setAttribute('aria-expanded', String(e.newState === 'open'));
     },
     { signal }
   );
@@ -1434,9 +1608,10 @@ export function mount(containerEl, ctx = {}) {
     if (isSearchMode) {
       const pool = audioHub.getPlayableSongs?.() || audioHub.getCatalog?.() || realQueue;
       const qLower = queueSearchQuery.toLowerCase();
+      const qCompact = qLower.replace(/\s+/g, '');
       const scored = [];
       for (const song of pool) {
-        const sc = scoreCatalogMatch(song, qLower);
+        const sc = scoreCatalogMatch(song, qLower, qCompact);
         if (sc > 0) scored.push({ song, sc });
       }
       scored.sort((a, b) => b.sc - a.sc || (Number(b.song.sing_count) || 0) - (Number(a.song.sing_count) || 0));
@@ -1451,7 +1626,7 @@ export function mount(containerEl, ctx = {}) {
       const emptyLi = document.createElement('li');
       emptyLi.className = 'radio-queue-empty';
       emptyLi.textContent = isSearchMode
-        ? '未找到匹配歌曲，可尝试歌名、歌手或语种关键词'
+        ? '未找到匹配歌曲，可尝试歌名、歌手或拼音首字母'
         : catalogReady
           ? '当前播放队列为空'
           : '曲库加载中…';
@@ -1793,6 +1968,8 @@ export function mount(containerEl, ctx = {}) {
     root.classList.toggle('is-buffering', Boolean(s.isBuffering));
     vinylWrap.classList.toggle('is-playing', playing);
     vinylWrap.classList.toggle('is-spinning', playing);
+    turntable.setAttribute('aria-pressed', String(playing));
+    turntable.setAttribute('aria-label', playing ? '点击黑胶唱盘暂停播放' : '点击黑胶唱盘开始播放');
 
     if (lastPlayIconState !== playing) {
       lastPlayIconState = playing;
@@ -1828,8 +2005,10 @@ export function mount(containerEl, ctx = {}) {
 
       if (song) {
         const title = getSongTitle(song);
-        songTitleEl.textContent = title;
-        songTitleEl.title = song.display_version ? `${title} (${song.display_version})` : title;
+        const fullTitle = song.display_version ? `${title} (${song.display_version})` : title;
+        songTitleBtn.textContent = title;
+        songTitleBtn.title = `${fullTitle}（点击查看歌曲详情）`;
+        songTitleBtn.setAttribute('aria-label', `查看《${title}》歌曲详情`);
 
         if (song.display_version) {
           versionTagEl.textContent = song.display_version;
@@ -1875,8 +2054,9 @@ export function mount(containerEl, ctx = {}) {
           cutLinkEl.hidden = true;
         }
       } else {
-        songTitleEl.textContent = '小松绿黑胶电台';
-        songTitleEl.title = '小松绿黑胶电台';
+        songTitleBtn.textContent = '小松绿黑胶电台';
+        songTitleBtn.title = '小松绿黑胶电台（点击查看歌曲详情）';
+        songTitleBtn.setAttribute('aria-label', '查看歌曲详情');
         versionTagEl.hidden = true;
         artistEl.textContent = '456 首直播切片 · 点击播放';
         artistEl.title = '';
@@ -1925,10 +2105,18 @@ export function mount(containerEl, ctx = {}) {
     }
 
     if (Number.isFinite(Number(s.volume))) {
-      const volPct = String(Math.round(Number(s.volume) * 100));
+      const volPctNum = Math.round(Number(s.volume) * 100);
+      const volPct = String(volPctNum);
+      const isMuted = Number(s.volume) <= 0.001;
       volInput.value = volPct;
       popoverVolInput.value = volPct;
-      popMuteBtn.classList.toggle('is-muted', Number(s.volume) <= 0.001);
+      compactVolInput.value = volPct;
+      compactVolPctEl.textContent = `${volPctNum}%`;
+      popMuteBtn.classList.toggle('is-muted', isMuted);
+      compactVolMuteBtn.classList.toggle('is-muted', isMuted);
+      volCompactBtn.classList.toggle('is-muted', isMuted);
+      volCompactBtn.setAttribute('aria-label', isMuted ? '电台已静音（点击调节音量）' : `电台音量 ${volPctNum}%（点击调节或静音）`);
+      volCompactBtn.title = isMuted ? '已静音（点击调节音量）' : `音量 ${volPctNum}%`;
     }
 
     updateLyricsPreview(song, cur);
@@ -1987,6 +2175,7 @@ export function mount(containerEl, ctx = {}) {
       ac.abort();
       cleanFavPos?.();
       cleanMoodPos?.();
+      cleanVolPos?.();
       cleanQueuePos?.();
       containerEl.replaceChildren();
     },

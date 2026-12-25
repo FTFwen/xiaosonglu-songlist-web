@@ -304,7 +304,7 @@ test('手机横屏布局与防裁切不变量', async () => {
   assert.ok(stripComments(listenCss).includes(`@media ${landscapeQuery}`), 'css/listen-together.css 必须同步手机横屏媒体查询');
   assert.ok(appJs.includes(`const MOBILE_LANDSCAPE_QUERY = '${landscapeQuery}';`), 'js/app.js 必须同步 MOBILE_LANDSCAPE_QUERY');
 
-  assert.match(indexHtml, /css\/motion\.css\?v=23\b/, 'index.html 必须递增 motion.css 版本号');
+  assert.match(indexHtml, /css\/motion\.css\?v=24\b/, 'index.html 必须递增 motion.css 版本号');
   assert.match(indexHtml, /css\/listen-together\.css\?v=6\b/, 'index.html 必须递增 listen-together.css 版本号');
-  assert.match(indexHtml, /js\/app\.js\?v=123\b/, 'index.html 必须递增 app.js 版本号');
+  assert.match(indexHtml, /js\/app\.js\?v=124\b/, 'index.html 必须递增 app.js 版本号');
 });

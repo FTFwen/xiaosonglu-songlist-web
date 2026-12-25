@@ -233,6 +233,12 @@ const MAX_RAIN_RIPPLE_POOL = 16;
 const MAX_MUSIC_NOTES = 12;
 const MAX_CACHED_PHASE_ATLASES = 2;
 
+const RAIN_BUCKET_STYLES = Object.freeze([
+  Object.freeze({ strokeStyle: 'rgba(220, 238, 244, 0.14)', lineWidth: 0.75 }),
+  Object.freeze({ strokeStyle: 'rgba(220, 238, 244, 0.24)', lineWidth: 1.05 }),
+  Object.freeze({ strokeStyle: 'rgba(220, 238, 244, 0.34)', lineWidth: 1.45 }),
+]);
+
 const WIND_RADIUS = 140;
 const WIND_RADIUS_SQ = WIND_RADIUS * WIND_RADIUS;
 const PARALLAX_MAX_X = 7;
@@ -1254,8 +1260,10 @@ export class LightingEngine {
 
     this._layerEl = null;
     this._canvasEl = null;
+    this._fxCanvasEl = null;
     this._wallpaperStageEl = null;
     this._ctx = null;
+    this._fxCtx = null;
     this._width = 0;
     this._height = 0;
 
@@ -1274,6 +1282,7 @@ export class LightingEngine {
     this._nextShootingStarIn = 3.0;
     this._rainRipples = [];
     this._rainSplashes = [];
+    this._rainBuckets = [[], [], []];
 
     // Interactive FX pools (all rendered inside the single RAF loop)
     this._trailParticles = [];
@@ -1294,12 +1303,14 @@ export class LightingEngine {
     this._lastTrailY = -9999;
     this._lastClickRippleTs = -1000;
     this._finePointer = false;
+    this._pointerFlushHook = null;
 
     // Smooth damped wallpaper depth parallax state
     this._parallaxTargetX = 0;
     this._parallaxTargetY = 0;
     this._parallaxX = 0;
     this._parallaxY = 0;
+    this._parallaxActive = false;
     this._lastWrittenPx = '';
     this._lastWrittenPy = '';
 
@@ -1317,6 +1328,14 @@ export class LightingEngine {
     this._clockTimer = null;
     this._cleanups = [];
     this._boundTick = this._tick.bind(this);
+  }
+
+  setPointerFlushHook(fn) {
+    this._pointerFlushHook = typeof fn === 'function' ? fn : null;
+  }
+
+  isCanvasLoopActive() {
+    return Boolean(this._rafId);
   }
 
   init(opts = {}) {
@@ -1337,6 +1356,10 @@ export class LightingEngine {
       document.getElementById('lightingCanvas') ||
       this._layerEl?.querySelector('canvas') ||
       null;
+    this._fxCanvasEl =
+      opts.fxCanvasEl ||
+      document.getElementById('lightingFxCanvas') ||
+      null;
     this._wallpaperStageEl =
       opts.wallpaperStageEl ||
       document.getElementById('wallpaperStage') ||
@@ -1347,12 +1370,19 @@ export class LightingEngine {
 
     if (this._canvasEl) {
       this._ctx = this._canvasEl.getContext('2d');
+    }
+    if (this._fxCanvasEl) {
+      this._fxCtx = this._fxCanvasEl.getContext('2d');
+    }
+    if (this._canvasEl || this._fxCanvasEl) {
       this._resizeCanvas();
     }
 
     const bootSkin = document.documentElement.dataset.skin;
     if (bootSkin === 'christmas' || bootSkin === 'midautumn') {
       this._yieldedToSkin = true;
+      if (this._canvasEl) this._canvasEl.hidden = true;
+      if (this._fxCanvasEl) this._fxCanvasEl.hidden = true;
     }
 
     if (document.querySelector('.w-mini-radio.is-playing, .w-radio.is-playing')) {
@@ -1669,18 +1699,39 @@ export class LightingEngine {
     this._startClockTimer();
   }
 
+  _msUntilNextPhaseBoundary(now = new Date()) {
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const secs = now.getSeconds();
+    const ms = now.getMilliseconds();
+    const boundaries = [330, 540, 990, 1170];
+    let targetMins = null;
+    for (let i = 0; i < boundaries.length; i += 1) {
+      if (boundaries[i] > mins) {
+        targetMins = boundaries[i];
+        break;
+      }
+    }
+    const deltaMins = targetMins !== null ? targetMins - mins : 1440 - mins + boundaries[0];
+    return Math.max(1000, deltaMins * 60_000 - secs * 1000 - ms + 250);
+  }
+
   _startClockTimer() {
     this._stopClockTimer();
-    if (typeof setInterval === 'undefined') return;
-    this._clockTimer = setInterval(() => {
+    if (typeof setTimeout === 'undefined') return;
+    const delay = this._msUntilNextPhaseBoundary(new Date());
+    this._clockTimer = setTimeout(() => {
+      this._clockTimer = null;
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
       this._refreshAutoPeriod();
-    }, 60_000);
+      if (!this._destroyed) {
+        this._startClockTimer();
+      }
+    }, delay);
   }
 
   _stopClockTimer() {
     if (this._clockTimer) {
-      clearInterval(this._clockTimer);
+      clearTimeout(this._clockTimer);
       this._clockTimer = null;
     }
   }
@@ -1877,12 +1928,11 @@ export class LightingEngine {
 
     root.dataset.motionPaused = this._motionPaused ? 'true' : 'false';
     root.classList.toggle('motion-paused', this._motionPaused);
-    root.style.setProperty('--light-angle', spec.angle);
-    root.style.setProperty('--light-intensity', String(this._lightIntensity));
 
     // CRITICAL Christmas light-surface protection:
     // NEVER set data-time="night", data-ambience-time="night", or color-scheme: dark under Christmas!
     if (activeSkin === 'christmas') {
+      root.style.removeProperty('--light-angle');
       if (root.getAttribute('data-time') === 'night') root.removeAttribute('data-time');
       if (root.getAttribute('data-ambience-time') === 'night') root.removeAttribute('data-ambience-time');
       if (root.style.colorScheme === 'dark') root.style.colorScheme = 'light';
@@ -1894,9 +1944,13 @@ export class LightingEngine {
 
     if (activeSkin === 'midautumn') {
       // Mid-Autumn skin owns its dark moonlit backdrop & color-scheme: dark; never overwrite it
+      root.style.removeProperty('--light-angle');
       root.removeAttribute('data-weather');
       return;
     }
+
+    root.style.setProperty('--light-angle', spec.angle);
+    root.style.setProperty('--light-intensity', String(this._lightIntensity));
 
     // Default Botanical Conservatory Glass optical state
     // 「外夜内暖灯」: all 4 normal lighting phases use warm light-surface washi glass (`color-scheme: light`)
@@ -2062,10 +2116,26 @@ export class LightingEngine {
     if (this._isHardStopped() || !this._interactiveFx) return;
     if (document.documentElement.classList.contains('motion-scrolling')) return;
 
-    if (this._canvasEl) {
-      if (!this._ctx) this._ctx = this._canvasEl.getContext('2d');
-      if (this._width <= 0 || this._height <= 0) this._resizeCanvas();
-      if (this._getFxCount() > 0 || this._radioPlaying || this._particleMode !== 'none') {
+    if (this._canvasEl && !this._ctx) {
+      this._ctx = this._canvasEl.getContext('2d');
+    }
+    if (this._fxCanvasEl && !this._fxCtx) {
+      this._fxCtx = this._fxCanvasEl.getContext('2d');
+    }
+    if ((this._canvasEl || this._fxCanvasEl) && (this._width <= 0 || this._height <= 0)) {
+      this._resizeCanvas();
+    }
+
+    const hasFxOrRadio = this._getFxCount() > 0 || this._radioPlaying;
+    if (this._fxCanvasEl) {
+      if (hasFxOrRadio) {
+        this._fxCanvasEl.hidden = false;
+      }
+      if (this._canvasEl && this._particleMode !== 'none') {
+        this._canvasEl.hidden = false;
+      }
+    } else if (this._canvasEl) {
+      if (hasFxOrRadio || this._particleMode !== 'none') {
         this._canvasEl.hidden = false;
       }
     }
@@ -2096,6 +2166,16 @@ export class LightingEngine {
       this._rainRipples = [];
       this._rainSplashes = [];
 
+      // Clear & hide ambient canvas when a dedicated interactive FX canvas handles foreground FX
+      if (this._fxCanvasEl) {
+        if (this._ctx && this._width > 0 && this._height > 0) {
+          this._ctx.clearRect(0, 0, this._width, this._height);
+        }
+        if (this._canvasEl) {
+          this._canvasEl.hidden = true;
+        }
+      }
+
       if (!this._interactiveFx || !this._hasActiveInteractiveWork()) {
         this._sleepCanvasIdle();
         return;
@@ -2108,8 +2188,14 @@ export class LightingEngine {
     if (!this._canvasEl) return;
     if (!this._ctx) this._ctx = this._canvasEl.getContext('2d');
     if (!this._ctx) return;
+    if (this._fxCanvasEl && !this._fxCtx) {
+      this._fxCtx = this._fxCanvasEl.getContext('2d');
+    }
 
     this._canvasEl.hidden = false;
+    if (this._fxCanvasEl && this._getFxCount() === 0 && !this._radioPlaying) {
+      this._fxCanvasEl.hidden = true;
+    }
     const needsReseed =
       this._particleMode !== desiredMode ||
       (desiredMode === 'mist-drift' && this._seededPeriod !== this._period) ||
@@ -2137,6 +2223,12 @@ export class LightingEngine {
     }
     if (this._canvasEl) {
       this._canvasEl.hidden = true;
+    }
+    if (this._fxCtx && this._width > 0 && this._height > 0) {
+      this._fxCtx.clearRect(0, 0, this._width, this._height);
+    }
+    if (this._fxCanvasEl) {
+      this._fxCanvasEl.hidden = true;
     }
   }
 
@@ -2174,6 +2266,12 @@ export class LightingEngine {
     if (this._canvasEl) {
       this._canvasEl.hidden = true;
     }
+    if (this._fxCtx && this._width > 0 && this._height > 0) {
+      this._fxCtx.clearRect(0, 0, this._width, this._height);
+    }
+    if (this._fxCanvasEl) {
+      this._fxCanvasEl.hidden = true;
+    }
   }
 
   _getWallpaperStageEl() {
@@ -2208,8 +2306,10 @@ export class LightingEngine {
     this._parallaxTargetY = 0;
     this._parallaxX = 0;
     this._parallaxY = 0;
+    this._parallaxActive = false;
     const stage = this._getWallpaperStageEl();
     if (stage) {
+      stage.classList?.remove('is-parallax-active');
       stage.style.setProperty('--parallax-x', '0px');
       stage.style.setProperty('--parallax-y', '0px');
     }
@@ -2218,7 +2318,7 @@ export class LightingEngine {
   }
 
   _resizeCanvas() {
-    if (!this._canvasEl || typeof window === 'undefined') return;
+    if ((!this._canvasEl && !this._fxCanvasEl) || typeof window === 'undefined') return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const nextW = window.innerWidth || 1280;
     const nextH = window.innerHeight || 720;
@@ -2227,12 +2327,28 @@ export class LightingEngine {
 
     this._width = nextW;
     this._height = nextH;
-    this._canvasEl.width = Math.round(nextW * dpr);
-    this._canvasEl.height = Math.round(nextH * dpr);
-    this._canvasEl.style.width = `${nextW}px`;
-    this._canvasEl.style.height = `${nextH}px`;
-    if (this._ctx && typeof this._ctx.setTransform === 'function') {
-      this._ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const pixelW = Math.round(nextW * dpr);
+    const pixelH = Math.round(nextH * dpr);
+
+    if (this._canvasEl) {
+      this._canvasEl.width = pixelW;
+      this._canvasEl.height = pixelH;
+      this._canvasEl.style.width = `${nextW}px`;
+      this._canvasEl.style.height = `${nextH}px`;
+      if (this._ctx && typeof this._ctx.setTransform === 'function') {
+        this._ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    if (this._fxCanvasEl) {
+      this._fxCanvasEl.width = pixelW;
+      this._fxCanvasEl.height = pixelH;
+      this._fxCanvasEl.style.width = `${nextW}px`;
+      this._fxCanvasEl.style.height = `${nextH}px`;
+      if (this._fxCtx && typeof this._fxCtx.setTransform === 'function') {
+        this._fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
     }
 
     if (prevW > 0 && prevH > 0 && (prevW !== nextW || prevH !== nextH)) {
@@ -3546,8 +3662,20 @@ export class LightingEngine {
     this._parallaxX += (targetX - this._parallaxX) * lerp;
     this._parallaxY += (targetY - this._parallaxY) * lerp;
 
-    if (targetX === 0 && Math.abs(this._parallaxX) < 0.03) this._parallaxX = 0;
-    if (targetY === 0 && Math.abs(this._parallaxY) < 0.03) this._parallaxY = 0;
+    const isMoving =
+      Math.abs(targetX - this._parallaxX) > 0.04 ||
+      Math.abs(targetY - this._parallaxY) > 0.04;
+
+    if (!isMoving) {
+      this._parallaxX = targetX;
+      this._parallaxY = targetY;
+    }
+
+    const stage = this._getWallpaperStageEl();
+    if (stage && stage.classList && isMoving !== this._parallaxActive) {
+      this._parallaxActive = isMoving;
+      stage.classList.toggle('is-parallax-active', isMoving);
+    }
 
     this._writeParallax(this._parallaxX, this._parallaxY);
   }
@@ -3599,6 +3727,9 @@ export class LightingEngine {
     this._lastTs = now;
     this._elapsed += dt;
 
+    // Flush GridEngine pointer glow inside the exact same single RAF
+    this._pointerFlushHook?.();
+
     // Decay pointer velocity smoothly when cursor stops moving
     const ptrDecay = Math.exp(-7.5 * dt);
     this._ptrVx *= ptrDecay;
@@ -3621,16 +3752,49 @@ export class LightingEngine {
 
     const hasAmbient = this._particleMode !== 'none' && this._particles.length > 0;
     const hasFx = this._getFxCount() > 0;
+    const w = this._width || 1280;
+    const h = this._height || 720;
+    const intensityScale = clamp(0.42 + this._lightIntensity * 0.62, 0.35, 1.05);
+    const hasSeparateFx = Boolean(this._fxCanvasEl && this._fxCtx);
 
-    if (this._ctx && (hasAmbient || hasFx)) {
+    if (hasSeparateFx) {
+      // Layer 1 (z:4 behind widgets): Ambient atmospheric particles on #lightingCanvas
+      if (this._ctx && hasAmbient) {
+        if (this._canvasEl && this._canvasEl.hidden) {
+          this._canvasEl.hidden = false;
+        }
+        this._ctx.clearRect(0, 0, w, h);
+        const windActive = interactiveActive && this._ptrActive;
+        const ptrSpeed = windActive ? Math.hypot(this._ptrVx, this._ptrVy) : 0;
+        this._renderAmbientParticles(this._ctx, w, h, dt, intensityScale, windActive, ptrSpeed);
+        this._ctx.globalAlpha = 1;
+      } else if (this._ctx && this._width > 0 && this._height > 0 && (!this._canvasEl || !this._canvasEl.hidden)) {
+        this._ctx.clearRect(0, 0, this._width, this._height);
+        if (this._canvasEl) {
+          this._canvasEl.hidden = true;
+        }
+      }
+
+      // Layer 2 (z:35 over widgets, below dock/topbar): Transient interactive FX on #lightingFxCanvas
+      if (hasFx) {
+        if (this._fxCanvasEl.hidden) {
+          this._fxCanvasEl.hidden = false;
+        }
+        this._fxCtx.clearRect(0, 0, w, h);
+        this._renderInteractiveFx(this._fxCtx, w, h, dt);
+        this._fxCtx.globalAlpha = 1;
+      } else if (this._width > 0 && this._height > 0 && !this._fxCanvasEl.hidden) {
+        this._fxCtx.clearRect(0, 0, this._width, this._height);
+        if (!this._radioPlaying) {
+          this._fxCanvasEl.hidden = true;
+        }
+      }
+    } else if (this._ctx && (hasAmbient || hasFx)) {
+      // Single-canvas automatic fallback (e.g. unit test stubs without #lightingFxCanvas)
       if (this._canvasEl && this._canvasEl.hidden) {
         this._canvasEl.hidden = false;
       }
       const ctx = this._ctx;
-      const w = this._width || 1280;
-      const h = this._height || 720;
-      const intensityScale = clamp(0.42 + this._lightIntensity * 0.62, 0.35, 1.05);
-
       ctx.clearRect(0, 0, w, h);
 
       if (hasAmbient) {
@@ -3734,6 +3898,12 @@ export class LightingEngine {
     const perpX = -dirY;
     const perpY = dirX;
     const tNow = this._elapsed;
+
+    if (mode === 'rain') {
+      this._rainBuckets[0].length = 0;
+      this._rainBuckets[1].length = 0;
+      this._rainBuckets[2].length = 0;
+    }
 
     // 1. Render steady ambient particles (0 per-frame gradients, 0 shadowBlur)
     for (let i = 0; i < this._particles.length; i += 1) {
@@ -4006,16 +4176,8 @@ export class LightingEngine {
           p.x = Math.random() * (w + 160);
         }
 
-        const alpha = clamp(p.opacity * intensityScale, 0, 0.6);
-        const slantX = (p.vx + p.windVx * 0.4) * 0.032;
-        ctx.globalAlpha = 1;
-        ctx.strokeStyle = `rgba(220, 238, 244, ${alpha.toFixed(3)})`;
-        ctx.lineWidth = p.width;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x + slantX, p.y + p.len);
-        ctx.stroke();
+        const bucket = this._rainBuckets[p.layer] || this._rainBuckets[0];
+        bucket.push(p);
       } else if (p.kind === 'snow-bokeh') {
         p.phase += p.freq * dt;
         p.x += (p.vx + Math.sin(p.phase) * p.swayAmp + p.windVx) * dt;
@@ -4061,6 +4223,29 @@ export class LightingEngine {
           ctx.restore();
         }
       }
+    }
+
+    // 1b. Batched 3-depth raindrop streak rendering (3 static beginPath/stroke calls, 0 per-drop rgba allocs)
+    if (mode === 'rain') {
+      ctx.lineCap = 'round';
+      ctx.globalAlpha = clamp(intensityScale, 0.35, 1);
+      for (let layer = 0; layer < 3; layer += 1) {
+        const bucket = this._rainBuckets[layer];
+        if (bucket.length === 0) continue;
+        const style = RAIN_BUCKET_STYLES[layer];
+        ctx.strokeStyle = style.strokeStyle;
+        ctx.lineWidth = style.lineWidth;
+        ctx.beginPath();
+        for (let j = 0; j < bucket.length; j += 1) {
+          const drop = bucket[j];
+          const slantX = (drop.vx + drop.windVx * 0.4) * 0.032;
+          ctx.moveTo(drop.x, drop.y);
+          ctx.lineTo(drop.x + slantX, drop.y + drop.len);
+        }
+        ctx.stroke();
+        bucket.length = 0;
+      }
+      ctx.globalAlpha = 1;
     }
 
     // 2. Periodic daylight ribbon flurries (dawn / noon / sunset)

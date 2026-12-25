@@ -560,7 +560,51 @@ export function mount(containerEl, ctx) {
   framelessTxt.textContent = '无框浮岛';
   framelessLabel.append(framelessCb, framelessTxt);
 
-  organizeBar.append(addFolderBtn, importBtn, fileInput, framelessLabel, faviconLabel);
+  const sizeGroup = document.createElement('div');
+  sizeGroup.className = 'bm-size-group';
+  sizeGroup.setAttribute('role', 'group');
+  sizeGroup.setAttribute('aria-label', '书签图标大小');
+
+  const sizeButtons = new Map();
+  for (const sz of [
+    { id: 'sm', label: '小' },
+    { id: 'md', label: '中' },
+    { id: 'lg', label: '大' },
+  ]) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bm-size-btn btn-nowrap';
+    btn.dataset.size = sz.id;
+    btn.textContent = sz.label;
+    btn.setAttribute('aria-label', `书签图标尺寸：${sz.label}`);
+    btn.setAttribute('aria-pressed', String((currentPrefs.iconSize || 'md') === sz.id));
+    btn.classList.toggle('is-active', (currentPrefs.iconSize || 'md') === sz.id);
+    btn.addEventListener(
+      'click',
+      (e) => {
+        e.stopPropagation();
+        currentPrefs = { ...currentPrefs, iconSize: sz.id };
+        ctx.setViewPrefs?.({ iconSize: sz.id });
+        syncSizeButtons();
+        renderGrid();
+        announceStatus(`书签图标尺寸已切换为${sz.label}`);
+      },
+      { signal }
+    );
+    sizeButtons.set(sz.id, btn);
+    sizeGroup.appendChild(btn);
+  }
+
+  function syncSizeButtons() {
+    const activeSz = ['sm', 'md', 'lg'].includes(currentPrefs.iconSize) ? currentPrefs.iconSize : 'md';
+    for (const [id, btn] of sizeButtons) {
+      const active = id === activeSz;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    }
+  }
+
+  organizeBar.append(addFolderBtn, importBtn, fileInput, sizeGroup, framelessLabel, faviconLabel);
 
   // Scrollable list container
   const scrollWrap = document.createElement('div');
@@ -587,10 +631,22 @@ export function mount(containerEl, ctx) {
   dialogForm.className = 'bookmarks-dialog-form';
   dialogForm.noValidate = true;
 
+  const dialogHeader = document.createElement('div');
+  dialogHeader.className = 'dialog-header bookmarks-dialog-header';
+
   const dialogHeading = document.createElement('h3');
   dialogHeading.id = dialogTitleId;
   dialogHeading.className = 'dialog-title';
   dialogHeading.textContent = '新增书签';
+
+  const dialogCloseBtn = document.createElement('button');
+  dialogCloseBtn.type = 'button';
+  dialogCloseBtn.className = 'dialog-close-btn';
+  dialogCloseBtn.textContent = '×';
+  dialogCloseBtn.setAttribute('aria-label', '关闭书签编辑弹窗');
+  dialogCloseBtn.addEventListener('click', () => editorDialog.close(), { signal });
+
+  dialogHeader.append(dialogHeading, dialogCloseBtn);
 
   const titleFieldId = `${uid}-f-title`;
   const titleFieldWrap = document.createElement('div');
@@ -751,7 +807,7 @@ export function mount(containerEl, ctx) {
   dialogBtns.append(cancelBtn, saveBtn);
 
   dialogForm.append(
-    dialogHeading,
+    dialogHeader,
     titleFieldWrap,
     urlFieldWrap,
     iconFieldWrap,
@@ -783,7 +839,72 @@ export function mount(containerEl, ctx) {
     { signal }
   );
 
-  root.append(header, organizeBar, scrollWrap, folderPopoverHost, editorDialog);
+  // Native confirmation <dialog closedby="any"> when deleting a non-empty folder
+  const confirmDialog = document.createElement('dialog');
+  confirmDialog.className = 'workshop-dialog bookmarks-confirm-dialog';
+  confirmDialog.setAttribute('closedby', 'any');
+  const confirmTitleId = `${uid}-confirm-title`;
+  confirmDialog.setAttribute('aria-labelledby', confirmTitleId);
+
+  const confirmBody = document.createElement('div');
+  confirmBody.className = 'bookmarks-confirm-body';
+
+  const confirmHeader = document.createElement('div');
+  confirmHeader.className = 'dialog-header bookmarks-dialog-header';
+  const confirmHeading = document.createElement('h3');
+  confirmHeading.id = confirmTitleId;
+  confirmHeading.className = 'dialog-title';
+  confirmHeading.textContent = '删除非空文件夹';
+  const confirmCloseBtn = document.createElement('button');
+  confirmCloseBtn.type = 'button';
+  confirmCloseBtn.className = 'dialog-close-btn';
+  confirmCloseBtn.textContent = '×';
+  confirmCloseBtn.setAttribute('aria-label', '关闭删除确认弹窗');
+  confirmCloseBtn.addEventListener('click', () => confirmDialog.close(), { signal });
+  confirmHeader.append(confirmHeading, confirmCloseBtn);
+
+  const confirmMsg = document.createElement('p');
+  confirmMsg.className = 'bookmarks-confirm-msg';
+
+  const confirmActions = document.createElement('div');
+  confirmActions.className = 'dialog-actions';
+  const confirmCancelBtn = document.createElement('button');
+  confirmCancelBtn.type = 'button';
+  confirmCancelBtn.className = 'btn-secondary';
+  confirmCancelBtn.textContent = '取消';
+  confirmCancelBtn.addEventListener('click', () => confirmDialog.close(), { signal });
+
+  const confirmDeleteBtn = document.createElement('button');
+  confirmDeleteBtn.type = 'button';
+  confirmDeleteBtn.className = 'btn-primary btn-danger';
+  confirmDeleteBtn.textContent = '确认删除';
+  confirmActions.append(confirmCancelBtn, confirmDeleteBtn);
+
+  confirmBody.append(confirmHeader, confirmMsg, confirmActions);
+  confirmDialog.appendChild(confirmBody);
+
+  const cleanConfirmDialog = setupDialogEnhancements(confirmDialog);
+  let pendingConfirmDelete = null;
+  confirmDeleteBtn.addEventListener(
+    'click',
+    () => {
+      const fn = pendingConfirmDelete;
+      pendingConfirmDelete = null;
+      confirmDialog.close();
+      fn?.();
+    },
+    { signal }
+  );
+  confirmDialog.addEventListener(
+    'close',
+    () => {
+      pendingConfirmDelete = null;
+      confirmDialog.returnValue = '';
+    },
+    { signal }
+  );
+
+  root.append(header, organizeBar, scrollWrap, folderPopoverHost, editorDialog, confirmDialog);
   containerEl.replaceChildren(root);
 
   let dialogContext = null;
@@ -1017,18 +1138,61 @@ export function mount(containerEl, ctx) {
   }
 
   function deleteEntry(id, folderId = '') {
-    const entries = structuredClone(getEntries());
+    const prevEntries = structuredClone(getEntries());
+    const entries = structuredClone(prevEntries);
+    let targetTitle = '书签';
+    let isNonEmptyFolder = false;
+    let folderItemCount = 0;
+
     if (folderId) {
       const fld = entries.find((x) => x.id === folderId && x.type === 'folder');
       if (fld) {
+        const hit = fld.items.find((c) => c.id === id);
+        if (!hit) return;
+        targetTitle = hit.title || '书签';
         fld.items = fld.items.filter((c) => c.id !== id);
+      } else {
+        return;
       }
     } else {
       const idx = entries.findIndex((x) => x.id === id);
-      if (idx !== -1) entries.splice(idx, 1);
+      if (idx === -1) return;
+      const hit = entries[idx];
+      targetTitle = hit.title || (hit.type === 'folder' ? '文件夹' : '书签');
+      if (hit.type === 'folder' && Array.isArray(hit.items) && hit.items.length > 0) {
+        isNonEmptyFolder = true;
+        folderItemCount = hit.items.length;
+      }
+      entries.splice(idx, 1);
     }
-    saveEntries(entries);
-    showToast('已删除');
+
+    const commitDelete = () => {
+      if (!folderId && activeFolderId === id) {
+        activeFolderId = null;
+      }
+      saveEntries(entries);
+      showToast(`已删除「${targetTitle}」`, {
+        actionLabel: '撤销',
+        onAction: () => {
+          saveEntries(prevEntries);
+          showToast(`已恢复「${targetTitle}」`);
+          announceStatus(`已撤销删除 ${targetTitle}`);
+        },
+      });
+      announceStatus(`已删除 ${targetTitle}`);
+    };
+
+    if (isNonEmptyFolder) {
+      confirmMsg.textContent = `文件夹「${targetTitle}」内含 ${folderItemCount} 个书签，确定一并删除吗？（删除后仍可在提示条点击撤销）`;
+      pendingConfirmDelete = commitDelete;
+      if (!confirmDialog.open) {
+        confirmDialog.showModal();
+      }
+      confirmCancelBtn.focus({ preventScroll: true });
+      return;
+    }
+
+    commitDelete();
   }
 
   function handleImportHtml(htmlText) {
@@ -1182,7 +1346,9 @@ export function mount(containerEl, ctx) {
     const entries = getEntries();
     const folders = entries.filter((x) => x.type === 'folder');
     const isFrameless = currentPrefs.frameless !== false;
-    root.dataset.iconSize = currentPrefs.iconSize || 'md';
+    const iconSize = ['sm', 'md', 'lg'].includes(currentPrefs.iconSize) ? currentPrefs.iconSize : 'md';
+    root.dataset.iconSize = iconSize;
+    listEl.dataset.iconSize = iconSize;
     root.classList.toggle('is-frameless', isFrameless);
 
     if (entries.length === 0) {
@@ -1281,6 +1447,14 @@ export function mount(containerEl, ctx) {
             link.href = child.url;
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
+            link.title = organizeMode ? `点击编辑「${child.title}」` : child.title;
+            link.addEventListener('click', (e) => {
+              if (!organizeMode) return;
+              e.preventDefault();
+              e.stopPropagation();
+              closePopoverAnimated(pop);
+              openEditorDialog({ mode: 'edit-bookmark', item: child, folderId: entry.id });
+            });
 
             const av = buildBookmarkAvatar(child, {
               tryOriginFavicon: Boolean(currentPrefs.tryOriginFavicon),
@@ -1327,9 +1501,13 @@ export function mount(containerEl, ctx) {
         if (activeFolderId === entry.id && typeof pop.showPopover === 'function') {
           requestAnimationFrame(() => {
             try {
-              pop.showPopover();
+              pop.showPopover({ source: triggerBtn });
             } catch {
-              // ignore if disconnected
+              try {
+                pop.showPopover();
+              } catch {
+                // ignore if disconnected
+              }
             }
           });
         }
@@ -1340,7 +1518,17 @@ export function mount(containerEl, ctx) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         const hostName = parseHostname(entry.url);
-        link.title = hostName ? `${entry.title} · ${hostName}` : entry.title;
+        link.title = organizeMode
+          ? `点击编辑「${entry.title}」`
+          : hostName
+            ? `${entry.title} · ${hostName}`
+            : entry.title;
+        link.addEventListener('click', (e) => {
+          if (!organizeMode) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openEditorDialog({ mode: 'edit-bookmark', item: entry, folderId: '' });
+        });
 
         const av = buildBookmarkAvatar(entry, {
           tryOriginFavicon: Boolean(currentPrefs.tryOriginFavicon),
@@ -1372,6 +1560,7 @@ export function mount(containerEl, ctx) {
       currentPrefs = { ...currentPrefs, ...nextPrefs };
       faviconCb.checked = Boolean(currentPrefs.tryOriginFavicon);
       framelessCb.checked = currentPrefs.frameless !== false;
+      syncSizeButtons();
     }
     root.classList.toggle('is-frameless', currentPrefs.frameless !== false);
     renderGrid();
@@ -1385,6 +1574,7 @@ export function mount(containerEl, ctx) {
       ac.abort();
       cleanupFolderPopovers();
       cleanDialog?.();
+      cleanConfirmDialog?.();
       containerEl.replaceChildren();
     },
   };

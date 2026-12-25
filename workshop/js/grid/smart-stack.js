@@ -487,12 +487,42 @@ export function mountSmartStack(containerEl, stackWidget, ctx = {}) {
   viewport.setAttribute('role', 'region');
   viewport.setAttribute('aria-roledescription', '智能叠放卡');
 
+  const controlsBar = document.createElement('div');
+  controlsBar.className = 'smart-stack-controls';
+
+  const prevBtn = document.createElement('button');
+  prevBtn.type = 'button';
+  prevBtn.className = 'smart-stack-nav is-prev';
+  prevBtn.setAttribute('aria-label', '切换到上一张叠放组件');
+  prevBtn.title = '上一张';
+  prevBtn.textContent = '‹';
+  prevBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setActiveIndex(activeIndex - 1, { persist: true, announce: true });
+  });
+
   const dotsBar = document.createElement('div');
   dotsBar.className = 'smart-stack-dots';
   dotsBar.setAttribute('role', 'tablist');
   dotsBar.setAttribute('aria-label', '叠放组件切换');
 
-  shell.append(viewport, dotsBar);
+  const nextBtn = document.createElement('button');
+  nextBtn.type = 'button';
+  nextBtn.className = 'smart-stack-nav is-next';
+  nextBtn.setAttribute('aria-label', '切换到下一张叠放组件');
+  nextBtn.title = '下一张';
+  nextBtn.textContent = '›';
+  nextBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setActiveIndex(activeIndex + 1, { persist: true, announce: true });
+  });
+
+  const activeLabelEl = document.createElement('span');
+  activeLabelEl.className = 'smart-stack-label';
+  activeLabelEl.setAttribute('aria-hidden', 'true');
+
+  controlsBar.append(prevBtn, dotsBar, nextBtn, activeLabelEl);
+  shell.append(viewport, controlsBar);
   containerEl.replaceChildren(shell);
 
   function getChildMeta(type) {
@@ -614,13 +644,53 @@ export function mountSmartStack(containerEl, stackWidget, ctx = {}) {
       });
   }
 
+  function syncActiveLabel(activeChild) {
+    if (!activeChild) {
+      activeLabelEl.textContent = '';
+      activeLabelEl.hidden = true;
+      return;
+    }
+    const meta = getChildMeta(activeChild.type);
+    const immediateName = meta?.name || meta?.title || activeChild.type;
+    activeLabelEl.textContent = immediateName;
+    activeLabelEl.hidden = false;
+    viewport.setAttribute('aria-label', `${immediateName}（第 ${activeIndex + 1} / ${children.length} 页）`);
+    if (!meta) {
+      const targetId = activeChild.id;
+      loadRegistry().then((reg) => {
+        if (destroyed) return;
+        const cur = children[activeIndex];
+        if (!cur || cur.id !== targetId) return;
+        const resolved = reg?.getWidgetMeta?.(cur.type);
+        const resolvedName = resolved?.name || resolved?.title;
+        if (resolvedName) {
+          activeLabelEl.textContent = resolvedName;
+          viewport.setAttribute('aria-label', `${resolvedName}（第 ${activeIndex + 1} / ${children.length} 页）`);
+        }
+      });
+    }
+  }
+
   function renderDots() {
     dotsBar.replaceChildren();
     if (children.length <= 1) {
+      controlsBar.hidden = true;
       dotsBar.hidden = true;
       return;
     }
+    controlsBar.hidden = false;
     dotsBar.hidden = false;
+
+    const prevChild = children[(activeIndex - 1 + children.length) % children.length];
+    const nextChild = children[(activeIndex + 1) % children.length];
+    const prevName = prevChild ? (getChildMeta(prevChild.type)?.name || prevChild.type) : '';
+    const nextName = nextChild ? (getChildMeta(nextChild.type)?.name || nextChild.type) : '';
+    prevBtn.setAttribute('aria-label', prevName ? `切换到上一张：${prevName}` : '切换到上一张叠放组件');
+    prevBtn.title = prevName ? `上一张：${prevName}` : '上一张';
+    nextBtn.setAttribute('aria-label', nextName ? `切换到下一张：${nextName}` : '切换到下一张叠放组件');
+    nextBtn.title = nextName ? `下一张：${nextName}` : '下一张';
+
+    syncActiveLabel(children[activeIndex] || null);
 
     children.forEach((child, idx) => {
       const meta = getChildMeta(child.type);

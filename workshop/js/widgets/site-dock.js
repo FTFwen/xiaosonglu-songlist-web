@@ -145,6 +145,8 @@ export function mountSiteDock(containerEl, ctx = {}) {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.setAttribute('aria-label', `${item.label}（${item.description}）`);
+    a.title = `${item.label} · ${item.description}`;
+    a.dataset.tooltip = item.label;
 
     const labelSpan = document.createElement('span');
     labelSpan.className = 'dock-label site-dock-label';
@@ -168,6 +170,8 @@ export function mountSiteDock(containerEl, ctx = {}) {
   overflowBtn.setAttribute('popovertarget', overflowPopId);
   overflowBtn.setAttribute('aria-expanded', 'false');
   overflowBtn.setAttribute('aria-label', '更多子站与停靠栏设置');
+  overflowBtn.title = '更多子站与停靠栏设置';
+  overflowBtn.dataset.tooltip = '更多';
 
   const moreIcon = document.createElement('span');
   moreIcon.className = 'dock-item-icon';
@@ -292,7 +296,19 @@ export function mountSiteDock(containerEl, ctx = {}) {
     containerEl.replaceChildren(navHost);
   }
 
-  const cleanPos = setupPopoverPositioning(overflowBtn, overflowPopover, { placement: 'top-end' });
+  let cleanPos = null;
+  let boundPlacement = '';
+
+  function bindOverflowPlacement(pos) {
+    const nextPlacement = pos === 'left' ? 'right-end' : 'top-end';
+    overflowPopover.dataset.dockSide = pos;
+    overflowPopover.dataset.placement = nextPlacement;
+    if (nextPlacement === boundPlacement && cleanPos) return;
+    cleanPos?.();
+    cleanPos = setupPopoverPositioning(overflowBtn, overflowPopover, { placement: nextPlacement });
+    boundPlacement = nextPlacement;
+  }
+
   overflowPopover.addEventListener(
     'toggle',
     (e) => {
@@ -323,6 +339,8 @@ export function mountSiteDock(containerEl, ctx = {}) {
       document.documentElement.removeAttribute('data-dock-autohide');
     }
 
+    bindOverflowPlacement(pos);
+
     posBottomBtn.classList.toggle('is-active', pos === 'bottom');
     posBottomBtn.setAttribute('aria-pressed', String(pos === 'bottom'));
     posLeftBtn.classList.toggle('is-active', pos === 'left');
@@ -342,6 +360,7 @@ export function mountSiteDock(containerEl, ctx = {}) {
     destroy() {
       ac.abort();
       cleanPos?.();
+      cleanPos = null;
       containerEl.replaceChildren();
     },
   };

@@ -55,21 +55,31 @@ const DEFAULT_BILI_SHORTCUTS = [
 
 const STARTER_FEEDS = Object.freeze([
   {
+    label: 'Hacker News',
+    title: 'Hacker News',
+    url: 'https://hnrss.org/frontpage',
+    corsFriendly: true,
+    siteUrl: 'https://news.ycombinator.com/',
+  },
+  {
     label: '阮一峰科技周刊',
     title: '阮一峰的网络日志',
     url: 'https://www.ruanyifeng.com/blog/atom.xml',
+    corsFriendly: false,
+    siteUrl: 'https://www.ruanyifeng.com/blog/',
+    rsshubRoute: '/ruanyifeng/blog',
   },
   {
     label: '少数派',
     title: '少数派',
     url: 'https://sspai.com/feed',
-  },
-  {
-    label: 'Hacker News',
-    title: 'Hacker News',
-    url: 'https://hnrss.org/frontpage',
+    corsFriendly: false,
+    siteUrl: 'https://sspai.com/',
+    rsshubRoute: '/sspai/matrix',
   },
 ]);
+
+const MAX_VISITED_URLS = 200;
 
 let uidSeq = 0;
 function makeFeedId() {
@@ -80,16 +90,19 @@ function makeFeedId() {
 function readFeedsCache() {
   try {
     const raw = safeGetStorage(FEEDS_CACHE_KEY);
-    if (!raw) return { updatedAt: 0, entries: {}, errors: {} };
+    if (!raw) return { updatedAt: 0, entries: {}, errors: {}, visited: [] };
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return { updatedAt: 0, entries: {}, errors: {} };
+    if (!parsed || typeof parsed !== 'object') return { updatedAt: 0, entries: {}, errors: {}, visited: [] };
     return {
       updatedAt: Number(parsed.updatedAt) || 0,
       entries: parsed.entries && typeof parsed.entries === 'object' ? parsed.entries : {},
       errors: parsed.errors && typeof parsed.errors === 'object' ? parsed.errors : {},
+      visited: Array.isArray(parsed.visited)
+        ? parsed.visited.filter((u) => typeof u === 'string' && u).slice(0, MAX_VISITED_URLS)
+        : [],
     };
   } catch {
-    return { updatedAt: 0, entries: {}, errors: {} };
+    return { updatedAt: 0, entries: {}, errors: {}, visited: [] };
   }
 }
 
@@ -267,7 +280,8 @@ export function parseFeedDocument(rawText, feedUrl, fallbackTitle = '') {
       const safeLink = sanitizeHttpUrl(rawLink);
       const dateRaw =
         item.getElementsByTagName('pubDate')[0]?.textContent ||
-        item.getElementsByTagName('dc\\:date')[0]?.textContent ||
+        item.getElementsByTagName('dc:date')[0]?.textContent ||
+        item.getElementsByTagNameNS?.('http://purl.org/dc/elements/1.1/', 'date')?.[0]?.textContent ||
         '';
       items.push({
         title,
@@ -331,8 +345,12 @@ export function mount(containerEl, ctx = {}) {
   let destroyed = false;
   let managing = false;
   let loading = false;
+  let pendingRefresh = false;
+  let pendingRefreshForce = false;
+  let activeSourceFilter = 'all';
   let latestManifestUrl = '';
   let cache = readFeedsCache();
+  const visitedSet = new Set(cache.visited || []);
   let lastFeeds = normalizeUserFeeds(store.getState()?.userData?.feeds);
 
   const root = document.createElement('section');
@@ -421,7 +439,7 @@ export function mount(containerEl, ctx = {}) {
 
   const corsNote = document.createElement('p');
   corsNote.className = 'feeds-cors-note hide-when-compact';
-  corsNote.textContent = '纯前端直连：仅支持开放 CORS 的 RSS/Atom/JSON 源（单源限 5s / 512KB）。';
+  corsNote.textContent = '纯前端直连：开放 CORS 的源（如 hnrss / 自建 RSSHub）实时拉取；受限源将展示直达卡片与 RSSHub 提示。';
 
   const manageStarterSection = document.createElement('div');
   manageStarterSection.className = 'feeds-starter-section';
@@ -441,6 +459,13 @@ export function mount(containerEl, ctx = {}) {
 
   managePanel.append(addForm, corsNote, manageStarterSection, subscribedList);
 
+  // Per-source filter bar
+  const filterBar = document.createElement('div');
+  filterBar.className = 'feeds-filter-bar';
+  filterBar.setAttribute('role', 'group');
+  filterBar.setAttribute('aria-label', '按订阅源筛选');
+  filterBar.hidden = true;
+
   // Feed items list
   const itemsList = document.createElement('ul');
   itemsList.className = 'feeds-item-list grid-widget-scroll';
@@ -449,7 +474,7 @@ export function mount(containerEl, ctx = {}) {
   const statusLine = document.createElement('p');
   statusLine.className = 'feeds-status-line hide-when-compact';
 
-  root.append(header, shortcutsRow, managePanel, itemsList, statusLine);
+  root.append(header, shortcutsRow, managePanel, filterBar, itemsList, statusLine);
   containerEl.replaceChildren(root);
 
   // Load weekly manifest dynamicUrl safely for the opus shortcut
@@ -467,6 +492,20 @@ export function mount(containerEl, ctx = {}) {
     })
     .catch(() => {});
 
+  function markVisited(url, liEl) {
+    if (!url) return;
+    visitedSet.add(url);
+    const list = Array.from(visitedSet);
+    if (list.length > MAX_VISITED_URLS) {
+      const trimmed = list.slice(list.length - MAX_VISITED_URLS);
+      visitedSet.clear();
+      for (const u of trimmed) visitedSet.add(u);
+    }
+    cache = { ...cache, visited: Array.from(visitedSet) };
+    writeFeedsCache(cache);
+    liEl?.classList.add('is-visited');
+  }
+
   function buildStarterChipsInto(targetEl) {
     const frag = document.createDocumentFragment();
     for (const preset of STARTER_FEEDS) {
@@ -476,6 +515,9 @@ export function mount(containerEl, ctx = {}) {
       chip.className = `feeds-starter-chip btn-nowrap${subscribed ? ' is-subscribed' : ''}`;
       chip.textContent = subscribed ? `✓ ${preset.label}` : `＋ ${preset.label}`;
       chip.disabled = subscribed;
+      chip.title = preset.corsFriendly
+        ? `${preset.label}（支持浏览器 CORS 直连）`
+        : `${preset.label}（若站方未开 CORS，将提供直达卡片与 RSSHub 提示）`;
       chip.setAttribute('aria-label', subscribed ? `已订阅 ${preset.label}` : `一键订阅 ${preset.label}`);
       chip.addEventListener('click', () => {
         addFeedEntry(preset.url, preset.title);
@@ -485,10 +527,57 @@ export function mount(containerEl, ctx = {}) {
     targetEl.replaceChildren(frag);
   }
 
+  function renderFilterBar() {
+    if (lastFeeds.length <= 1) {
+      activeSourceFilter = 'all';
+      filterBar.hidden = true;
+      filterBar.replaceChildren();
+      return;
+    }
+    if (activeSourceFilter !== 'all' && !lastFeeds.some((f) => f.url === activeSourceFilter)) {
+      activeSourceFilter = 'all';
+    }
+    filterBar.hidden = false;
+    const frag = document.createDocumentFragment();
+
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = `feeds-filter-pill btn-nowrap${activeSourceFilter === 'all' ? ' is-active' : ''}`;
+    allBtn.textContent = '全部';
+    allBtn.setAttribute('aria-pressed', String(activeSourceFilter === 'all'));
+    allBtn.addEventListener('click', () => {
+      if (activeSourceFilter === 'all') return;
+      activeSourceFilter = 'all';
+      renderFilterBar();
+      renderItems();
+    });
+    frag.append(allBtn);
+
+    for (const feed of lastFeeds) {
+      const active = activeSourceFilter === feed.url;
+      const hasErr = Boolean(cache.errors?.[feed.url]);
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = `feeds-filter-pill btn-nowrap${active ? ' is-active' : ''}${hasErr ? ' has-error' : ''}`;
+      pill.textContent = feed.title;
+      pill.title = hasErr ? `${feed.title}（${cache.errors[feed.url]}）` : feed.title;
+      pill.setAttribute('aria-pressed', String(active));
+      pill.addEventListener('click', () => {
+        if (activeSourceFilter === feed.url) return;
+        activeSourceFilter = feed.url;
+        renderFilterBar();
+        renderItems();
+      });
+      frag.append(pill);
+    }
+
+    filterBar.replaceChildren(frag);
+  }
+
   function renderSubscribedSources() {
     buildStarterChipsInto(manageStarterChips);
     const frag = document.createDocumentFragment();
-    for (const feed of lastFeeds) {
+    lastFeeds.forEach((feed, feedIdx) => {
       const li = document.createElement('li');
       li.className = 'feeds-source-row';
 
@@ -515,27 +604,52 @@ export function mount(containerEl, ctx = {}) {
       delBtn.textContent = '移除';
       delBtn.setAttribute('aria-label', `取消订阅 ${feed.title}`);
       delBtn.addEventListener('click', () => {
+        const removedFeed = { ...feed };
+        const removedAt = feedIdx;
+        if (activeSourceFilter === removedFeed.url) {
+          activeSourceFilter = 'all';
+        }
         store.updateSlice('userData.feeds', (prev) =>
-          normalizeUserFeeds(prev).filter((x) => x.id !== feed.id)
+          normalizeUserFeeds(prev).filter((x) => x.id !== removedFeed.id)
         );
-        announceStatus(`已移除订阅源 ${feed.title}`);
+        showToast(`已取消订阅「${removedFeed.title}」`, {
+          actionLabel: '撤销',
+          onAction: () => {
+            store.updateSlice('userData.feeds', (prev) => {
+              const list = normalizeUserFeeds(prev);
+              if (list.some((x) => x.url === removedFeed.url)) return list;
+              const next = [...list];
+              const insertPos = Math.min(removedAt, next.length);
+              next.splice(insertPos, 0, removedFeed);
+              return next.slice(0, MAX_FEEDS);
+            });
+            refreshAllFeeds(true);
+            announceStatus(`已恢复订阅源 ${removedFeed.title}`);
+          },
+        });
+        announceStatus(`已移除订阅源 ${removedFeed.title}`);
       });
 
       li.append(delBtn);
       frag.append(li);
-    }
+    });
     subscribedList.replaceChildren(frag);
   }
 
   function renderItems() {
+    renderFilterBar();
+    const visibleFeeds = activeSourceFilter === 'all'
+      ? lastFeeds
+      : lastFeeds.filter((f) => f.url === activeSourceFilter);
+
     const merged = [];
     const errorSources = [];
 
-    for (const feed of lastFeeds) {
+    for (const feed of visibleFeeds) {
       const items = cache.entries?.[feed.url];
       if (Array.isArray(items)) {
         for (const it of items) {
-          merged.push(it);
+          merged.push({ ...it, feedUrl: feed.url });
         }
       }
       if (cache.errors?.[feed.url]) {
@@ -549,9 +663,10 @@ export function mount(containerEl, ctx = {}) {
     const frag = document.createDocumentFragment();
     for (const it of displayItems) {
       const li = document.createElement('li');
-      li.className = 'feeds-item';
-
       const safeLink = sanitizeHttpUrl(it.link);
+      const isVisited = Boolean(safeLink && visitedSet.has(safeLink));
+      li.className = `feeds-item${isVisited ? ' is-visited' : ''}`;
+
       if (safeLink) {
         const a = document.createElement('a');
         a.className = 'feeds-item-link';
@@ -559,6 +674,8 @@ export function mount(containerEl, ctx = {}) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.textContent = it.title;
+        a.addEventListener('click', () => markVisited(safeLink, li));
+        a.addEventListener('auxclick', () => markVisited(safeLink, li));
         li.append(a);
       } else {
         const span = document.createElement('span');
@@ -576,25 +693,39 @@ export function mount(containerEl, ctx = {}) {
       frag.append(li);
     }
 
-    // Honest CORS fallback notice when feeds failed to load
+    // Friendly CORS fallback card + RSSHub hint when feeds cannot be fetched directly in browser
     for (const fail of errorSources) {
+      const starterMeta = STARTER_FEEDS.find((s) => s.url === fail.feed.url);
       const li = document.createElement('li');
       li.className = 'feeds-item is-cors-notice';
 
+      const msgWrap = document.createElement('div');
+      msgWrap.className = 'feeds-cors-notice-body';
+
       const msg = document.createElement('span');
-      msg.textContent = `${fail.feed.title}：未开放 CORS 或超时（${fail.error}） `;
+      msg.className = 'feeds-cors-notice-title';
+      msg.textContent = `${fail.feed.title}：${fail.error}（站方未开放浏览器跨域 CORS）`;
+
+      const hint = document.createElement('span');
+      hint.className = 'feeds-cors-notice-hint';
+      hint.textContent = starterMeta?.rsshubRoute
+        ? `可直达原站，或使用开放 CORS 的 RSSHub 实例订阅 ${starterMeta.rsshubRoute}`
+        : '可点击直达原站阅读，或改用开放 CORS 的 RSSHub / Worker 代理源';
+
+      msgWrap.append(msg, hint);
 
       const directA = document.createElement('a');
-      directA.href = fail.feed.url;
+      directA.className = 'feeds-cors-direct-link btn-nowrap';
+      directA.href = sanitizeHttpUrl(starterMeta?.siteUrl || fail.feed.url) || fail.feed.url;
       directA.target = '_blank';
       directA.rel = 'noopener noreferrer';
       directA.textContent = '直达原站 ↗';
 
-      li.append(msg, directA);
+      li.append(msgWrap, directA);
       frag.append(li);
     }
 
-    // Welcoming empty state with 1-click starter CORS-friendly feed chips
+    // Welcoming empty state with 1-click starter feed chips
     if (lastFeeds.length === 0) {
       const emptyLi = document.createElement('li');
       emptyLi.className = 'feeds-empty-state';
@@ -626,7 +757,13 @@ export function mount(containerEl, ctx = {}) {
   }
 
   async function refreshAllFeeds(force = false) {
-    if (destroyed || loading || lastFeeds.length === 0) return;
+    if (destroyed || lastFeeds.length === 0) return;
+    if (loading) {
+      // Queue pending refresh instead of dropping rapid chip clicks!
+      pendingRefresh = true;
+      if (force) pendingRefreshForce = true;
+      return;
+    }
     if (!force && cache.updatedAt && Date.now() - cache.updatedAt < CACHE_TTL_MS) {
       renderItems();
       return;
@@ -637,14 +774,16 @@ export function mount(containerEl, ctx = {}) {
     refreshBtn.classList.add('is-spinning');
     renderItems();
 
+    const feedsSnapshot = [...lastFeeds];
     const nextEntries = { ...(cache.entries || {}) };
-    const nextErrors = {};
+    const nextErrors = { ...(cache.errors || {}) };
 
     await Promise.all(
-      lastFeeds.map(async (feed) => {
+      feedsSnapshot.map(async (feed) => {
         try {
           const parsed = await fetchSingleFeed(feed);
           nextEntries[feed.url] = parsed.items;
+          delete nextErrors[feed.url];
         } catch (err) {
           const msg = err?.name === 'TimeoutError' || err?.name === 'AbortError'
             ? '5秒超时'
@@ -656,16 +795,20 @@ export function mount(containerEl, ctx = {}) {
 
     if (destroyed) return;
 
-    // Keep cache strictly scoped to current subscribed feeds
+    // Keep cache strictly scoped to current subscribed feeds (including any newly added while fetching)
     const activeUrls = new Set(lastFeeds.map((f) => f.url));
     for (const k of Object.keys(nextEntries)) {
       if (!activeUrls.has(k)) delete nextEntries[k];
+    }
+    for (const k of Object.keys(nextErrors)) {
+      if (!activeUrls.has(k)) delete nextErrors[k];
     }
 
     cache = {
       updatedAt: Date.now(),
       entries: nextEntries,
       errors: nextErrors,
+      visited: Array.from(visitedSet),
     };
     writeFeedsCache(cache);
 
@@ -674,6 +817,13 @@ export function mount(containerEl, ctx = {}) {
     refreshBtn.classList.remove('is-spinning');
     renderSubscribedSources();
     renderItems();
+
+    if (!destroyed && pendingRefresh) {
+      const nextForce = pendingRefreshForce;
+      pendingRefresh = false;
+      pendingRefreshForce = false;
+      refreshAllFeeds(nextForce);
+    }
   }
 
   function addFeedEntry(rawUrl, customTitle = '') {

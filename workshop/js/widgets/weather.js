@@ -16,8 +16,52 @@ import {
   showToast,
 } from '#core/dialog-utils';
 import { BUILTIN_CN_CITIES, weatherHub } from '#core/weather-hub';
+import { getPinyinInitials } from '#ui/command-palette';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
+
+/**
+ * Filter built-in Chinese cities by Chinese name, province/admin1, English/pinyin aliases, or pinyin initials.
+ */
+export function matchBuiltinCities(rawQuery, cities = BUILTIN_CN_CITIES) {
+  const q = String(rawQuery || '').trim();
+  if (!q) return [];
+  const qLower = q.toLowerCase();
+  const qCompact = qLower.replace(/[\s']+/g, '');
+  const scored = [];
+
+  for (const c of cities || []) {
+    const name = String(c.name || '');
+    const admin1 = String(c.admin1 || '');
+    const aliases = Array.isArray(c.aliases) ? c.aliases : [];
+    let score = 0;
+
+    if (name === q) {
+      score = 100;
+    } else if (name.startsWith(q)) {
+      score = 90;
+    } else if (aliases.some((a) => String(a).toLowerCase() === qLower || String(a).toLowerCase().replace(/[\s']+/g, '') === qCompact)) {
+      score = 95;
+    } else if (aliases.some((a) => String(a).toLowerCase().startsWith(qLower) || String(a).toLowerCase().replace(/[\s']+/g, '').startsWith(qCompact))) {
+      score = 80;
+    } else if (name.includes(q)) {
+      score = 70;
+    } else if (aliases.some((a) => String(a).toLowerCase().includes(qLower))) {
+      score = 60;
+    } else if (qCompact && getPinyinInitials(name).startsWith(qCompact)) {
+      score = 55;
+    } else if (admin1 && admin1.includes(q)) {
+      score = 40;
+    }
+
+    if (score > 0) {
+      scored.push({ city: c, score });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map((s) => s.city);
+}
 
 const POPULAR_CITY_NAMES = [
   '苏州', '上海', '北京', '广州',
@@ -322,12 +366,77 @@ export function mount(containerEl, ctx = {}) {
   let searchTimer = null;
   let searchRequestSeq = 0;
   let lastIconKey = '';
+  let currentPrefs = {
+    unit: 'C',
+    ...(ctx.viewPrefs || {}),
+  };
+
+  // City search keyboard nav state
+  let citySearchEntries = [];
+  let citySearchActiveIdx = -1;
 
   // Hover-intent & pinned detail popover state
   let hoverOpenTimer = null;
   let hoverCloseTimer = null;
   let detailPinned = false;
   let latestNormalized = null;
+
+  function getTempUnit() {
+    return currentPrefs.unit === 'F' ? 'F' : 'C';
+  }
+
+  function convertTempNumber(tempC) {
+    const c = Number(tempC);
+    return getTempUnit() === 'F' ? Math.round((c * 9) / 5 + 32) : Math.round(c);
+  }
+
+  function formatTempText(tempC, { showUnit = false } = {}) {
+    const unitSuffix = showUnit ? `°${getTempUnit()}` : '°';
+    if (!isFiniteNumber(tempC)) return `--${unitSuffix}`;
+    return `${convertTempNumber(tempC)}${unitSuffix}`;
+  }
+
+  function resolveConditionText(w, wmo, hasTemp) {
+    if (w.error && !hasTemp) return '暂不可达';
+    if (w.loading && !hasTemp) return '同步中';
+    if (w.desc) return w.desc;
+    if (isFiniteNumber(w.weatherCode)) return wmo.text;
+    return w.offline ? '暂不可达' : '暂无数据';
+  }
+
+  const unitButtons = [];
+  function syncUnitButtons() {
+    const unit = getTempUnit();
+    const label = `°${unit}`;
+    const nextUnit = unit === 'C' ? '°F' : '°C';
+    for (const btn of unitButtons) {
+      btn.textContent = label;
+      btn.setAttribute('aria-pressed', String(unit === 'F'));
+      btn.setAttribute('aria-label', `当前温度单位 ${label}，点击切换为 ${nextUnit}`);
+      btn.title = `点击切换为 ${nextUnit}`;
+    }
+  }
+
+  function toggleTempUnit(e) {
+    e?.stopPropagation?.();
+    const next = getTempUnit() === 'C' ? 'F' : 'C';
+    currentPrefs = { ...currentPrefs, unit: next };
+    ctx.setViewPrefs?.({ unit: next });
+    syncUnitButtons();
+    if (latestNormalized) {
+      renderWeather(weatherHub.getState?.());
+    }
+    announceStatus(`温度单位已切换为 ${next === 'F' ? '华氏度 °F' : '摄氏度 °C'}`);
+  }
+
+  function createUnitButton(extraClass = '') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `weather-unit-btn btn-nowrap${extraClass ? ` ${extraClass}` : ''}`;
+    btn.addEventListener('click', toggleTempUnit, { signal });
+    unitButtons.push(btn);
+    return btn;
+  }
 
   const root = document.createElement('div');
   root.className = 'w-weather widget-weather';
@@ -386,7 +495,7 @@ export function mount(containerEl, ctx = {}) {
 
   const condEl = document.createElement('span');
   condEl.className = 'weather-cond';
-  condEl.textContent = '同步中…';
+  condEl.textContent = '同步中';
 
   tempWrap.append(tempEl, condEl);
   primaryLeft.append(iconWrap, tempWrap);
@@ -395,6 +504,8 @@ export function mount(containerEl, ctx = {}) {
   primaryRight.className = 'weather-city-actions';
 
   const cityPopoverId = `${uid}-city-pop`;
+  const detailPopoverId = `${uid}-detail-pop`;
+
   const cityBtn = document.createElement('button');
   cityBtn.type = 'button';
   cityBtn.className = 'weather-city-btn btn-nowrap';
@@ -411,6 +522,30 @@ export function mount(containerEl, ctx = {}) {
   cityTagEl.hidden = true;
 
   cityBtn.append(cityNameEl, cityTagEl);
+
+  // Reachable detail popover button for expanded spans (when .weather-pill-meta is hidden)
+  const detailHeaderBtn = document.createElement('button');
+  detailHeaderBtn.type = 'button';
+  detailHeaderBtn.className = 'weather-detail-btn';
+  detailHeaderBtn.setAttribute('aria-expanded', 'false');
+  detailHeaderBtn.setAttribute('aria-controls', detailPopoverId);
+  detailHeaderBtn.setAttribute('aria-label', '打开气象详情浮窗');
+  detailHeaderBtn.title = '查看气象详情浮窗';
+  detailHeaderBtn.textContent = '▾';
+  detailHeaderBtn.addEventListener(
+    'click',
+    (e) => {
+      e.stopPropagation();
+      if (isEditModeActive()) return;
+      clearHoverTimers();
+      if (isPopoverOpen(detailPopover) && detailPinned) {
+        closeDetailPopover();
+      } else {
+        openDetailPopover({ pinned: true, force: true });
+      }
+    },
+    { signal }
+  );
 
   const refreshBtn = document.createElement('button');
   refreshBtn.type = 'button';
@@ -429,21 +564,21 @@ export function mount(containerEl, ctx = {}) {
     { signal }
   );
 
-  primaryRight.append(cityBtn, refreshBtn);
+  primaryRight.append(cityBtn, detailHeaderBtn, refreshBtn);
   mainRow.append(primaryLeft, primaryRight);
 
   // =========================================================================
   // Resting 4x2 Pill Bottom Micro-Line (.weather-pill-meta):
-  //   Today's temp range (今日 1° ~ 6°) + clickable expand chevron (▾ .weather-expand-cue)
+  //   Today's temp range (今日 1° ~ 6°) + °C/°F pill + clickable expand chevron (▾)
   // =========================================================================
-  const detailPopoverId = `${uid}-detail-pop`;
-
   const pillMeta = document.createElement('div');
   pillMeta.className = 'weather-pill-meta tabular-nums';
 
   const pillRangeEl = document.createElement('span');
   pillRangeEl.className = 'weather-pill-range';
   pillRangeEl.textContent = '正在同步实时气象…';
+
+  const pillUnitBtn = createUnitButton('weather-pill-unit-btn');
 
   const expandCueBtn = document.createElement('button');
   expandCueBtn.type = 'button';
@@ -458,10 +593,12 @@ export function mount(containerEl, ctx = {}) {
   expandCueGlyph.textContent = '▾';
   expandCueBtn.appendChild(expandCueGlyph);
 
-  pillMeta.append(pillRangeEl, expandCueBtn);
+  pillMeta.append(pillRangeEl, pillUnitBtn, expandCueBtn);
 
   // =========================================================================
-  // Expanded Card Inline Mode (>= 4 rows, e.g. 4x4 / 6x4)
+  // Expanded Card Inline Mode (5x3 / 4x4 / 6x4)
+  //   5 metrics (feels/humidity/wind/UV/sunrise-sunset) + botanical tip
+  //   + 6-slot hourly micro-trend strip + 5-day forecast with proportional bars
   // =========================================================================
   const statusBadge = document.createElement('p');
   statusBadge.className = 'weather-status-badge hide-when-compact';
@@ -470,9 +607,9 @@ export function mount(containerEl, ctx = {}) {
   const metricsRow = document.createElement('dl');
   metricsRow.className = 'weather-metrics';
 
-  function makeMetric(metricKey, labelText) {
+  function makeMetric(metricKey, labelText, extraClass = '') {
     const wrap = document.createElement('div');
-    wrap.className = 'weather-metric-item';
+    wrap.className = `weather-metric-item${extraClass ? ` ${extraClass}` : ''}`;
     wrap.dataset.metric = metricKey;
     const dt = document.createElement('dt');
     dt.className = 'weather-metric-label';
@@ -487,6 +624,8 @@ export function mount(containerEl, ctx = {}) {
   const feelsMetric = makeMetric('feels', '体感');
   const humidityMetric = makeMetric('humidity', '湿度');
   const windMetric = makeMetric('wind', '风速');
+  const uvMetric = makeMetric('uv', '紫外线', 'weather-metric-extra');
+  const sunMetric = makeMetric('sun', '日出/日落', 'weather-metric-extra');
 
   const windDirSpan = document.createElement('span');
   windDirSpan.className = 'weather-wind-dir';
@@ -495,11 +634,27 @@ export function mount(containerEl, ctx = {}) {
   windSpeedSpan.textContent = '--';
   windMetric.dd.replaceChildren(windDirSpan, windSpeedSpan);
 
-  metricsRow.append(feelsMetric.wrap, humidityMetric.wrap, windMetric.wrap);
+  metricsRow.append(
+    feelsMetric.wrap,
+    humidityMetric.wrap,
+    windMetric.wrap,
+    uvMetric.wrap,
+    sunMetric.wrap
+  );
 
   const inlineTipEl = document.createElement('p');
   inlineTipEl.className = 'weather-tip-line hide-when-compact';
   inlineTipEl.hidden = true;
+
+  // Inline 6-slot hourly micro-trend strip for enlarged 4x4 / 6x4 / 5x3 spans
+  const inlineHourlySection = document.createElement('div');
+  inlineHourlySection.className = 'weather-inline-hourly hide-when-compact';
+  inlineHourlySection.hidden = true;
+
+  const inlineHourlyStrip = document.createElement('div');
+  inlineHourlyStrip.className = 'weather-hourly-strip';
+  inlineHourlyStrip.setAttribute('role', 'list');
+  inlineHourlySection.appendChild(inlineHourlyStrip);
 
   const forecastList = document.createElement('ul');
   forecastList.className = 'weather-forecast';
@@ -527,12 +682,14 @@ export function mount(containerEl, ctx = {}) {
 
   const detailCondBadge = document.createElement('span');
   detailCondBadge.className = 'weather-detail-cond-badge tabular-nums';
-  detailCondBadge.textContent = '同步中…';
+  detailCondBadge.textContent = '同步中';
 
   detailHeadLeft.append(detailCityEl, detailCondBadge);
 
   const detailHeadActions = document.createElement('div');
   detailHeadActions.className = 'weather-detail-actions';
+
+  const detailUnitBtn = createUnitButton('weather-detail-unit-btn');
 
   const detailSwitchCityBtn = document.createElement('button');
   detailSwitchCityBtn.type = 'button';
@@ -544,9 +701,13 @@ export function mount(containerEl, ctx = {}) {
       e.stopPropagation();
       closeDetailPopover({ immediate: true });
       try {
-        cityPopover.showPopover?.();
+        cityPopover.showPopover?.({ source: cityBtn });
       } catch {
-        cityBtn.click();
+        try {
+          cityPopover.showPopover?.();
+        } catch {
+          cityBtn.click();
+        }
       }
     },
     { signal }
@@ -567,7 +728,7 @@ export function mount(containerEl, ctx = {}) {
     { signal }
   );
 
-  detailHeadActions.append(detailSwitchCityBtn, detailCloseBtn);
+  detailHeadActions.append(detailUnitBtn, detailSwitchCityBtn, detailCloseBtn);
   detailHead.append(detailHeadLeft, detailHeadActions);
 
   const detailTipEl = document.createElement('p');
@@ -636,7 +797,7 @@ export function mount(containerEl, ctx = {}) {
   );
 
   // =========================================================================
-  // City Switcher [popover="auto"] (Existing 62-City Picker + Auto IP + Geo)
+  // City Switcher [popover="auto"] (62-City Picker + Pinyin Search + Unit Toggle)
   // =========================================================================
   const cityPopover = document.createElement('div');
   cityPopover.id = cityPopoverId;
@@ -644,9 +805,15 @@ export function mount(containerEl, ctx = {}) {
   cityPopover.setAttribute('popover', 'auto');
   cityPopover.dataset.align = 'end';
 
+  const cityPopHead = document.createElement('div');
+  cityPopHead.className = 'weather-city-pop-head';
+
   const popHeading = document.createElement('p');
   popHeading.className = 'popover-heading';
   popHeading.textContent = '切换天气城市';
+
+  const cityUnitBtn = createUnitButton('weather-city-unit-btn');
+  cityPopHead.append(popHeading, cityUnitBtn);
 
   const locActions = document.createElement('div');
   locActions.className = 'weather-loc-actions';
@@ -697,6 +864,7 @@ export function mount(containerEl, ctx = {}) {
   locActions.append(autoIpBtn, geoBtn);
 
   const searchId = `${uid}-city-search`;
+  const searchListId = `${uid}-city-results`;
   const searchWrap = document.createElement('div');
   searchWrap.className = 'weather-search-wrap';
   const searchLabel = document.createElement('label');
@@ -707,13 +875,19 @@ export function mount(containerEl, ctx = {}) {
   searchInput.id = searchId;
   searchInput.type = 'search';
   searchInput.className = 'weather-search-input';
-  searchInput.placeholder = '输入城市名搜索（如：苏州、成都、东京）…';
+  searchInput.placeholder = '输入城市名或拼音（如：苏州、beijing、sh）…';
   searchInput.autocomplete = 'off';
+  searchInput.setAttribute('role', 'combobox');
+  searchInput.setAttribute('aria-autocomplete', 'list');
+  searchInput.setAttribute('aria-controls', searchListId);
+  searchInput.setAttribute('aria-expanded', 'false');
   searchWrap.append(searchLabel, searchInput);
 
   const searchResults = document.createElement('ul');
+  searchResults.id = searchListId;
   searchResults.className = 'weather-search-results';
-  searchResults.setAttribute('role', 'list');
+  searchResults.setAttribute('role', 'listbox');
+  searchResults.setAttribute('aria-label', '匹配城市列表');
   searchResults.hidden = true;
 
   const chipsHeading = document.createElement('p');
@@ -727,11 +901,38 @@ export function mount(containerEl, ctx = {}) {
     (BUILTIN_CN_CITIES || []).find((c) => c.name === name)
   ).filter(Boolean);
 
+  function resetCitySearchResults() {
+    citySearchEntries = [];
+    citySearchActiveIdx = -1;
+    searchResults.hidden = true;
+    searchResults.replaceChildren();
+    searchInput.setAttribute('aria-expanded', 'false');
+    searchInput.removeAttribute('aria-activedescendant');
+  }
+
+  function setCitySearchActiveIdx(nextIdx) {
+    if (!citySearchEntries.length) {
+      citySearchActiveIdx = -1;
+      searchInput.removeAttribute('aria-activedescendant');
+      return;
+    }
+    citySearchActiveIdx = ((nextIdx % citySearchEntries.length) + citySearchEntries.length) % citySearchEntries.length;
+    citySearchEntries.forEach((entry, idx) => {
+      const active = idx === citySearchActiveIdx;
+      entry.li.setAttribute('aria-selected', String(active));
+      entry.btn.classList.toggle('is-active', active);
+      if (active) {
+        searchInput.setAttribute('aria-activedescendant', entry.li.id);
+        entry.li.scrollIntoView?.({ block: 'nearest' });
+      }
+    });
+  }
+
   function selectCity(cityObj) {
     if (!cityObj) return;
     closePopoverAnimated(cityPopover);
     searchInput.value = '';
-    searchResults.hidden = true;
+    resetCitySearchResults();
     weatherHub.setManualCity?.({
       name: cityObj.name,
       lat: cityObj.lat,
@@ -752,7 +953,7 @@ export function mount(containerEl, ctx = {}) {
   }
 
   cityPopover.append(
-    popHeading,
+    cityPopHead,
     locActions,
     searchWrap,
     searchResults,
@@ -760,27 +961,44 @@ export function mount(containerEl, ctx = {}) {
     chipsWrap
   );
 
+  function mergeCityHits(localHits, remoteHits) {
+    const merged = [];
+    const seen = new Set();
+    const pushUnique = (c) => {
+      if (!c || !c.name) return;
+      const key = `${c.name}|${Number(c.lat || 0).toFixed(1)}|${Number(c.lon || 0).toFixed(1)}`;
+      const nameKey = String(c.name).trim();
+      if (seen.has(key) || seen.has(nameKey)) return;
+      seen.add(key);
+      seen.add(nameKey);
+      merged.push(c);
+    };
+    for (const c of localHits || []) pushUnique(c);
+    for (const c of remoteHits || []) pushUnique(c);
+    return merged.slice(0, 6);
+  }
+
   async function runCitySearch(rawQuery) {
     const q = String(rawQuery || '').trim();
     if (!q) {
-      searchResults.hidden = true;
-      searchResults.replaceChildren();
+      resetCitySearchResults();
       return;
     }
 
     const seq = ++searchRequestSeq;
-    const localHits = (BUILTIN_CN_CITIES || []).filter(
-      (c) => c.name.includes(q) || (c.admin1 && c.admin1.includes(q))
-    );
-    renderCityResults(localHits.slice(0, 6));
+    const localHits = matchBuiltinCities(q, BUILTIN_CN_CITIES);
+    if (localHits.length > 0) {
+      renderCityResults(localHits.slice(0, 6));
+    }
 
     if (typeof weatherHub.searchCities === 'function') {
       try {
         const remote = await weatherHub.searchCities(q);
         if (disposed || seq !== searchRequestSeq) return;
-        if (Array.isArray(remote) && remote.length > 0) {
-          renderCityResults(remote.slice(0, 6));
-        } else if (localHits.length === 0) {
+        const combined = mergeCityHits(localHits, Array.isArray(remote) ? remote : []);
+        if (combined.length > 0) {
+          renderCityResults(combined);
+        } else {
           renderCityEmpty();
         }
       } catch {
@@ -794,22 +1012,33 @@ export function mount(containerEl, ctx = {}) {
   }
 
   function renderCityEmpty() {
+    citySearchEntries = [];
+    citySearchActiveIdx = -1;
     searchResults.replaceChildren();
     const li = document.createElement('li');
     li.className = 'weather-search-empty';
-    li.textContent = '未找到匹配城市，可尝试简短地级市名';
+    li.setAttribute('role', 'presentation');
+    li.textContent = '未找到匹配城市，可尝试中文或拼音（如 beijing）';
     searchResults.appendChild(li);
     searchResults.hidden = false;
+    searchInput.setAttribute('aria-expanded', 'true');
+    searchInput.removeAttribute('aria-activedescendant');
   }
 
   function renderCityResults(list) {
     searchResults.replaceChildren();
+    citySearchEntries = [];
+    citySearchActiveIdx = -1;
     if (!list.length) {
-      searchResults.hidden = true;
+      resetCitySearchResults();
       return;
     }
-    for (const c of list) {
+    list.forEach((c, idx) => {
       const li = document.createElement('li');
+      li.id = `${uid}-city-opt-${idx}`;
+      li.setAttribute('role', 'option');
+      li.setAttribute('aria-selected', 'false');
+
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'weather-search-opt';
@@ -820,17 +1049,22 @@ export function mount(containerEl, ctx = {}) {
       regionSpan.textContent = [c.admin1, c.country].filter(Boolean).join(' · ');
       btn.append(nameSpan, regionSpan);
       btn.addEventListener('click', () => selectCity(c));
+      btn.addEventListener('pointermove', () => {
+        if (citySearchActiveIdx !== idx) setCitySearchActiveIdx(idx);
+      });
       li.appendChild(btn);
       searchResults.appendChild(li);
-    }
+      citySearchEntries.push({ city: c, li, btn });
+    });
     searchResults.hidden = false;
+    searchInput.setAttribute('aria-expanded', 'true');
   }
 
   searchInput.addEventListener(
     'input',
     () => {
       window.clearTimeout(searchTimer);
-      searchTimer = window.setTimeout(() => runCitySearch(searchInput.value), 260);
+      searchTimer = window.setTimeout(() => runCitySearch(searchInput.value), 200);
     },
     { signal }
   );
@@ -838,10 +1072,37 @@ export function mount(containerEl, ctx = {}) {
   searchInput.addEventListener(
     'keydown',
     (e) => {
+      if (e.key === 'ArrowDown') {
+        if (citySearchEntries.length > 0) {
+          e.preventDefault();
+          setCitySearchActiveIdx(citySearchActiveIdx + 1);
+        }
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        if (citySearchEntries.length > 0) {
+          e.preventDefault();
+          setCitySearchActiveIdx(
+            citySearchActiveIdx <= 0 ? citySearchEntries.length - 1 : citySearchActiveIdx - 1
+          );
+        }
+        return;
+      }
+      if (e.key === 'Escape' && !searchResults.hidden && searchInput.value) {
+        e.preventDefault();
+        e.stopPropagation();
+        searchInput.value = '';
+        resetCitySearchResults();
+        return;
+      }
       if (e.key === 'Enter') {
         if (isImeComposing(e)) return;
         e.preventDefault();
         window.clearTimeout(searchTimer);
+        if (citySearchActiveIdx >= 0 && citySearchEntries[citySearchActiveIdx]) {
+          selectCity(citySearchEntries[citySearchActiveIdx].city);
+          return;
+        }
         runCitySearch(searchInput.value);
       }
     },
@@ -854,11 +1115,13 @@ export function mount(containerEl, ctx = {}) {
     statusBadge,
     metricsRow,
     inlineTipEl,
+    inlineHourlySection,
     forecastList,
     detailPopover,
     cityPopover
   );
   containerEl.replaceChildren(root);
+  syncUnitButtons();
 
   // =========================================================================
   // Anchor & Hover-Intent Lifecycle for Organic Hover-Expanding Detail Card
@@ -911,10 +1174,15 @@ export function mount(containerEl, ctx = {}) {
     widgetEl?.classList?.toggle('is-detail-open', open);
     expandCueBtn.setAttribute('aria-expanded', String(open));
     expandCueBtn.classList.toggle('is-pinned', open && detailPinned);
+    detailHeaderBtn.setAttribute('aria-expanded', String(open));
+    detailHeaderBtn.classList.toggle('is-pinned', open && detailPinned);
   }
 
-  function openDetailPopover({ pinned = false } = {}) {
-    if (disposed || isEditModeActive() || isPopoverOpen(cityPopover) || isInlineExpanded()) {
+  function openDetailPopover({ pinned = false, force = false } = {}) {
+    if (disposed || isEditModeActive() || isPopoverOpen(cityPopover)) {
+      return;
+    }
+    if (!force && isInlineExpanded()) {
       return;
     }
     clearHoverTimers();
@@ -990,7 +1258,7 @@ export function mount(containerEl, ctx = {}) {
       if (hoverOpenTimer !== null) window.clearTimeout(hoverOpenTimer);
       hoverOpenTimer = window.setTimeout(() => {
         hoverOpenTimer = null;
-        if (!disposed) openDetailPopover({ pinned: false });
+        if (!disposed) openDetailPopover({ pinned: false, force: false });
       }, 120);
     },
     { signal }
@@ -1027,12 +1295,12 @@ export function mount(containerEl, ctx = {}) {
     'click',
     (e) => {
       e.stopPropagation();
-      if (isEditModeActive() || isInlineExpanded()) return;
+      if (isEditModeActive()) return;
       clearHoverTimers();
       if (isPopoverOpen(detailPopover) && detailPinned) {
         closeDetailPopover();
       } else {
-        openDetailPopover({ pinned: true });
+        openDetailPopover({ pinned: true, force: true });
       }
     },
     { signal }
@@ -1079,7 +1347,9 @@ export function mount(containerEl, ctx = {}) {
       if (e.key === 'Escape' && isPopoverOpen(detailPopover)) {
         const focusInside = detailPopover.contains(document.activeElement);
         closeDetailPopover();
-        if (focusInside) expandCueBtn.focus({ preventScroll: true });
+        if (focusInside) {
+          (isInlineExpanded() ? detailHeaderBtn : expandCueBtn).focus({ preventScroll: true });
+        }
       }
     },
     { signal }
@@ -1125,23 +1395,101 @@ export function mount(containerEl, ctx = {}) {
     iconImg.src = assetPath;
   }
 
+  function populateHourlyStrip(stripEl, hourly) {
+    stripEl.replaceChildren();
+    if (!Array.isArray(hourly) || hourly.length === 0) return false;
+    const hFrag = document.createDocumentFragment();
+    for (const slot of hourly) {
+      const col = document.createElement('div');
+      col.className = 'weather-hourly-col';
+      col.setAttribute('role', 'listitem');
+      col.title = `${slot.timeLabel} ${slot.desc}${slot.precipProb > 0 ? ` · 降水概率 ${slot.precipProb}%` : ''}`;
+
+      const timeEl = document.createElement('span');
+      timeEl.className = 'weather-hourly-time tabular-nums';
+      timeEl.textContent = slot.timeLabel;
+
+      const iconEl = createMiniWeatherIcon(
+        slot.iconKey,
+        slot.icon,
+        'weather-hourly-icon-wrap',
+        'weather-hourly-icon-img',
+        20
+      );
+
+      const tEl = document.createElement('span');
+      tEl.className = 'weather-hourly-temp tabular-nums';
+      tEl.textContent = formatTempText(slot.temp);
+
+      const rainEl = document.createElement('span');
+      rainEl.className = 'weather-hourly-rain tabular-nums';
+      if (slot.precipProb > 0) {
+        rainEl.textContent = `💧${slot.precipProb}%`;
+      } else {
+        rainEl.classList.add('is-empty');
+        rainEl.textContent = ' ';
+      }
+
+      col.append(timeEl, iconEl, tEl, rainEl);
+      hFrag.appendChild(col);
+    }
+    stripEl.appendChild(hFrag);
+    return true;
+  }
+
+  function computeWeekTempRange(daily) {
+    const validMins = daily.map((d) => Number(d.min)).filter((n) => Number.isFinite(n));
+    const validMaxs = daily.map((d) => Number(d.max)).filter((n) => Number.isFinite(n));
+    const weekMin = validMins.length ? Math.min(...validMins) : 0;
+    const weekMax = validMaxs.length ? Math.max(...validMaxs) : 30;
+    const totalSpan = Math.max(1, weekMax - weekMin);
+    return { weekMin, totalSpan };
+  }
+
+  function createTempBarEl(loVal, hiVal, weekMin, totalSpan) {
+    let startPct = loVal != null ? ((loVal - weekMin) / totalSpan) * 100 : 15;
+    let endPct = hiVal != null ? ((hiVal - weekMin) / totalSpan) * 100 : 85;
+    startPct = Math.max(0, Math.min(90, startPct));
+    endPct = Math.max(startPct, Math.min(100, endPct));
+    const widthPct = Math.max(10, endPct - startPct);
+    if (startPct + widthPct > 100) startPct = Math.max(0, 100 - widthPct);
+
+    const barTrack = document.createElement('span');
+    barTrack.className = 'weather-temp-bar weather-temp-bar-track';
+    barTrack.setAttribute('aria-hidden', 'true');
+    barTrack.style.setProperty('--bar-start', `${startPct.toFixed(1)}%`);
+    barTrack.style.setProperty('--bar-end', `${(startPct + widthPct).toFixed(1)}%`);
+    barTrack.style.setProperty('--bar-width', `${widthPct.toFixed(1)}%`);
+
+    const barFill = document.createElement('span');
+    barFill.className = 'weather-temp-bar-fill';
+    barTrack.appendChild(barFill);
+    return barTrack;
+  }
+
   function renderDetailPopoverContent(w) {
     const wmo = describeWmo(w.weatherCode, w.isDay);
     const hasTemp = isFiniteNumber(w.temp);
-    const condText = w.loading && !hasTemp ? '同步中…' : w.desc || wmo.text;
+    const condText = resolveConditionText(w, wmo, hasTemp);
+    const isErrorNoData = Boolean(w.error && !hasTemp);
 
     detailCityEl.textContent = w.cityName;
     detailCondBadge.textContent = hasTemp
-      ? `${condText} · ${Math.round(Number(w.temp))}°`
+      ? `${condText} · ${formatTempText(w.temp, { showUnit: true })}`
       : condText;
+    detailCondBadge.classList.toggle('is-error', isErrorNoData);
 
     const cacheNote = w.offline && hasTemp && w.updatedAt ? `（离线缓存 ${formatTimeHHMM(w.updatedAt)}）` : '';
-    const tipText = w.tip ? `${w.tip}${cacheNote}` : cacheNote;
+    const tipText = isErrorNoData
+      ? '天气服务暂不可达，请稍后点击刷新重试'
+      : w.tip
+        ? `${w.tip}${cacheNote}`
+        : cacheNote;
     detailTipEl.textContent = tipText;
     detailTipEl.hidden = !tipText;
 
     // 5-Metric Compact Grid
-    dmFeels.dd.textContent = isFiniteNumber(w.feelsLike) ? `${Math.round(Number(w.feelsLike))}°` : '--';
+    dmFeels.dd.textContent = isFiniteNumber(w.feelsLike) ? formatTempText(w.feelsLike) : '--';
     dmHumidity.dd.textContent = isFiniteNumber(w.humidity) ? `${Math.round(Number(w.humidity))}%` : '--';
 
     const windParts = splitWindText(w.windText, w.windSpeed, w.windDir);
@@ -1149,71 +1497,27 @@ export function mount(containerEl, ctx = {}) {
     dmWind.dd.textContent = windDisplay;
     dmWind.dd.title = w.windText || windDisplay;
 
-    if (w.uvIndex != null) {
-      dmUv.dd.textContent = w.uvLabel ? `${w.uvIndex} · ${w.uvLabel}` : String(w.uvIndex);
-    } else if (w.uvLabel) {
-      dmUv.dd.textContent = w.uvLabel;
-    } else {
-      dmUv.dd.textContent = '--';
-    }
+    const uvText =
+      w.uvIndex != null
+        ? w.uvLabel
+          ? `${w.uvIndex} · ${w.uvLabel}`
+          : String(w.uvIndex)
+        : w.uvLabel || '--';
+    dmUv.dd.textContent = uvText;
 
-    dmSun.dd.textContent =
+    const sunText =
       w.sunrise && w.sunset && (w.sunrise !== '--:--' || w.sunset !== '--:--')
         ? `${w.sunrise} / ${w.sunset}`
         : '-- / --';
+    dmSun.dd.textContent = sunText;
 
     // 6-Slot Hourly Micro-Trend Strip
-    hourlyStrip.replaceChildren();
-    if (w.hourly.length > 0) {
-      const hFrag = document.createDocumentFragment();
-      for (const slot of w.hourly) {
-        const col = document.createElement('div');
-        col.className = 'weather-hourly-col';
-        col.setAttribute('role', 'listitem');
-        col.title = `${slot.timeLabel} ${slot.desc}${slot.precipProb > 0 ? ` · 降水概率 ${slot.precipProb}%` : ''}`;
-
-        const timeEl = document.createElement('span');
-        timeEl.className = 'weather-hourly-time tabular-nums';
-        timeEl.textContent = slot.timeLabel;
-
-        const iconEl = createMiniWeatherIcon(
-          slot.iconKey,
-          slot.icon,
-          'weather-hourly-icon-wrap',
-          'weather-hourly-icon-img',
-          20
-        );
-
-        const tEl = document.createElement('span');
-        tEl.className = 'weather-hourly-temp tabular-nums';
-        tEl.textContent = isFiniteNumber(slot.temp) ? `${Math.round(Number(slot.temp))}°` : '--°';
-
-        const rainEl = document.createElement('span');
-        rainEl.className = 'weather-hourly-rain tabular-nums';
-        if (slot.precipProb > 0) {
-          rainEl.textContent = `💧${slot.precipProb}%`;
-        } else {
-          rainEl.classList.add('is-empty');
-          rainEl.textContent = ' ';
-        }
-
-        col.append(timeEl, iconEl, tEl, rainEl);
-        hFrag.appendChild(col);
-      }
-      hourlyStrip.appendChild(hFrag);
-      hourlySection.hidden = false;
-    } else {
-      hourlySection.hidden = true;
-    }
+    hourlySection.hidden = !populateHourlyStrip(hourlyStrip, w.hourly);
 
     // 5-Day Forecast List with Proportional Temperature Range Bar
     dailyList.replaceChildren();
     if (w.daily.length > 0) {
-      const validMins = w.daily.map((d) => Number(d.min)).filter((n) => Number.isFinite(n));
-      const validMaxs = w.daily.map((d) => Number(d.max)).filter((n) => Number.isFinite(n));
-      const weekMin = validMins.length ? Math.min(...validMins) : 0;
-      const weekMax = validMaxs.length ? Math.max(...validMaxs) : 30;
-      const totalSpan = Math.max(1, weekMax - weekMin);
+      const { weekMin, totalSpan } = computeWeekTempRange(w.daily);
 
       const dFrag = document.createDocumentFragment();
       w.daily.forEach((day, idx) => {
@@ -1242,29 +1546,13 @@ export function mount(containerEl, ctx = {}) {
 
         const minSpan = document.createElement('span');
         minSpan.className = 'weather-daily-min tabular-nums';
-        minSpan.textContent = loVal != null ? `${Math.round(loVal)}°` : '--';
+        minSpan.textContent = loVal != null ? formatTempText(loVal) : '--';
 
-        let startPct = loVal != null ? ((loVal - weekMin) / totalSpan) * 100 : 15;
-        let endPct = hiVal != null ? ((hiVal - weekMin) / totalSpan) * 100 : 85;
-        startPct = Math.max(0, Math.min(90, startPct));
-        endPct = Math.max(startPct, Math.min(100, endPct));
-        const widthPct = Math.max(10, endPct - startPct);
-        if (startPct + widthPct > 100) startPct = Math.max(0, 100 - widthPct);
-
-        const barTrack = document.createElement('span');
-        barTrack.className = 'weather-temp-bar weather-temp-bar-track';
-        barTrack.setAttribute('aria-hidden', 'true');
-        barTrack.style.setProperty('--bar-start', `${startPct.toFixed(1)}%`);
-        barTrack.style.setProperty('--bar-end', `${(startPct + widthPct).toFixed(1)}%`);
-        barTrack.style.setProperty('--bar-width', `${widthPct.toFixed(1)}%`);
-
-        const barFill = document.createElement('span');
-        barFill.className = 'weather-temp-bar-fill';
-        barTrack.appendChild(barFill);
+        const barTrack = createTempBarEl(loVal, hiVal, weekMin, totalSpan);
 
         const maxSpan = document.createElement('span');
         maxSpan.className = 'weather-daily-max tabular-nums';
-        maxSpan.textContent = hiVal != null ? `${Math.round(hiVal)}°` : '--';
+        maxSpan.textContent = hiVal != null ? formatTempText(hiVal) : '--';
 
         li.append(dayLabel, dayIcon, rainSpan, minSpan, barTrack, maxSpan);
         dFrag.appendChild(li);
@@ -1284,12 +1572,13 @@ export function mount(containerEl, ctx = {}) {
     const hasTemp = isFiniteNumber(w.temp);
 
     updateWeatherIcon(wmo.iconKey);
-    tempEl.textContent = hasTemp ? `${Math.round(Number(w.temp))}°` : '--°';
-    const condText = w.loading && !hasTemp ? '同步中…' : w.desc || wmo.text;
+    tempEl.textContent = hasTemp ? formatTempText(w.temp) : '--°';
+    const condText = resolveConditionText(w, wmo, hasTemp);
     condEl.textContent = condText;
     condEl.title = condText;
 
     cityNameEl.textContent = w.cityName;
+    cityNameEl.title = w.cityName;
     if (w.isDefaultFallback) {
       cityTagEl.textContent = '默认';
       cityTagEl.hidden = false;
@@ -1311,12 +1600,8 @@ export function mount(containerEl, ctx = {}) {
       statusBadge.hidden = true;
     }
 
-    const feelsText = isFiniteNumber(w.feelsLike)
-      ? `${Math.round(Number(w.feelsLike))}°`
-      : '--';
-    const humText = isFiniteNumber(w.humidity)
-      ? `${Math.round(Number(w.humidity))}%`
-      : '--';
+    const feelsText = isFiniteNumber(w.feelsLike) ? formatTempText(w.feelsLike) : '--';
+    const humText = isFiniteNumber(w.humidity) ? `${Math.round(Number(w.humidity))}%` : '--';
 
     feelsMetric.dd.textContent = feelsText;
     humidityMetric.dd.textContent = humText;
@@ -1327,11 +1612,26 @@ export function mount(containerEl, ctx = {}) {
     windSpeedSpan.textContent = windParts.speed;
     windMetric.dd.title = w.windText || windParts.speed;
 
-    // Inline botanical tip for expanded (>= 4 row) card mode
+    uvMetric.dd.textContent =
+      w.uvIndex != null
+        ? w.uvLabel
+          ? `${w.uvIndex} · ${w.uvLabel}`
+          : String(w.uvIndex)
+        : w.uvLabel || '--';
+    sunMetric.dd.textContent =
+      w.sunrise && w.sunset && (w.sunrise !== '--:--' || w.sunset !== '--:--')
+        ? `${w.sunrise}/${w.sunset}`
+        : '--/--';
+    sunMetric.dd.title = `日出 ${w.sunrise} · 日落 ${w.sunset}`;
+
+    // Inline botanical tip for expanded card mode
     inlineTipEl.textContent = w.tip || '';
     inlineTipEl.hidden = !w.tip;
 
-    // Resting 4x2 pill clean bottom micro-line: today's temperature range (今日 1° ~ 6°) + expand cue
+    // Inline 6-slot hourly micro-trend strip for enlarged spans (4x4 / 6x4 / 5x3)
+    inlineHourlySection.hidden = !populateHourlyStrip(inlineHourlyStrip, w.hourly);
+
+    // Resting 4x2 pill clean bottom micro-line: today's temperature range + unit pill + expand cue
     if (w.error && !hasTemp) {
       pillRangeEl.textContent = '天气暂不可达 · 点击刷新';
       pillMeta.title = '天气暂不可达，点击右上角刷新重试';
@@ -1339,43 +1639,58 @@ export function mount(containerEl, ctx = {}) {
       pillRangeEl.textContent = '正在同步实时气象…';
       pillMeta.title = '正在同步实时气象';
     } else if (isFiniteNumber(w.minTemp) && isFiniteNumber(w.maxTemp)) {
-      const lo = Math.round(Number(w.minTemp));
-      const hi = Math.round(Number(w.maxTemp));
-      pillRangeEl.textContent = `今日 ${lo}° ~ ${hi}°`;
+      const loText = formatTempText(w.minTemp);
+      const hiText = formatTempText(w.maxTemp);
+      pillRangeEl.textContent = `今日 ${loText} ~ ${hiText}`;
       const extraBits = [`体感 ${feelsText}`, `湿度 ${humText}`];
       if (w.offline && hasTemp && w.updatedAt) extraBits.push(`缓存 ${formatTimeHHMM(w.updatedAt)}`);
-      pillMeta.title = `今日 ${lo}° ~ ${hi}° · ${extraBits.join(' · ')}（悬停查看详情）`;
+      pillMeta.title = `今日 ${loText} ~ ${hiText} · ${extraBits.join(' · ')}（悬停查看详情）`;
     } else {
       pillRangeEl.textContent = `体感 ${feelsText} · 湿度 ${humText}`;
       pillMeta.title = `体感 ${feelsText} · 湿度 ${humText}（悬停查看详情）`;
     }
 
-    // Expanded card inline 5-day forecast list
+    // Expanded card inline 5-day forecast list with proportional temperature bars
     forecastList.replaceChildren();
-    w.daily.forEach((day, idx) => {
-      const li = document.createElement('li');
-      li.className = idx >= 2 ? 'weather-forecast-item hide-when-compact' : 'weather-forecast-item';
-      li.dataset.dayIndex = String(idx);
+    if (w.daily.length > 0) {
+      const { weekMin, totalSpan } = computeWeekTempRange(w.daily);
+      const frag = document.createDocumentFragment();
+      w.daily.forEach((day, idx) => {
+        const li = document.createElement('li');
+        li.className = idx >= 2 ? 'weather-forecast-item hide-when-compact' : 'weather-forecast-item';
+        li.dataset.dayIndex = String(idx);
 
-      const dLabel = document.createElement('span');
-      dLabel.className = 'wf-day';
-      dLabel.textContent = day.label;
+        const dLabel = document.createElement('span');
+        dLabel.className = 'wf-day';
+        dLabel.textContent = day.label;
 
-      const dIconWrap = createMiniWeatherIcon(day.iconKey, day.icon, 'wf-icon-wrap', 'wf-icon-img', 18);
+        const dIconWrap = createMiniWeatherIcon(day.iconKey, day.icon, 'wf-icon-wrap', 'wf-icon-img', 18);
 
-      const dRange = document.createElement('span');
-      dRange.className = 'wf-range tabular-nums';
-      const lo = isFiniteNumber(day.min) ? `${Math.round(Number(day.min))}°` : '--';
-      const hi = isFiniteNumber(day.max) ? `${Math.round(Number(day.max))}°` : '--';
-      dRange.textContent = `${lo} / ${hi}`;
+        const dRain = document.createElement('span');
+        dRain.className = 'wf-rain tabular-nums';
+        dRain.textContent = day.precipProbMax > 0 ? `💧${day.precipProbMax}%` : '';
 
-      li.append(dLabel, dIconWrap, dRange);
-      forecastList.appendChild(li);
-    });
+        const loVal = isFiniteNumber(day.min) ? Number(day.min) : null;
+        const hiVal = isFiniteNumber(day.max) ? Number(day.max) : null;
 
-    if (isPopoverOpen(detailPopover)) {
-      renderDetailPopoverContent(w);
+        const dMin = document.createElement('span');
+        dMin.className = 'wf-min tabular-nums';
+        dMin.textContent = loVal != null ? formatTempText(loVal) : '--';
+
+        const barTrack = createTempBarEl(loVal, hiVal, weekMin, totalSpan);
+
+        const dMax = document.createElement('span');
+        dMax.className = 'wf-max tabular-nums';
+        dMax.textContent = hiVal != null ? formatTempText(hiVal) : '--';
+
+        li.append(dLabel, dIconWrap, dRain, dMin, barTrack, dMax);
+        frag.appendChild(li);
+      });
+      forecastList.appendChild(frag);
     }
+
+    // Always keep detail popover content synced so error/offline states never leave stale "同步中"
+    renderDetailPopoverContent(w);
   }
 
   const unsubWeather = weatherHub.subscribe?.((nextW) => {
@@ -1387,7 +1702,11 @@ export function mount(containerEl, ctx = {}) {
   renderWeather(weatherHub.getState?.());
 
   return {
-    update() {
+    update(_nextState, nextPrefs) {
+      if (nextPrefs && typeof nextPrefs === 'object') {
+        currentPrefs = { ...currentPrefs, ...nextPrefs };
+        syncUnitButtons();
+      }
       renderWeather(weatherHub.getState?.());
     },
     destroy() {
