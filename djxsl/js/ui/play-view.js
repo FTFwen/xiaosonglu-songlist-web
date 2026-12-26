@@ -3,8 +3,12 @@
 
 import { countNoteTypes, createEmptyChart, formatTimeMs } from '#core/chart-schema';
 import { DEFAULT_MODE, DEFAULT_SETTINGS, IS_MOBILE_PLATFORM } from '#core/app-store';
-import { getDanTier } from '#core/dan-rating';
-import { clampNum, formatBytesMB, formatModSummary } from '#core/utils';
+import { clampNum, esc, formatBytesMB, formatDiffShort } from '#core/utils';
+import {
+  buildResultShareText,
+  buildResultShareUrl,
+  compactJudgeSummary,
+} from '#core/share-link';
 
 export function createPlayView(ctx) {
   const { state, els, archiveStore: djxslArchiveStore, engine, editor, lyricsSync, voiceEaster, catalog, showToast, getActions } = ctx;
@@ -27,19 +31,101 @@ export function createPlayView(ctx) {
   const saveSettings = (...args) => getActions().saveSettings(...args);
   const refreshAfterArchiveChange = (...args) => getActions().refreshAfterArchiveChange(...args);
 
+let _captionHideTimer = null;
+let _captionFinalTimer = null;
+let _finishSeq = 0;
+let _lastSharePayload = null;
+let _shareResetTimer = null;
+
+function cancelPendingFinishAudio() {
+  _finishSeq += 1;
+  voiceEaster?.stop?.();
+  clearTimeout(_captionHideTimer);
+  clearTimeout(_captionFinalTimer);
+  _captionHideTimer = null;
+  _captionFinalTimer = null;
+  if (els.voiceEasterToast) {
+    els.voiceEasterToast.classList.remove('show');
+    els.voiceEasterToast.hidden = true;
+  }
+}
+
 function showVoiceCaption(text) {
   const el = els.voiceEasterToast;
   if (!el || !text) return;
   el.textContent = `♪ 小松绿：${text}`;
   el.hidden = false;
   el.classList.add('show');
-  clearTimeout(showVoiceCaption._timer);
-  showVoiceCaption._timer = setTimeout(() => {
+  clearTimeout(_captionHideTimer);
+  clearTimeout(_captionFinalTimer);
+  _captionHideTimer = setTimeout(() => {
     el.classList.remove('show');
-    setTimeout(() => {
+    _captionFinalTimer = setTimeout(() => {
       if (!el.classList.contains('show')) el.hidden = true;
     }, 240);
   }, 3200);
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {}
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return Boolean(ok);
+  } catch {
+    return false;
+  }
+}
+
+function renderStartShareChallenge(challenge, matchedChart) {
+  const el = els.startShareChallenge;
+  if (!el) return;
+  if (!challenge) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  const sharer = challenge.sharerName ? `${esc(challenge.sharerName)} 的` : '好友';
+  const scoreStr = String(challenge.score || 0).padStart(7, '0');
+  const rateStr = `${(Number(challenge.rate) || 0).toFixed(2)}%`;
+  const origDiffTag = formatDiffShort(challenge.mode || '4B', challenge.difficulty, challenge.level || matchedChart?.level || 1);
+  const crossPlatform = Boolean(
+    challenge.mode && matchedChart?.mode && String(challenge.mode).toUpperCase() !== String(matchedChart.mode).toUpperCase()
+  );
+  const matchedTag = matchedChart
+    ? formatDiffShort(matchedChart.mode, matchedChart.difficulty, matchedChart.level)
+    : '';
+  const adaptNote = crossPlatform && matchedTag
+    ? ` · 跨端已自动匹配本端：<strong>${esc(matchedTag)}</strong>`
+    : '';
+  const judgeText = (() => {
+    const parts = Array.isArray(challenge.judgeParts) ? challenge.judgeParts : [];
+    if (!parts.length) return '';
+    const labels = parts.length === 4 ? ['PERF', 'GREAT', 'GOOD', 'BAD'] : ['MAX', 'PERF', 'GREAT', 'GOOD', 'BAD'];
+    return parts.map((v, i) => `${labels[i] || ''} ${v}`.trim()).filter(Boolean).join(' / ');
+  })();
+
+  el.innerHTML = `
+    <div class="ssc-head">
+      <span class="ssc-pill">挑战战绩</span>
+      <span>${sharer} <strong>${esc(challenge.grade)}</strong>（${esc(challenge.status)}）· ${esc(scoreStr)} · ${esc(rateStr)} · ${challenge.maxCombo} 连击</span>
+    </div>
+    <div class="ssc-sub">原谱 ${esc(origDiffTag)}${judgeText ? ` ｜ ${esc(judgeText)}` : ''}${adaptNote}</div>
+  `;
+  el.hidden = false;
 }
 
 
@@ -218,6 +304,8 @@ function updatePreloadUi(info) {
 let _playReqSeq = 0;
 async function runPlayWithPreload(chart, fromMs = 0, { isOfficial = null } = {}) {
   if (!chart) return;
+  cancelPendingFinishAudio();
+  renderStartShareChallenge(null, null);
   const reqSeq = ++_playReqSeq;
   if (isMobilePortraitLocked()) {
     updateLandscapeGate();
@@ -273,7 +361,7 @@ function requestStartPlay(chart, fromMs = 0, { skipPromptCheck = false, isOffici
   runPlayWithPreload(chart, fromMs, { isOfficial: state.activeChartIsOfficial });
 }
 
-async function openSelectedSongIn(targetView, { autoPlay = false, preferredChartId = '' } = {}) {
+async function openSelectedSongIn(targetView, { autoPlay = false, preferredChartId = '', sharedChallenge = null } = {}) {
   const song = state.songById.get(Number(state.selectedSongId));
   if (!song) return;
   const options = getChartOptionsForSong(song);
@@ -318,6 +406,7 @@ async function openSelectedSongIn(targetView, { autoPlay = false, preferredChart
   } else if (autoPlay) {
     requestStartPlay(chart, 0, { isOfficial });
   } else {
+    cancelPendingFinishAudio();
     switchView('play');
     els.playResultOverlay.hidden = true;
     els.playStartOverlay.hidden = false;
@@ -325,160 +414,90 @@ async function openSelectedSongIn(targetView, { autoPlay = false, preferredChart
     els.btnRetryPreload.hidden = true;
     els.btnStartGame.disabled = false;
     engine.setChart(chart, getPreloadedBufferFor(chart));
+    renderStartShareChallenge(sharedChallenge, chart);
     void loadLyricsForChart(chart);
     maybeShowPcTutorial();
   }
 }
 
-/* ========== 结算与段位排位结算卡 ========== */
-function renderResultDanCard(saved) {
-  const card = els.resultDanCard;
-  const dan = saved?.danUpdate;
-  if (!dan) {
-    card.hidden = true;
-    return;
-  }
-  card.hidden = false;
-  card.classList.remove('is-up', 'is-down');
-  els.resDanEvent.hidden = true;
-  els.resDanEvent.classList.remove('is-demoted');
-
-  const tier = dan.nextTier || saved?.profile?.danTier || getDanTier(saved?.profile?.danRp || 0);
-  const rp = Number(dan.nextRp ?? saved?.profile?.danRp ?? 0);
-  els.resDanDot.style.background = tier.color;
-  els.resDanTitle.textContent = tier.title;
-  els.resDanRpValue.textContent = `${rp} RP`;
-  els.resDanProgressFill.style.width = `${Math.round((tier.progress || 0) * 100)}%`;
-  els.resDanNextText.textContent = tier.nextTitle
-    ? `距 ${tier.nextTitle} 还需 ${Math.max(0, tier.nextMinRp - rp)} RP`
-    : '已达最高段位！';
-
-  if (dan.applied) {
-    const d = Number(dan.deltaRp) || 0;
-    if (d > 0) {
-      card.classList.add('is-up');
-      els.resDanDelta.textContent = `+${d} RP`;
-    } else if (d < 0) {
-      card.classList.add('is-down');
-      els.resDanDelta.textContent = `${d} RP`;
-    } else {
-      els.resDanDelta.textContent = '±0 RP';
-    }
-    if (dan.promoted) {
-      els.resDanEvent.hidden = false;
-      els.resDanEvent.textContent = 'PROMOTED!';
-    } else if (dan.demoted) {
-      els.resDanEvent.hidden = false;
-      els.resDanEvent.classList.add('is-demoted');
-      els.resDanEvent.textContent = 'DEMOTED';
-    }
-  } else {
-    els.resDanDelta.textContent = '不计分';
-  }
-
-  const notes = [];
-  if (dan.label) notes.push(dan.label);
-  if (saved.leaderboardSynced) {
-    const rankParts = [];
-    if (saved.worldRank) rankParts.push(`世界段位第 ${saved.worldRank} 名`);
-    if (saved.chartRank) rankParts.push(`本曲榜第 ${saved.chartRank} 名`);
-    if (rankParts.length) notes.push(rankParts.join(' · '));
-  }
-  els.resDanNote.textContent = notes.join(' ｜ ');
-}
-
+/* ========== 精简结算卡片与一键分享 ========== */
 async function handlePlayFinish(res) {
+  const seq = ++_finishSeq;
   els.resultSongTitle.textContent = res.songTitle || '演奏结束';
-  els.resultStatusLabel.textContent = res.status;
+  if (els.resultChartMeta) {
+    const diffStr = formatDiffShort(res.mode, res.difficulty, res.level);
+    els.resultChartMeta.textContent = `${diffStr} · ${res.status || 'CLEAR'}`;
+  }
   els.resultGrade.textContent = res.grade;
   els.resScore.textContent = String(res.score).padStart(7, '0');
   els.resRate.textContent = `${res.rate.toFixed(2)}%`;
   els.resMaxCombo.textContent = String(res.maxCombo);
-  const isMobileResult = res.platform === 'mobile' || res.mode === 'M8';
-  const judgeRows = isMobileResult
-    ? [
-      ['PERFECT', res.counts.j100 || 0, 'judge-lbl-perfect'],
-      ['GREAT', (res.counts.j90 || 0) + (res.counts.j80 || 0), 'judge-lbl-great'],
-      ['GOOD', (res.counts.j70 || 0) + (res.counts.j50 || 0) + (res.counts.j1 || 0), 'judge-lbl-good'],
-      ['BAD', res.counts.brk || 0, 'judge-lbl-bad'],
-    ]
-    : [
-      ['MAX 100%', res.counts.j100 || 0, 'judge-lbl-max'],
-      ['PERFECT 90%', res.counts.j90 || 0, 'judge-lbl-perfect'],
-      ['GREAT 80%', res.counts.j80 || 0, 'judge-lbl-great'],
-      ['GREAT 70%', res.counts.j70 || 0, 'judge-lbl-great'],
-      ['GOOD 50%', res.counts.j50 || 0, 'judge-lbl-good'],
-      ['GOOD 1%', res.counts.j1 || 0, 'judge-lbl-good'],
-      ['BAD', res.counts.brk || 0, 'judge-lbl-bad'],
-      ['SIDE MISS', res.counts.sideMiss || 0, 'judge-lbl-side'],
-    ];
+
+  const judgeRows = compactJudgeSummary(res);
+  els.resJudgeGrid.dataset.cols = String(judgeRows.length);
   els.resJudgeGrid.innerHTML = judgeRows
-    .map(([k, v, cls]) => `<div><span class="${cls}">${k}</span><span>${v}</span></div>`)
+    .map((row) => `<div class="rjg-cell"><span class="${esc(row.cls)}">${esc(row.short)}</span><b>${row.count}</b></div>`)
     .join('');
 
   els.resultNewRecordBadge.hidden = true;
-  els.resultSyncBadge.hidden = true;
-  els.resultSyncBadge.className = 'sync-status-badge';
-  const modText = formatModSummary(res.modifiers || state.settings.modifiers);
-  if (els.resultModBadge) {
-    els.resultModBadge.hidden = !modText;
-    els.resultModBadge.textContent = modText ? `MOD: ${modText}` : '';
+  if (els.resultDanMiniBadge) {
+    els.resultDanMiniBadge.hidden = true;
+    els.resultDanMiniBadge.className = 'result-dan-mini';
+    els.resultDanMiniBadge.textContent = '';
   }
-  els.resultDanCard.hidden = true;
-  const allowOfficialBoard = state.activeChartIsOfficial && !res.isAutoPlay && !res.isRandomMod;
-  state.lastFinishedChartId = allowOfficialBoard ? String(state.activeChart?.id || '') : '';
-  els.btnResultToChartRank.hidden = !state.lastFinishedChartId;
+  if (els.btnShareResult) {
+    clearTimeout(_shareResetTimer);
+    els.btnShareResult.textContent = '📤 分享成绩';
+    els.btnShareResult.classList.remove('is-copied');
+  }
+
+  _lastSharePayload = {
+    res,
+    songId: state.activeChart?.songId || 0,
+    chartId: state.activeChart?.id || '',
+    isOfficial: Boolean(state.activeChartIsOfficial),
+  };
+
   els.playResultOverlay.hidden = false;
 
+  // 全结算流程仅触发 1 次语音彩蛋（彻底消除 recordPlayResult 返回后的二次触发）
   if (state.settings.voiceEaster) {
     const vEv = res.status === 'PERFECT PLAY' ? 'perfect' : res.status === 'MAX COMBO' ? 'combo' : 'clear';
     void voiceEaster.trigger(vEv, { volume: Math.max(0.35, state.settings.hitVolume / 100), onCaption: showVoiceCaption });
   }
 
-  if (res.isAutoPlay) {
-    els.resultSyncBadge.hidden = false;
-    els.resultSyncBadge.textContent = '演示模式（AutoPlay）· 不保存成绩与段位';
-    return;
-  }
-
-  if (!res.isFullPlay) {
-    els.resultSyncBadge.hidden = false;
-    els.resultSyncBadge.textContent = '片段试玩 · 不计入正式成绩与段位';
+  if (res.isAutoPlay || !res.isFullPlay) {
     return;
   }
 
   try {
-    const isCommunity = Boolean(state.activeChart?.isCommunity || state.activeChartOption?.kind === 'community' || state.activeChartOption?.kind === 'community-mine');
+    const isCommunity = Boolean(
+      state.activeChart?.isCommunity
+      || state.activeChartOption?.kind === 'community'
+      || state.activeChartOption?.kind === 'community-mine'
+    );
     const saved = await djxslArchiveStore.recordPlayResult(state.activeChart, res, {
       rankedEnabled: state.settings.rankedEnabled && !res.isRandomMod && !isCommunity,
-      isOfficialChart: allowOfficialBoard && !isCommunity,
+      isOfficialChart: state.activeChartIsOfficial && !res.isRandomMod && !isCommunity,
     });
+    if (seq !== _finishSeq || state.view !== 'play' || els.playResultOverlay.hidden) {
+      refreshAfterArchiveChange();
+      return;
+    }
     if (saved.isNewRecord) {
       els.resultNewRecordBadge.hidden = false;
-      if (state.settings.voiceEaster) {
-        void voiceEaster.trigger('record', { volume: Math.max(0.4, state.settings.hitVolume / 100), onCaption: showVoiceCaption });
-      }
     }
-    els.resultSyncBadge.hidden = false;
-    if (res.isRandomMod) {
-      els.resultSyncBadge.textContent = '随机排轨（Random）· 仅本地记录，不计段位与榜单';
-    } else if (isCommunity) {
-      els.resultSyncBadge.textContent = '社区自制谱 · 已记录娱乐成绩，不计段位';
-    } else if (saved.synced) {
-      els.resultSyncBadge.textContent = `已同步至云端存档「${saved.archiveName}」`;
-      els.resultSyncBadge.classList.add('is-synced');
-    } else if (saved.offline) {
-      els.resultSyncBadge.textContent = '离线模式 · 成绩与段位已暂存本地';
-      els.resultSyncBadge.classList.add('is-offline');
-    } else if (saved.reason === 'no_active_archive') {
-      els.resultSyncBadge.textContent = '未绑定存档 · 仅保存本地临时记录';
+    const deltaRp = Number(saved?.danUpdate?.deltaRp) || 0;
+    if (els.resultDanMiniBadge && saved?.danUpdate?.applied && deltaRp !== 0) {
+      els.resultDanMiniBadge.hidden = false;
+      els.resultDanMiniBadge.textContent = deltaRp > 0 ? `+${deltaRp} RP` : `${deltaRp} RP`;
+      els.resultDanMiniBadge.classList.add(deltaRp > 0 ? 'is-up' : 'is-down');
     }
-    renderResultDanCard(saved);
     refreshAfterArchiveChange();
   } catch (err) {
-    els.resultSyncBadge.hidden = false;
-    els.resultSyncBadge.textContent = `记录保存异常：${err.message || err}`;
-    els.resultSyncBadge.classList.add('is-offline');
+    if (seq === _finishSeq) {
+      showToast(`记录保存异常：${err.message || err}`);
+    }
   }
 }
 
@@ -497,25 +516,42 @@ async function handlePlayFinish(res) {
   });
   els.btnStartToSelect.addEventListener('click', () => switchView('select'));
   els.btnRetryGame.addEventListener('click', () => {
+    cancelPendingFinishAudio();
     if (!state.activeChart) return;
     runPlayWithPreload(state.activeChart, 0, { isOfficial: state.activeChartIsOfficial });
   });
-  els.btnResultToChartRank.addEventListener('click', () => {
-    if (state.lastFinishedChartId) {
-      state.rankSelectedChartId = state.lastFinishedChartId;
-      state.activeRankTab = 'chart';
-      document.querySelectorAll('.hall-tab[data-rank-tab]').forEach((b) => {
-        const act = b.dataset.rankTab === 'chart';
-        b.classList.toggle('active', act);
-        b.setAttribute('aria-selected', act ? 'true' : 'false');
-      });
+  els.btnShareResult?.addEventListener('click', async () => {
+    if (!_lastSharePayload) return;
+    const archiveName = djxslArchiveStore.getActiveArchiveName?.() || '';
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    const shareUrl = buildResultShareUrl(_lastSharePayload.res, {
+      baseUrl,
+      songId: _lastSharePayload.songId,
+      chartId: _lastSharePayload.chartId,
+      isOfficial: _lastSharePayload.isOfficial,
+      archiveName,
+    });
+    const shareText = buildResultShareText(_lastSharePayload.res, shareUrl, { archiveName });
+    const copied = await copyTextToClipboard(shareText);
+    if (copied) {
+      els.btnShareResult.textContent = '✓ 已复制，去 QQ 群粘贴';
+      els.btnShareResult.classList.add('is-copied');
+      clearTimeout(_shareResetTimer);
+      _shareResetTimer = setTimeout(() => {
+        if (els.btnShareResult) {
+          els.btnShareResult.textContent = '📤 分享成绩';
+          els.btnShareResult.classList.remove('is-copied');
+        }
+      }, 1800);
+      showToast('已复制成绩与直达链接，发到 QQ 群点开即可同难度开打！');
+    } else {
+      showToast(`请手动复制：${shareUrl}`);
     }
-    switchView('rank');
   });
-  els.btnResultToEditor.addEventListener('click', () => {
-    if (state.activeChart) openSongInEditorById(state.activeChart.songId);
+  els.btnResultToSelect.addEventListener('click', () => {
+    cancelPendingFinishAudio();
+    switchView('select');
   });
-  els.btnResultToSelect.addEventListener('click', () => switchView('select'));
   els.btnPauseGame.addEventListener('click', () => engine.togglePause());
   els.btnRestartGame.addEventListener('click', () => {
     updatePcPauseOverlay(false);
@@ -621,7 +657,7 @@ async function handlePlayFinish(res) {
     runPlayWithPreload,
     requestStartPlay,
     openSelectedSongIn,
-    renderResultDanCard,
+    cancelPendingFinishAudio,
     handlePlayFinish,
     bindEvents,
   };

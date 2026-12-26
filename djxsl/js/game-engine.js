@@ -827,6 +827,19 @@ export class DJMaxGameEngine {
 
   beginAudioAt(songMs) {
     if (this.audioStarted) return;
+    // 启动前先释放可能残留的旧音轨，防止 WebAudio 与 fallback <audio> 双路叠加
+    if (this.bufferSource) {
+      try {
+        this.bufferSource.stop();
+        this.bufferSource.disconnect();
+      } catch {}
+      this.bufferSource = null;
+    }
+    if (this.fallbackAudio) {
+      try {
+        this.fallbackAudio.pause();
+      } catch {}
+    }
     this.audioStarted = true;
     const offsetSec = Math.max(0, songMs / 1000);
     // 统一记录基准时钟，确保静音谱面与 fallback <audio> 结尾收尾段也能持续推进至结算
@@ -1937,6 +1950,7 @@ export class DJMaxGameEngine {
   }
 
   finishSong() {
+    if (this.finished) return;
     this.finished = true;
     this.running = false;
     cancelAnimationFrame(this.rafId);

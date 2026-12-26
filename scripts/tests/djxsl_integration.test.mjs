@@ -117,6 +117,14 @@ const { createAppState, createEventBus, DEFAULT_SETTINGS: APP_DEFAULT_SETTINGS }
 const { createSongCatalogService } = await import('#core/song-catalog-service');
 const { computePerspectiveConfig: sharedPerspective, mapStagePointToPlane: sharedMapStageToPlane } = await import('#engine/perspective');
 const { matchJudgeTier: sharedMatchJudgeTier } = await import('#engine/judge-config');
+const { VoiceEasterController } = await import('#core/voice-easter');
+const {
+  compactJudgeSummary,
+  buildResultShareUrl,
+  buildResultShareText,
+  parseShareLinkParams,
+  pickOptionForSharedLink,
+} = await import('#core/share-link');
 
 async function readAllDjxslCss() {
   const cssDir = path.join(djxslRootPath, 'css');
@@ -1220,7 +1228,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
   assert.match(djHtml, /href="css\/00-layers\.css\?v=\d+"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=48"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=49"/);
   assert.match(djHtml, /id="trainerVoicePackSelect"/);
   assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
@@ -1277,27 +1285,29 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // Import Map 统一版本契约（v0.13：集中管理全部模块版本号，彻底消除双实例撕裂）
-  assert.match(djHtml, /src="js\/main\.js\?v=48"/);
-  assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=34');
+  // Import Map 统一版本契约（v0.14：集中管理全部模块版本号，彻底消除双实例撕裂）
+  assert.match(djHtml, /src="js\/main\.js\?v=49"/);
+  assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=35');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-view'], './js/trainer-view.js?v=11');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-engine'], './js/trainer-engine.js?v=8');
   assert.equal(DJXSL_IMPORT_MAP['#core/chart-schema'], './js/chart-schema.js?v=14');
   assert.equal(DJXSL_IMPORT_MAP['#editor/chart-editor'], './js/chart-editor.js?v=12');
   assert.equal(DJXSL_IMPORT_MAP['#core/play-themes'], './js/play-themes.js?v=12');
   assert.equal(DJXSL_IMPORT_MAP['#core/lyrics-sync'], './js/lyrics-sync.js?v=3');
-  assert.equal(DJXSL_IMPORT_MAP['#core/voice-easter'], './js/voice-easter.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#core/voice-easter'], './js/voice-easter.js?v=3');
   assert.equal(DJXSL_IMPORT_MAP['#core/audio-preloader'], './js/audio-preloader.js?v=11');
   assert.equal(DJXSL_IMPORT_MAP['#core/archive-store'], './js/archive-store.js?v=11');
   assert.equal(DJXSL_IMPORT_MAP['#core/dan-rating'], './js/dan-rating.js?v=10');
   assert.equal(DJXSL_IMPORT_MAP['#core/utils'], './js/core/utils.js?v=2');
   assert.equal(DJXSL_IMPORT_MAP['#core/app-store'], './js/core/app-store.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#core/share-link'], './js/core/share-link.js?v=1');
   assert.equal(DJXSL_IMPORT_MAP['#engine/note-renderer'], './js/engine/note-renderer.js?v=2');
-  assert.equal(DJXSL_IMPORT_MAP['#ui/dom-refs'], './js/ui/dom-refs.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#ui/dom-refs'], './js/ui/dom-refs.js?v=3');
   assert.equal(DJXSL_IMPORT_MAP['#ui/settings-dialog'], './js/ui/settings-dialog.js?v=3');
   assert.equal(DJXSL_IMPORT_MAP['#ui/theme-studio-view'], './js/ui/theme-studio-view.js?v=4');
-  assert.equal(DJXSL_IMPORT_MAP['#ui/editor-view'], './js/ui/editor-view.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#ui/editor-view'], './js/ui/editor-view.js?v=3');
   assert.equal(DJXSL_IMPORT_MAP['#core/song-catalog-service'], './js/core/song-catalog-service.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#ui/play-view'], './js/ui/play-view.js?v=3');
   assert.match(djAppStore, /scrollWarnSec:\s*1\.8,/);
   // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
   assert.match(djSettings, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
@@ -3028,4 +3038,157 @@ test('v0.13 MIDDLE difficulty tier (Lv.5-8) on both platforms & mobile vertical-
   const { text: allCss } = await readAllDjxslCss();
   assert.match(allCss, /\.chart-pill\.diff-middle\b/);
   assert.match(allCss, /\.chart-pill\.active\.diff-middle\b/);
+});
+
+test('v0.14 compact result screen, single-shot voice easter anti-double-play, finishSong guard, and cross-platform share link', async () => {
+  // 1) VoiceEasterController 并发 trigger 防双播 + stop() 取消挂起的异步 init()
+  const played = [];
+  await withPatchedGlobals(
+    {
+      Audio: function MockAudio(src) {
+        this.src = src;
+        this.volume = 1;
+        this.paused = false;
+        this.pause = () => { this.paused = true; };
+        this.play = () => { played.push(this.src); return Promise.resolve(); };
+      },
+    },
+    async () => {
+      const ve = new VoiceEasterController({ apiBase: '/api', cooldownMs: 3500 });
+      let resolveInit;
+      ve.init = () => new Promise((r) => {
+        resolveInit = () => {
+          ve.buttons = [{ id: 'btn-1', name: '好棒！' }];
+          ve.loaded = true;
+          r(1);
+        };
+      });
+      const p1 = ve.trigger('perfect');
+      const p2 = ve.trigger('record');
+      resolveInit();
+      const [r1, r2] = await Promise.all([p1, p2]);
+      assert.equal(r1?.id, 'btn-1');
+      assert.equal(r2, null, 'concurrent trigger during async init must be blocked by sync cooldown lock');
+      assert.equal(played.length, 1, 'audio must play exactly once');
+
+      // stop() 必须立即终止正在播放的音轨并让挂起的异步请求失效
+      const ve2 = new VoiceEasterController({ apiBase: '/api', cooldownMs: 3500 });
+      let resolveInit2;
+      ve2.init = () => new Promise((r) => {
+        resolveInit2 = () => {
+          ve2.buttons = [{ id: 'btn-2', name: '辛苦了' }];
+          ve2.loaded = true;
+          r(1);
+        };
+      });
+      const pCancel = ve2.trigger('clear');
+      ve2.stop();
+      resolveInit2();
+      const cancelled = await pCancel;
+      assert.equal(cancelled, null, 'stop() must cancel pending async trigger before audio plays');
+      assert.equal(played.length, 1);
+    }
+  );
+
+  // 2) DJMaxGameEngine.finishSong() 防重入
+  await createEngineHarness(async () => {
+    let finishCalls = 0;
+    const engine = new DJMaxGameEngine({ canvas: createMockCanvas(), onFinish: () => { finishCalls += 1; } });
+    engine.setChart(normalizeChart({ id: 'fin-guard', songId: 1, mode: '4B', durationMs: 4000, notes: [{ id: 'n1', timeMs: 1000, lane: 0, type: 'tap' }] }));
+    engine.finishSong();
+    engine.finishSong();
+    assert.equal(finishCalls, 1, 'finishSong() must only fire onFinish once');
+    engine.destroy();
+  });
+
+  // 3) 静态契约：play-view.js 仅 1 处 voiceEaster.trigger(，具备 _finishSeq 守卫与 cancelPendingFinishAudio；结算界面已精简
+  const pvSrc = await readFile(new URL('djxsl/js/ui/play-view.js', root), 'utf8');
+  assert.equal((pvSrc.match(/voiceEaster\.trigger\(/g) || []).length, 1, 'play-view.js must trigger voiceEaster at most once per finish');
+  assert.match(pvSrc, /_finishSeq/);
+  assert.match(pvSrc, /cancelPendingFinishAudio/);
+  const mainSrc = await readFile(new URL('djxsl/js/main.js', root), 'utf8');
+  assert.match(mainSrc, /playView\.cancelPendingFinishAudio\(\)/);
+  assert.match(mainSrc, /pickOptionForSharedLink\(/);
+  const evSrc = await readFile(new URL('djxsl/js/ui/editor-view.js', root), 'utf8');
+  assert.match(evSrc, /import\s*\{[^}]*\bformatEditorStats\b[^}]*\}\s*from\s*'#editor\/chart-editor'/);
+
+  const djHtml = await readFile(new URL('djxsl/index.html', root), 'utf8');
+  assert.doesNotMatch(djHtml, /id="resultDanCard"|id="btnResultToEditor"|id="btnResultToChartRank"|id="resultModBadge"|id="resultSyncBadge"/);
+  assert.match(djHtml, /id="btnShareResult"/);
+  assert.match(djHtml, /id="resultChartMeta"/);
+  assert.match(djHtml, /id="resultDanMiniBadge"/);
+  assert.match(djHtml, /id="startShareChallenge"/);
+
+  // 4) share-link.js：摘要、URL 编解码、QQ 群分享文案与 PC <-> Mobile 跨端同等难度匹配
+  const pcRes = {
+    songTitle: '少女レイ',
+    platform: 'pc',
+    mode: '4B',
+    difficulty: 'MIDDLE',
+    level: 8,
+    score: 976540,
+    rate: 97.65,
+    grade: 'S',
+    status: 'MAX COMBO',
+    maxCombo: 388,
+    counts: { j100: 320, j90: 40, j80: 18, j70: 4, j50: 3, j1: 2, brk: 1, sideMiss: 0 },
+  };
+  const pcRows = compactJudgeSummary(pcRes);
+  assert.equal(pcRows.length, 5);
+  assert.deepEqual(pcRows.map((r) => [r.short, r.count]), [
+    ['MAX', 320], ['PERF', 40], ['GREAT', 22], ['GOOD', 5], ['BAD', 1],
+  ]);
+  assert.equal(compactJudgeSummary({ ...pcRes, counts: { ...pcRes.counts, sideMiss: 2 } }).length, 6);
+
+  const mobRes = { ...pcRes, platform: 'mobile', mode: 'M8', counts: { j100: 360, j90: 15, j80: 7, j70: 3, j50: 1, j1: 1, brk: 0 } };
+  assert.deepEqual(compactJudgeSummary(mobRes).map((r) => [r.short, r.count]), [
+    ['PERFECT', 360], ['GREAT', 22], ['GOOD', 5], ['BAD', 0],
+  ]);
+
+  const url = buildResultShareUrl(pcRes, {
+    baseUrl: 'https://viridis.love/djxsl/?old=1#hash',
+    songId: 437,
+    chartId: 'gen-437-4b-middle',
+    isOfficial: true,
+    archiveName: '小松绿粉丝',
+  });
+  assert.ok(url.startsWith('https://viridis.love/djxsl/?'));
+  const shareText = buildResultShareText(pcRes, url, { archiveName: '小松绿粉丝' });
+  assert.match(shareText, /【DJ\.xsl 战绩分享】《少女レイ》4B MD Lv\.8 · 小松绿粉丝/);
+  assert.match(shareText, /评级 S（MAX COMBO）｜分数 0976540｜RATE 97\.65%｜最大连击 388/);
+  assert.match(shareText, /判定：MAX 320 \/ PERF 40 \/ GREAT 22 \/ GOOD 5 \/ BAD 1/);
+  assert.ok(shareText.includes(url));
+
+  const parsed = parseShareLinkParams(new URL(url).search);
+  assert.equal(parsed.song, '437');
+  assert.equal(parsed.difficulty, 'MIDDLE');
+  assert.equal(parsed.mode, '4B');
+  assert.equal(parsed.play, true);
+  assert.equal(parsed.sharedChallenge?.score, 976540);
+  assert.equal(parsed.sharedChallenge?.rate, 97.65);
+  assert.equal(parsed.sharedChallenge?.grade, 'S');
+  assert.equal(parsed.sharedChallenge?.status, 'MAX COMBO');
+  assert.equal(parsed.sharedChallenge?.sharerName, '小松绿粉丝');
+  assert.deepEqual(parsed.sharedChallenge?.judgeParts, [320, 40, 22, 5, 1]);
+
+  // 跨端等价难度匹配
+  const pcOptions = [
+    { id: 'gen-437-4b-normal', kind: 'builtin', mode: '4B', difficulty: 'NORMAL', level: 3 },
+    { id: 'gen-437-4b-middle', kind: 'builtin', mode: '4B', difficulty: 'MIDDLE', level: 8 },
+    { id: 'gen-437-4b-hard', kind: 'builtin', mode: '4B', difficulty: 'HARD', level: 10 },
+    { id: 'gen-437-4b-maximum', kind: 'builtin', mode: '4B', difficulty: 'MAXIMUM', level: 13 },
+    { id: 'gen-437-6b-maximum', kind: 'builtin', mode: '6B', difficulty: 'MAXIMUM', level: 13 },
+  ];
+  const mobOptions = [
+    { id: 'mob-gen-437-m8-normal', kind: 'builtin', mode: 'M8', difficulty: 'NORMAL', level: 3 },
+    { id: 'mob-gen-437-m8-middle', kind: 'builtin', mode: 'M8', difficulty: 'MIDDLE', level: 8 },
+    { id: 'mob-gen-437-m8-hard', kind: 'builtin', mode: 'M8', difficulty: 'HARD', level: 10 },
+    { id: 'mob-gen-437-m8-maximum', kind: 'builtin', mode: 'M8', difficulty: 'MAXIMUM', level: 14 },
+  ];
+  assert.equal(pickOptionForSharedLink(mobOptions, { chartId: 'gen-437-4b-middle', difficulty: 'MIDDLE', mode: '4B', platform: 'mobile' })?.id, 'mob-gen-437-m8-middle');
+  assert.equal(pickOptionForSharedLink(mobOptions, { chartId: 'gen-437-6b-maximum', difficulty: 'MAXIMUM', mode: '6B', platform: 'mobile' })?.id, 'mob-gen-437-m8-maximum');
+  assert.equal(pickOptionForSharedLink(pcOptions, { chartId: 'mob-gen-437-m8-hard', difficulty: 'HARD', mode: 'M8', platform: 'pc' })?.id, 'gen-437-4b-hard');
+  // 缺失精确难度时就近回退
+  const pcWithoutSc = pcOptions.filter((o) => o.difficulty !== 'SC');
+  assert.equal(pickOptionForSharedLink(pcWithoutSc, { chartId: 'mob-sc-437', difficulty: 'SC', mode: 'M8', platform: 'pc' })?.id, 'gen-437-4b-maximum');
 });

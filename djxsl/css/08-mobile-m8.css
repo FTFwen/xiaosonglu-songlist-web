@@ -1155,30 +1155,49 @@ body[data-platform="mobile"] .xsl-dialog {
     font-size: 11.5px;
     margin-bottom: 6px;
   }
+  .result-card {
+    width: min(440px, 92vw);
+    padding: 10px 14px;
+  }
+  .result-chart-meta {
+    margin: 2px 0 6px;
+    font-size: 11px;
+  }
+  .result-hero {
+    gap: 10px;
+    padding: 7px 10px;
+    margin: 4px 0 7px;
+  }
   .result-grade {
-    font-size: 34px;
-    margin: 2px 0;
+    font-size: 38px;
+    min-width: 48px;
+    margin: 0;
   }
   .result-stats {
-    margin: 6px 0;
-    gap: 6px;
+    margin: 0;
+    gap: 5px;
   }
   .result-stat-box {
-    padding: 5px;
-    font-size: 10.5px;
+    padding: 4px;
+    font-size: 10px;
   }
   .result-stat-box b {
-    font-size: 13px;
+    font-size: 12.5px;
   }
-  .result-dan-card {
-    margin: 6px 0;
-    padding: 7px 10px;
+  .result-judge-grid {
     gap: 4px;
+    margin: 0 0 8px;
   }
-  .judge-grid {
-    gap: 2px 8px;
-    font-size: 10.5px;
-    margin-top: 4px;
+  .result-judge-grid .rjg-cell {
+    padding: 4px 2px;
+  }
+  .result-judge-grid .rjg-cell b {
+    font-size: 12.5px;
+  }
+  .start-share-challenge {
+    padding: 6px 9px;
+    margin-bottom: 6px;
+    font-size: 11px;
   }
   .overlay-actions {
     margin-top: 8px !important;

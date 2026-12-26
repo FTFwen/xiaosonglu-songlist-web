@@ -26,6 +26,7 @@ import {
   loadSettings,
 } from '#core/app-store';
 import { createSongCatalogService } from '#core/song-catalog-service';
+import { parseShareLinkParams, pickOptionForSharedLink } from '#core/share-link';
 import { clampNum, setupDialogLightDismissFallback, showToast as showToastOnEl } from '#core/utils';
 import { bindDomRefs } from '#ui/dom-refs';
 import { createSelectHallView } from '#ui/select-hall-view';
@@ -189,6 +190,7 @@ function switchView(name) {
     els.mobilePauseSheet.hidden = true;
   }
   playView.updatePcPauseOverlay(false);
+  playView.cancelPendingFinishAudio();
   if (name !== 'trainer') trainerView.deactivate();
   if (name === 'play') {
     themeStudioView.stopThemePreviewLoop();
@@ -382,14 +384,15 @@ async function init() {
     selectHallView.renderSongList({ resetVisible: true });
     selectHallView.setupListIntersectionObserver();
 
-    const params = new URLSearchParams(window.location.search);
-    const paramSong = params.get('song');
-    const paramKey = params.get('key');
-    const paramPlay = params.get('play') === '1';
-    const paramChart = params.get('chart') || '';
+    const parsedLink = parseShareLinkParams(window.location.search);
+    const paramSong = parsedLink.song;
+    const paramKey = parsedLink.key;
+    const paramPlay = parsedLink.play;
+    const paramChart = parsedLink.chartId;
 
     const linkedSong = catalog.findSongByDeepLink(paramSong, paramKey);
     let initialSong = linkedSong;
+    let preferredChartId = paramChart;
     if (!initialSong && state.manifest.charts.length) {
       const preferred = state.manifest.charts.find((c) => c.handcrafted) || state.manifest.charts[0];
       initialSong = state.songById.get(Number(preferred.songId)) || null;
@@ -399,15 +402,26 @@ async function init() {
     }
 
     if (initialSong) {
+      if (linkedSong) {
+        const initOpts = catalog.getChartOptionsForSong(initialSong);
+        const matched = pickOptionForSharedLink(initOpts, {
+          chartId: paramChart,
+          difficulty: parsedLink.difficulty,
+          mode: parsedLink.mode,
+          platform: PLATFORM,
+        });
+        if (matched) preferredChartId = matched.id;
+      }
+
       const idx = state.filteredSongs.findIndex((s) => Number(s.song_id) === Number(initialSong.song_id));
       if (idx >= state.visibleCount) {
         state.visibleCount = Math.min(state.filteredSongs.length, idx + 20);
         selectHallView.renderSongList({ resetVisible: false });
       }
-      await selectHallView.selectSong(initialSong.song_id, { preferredChartId: paramChart, scrollIntoView: Boolean(linkedSong) });
+      await selectHallView.selectSong(initialSong.song_id, { preferredChartId, scrollIntoView: Boolean(linkedSong) });
 
       const opts = catalog.getChartOptionsForSong(initialSong);
-      const chosen = (paramChart && opts.find((o) => o.id === paramChart)) || opts[0] || null;
+      const chosen = (preferredChartId && opts.find((o) => o.id === preferredChartId)) || opts[0] || null;
       if (chosen) {
         try {
           const chart = await catalog.resolveChartFromOption(initialSong, chosen);
@@ -424,7 +438,11 @@ async function init() {
       }
 
       if (linkedSong && paramPlay && chosen && (chosen.kind === 'builtin' || chosen.noteCount > 0)) {
-        await playView.openSelectedSongIn('play', { autoPlay: true, preferredChartId: paramChart });
+        await playView.openSelectedSongIn('play', {
+          autoPlay: false,
+          preferredChartId: chosen.id,
+          sharedChallenge: parsedLink.sharedChallenge,
+        });
       }
     }
   } catch (err) {

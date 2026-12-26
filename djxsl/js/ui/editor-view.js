@@ -2,6 +2,7 @@
 // DJ.xsl 谱面编辑器视图控制器（含本地草稿存取、导入导出、社区投稿与管理员审核台）
 
 import { createEmptyChart, downloadChartJson, normalizeChart, validateChart } from '#core/chart-schema';
+import { formatEditorStats } from '#editor/chart-editor';
 import { ADMIN_TOKEN_KEY, COMMUNITY_API_URL, DEFAULT_MODE } from '#core/app-store';
 import { clampNum, esc, formatRelativeDate } from '#core/utils';
 

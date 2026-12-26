@@ -813,6 +813,7 @@ foreach ($relative in @(
     'djxsl/js/core/utils.js',
     'djxsl/js/core/app-store.js',
     'djxsl/js/core/song-catalog-service.js',
+    'djxsl/js/core/share-link.js',
     'djxsl/js/engine/judge-config.js',
     'djxsl/js/engine/perspective.js',
     'djxsl/js/engine/canvas-primitives.js',

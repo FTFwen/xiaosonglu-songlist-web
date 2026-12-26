@@ -530,74 +530,118 @@ kbd {
   color: #b43652;
 }
 
-/* 结算卡片 + 段位排位结算 */
-.result-top-badges {
+/* 精简结算卡片 + 一键分享 + 好友挑战横幅 */
+.result-card {
+  width: min(460px, 94vw);
+  text-align: center;
+}
+
+.result-head-row {
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+}
+
+.result-head-row h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.result-head-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-chart-meta {
+  margin: 4px 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
 }
 
 .new-record-badge {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 900;
-  letter-spacing: 0.08em;
-  padding: 3px 10px;
+  letter-spacing: 0.06em;
+  padding: 2px 9px;
   border-radius: 999px;
   background: linear-gradient(135deg, #f6c95b, #d47628);
   color: #fffef2;
   box-shadow: 0 3px 10px rgba(212, 118, 40, 0.28);
 }
 
-.sync-status-badge {
+.result-dan-mini {
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
+  font-weight: 800;
+  padding: 2px 8px;
   border-radius: 999px;
-  border: 1px solid var(--line-strong);
   background: var(--surface-soft);
+  border: 1px solid var(--line-strong);
   color: var(--text-muted);
 }
 
-.sync-status-badge.is-synced {
-  border-color: #bfd99d;
+.result-dan-mini.is-up {
   background: #eaf4dc;
-  color: #46681e;
+  border-color: #a9cc7a;
+  color: #3d7331;
 }
 
-.sync-status-badge.is-offline {
-  border-color: #efd291;
-  background: var(--gold-soft);
-  color: var(--gold);
+.result-dan-mini.is-down {
+  background: #fdf1ef;
+  border-color: #eab3b8;
+  color: #b43652;
+}
+
+.result-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
 }
 
 .result-grade {
   font-family: var(--font-mono);
-  font-size: 52px;
+  font-size: 56px;
   font-weight: 900;
   color: var(--gold);
   line-height: 1;
-  margin: 6px 0;
-  text-shadow: 0 4px 16px rgba(184, 125, 20, 0.22);
+  min-width: 68px;
+  text-shadow: 0 4px 14px rgba(184, 125, 20, 0.22);
 }
 
 .result-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin: 12px 0;
+  gap: 6px;
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
 }
 
 .result-stat-box {
-  background: var(--surface-soft);
-  padding: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 7px 6px;
   border-radius: 9px;
   border: 1px solid var(--line);
   color: var(--text-muted);
+}
+
+.result-stat-box span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.04em;
 }
 
 .result-stat-box b {
@@ -607,75 +651,101 @@ kbd {
   margin-top: 2px;
 }
 
-.result-dan-card {
-  margin: 10px 0 12px;
-  padding: 11px 13px;
-  border-radius: 12px;
-  background: var(--surface-soft);
-  border: 1.5px solid var(--line-strong);
-  text-align: left;
+.result-judge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.result-judge-grid .rjg-cell {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.result-dan-card.is-up {
-  background: #eef6e3;
-  border-color: #a9cc7a;
-}
-
-.result-dan-card.is-down {
-  background: #fdf1ef;
-  border-color: #eab3b8;
-}
-
-.result-dan-head {
-  display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.result-dan-tier {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-}
-
-.result-dan-event {
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #f6c95b, #d47628);
-  color: #fffef2;
 }
 
-.result-dan-event.is-demoted {
-  background: #d9536f;
+.result-judge-grid .rjg-cell span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
 }
 
-.result-dan-delta {
-  margin-left: auto;
-  font-family: var(--font-mono);
+.result-judge-grid .rjg-cell b {
   font-size: 14px;
   font-weight: 900;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
-.result-dan-card.is-up .result-dan-delta { color: #3d7331; }
-.result-dan-card.is-down .result-dan-delta { color: #b43652; }
+.result-actions {
+  margin-top: 4px;
+}
 
-.result-dan-rp-row {
+.btn-share {
+  background: linear-gradient(135deg, #1b8ca0, #0e6b7c);
+  border-color: #0b5a69;
+  color: #ffffff;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.btn-share:hover {
+  background: linear-gradient(135deg, #219cb2, #127c90);
+}
+
+.btn-share.is-copied {
+  background: linear-gradient(135deg, #4b8f3a, #366c27);
+  border-color: #2f5e21;
+}
+
+.start-share-challenge {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(254, 249, 231, 0.96), rgba(227, 245, 248, 0.9));
+  border: 1.5px solid #9ad8e4;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.start-share-challenge .ssc-head {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-weight: 700;
+}
+
+.start-share-challenge .ssc-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #0e6b7c;
+  color: #ffffff;
+}
+
+.start-share-challenge .ssc-sub {
+  margin-top: 3px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .btn-share {
+    transition: none;
+  }
+}
+
+/* 保留排行与生涯视图共用的段位进度条 */
 .dan-progress-track {
   height: 8px;
   border-radius: 999px;
@@ -689,12 +759,6 @@ kbd {
   border-radius: inherit;
   background: linear-gradient(90deg, #8a9a4e, #c4d871);
   transition: width 0.25s ease;
-}
-
-.result-dan-note {
-  font-size: 11.5px;
-  color: var(--text-muted);
-  line-height: 1.4;
 }
 
 .overlay-actions {

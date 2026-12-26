@@ -14,11 +14,11 @@
   <link rel="stylesheet" href="css/01-tokens.css?v=2">
   <link rel="stylesheet" href="css/02-layout.css?v=2">
   <link rel="stylesheet" href="css/03-select-hall.css?v=2">
-  <link rel="stylesheet" href="css/04-play-stage.css?v=2">
+  <link rel="stylesheet" href="css/04-play-stage.css?v=3">
   <link rel="stylesheet" href="css/05-editor.css?v=1">
   <link rel="stylesheet" href="css/06-rank-dialogs.css?v=1">
   <link rel="stylesheet" href="css/07-theme-studio.css?v=2">
-  <link rel="stylesheet" href="css/08-mobile-m8.css?v=2">
+  <link rel="stylesheet" href="css/08-mobile-m8.css?v=3">
   <link rel="stylesheet" href="css/09-trainer.css?v=1">
   <!-- 原生 Import Map：集中管理全量模块缓存版本号，杜绝同模块多实例撕裂 -->
   <script type="importmap">
@@ -31,27 +31,28 @@
         "#core/play-themes": "./js/play-themes.js?v=12",
         "#core/hitsound-packs": "./js/hitsound-packs.js?v=2",
         "#core/lyrics-sync": "./js/lyrics-sync.js?v=3",
-        "#core/voice-easter": "./js/voice-easter.js?v=2",
+        "#core/voice-easter": "./js/voice-easter.js?v=3",
         "#core/utils": "./js/core/utils.js?v=2",
         "#core/app-store": "./js/core/app-store.js?v=2",
         "#core/song-catalog-service": "./js/core/song-catalog-service.js?v=2",
+        "#core/share-link": "./js/core/share-link.js?v=1",
         "#engine/judge-config": "./js/engine/judge-config.js?v=1",
         "#engine/perspective": "./js/engine/perspective.js?v=1",
         "#engine/canvas-primitives": "./js/engine/canvas-primitives.js?v=1",
         "#engine/note-renderer": "./js/engine/note-renderer.js?v=2",
         "#engine/gear-renderer": "./js/engine/gear-renderer.js?v=1",
         "#engine/vfx-hud-renderer": "./js/engine/vfx-hud-renderer.js?v=1",
-        "#engine/game-engine": "./js/game-engine.js?v=34",
+        "#engine/game-engine": "./js/game-engine.js?v=35",
         "#editor/chart-editor": "./js/chart-editor.js?v=12",
         "#trainer/trainer-engine": "./js/trainer-engine.js?v=8",
         "#trainer/trainer-view": "./js/trainer-view.js?v=11",
-        "#ui/dom-refs": "./js/ui/dom-refs.js?v=2",
+        "#ui/dom-refs": "./js/ui/dom-refs.js?v=3",
         "#ui/select-hall-view": "./js/ui/select-hall-view.js?v=1",
-        "#ui/play-view": "./js/ui/play-view.js?v=2",
+        "#ui/play-view": "./js/ui/play-view.js?v=3",
         "#ui/settings-dialog": "./js/ui/settings-dialog.js?v=3",
         "#ui/rank-view": "./js/ui/rank-view.js?v=1",
         "#ui/theme-studio-view": "./js/ui/theme-studio-view.js?v=4",
-        "#ui/editor-view": "./js/ui/editor-view.js?v=2"
+        "#ui/editor-view": "./js/ui/editor-view.js?v=3"
       }
     }
   </script>
@@ -440,6 +441,7 @@
 
         <div class="play-overlay" id="playStartOverlay">
           <div class="overlay-card">
+            <div class="start-share-challenge" id="startShareChallenge" hidden></div>
             <h2 id="startSongTitle">未选择曲目</h2>
             <p class="overlay-sub" id="startSongMeta">—</p>
             <p class="overlay-sub key-summary-line" id="startKeySummary">
@@ -516,45 +518,26 @@
 
         <div class="play-overlay" id="playResultOverlay" hidden>
           <div class="overlay-card result-card">
-            <div class="result-top-badges">
-              <span class="new-record-badge" id="resultNewRecordBadge" hidden>NEW RECORD!</span>
-              <span class="sync-status-badge" id="resultModBadge" hidden></span>
-              <span class="sync-status-badge" id="resultSyncBadge" hidden></span>
-            </div>
-            <h2 id="resultSongTitle">演奏结束</h2>
-            <p class="overlay-sub" id="resultStatusLabel">CLEAR</p>
-            <div class="result-grade" id="resultGrade">S</div>
-            <div class="result-stats">
-              <div class="result-stat-box">SCORE<b id="resScore">0000000</b></div>
-              <div class="result-stat-box">RATE<b id="resRate">0.00%</b></div>
-              <div class="result-stat-box">MAX COMBO<b id="resMaxCombo">0</b></div>
-            </div>
-
-            <!-- 段位排位结算卡 -->
-            <div class="result-dan-card" id="resultDanCard" hidden>
-              <div class="result-dan-head">
-                <span class="result-dan-tier">
-                  <span class="dan-dot" id="resDanDot" aria-hidden="true"></span>
-                  <strong id="resDanTitle">—</strong>
-                </span>
-                <span class="result-dan-event" id="resDanEvent" hidden></span>
-                <span class="result-dan-delta" id="resDanDelta">—</span>
+            <div class="result-head-row">
+              <h2 id="resultSongTitle">演奏结束</h2>
+              <div class="result-head-tags">
+                <span class="new-record-badge" id="resultNewRecordBadge" hidden>NEW BEST</span>
+                <span class="result-dan-mini" id="resultDanMiniBadge" hidden></span>
               </div>
-              <div class="result-dan-rp-row">
-                <span id="resDanRpValue">0 RP</span>
-                <span id="resDanNextText">—</span>
-              </div>
-              <div class="dan-progress-track">
-                <div class="dan-progress-fill" id="resDanProgressFill"></div>
-              </div>
-              <div class="result-dan-note" id="resDanNote"></div>
             </div>
-
-            <div class="judge-grid" id="resJudgeGrid"></div>
-            <div class="overlay-actions" style="margin-top:16px;">
+            <p class="result-chart-meta" id="resultChartMeta">—</p>
+            <div class="result-hero">
+              <div class="result-grade" id="resultGrade">S</div>
+              <div class="result-stats">
+                <div class="result-stat-box"><span>SCORE</span><b id="resScore">0000000</b></div>
+                <div class="result-stat-box"><span>RATE</span><b id="resRate">0.00%</b></div>
+                <div class="result-stat-box"><span>COMBO</span><b id="resMaxCombo">0</b></div>
+              </div>
+            </div>
+            <div class="judge-grid result-judge-grid" id="resJudgeGrid"></div>
+            <div class="overlay-actions result-actions">
+              <button type="button" class="btn btn-share" id="btnShareResult">📤 分享成绩</button>
               <button type="button" class="btn btn-primary" id="btnRetryGame">再来一局</button>
-              <button type="button" class="btn" id="btnResultToChartRank" hidden>🏆 查看单曲排行</button>
-              <button type="button" class="btn" id="btnResultToEditor">返回编辑器调整</button>
               <button type="button" class="btn" id="btnResultToSelect">返回选曲</button>
             </div>
           </div>
@@ -1490,6 +1473,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=48"></script>
+  <script type="module" src="js/main.js?v=49"></script>
 </body>
 </html>

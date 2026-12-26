@@ -1,5 +1,5 @@
 // djxsl/js/voice-easter.js
-// 复用主站按钮墙（/api/data + /api/audio/<id>）的小松绿语音彩蛋触发器 (v1)
+// 复用主站按钮墙（/api/data + /api/audio/<id>）的小松绿语音彩蛋触发器 (v2：防并发双播 + 可随时 stop)
 
 const BUTTONS_LS_KEY = 'xsl:buttons:data';
 
@@ -25,6 +25,7 @@ export class VoiceEasterController {
     this.loadingPromise = null;
     this.lastPlayedAt = 0;
     this._audio = null;
+    this._reqSeq = 0;
   }
 
   async init() {
@@ -65,14 +66,34 @@ export class VoiceEasterController {
     return pickRandom(this.buttons);
   }
 
+  stop() {
+    this._reqSeq += 1;
+    if (this._audio) {
+      try {
+        this._audio.pause();
+        this._audio.src = '';
+      } catch {}
+      this._audio = null;
+    }
+  }
+
   async trigger(eventType = 'clear', { volume = 0.72, force = false, onCaption = null } = {}) {
     const now = Date.now();
     if (!force && now - this.lastPlayedAt < this.cooldownMs) return null;
-    await this.init();
-    const btn = this._pickButton(eventType);
-    if (!btn) return null;
-
+    const prevPlayedAt = this.lastPlayedAt;
+    // 在 await init() 之前同步占位冷却并记录请求代际，杜绝并发双播与切屏偷播
     this.lastPlayedAt = now;
+    const seq = ++this._reqSeq;
+
+    await this.init();
+    if (seq !== this._reqSeq) return null;
+
+    const btn = this._pickButton(eventType);
+    if (!btn) {
+      this.lastPlayedAt = prevPlayedAt;
+      return null;
+    }
+
     const caption = `「${btn.name}」`;
     if (typeof onCaption === 'function') {
       try { onCaption(caption, btn); } catch {}
