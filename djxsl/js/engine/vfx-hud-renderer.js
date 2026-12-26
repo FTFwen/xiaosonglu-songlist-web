@@ -5,6 +5,7 @@ import { clamp } from '#core/utils';
 import { getMobileTheme, getPlayTheme } from '#core/play-themes';
 import { drawRoundedRect } from '#engine/canvas-primitives';
 import { JUDGE_VISUAL_SPECS, resolveVfxIntensity } from '#engine/judge-config';
+import { updatePcFeverBgState } from '#engine/pc-fever-bg-renderer';
 
 export function themeParticleShapes(vfxStyle) {
   if (vfxStyle === 'forest') return ['leaf', 'diamond', 'dot'];
@@ -221,6 +222,7 @@ export function spawnHitFlare(engine, laneOrNote, color, isDouble = false, optio
 }
 
 export function updateVisualEffects(engine, dtSec) {
+  updatePcFeverBgState(engine, dtSec);
   // 持续按住 Hold / Side Hold 时按节拍升腾主题色细火花
   engine._holdParticleAcc += dtSec;
   const emitHoldSpark = engine._holdParticleAcc >= (engine.reducedMotion ? 0.14 : 0.048);

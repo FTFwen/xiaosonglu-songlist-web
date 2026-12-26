@@ -68,6 +68,7 @@ const {
   HOLD_STYLES,
   NOTE_SKINS,
   PLAY_THEMES,
+  collectAllSkinSpriteUrls,
   SIDE_ALERT_STYLES,
   SIDE_NOTE_ASSET_URL,
   MOBILE_THEMES,
@@ -130,6 +131,18 @@ const {
   computeCenterScrollTop,
   computeWheelPaddingY,
 } = await import('#core/wheel-center-sync');
+const {
+  PC_FEVER_DURATION_MS,
+  computePcFeverNotesPerTrigger,
+  computePcFeverChargeDelta,
+  simulatePcFeverActivations,
+} = await import('#engine/pc-fever-logic');
+const {
+  PC_FEVER_BG_THEMES,
+  createPcFeverBgState,
+  updatePcFeverBgState,
+  renderPcFeverBackground,
+} = await import('#engine/pc-fever-bg-renderer');
 
 async function readAllDjxslCss() {
   const cssDir = path.join(djxslRootPath, 'css');
@@ -1292,12 +1305,12 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
 
   // Import Map 统一版本契约（v0.14：集中管理全部模块版本号，彻底消除双实例撕裂）
   assert.match(djHtml, /src="js\/main\.js\?v=50"/);
-  assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=35');
+  assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=36');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-view'], './js/trainer-view.js?v=11');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-engine'], './js/trainer-engine.js?v=8');
   assert.equal(DJXSL_IMPORT_MAP['#core/chart-schema'], './js/chart-schema.js?v=14');
   assert.equal(DJXSL_IMPORT_MAP['#editor/chart-editor'], './js/chart-editor.js?v=12');
-  assert.equal(DJXSL_IMPORT_MAP['#core/play-themes'], './js/play-themes.js?v=12');
+  assert.equal(DJXSL_IMPORT_MAP['#core/play-themes'], './js/play-themes.js?v=13');
   assert.equal(DJXSL_IMPORT_MAP['#core/lyrics-sync'], './js/lyrics-sync.js?v=3');
   assert.equal(DJXSL_IMPORT_MAP['#core/voice-easter'], './js/voice-easter.js?v=3');
   assert.equal(DJXSL_IMPORT_MAP['#core/audio-preloader'], './js/audio-preloader.js?v=11');
@@ -3274,4 +3287,169 @@ test('v0.15 select-hall A-1 & A-Mobile redesign + mobile wheel-center bidirectio
   assert.match(hallSrc, /scrollend/);
   assert.match(hallSrc, /function destroy\(\)/);
   assert.match(hallSrc, /wheelAbortCtrl\.abort\(\)/);
+});
+
+test('v0.16 PC-only adaptive Fever (2-3 triggers per song) & theme-matched Fever background VFX (mobile untouched)', async () => {
+  // 1) 全难度中位物量模拟验证：Full Combo 整首均落在 2~3 次 Fever 区间
+  for (const [label, totalUnits] of [
+    ['4B NORMAL', 402],
+    ['4B MIDDLE', 724],
+    ['4B HARD', 1217],
+    ['4B MAXIMUM', 1654],
+    ['4B SC', 2650],
+  ]) {
+    const sim = simulatePcFeverActivations({ totalUnits, durationMs: 210000 });
+    assert.ok(
+      sim.activations >= 2 && sim.activations <= 3,
+      `${label} (${totalUnits} notes) expected 2~3 PC Fever activations, got ${sim.activations} (notesPerTrigger=${sim.notesPerTrigger})`
+    );
+  }
+  assert.equal(computePcFeverNotesPerTrigger(100), 65);
+  assert.equal(computePcFeverNotesPerTrigger(4000), 600);
+  const tapD = computePcFeverChargeDelta({ totalUnits: 1200, tierValue: 1.0, isCritical: false });
+  const critD = computePcFeverChargeDelta({ totalUnits: 1200, tierValue: 1.0, isCritical: true });
+  assert.ok(Math.abs(critD / tapD - 2.2) < 0.001);
+
+  // 2) PC 引擎行为：16s 倒计时期间不重叠二连触发、不断连阶梯升至 ×3、断连清零 streakTier
+  await createEngineHarness(async () => {
+    const canvas = createMockCanvas();
+    const notes = [];
+    for (let i = 0; i < 400; i += 1) {
+      notes.push({ id: `p${i}`, timeMs: 1000 + i * 200, lane: i % 4, type: 'tap' });
+    }
+    const engine = new DJMaxGameEngine({ canvas });
+    engine.setChart(normalizeChart({ id: 'v016-pc-fever', songId: 1, mode: '4B', durationMs: 90000, notes }));
+    const maxTier = { key: 'j100', label: 'MAX 100%', value: 1.0, breaksCombo: false };
+    const badTier = { key: 'brk', label: 'BAD', value: 0, breaksCombo: true };
+
+    const need = computePcFeverNotesPerTrigger(engine.totalUnits);
+    assert.equal(need, 106);
+    for (let i = 0; i < need - 1; i += 1) {
+      engine.applyJudgment(maxTier, 0, notes[i], false);
+    }
+    assert.equal(engine.feverMult, 1);
+    engine.applyJudgment(maxTier, 0, notes[need - 1], false);
+    assert.equal(engine.feverMult, 2);
+    assert.equal(engine.feverStreakTier, 1);
+    assert.equal(engine.feverActiveMsLeft, PC_FEVER_DURATION_MS);
+
+    // 活跃期内不叠加升级
+    engine.applyJudgment(maxTier, 0, notes[need], false);
+    assert.equal(engine.feverMult, 2);
+    assert.equal(engine.feverActiveMsLeft, PC_FEVER_DURATION_MS);
+
+    // 经过 16s 后平滑回 ×1 且能量条清零，保留 streakTier 供下次升阶 ×3
+    for (let k = 0; k < 400; k += 1) engine.updateGameplay(0.05);
+    assert.equal(engine.feverMult, 1);
+    assert.equal(engine.feverGauge, 0);
+    assert.equal(engine.feverStreakTier, 1);
+
+    for (let i = 0; i < need; i += 1) {
+      engine.applyJudgment(maxTier, 0, notes[need + i], false);
+    }
+    assert.equal(engine.feverMult, 3);
+    assert.equal(engine.feverStreakTier, 2);
+
+    // 断连全部重置
+    engine.applyJudgment(badTier, null, notes[0], false);
+    assert.equal(engine.feverMult, 1);
+    assert.equal(engine.feverStreakTier, 0);
+    assert.equal(engine.feverGauge, 0);
+    engine.destroy();
+  });
+
+  // 3) 手机端 M8 严格不受影响：单击 4.2 充能、10000ms 持续时间、PC 背景动效状态零增长
+  await createEngineHarness(async () => {
+    const canvas = createMockCanvas();
+    const mNotes = [];
+    for (let i = 0; i < 400; i += 1) {
+      mNotes.push({ id: `m${i}`, timeMs: 1000 + i * 200, lane: i % 8, span: 1, type: 'tap' });
+    }
+    const mob = new DJMaxGameEngine({ canvas });
+    mob.setChart(normalizeChart({ id: 'v016-m8-fever', songId: 2, mode: 'M8', platform: 'mobile', durationMs: 90000, notes: mNotes }));
+    const perfTier = { key: 'j100', label: 'PERFECT', value: 1.0, breaksCombo: false };
+    mob.applyJudgment(perfTier, 0, mNotes[0], false);
+    assert.ok(Math.abs(mob.feverGauge - 4.2) < 0.001, 'mobile M8 Fever charge must remain 4.2 per note');
+    mob.feverGauge = 100;
+    mob.activateFever();
+    assert.equal(mob.feverActiveMsLeft, 10000, 'mobile M8 Fever duration must remain 10000ms');
+    mob._feverBgState = createPcFeverBgState();
+    updatePcFeverBgState(mob, 0.05);
+    assert.equal(mob._feverBgState.alpha, 0, 'mobile M8 must not drive PC Fever background VFX');
+    mob.destroy();
+  });
+
+  // 4) 全部 6 套 PC 主题 G-1 实体精灵图集完整性、左右局部旋律走廊、drawImage 精灵绘制与 evenodd 逆向裁剪隔离
+  const spriteUrls = collectAllSkinSpriteUrls();
+  for (const t of PLAY_THEMES) {
+    assert.ok(t.feverBgSpriteUrl, `theme ${t.id} missing feverBgSpriteUrl`);
+    assert.equal(spriteUrls[`fever-bg-${t.id}`], t.feverBgSpriteUrl);
+    const rel = t.feverBgSpriteUrl.split('?')[0];
+    const abs = path.join(djxslRootPath, rel);
+    assert.ok(existsSync(abs), `missing Fever BG sprite asset: ${abs}`);
+    const buf = await readFile(abs);
+    assert.ok(buf.byteLength > 10_000, `Fever BG sprite too small/empty: ${abs} (${buf.byteLength} bytes)`);
+  }
+
+  const clipRules = [];
+  const drawImageCalls = [];
+  await withPatchedGlobals(
+    {
+      Image: function MockSpriteImage() {
+        this.naturalWidth = 1536;
+        this.naturalHeight = 512;
+        this.decoding = 'async';
+        this.onload = null;
+        this.onerror = null;
+        Object.defineProperty(this, 'src', {
+          set: () => {
+            if (typeof this.onload === 'function') this.onload();
+          },
+        });
+      },
+    },
+    () => createEngineHarness(async () => {
+      const canvas = createMockCanvas();
+      const ctx = canvas.getContext('2d');
+      const origClip = ctx.clip;
+      ctx.clip = (rule) => { clipRules.push(rule); origClip?.call(ctx, rule); };
+      ctx.drawImage = (...args) => { drawImageCalls.push(args); };
+      ctx.bezierCurveTo = () => {};
+      ctx.quadraticCurveTo = () => {};
+      ctx.ellipse = () => {};
+      ctx.setLineDash = () => {};
+
+      const eng = new DJMaxGameEngine({ canvas });
+      eng.setChart(normalizeChart({
+        id: 'v016-bg-themes',
+        songId: 3,
+        mode: '4B',
+        durationMs: 20000,
+        notes: [{ id: 't1', timeMs: 1000, lane: 0, type: 'tap' }],
+      }));
+      eng.feverMult = 3;
+      for (const themeId of Object.keys(PC_FEVER_BG_THEMES)) {
+        eng.setVisualStyle({ playTheme: themeId });
+        eng.reducedMotion = false;
+        updatePcFeverBgState(eng, 0.04);
+        updatePcFeverBgState(eng, 0.04);
+        eng.renderFrame();
+        eng.reducedMotion = true;
+        eng.renderFrame();
+      }
+      eng.setVisualStyle({ playTheme: 'viridis-forest' });
+      eng.reducedMotion = false;
+      updatePcFeverBgState(eng, 0.04);
+      const actors = eng._feverBgState.actors || [];
+      assert.ok(actors.some((a) => a.side === 'left' && a.role === 'main'), 'G-1 left melodic corridor must have main sprites');
+      assert.ok(actors.some((a) => a.side === 'right' && a.role === 'main'), 'G-1 right melodic corridor must have main sprites');
+      assert.ok(actors.some((a) => a.role === 'accent'), 'G-1 must include accent sprites (e.g. daisy petal)');
+      drawImageCalls.length = 0;
+      clipRules.length = 0;
+      renderPcFeverBackground(eng, ctx, eng.getTrackGeometry(1280, 720, { active: false }), 1280, 720, {}, 0.35, 1000);
+      assert.ok(clipRules.includes('evenodd'), 'PC Fever background must use evenodd inverse clip to protect playfield');
+      assert.ok(drawImageCalls.length >= 10, `expected G-1 sprite drawImage calls >= 10, got ${drawImageCalls.length}`);
+      eng.destroy();
+    })
+  );
 });

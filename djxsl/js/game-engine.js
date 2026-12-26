@@ -57,6 +57,16 @@ import {
 import * as defaultNoteRenderer from '#engine/note-renderer';
 import * as defaultGearRenderer from '#engine/gear-renderer';
 import * as defaultVfxHudRenderer from '#engine/vfx-hud-renderer';
+import {
+  PC_FEVER_DURATION_MS,
+  computeNextPcFeverMult,
+  computePcFeverChargeDelta,
+} from '#engine/pc-fever-logic';
+import {
+  createPcFeverBgState,
+  renderPcFeverBackground,
+  triggerPcFeverBgBurst,
+} from '#engine/pc-fever-bg-renderer';
 
 function formatKeyCodeLabel(code) {
   return formatKeyCodeShort(code, 3);
@@ -292,6 +302,9 @@ export class DJMaxGameEngine {
     this.feverGauge = 0; // 0..100
     this.feverMult = 1; // 1..5
     this.feverActiveMsLeft = 0;
+    this.feverStreakTier = 0;
+    this.feverDurationMs = PC_FEVER_DURATION_MS;
+    this._feverBgState = createPcFeverBgState();
     this.counts = { j100: 0, j90: 0, j80: 0, j70: 0, j50: 0, j1: 0, brk: 0, sideMiss: 0 };
     this.accSum = 0;
     this.judgedUnits = 0;
@@ -1012,10 +1025,22 @@ export class DJMaxGameEngine {
   }
 
   activateFever() {
-    if (this.feverGauge < 100 || this.feverMult >= 5) return;
-    this.feverMult = Math.min(5, this.feverMult + 1);
-    this.feverGauge = 0;
-    this.feverActiveMsLeft = 10000;
+    const isM8 = this.chart?.mode === 'M8';
+    if (isM8) {
+      if (this.feverGauge < 100 || this.feverMult >= 5) return;
+      this.feverMult = Math.min(5, this.feverMult + 1);
+      this.feverGauge = 0;
+      this.feverActiveMsLeft = 10000;
+    } else {
+      if (this.feverGauge < 100 - 1e-6 || this.feverActiveMsLeft > 0) return;
+      const { streakTier, mult } = computeNextPcFeverMult(this.feverStreakTier);
+      this.feverStreakTier = streakTier;
+      this.feverMult = mult;
+      this.feverDurationMs = PC_FEVER_DURATION_MS;
+      this.feverActiveMsLeft = PC_FEVER_DURATION_MS;
+      this.feverGauge = 100;
+      triggerPcFeverBgBurst(this._feverBgState);
+    }
     if (this.hitSound && this.audioCtx) {
       this._hitsoundSynth.playFever(this._resolveEffectivePack(), this.hitVolume);
     }
@@ -1043,6 +1068,7 @@ export class DJMaxGameEngine {
       this.combo = 0;
       this.comboPulse = 0;
       this.feverMult = 1;
+      this.feverStreakTier = 0;
       this.feverGauge = 0;
       this.feverActiveMsLeft = 0;
       if (note) this._triggerBadVfx(note);
@@ -1052,10 +1078,26 @@ export class DJMaxGameEngine {
       if (this.combo > this.maxCombo) this.maxCombo = this.combo;
       this.comboPulse = this.reducedMotion ? 0.15 : 1.0;
       const isCritical = note?.type === 'critical';
-      const feverBase = tier.value >= 0.99 ? 4.2 : tier.value >= 0.75 ? 3.2 : 1.8;
-      this.feverGauge = Math.min(100, this.feverGauge + feverBase * (isCritical ? 2.2 : 1));
-      if (this.autoFever && this.feverGauge >= 100) {
-        this.activateFever();
+      const isM8 = this.chart?.mode === 'M8';
+      if (isM8) {
+        // 手机端 M8 严格保持既有 Fever 充能节奏不变
+        const feverBase = tier.value >= 0.99 ? 4.2 : tier.value >= 0.75 ? 3.2 : 1.8;
+        this.feverGauge = Math.min(100, this.feverGauge + feverBase * (isCritical ? 2.2 : 1));
+        if (this.autoFever && this.feverGauge >= 100) {
+          this.activateFever();
+        }
+      } else if (this.feverActiveMsLeft <= 0) {
+        // PC 端按曲目总物量自适应蓄力，全曲约触发 2～3 次 Fever
+        const delta = computePcFeverChargeDelta({
+          totalUnits: this.totalUnits,
+          tierValue: tier.value,
+          isCritical,
+        });
+        this.feverGauge = Math.min(100, this.feverGauge + delta);
+        if (this.feverGauge >= 100 - 1e-6) this.feverGauge = 100;
+        if (this.autoFever && this.feverGauge >= 100) {
+          this.activateFever();
+        }
       }
       if (isCritical) {
         this._triggerHitVfx(note, tier, true);
@@ -1817,9 +1859,15 @@ export class DJMaxGameEngine {
     const judgeTime = this.currentSongMs - this.userOffsetMs;
 
     if (this.feverActiveMsLeft > 0) {
-      this.feverActiveMsLeft -= dtSec * 1000;
+      const isM8Fever = this.chart?.mode === 'M8';
+      this.feverActiveMsLeft = Math.max(0, this.feverActiveMsLeft - dtSec * 1000);
+      if (!isM8Fever) {
+        const dur = Math.max(1, this.feverDurationMs || PC_FEVER_DURATION_MS);
+        this.feverGauge = (this.feverActiveMsLeft / dur) * 100;
+      }
       if (this.feverActiveMsLeft <= 0 && this.feverMult > 1) {
         this.feverMult = 1;
+        if (!isM8Fever) this.feverGauge = 0;
       }
     }
 
@@ -2139,6 +2187,9 @@ export class DJMaxGameEngine {
       const frameLeft = cab.upperFrameLeft;
       const frameRight = cab.upperFrameRight;
       const frameW = cab.upperFrameW;
+
+      // PC 端专属 Fever 舞台背景动效（逆向裁剪严格挖空中央打歌机台，确保零干扰）
+      renderPcFeverBackground(this, ctx, geo, W, H, theme, bgDim, now);
 
       // 5 区域声明式上轨框与顶冠（灯箱 / 雕花檐口 / 八角装甲 / 一体化平板外壳）
       this._drawGearUpperFrame(ctx, geo, theme, themeObj, isFever, now);

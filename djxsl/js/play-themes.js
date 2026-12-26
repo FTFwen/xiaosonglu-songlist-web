@@ -2,6 +2,7 @@
 // DJ.xsl 6 套完整一体化打歌机台主题、独立分层透明组件清单、双色音符、长条、Fever 与预警配置模块 (v6)
 
 const ASSET_VER = 'v=2';
+const FEVER_BG_ASSET_VER = 'v=1';
 
 export const SIDE_NOTE_ASSET_URL = `assets/skins/note-side.webp?${ASSET_VER}`;
 
@@ -32,6 +33,7 @@ export const PLAY_THEMES = Object.freeze([
     name: '森系枼绿 · Forest Vinyl',
     tag: '默认',
     conceptUrl: `assets/theme-concepts/concept-viridis-forest.webp?${ASSET_VER}`,
+    feverBgSpriteUrl: `assets/fever-bg/fever-bg-viridis-forest.webp?${FEVER_BG_ASSET_VER}`,
     desc: '拉丝橄榄绿与香槟金雕花机台 + 生长莲花蕾枝蔓 Fever + 黑胶唱盘速度仪，清透小松绿旗舰。',
     swatches: ['#8a9a4e', '#1a2316', '#6fb7f0', '#72c2b3', '#f59e0b'],
     preset: Object.freeze({
@@ -119,6 +121,7 @@ export const PLAY_THEMES = Object.freeze([
     name: '学院平板 · Halo Terminal',
     tag: '推荐',
     conceptUrl: `assets/theme-concepts/concept-tablet-academy.webp?${ASSET_VER}`,
+    feverBgSpriteUrl: `assets/fever-bg/fever-bg-tablet-academy.webp?${FEVER_BG_ASSET_VER}`,
     desc: '对标 BA 联动机台：珍珠白与冰青切角平板框 + 外侧双悬浮六边全息能量环 + 同心光环音符。',
     swatches: ['#38bdf8', '#eef7fb', '#f9a8d4', '#0f172a', '#e11d48'],
     preset: Object.freeze({
@@ -206,6 +209,7 @@ export const PLAY_THEMES = Object.freeze([
     name: '疾速赛车 · Cyber Racing',
     tag: '竞速',
     conceptUrl: `assets/theme-concepts/concept-cyber-respect.webp?${ASSET_VER}`,
+    feverBgSpriteUrl: `assets/fever-bg/fever-bg-cyber-respect.webp?${FEVER_BG_ASSET_VER}`,
     desc: '对标 DJMAX RACING：编织碳纤维座舱 + 底座半弧彩虹 LED 转速表 Fever + 金属拨片与迈速表。',
     swatches: ['#ef4444', '#14171d', '#22d3ee', '#facc15', '#94a3b8'],
     preset: Object.freeze({
@@ -293,6 +297,7 @@ export const PLAY_THEMES = Object.freeze([
     name: '音乐厅钢琴 · Grand Deemo',
     tag: '古典',
     conceptUrl: `assets/theme-concepts/concept-piano-concert.webp?${ASSET_VER}`,
+    feverBgSpriteUrl: `assets/fever-bg/fever-bg-piano-concert.webp?${FEVER_BG_ASSET_VER}`,
     desc: '对标 Deemo × 经典音乐厅：胡桃木古铜雕花机台 + 曲面吹制玻璃球冠柱 + 立体黑白钢琴键。',
     swatches: ['#d4a656', '#2b1e14', '#faf6ed', '#60a5fa', '#f59e0b'],
     preset: Object.freeze({
@@ -380,6 +385,7 @@ export const PLAY_THEMES = Object.freeze([
     name: '重装街机 · EZ2ON / IIDX',
     tag: '街机',
     conceptUrl: `assets/theme-concepts/concept-arcade-bms.webp?${ASSET_VER}`,
+    feverBgSpriteUrl: `assets/fever-bg/fever-bg-arcade-bms.webp?${FEVER_BG_ASSET_VER}`,
     desc: '对标 EZ2ON × beatmania IIDX：钢灰铆钉装甲 + 18 格硬件 VU LED 电平架 + 微动方块光键。',
     swatches: ['#3b82f6', '#1d222b', '#f8fafc', '#ef4444', '#f59e0b'],
     preset: Object.freeze({
@@ -467,6 +473,7 @@ export const PLAY_THEMES = Object.freeze([
     name: '晶棱竞技 · Pro Crystal',
     tag: '竞技',
     conceptUrl: `assets/theme-concepts/concept-pure-focus.webp?${ASSET_VER}`,
+    feverBgSpriteUrl: `assets/fever-bg/fever-bg-pure-focus.webp?${FEVER_BG_ASSET_VER}`,
     desc: '对标 osu!mania × Cytus：极窄钛灰光丝框架 + 零干扰曜黑读谱区 + 45° 蓝宝棱镜菱键与方向箭头。',
     swatches: ['#e5e7eb', '#0b0e14', '#38bdf8', '#34d399', '#fbbf24'],
     preset: Object.freeze({
@@ -1065,6 +1072,9 @@ export function collectAllSkinSpriteUrls() {
   }
   for (const fever of FEVER_STYLES) {
     if (fever.spriteUrl) urls[`fever-${fever.id}`] = fever.spriteUrl;
+  }
+  for (const theme of PLAY_THEMES) {
+    if (theme.feverBgSpriteUrl) urls[`fever-bg-${theme.id}`] = theme.feverBgSpriteUrl;
   }
   return urls;
 }
