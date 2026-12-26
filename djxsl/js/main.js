@@ -225,6 +225,7 @@ function switchView(name) {
     themeStudioView.stopThemePreviewLoop();
     engine.stop();
     editor.stop();
+    if (name === 'select') selectHallView.syncMobileWheelPadding?.();
   }
   playView.updateLandscapeGate();
   bus.emit('view:changed', name);
@@ -302,6 +303,7 @@ function bindGlobalNavAndSyncEvents() {
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     playView.updateLandscapeGate();
+    selectHallView.syncMobileWheelPadding?.();
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(selectHallView.setupListIntersectionObserver, 180);
   });
@@ -418,7 +420,12 @@ async function init() {
         state.visibleCount = Math.min(state.filteredSongs.length, idx + 20);
         selectHallView.renderSongList({ resetVisible: false });
       }
-      await selectHallView.selectSong(initialSong.song_id, { preferredChartId, scrollIntoView: Boolean(linkedSong) });
+      await selectHallView.selectSong(initialSong.song_id, {
+        preferredChartId,
+        scrollIntoView: Boolean(linkedSong) || IS_MOBILE_PLATFORM,
+        centerInWheel: IS_MOBILE_PLATFORM,
+        scrollBehavior: 'auto',
+      });
 
       const opts = catalog.getChartOptionsForSong(initialSong);
       const chosen = (preferredChartId && opts.find((o) => o.id === preferredChartId)) || opts[0] || null;

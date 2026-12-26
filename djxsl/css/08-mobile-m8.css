@@ -403,8 +403,12 @@ body[data-platform="mobile"] #view-select {
 }
 
 body[data-platform="mobile"] #view-select .hall-toolbar {
-  padding: 4px 7px;
+  padding: 5px 8px;
   gap: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 253, 0.86) 0%, rgba(246, 250, 234, 0.76) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: 0 6px 18px rgba(88, 106, 42, 0.12), inset 0 1px 0 #ffffff;
 }
 
 body[data-platform="mobile"] #view-select .hall-toolbar-top {
@@ -495,17 +499,27 @@ body[data-platform="mobile"] .hall-body {
 }
 
 body[data-platform="mobile"] .hall-list-pane {
+  position: relative;
   order: 1;
   overflow-y: auto;
   min-height: 0;
   max-height: none;
-  padding: 3px 8px 6px 3px;
-  gap: 5px;
+  padding: 4px 8px 6px 4px;
+  gap: 6px;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 body[data-platform="mobile"] .song-list {
-  gap: 5px;
+  gap: 6px;
+  padding-top: var(--mobile-wheel-pad, 64px);
+}
+
+body[data-platform="mobile"] .list-footer {
+  padding: 10px 0 calc(var(--mobile-wheel-pad, 64px) + 12px);
 }
 
 body[data-platform="mobile"] .hall-preview-pane {
@@ -522,17 +536,41 @@ body[data-platform="mobile"] .song-row {
   flex-direction: column;
   align-items: stretch;
   gap: 3px;
-  padding: 5px 9px 5px 12px;
-  border-radius: 10px;
+  padding: 6px 10px 6px 14px;
+  border-radius: 12px;
+  scroll-snap-align: center;
+  scroll-snap-stop: normal;
+  opacity: 0.84;
+  background: linear-gradient(104deg, rgba(255, 255, 253, 0.82) 0%, rgba(246, 250, 234, 0.72) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.84);
   box-shadow:
-    0 2px 8px rgba(96, 114, 48, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    0 3px 10px rgba(90, 108, 44, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
-body[data-platform="mobile"] .song-row:hover,
+body[data-platform="mobile"] .song-row:hover {
+  opacity: 0.94;
+}
+
 body[data-platform="mobile"] .song-row.selected {
-  translate: 2px 0;
-  scale: 1;
+  opacity: 1;
+  border-color: rgba(122, 146, 56, 0.86);
+  background: linear-gradient(102deg, rgba(255, 254, 238, 0.97) 0%, rgba(242, 248, 218, 0.93) 100%);
+  box-shadow:
+    0 10px 22px rgba(82, 102, 34, 0.22),
+    0 0 0 1.5px rgba(215, 171, 78, 0.34),
+    inset 0 1.5px 0 #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body[data-platform="mobile"] .song-row:hover {
+    translate: 2px 0;
+    scale: 1;
+  }
+  body[data-platform="mobile"] .song-row.selected {
+    translate: 4px 0;
+    scale: 1.018;
+  }
 }
 
 body[data-platform="mobile"] .song-row-main {
@@ -606,23 +644,43 @@ body[data-platform="mobile"] .vinyl-stage {
 }
 
 body[data-platform="mobile"] .vinyl-sleeve {
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
+  width: 60px;
+  height: 60px;
+  border-radius: 13px;
 }
 
 body[data-platform="mobile"] .vinyl-disc {
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
 }
 
 body[data-platform="mobile"] .vinyl-label {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 body[data-platform="mobile"] .vinyl-label-bpm {
-  font-size: 7.5px;
+  font-size: 8.5px;
+}
+
+body[data-platform="mobile"] .vinyl-tonearm {
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 30px;
+  transform-origin: 14px 6px;
+}
+
+body[data-platform="mobile"] .vinyl-tonearm::before {
+  width: 8px;
+  height: 8px;
+}
+
+body[data-platform="mobile"] .vinyl-tonearm::after {
+  top: 8px;
+  right: 4px;
+  width: 2.5px;
+  height: 20px;
 }
 
 body[data-platform="mobile"] .vinyl-label-unit,
@@ -669,13 +727,17 @@ body[data-platform="mobile"] .deck-diff-block {
 }
 
 body[data-platform="mobile"] .deck-diff-block .chart-pills {
-  gap: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 5px;
 }
 
 body[data-platform="mobile"] .deck-diff-block .chart-pill {
-  min-height: 27px;
-  padding: 2px 7px;
-  font-size: 10.5px;
+  justify-content: center;
+  min-height: 32px;
+  padding: 3px 7px;
+  font-size: 11px;
+  box-shadow: 0 2px 6px rgba(88, 108, 42, 0.08);
 }
 
 body[data-platform="mobile"] .nps-chart-box {
@@ -719,9 +781,10 @@ body[data-platform="mobile"] .deck-actions {
 
 body[data-platform="mobile"] .btn-play-cta,
 body[data-platform="mobile"] .btn-edit-cta {
-  padding: 6px 10px;
-  font-size: 12.5px;
-  min-height: 34px;
+  padding: 7px 12px;
+  font-size: 13px;
+  min-height: 38px;
+  box-shadow: 0 6px 16px rgba(96, 118, 40, 0.28), inset 0 1px 0 rgba(255, 254, 224, 0.42);
 }
 
 body[data-platform="mobile"] .mobile-scroll-cue {
@@ -730,11 +793,11 @@ body[data-platform="mobile"] .mobile-scroll-cue {
   justify-content: center;
   gap: 4px;
   width: 100%;
-  padding: 2px 8px;
-  min-height: 22px !important;
+  padding: 3px 8px;
+  min-height: 24px !important;
   border-radius: 999px;
-  border: 1px dashed rgba(138, 154, 78, 0.42);
-  background: rgba(244, 248, 232, 0.78);
+  border: 1px dashed rgba(138, 154, 78, 0.48);
+  background: rgba(255, 255, 252, 0.78);
   color: var(--primary-dark);
   font-size: 10.5px;
   font-weight: 700;
@@ -819,7 +882,7 @@ body[data-platform="mobile"] .xsl-dialog {
     min-height: 40px;
   }
   .ranked-switch-input {
-    width: 22px;
+    width: 40px;
     height: 22px;
   }
   .song-row {

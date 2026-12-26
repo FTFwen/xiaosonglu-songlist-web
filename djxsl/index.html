@@ -10,15 +10,15 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/00-layers.css?v=2">
-  <link rel="stylesheet" href="css/01-tokens.css?v=2">
-  <link rel="stylesheet" href="css/02-layout.css?v=2">
-  <link rel="stylesheet" href="css/03-select-hall.css?v=2">
+  <link rel="stylesheet" href="css/00-layers.css?v=3">
+  <link rel="stylesheet" href="css/01-tokens.css?v=3">
+  <link rel="stylesheet" href="css/02-layout.css?v=3">
+  <link rel="stylesheet" href="css/03-select-hall.css?v=3">
   <link rel="stylesheet" href="css/04-play-stage.css?v=3">
   <link rel="stylesheet" href="css/05-editor.css?v=1">
   <link rel="stylesheet" href="css/06-rank-dialogs.css?v=1">
   <link rel="stylesheet" href="css/07-theme-studio.css?v=2">
-  <link rel="stylesheet" href="css/08-mobile-m8.css?v=3">
+  <link rel="stylesheet" href="css/08-mobile-m8.css?v=4">
   <link rel="stylesheet" href="css/09-trainer.css?v=1">
   <!-- 原生 Import Map：集中管理全量模块缓存版本号，杜绝同模块多实例撕裂 -->
   <script type="importmap">
@@ -36,6 +36,7 @@
         "#core/app-store": "./js/core/app-store.js?v=2",
         "#core/song-catalog-service": "./js/core/song-catalog-service.js?v=2",
         "#core/share-link": "./js/core/share-link.js?v=1",
+        "#core/wheel-center-sync": "./js/core/wheel-center-sync.js?v=1",
         "#engine/judge-config": "./js/engine/judge-config.js?v=1",
         "#engine/perspective": "./js/engine/perspective.js?v=1",
         "#engine/canvas-primitives": "./js/engine/canvas-primitives.js?v=1",
@@ -47,7 +48,7 @@
         "#trainer/trainer-engine": "./js/trainer-engine.js?v=8",
         "#trainer/trainer-view": "./js/trainer-view.js?v=11",
         "#ui/dom-refs": "./js/ui/dom-refs.js?v=3",
-        "#ui/select-hall-view": "./js/ui/select-hall-view.js?v=1",
+        "#ui/select-hall-view": "./js/ui/select-hall-view.js?v=2",
         "#ui/play-view": "./js/ui/play-view.js?v=3",
         "#ui/settings-dialog": "./js/ui/settings-dialog.js?v=3",
         "#ui/rank-view": "./js/ui/rank-view.js?v=1",
@@ -164,6 +165,8 @@
               <div class="deck-hero">
                 <div class="vinyl-stage">
                   <div class="vinyl-sleeve" id="previewVinyl">
+                    <span class="vinyl-pulse-ring ring-1" aria-hidden="true"></span>
+                    <span class="vinyl-pulse-ring ring-2" aria-hidden="true"></span>
                     <div class="vinyl-disc">
                       <div class="vinyl-grooves"></div>
                       <div class="vinyl-label">
@@ -171,6 +174,7 @@
                         <span class="vinyl-label-unit">BPM</span>
                       </div>
                     </div>
+                    <span class="vinyl-tonearm" aria-hidden="true"></span>
                     <div class="vinyl-lang-chip" id="previewVinylLang">—</div>
                   </div>
                   <button type="button" class="btn btn-sm preview-audio-btn" id="previewAudioBtn" disabled>
@@ -1473,6 +1477,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=49"></script>
+  <script type="module" src="js/main.js?v=50"></script>
 </body>
 </html>

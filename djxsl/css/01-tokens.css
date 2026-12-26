@@ -9,7 +9,12 @@
   --surface-soft: #f7f9ec;
   --line: #e3e8c8;
   --line-strong: #c3cd9a;
-  --glass-border: rgba(138, 154, 78, 0.28);
+  --glass-border: rgba(138, 154, 78, 0.26);
+  --glass-bg-card: linear-gradient(135deg, rgba(255, 255, 253, 0.86) 0%, rgba(247, 250, 236, 0.74) 100%);
+  --glass-highlight: inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
+  --accent-gold-line: linear-gradient(90deg, #8a9a4e 0%, #c8d77a 46%, #e1b85c 100%);
+  --champagne: #d7ab4e;
+  --champagne-soft: #fdf4dc;
   --text: #3d4630;
   --text-muted: #747f54;
   --text-dim: #8a946b;

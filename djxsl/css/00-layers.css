@@ -25,14 +25,15 @@ body {
   padding: 0;
   height: 100dvh;
   background:
-    radial-gradient(ellipse at 12% 10%, rgba(255, 252, 224, 0.86) 0%, transparent 42%),
-    radial-gradient(ellipse at 86% 16%, rgba(168, 192, 98, 0.30) 0%, transparent 48%),
-    radial-gradient(circle at 26% 78%, rgba(196, 219, 138, 0.28) 0%, transparent 38%),
-    radial-gradient(circle at 62% 48%, rgba(253, 247, 216, 0.32) 0%, transparent 36%),
+    radial-gradient(ellipse 46% 36% at 6% 4%, rgba(255, 253, 232, 0.90) 0%, transparent 62%),
+    radial-gradient(ellipse 38% 34% at 96% 8%, rgba(162, 192, 102, 0.28) 0%, transparent 64%),
+    radial-gradient(ellipse 34% 30% at 4% 96%, rgba(178, 206, 122, 0.26) 0%, transparent 62%),
+    radial-gradient(circle 42vw at 48% 12%, rgba(255, 252, 224, 0.50) 0%, transparent 66%),
+    radial-gradient(circle 28vw at 92% 92%, rgba(247, 232, 168, 0.22) 0%, transparent 64%),
+    linear-gradient(155deg, rgba(247, 248, 236, 0.24) 0%, rgba(234, 240, 210, 0.14) 52%, rgba(220, 231, 184, 0.26) 100%),
     url('../../assets/bg-person.webp') right 0 bottom / auto 78vh no-repeat,
-    repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 44px),
-    linear-gradient(155deg, #f4f7e9 0%, #e7edd0 48%, #dbe6b5 100%);
-  background-attachment: fixed, fixed, fixed, fixed, fixed, fixed, fixed;
+    linear-gradient(155deg, #f7f8ec 0%, #eaf0d2 48%, #dce7b8 100%);
+  background-attachment: fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed;
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);

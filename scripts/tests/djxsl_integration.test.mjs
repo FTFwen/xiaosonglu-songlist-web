@@ -125,6 +125,11 @@ const {
   parseShareLinkParams,
   pickOptionForSharedLink,
 } = await import('#core/share-link');
+const {
+  findCenteredItemIndex,
+  computeCenterScrollTop,
+  computeWheelPaddingY,
+} = await import('#core/wheel-center-sync');
 
 async function readAllDjxslCss() {
   const cssDir = path.join(djxslRootPath, 'css');
@@ -1228,7 +1233,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
   assert.match(djHtml, /href="css\/00-layers\.css\?v=\d+"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=49"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=50"/);
   assert.match(djHtml, /id="trainerVoicePackSelect"/);
   assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
@@ -1286,7 +1291,7 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
   // Import Map 统一版本契约（v0.14：集中管理全部模块版本号，彻底消除双实例撕裂）
-  assert.match(djHtml, /src="js\/main\.js\?v=49"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=50"/);
   assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=35');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-view'], './js/trainer-view.js?v=11');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-engine'], './js/trainer-engine.js?v=8');
@@ -3191,4 +3196,82 @@ test('v0.14 compact result screen, single-shot voice easter anti-double-play, fi
   // 缺失精确难度时就近回退
   const pcWithoutSc = pcOptions.filter((o) => o.difficulty !== 'SC');
   assert.equal(pickOptionForSharedLink(pcWithoutSc, { chartId: 'mob-sc-437', difficulty: 'SC', mode: 'M8', platform: 'pc' })?.id, 'gen-437-4b-maximum');
+});
+
+test('v0.15 select-hall A-1 & A-Mobile redesign + mobile wheel-center bidirectional sync', async () => {
+  // 1) 纯函数模块 #core/wheel-center-sync 独立单测
+  assert.equal(findCenteredItemIndex(150, []), null);
+  assert.equal(findCenteredItemIndex(Number.NaN, [{ id: 1, top: 0, height: 50 }]), null);
+
+  const bounds = [
+    { id: 101, top: 20, height: 56 },  // center 48
+    { id: 102, top: 82, height: 56 },  // center 110
+    { id: 103, top: 144, height: 56 }, // center 172
+    { id: 104, top: 206, height: 56 }, // center 234
+  ];
+  assert.deepEqual(findCenteredItemIndex(10, bounds)?.id, 101);
+  assert.deepEqual(findCenteredItemIndex(115, bounds)?.id, 102);
+  assert.deepEqual(findCenteredItemIndex(168, bounds)?.id, 103);
+  assert.deepEqual(findCenteredItemIndex(400, bounds)?.id, 104);
+
+  assert.equal(
+    computeCenterScrollTop({ containerClientHeight: 260, itemOffsetTop: 320, itemOffsetHeight: 56, maxScrollTop: 800 }),
+    218
+  );
+  assert.equal(
+    computeCenterScrollTop({ containerClientHeight: 260, itemOffsetTop: 20, itemOffsetHeight: 56, maxScrollTop: 800 }),
+    0
+  );
+  assert.equal(
+    computeCenterScrollTop({ containerClientHeight: 260, itemOffsetTop: 980, itemOffsetHeight: 56, maxScrollTop: 800 }),
+    800
+  );
+
+  assert.equal(computeWheelPaddingY(260, 56), 102);
+  assert.equal(computeWheelPaddingY(40, 56), 0);
+  assert.equal(computeWheelPaddingY(0, 56), 0);
+
+  // 2) HTML 完整性与 A-1 黑胶唱臂/声波环装饰标记
+  const djHtml = await readFile(new URL('djxsl/index.html', root), 'utf8');
+  assert.match(djHtml, /class="vinyl-pulse-ring ring-1"/);
+  assert.match(djHtml, /class="vinyl-pulse-ring ring-2"/);
+  assert.match(djHtml, /class="vinyl-tonearm"/);
+  assert.match(djHtml, /"#core\/wheel-center-sync":\s*"\.\/js\/core\/wheel-center-sync\.js\?v=\d+"/);
+  for (const id of [
+    'tabCountAll', 'tabCountPlayable', 'tabCountFavorite', 'tabCountDraft',
+    'songSearchInput', 'songTagFilter', 'songSortSelect', 'randomSongBtn',
+    'modeFilterPills', 'langPills', 'filterSummary',
+    'previewVinyl', 'previewAudioBtn', 'previewChartPills', 'previewPlayBtn', 'previewEditBtn',
+    'previewScoreBlock', 'previewTop5List', 'previewDensityBlock', 'previewRatioWrap', 'npsSvg',
+    'previewRankedBox', 'previewRankedToggle', 'mobilePreviewScrollCue',
+  ]) {
+    assert.ok(djHtml.includes(`id="${id}"`), `djxsl/index.html must preserve id="${id}"`);
+  }
+
+  // 3) CSS 分层契约：A-1 容器查询双列显式网格、胶囊开关、手机滚轮 snap 与 --mobile-wheel-pad、动效无障碍
+  const { text: allCss } = await readAllDjxslCss();
+  assert.match(allCss, /container:\s*stage-deck\s*\/\s*inline-size;/);
+  assert.match(allCss, /@container\s+stage-deck\s*\(min-width:\s*470px\)/);
+  assert.match(allCss, /#previewScoreBlock\s*\{[\s\S]*?grid-column:\s*1;[\s\S]*?grid-row:\s*1\s*\/\s*span\s*2;/);
+  assert.match(allCss, /#previewDensityBlock\s*\{[\s\S]*?grid-column:\s*2;[\s\S]*?grid-row:\s*1;/);
+  assert.match(allCss, /#previewRankedBox\s*\{[\s\S]*?grid-column:\s*2;[\s\S]*?grid-row:\s*2;/);
+  assert.match(allCss, /\.ranked-switch-input\s*\{[\s\S]*?appearance:\s*none;/);
+  assert.match(allCss, /scroll-snap-type:\s*y\s+mandatory;/);
+  assert.match(allCss, /scroll-snap-align:\s*center;/);
+  assert.match(allCss, /--mobile-wheel-pad/);
+  assert.match(allCss, /@media\s*\(prefers-reduced-motion:\s*no-preference\)[\s\S]*?vinyl-pulse-expand/);
+
+  // 4) select-hall-view.js 契约：引入居中模块、手机端 IntersectionObserver root、deferAsync 与用户手势抢占 + destroy()
+  const hallSrc = await readFile(new URL('djxsl/js/ui/select-hall-view.js', root), 'utf8');
+  assert.match(hallSrc, /from\s+'#core\/wheel-center-sync'/);
+  assert.match(hallSrc, /const root = IS_MOBILE_PLATFORM\s*\?\s*els\.hallListPane/);
+  assert.match(hallSrc, /deferAsync\s*=\s*false/);
+  assert.match(hallSrc, /centerInWheel\s*=\s*false/);
+  assert.match(hallSrc, /'touchstart',\s*releaseOnUserGesture/);
+  assert.match(hallSrc, /'pointerdown',\s*releaseOnUserGesture/);
+  assert.match(hallSrc, /'wheel',\s*releaseOnUserGesture/);
+  assert.match(hallSrc, /scrollsnapchanging/);
+  assert.match(hallSrc, /scrollend/);
+  assert.match(hallSrc, /function destroy\(\)/);
+  assert.match(hallSrc, /wheelAbortCtrl\.abort\(\)/);
 });
