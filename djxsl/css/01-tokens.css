@@ -1,0 +1,98 @@
+/* DJ.xsl 设计令牌与难度等级语义色 */
+@layer tokens {
+:root {
+  color-scheme: light;
+  --bg: #f4f6e8;
+  --surface: rgba(255, 255, 255, 0.80);
+  --surface-strong: rgba(255, 255, 255, 0.90);
+  --surface-solid: #ffffff;
+  --surface-soft: #f7f9ec;
+  --line: #e3e8c8;
+  --line-strong: #c3cd9a;
+  --glass-border: rgba(138, 154, 78, 0.28);
+  --text: #3d4630;
+  --text-muted: #747f54;
+  --text-dim: #8a946b;
+  --primary: #8a9a4e;
+  --primary-dark: #6f7d3d;
+  --primary-soft: #eef1d6;
+  --primary-light: #f4f7e4;
+  --cream: #fdf7d8;
+  --gold: #b87d14;
+  --gold-soft: #fef6e4;
+  --side-color: #d47628;
+  --side-soft: #fdf1e4;
+  --side-hold-color: #e09f24;
+  --hold-color: #2b8f7c;
+  --hold-soft: #e6f5f1;
+  --catch-color: #10b981;
+  --catch-soft: #e5faf2;
+  --critical-color: #d97706;
+  --critical-soft: #fff4df;
+  --tap-blue: #3660a0;
+  --tap-soft: #edf2fb;
+  --danger: #d9536f;
+  --danger-soft: #fdecef;
+  --fav-pink: #d45b7d;
+  --shadow-xs: 0 1px 3px rgba(122, 136, 70, 0.08);
+  --shadow-sm: 0 4px 12px rgba(122, 136, 70, 0.10);
+  --shadow: 0 10px 30px rgba(122, 136, 70, 0.14);
+  --shadow-lg: 0 18px 45px rgba(100, 115, 55, 0.20);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --font-ui: 'Microsoft YaHei', 'PingFang SC', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+}
+
+@layer components {
+/* ========== 难度等级语义色 ========== */
+.diff-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border: 1px solid var(--line-strong);
+  white-space: nowrap;
+}
+
+.diff-chip.diff-normal {
+  background: #eaf5e4;
+  color: #2f6b24;
+  border-color: #b9dcb0;
+}
+
+.diff-chip.diff-middle {
+  background: #e3f5f8;
+  color: #0e6b7c;
+  border-color: #9ad8e4;
+}
+
+.diff-chip.diff-hard {
+  background: #fdf0e4;
+  color: #c05d1c;
+  border-color: #efc096;
+}
+
+.diff-chip.diff-maximum {
+  background: #fdebf0;
+  color: #b3264b;
+  border-color: #eeb5c6;
+}
+
+.diff-chip.diff-sc {
+  background: linear-gradient(135deg, #f3ebff, #fdf4dc);
+  color: #6d38b0;
+  border-color: #c8a6ec;
+  box-shadow: 0 1px 6px rgba(132, 74, 198, 0.18);
+}
+
+.diff-chip.is-draft {
+  background: var(--hold-soft);
+  color: var(--hold-color);
+  border-color: #a9dad0;
+}
+}

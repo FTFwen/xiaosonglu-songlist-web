@@ -85,7 +85,7 @@ MOBILE_PATTERN_TAXONOMY: List[dict] = [
 PC_PATTERN_BY_ID: Dict[str, dict] = {p["id"]: p for p in PC_PATTERN_TAXONOMY}
 M8_PATTERN_BY_ID: Dict[str, dict] = {p["id"]: p for p in MOBILE_PATTERN_TAXONOMY}
 
-_DIFF_RANK = {"NORMAL": 0, "HARD": 1, "MAXIMUM": 2, "SC": 3}
+_DIFF_RANK = {"NORMAL": 0, "MIDDLE": 1, "HARD": 2, "MAXIMUM": 3, "SC": 4}
 
 
 def evaluate_pattern_difficulty(

@@ -1,4 +1,4 @@
-import { resolveAudioUrl } from './chart-schema.js?v=11';
+import { resolveAudioUrl } from '#core/chart-schema';
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
@@ -56,6 +56,8 @@ export class AudioPreloader {
     this._previewUrl = '';
     this._previewToken = 0;
     this._previewOnStateChange = null;
+    this._previewCleanupListeners = null;
+    this._fadeOutTimers = new Set();
   }
 
   _touch(resolvedUrl, entry) {
@@ -439,25 +441,25 @@ export class AudioPreloader {
       }
     };
 
+    const onEnded = () => {
+      if (token === this._previewToken) this.stopPreview({ fadeMs: 0 });
+    };
+    const onError = () => {
+      if (token !== this._previewToken) return;
+      const cb = this._previewOnStateChange;
+      this.stopPreview({ fadeMs: 0 });
+      cb?.({ playing: false, loading: false, url: resolved, error: '试听音频加载失败' });
+    };
     audio.addEventListener('loadedmetadata', beginPlay, { once: true });
     audio.addEventListener('canplay', beginPlay, { once: true });
-    audio.addEventListener(
-      'ended',
-      () => {
-        if (token === this._previewToken) this.stopPreview({ fadeMs: 0 });
-      },
-      { once: true }
-    );
-    audio.addEventListener(
-      'error',
-      () => {
-        if (token !== this._previewToken) return;
-        const cb = this._previewOnStateChange;
-        this.stopPreview({ fadeMs: 0 });
-        cb?.({ playing: false, loading: false, url: resolved, error: '试听音频加载失败' });
-      },
-      { once: true }
-    );
+    audio.addEventListener('ended', onEnded, { once: true });
+    audio.addEventListener('error', onError, { once: true });
+    this._previewCleanupListeners = () => {
+      audio.removeEventListener('loadedmetadata', beginPlay);
+      audio.removeEventListener('canplay', beginPlay);
+      audio.removeEventListener('ended', onEnded);
+      audio.removeEventListener('error', onError);
+    };
 
     audio.src = src;
     try {
@@ -472,9 +474,12 @@ export class AudioPreloader {
     const audio = this._previewAudio;
     const url = this._previewUrl;
     const cb = this._previewOnStateChange;
+    const cleanup = this._previewCleanupListeners;
+    this._previewCleanupListeners = null;
     this._previewAudio = null;
     this._previewUrl = '';
     this._previewOnStateChange = null;
+    cleanup?.();
 
     if (!audio) {
       if (cb && url) cb({ playing: false, loading: false, url });
@@ -501,9 +506,11 @@ export class AudioPreloader {
         } catch {}
         if (t >= 1) {
           clearInterval(timer);
+          this._fadeOutTimers.delete(timer);
           finalize();
         }
       }, 25);
+      this._fadeOutTimers.add(timer);
     } else {
       finalize();
     }
@@ -512,6 +519,10 @@ export class AudioPreloader {
   }
 
   dispose() {
+    for (const timer of this._fadeOutTimers) {
+      clearInterval(timer);
+    }
+    this._fadeOutTimers.clear();
     this.stopPreview({ fadeMs: 0 });
     this.clear();
   }

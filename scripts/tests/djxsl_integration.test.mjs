@@ -1,74 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import moduleApi from 'node:module';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
-import {
-  SCHEMA_VERSION,
-  PLATFORMS,
-  MODES,
-  DIFFICULTIES,
-  NOTE_TYPES,
-  platformForMode,
-  laneCountForMode,
-  detectPlatform,
-  normalizeChart,
-  validateChart,
-  countNoteTypes,
-  computeChartDensity,
-  loadChartManifest,
-  resolveAudioUrl,
-} from '../../djxsl/js/chart-schema.js';
-import { AudioPreloader, OffsetCalibrator } from '../../djxsl/js/audio-preloader.js';
-import { DJMaxGameEngine } from '../../djxsl/js/game-engine.js';
-import {
-  DECK_STYLES,
-  FEVER_STYLES,
-  HOLD_STYLES,
-  NOTE_SKINS,
-  PLAY_THEMES,
-  SIDE_ALERT_STYLES,
-  SIDE_NOTE_ASSET_URL,
-  MOBILE_THEMES,
-  DEFAULT_MOBILE_THEME,
-  getMobileTheme,
-} from '../../djxsl/js/play-themes.js';
-import { HITSOUND_PACKS, HitsoundSynth, resolveHitsoundPackId } from '../../djxsl/js/hitsound-packs.js';
-import { LyricsSyncController } from '../../djxsl/js/lyrics-sync.js';
-import { ChartEditor } from '../../djxsl/js/chart-editor.js';
-import {
-  DAN_TIERS,
-  getDanTier,
-  checkRankedEligibility,
-  computeRankedDelta,
-  computeB20SkillSummary,
-  recommendChallengeCharts,
-} from '../../djxsl/js/dan-rating.js';
-import {
-  DJXSLArchiveStore,
-  DJXSL_SCORE_PREFIX,
-  DJXSL_PROFILE_KEY,
-  DJXSL_MOBILE_SCORE_PREFIX,
-  DJXSL_MOBILE_PROFILE_KEY,
-  FAV_CURRENT_KEY,
-  FAV_LAST_ACK_KEY,
-  buildScoreKey,
-  normalizeFavoriteMap as archiveNormalizeFavoriteMap,
-  favoriteMapSignature as archiveFavoriteMapSignature,
-  mergeScoreRecords,
-} from '../../djxsl/js/archive-store.js';
-import {
-  PC_PATTERN_CATALOG,
-  MOBILE_PATTERN_CATALOG,
-  TRAINER_VOICE_PACKS,
-  TrainerAudio,
-  evaluatePatternDifficulty,
-  TrainerPatternGenerator,
-  TrainerTimingClock,
-  TrainerJudgeEngine,
-  PatternTrainerSession,
-} from '../../djxsl/js/trainer-engine.js';
 import { onRequestGet as favGet, onRequestPut as favPut } from '../../functions/api/fav/[name].js';
 import {
   onRequestGet as lbGet,
@@ -86,6 +24,116 @@ import { makeToken } from '../../functions/_auth.js';
 import { createTestBucket } from './_test-r2.mjs';
 
 const root = new URL('../../', import.meta.url);
+const djxslRootPath = fileURLToPath(new URL('djxsl/', root));
+const djxslIndexHtmlForHooks = readFileSync(path.join(djxslRootPath, 'index.html'), 'utf8');
+const importMapMatch = /<script\s+type="importmap"\s*>([\s\S]*?)<\/script>/i.exec(djxslIndexHtmlForHooks);
+assert.ok(importMapMatch, 'djxsl/index.html 必须包含 <script type="importmap">');
+const DJXSL_IMPORT_MAP = JSON.parse(importMapMatch[1]).imports;
+
+moduleApi.registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (Object.prototype.hasOwnProperty.call(DJXSL_IMPORT_MAP, specifier)) {
+      const targetRel = DJXSL_IMPORT_MAP[specifier].split('?')[0];
+      const absPath = path.resolve(djxslRootPath, targetRel);
+      return {
+        url: pathToFileURL(absPath).href,
+        shortCircuit: true,
+      };
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const {
+  SCHEMA_VERSION,
+  PLATFORMS,
+  MODES,
+  DIFFICULTIES,
+  NOTE_TYPES,
+  platformForMode,
+  laneCountForMode,
+  detectPlatform,
+  normalizeChart,
+  validateChart,
+  countNoteTypes,
+  computeChartDensity,
+  loadChartManifest,
+  resolveAudioUrl,
+} = await import('#core/chart-schema');
+const { AudioPreloader, OffsetCalibrator } = await import('#core/audio-preloader');
+const { DJMaxGameEngine } = await import('#engine/game-engine');
+const {
+  DECK_STYLES,
+  FEVER_STYLES,
+  HOLD_STYLES,
+  NOTE_SKINS,
+  PLAY_THEMES,
+  SIDE_ALERT_STYLES,
+  SIDE_NOTE_ASSET_URL,
+  MOBILE_THEMES,
+  DEFAULT_MOBILE_THEME,
+  getMobileTheme,
+  MOBILE_NOTE_STYLES,
+  DEFAULT_MOBILE_NOTE_STYLE,
+  getMobileNoteStyle,
+} = await import('#core/play-themes');
+const { HITSOUND_PACKS, HitsoundSynth, resolveHitsoundPackId } = await import('#core/hitsound-packs');
+const { LyricsSyncController } = await import('#core/lyrics-sync');
+const { ChartEditor } = await import('#editor/chart-editor');
+const {
+  DAN_TIERS,
+  getDanTier,
+  checkRankedEligibility,
+  computeRankedDelta,
+  computeB20SkillSummary,
+  recommendChallengeCharts,
+} = await import('#core/dan-rating');
+const {
+  DJXSLArchiveStore,
+  DJXSL_SCORE_PREFIX,
+  DJXSL_PROFILE_KEY,
+  DJXSL_MOBILE_SCORE_PREFIX,
+  DJXSL_MOBILE_PROFILE_KEY,
+  FAV_CURRENT_KEY,
+  FAV_LAST_ACK_KEY,
+  buildScoreKey,
+  normalizeFavoriteMap: archiveNormalizeFavoriteMap,
+  favoriteMapSignature: archiveFavoriteMapSignature,
+  mergeScoreRecords,
+} = await import('#core/archive-store');
+const {
+  PC_PATTERN_CATALOG,
+  MOBILE_PATTERN_CATALOG,
+  TRAINER_VOICE_PACKS,
+  TrainerAudio,
+  evaluatePatternDifficulty,
+  TrainerPatternGenerator,
+  TrainerTimingClock,
+  TrainerJudgeEngine,
+  PatternTrainerSession,
+} = await import('#trainer/trainer-engine');
+const { esc: coreEsc } = await import('#core/utils');
+const { createAppState, createEventBus, DEFAULT_SETTINGS: APP_DEFAULT_SETTINGS } = await import('#core/app-store');
+const { createSongCatalogService } = await import('#core/song-catalog-service');
+const { computePerspectiveConfig: sharedPerspective, mapStagePointToPlane: sharedMapStageToPlane } = await import('#engine/perspective');
+const { matchJudgeTier: sharedMatchJudgeTier } = await import('#engine/judge-config');
+
+async function readAllDjxslCss() {
+  const cssDir = path.join(djxslRootPath, 'css');
+  const files = (await readdir(cssDir)).filter((f) => f.endsWith('.css')).sort();
+  const chunks = await Promise.all(files.map((f) => readFile(path.join(cssDir, f), 'utf8')));
+  return { files, text: chunks.join('\n') };
+}
+
+async function listDjxslJsFiles(dir = path.join(djxslRootPath, 'js')) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await listDjxslJsFiles(full)));
+    else if (entry.name.endsWith('.js')) out.push(full);
+  }
+  return out.sort();
+}
 
 function sourceBetween(source, startText, endText) {
   const normalized = source.replace(/\r\n/g, '\n');
@@ -350,7 +398,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.equal(SCHEMA_VERSION, 3);
   assert.deepEqual([...PLATFORMS], ['pc', 'mobile']);
   assert.deepEqual([...MODES], ['4B', '6B', 'M8']);
-  assert.deepEqual([...DIFFICULTIES], ['NORMAL', 'HARD', 'MAXIMUM', 'SC']);
+  assert.deepEqual([...DIFFICULTIES], ['NORMAL', 'MIDDLE', 'HARD', 'MAXIMUM', 'SC']);
   assert.deepEqual([...NOTE_TYPES], ['tap', 'hold', 'side', 'side_hold', 'catch', 'critical']);
   assert.equal(platformForMode('M8'), 'mobile');
   assert.equal(platformForMode('4B'), 'pc');
@@ -375,25 +423,25 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   assert.equal(indexAll.schemaVersion, 3);
   assert.equal(indexAll.totalSongs, 355);
   assert.equal(Object.keys(indexAll.songs || {}).length, 355);
-  assert.equal(indexPc.charts.length, 1470);
-  assert.equal(indexMob.charts.length, 1093);
+  assert.equal(indexPc.charts.length, 1825);
+  assert.equal(indexMob.charts.length, 1448);
   assert.ok(indexPc.charts.every((c) => c.platform === 'pc' && (c.mode === '4B' || c.mode === '6B')));
   assert.ok(indexMob.charts.every((c) => c.platform === 'mobile' && c.mode === 'M8'));
-  // 全库补谱覆盖底线：355 曲每首 PC>=4 张、Mobile>=3 张
+  // 全库补谱覆盖底线：355 曲每首 PC>=5 张（含 4B MIDDLE）、Mobile>=4 张（含 M8 MIDDLE）
   const pcPerSong = new Map();
   const mobPerSong = new Map();
   for (const c of indexPc.charts) pcPerSong.set(c.songId, (pcPerSong.get(c.songId) || 0) + 1);
   for (const c of indexMob.charts) mobPerSong.set(c.songId, (mobPerSong.get(c.songId) || 0) + 1);
   for (const sid of Object.keys(indexAll.songs || {}).map(Number)) {
-    assert.ok((pcPerSong.get(sid) || 0) >= 4, `song ${sid} must have >=4 PC charts, got ${pcPerSong.get(sid) || 0}`);
-    assert.ok((mobPerSong.get(sid) || 0) >= 3, `song ${sid} must have >=3 Mobile charts, got ${mobPerSong.get(sid) || 0}`);
+    assert.ok((pcPerSong.get(sid) || 0) >= 5, `song ${sid} must have >=5 PC charts, got ${pcPerSong.get(sid) || 0}`);
+    assert.ok((mobPerSong.get(sid) || 0) >= 4, `song ${sid} must have >=4 Mobile charts, got ${mobPerSong.get(sid) || 0}`);
   }
-  // NM / HD 彻底移除侧轨硬断言；4B SC / 6B SC / M8 SC 数量守卫
+  // NM / MD / HD 彻底移除侧轨硬断言；4B SC / 6B SC / M8 SC 数量守卫
   const pcNmHdWithSide = indexPc.charts.filter(
-    (c) => (c.difficulty === 'NORMAL' || c.difficulty === 'HARD')
+    (c) => (c.difficulty === 'NORMAL' || c.difficulty === 'MIDDLE' || c.difficulty === 'HARD')
       && (Number(c.counts?.sides || 0) > 0 || Number(c.counts?.sideHolds || 0) > 0)
   );
-  assert.equal(pcNmHdWithSide.length, 0, `PC NM/HD must have 0 side notes in index-pc.json, got ${pcNmHdWithSide.length}`);
+  assert.equal(pcNmHdWithSide.length, 0, `PC NM/MD/HD must have 0 side notes in index-pc.json, got ${pcNmHdWithSide.length}`);
   const pc4bScCount = indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'SC').length;
   const pc6bScCount = indexPc.charts.filter((c) => c.mode === '6B' && c.difficulty === 'SC').length;
   const mobScCount = indexMob.charts.filter((c) => c.mode === 'M8' && c.difficulty === 'SC').length;
@@ -435,8 +483,9 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
   let pcChordHoldGroups = 0;
   let mobPackCatches = 0;
   let mobPackVibros = 0;
-  const holdRatios = { NORMAL: [], HARD: [], MAXIMUM: [] };
-  const mobNps = { NORMAL: [], HARD: [], MAXIMUM: [] };
+  const holdRatios = { NORMAL: [], MIDDLE: [], HARD: [], MAXIMUM: [] };
+  const mobNps = { NORMAL: [], MIDDLE: [], HARD: [], MAXIMUM: [] };
+  const pc4bNps = { NORMAL: [], MIDDLE: [], HARD: [], MAXIMUM: [] };
 
   for (const file of packFiles) {
     const packJson = JSON.parse(await readFile(new URL(`djxsl/charts/packs/${file}`, root), 'utf8'));
@@ -452,7 +501,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       if (normalized.platform === 'pc') {
         pcPackCatches += counts.catches;
         const sideTotal = (counts.sides || 0) + (counts.sideHolds || 0);
-        if (normalized.difficulty === 'NORMAL' || normalized.difficulty === 'HARD') {
+        if (normalized.difficulty === 'NORMAL' || normalized.difficulty === 'MIDDLE' || normalized.difficulty === 'HARD') {
           pcNmHdPackSides += sideTotal;
         } else if (normalized.difficulty === 'MAXIMUM') {
           pcMaxPackSides += sideTotal;
@@ -460,6 +509,9 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
         const maxRun145 = maxPcRapidRun(normalized.notes, 145);
         if (normalized.difficulty === 'NORMAL') {
           assert.ok(minPcSameLaneDt(normalized.notes) >= 240, `${file}:${chartId} NORMAL must have zero rapid jacks (minDt=${minPcSameLaneDt(normalized.notes)})`);
+        } else if (normalized.difficulty === 'MIDDLE') {
+          assert.ok(minPcSameLaneDt(normalized.notes) >= 210, `${file}:${chartId} MIDDLE must respect lane_min_dt>=210ms (got ${minPcSameLaneDt(normalized.notes)}ms)`);
+          assert.ok(maxRun145 <= 1, `${file}:${chartId} MIDDLE rapid run dt<=145ms must be <=1, got ${maxRun145}`);
         } else if (normalized.difficulty === 'HARD') {
           assert.ok(minPcSameLaneDt(normalized.notes) >= 180, `${file}:${chartId} HARD must respect lane_min_dt>=180ms (got ${minPcSameLaneDt(normalized.notes)}ms)`);
           assert.ok(maxRun145 <= 2, `${file}:${chartId} HARD rapid run dt<=145ms must be <=2, got ${maxRun145}`);
@@ -477,7 +529,7 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
         }
       } else {
         mobPackCatches += counts.catches;
-        const limit = (normalized.difficulty === 'NORMAL' || normalized.difficulty === 'HARD') ? 125 : 85;
+        const limit = (normalized.difficulty === 'NORMAL' || normalized.difficulty === 'MIDDLE' || normalized.difficulty === 'HARD') ? 125 : 85;
         mobPackVibros += countM8Vibro(normalized.notes, limit);
       }
 
@@ -491,9 +543,12 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       if (normalized.platform === 'mobile' && normalized.mode === 'M8' && mobNps[normalized.difficulty]) {
         mobNps[normalized.difficulty].push(counts.total / Math.max(1, normalized.durationMs / 1000));
       }
+      if (normalized.platform === 'pc' && normalized.mode === '4B' && pc4bNps[normalized.difficulty]) {
+        pc4bNps[normalized.difficulty].push(counts.total / Math.max(1, normalized.durationMs / 1000));
+      }
     }
   }
-  assert.equal(packChartCount, 2521, '32 packs should contain 2521 generated charts');
+  assert.equal(packChartCount, 3231, '32 packs should contain 3231 generated charts (incl. 710 MIDDLE)');
   assert.equal(pcPackCatches, 0, `PC packs must contain 0 catch notes, found ${pcPackCatches}`);
   assert.equal(pcNmHdPackSides, 0, `PC NM/HD packs must contain 0 side/side_hold notes, found ${pcNmHdPackSides}`);
   assert.ok(pcMaxPackSides > 0, 'PC MAXIMUM packs must keep side/side_hold notes');
@@ -505,12 +560,17 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
 
   const avg = (arr) => arr.reduce((a, b) => a + b, 0) / Math.max(1, arr.length);
   const normalAvgHold = avg(holdRatios.NORMAL);
+  const middleAvgHold = avg(holdRatios.MIDDLE);
   const hardAvgHold = avg(holdRatios.HARD);
   assert.ok(normalAvgHold <= 0.12, `NORMAL avg hold ratio ${normalAvgHold.toFixed(4)} must be <= 0.12`);
+  assert.ok(middleAvgHold <= 0.135, `MIDDLE avg hold ratio ${middleAvgHold.toFixed(4)} must be <= 0.135`);
   assert.ok(hardAvgHold <= 0.145, `HARD avg hold ratio ${hardAvgHold.toFixed(4)} must be <= 0.145`);
 
-  // 手机 M8 难度梯度断言（v0.7 多指魔王体系：NORMAL<=2 / HARD<=3 / MAXIMUM<=4 / SC<=6）
+  // PC 4B 与手机 M8 难度梯度递增断言（NM < MD < HD < MX）
+  assert.ok(avg(pc4bNps.NORMAL) < avg(pc4bNps.MIDDLE) && avg(pc4bNps.MIDDLE) < avg(pc4bNps.HARD) && avg(pc4bNps.HARD) < avg(pc4bNps.MAXIMUM), 'PC 4B NPS must strictly increase NM < MD < HD < MX');
   assert.ok(avg(mobNps.NORMAL) >= 1.4 && avg(mobNps.NORMAL) <= 2.9, `M8 NORMAL avg NPS ${avg(mobNps.NORMAL).toFixed(2)} must be in [1.4, 2.9]`);
+  assert.ok(avg(mobNps.MIDDLE) >= 2.3 && avg(mobNps.MIDDLE) <= 4.1, `M8 MIDDLE avg NPS ${avg(mobNps.MIDDLE).toFixed(2)} must be in [2.3, 4.1]`);
+  assert.ok(avg(mobNps.NORMAL) < avg(mobNps.MIDDLE) && avg(mobNps.MIDDLE) < avg(mobNps.HARD), 'M8 NPS must strictly increase NM < MD < HD');
   assert.ok(avg(mobNps.HARD) >= 4.5, `M8 HARD avg NPS ${avg(mobNps.HARD).toFixed(2)} must be >= 4.5`);
   assert.ok(avg(mobNps.MAXIMUM) >= 8.0, `M8 MAXIMUM avg NPS ${avg(mobNps.MAXIMUM).toFixed(2)} must be >= 8.0`);
 
@@ -627,8 +687,8 @@ test('v0.4 frozen snapshot, v3 dual-platform manifests, all 32 packs + 16 standa
       const mobManifest = await loadChartManifest(undefined, { platform: 'mobile' });
       assert.equal(pcManifest.platform, 'pc');
       assert.equal(mobManifest.platform, 'mobile');
-      assert.equal(pcManifest.charts.length, 1470);
-      assert.equal(mobManifest.charts.length, 1093);
+      assert.equal(pcManifest.charts.length, 1825);
+      assert.equal(mobManifest.charts.length, 1448);
       assert.ok(pcManifest.charts.every((c) => c.platform === 'pc'));
       assert.ok(mobManifest.charts.every((c) => c.platform === 'mobile'));
     }
@@ -1147,16 +1207,20 @@ test('dan-rating, leaderboard API, DJXSLArchiveStore PC/Mobile isolation, and ma
 
 test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsSvg hidden fix, and zero mine UI hold', async () => {
   const djHtml = await readFile(new URL('djxsl/index.html', root), 'utf8');
-  const djCss = await readFile(new URL('djxsl/style.css', root), 'utf8');
-  const djMain = await readFile(new URL('djxsl/js/main.js', root), 'utf8');
+  const { text: djCss } = await readAllDjxslCss();
+  const djAppStore = await readFile(new URL('djxsl/js/core/app-store.js', root), 'utf8');
+  const djHallView = await readFile(new URL('djxsl/js/ui/select-hall-view.js', root), 'utf8');
+  const djPlayView = await readFile(new URL('djxsl/js/ui/play-view.js', root), 'utf8');
+  const djSettings = await readFile(new URL('djxsl/js/ui/settings-dialog.js', root), 'utf8');
+  const djDomRefs = await readFile(new URL('djxsl/js/ui/dom-refs.js', root), 'utf8');
 
   // 强制横屏门禁，无旧可关闭提示条，无平台切换按钮，无 mine UI
   assert.match(djHtml, /id="mobilePortraitGate"/);
   assert.doesNotMatch(djHtml, /id="landscapeHintBar"|id="btnDismissLandscape"/);
   assert.doesNotMatch(djHtml, /id="(?:platformToggle|btnSwitchPlatform|switchPlatform)"/);
   assert.doesNotMatch(djHtml, /\b(mine|mines|mineHit|playableTotal)\b|荆棘|避障|地雷/i);
-  assert.match(djHtml, /href="style\.css\?v=40"/);
-  assert.match(djHtml, /src="js\/main\.js\?v=46"/);
+  assert.match(djHtml, /href="css\/00-layers\.css\?v=\d+"/);
+  assert.match(djHtml, /src="js\/main\.js\?v=48"/);
   assert.match(djHtml, /id="trainerVoicePackSelect"/);
   assert.match(djHtml, /id="trainerVoiceBgCheck"/);
   assert.match(djHtml, /小松绿音游 · v0\.7/);
@@ -1197,8 +1261,8 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /\.deck-initial-fold/);
   assert.match(djCss, /\.deck-details-fold/);
   assert.match(djCss, /\.mobile-scroll-cue/);
-  assert.match(djMain, /fetchSongLeaderboard\(opt\.id,\s*\{\s*limit:\s*5\s*\}\)/);
-  assert.match(djMain, /state\.previewRankCache\.clear\(\)/);
+  assert.match(djHallView, /fetchSongLeaderboard\(opt\.id,\s*\{\s*limit:\s*5\s*\}\)/);
+  assert.match(await readFile(new URL('djxsl/js/main.js', root), 'utf8'), /state\.previewRankCache\.clear\(\)/);
   // PC 全屏居中机台布局契约：无右侧常驻侧边栏，含统一游玩设置弹窗与背景亮度调节
   assert.doesNotMatch(djHtml, /class="play-sidebar"/);
   assert.match(djHtml, /id="playSettingsDialog"/);
@@ -1213,43 +1277,54 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
   assert.match(djCss, /#gameHudCanvas\s*\{/);
   assert.match(djCss, /\.play-bg-layer\s*\{/);
 
-  // main.js / index.html / game-engine.js / trainer-view.js 静态版本号契约（v0.11：style.css?v=40，main.js?v=46，game-engine.js?v=32，trainer-view.js?v=9，trainer-engine.js?v=7）
-  const djTrainerView = await readFile(new URL('djxsl/js/trainer-view.js', root), 'utf8');
-  const djGameEngine = await readFile(new URL('djxsl/js/game-engine.js', root), 'utf8');
-  assert.match(djHtml, /src="js\/main\.js\?v=46"/);
-  assert.match(djMain, /from\s+'\.\/game-engine\.js\?v=32'/);
-  assert.match(djMain, /from\s+'\.\/trainer-view\.js\?v=9'/);
-  assert.match(djTrainerView, /from\s+'\.\/trainer-engine\.js\?v=7'/);
-  assert.match(djMain, /from\s+'\.\/chart-schema\.js\?v=12'/);
-  assert.match(djMain, /from\s+'\.\/chart-editor\.js\?v=11'/);
-  assert.match(djMain, /from\s+'\.\/play-themes\.js\?v=10'/);
-  assert.match(djGameEngine, /from\s+'\.\/play-themes\.js\?v=10'/);
-  assert.match(djMain, /from\s+'\.\/lyrics-sync\.js\?v=2'/);
-  assert.match(djMain, /from\s+'\.\/voice-easter\.js\?v=1'/);
-  assert.match(djMain, /scrollWarnSec:\s*1\.8,/);
+  // Import Map 统一版本契约（v0.13：集中管理全部模块版本号，彻底消除双实例撕裂）
+  assert.match(djHtml, /src="js\/main\.js\?v=48"/);
+  assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=34');
+  assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-view'], './js/trainer-view.js?v=11');
+  assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-engine'], './js/trainer-engine.js?v=8');
+  assert.equal(DJXSL_IMPORT_MAP['#core/chart-schema'], './js/chart-schema.js?v=14');
+  assert.equal(DJXSL_IMPORT_MAP['#editor/chart-editor'], './js/chart-editor.js?v=12');
+  assert.equal(DJXSL_IMPORT_MAP['#core/play-themes'], './js/play-themes.js?v=12');
+  assert.equal(DJXSL_IMPORT_MAP['#core/lyrics-sync'], './js/lyrics-sync.js?v=3');
+  assert.equal(DJXSL_IMPORT_MAP['#core/voice-easter'], './js/voice-easter.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#core/audio-preloader'], './js/audio-preloader.js?v=11');
+  assert.equal(DJXSL_IMPORT_MAP['#core/archive-store'], './js/archive-store.js?v=11');
+  assert.equal(DJXSL_IMPORT_MAP['#core/dan-rating'], './js/dan-rating.js?v=10');
+  assert.equal(DJXSL_IMPORT_MAP['#core/utils'], './js/core/utils.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#core/app-store'], './js/core/app-store.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#engine/note-renderer'], './js/engine/note-renderer.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#ui/dom-refs'], './js/ui/dom-refs.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#ui/settings-dialog'], './js/ui/settings-dialog.js?v=3');
+  assert.equal(DJXSL_IMPORT_MAP['#ui/theme-studio-view'], './js/ui/theme-studio-view.js?v=4');
+  assert.equal(DJXSL_IMPORT_MAP['#ui/editor-view'], './js/ui/editor-view.js?v=2');
+  assert.equal(DJXSL_IMPORT_MAP['#core/song-catalog-service'], './js/core/song-catalog-service.js?v=2');
+  assert.match(djAppStore, /scrollWarnSec:\s*1\.8,/);
   // 自定义改键回归守卫：必须在 window 捕获阶段监听 keydown，并在重绘后恢复监听按钮焦点，且拦截 Esc cancel
-  assert.match(djMain, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
-  assert.match(djMain, /querySelector\('\.keybind-slot\.listening'\)/);
-  assert.match(djMain, /els\.playSettingsDialog\.addEventListener\('cancel'/);
-  assert.match(djMain, /DEFAULT_SETTINGS\s*=\s*\{[\s\S]*?speed:\s*2\.8,/);
-  assert.match(djMain, /perspectiveTilt:\s*IS_MOBILE_PLATFORM\s*\?\s*42\s*:\s*0/);
-  assert.match(djMain, /from\s+'\.\/audio-preloader\.js\?v=10'/);
-  assert.match(djMain, /from\s+'\.\/archive-store\.js\?v=10'/);
-  assert.match(djMain, /from\s+'\.\/dan-rating\.js\?v=9'/);
-  assert.match(djMain, /els\.npsSvg\.setAttribute\('hidden',\s*''\)/);
-  assert.match(djMain, /els\.npsSvg\.removeAttribute\('hidden'\)/);
-  assert.doesNotMatch(djMain, /els\.npsSvg\.hidden\s*=/);
-  assert.match(djMain, /function\s+isMobilePortraitLocked\s*\(/);
+  assert.match(djSettings, /window\.addEventListener\('keydown',\s*\(e\)\s*=>\s*\{\s*if\s*\(!els\.playSettingsDialog\?\.open\s*\|\|\s*!state\.listeningSlot\)\s*return;/);
+  assert.match(djSettings, /querySelector\('\.keybind-slot\.listening'\)/);
+  assert.match(djSettings, /els\.playSettingsDialog\.addEventListener\('cancel'/);
+  assert.match(djAppStore, /DEFAULT_SETTINGS\s*=\s*\{[\s\S]*?speed:\s*2\.8,/);
+  assert.match(djAppStore, /perspectiveTilt:\s*IS_MOBILE_PLATFORM\s*\?\s*42\s*:\s*0/);
+  assert.match(djHallView, /els\.npsSvg\.setAttribute\('hidden',\s*''\)/);
+  assert.match(djHallView, /els\.npsSvg\.removeAttribute\('hidden'\)/);
+  assert.doesNotMatch(djHallView, /els\.npsSvg\.hidden\s*=/);
+  assert.match(djPlayView, /function\s+isMobilePortraitLocked\s*\(/);
 
-  // 回归守卫：main.js 中所有 els.<prop> 必须都在 bindDomRefs() 注册且存在于 index.html
+  // 回归守卫：全量 djxsl/js/**/*.js 中所有 els.<prop> 必须都在 DOM_IDS 注册且存在于 index.html
   const htmlIds = new Set([...djHtml.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
-  const bindMatch = djMain.match(/function\s+bindDomRefs\s*\(\)\s*\{\s*const ids = \[([^\]]+)\]/);
-  assert.ok(bindMatch, 'bindDomRefs() ids array must exist');
-  const boundIds = new Set([...bindMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]));
-  const usedEls = new Set([...djMain.matchAll(/\bels\.([A-Za-z0-9_]+)/g)].map((m) => m[1]));
+  const domMatch = djDomRefs.match(/export const DOM_IDS = Object\.freeze\(\[([\s\S]*?)\]\);/);
+  assert.ok(domMatch, 'DOM_IDS array must exist in ui/dom-refs.js');
+  const boundIds = new Set([...domMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]));
+  const allJsFiles = await listDjxslJsFiles();
+  const usedEls = new Set();
+  for (const fp of allJsFiles) {
+    if (fp.endsWith('trainer-view.js')) continue; // trainerView 维护独立 this.els
+    const code = await readFile(fp, 'utf8');
+    for (const m of code.matchAll(/\bels\.([A-Za-z0-9_]+)/g)) usedEls.add(m[1]);
+  }
   const unbound = [...usedEls].filter((k) => !boundIds.has(k));
   const missingInHtml = [...usedEls].filter((k) => !htmlIds.has(k));
-  assert.deepEqual(unbound, [], `els.* missing from bindDomRefs(): ${unbound.join(', ')}`);
+  assert.deepEqual(unbound, [], `els.* missing from DOM_IDS: ${unbound.join(', ')}`);
   assert.deepEqual(missingInHtml, [], `els.* missing from index.html: ${missingInHtml.join(', ')}`);
 });
 
@@ -2082,8 +2157,8 @@ test('v0.8 restrained PC side track budget, cooldown gap, and same-hand ±85ms c
       .filter((n) => n.type === 'side' || n.type === 'side_hold')
       .sort((a, b) => a.timeMs - b.timeMs);
 
-    if (ch.difficulty === 'NORMAL' || ch.difficulty === 'HARD') {
-      assert.equal(sides.length, 0, `${label} NM/HD must have 0 side notes, got ${sides.length}`);
+    if (ch.difficulty === 'NORMAL' || ch.difficulty === 'MIDDLE' || ch.difficulty === 'HARD') {
+      assert.equal(sides.length, 0, `${label} NM/MD/HD must have 0 side notes, got ${sides.length}`);
       return;
     }
 
@@ -2136,7 +2211,7 @@ test('v0.8 restrained PC side track budget, cooldown gap, and same-hand ±85ms c
     auditPcChart(file, raw);
   }
 
-  assert.equal(checkedPcCharts, 1470, 'must audit all 1470 PC charts');
+  assert.equal(checkedPcCharts, 1825, 'must audit all 1825 PC charts');
   assert.ok(totalCheckedSides > 0, 'PC MX/SC charts must retain restrained side accents');
   assert.equal(sameHandCollisions, 0, `expected 0 same-hand ±85ms side collisions, found ${sameHandCollisions}`);
 });
@@ -2462,7 +2537,7 @@ test('v0.9 mobile M8 catch-vs-tap/hold zero-overlap and arc corridor clearance a
     auditMobChart(file, raw);
   }
 
-  assert.equal(checkedCharts, 1093, 'must audit all 1093 M8 charts');
+  assert.equal(checkedCharts, 1448, 'must audit all 1448 M8 charts');
   assert.ok(totalCatches > 50000, `expected rich M8 catch notes, got ${totalCatches}`);
   assert.equal(sameLaneViolations, 0, `expected 0 same-lane catch-vs-tap/hold violations, found ${sameLaneViolations}`);
   assert.equal(adjViolations, 0, `expected 0 adjacent-lane ±75ms violations, found ${adjViolations}`);
@@ -2713,16 +2788,17 @@ test('v0.10 dual-platform judgement tiers (PC 5-word+% / Mobile M8 4-tier) with 
   session.handleLaneRelease(2);
   assert.equal(session.judge.breaks, 1, 'trainer hold head-BAD must not double-break on release');
 
-  // 6) 静态回归防线：已彻底清除旧版 MAX 90%/80%/70%/50%/1% 文案
-  for (const rel of ['djxsl/index.html', 'djxsl/js/main.js', 'djxsl/js/game-engine.js', 'djxsl/js/trainer-view.js']) {
-    const src = await readFile(new URL(rel, root), 'utf8');
-    assert.doesNotMatch(src, /MAX (90|80|70|50|1)%/, `${rel} must not contain legacy MAX % labels`);
+  // 6) 静态回归防线：全量 JS 与 HTML 已彻底清除旧版 MAX 90%/80%/70%/50%/1% 文案
+  const jsFiles = await listDjxslJsFiles();
+  for (const fp of [path.join(djxslRootPath, 'index.html'), ...jsFiles]) {
+    const src = await readFile(fp, 'utf8');
+    assert.doesNotMatch(src, /MAX (90|80|70|50|1)%/, `${fp} must not contain legacy MAX % labels`);
   }
 });
 
 test('v0.11 mobile select-hall minimal toolbar and compact full-difficulty song rows', async () => {
-  const djCss = await readFile(new URL('djxsl/style.css', root), 'utf8');
-  const djMain = await readFile(new URL('djxsl/js/main.js', root), 'utf8');
+  const { text: djCss } = await readAllDjxslCss();
+  const djHallView = await readFile(new URL('djxsl/js/ui/select-hall-view.js', root), 'utf8');
 
   // 1) CSS 严格限定在 body[data-platform="mobile"] #view-select，隐藏多余分类与次级筛选条，未误伤 .trainer-cat-tabs
   assert.match(djCss, /body\[data-platform="mobile"\]\s+#view-select\s+\.hall-tab:not\(\[data-tab="favorite"\]\)\s*\{\s*display:\s*none\s*!important;/);
@@ -2730,12 +2806,226 @@ test('v0.11 mobile select-hall minimal toolbar and compact full-difficulty song 
   assert.match(djCss, /body\[data-platform="mobile"\]\s+\.song-row-sub,[\s\S]*?display:\s*none\s*!important;/);
   assert.doesNotMatch(djCss, /body\[data-platform="mobile"\]\s+\.trainer-cat-tabs\s+\.hall-tab:not/);
 
-  // 2) main.js：手机端「中意收藏」再次点击切回 all，buildSongRowHtml 手机分支列举全部难度且无副行/唱过次数
-  assert.match(djMain, /IS_MOBILE_PLATFORM\s*&&\s*tabBtn\.dataset\.tab\s*===\s*'favorite'/);
-  assert.match(djMain, /state\.activeTab\s*=\s*state\.activeTab\s*===\s*'favorite'\s*\?\s*'all'\s*:\s*'favorite'/);
+  // 2) select-hall-view.js：手机端「中意收藏」再次点击切回 all，buildSongRowHtml 手机分支列举全部难度且无副行/唱过次数
+  assert.match(djHallView, /IS_MOBILE_PLATFORM\s*&&\s*tabBtn\.dataset\.tab\s*===\s*'favorite'/);
+  assert.match(djHallView, /state\.activeTab\s*=\s*state\.activeTab\s*===\s*'favorite'\s*\?\s*'all'\s*:\s*'favorite'/);
 
-  const rowSrc = sourceBetween(djMain, 'function buildSongRowHtml(', 'function renderSongList(');
+  const rowSrc = sourceBetween(djHallView, 'function buildSongRowHtml(', 'function renderSongList(');
   const mobileBranch = sourceBetween(rowSrc, 'if (IS_MOBILE_PLATFORM) {', 'const metaParts =');
   assert.match(mobileBranch, /displayBuiltins\.map\(/, 'mobile row must list all difficulties without .slice(0, 3)');
   assert.doesNotMatch(mobileBranch, /\.slice\(|song-row-sub|sing-count-badge|duration-chip|grade-chip|lamp-mini|is-draft/);
+});
+
+test('v0.12 modular architecture: importmap integrity, layered CSS, zero-DOM core modules, and race/timer/archive bug regressions', async () => {
+  const djHtml = await readFile(new URL('djxsl/index.html', root), 'utf8');
+
+  // 1) Import Map 100% 覆盖、统一 ?v= 缓存穿透且全量 djxsl/js 零硬编码 ?v= / 相对路径 import
+  for (const [alias, target] of Object.entries(DJXSL_IMPORT_MAP)) {
+    assert.match(target, /^\.\/js\/.+\.js\?v=\d+$/, `importmap entry ${alias} must include ?v= version: ${target}`);
+    const abs = path.resolve(djxslRootPath, target.split('?')[0]);
+    assert.ok(existsSync(abs), `importmap entry ${alias} target missing on disk: ${abs}`);
+  }
+  const allJs = await listDjxslJsFiles();
+  for (const fp of allJs) {
+    const src = await readFile(fp, 'utf8');
+    assert.doesNotMatch(src, /(?:from|import\()\s*['"][^'"]+\?v=/, `${fp} must not hardcode ?v= import`);
+    assert.doesNotMatch(src, /(?:from|import\()\s*['"]\.\.?\//, `${fp} must use importmap #alias instead of relative import`);
+  }
+
+  // 2) CSS 级联层拆分：10 个独立样式表按序加载、旧 style.css 已移除、花括号 100% 平衡、零 @import
+  assert.ok(!existsSync(path.join(djxslRootPath, 'style.css')), 'legacy monolithic djxsl/style.css must be removed');
+  const { files: cssFiles, text: allCss } = await readAllDjxslCss();
+  assert.equal(cssFiles.length, 10, `expected 10 layered CSS modules, got ${cssFiles.length}: ${cssFiles.join(', ')}`);
+  assert.match(allCss, /^[\s\S]*@layer\s+reset,\s*tokens,\s*base,\s*layout,\s*components,\s*views,\s*theme,\s*mobile,\s*utilities;/);
+  assert.doesNotMatch(allCss, /@import\b/);
+  for (const f of cssFiles) {
+    assert.match(djHtml, new RegExp(`href="css/${f.replace('.', '\\.')}\\?v=\\d+"`), `index.html missing CSS link for ${f}`);
+    const rawContent = await readFile(path.join(djxslRootPath, 'css', f), 'utf8');
+    const content = rawContent.replace(/\/\*[\s\S]*?\*\//g, '');
+    const openB = (content.match(/\{/g) || []).length;
+    const closeB = (content.match(/\}/g) || []).length;
+    assert.equal(openB, closeB, `CSS braces unbalanced in ${f}: {=${openB}, }=${closeB}`);
+    for (const m of rawContent.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) {
+      const rawUrl = m[1].trim();
+      if (/^(?:data:|https?:|#|\/)/.test(rawUrl)) continue;
+      const resolved = path.resolve(djxslRootPath, 'css', rawUrl.split('?')[0].split('#')[0]);
+      assert.ok(existsSync(resolved), `CSS url() asset missing for ${f}: ${rawUrl} -> ${resolved}`);
+    }
+  }
+
+  // 3) Core 模块零 DOM 独立可测：utils.esc 转义 5 类危险字符、app-store 事件总线、song-catalog-service saveLocalDraft/removeLocalDraft、共享 perspective/judge-config
+  assert.equal(coreEsc(`<a href="x" onclick='y'>&</a>`), '&lt;a href=&quot;x&quot; onclick=&#39;y&#39;&gt;&amp;&lt;/a&gt;');
+  const bus = createEventBus();
+  let busCount = 0;
+  const off = bus.on('ping', (n) => { busCount += n; });
+  bus.emit('ping', 2);
+  off();
+  bus.emit('ping', 5);
+  assert.equal(busCount, 2);
+
+  const memMap = new Map();
+  const mockStorage = {
+    getItem: (k) => (memMap.has(k) ? memMap.get(k) : null),
+    setItem: (k, v) => memMap.set(k, String(v)),
+    removeItem: (k) => memMap.delete(k),
+  };
+  const appState = createAppState();
+  assert.equal(APP_DEFAULT_SETTINGS.scrollWarnSec, 1.8);
+  const catalogSvc = createSongCatalogService({
+    state: appState,
+    archiveStore: new DJXSLArchiveStore({ platform: 'pc', storage: mockStorage }),
+    preloader: null,
+    storageDraftPrefix: 'djxsl:draft:',
+    defaultMode: '4B',
+    communityApiUrl: '/api/djxsl/community-charts',
+    storage: mockStorage,
+    fetchFn: null,
+  });
+  const savedDraft = catalogSvc.saveLocalDraft({ songId: 777, mode: '4B', bpm: 130, notes: [{ id: 'n1', timeMs: 500, lane: 0, type: 'tap' }] });
+  assert.equal(savedDraft.songId, 777);
+  assert.equal(catalogSvc.loadLocalDraft(777)?.notes.length, 1);
+  catalogSvc.removeLocalDraft(777);
+  assert.equal(catalogSvc.loadLocalDraft(777), null);
+
+  const persp = sharedPerspective({ stageW: 844, stageH: 390, isMobileLandscape: true, perspectiveTilt: 42 });
+  assert.equal(persp.active, true);
+  assert.ok(sharedMapStageToPlane(422, persp.judgeScreenY, persp).y > 0);
+  assert.equal(sharedMatchJudgeTier(35, false, false).label, 'MAX 100%');
+  assert.equal(sharedMatchJudgeTier(45, false, true).label, 'PERFECT');
+
+  // 4) Bug 回归 A：DJMaxGameEngine.start() 异步预加载中途调用 stop() 后不得在后台偷跑
+  const raceEngine = new DJMaxGameEngine({ canvas: null });
+  raceEngine.chart = normalizeChart({ id: 'race-c', songId: 1, mode: '4B', audioUrl: '/assets/audio/test.mp3', durationMs: 5000, notes: [{ id: 'n1', timeMs: 1000, lane: 0, type: 'tap' }] });
+  let resolveReady;
+  raceEngine.ensureAudioReady = () => new Promise((r) => { resolveReady = r; });
+  const startPromise = raceEngine.start(0);
+  raceEngine.stop();
+  resolveReady({ ok: true, aborted: false });
+  const startedAfterStop = await startPromise;
+  assert.equal(startedAfterStop, false, 'start() must abort cleanly when stop() was called during ensureAudioReady()');
+  assert.equal(raceEngine.running, false);
+
+  // 5) Bug 回归 B：暂停态触发 KeyR 重开必须回调 onPauseChange(false) 与 onRestartRequest()
+  await createEngineHarness(async () => {
+    let pauseCleared = false;
+    let restartRequested = false;
+    const restartEngine = new DJMaxGameEngine({
+      canvas: createMockCanvas(),
+      onPauseChange: (p) => { if (!p) pauseCleared = true; },
+      onRestartRequest: () => { restartRequested = true; },
+    });
+    restartEngine.running = true;
+    restartEngine.paused = true;
+    restartEngine._onKeyDown({ code: 'KeyR', ctrlKey: false, metaKey: false, preventDefault() {} });
+    assert.equal(pauseCleared, true, 'KeyR while paused must clear pause overlay');
+    assert.equal(restartRequested, true, 'KeyR while paused must invoke onRestartRequest');
+    restartEngine.destroy();
+  });
+
+  // 6) Bug 回归 C：AudioPreloader.dispose() 彻底清空 stopPreview 渐出定时器集合
+  const ap = new AudioPreloader();
+  let clearedCount = 0;
+  const origClear = globalThis.clearInterval;
+  globalThis.clearInterval = (id) => { if (id === 99999) clearedCount += 1; return origClear(id); };
+  ap._fadeOutTimers.add(99999);
+  ap.dispose();
+  globalThis.clearInterval = origClear;
+  assert.equal(clearedCount, 1, 'dispose() must clear lingering fade-out intervals');
+  assert.equal(ap._fadeOutTimers.size, 0);
+
+  // 7) Bug 回归 D：settings-dialog.js 按平台前缀统计存档记录（手机端识别 djxsl:mscore:）
+  const djSettingsSrc = await readFile(new URL('djxsl/js/ui/settings-dialog.js', root), 'utf8');
+  assert.match(djSettingsSrc, /IS_MOBILE_PLATFORM\s*\?\s*DJXSL_MOBILE_SCORE_PREFIX\s*:\s*DJXSL_SCORE_PREFIX/);
+});
+
+test('v0.13 MIDDLE difficulty tier (Lv.5-8) on both platforms & mobile vertical-thickness note style presets (no slider)', async () => {
+  // 1) 双端 MIDDLE 数量与 Lv.5-8 分布完整性断言
+  const indexPc = JSON.parse(await readFile(new URL('djxsl/charts/index-pc.json', root), 'utf8'));
+  const indexMob = JSON.parse(await readFile(new URL('djxsl/charts/index-mobile.json', root), 'utf8'));
+  const pcMid = indexPc.charts.filter((c) => c.difficulty === 'MIDDLE');
+  const mobMid = indexMob.charts.filter((c) => c.difficulty === 'MIDDLE');
+  assert.equal(pcMid.length, 355, `expected 355 PC 4B MIDDLE charts, got ${pcMid.length}`);
+  assert.equal(mobMid.length, 355, `expected 355 Mobile M8 MIDDLE charts, got ${mobMid.length}`);
+  assert.ok(pcMid.every((c) => c.mode === '4B' && c.level >= 5 && c.level <= 8), 'all PC MIDDLE charts must be 4B Lv.5-8');
+  assert.ok(mobMid.every((c) => c.mode === 'M8' && c.level >= 5 && c.level <= 8), 'all M8 MIDDLE charts must be M8 Lv.5-8');
+  for (const lv of [5, 6, 7, 8]) {
+    assert.ok(pcMid.filter((c) => c.level === lv).length >= 20, `PC 4B MIDDLE Lv.${lv} must have >=20 charts`);
+    assert.ok(mobMid.filter((c) => c.level === lv).length >= 20, `M8 MIDDLE Lv.${lv} must have >=20 charts`);
+  }
+  // 确认既有 NM/HD/MX/SC 零流失
+  assert.equal(indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'NORMAL').length, 355);
+  assert.equal(indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'HARD').length, 355);
+  assert.equal(indexPc.charts.filter((c) => c.mode === '4B' && c.difficulty === 'MAXIMUM').length, 355);
+  assert.equal(indexPc.charts.filter((c) => c.mode === '6B' && c.difficulty === 'MAXIMUM').length, 355);
+  assert.equal(indexMob.charts.filter((c) => c.difficulty === 'NORMAL').length, 355);
+  assert.equal(indexMob.charts.filter((c) => c.difficulty === 'HARD').length, 355);
+  assert.equal(indexMob.charts.filter((c) => c.difficulty === 'MAXIMUM').length, 355);
+
+  // 2) 4 套手机 M8 纵向加厚预设样式（严格非滑杆 UI）
+  assert.equal(DEFAULT_MOBILE_NOTE_STYLE, 'classic-slim');
+  assert.equal(MOBILE_NOTE_STYLES.length, 4);
+  for (let i = 1; i < MOBILE_NOTE_STYLES.length; i += 1) {
+    assert.ok(
+      MOBILE_NOTE_STYLES[i].heightScale > MOBILE_NOTE_STYLES[i - 1].heightScale,
+      'MOBILE_NOTE_STYLES heightScale must strictly increase'
+    );
+  }
+  assert.equal(getMobileNoteStyle('unknown-id').id, 'classic-slim');
+  const djHtml = await readFile(new URL('djxsl/index.html', root), 'utf8');
+  const noteSec = sourceBetween(djHtml, 'id="mobileNoteStyleSection"', '<h3>打歌机台主题</h3>');
+  assert.doesNotMatch(noteSec, /type="range"/i, 'mobile note style picker must use preset cards instead of range slider');
+  assert.match(djHtml, /id="mobileNoteStyleQuickSelect"/);
+  assert.match(djHtml, /id="startMobileNoteStyleSelect"/);
+  assert.equal((djHtml.match(/<option value="MIDDLE">MIDDLE<\/option>/g) || []).length, 2);
+
+  // 3) 4 预设 × 4 手机主题实时渲染回归（zero error）
+  await createEngineHarness(async () => {
+    const c = createMockCanvas();
+    const baseCtx = c.getContext('2d');
+    baseCtx.setLineDash = () => {};
+    baseCtx.ellipse = () => {};
+    baseCtx.quadraticCurveTo = () => {};
+    c.getContext = () => baseCtx;
+    const engine = new DJMaxGameEngine({ canvas: c });
+    engine.setChart(normalizeChart({
+      id: 'v013-m8-thickness',
+      songId: 1,
+      mode: 'M8',
+      durationMs: 6000,
+      notes: [
+        { id: 'n1', timeMs: 1200, lane: 0, span: 2, type: 'tap' },
+        { id: 'n2', timeMs: 1400, lane: 3, span: 1, type: 'critical' },
+        { id: 'n3', timeMs: 1600, lane: 5, span: 2, type: 'hold', endMs: 2400 },
+        { id: 'n4', timeMs: 1900, lane: 2, span: 1, type: 'catch' },
+      ],
+    }));
+    engine.currentSongMs = 950;
+    for (const style of MOBILE_NOTE_STYLES) {
+      engine.setMobileNoteStyle(style.id);
+      assert.equal(engine.mobileNoteStyle, style.id);
+      for (const theme of MOBILE_THEMES) {
+        engine.setMobileTheme(theme.id);
+        engine.renderFrame();
+      }
+    }
+    engine.destroy();
+  });
+
+  // 4) theme-studio-view.js 预览循环同步 mobileNoteStyle 且无重复监听
+  const tvSrc = await readFile(new URL('djxsl/js/ui/theme-studio-view.js', root), 'utf8');
+  const startPreviewSrc = sourceBetween(tvSrc, 'function startThemePreviewLoop()', 'function bindEvents()');
+  assert.match(startPreviewSrc, /pe\.setMobileNoteStyle\(/, 'startThemePreviewLoop must sync mobileNoteStyle');
+  assert.equal((tvSrc.match(/els\.mobileNoteStyleGrid\?\.addEventListener\('click'/g) || []).length, 1, 'mobileNoteStyleGrid click listener must be bound exactly once');
+
+  // 5) 回归守卫：song-catalog-service.js 返回的右侧难度胶囊必须含非空 label（如 4B MD Lv.6），且 CSS 含 .chart-pill.diff-middle
+  const dummyState = createAppState();
+  dummyState.manifest.bySongId.set(999, [
+    { id: 'gen-999-4b-middle', songId: 999, mode: '4B', difficulty: 'MIDDLE', level: 6, constant: 6.4, bpm: 128, noteCount: 520 },
+  ]);
+  const dummySvc = createSongCatalogService({ state: dummyState, storageDraftPrefix: 'djxsl:draft:', defaultMode: '4B', storage: null });
+  const opts = dummySvc.getChartOptionsForSong({ song_id: 999 });
+  assert.equal(opts[0]?.label, '4B MD Lv.6');
+  const { text: allCss } = await readAllDjxslCss();
+  assert.match(allCss, /\.chart-pill\.diff-middle\b/);
+  assert.match(allCss, /\.chart-pill\.active\.diff-middle\b/);
 });

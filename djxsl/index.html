@@ -10,7 +10,51 @@
   <title>DJ.xsl · 小松绿音游与谱面工坊</title>
   <link rel="icon" href="../assets/xiaosonglu-bubble.png" type="image/png">
   <link rel="preload" href="../assets/xiaosonglu-kuaile-subset.woff2?v=4" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="css/00-layers.css?v=2">
+  <link rel="stylesheet" href="css/01-tokens.css?v=2">
+  <link rel="stylesheet" href="css/02-layout.css?v=2">
+  <link rel="stylesheet" href="css/03-select-hall.css?v=2">
+  <link rel="stylesheet" href="css/04-play-stage.css?v=2">
+  <link rel="stylesheet" href="css/05-editor.css?v=1">
+  <link rel="stylesheet" href="css/06-rank-dialogs.css?v=1">
+  <link rel="stylesheet" href="css/07-theme-studio.css?v=2">
+  <link rel="stylesheet" href="css/08-mobile-m8.css?v=2">
+  <link rel="stylesheet" href="css/09-trainer.css?v=1">
+  <!-- 原生 Import Map：集中管理全量模块缓存版本号，杜绝同模块多实例撕裂 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "#core/chart-schema": "./js/chart-schema.js?v=14",
+        "#core/audio-preloader": "./js/audio-preloader.js?v=11",
+        "#core/archive-store": "./js/archive-store.js?v=11",
+        "#core/dan-rating": "./js/dan-rating.js?v=10",
+        "#core/play-themes": "./js/play-themes.js?v=12",
+        "#core/hitsound-packs": "./js/hitsound-packs.js?v=2",
+        "#core/lyrics-sync": "./js/lyrics-sync.js?v=3",
+        "#core/voice-easter": "./js/voice-easter.js?v=2",
+        "#core/utils": "./js/core/utils.js?v=2",
+        "#core/app-store": "./js/core/app-store.js?v=2",
+        "#core/song-catalog-service": "./js/core/song-catalog-service.js?v=2",
+        "#engine/judge-config": "./js/engine/judge-config.js?v=1",
+        "#engine/perspective": "./js/engine/perspective.js?v=1",
+        "#engine/canvas-primitives": "./js/engine/canvas-primitives.js?v=1",
+        "#engine/note-renderer": "./js/engine/note-renderer.js?v=2",
+        "#engine/gear-renderer": "./js/engine/gear-renderer.js?v=1",
+        "#engine/vfx-hud-renderer": "./js/engine/vfx-hud-renderer.js?v=1",
+        "#engine/game-engine": "./js/game-engine.js?v=34",
+        "#editor/chart-editor": "./js/chart-editor.js?v=12",
+        "#trainer/trainer-engine": "./js/trainer-engine.js?v=8",
+        "#trainer/trainer-view": "./js/trainer-view.js?v=11",
+        "#ui/dom-refs": "./js/ui/dom-refs.js?v=2",
+        "#ui/select-hall-view": "./js/ui/select-hall-view.js?v=1",
+        "#ui/play-view": "./js/ui/play-view.js?v=2",
+        "#ui/settings-dialog": "./js/ui/settings-dialog.js?v=3",
+        "#ui/rank-view": "./js/ui/rank-view.js?v=1",
+        "#ui/theme-studio-view": "./js/ui/theme-studio-view.js?v=4",
+        "#ui/editor-view": "./js/ui/editor-view.js?v=2"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -373,6 +417,15 @@
                 <option value="mobile-starlit-grand">星海钢琴沙龙</option>
               </select>
             </label>
+            <label class="setting-row">
+              <span>音符样式</span>
+              <select class="field-select compact-select" id="mobileNoteStyleQuickSelect" aria-label="手机音符纵向厚实样式">
+                <option value="classic-slim">经典纤条（1.0× 默认）</option>
+                <option value="plump-key">厚实琴键（1.48× 加厚）</option>
+                <option value="pill-plush">圆润厚胶囊（1.62× 饱满）</option>
+                <option value="prism-brick">晶棱厚砖（1.82× 超厚）</option>
+              </select>
+            </label>
             <label class="checkbox-row">
               <input type="checkbox" id="mobileLyricsSyncCheck" checked>
               <span>舞台同步歌词字幕</span>
@@ -427,6 +480,15 @@
               <label class="setting-row compact-setting-row">
                 <span>判定偏移：<strong id="startOffsetValue">0 ms</strong></span>
                 <input type="range" id="startOffsetRange" min="-200" max="200" step="5" value="0">
+              </label>
+              <label class="setting-row compact-setting-row">
+                <span>音符样式</span>
+                <select class="field-select compact-select" id="startMobileNoteStyleSelect" aria-label="手机音符纵向厚实样式">
+                  <option value="classic-slim">经典纤条（1.0×）</option>
+                  <option value="plump-key">厚实琴键（1.48×）</option>
+                  <option value="pill-plush">圆润厚胶囊（1.62×）</option>
+                  <option value="prism-brick">晶棱厚砖（1.82×）</option>
+                </select>
               </label>
             </div>
 
@@ -522,6 +584,7 @@
               <span>难度名称</span>
               <select class="field-select" id="editorDifficultyInput">
                 <option value="NORMAL">NORMAL</option>
+                <option value="MIDDLE">MIDDLE</option>
                 <option value="HARD">HARD</option>
                 <option value="MAXIMUM">MAXIMUM</option>
                 <option value="SC">SC</option>
@@ -713,6 +776,7 @@
               <select class="field-select compact-select" id="rankScoreDiffFilter" aria-label="筛选难度" hidden>
                 <option value="ALL">全部难度</option>
                 <option value="NORMAL">NORMAL</option>
+                <option value="MIDDLE">MIDDLE</option>
                 <option value="HARD">HARD</option>
                 <option value="MAXIMUM">MAXIMUM</option>
                 <option value="SC">SC</option>
@@ -756,6 +820,14 @@
                 <span>默认极简 · 另含 3 套原画 1:1 主题</span>
               </div>
               <div class="theme-option-grid theme-preset-grid" id="mobileThemeGrid" role="radiogroup" aria-label="手机横屏 M8 舞台皮肤"></div>
+            </div>
+
+            <div class="theme-section-card mobile-only-block" id="mobileNoteStyleSection">
+              <div class="theme-section-head">
+                <h3>手机 M8 音符纵向厚实样式</h3>
+                <span>4 套上下加厚造型 · 一键切换实时预览</span>
+              </div>
+              <div class="theme-option-grid" id="mobileNoteStyleGrid" role="radiogroup" aria-label="手机 M8 音符纵向厚实样式"></div>
             </div>
 
             <div class="theme-section-card pc-only-block">
@@ -1418,6 +1490,6 @@
   <audio id="fallbackAudio" preload="auto" hidden></audio>
   <div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="js/main.js?v=46"></script>
+  <script type="module" src="js/main.js?v=48"></script>
 </body>
 </html>

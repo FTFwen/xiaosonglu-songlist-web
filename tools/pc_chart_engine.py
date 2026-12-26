@@ -55,6 +55,18 @@ PC_LEVEL_SPECS: Dict[str, dict] = {
         "max_hold_ratio": 0.11,
         "hold_cooldown_beats": 3.0,
     },
+    "MIDDLE": {
+        "lv_range": (5, 8),
+        "allow_16th": True,
+        "allow_jack": False,
+        "allow_vibro": False,
+        "allow_side": False,
+        "allow_side_hold": False,
+        "allow_critical": False,
+        "allow_hs": False,
+        "max_hold_ratio": 0.125,
+        "hold_cooldown_beats": 2.4,
+    },
     "HARD": {
         "lv_range": (6, 10),
         "allow_16th": True,
@@ -261,6 +273,14 @@ def _calibrate_pc_level(
             lv = 5
             const = round(5.0 + max(0.0, min(0.9, (avg - 2.28) / 0.55 * 0.85)), 1)
         return lv, const
+
+    if difficulty == "MIDDLE":
+        # 目标均匀覆盖 Lv.5-8，桥接 PC 4B NORMAL(Lv.2-5) 与 HARD(Lv.6-10)
+        score = 5.0 + (avg - 2.32) * 2.0 + max(0, pk - 5) * 0.12 + sr * 0.8 + cr * 1.0 + mode_bonus
+        lv = forced_level if forced_level is not None else int(round(score))
+        lv = max(5, min(8, lv))
+        frac = max(0.0, min(0.9, score - lv + 0.45))
+        return lv, round(lv + frac, 1)
 
     if difficulty == "HARD":
         score = 5.6 + (avg - 2.9) * 1.55 + max(0, pk - 7) * 0.14 + sr * 1.0 + cr * 1.2 + mode_bonus
@@ -562,7 +582,7 @@ def place_restrained_pc_sides(
     """为 PC 4B/6B MAXIMUM 与 SC 谱面投放极致克制且顺手的侧轨音符（L/R）。
 
     规则要点：
-    1. NORMAL / HARD 严守 0 侧键，直接原样返回；
+    1. NORMAL / MIDDLE / HARD 严守 0 侧键，直接原样返回；
     2. 按模式与难度控制硬上限与最小冷却间隔，杜绝高频切指；
     3. 优先在段落首拍（chorus/pre-chorus/bridge/outro）与小节首拍重拍处投放；
     4. 自动择手避让同侧手主轨（4B: L={0,1}/R={2,3}; 6B: L={0,1,2}/R={3,4,5}），
@@ -570,7 +590,7 @@ def place_restrained_pc_sides(
     5. 仅在长音延音强且该侧全程空闲时少量升级为 side_hold（整曲最多 2~3 颗）。
     """
     diff_u = str(diff or "").upper()
-    if diff_u in ("NORMAL", "HARD"):
+    if diff_u in ("NORMAL", "MIDDLE", "HARD"):
         return notes
 
     # 先清理可能残留的任何侧轨音符，确保所有侧轨均由本函数统一规划
@@ -958,24 +978,28 @@ def generate_pc_chart(
 
     q_voc = {
         "NORMAL": q(voc_on, 64, 0.30),
+        "MIDDLE": q(voc_on, 54, 0.26),
         "HARD": q(voc_on, 44, 0.22),
         "MAXIMUM": q(voc_on, 30, 0.16),
         "SC": q(voc_on, 16, 0.11),
     }[diff]
     q_drm = {
         "NORMAL": q(drm_on, 74, 0.36),
+        "MIDDLE": q(drm_on, 62, 0.30),
         "HARD": q(drm_on, 50, 0.25),
         "MAXIMUM": q(drm_on, 34, 0.18),
         "SC": q(drm_on, 18, 0.12),
     }[diff]
     q_oth = {
         "NORMAL": q(oth_on, 72, 0.34),
+        "MIDDLE": q(oth_on, 60, 0.29),
         "HARD": q(oth_on, 48, 0.24),
         "MAXIMUM": q(oth_on, 32, 0.17),
         "SC": q(oth_on, 18, 0.12),
     }[diff]
     q_nov = {
         "NORMAL": q(novelty, 66, 0.32),
+        "MIDDLE": q(novelty, 54, 0.26),
         "HARD": q(novelty, 42, 0.20),
         "MAXIMUM": q(novelty, 26, 0.14),
         "SC": q(novelty, 14, 0.09),
@@ -1047,6 +1071,7 @@ def generate_pc_chart(
     # 各难度单轨最小安全间距（杜绝 HARD/MX 随机碎 Vibro，仅 SC Boss 显式爆发段允许 78-102ms）
     lane_min_dt = {
         "NORMAL": 260,
+        "MIDDLE": 225,
         "HARD": 190,
         "MAXIMUM": 122,
         "SC": 114 if sc_intensity < 0.76 else 110,
@@ -1056,8 +1081,13 @@ def generate_pc_chart(
     normal_cap_nps = rng.uniform(1.36, 2.38) if target_level is None else (
         1.20 if target_level <= 2 else (1.56 if target_level == 3 else (2.05 if target_level == 4 else 2.55))
     )
+    # MIDDLE 单曲目标平均 NPS 上下限（均匀落在 Lv.5-8，桥接 NORMAL 与 HARD）
+    middle_cap_nps = rng.uniform(2.38, 3.88) if target_level is None else (
+        2.44 if target_level <= 5 else (2.94 if target_level == 6 else (3.42 if target_level == 7 else 3.90))
+    )
     dur_sec = max(1.0, duration_ms / 1000.0)
     normal_budget = int(round(normal_cap_nps * dur_sec))
+    middle_budget = int(round(middle_cap_nps * dur_sec))
     hard_cap_nps = 5.65
     max_cap_nps = 8.45
 
@@ -1110,10 +1140,14 @@ def generate_pc_chart(
 
         # 按小节规划经典键型（音高驱动，拒绝死循环）
         want_stair = False
-        if diff in ("HARD", "MAXIMUM", "SC") and not active_stair_pattern:
+        if diff in ("MIDDLE", "HARD", "MAXIMUM", "SC") and not active_stair_pattern:
             if abs(pitch_delta) >= 0.14 or (is_chorus and bar % 2 == 1) or (diff == "SC" and bar_drm_e >= 0.20):
                 up = pitch_delta >= -0.02
-                if diff == "HARD":
+                if diff == "MIDDLE":
+                    if is_chorus and rng.random() < 0.22:
+                        active_stair_pattern = list(stair_seq_up if up else reversed(stair_seq_up))
+                        stair_pos = 0
+                elif diff == "HARD":
                     if rng.random() < 0.38:
                         active_stair_pattern = list(stair_seq_up if up else reversed(stair_seq_up))
                         stair_pos = 0
@@ -1231,6 +1265,17 @@ def generate_pc_chart(
                 elif sub == 0 and (t_ms - last_t_ms >= beat_ms * (1.8 if bpm >= 138 else 0.92)) and primary >= p_th * 1.05:
                     place = True
                 elif sub == 2 and is_chorus and (t_ms - last_t_ms >= beat_ms * 0.48) and primary >= p_th * 1.28:
+                    place = True
+            elif diff == "MIDDLE":
+                # 8 分主干 + 副歌少量顺手 16 分切分点缀，严禁超预算
+                if tl.count_notes() >= middle_budget:
+                    prev_slot_placed = False
+                    continue
+                if is_downbeat or (is_backbeat and (s_e >= q_drm * 0.84 or primary >= p_th * 0.86)):
+                    place = True
+                elif is_8th and (primary >= p_th * (0.94 if is_chorus else 1.12) or (is_chorus and k_e >= q_drm * 0.90)):
+                    place = True
+                elif is_16th and is_chorus and is_synco_slot and not prev_slot_placed and primary >= p_th * 1.32:
                     place = True
             elif diff == "HARD":
                 if tl.count_notes() / dur_sec >= hard_cap_nps:
@@ -1374,6 +1419,13 @@ def generate_pc_chart(
             want_double = False
             if diff == "NORMAL":
                 want_double = False
+            elif diff == "MIDDLE":
+                want_double = (
+                    is_downbeat
+                    and is_chorus
+                    and (k_e > 0.36 or s_e > 0.36)
+                    and (t_ms - last_chord_ms >= beat_ms * 2.0)
+                )
             elif diff == "HARD":
                 want_double = (
                     (is_downbeat or (is_backbeat and is_chorus))
@@ -1512,7 +1564,7 @@ def generate_pc_chart(
         play_end=play_end,
         rng=rng,
     )
-    if diff in ("NORMAL", "HARD"):
+    if diff in ("NORMAL", "MIDDLE", "HARD"):
         assert all(n.get("type") not in ("side", "side_hold") for n in notes), (
             f"PC {mode} {diff} must never contain side tracks!"
         )
@@ -1554,6 +1606,11 @@ def generate_pc_chart(
         comment = (
             f"【PC {mode} NORMAL · Lv.{level}】基于 4 轨分频采音，仅保留主旋律 4/8 分骨架与长音 Hold，"
             f"0 侧轨、0 十六分、0 叠键，平均 {stats['avgNps']:.2f} NPS。{pat_note}"
+        )
+    elif diff == "MIDDLE":
+        comment = (
+            f"【PC {mode} MIDDLE · Lv.{level}】衔接 NORMAL 与 HARD 的中级过渡谱（0 侧轨、0 叠键）："
+            f"8 分主干 + 副歌克制 16 分切分点缀与间隔双押，平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}"
         )
     elif diff == "HARD":
         comment = (

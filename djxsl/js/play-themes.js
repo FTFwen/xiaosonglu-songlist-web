@@ -1338,3 +1338,55 @@ const MOBILE_THEME_BY_ID = new Map(MOBILE_THEMES.map((t) => [t.id, t]));
 export function getMobileTheme(id) {
   return MOBILE_THEME_BY_ID.get(String(id || '')) || MOBILE_THEMES[0];
 }
+
+// ==================== 手机横屏 M8 音符纵向加厚预设样式（4 套可选造型，非滑杆） ====================
+export const DEFAULT_MOBILE_NOTE_STYLE = 'classic-slim';
+
+export const MOBILE_NOTE_STYLES = Object.freeze([
+  Object.freeze({
+    id: 'classic-slim',
+    name: '经典纤条',
+    tag: '1.0× 默认',
+    shape: 'slim',
+    heightScale: 1.0,
+    catchHeightScale: 1.0,
+    holdCapScale: 1.0,
+    desc: '原版清透纤细音符条，高密度下纵向留白最充裕',
+  }),
+  Object.freeze({
+    id: 'plump-key',
+    name: '厚实琴键',
+    tag: '1.48× 加厚',
+    shape: 'plump',
+    heightScale: 1.48,
+    catchHeightScale: 1.24,
+    holdCapScale: 1.38,
+    desc: '音符上下加厚约 1.5 倍，顶部高光 + 实体底面立体厚边',
+  }),
+  Object.freeze({
+    id: 'pill-plush',
+    name: '圆润厚胶囊',
+    tag: '1.62× 饱满',
+    shape: 'pill',
+    heightScale: 1.62,
+    catchHeightScale: 1.30,
+    holdCapScale: 1.45,
+    desc: '饱满大圆角厚胶囊块，双层柔和光芯与弧顶光泽，温润易读',
+  }),
+  Object.freeze({
+    id: 'prism-brick',
+    name: '晶棱厚砖',
+    tag: '1.82× 超厚',
+    shape: 'prism',
+    heightScale: 1.82,
+    catchHeightScale: 1.38,
+    holdCapScale: 1.56,
+    desc: '醒目上下超厚切角宝石砖，亮白腰线 + 深色上下描边不粘连',
+  }),
+]);
+
+const MOBILE_NOTE_STYLE_BY_ID = new Map(MOBILE_NOTE_STYLES.map((s) => [s.id, s]));
+
+export function getMobileNoteStyle(id) {
+  return MOBILE_NOTE_STYLE_BY_ID.get(String(id || '')) || MOBILE_NOTE_STYLES[0];
+}

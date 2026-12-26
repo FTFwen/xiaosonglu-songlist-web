@@ -48,6 +48,17 @@ M8_LEVEL_SPECS: Dict[str, dict] = {
         "wide_prob": 0.62,
         "catch_arc_len": (3, 4),
     },
+    "MIDDLE": {
+        "lv_range": (5, 8),
+        "max_hands": 2,
+        "min_same_lane_dt": 132,
+        "allow_16th": False,
+        "allow_critical": True,
+        "max_hold_ratio": 0.125,
+        "hold_cooldown_beats": 2.4,
+        "wide_prob": 0.45,
+        "catch_arc_len": (3, 5),
+    },
     "HARD": {
         "lv_range": (6, 10),
         "max_hands": 3,
@@ -540,6 +551,14 @@ def _calibrate_m8_level(
             const = round(5.0 + max(0.0, min(0.9, (avg - 2.28) / 0.50 * 0.85)), 1)
         return lv, const
 
+    if difficulty == "MIDDLE":
+        # 目标均匀覆盖 Lv.5-8，严格桥接 M8 NORMAL(Lv.2-4) 与 HARD(Lv.7-10)
+        score = 4.55 + (avg - 2.48) * 2.1 + max(0, pk - 5) * 0.10 + cr * 0.8
+        lv = forced_level if forced_level is not None else int(round(score))
+        lv = max(5, min(8, lv))
+        frac = max(0.0, min(0.9, score - lv + 0.45))
+        return lv, round(lv + frac, 1)
+
     if difficulty == "HARD":
         score = 5.8 + (avg - 3.6) * 1.15 + max(0, pk - 8) * 0.12 + cr * 1.2 + max(0, stats.get("maxHands", 2) - 2) * 0.45
         lv = forced_level if forced_level is not None else int(round(score))
@@ -629,9 +648,9 @@ def generate_mobile_m8_chart(
         nz = vals[vals > 0.03]
         return float(np.percentile(nz, p)) if nz.size >= 8 else fallback
 
-    q_voc = {"NORMAL": q(voc_on, 64, 0.30), "HARD": q(voc_on, 46, 0.22), "MAXIMUM": q(voc_on, 30, 0.16), "SC": q(voc_on, 16, 0.11)}[diff]
-    q_drm = {"NORMAL": q(drm_on, 74, 0.36), "HARD": q(drm_on, 50, 0.25), "MAXIMUM": q(drm_on, 34, 0.18), "SC": q(drm_on, 18, 0.12)}[diff]
-    q_oth = {"NORMAL": q(oth_on, 72, 0.34), "HARD": q(oth_on, 48, 0.24), "MAXIMUM": q(oth_on, 32, 0.17), "SC": q(oth_on, 18, 0.12)}[diff]
+    q_voc = {"NORMAL": q(voc_on, 64, 0.30), "MIDDLE": q(voc_on, 55, 0.26), "HARD": q(voc_on, 46, 0.22), "MAXIMUM": q(voc_on, 30, 0.16), "SC": q(voc_on, 16, 0.11)}[diff]
+    q_drm = {"NORMAL": q(drm_on, 74, 0.36), "MIDDLE": q(drm_on, 62, 0.30), "HARD": q(drm_on, 50, 0.25), "MAXIMUM": q(drm_on, 34, 0.18), "SC": q(drm_on, 18, 0.12)}[diff]
+    q_oth = {"NORMAL": q(oth_on, 72, 0.34), "MIDDLE": q(oth_on, 60, 0.29), "HARD": q(oth_on, 48, 0.24), "MAXIMUM": q(oth_on, 32, 0.17), "SC": q(oth_on, 18, 0.12)}[diff]
 
     sc_intensity = 0.6
     if diff == "SC":
@@ -645,7 +664,11 @@ def generate_mobile_m8_chart(
     normal_cap_nps = rng.uniform(1.42, 2.40) if target_level is None else (
         1.24 if target_level <= 2 else (1.62 if target_level == 3 else (2.08 if target_level == 4 else 2.58))
     )
+    middle_cap_nps = rng.uniform(2.42, 3.92) if target_level is None else (
+        2.48 if target_level <= 5 else (2.98 if target_level == 6 else (3.48 if target_level == 7 else 3.98))
+    )
     normal_budget = int(round(normal_cap_nps * max(1.0, duration_ms / 1000.0)))
+    middle_budget = int(round(middle_cap_nps * max(1.0, duration_ms / 1000.0)))
     hard_cap_nps = 6.9
     max_cap_nps = 11.8
 
@@ -697,6 +720,8 @@ def generate_mobile_m8_chart(
         want_catch_bar = False
         if diff == "NORMAL":
             want_catch_bar = is_chorus and abs(sweep_delta) >= 0.12 and (bar_start - last_catch_end) >= bar_ms * 3.0 and tl.count_notes() + 4 < normal_budget
+        elif diff == "MIDDLE":
+            want_catch_bar = (abs(sweep_delta) >= 0.10 or is_chorus) and (bar_start - last_catch_end) >= bar_ms * 2.1 and tl.count_notes() + 5 < middle_budget and rng.random() < 0.36
         elif diff == "HARD":
             want_catch_bar = (abs(sweep_delta) >= 0.08 or is_chorus) and (bar_start - last_catch_end) >= bar_ms * 1.4 and rng.random() < 0.42
         elif diff == "MAXIMUM":
@@ -839,7 +864,11 @@ def generate_mobile_m8_chart(
                 continue
             if diff == "NORMAL" and slot % 2 == 1:
                 continue
+            if diff == "MIDDLE" and slot % 2 == 1:
+                continue
             if diff == "NORMAL" and tl.count_notes() >= normal_budget:
+                continue
+            if diff == "MIDDLE" and tl.count_notes() >= middle_budget:
                 continue
 
             sub = slot % 4
@@ -871,6 +900,11 @@ def generate_mobile_m8_chart(
                 elif sub == 0 and (t_ms - last_t_ms >= beat_ms * (1.5 if bpm >= 140 else 0.90)) and primary >= p_th * 0.95:
                     place = True
                 elif sub == 2 and is_chorus and (t_ms - last_t_ms >= beat_ms * 0.48) and primary >= p_th * 1.25:
+                    place = True
+            elif diff == "MIDDLE":
+                if is_downbeat or (is_backbeat and (s_e >= q_drm * 0.84 or primary >= p_th * 0.86)):
+                    place = True
+                elif is_8th and (primary >= p_th * (0.94 if is_chorus else 1.12) or (is_chorus and k_e >= q_drm * 0.90)):
                     place = True
             elif diff == "HARD":
                 if tl.count_notes() / max(1.0, duration_ms / 1000.0) >= hard_cap_nps:
@@ -919,8 +953,8 @@ def generate_mobile_m8_chart(
             # Deemo 宽琴键分级：简单谱/重拍 span=2/3，高速 16 分切 span=1
             if is_16th or diff in ("MAXIMUM", "SC") and (t_ms - last_t_ms <= beat_ms * 0.50):
                 span = 1
-            elif diff == "NORMAL" and rng.random() < spec["wide_prob"]:
-                span = 3 if (is_downbeat and rng.random() < 0.35) else 2
+            elif diff in ("NORMAL", "MIDDLE") and rng.random() < spec["wide_prob"]:
+                span = 3 if (diff == "NORMAL" and is_downbeat and rng.random() < 0.35) else 2
             elif is_downbeat and rng.random() < spec["wide_prob"]:
                 span = 2
             else:
@@ -942,7 +976,11 @@ def generate_mobile_m8_chart(
             # 多指非对称多押（HARD 3指 / MAXIMUM 4指 / SC 4-5指全面放开）
             want_chord = False
             chord_size = 2
-            if diff == "HARD":
+            if diff == "MIDDLE":
+                if is_downbeat and is_chorus and k_e > 0.34 and rng.random() < 0.45:
+                    want_chord = True
+                    chord_size = 2
+            elif diff == "HARD":
                 if is_downbeat and is_chorus and k_e > 0.30:
                     want_chord = True
                     chord_size = 3 if rng.random() < 0.45 else 2
@@ -991,6 +1029,8 @@ def generate_mobile_m8_chart(
         target_min = 8.6
     elif diff == "HARD":
         target_min = 4.6
+    elif diff == "MIDDLE":
+        target_min = 2.48
 
     dur_s = max(1.0, duration_ms / 1000.0)
     if target_min > 0 and (tl.count_notes() / dur_s) < target_min:
@@ -1001,6 +1041,8 @@ def generate_mobile_m8_chart(
             if t_ms < play_start or t_ms > play_end:
                 continue
             if diff == "HARD" and s % 2 == 1 and _wmax(drm_on, hop_ms, t_ms - 25, t_ms + 25) < q_drm * 0.9:
+                continue
+            if diff == "MIDDLE" and s % 2 == 1:
                 continue
             if _wavg(rms, hop_ms, t_ms - 25, t_ms + 35) < rms_floor * 0.95:
                 continue
@@ -1028,7 +1070,7 @@ def generate_mobile_m8_chart(
     stats = _compute_m8_stats(notes, duration_ms, catch_gap=tl.catch_same_lane_gap)
     assert stats["maxHands"] <= spec["max_hands"], f"M8 {diff} maxHands={stats['maxHands']} > {spec['max_hands']}!"
     assert stats["catchTapOverlaps"] == 0, f"M8 {diff} catchTapOverlaps={stats['catchTapOverlaps']} != 0!"
-    if diff in ("NORMAL", "HARD"):
+    if diff in ("NORMAL", "MIDDLE", "HARD"):
         assert stats["vibros"] == 0, f"M8 {diff} vibros={stats['vibros']} != 0!"
     else:
         assert stats["hardOverlaps"] == 0, f"M8 {diff} hardOverlaps={stats['hardOverlaps']} != 0!"
@@ -1066,6 +1108,11 @@ def generate_mobile_m8_chart(
         comment = (
             f"【手机 M8 NORMAL · Lv.{level}】Deemo 宽琴键入门谱（span=2/3 占比 {int(round(stats['wideRatio']*100))}%），"
             f"0 十六分、0 叠键、≤2 指，平均 {stats['avgNps']:.2f} NPS。{pat_note}"
+        )
+    elif diff == "MIDDLE":
+        comment = (
+            f"【手机 M8 MIDDLE · Lv.{level}】衔接 NORMAL 与 HARD 的纯双指中级过渡谱（≤2 指、0 Vibro、0 十六分）："
+            f"流畅 8 分交替 + 适中宽琴键与顺滑 Catch 弧，平均 {stats['avgNps']:.2f} / 峰值 {stats['peak1s']} NPS。{pat_note}"
         )
     elif diff == "HARD":
         comment = (

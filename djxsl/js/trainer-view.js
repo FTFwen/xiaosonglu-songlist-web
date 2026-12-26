@@ -15,21 +15,18 @@ import {
   evaluatePatternDifficulty,
   isSideLane,
   loadTrainerHistory,
-} from './trainer-engine.js?v=7';
+} from '#trainer/trainer-engine';
+import { clamp, formatKeyCodeShort } from '#core/utils';
+import {
+  applyPerspectiveCanvasStyle,
+  computePerspectiveConfig,
+  mapStagePointToPlane,
+} from '#engine/perspective';
+import { getMobileNoteStyle } from '#core/play-themes';
+import { drawM8CatchPrism } from '#engine/canvas-primitives';
+import { drawM8TapNote } from '#engine/note-renderer';
 
-const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-
-const FORMAT_KEY = (code) => {
-  const m = {
-    ShiftLeft: 'L⇧', ShiftRight: 'R⇧', ControlLeft: 'LC', ControlRight: 'RC',
-    Space: 'SPC', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/',
-  };
-  const s = String(code || '');
-  if (m[s]) return m[s];
-  if (s.startsWith('Key') && s.length === 4) return s.slice(3).toUpperCase();
-  if (s.startsWith('Digit') && s.length === 6) return s.slice(5);
-  return s.slice(0, 4).toUpperCase() || '?';
-};
+const FORMAT_KEY = (code) => formatKeyCodeShort(code, 4);
 
 export class TrainerViewController {
   constructor({ platform = 'pc', getSettings = () => ({}), onStatus = () => {}, onTiltChange = null } = {}) {
@@ -60,6 +57,7 @@ export class TrainerViewController {
     this.customGridNoteType = 'tap';
 
     this.els = {};
+    this._eventsAbort = null;
     this._boundKeyDown = (e) => this._onKeyDown(e);
     this._boundKeyUp = (e) => this._onKeyUp(e);
   }
@@ -134,6 +132,12 @@ export class TrainerViewController {
       cancelAnimationFrame(this.rafId);
       this.rafId = 0;
     }
+  }
+
+  destroy() {
+    this.deactivate();
+    this._eventsAbort?.abort();
+    this._eventsAbort = null;
   }
 
   _syncAudioAndKeybindings() {
@@ -342,7 +346,11 @@ export class TrainerViewController {
   }
 
   _bindEvents() {
-    this.els.trainerCategoryTabs?.addEventListener('click', (e) => {
+    this._eventsAbort?.abort();
+    this._eventsAbort = new AbortController();
+    const { signal } = this._eventsAbort;
+    const add = (el, type, fn, opts) => el?.addEventListener(type, fn, opts ? { ...opts, signal } : { signal });
+    add(this.els.trainerCategoryTabs, 'click', (e) => {
       const btn = e.target.closest('[data-tcat]');
       if (!btn) return;
       this.activeCategory = btn.dataset.tcat;
@@ -360,7 +368,7 @@ export class TrainerViewController {
       this._updateHistoryChart();
     });
 
-    this.els.trainerPatternList?.addEventListener('click', (e) => {
+    add(this.els.trainerPatternList, 'click', (e) => {
       const btn = e.target.closest('[data-tpat]');
       if (!btn) return;
       const pid = btn.dataset.tpat;
@@ -377,7 +385,7 @@ export class TrainerViewController {
       if (pid === 'custom' || pid === 'm_custom') this._openCustomGridDialog();
     });
 
-    this.els.trainerModeGroup?.addEventListener('click', (e) => {
+    add(this.els.trainerModeGroup, 'click', (e) => {
       const btn = e.target.closest('[data-tmode]');
       if (!btn) return;
       this.session.drillMode = btn.dataset.tmode;
@@ -385,7 +393,7 @@ export class TrainerViewController {
       this._updateModeVisibility();
     });
 
-    this.els.trainerKeyModeGroup?.addEventListener('click', (e) => {
+    add(this.els.trainerKeyModeGroup, 'click', (e) => {
       const btn = e.target.closest('[data-tkm]');
       if (!btn) return;
       const km = Number(btn.dataset.tkm) === 6 ? 6 : 4;
@@ -398,79 +406,79 @@ export class TrainerViewController {
       if (this.session.clock.isRunning()) this.session.start();
     });
 
-    this.els.trainerBpmRange?.addEventListener('input', () => {
+    add(this.els.trainerBpmRange, 'input', () => {
       const v = Number(this.els.trainerBpmRange.value) || 125;
       if (this.els.trainerBpmVal) this.els.trainerBpmVal.textContent = String(v);
       this.session.adjustLiveBpm(v - (this.session.clock.isRunning() ? this.session.currentBpm : this.session.params.bpm));
       this._updateDifficultyBadge();
     });
 
-    this.els.trainerSpeedRange?.addEventListener('input', () => {
+    add(this.els.trainerSpeedRange, 'input', () => {
       this.scrollSpeed = Number(this.els.trainerSpeedRange.value) || 3.2;
       if (this.els.trainerSpeedVal) this.els.trainerSpeedVal.textContent = `${this.scrollSpeed.toFixed(1)}x`;
     });
 
-    this.els.trainerTiltRange?.addEventListener('input', () => {
+    add(this.els.trainerTiltRange, 'input', () => {
       const deg = clamp(Number(this.els.trainerTiltRange.value) || 0, 0, 52);
       this.perspectiveTilt = deg;
       if (this.els.trainerTiltVal) this.els.trainerTiltVal.textContent = `${Math.round(deg)}°`;
       if (typeof this.onTiltChange === 'function') this.onTiltChange(deg);
     });
 
-    this.els.trainerSubdivSelect?.addEventListener('change', () => {
+    add(this.els.trainerSubdivSelect, 'change', () => {
       this.session.params.subdivision = Number(this.els.trainerSubdivSelect.value) || 4;
       this._renderPatterns();
       this._updateDifficultyBadge();
     });
-    this.els.trainerDiffLevelSelect?.addEventListener('change', () => {
+    add(this.els.trainerDiffLevelSelect, 'change', () => {
       this.session.params.difficulty = Number(this.els.trainerDiffLevelSelect.value) || 2;
       this._renderPatterns();
       this._updateDifficultyBadge();
     });
-    this.els.trainerJudgeTierSelect?.addEventListener('change', () => {
+    add(this.els.trainerJudgeTierSelect, 'change', () => {
       this.session.judge.tier = this.els.trainerJudgeTierSelect.value || 'normal';
     });
-    this.els.trainerDrillMeasuresSelect?.addEventListener('change', () => {
+    add(this.els.trainerDrillMeasuresSelect, 'change', () => {
       this.session.drillTargetMeasures = Number(this.els.trainerDrillMeasuresSelect.value) || 16;
     });
-    this.els.trainerRampStartInput?.addEventListener('change', () => { this.session.rampStartBpm = clamp(Number(this.els.trainerRampStartInput.value) || 110, 50, 260); });
-    this.els.trainerRampMaxInput?.addEventListener('change', () => { this.session.rampMaxBpm = clamp(Number(this.els.trainerRampMaxInput.value) || 185, 60, 280); });
-    this.els.trainerRampStepInput?.addEventListener('change', () => { this.session.rampStepBpm = clamp(Number(this.els.trainerRampStepInput.value) || 5, 1, 20); });
+    add(this.els.trainerRampStartInput, 'change', () => { this.session.rampStartBpm = clamp(Number(this.els.trainerRampStartInput.value) || 110, 50, 260); });
+    add(this.els.trainerRampMaxInput, 'change', () => { this.session.rampMaxBpm = clamp(Number(this.els.trainerRampMaxInput.value) || 185, 60, 280); });
+    add(this.els.trainerRampStepInput, 'change', () => { this.session.rampStepBpm = clamp(Number(this.els.trainerRampStepInput.value) || 5, 1, 20); });
 
-    this.els.trainerSideCheck?.addEventListener('change', () => {
+    add(this.els.trainerSideCheck, 'change', () => {
       this.session.params.sideEnabled = Boolean(this.els.trainerSideCheck.checked);
       this._updateModeVisibility();
       this._renderLaneMasks();
       this._renderPatterns();
       this._updateDifficultyBadge();
     });
-    this.els.trainerSideDensityRange?.addEventListener('input', () => {
+    add(this.els.trainerSideDensityRange, 'input', () => {
       const v = clamp(Number(this.els.trainerSideDensityRange.value) || 0, 0, 1);
       this.session.params.sideDensity = v;
       if (this.els.trainerSideDensityVal) this.els.trainerSideDensityVal.textContent = `${Math.round(v * 100)}%`;
       this._updateDifficultyBadge();
     });
-    this.els.trainerMirrorCheck?.addEventListener('change', () => { this.session.params.mirror = Boolean(this.els.trainerMirrorCheck.checked); });
-    this.els.trainerShuffleCheck?.addEventListener('change', () => { this.session.params.shuffleEvery4Measures = Boolean(this.els.trainerShuffleCheck.checked); });
-    this.els.trainerSwingRange?.addEventListener('input', () => {
+    add(this.els.trainerMirrorCheck, 'change', () => { this.session.params.mirror = Boolean(this.els.trainerMirrorCheck.checked); });
+    add(this.els.trainerShuffleCheck, 'change', () => { this.session.params.shuffleEvery4Measures = Boolean(this.els.trainerShuffleCheck.checked); });
+    add(this.els.trainerSwingRange, 'input', () => {
       const v = clamp(Number(this.els.trainerSwingRange.value) || 0, 0, 0.5);
       this.session.params.swingRatio = v;
       if (this.els.trainerSwingVal) this.els.trainerSwingVal.textContent = `${Math.round(v * 100)}%`;
     });
-    this.els.trainerMetronomeCheck?.addEventListener('change', () => { this.session.audio.metronomeEnabled = Boolean(this.els.trainerMetronomeCheck.checked); });
-    this.els.trainerVoicePackSelect?.addEventListener('change', () => {
+    add(this.els.trainerMetronomeCheck, 'change', () => { this.session.audio.metronomeEnabled = Boolean(this.els.trainerMetronomeCheck.checked); });
+    add(this.els.trainerVoicePackSelect, 'change', () => {
       const val = this.els.trainerVoicePackSelect.value || 'off';
       this.session.audio.voicePack = val;
       if (val !== 'off') {
         this.session.audio.playVoicePreview(val);
       }
     });
-    this.els.trainerVoiceBgCheck?.addEventListener('change', () => {
+    add(this.els.trainerVoiceBgCheck, 'change', () => {
       this.session.audio.voiceBgEnabled = Boolean(this.els.trainerVoiceBgCheck.checked);
     });
-    this.els.trainerStrictSideCheck?.addEventListener('change', () => { this.session.judge.strictSideBreak = Boolean(this.els.trainerStrictSideCheck.checked); });
+    add(this.els.trainerStrictSideCheck, 'change', () => { this.session.judge.strictSideBreak = Boolean(this.els.trainerStrictSideCheck.checked); });
 
-    this.els.trainerLaneMasks?.addEventListener('click', (e) => {
+    add(this.els.trainerLaneMasks, 'click', (e) => {
       const btn = e.target.closest('[data-tmask]');
       if (!btn || this.isMobile) return;
       const m = btn.dataset.tmask;
@@ -485,7 +493,7 @@ export class TrainerViewController {
       this._renderLaneMasks();
     });
 
-    this.els.trainerLanePresets?.addEventListener('click', (e) => {
+    add(this.els.trainerLanePresets, 'click', (e) => {
       const btn = e.target.closest('[data-tpreset]');
       if (!btn || this.isMobile) return;
       const preset = btn.dataset.tpreset;
@@ -504,28 +512,28 @@ export class TrainerViewController {
       this._renderLaneMasks();
     });
 
-    this.els.trainerBtnCustomGrid?.addEventListener('click', () => this._openCustomGridDialog());
-    this.els.trainerBtnStart?.addEventListener('click', () => {
+    add(this.els.trainerBtnCustomGrid, 'click', () => this._openCustomGridDialog());
+    add(this.els.trainerBtnStart, 'click', () => {
       this._syncAudioAndKeybindings();
       if (this.isMobile) this._setMobileDrawerOpen(false);
       this.session.start();
     });
-    this.els.trainerBtnPause?.addEventListener('click', () => this.session.togglePause());
-    this.els.trainerBtnStop?.addEventListener('click', () => this.session.stop(true));
+    add(this.els.trainerBtnPause, 'click', () => this.session.togglePause());
+    add(this.els.trainerBtnStop, 'click', () => this.session.stop(true));
 
     // 手机横屏浮窗与顶栏快捷控制
-    this.els.trainerMobOpenDrawerBtn?.addEventListener('click', () => {
+    add(this.els.trainerMobOpenDrawerBtn, 'click', () => {
       if (this.session.clock.isRunning() && !this.session.clock.isPaused()) {
         this.session.togglePause();
       }
       this._setMobileDrawerOpen(true, this.els.trainerWorkbench?.dataset.mdtab || 'patterns');
     });
-    this.els.trainerMobCloseDrawerBtn?.addEventListener('click', () => this._setMobileDrawerOpen(false));
-    this.els.trainerMobDrawerBackdrop?.addEventListener('click', () => this._setMobileDrawerOpen(false));
+    add(this.els.trainerMobCloseDrawerBtn, 'click', () => this._setMobileDrawerOpen(false));
+    add(this.els.trainerMobDrawerBackdrop, 'click', () => this._setMobileDrawerOpen(false));
     this.els.trainerMobDrawerHeader?.querySelectorAll('[data-mdtab]').forEach((btn) => {
-      btn.addEventListener('click', () => this._setMobileDrawerOpen(true, btn.dataset.mdtab));
+      add(btn, 'click', () => this._setMobileDrawerOpen(true, btn.dataset.mdtab));
     });
-    this.els.trainerMobIdleCta?.addEventListener('click', () => {
+    add(this.els.trainerMobIdleCta, 'click', () => {
       this._syncAudioAndKeybindings();
       this._setMobileDrawerOpen(false);
       this.session.start();
@@ -549,7 +557,7 @@ export class TrainerViewController {
       if (pt.x >= g.left && pt.x <= g.right) return clamp(Math.floor((pt.x - g.left) / g.laneW), 0, this.session.params.keyMode - 1);
       return null;
     };
-    stageEl.addEventListener('pointerdown', (ev) => {
+    add(stageEl, 'pointerdown', (ev) => {
       if (ev.target?.closest?.('button')) return;
       const lane = laneAtPoint(ev);
       if (lane === null) return;
@@ -558,7 +566,7 @@ export class TrainerViewController {
       this.activePointers.set(ev.pointerId, lane);
       this.session.handleLanePress(lane);
     });
-    stageEl.addEventListener('pointermove', (ev) => {
+    add(stageEl, 'pointermove', (ev) => {
       if (!this.activePointers.has(ev.pointerId)) return;
       const prev = this.activePointers.get(ev.pointerId);
       const lane = laneAtPoint(ev);
@@ -577,27 +585,27 @@ export class TrainerViewController {
       this.activePointers.delete(ev.pointerId);
       this.session.handleLaneRelease(lane);
     };
-    stageEl.addEventListener('pointerup', endPtr);
-    stageEl.addEventListener('pointercancel', endPtr);
+    add(stageEl, 'pointerup', endPtr);
+    add(stageEl, 'pointercancel', endPtr);
 
     // 16 步自定义网格弹窗事件
-    this.els.trainerGridTypeRow?.addEventListener('click', (e) => {
+    add(this.els.trainerGridTypeRow, 'click', (e) => {
       const btn = e.target.closest('[data-gtype]');
       if (!btn) return;
       this.customGridNoteType = btn.dataset.gtype;
       this.els.trainerGridTypeRow.querySelectorAll('[data-gtype]').forEach((b) => b.classList.toggle('active', b === btn));
     });
-    this.els.trainerGridClearBtn?.addEventListener('click', () => {
+    add(this.els.trainerGridClearBtn, 'click', () => {
       if (this.isMobile) this.session.params.m8CustomGridNotes = [];
       else this.session.params.customGridNotes = [];
       this._renderCustomGridTable();
     });
-    this.els.trainerGridPresetBtn?.addEventListener('click', () => {
+    add(this.els.trainerGridPresetBtn, 'click', () => {
       if (this.isMobile) this.session.params.m8CustomGridNotes = createDefaultM8CustomGrid();
       else this.session.params.customGridNotes = createDefaultPcCustomGrid();
       this._renderCustomGridTable();
     });
-    this.els.trainerGridApplyBtn?.addEventListener('click', () => {
+    add(this.els.trainerGridApplyBtn, 'click', () => {
       this.session.params.patternId = this.isMobile ? 'm_custom' : 'custom';
       this.activeCategory = this.isMobile ? 'm_custom' : 'ln_side';
       this._renderCategories();
@@ -754,96 +762,21 @@ export class TrainerViewController {
   }
 
   _computePerspectiveConfig(stageW, stageH) {
-    const safeW = Math.max(1, Number(stageW) || 1);
-    const safeH = Math.max(1, Number(stageH) || 1);
-    // 与主游玩引擎一致：抬高手机端判定线（~22.5% 屏高），避开曲面屏边缘与底部手势区
-    const flatBottom = Math.min(safeH * 0.30, Math.max(78, Math.min(118, safeH * 0.225)));
-    const isActive = this.isMobile && safeW > safeH && Number(this.perspectiveTilt) > 0.5;
-    if (!isActive) {
-      return {
-        active: false,
-        stageW: safeW,
-        stageH: safeH,
-        planeW: safeW,
-        planeH: safeH,
-        tiltDeg: 0,
-        d: 0,
-        cos: 1,
-        sin: 0,
-        horizonScreenY: 0,
-        judgeScreenY: safeH - flatBottom,
-        bottomMargin: flatBottom,
-        cssTransform: 'none',
-        matrix: null,
-      };
-    }
-
-    const tiltDeg = clamp(Number(this.perspectiveTilt) || 0, 0, 52);
-    const theta = (tiltDeg * Math.PI) / 180;
-    const cos = Math.cos(theta);
-    const sin = Math.sin(theta);
-    const d = Math.max(420, safeH * 1.65);
-    const targetProjH = safeH * 0.88;
-    const denom = d * cos - targetProjH * sin;
-    const rawPlaneH = denom > d * 0.24 ? (targetProjH * d) / denom : safeH * 2.6;
-    const planeH = Math.round(clamp(rawPlaneH, safeH, Math.min(safeH * 2.8, 1280)));
-    const actualProjH = (d * planeH * cos) / (d + planeH * sin);
-    const horizonScreenY = Math.max(0, safeH - actualProjH);
-    const targetProjUp = Math.min(safeH * 0.28, Math.max(74, Math.min(114, safeH * 0.215)));
-    const bmDenom = Math.max(d * 0.2, d * cos - targetProjUp * sin);
-    const bottomMargin = clamp((d * targetProjUp) / bmDenom, flatBottom, planeH * 0.32);
-    const judgeProjUp = (d * bottomMargin * cos) / (d + bottomMargin * sin);
-    const judgeScreenY = safeH - judgeProjUp;
-    const matrix = [
-      1, 0, 0, 0,
-      0, cos, sin, -sin / d,
-      0, -sin, cos, -cos / d,
-      0, 0, 0, 1,
-    ];
-    const cssTransform = `matrix3d(${matrix.map((v) => Number(v.toFixed(6))).join(',')})`;
-
-    return {
-      active: true,
-      stageW: safeW,
-      stageH: safeH,
-      planeW: safeW,
-      planeH,
-      tiltDeg,
-      d,
-      cos,
-      sin,
-      horizonScreenY,
-      judgeScreenY,
-      bottomMargin,
-      cssTransform,
-      matrix,
-    };
+    return computePerspectiveConfig({
+      stageW,
+      stageH,
+      isMobileLandscape: this.isMobile,
+      perspectiveTilt: this.perspectiveTilt,
+      insetBottom: 0,
+    });
   }
 
   _mapStagePointToPlane(sx, sy, persp = this._persp) {
-    if (!persp?.active) return { x: sx, y: sy };
-    const clampedSy = clamp(sy, persp.horizonScreenY + 4, persp.judgeScreenY);
-    const Xs = sx - persp.stageW * 0.5;
-    const Ys = clampedSy - persp.stageH;
-    const invDenom = Math.max(1e-3, persp.d * persp.cos + Ys * persp.sin);
-    const yPlane = persp.planeH + (persp.d * Ys) / invDenom;
-    const wc = (persp.d * persp.cos) / invDenom;
-    const xPlane = persp.planeW * 0.5 + Xs * wc;
-    return { x: xPlane, y: yPlane };
+    return mapStagePointToPlane(sx, sy, persp);
   }
 
   _applyPerspectiveCanvasStyle(persp) {
-    const canvas = this.els.trainerCanvas;
-    if (!canvas?.style) return;
-    if (persp?.active) {
-      canvas.classList?.add?.('is-perspective-3d');
-      canvas.style.height = `${persp.planeH}px`;
-      canvas.style.transform = persp.cssTransform;
-    } else {
-      canvas.classList?.remove?.('is-perspective-3d');
-      canvas.style.height = '';
-      canvas.style.transform = '';
-    }
+    applyPerspectiveCanvasStyle(this.els.trainerCanvas, persp);
   }
 
   _getGeometry(cssW, cssH, persp = null) {
@@ -1080,40 +1013,12 @@ export class TrainerViewController {
         const headY = yHead;
         if (headY >= g.top - 10 && headY <= g.judgeY + 18) {
           if (n.type === 'catch') {
-            // 方案 A · 绯樱菱晶双翼滑梭
-            const cx = nx + nw * 0.5;
-            const hw = Math.max(10, nw * 0.50);
-            const hh = Math.max(7.5, noteH * 0.62);
-            const traceWing = () => {
-              ctx.beginPath();
-              ctx.moveTo(cx, headY - hh - 2);
-              ctx.lineTo(cx + hw * 0.72, headY - hh * 0.36);
-              ctx.lineTo(cx + hw + 2.5, headY);
-              ctx.lineTo(cx + hw * 0.72, headY + hh * 0.36);
-              ctx.lineTo(cx, headY + hh + 2);
-              ctx.lineTo(cx - hw * 0.72, headY + hh * 0.36);
-              ctx.lineTo(cx - hw - 2.5, headY);
-              ctx.lineTo(cx - hw * 0.72, headY - hh * 0.36);
-              ctx.closePath();
-            };
-            traceWing();
-            ctx.strokeStyle = '#831843';
-            ctx.lineWidth = 2.4;
-            ctx.stroke();
-            traceWing();
-            ctx.fillStyle = '#ff3b82';
-            ctx.fill();
-            ctx.strokeStyle = '#fff1f5';
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.moveTo(cx, headY - hh * 0.52);
-            ctx.lineTo(cx + hh * 0.66, headY);
-            ctx.lineTo(cx, headY + hh * 0.52);
-            ctx.lineTo(cx - hh * 0.66, headY);
-            ctx.closePath();
-            ctx.fillStyle = '#ffffff';
-            ctx.fill();
+            // 复用共享方案 A · 绯樱菱晶双翼滑梭渲染原语（修正参数顺序并同步 M8 纵向厚实预设）
+            const mNoteStyle = this.isMobile ? getMobileNoteStyle(this.getSettings()?.mobileNoteStyle) : null;
+            drawM8CatchPrism(ctx, nx + nw * 0.5, headY, nw * 0.44, Math.max(8, noteH * 0.68 * (mNoteStyle?.catchHeightScale || 1)), null);
+          } else if (this.isMobile && !isSideLane(n.lane) && n.type !== 'critical') {
+            const mNoteStyle = getMobileNoteStyle(this.getSettings()?.mobileNoteStyle);
+            drawM8TapNote(ctx, nx, headY, nw, noteH * mNoteStyle.heightScale, Math.max(1, Number(n.span) || 1), n.lane, mNoteStyle, false, null);
           } else {
             ctx.fillStyle = isSideLane(n.lane) ? '#f59e0b'
               : n.type === 'critical' ? '#fbbf24'

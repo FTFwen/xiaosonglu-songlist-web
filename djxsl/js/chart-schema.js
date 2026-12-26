@@ -1,7 +1,7 @@
 export const SCHEMA_VERSION = 3;
 export const PLATFORMS = Object.freeze(['pc', 'mobile']);
 export const MODES = Object.freeze(['4B', '6B', 'M8']);
-export const DIFFICULTIES = Object.freeze(['NORMAL', 'HARD', 'MAXIMUM', 'SC']);
+export const DIFFICULTIES = Object.freeze(['NORMAL', 'MIDDLE', 'HARD', 'MAXIMUM', 'SC']);
 export const NOTE_TYPES = Object.freeze(['tap', 'hold', 'side', 'side_hold', 'catch', 'critical']);
 const COMPACT_TYPE_CODES = Object.freeze(['tap', 'hold', 'side', 'side_hold', 'catch', 'critical']);
 export const VALID_SNAPS = Object.freeze([1, 2, 4, 8, 12, 16]);
@@ -230,7 +230,7 @@ export function normalizeChart(raw) {
 
 export function maxHandsForM8Difficulty(difficulty) {
   const d = String(difficulty || '').toUpperCase();
-  if (d === 'NORMAL') return 2;
+  if (d === 'NORMAL' || d === 'MIDDLE') return 2;
   if (d === 'HARD') return 3;
   if (d === 'MAXIMUM') return 4;
   if (d === 'SC') return 6;

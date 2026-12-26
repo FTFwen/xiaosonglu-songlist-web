@@ -1,0 +1,75 @@
+/* DJ.xsl CSS 级联层锁与基础重置 */
+@layer reset, tokens, base, layout, components, views, theme, mobile, utilities;
+
+/* 站酷快乐体精简子集：仅用于固定常用字主标题 DJ.xsl */
+@font-face {
+  font-family: 'Xiaosonglu KuaiLe';
+  src: url('../../assets/xiaosonglu-kuaile-subset.woff2?v=4') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer reset {
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(255, 252, 224, 0.86) 0%, transparent 42%),
+    radial-gradient(ellipse at 86% 16%, rgba(168, 192, 98, 0.30) 0%, transparent 48%),
+    radial-gradient(circle at 26% 78%, rgba(196, 219, 138, 0.28) 0%, transparent 38%),
+    radial-gradient(circle at 62% 48%, rgba(253, 247, 216, 0.32) 0%, transparent 36%),
+    url('../../assets/bg-person.webp') right 0 bottom / auto 78vh no-repeat,
+    repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 44px),
+    linear-gradient(155deg, #f4f7e9 0%, #e7edd0 48%, #dbe6b5 100%);
+  background-attachment: fixed, fixed, fixed, fixed, fixed, fixed, fixed;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+
+.mono-strong {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+}

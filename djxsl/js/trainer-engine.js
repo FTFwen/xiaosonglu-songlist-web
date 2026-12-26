@@ -4,7 +4,7 @@
 // - 手机横屏 (M8 8 轨触控)：原创 12 类手游音游键型（PJSK / Phigros / Cytus / Deemo），严守 maxHands <= 2 与 vibro == 0
 // - 零素材 Web Audio 律动节拍器 + 复用 hitsound-packs.js
 
-import { HitsoundSynth } from './hitsound-packs.js?v=1';
+import { HitsoundSynth } from '#core/hitsound-packs';
 
 export const TRAINER_SIDE_L = 100;
 export const TRAINER_SIDE_R = 101;

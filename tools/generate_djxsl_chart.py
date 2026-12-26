@@ -794,7 +794,7 @@ def validate_chart(chart: dict) -> dict:
     if is_m8:
         max_hands = check_m8_max_hands(notes)
         diff_u = str(chart.get("difficulty") or "").upper()
-        max_allowed = {"NORMAL": 2, "HARD": 3, "MAXIMUM": 4, "SC": 6}.get(diff_u, 4)
+        max_allowed = {"NORMAL": 2, "MIDDLE": 2, "HARD": 3, "MAXIMUM": 4, "SC": 6}.get(diff_u, 4)
         if max_hands > max_allowed:
             raise ValueError(f"M8 {diff_u} 谱面超过 {max_allowed} 指同时在线上限: maxHands={max_hands} (id={chart.get('id')})")
 
@@ -1274,7 +1274,7 @@ def rebuild_index(root: Path) -> dict:
         meta = _chart_to_meta(ch, path=f"charts/{sf.name}")
         register(meta)
 
-    diff_order = {"NORMAL": 0, "HARD": 1, "MAXIMUM": 2, "SC": 3}
+    diff_order = {"NORMAL": 0, "MIDDLE": 1, "HARD": 2, "MAXIMUM": 3, "SC": 4}
     sort_key = lambda e: (e["songId"], e["mode"], diff_order.get(e["difficulty"], 9), e["level"], e["id"])
     pc_entries.sort(key=sort_key)
     mob_entries.sort(key=sort_key)
@@ -2017,6 +2017,162 @@ def run_rebalance_pc_side_v08(root: Path, workers: int | None = None) -> dict:
     return {"ok": True, "songs": len(tasks), "maxPackBytes": max_pack_bytes, "stats": summary, "index": idx_info}
 
 
+def _add_middle_song_v013(args_tuple: tuple) -> dict:
+    """v0.13 增量生成单曲双端 MIDDLE (Lv.5-8) 谱面，仅读取缓存 .npz，绝不触碰既有谱面。"""
+    root_str, song, need_pc, need_mob = args_tuple
+    root = Path(root_str)
+    sid = int(song["song_id"])
+    sing_count = int(song.get("sing_count") or 1)
+    features, hop_ms, duration_ms = _load_song_features_cached(root, song)
+    bpm_hint = KNOWN_BPM_HINTS.get(sid)
+    bpm, offset_ms = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+    sections = build_sections(features["rms"], hop_ms, bpm, offset_ms, duration_ms)
+    phrases = load_lyric_phrases(root, sid)
+    backend = str(features.get("backend") or "stereo-ms-hpss")
+
+    def build_compact(cid: str, plat: str, mode: str, lv: int, const: float, comment: str, notes: list, gen_name: str, author: str) -> dict:
+        full = {
+            "schemaVersion": 3,
+            "id": cid,
+            "platform": plat,
+            "songId": sid,
+            "songName": song["song_name"],
+            "displaySongName": song["display_song_name"],
+            "rowKey": song["row_key"],
+            "artist": song["artist"],
+            "language": song["language"],
+            "type": song["type"],
+            "singCount": sing_count,
+            "audioUrl": song.get("pinnedAudioUrl") or song["audioUrl"],
+            "audioSha256": song.get("audioSha256") or "",
+            "mode": mode,
+            "difficulty": "MIDDLE",
+            "level": int(lv),
+            "constant": float(const),
+            "bpm": bpm,
+            "offsetMs": offset_ms,
+            "durationMs": duration_ms,
+            "generator": gen_name,
+            "handcrafted": False,
+            "author": author,
+            "chartComment": comment,
+            "sections": sections,
+            "notes": notes,
+        }
+        validate_chart(full)
+        compact = dict(full)
+        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+        return compact
+
+    pc_out: dict = {}
+    mob_out: dict = {}
+    stats_out: dict = {}
+
+    if need_pc:
+        cid = f"gen-{sid}-4b-middle"
+        notes, lv, const, comment, st = generate_pc_chart(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            "4B", "MIDDLE", sections, phrases, song["display_song_name"],
+            song_id=sid, seed=sid * 193 + 41,
+        )
+        pc_out[cid] = build_compact(
+            cid, "pc", "4B", lv, const, comment, notes,
+            f"pc-v013+{backend}", f"DJ.xsl v0.13 MIDDLE ({backend})",
+        )
+        stats_out["pc"] = {"level": int(lv), "avgNps": st["avgNps"], "peak1s": st["peak1s"], "total": st["total"]}
+
+    if need_mob:
+        cid = f"mob-gen-{sid}-m8-middle"
+        notes, lv, const, comment, st = generate_mobile_m8_chart(
+            features, hop_ms, bpm, offset_ms, duration_ms,
+            "MIDDLE", sections, phrases, song["display_song_name"],
+            song_id=sid, seed=sid * 193 + 83,
+        )
+        mob_out[cid] = build_compact(
+            cid, "mobile", "M8", lv, const, comment, notes,
+            f"m8-v013+{backend}", f"DJ.xsl v0.13 M8 MIDDLE ({backend})",
+        )
+        stats_out["mob"] = {"level": int(lv), "avgNps": st["avgNps"], "peak1s": st["peak1s"], "total": st["total"]}
+
+    return {"songId": sid, "pc": pc_out, "mobile": mob_out, "stats": stats_out}
+
+
+def run_add_middle_v013(root: Path, workers: int | None = None, overwrite: bool = False) -> dict:
+    """v0.13 增量追加双端 MIDDLE (Lv.5-8) 档位：
+    - 严禁修改/覆盖既有 NORMAL / HARD / MAXIMUM / SC 谱面与任何独立 SC 文件；
+    - 仅为 355 首合规曲目增量写入 gen-{sid}-4b-middle 与 mob-gen-{sid}-m8-middle；
+    - 完成后调用 rebuild_index(root) 重建索引并输出完整双端直方图。
+    """
+    snap = json.loads((root / "djxsl" / "data" / "song-snapshot.json").read_text(encoding="utf-8"))
+    songs = snap["songs"]
+    packs_dir = root / "djxsl" / "charts" / "packs"
+    pc_packs = {i: json.loads((packs_dir / f"pc-{i:02d}.json").read_text(encoding="utf-8")) for i in range(PACK_COUNT)}
+    mob_packs = {i: json.loads((packs_dir / f"mob-{i:02d}.json").read_text(encoding="utf-8")) for i in range(PACK_COUNT)}
+
+    tasks = []
+    for song in songs:
+        sid = int(song["song_id"])
+        shard = sid % PACK_COUNT
+        need_pc = overwrite or f"gen-{sid}-4b-middle" not in (pc_packs[shard].get("charts") or {})
+        need_mob = overwrite or f"mob-gen-{sid}-m8-middle" not in (mob_packs[shard].get("charts") or {})
+        if need_pc or need_mob:
+            tasks.append((str(root), song, need_pc, need_mob))
+
+    max_workers = max(1, workers or min(8, (os.cpu_count() or 4)))
+    added_pc = 0
+    added_mob = 0
+    pc_hist: dict[int, int] = {}
+    mob_hist: dict[int, int] = {}
+    pc_nps: list[float] = []
+    mob_nps: list[float] = []
+
+    if tasks:
+        with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+            for done_idx, res in enumerate(pool.map(_add_middle_song_v013, tasks), 1):
+                shard = int(res["songId"]) % PACK_COUNT
+                for cid, compact in res["pc"].items():
+                    pc_packs[shard]["charts"][cid] = compact
+                    added_pc += 1
+                    st = res["stats"]["pc"]
+                    pc_hist[st["level"]] = pc_hist.get(st["level"], 0) + 1
+                    pc_nps.append(float(st["avgNps"]))
+                for cid, compact in res["mobile"].items():
+                    mob_packs[shard]["charts"][cid] = compact
+                    added_mob += 1
+                    st = res["stats"]["mob"]
+                    mob_hist[st["level"]] = mob_hist.get(st["level"], 0) + 1
+                    mob_nps.append(float(st["avgNps"]))
+                if done_idx % 50 == 0 or done_idx == len(tasks):
+                    print(f"[add-middle-v013] {done_idx}/{len(tasks)} songs (pc+={added_pc}, mob+={added_mob})", flush=True)
+
+    max_pc_bytes = 0
+    max_mob_bytes = 0
+    for i in range(PACK_COUNT):
+        pp = packs_dir / f"pc-{i:02d}.json"
+        mp = packs_dir / f"mob-{i:02d}.json"
+        pc_packs[i]["charts"] = dict(sorted(pc_packs[i]["charts"].items()))
+        mob_packs[i]["charts"] = dict(sorted(mob_packs[i]["charts"].items()))
+        _write_json_lf(pp, pc_packs[i], compact=True)
+        _write_json_lf(mp, mob_packs[i], compact=True)
+        max_pc_bytes = max(max_pc_bytes, pp.stat().st_size)
+        max_mob_bytes = max(max_mob_bytes, mp.stat().st_size)
+
+    idx_info = rebuild_index(root)
+    return {
+        "ok": True,
+        "songsProcessed": len(tasks),
+        "addedPcMiddle": added_pc,
+        "addedMobMiddle": added_mob,
+        "pcMiddleLevels": dict(sorted(pc_hist.items())),
+        "mobMiddleLevels": dict(sorted(mob_hist.items())),
+        "pcMiddleNpsAvg": round(sum(pc_nps) / max(1, len(pc_nps)), 2) if pc_nps else 0.0,
+        "mobMiddleNpsAvg": round(sum(mob_nps) / max(1, len(mob_nps)), 2) if mob_nps else 0.0,
+        "maxPcPackBytes": max_pc_bytes,
+        "maxMobPackBytes": max_mob_bytes,
+        "index": idx_info,
+    }
+
+
 def run_fill_sparse_v06(root: Path, workers: int | None = None) -> dict:
     """
     v0.6 增量补齐少谱曲目：
@@ -2444,6 +2600,8 @@ def main() -> None:
     parser.add_argument("--fill-sparse-v06", action="store_true", help="v0.6 增量补齐：保留全部既有谱面与手写 SC，补齐少谱曲目的 4B/6B/M8 MAXIMUM 与精选 SC（含段落动态变速）")
     parser.add_argument("--upgrade-mobile-boss-v07", action="store_true", help="v0.7 仅升级手机端 M8 HARD(3指)/MAXIMUM(4指)/SC(全面放开) 多指魔王谱面")
     parser.add_argument("--rebalance-pc-side", action="store_true", help="v0.8 纯 PC 侧键极致克制全量重跑（仅更新 PC MAXIMUM/SC 与 26 张独立 PC SC，不动 NM/HD 与 M8）")
+    parser.add_argument("--add-middle-v013", action="store_true", help="v0.13 增量追加双端 MIDDLE (Lv.5-8) 谱面，不改动任何既有 NM/HD/MX/SC")
+    parser.add_argument("--overwrite-middle", action="store_true", help="搭配 --add-middle-v013 仅重算覆盖 MIDDLE 档位")
     parser.add_argument("--sc-only", action="store_true", help="搭配 --batch-v05 仅重制 22 张精选 SC 谱面并重建索引")
     parser.add_argument("--mobile-only", action="store_true", help="搭配 --batch-v04 仅重生成手机端 M8 分片包，保持 PC 谱面不动")
     parser.add_argument("--workers", type=int, default=None, help="batch-v04/v05 并行进程数")
@@ -2484,6 +2642,10 @@ def main() -> None:
 
     if args.rebalance_pc_side:
         print(json.dumps(run_rebalance_pc_side_v08(root, workers=args.workers), ensure_ascii=False, indent=2))
+        return
+
+    if args.add_middle_v013:
+        print(json.dumps(run_add_middle_v013(root, workers=args.workers, overwrite=args.overwrite_middle), ensure_ascii=False, indent=2))
         return
 
     if args.fill_sparse_v06:
