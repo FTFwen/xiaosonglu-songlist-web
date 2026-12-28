@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T04:17:51.664Z",
-  "expected": 488,
-  "processed": 488,
+  "generatedAt": "2026-12-28T03:00:22.852Z",
+  "expected": 509,
+  "processed": 509,
   "matchCounts": {
-    "candidate_review_required": 71,
-    "matched": 394,
-    "no_timed_lyrics": 5,
+    "candidate_review_required": 74,
+    "matched": 410,
+    "no_timed_lyrics": 6,
     "not_found": 1,
-    "version_review_required": 17
+    "version_review_required": 18
   },
   "alignmentCounts": {
     "anchor_not_found": 55,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 355,
-    "pending_asr": 51,
+    "asr_local_section_candidate": 373,
+    "pending_asr": 52,
     "spotcheck_review_required": 2,
-    "unavailable": 7,
-    "version_review_required": 17
+    "unavailable": 8,
+    "version_review_required": 18
   },
-  "withAudio": 487,
-  "withTimedSource": 482,
+  "withAudio": 508,
+  "withTimedSource": 502,
   "humanVerified": 0,
   "syncReady": 0,
   "notes": [
@@ -29,7 +29,7 @@
     "Pending, wrong-language and ambiguous versions must never be rendered as verified synchronized lyrics",
     "withTimedSource includes unresolved candidates and version-review sources; use workMatched for accepted work-level matches"
   ],
-  "workMatched": 394,
-  "unresolvedTimedSources": 88,
+  "workMatched": 410,
+  "unresolvedTimedSources": 92,
   "asrConsistentDrafts": 1
 }

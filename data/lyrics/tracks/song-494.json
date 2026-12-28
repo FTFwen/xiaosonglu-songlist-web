@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "key": "song-494",
+  "songId": 494,
+  "songName": "summertime",
+  "rowKey": "summertime",
+  "displaySongName": "summertime",
+  "artist": "cinnamons × evening cinema",
+  "language": "日文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-23 歌切合集 P11（10 summertime）",
+  "audio": {
+    "url": "assets/audio/song_494.m4a?v=b9be3a4a1d86",
+    "sha256": "b9be3a4a1d86f1aac9984fad22810d3494a952096aabed0784eedb181bea3888"
+  },
+  "retrievedAt": "2026-12-28T02:27:26.590Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=summertime&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=summertime%20cinnamons%20%C3%97%20evening%20cinema&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 531786301,
+        "name": "summertime",
+        "artists": [
+          "cinnamons",
+          "evening cinema"
+        ],
+        "album": "summertime",
+        "durationMs": 251818,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1824002426,
+        "name": "summertime",
+        "artists": [
+          "cinnamons",
+          "evening cinema"
+        ],
+        "album": "冬のトキメキ／summertime",
+        "durationMs": 251818,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 1142884,
+        "name": "Summertime",
+        "artists": [
+          "Chris Botti"
+        ],
+        "album": "Impressions",
+        "durationMs": 222093,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 22539719,
+        "name": "Summertime",
+        "artists": [
+          "Stan Whitmire"
+        ],
+        "album": "Piano On Broadway",
+        "durationMs": 257066,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 22567635,
+        "name": "Summertime",
+        "artists": [
+          "The Sundays"
+        ],
+        "album": "Static And Silence",
+        "durationMs": 214935,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 21388999,
+        "name": "Summertime",
+        "artists": [
+          "the oscar peterson trio"
+        ],
+        "album": "Exclusively For My Friends",
+        "durationMs": 317000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 32166628,
+        "name": "Summertime",
+        "artists": [
+          "K-391"
+        ],
+        "album": "Sunshine",
+        "durationMs": 285014,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1486515,
+        "name": "Summertime",
+        "artists": [
+          "John Coltrane"
+        ],
+        "album": "My Favorite Things",
+        "durationMs": 695745,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 494,
+      "song_name": "summertime",
+      "show_as_song_name": "",
+      "display_song_name": "summertime",
+      "artist": "cinnamons × evening cinema",
+      "artist_search": "cinnamons × evening cinema",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-23 歌切合集 P11（10 summertime）",
+      "tone": "",
+      "language": "日文",
+      "type": "J-Pop",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1puUXzoEc1/?p=11",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-23",
+      "row_key": "summertime",
+      "key": "song-494",
+      "audio": "assets/audio/song_494.m4a?v=b9be3a4a1d86"
+    },
+    "sourceId": 531786301,
+    "sourcePath": "sources/531786301.json",
+    "sourceUrl": "https://music.163.com/#/song?id=531786301",
+    "selected": {
+      "id": 531786301,
+      "name": "summertime",
+      "artists": [
+        "cinnamons",
+        "evening cinema"
+      ],
+      "album": "summertime",
+      "durationMs": 251818,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 43
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 243.282,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-494",
+      "rowKey": "summertime",
+      "audioSha256": "b9be3a4a1d86f1aac9984fad22810d3494a952096aabed0784eedb181bea3888",
+      "sourceId": 531786301,
+      "sourceSha256": "9034e356c25d0949e68fb9cf8e7b8c18c50ad2df64a524ddf4d4ee63237449d0",
+      "durationSeconds": 243.281542,
+      "humanVerified": false,
+      "evidenceSha256": "883fccd98501f4a74374e553d673814b74b10d998c0d5e113bd94a1a19b987f7",
+      "sections": [
+        {
+          "sourceIndices": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 2,
+          "sourceTime": 0.47,
+          "sourceText": "君の虜になってしまえばきっと",
+          "audioStart": 0,
+          "audioEnd": 4.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 3,
+          "sourceTime": 4.9399999999999995,
+          "sourceText": "この夏は充実するのもっと",
+          "audioStart": 4.38,
+          "audioEnd": 8.06,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 8.56,
+          "sourceText": "もう戻れなくたって忘れないで",
+          "audioStart": 8.06,
+          "audioEnd": 14.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 31.58,
+          "sourceText": "何年経っても言えない",
+          "audioStart": 30.78,
+          "audioEnd": 34.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 35.11,
+          "sourceText": "後悔したって構わない",
+          "audioStart": 34.5,
+          "audioEnd": 37.7,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 38.2,
+          "sourceText": "でも言葉はここまで出てるの",
+          "audioStart": 38.2,
+          "audioEnd": 40.1,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 42.06,
+          "sourceText": "ねぇ サマータイム",
+          "audioStart": 41.52,
+          "audioEnd": 43.8,
+          "similarity": 0.6153846153846154,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 46.11,
+          "sourceText": "海岸通りを歩きたい",
+          "audioStart": 46.52,
+          "audioEnd": 48.88,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 49.63,
+          "sourceText": "ドライブだってしてみたい",
+          "audioStart": 48.88,
+          "audioEnd": 52.22,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 52.98,
+          "sourceText": "ただ視線を合わせてほしいの",
+          "audioStart": 52.22,
+          "audioEnd": 56.1,
+          "similarity": 0.9230769230769231,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 56.57,
+          "sourceText": "ねぇ サマータイム",
+          "audioStart": 56.1,
+          "audioEnd": 58.22,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 88.337,
+          "sourceText": "でも気持ちを伝えてしまえばいつか",
+          "audioStart": 88.32,
+          "audioEnd": 91.68,
+          "similarity": 0.7586206896551724,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 92.299,
+          "sourceText": "この夢は覚めてしまうだろうな",
+          "audioStart": 91.68,
+          "audioEnd": 95.8,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 96.427,
+          "sourceText": "青い影が揺れる街角",
+          "audioStart": 95.8,
+          "audioEnd": 101.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 104.626,
+          "sourceText": "占いなんて信じない",
+          "audioStart": 103.64,
+          "audioEnd": 107.26,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 107.977,
+          "sourceText": "運命なんてあるわけない",
+          "audioStart": 107.26,
+          "audioEnd": 110.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 110.956,
+          "sourceText": "ただ本当のことを知りたいの",
+          "audioStart": 110.54,
+          "audioEnd": 114.28,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 114.846,
+          "sourceText": "ねぇ サマータイム",
+          "audioStart": 114.28,
+          "audioEnd": 116.56,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 118.927,
+          "sourceText": "近づく距離にも気づかない",
+          "audioStart": 118.32,
+          "audioEnd": 121.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 122.388,
+          "sourceText": "胸の高鳴りごまかせない",
+          "audioStart": 121.69461392497445,
+          "audioEnd": 121.74461392497444,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 125.778,
+          "sourceText": "でも昔と変わらずニブいの",
+          "audioStart": 125,
+          "audioEnd": 128.8,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 129.407,
+          "sourceText": "ねぇ サマータイム",
+          "audioStart": 128.8,
+          "audioEnd": 131.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 132.358,
+          "sourceText": "思い出は色褪せたって",
+          "audioStart": 131.72,
+          "audioEnd": 135.28,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 135.828,
+          "sourceText": "惚れた腫れたの仲がいいね",
+          "audioStart": 135.28,
+          "audioEnd": 139.42,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 139.967,
+          "sourceText": "彼女の笑顔が憎いね",
+          "audioStart": 139.42,
+          "audioEnd": 145.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 146.093,
+          "sourceText": "君の虜になってしまえばきっと",
+          "audioStart": 145.62,
+          "audioEnd": 149.88,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 150.224,
+          "sourceText": "この夏は充実するのもっと",
+          "audioStart": 149.88,
+          "audioEnd": 153.58,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 160.614,
+          "sourceText": "でも気持ちを伝えてしまえばいつか",
+          "audioStart": 159.88,
+          "audioEnd": 164.44,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 164.584,
+          "sourceText": "この夢は覚めてしまうだろうな",
+          "audioStart": 164.44,
+          "audioEnd": 167.12,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 169.174,
+          "sourceText": "青い影が揺れる",
+          "audioStart": 168.5,
+          "audioEnd": 171.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 186.043,
+          "sourceText": "君の虜になってしまえばきっと",
+          "audioStart": 187.42,
+          "audioEnd": 189.88,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 190.043,
+          "sourceText": "この夏は充実するのもっと",
+          "audioStart": 189.88,
+          "audioEnd": 193.14,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 193.793,
+          "sourceText": "噂のドリーミンガール忘れないで",
+          "audioStart": 193.45344632768362,
+          "audioEnd": 193.50344632768363,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 200.663,
+          "sourceText": "でも気持ちを伝えてしまえばいつか",
+          "audioStart": 200,
+          "audioEnd": 204.44,
+          "similarity": 0.9375,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 204.623,
+          "sourceText": "この夢は覚めてしまうだろうな",
+          "audioStart": 204.44,
+          "audioEnd": 208.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 208.793,
+          "sourceText": "青い影が揺れる街角",
+          "audioStart": 208.54,
+          "audioEnd": 213.18,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

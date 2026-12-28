@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 1,
+  "key": "song-490",
+  "songId": 490,
+  "songName": "最炫民族风",
+  "rowKey": "最炫民族风",
+  "displaySongName": "最炫民族风",
+  "artist": "凤凰传奇",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-18 歌切合集 P28（27 最炫民族风）",
+  "audio": {
+    "url": "assets/audio/song_490.m4a?v=0fd5e0702566",
+    "sha256": "0fd5e0702566421cb596696aae3d35e47666fedcda2fa36272e15c5ca1b6e0c1"
+  },
+  "retrievedAt": "2026-12-28T02:27:23.078Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%9C%80%E7%82%AB%E6%B0%91%E6%97%8F%E9%A3%8E&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%9C%80%E7%82%AB%E6%B0%91%E6%97%8F%E9%A3%8E%20%E5%87%A4%E5%87%B0%E4%BC%A0%E5%A5%87&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 354738,
+        "name": "最炫民族风",
+        "artists": [
+          "凤凰传奇"
+        ],
+        "album": "最炫民族风",
+        "durationMs": 283998,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 354704,
+        "name": "最炫民族风",
+        "artists": [
+          "凤凰传奇"
+        ],
+        "album": "我从草原来 新歌+精选",
+        "durationMs": 283998,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2138698467,
+        "name": "最炫民族风",
+        "artists": [
+          "泡芙奶油"
+        ],
+        "album": "小绿龙",
+        "durationMs": 142756,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1907505910,
+        "name": "最炫民族风",
+        "artists": [
+          "Ocuto"
+        ],
+        "album": "Singing Ocuto",
+        "durationMs": 286013,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 498880972,
+        "name": "最炫民族风",
+        "artists": [
+          "罗燕丝"
+        ],
+        "album": "华语福建专辑, Vol. 3",
+        "durationMs": 280241,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2098052123,
+        "name": "最炫民族风",
+        "artists": [
+          "施咏康"
+        ],
+        "album": "儿歌（原创）",
+        "durationMs": 283688,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 29418062,
+        "name": "最炫民族风(Live)",
+        "artists": [
+          "凤凰传奇"
+        ],
+        "album": "梦想星搭档 第三期",
+        "durationMs": 285596,
+        "titleScore": 0.7,
+        "artistMatch": true,
+        "score": 0.76
+      },
+      {
+        "id": 28757351,
+        "name": "最炫民族风 交响乐版",
+        "artists": [
+          "凤凰传奇"
+        ],
+        "album": "最炫民族风 交响乐章",
+        "durationMs": 196158,
+        "titleScore": 0.7,
+        "artistMatch": true,
+        "score": 0.76
+      }
+    ],
+    "workQuery": {
+      "song_id": 490,
+      "song_name": "最炫民族风",
+      "show_as_song_name": "",
+      "display_song_name": "最炫民族风",
+      "artist": "凤凰传奇",
+      "artist_search": "凤凰传奇",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-18 歌切合集 P28（27 最炫民族风）",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、华语经典",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1vRUvzAEEh/?p=28",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-18",
+      "row_key": "最炫民族风",
+      "key": "song-490",
+      "audio": "assets/audio/song_490.m4a?v=0fd5e0702566"
+    },
+    "sourceId": 354738,
+    "sourcePath": "sources/354738.json",
+    "sourceUrl": "https://music.163.com/#/song?id=354738",
+    "selected": {
+      "id": 354738,
+      "name": "最炫民族风",
+      "artists": [
+        "凤凰传奇"
+      ],
+      "album": "最炫民族风",
+      "durationMs": 283998,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 58
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 280.486,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-490",
+      "rowKey": "最炫民族风",
+      "audioSha256": "0fd5e0702566421cb596696aae3d35e47666fedcda2fa36272e15c5ca1b6e0c1",
+      "sourceId": 354738,
+      "sourceSha256": "7cf5fe45446841b98a875e7dd55d438e34abd3f969fcb26553c1f0f62f325974",
+      "durationSeconds": 280.486292,
+      "humanVerified": false,
+      "evidenceSha256": "e64cba19f0aa693a03048ae68989531aa55bb39e3a78d9db40e4e86b18a60277",
+      "sections": [
+        {
+          "sourceIndices": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 4,
+          "sourceTime": 29.98,
+          "sourceText": "什么样的节奏是最呀最摇摆",
+          "audioStart": 30.07,
+          "audioEnd": 32.94,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 33.74,
+          "sourceText": "什么样的歌声才是最开怀",
+          "audioStart": 32.94,
+          "audioEnd": 36.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 37.53,
+          "sourceText": "弯弯的河水从天上来",
+          "audioStart": 37.56,
+          "audioEnd": 40.62,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 41.19,
+          "sourceText": "流向那万紫千红一片海",
+          "audioStart": 40.62,
+          "audioEnd": 44.26,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 45.05,
+          "sourceText": "火辣辣的歌谣是我们的期待",
+          "audioStart": 45.04,
+          "audioEnd": 48.12,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 48.83,
+          "sourceText": "一路边走边唱才是最自在",
+          "audioStart": 48.12,
+          "audioEnd": 50.54,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 52.6,
+          "sourceText": "我们要唱就要唱得最痛快",
+          "audioStart": 51.78,
+          "audioEnd": 55.36,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 56.46,
+          "sourceText": "你是我天边 最美的云彩",
+          "audioStart": 56,
+          "audioEnd": 59.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 60.12,
+          "sourceText": "让我用心把你留下来（留下来）",
+          "audioStart": 59.1,
+          "audioEnd": 62.6,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 64.07,
+          "sourceText": "悠悠的唱着最炫的民族风",
+          "audioStart": 63.3,
+          "audioEnd": 66.8,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 67.76,
+          "sourceText": "让爱卷走所有的尘埃",
+          "audioStart": 66.8,
+          "audioEnd": 69.92,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 71.05,
+          "sourceText": "（我知道）你是我心中 最美的云彩",
+          "audioStart": 70.89999999999999,
+          "audioEnd": 73.54,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 75.51,
+          "sourceText": "斟满美酒让你留下来（留下来）",
+          "audioStart": 74.92,
+          "audioEnd": 77.2,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 79.79,
+          "sourceText": "永远都唱着 最炫的民族风",
+          "audioStart": 78.32,
+          "audioEnd": 81.88,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 83.43,
+          "sourceText": "是整片天空最美的姿态（留下来）",
+          "audioStart": 81.88,
+          "audioEnd": 85.86,
+          "similarity": 0.8695652173913043,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 91.19,
+          "sourceText": "我听见你心中动人的天籁",
+          "audioStart": 89.5,
+          "audioEnd": 92.7,
+          "similarity": 0.9523809523809523,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 94.76,
+          "sourceText": "登上天外云霄的舞台",
+          "audioStart": 93.46,
+          "audioEnd": 100.06,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 113.67,
+          "sourceText": "苍茫的天涯是我的爱",
+          "audioStart": 112.3,
+          "audioEnd": 116.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 117.71,
+          "sourceText": "绵绵的青山脚下花正开",
+          "audioStart": 116.08,
+          "audioEnd": 119.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 121.59,
+          "sourceText": "什么样的节奏是最呀最摇摆",
+          "audioStart": 119.84,
+          "audioEnd": 123.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 125.35,
+          "sourceText": "什么样的歌声才是最开怀",
+          "audioStart": 123.66,
+          "audioEnd": 127.48,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 129.07,
+          "sourceText": "弯弯的河水从天上来",
+          "audioStart": 127.48,
+          "audioEnd": 131.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 132.86,
+          "sourceText": "流向那万紫千红一片海",
+          "audioStart": 131.24,
+          "audioEnd": 134.9,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 136.78,
+          "sourceText": "火辣辣的歌谣是我们的期待",
+          "audioStart": 135.8,
+          "audioEnd": 138.8,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 140.43,
+          "sourceText": "一路边走边唱才是最自在",
+          "audioStart": 138.8,
+          "audioEnd": 142.5,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 144.2,
+          "sourceText": "我们要唱就要唱得最痛快",
+          "audioStart": 142.5,
+          "audioEnd": 146.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 148.08,
+          "sourceText": "你是我天边 最美的云彩",
+          "audioStart": 146.2,
+          "audioEnd": 149.16,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 151.72,
+          "sourceText": "让我用心把你留下来（留下来）",
+          "audioStart": 150.04,
+          "audioEnd": 153.2,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 155.61,
+          "sourceText": "悠悠的唱着最炫的民族风",
+          "audioStart": 153.98000000000002,
+          "audioEnd": 157.5,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 159.24,
+          "sourceText": "让爱卷走所有的尘埃",
+          "audioStart": 157.5,
+          "audioEnd": 160.54,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 162.42,
+          "sourceText": "（我知道）你是我心中 最美的云彩",
+          "audioStart": 161.56,
+          "audioEnd": 164.2,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 166.84,
+          "sourceText": "斟满美酒让你留下来（留下来）",
+          "audioStart": 165.66,
+          "audioEnd": 168.1,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 170.68,
+          "sourceText": "永远都唱着 最炫的民族风",
+          "audioStart": 168.84,
+          "audioEnd": 172.48,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 174.41,
+          "sourceText": "是整片天空最美的姿态",
+          "audioStart": 172.48,
+          "audioEnd": 174.56,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 198.99,
+          "sourceText": "你是我天边 最美的云彩",
+          "audioStart": 197.4,
+          "audioEnd": 200.88,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 202.71,
+          "sourceText": "让我用心把你留下来（留下来）",
+          "audioStart": 200.88,
+          "audioEnd": 204.22,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 206.71,
+          "sourceText": "悠悠的唱着 最炫的民族风",
+          "audioStart": 204.22,
+          "audioEnd": 208.52,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 210.34,
+          "sourceText": "让爱卷走所有的尘埃",
+          "audioStart": 208.52,
+          "audioEnd": 211.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 213.67,
+          "sourceText": "（我知道）你是我心中 最美的云彩",
+          "audioStart": 212.64,
+          "audioEnd": 215.28,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 217.98,
+          "sourceText": "斟满美酒让你留下来（留下来）",
+          "audioStart": 216.7,
+          "audioEnd": 219.02,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 221.73,
+          "sourceText": "永远都唱着 最炫的民族风",
+          "audioStart": 220.02,
+          "audioEnd": 223.66,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 225.37,
+          "sourceText": "是整片天空最美的姿态",
+          "audioStart": 223.66,
+          "audioEnd": 227.22,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 231.83,
+          "sourceText": "RAP：我听见你心中那动人的天籁",
+          "audioStart": 230.30233870967743,
+          "audioEnd": 230.35233870967744,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 235.29,
+          "sourceText": "就忽如一夜春风袭来满面桃花开",
+          "audioStart": 233.86,
+          "audioEnd": 236.82,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 239.24,
+          "sourceText": "我忍不住去采 我忍不住去摘",
+          "audioStart": 236.82,
+          "audioEnd": 239.74,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 243.06,
+          "sourceText": "我敞开胸怀为你等待",
+          "audioStart": 240.5,
+          "audioEnd": 243.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 246.99,
+          "sourceText": "你是我天边 最美的云彩",
+          "audioStart": 244.66,
+          "audioEnd": 248.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 250.66,
+          "sourceText": "让我用心把你留下来",
+          "audioStart": 248.32,
+          "audioEnd": 252.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 254.47,
+          "sourceText": "悠悠的唱着 最炫的民族风",
+          "audioStart": 252.2,
+          "audioEnd": 255.8,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 258.17,
+          "sourceText": "让爱卷走所有的尘埃",
+          "audioStart": 255.8,
+          "audioEnd": 258.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 261.41,
+          "sourceText": "（我知道）你是我心中 最美的云彩",
+          "audioStart": 259.82,
+          "audioEnd": 262.52,
+          "similarity": 0.7619047619047619,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 265.76,
+          "sourceText": "斟满美酒让你留下来（留下来）",
+          "audioStart": 263.88,
+          "audioEnd": 266.4,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 269.54,
+          "sourceText": "永远都唱着 最炫的民族风",
+          "audioStart": 267.14,
+          "audioEnd": 270.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 273.24,
+          "sourceText": "是整片天空最美的姿态",
+          "audioStart": 270.84,
+          "audioEnd": 275.06,
+          "similarity": 1,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

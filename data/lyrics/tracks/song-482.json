@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "key": "song-482",
+  "songId": 482,
+  "songName": "不想长大",
+  "rowKey": "不想长大",
+  "displaySongName": "不想长大",
+  "artist": "S.H.E",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-18 歌切合集 P14（13 不想长大）",
+  "audio": {
+    "url": "assets/audio/song_482.m4a?v=c1b731d192dd",
+    "sha256": "c1b731d192dd5bae34c7f8049cb0ca0789ee34c9d1bb23593216d00f0a4c7e4d"
+  },
+  "retrievedAt": "2026-12-28T02:27:04.555Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E4%B8%8D%E6%83%B3%E9%95%BF%E5%A4%A7&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E4%B8%8D%E6%83%B3%E9%95%BF%E5%A4%A7%20S.H.E&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 375381,
+        "name": "不想长大",
+        "artists": [
+          "S.H.E"
+        ],
+        "album": "不想长大",
+        "durationMs": 225973,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 375339,
+        "name": "不想长大",
+        "artists": [
+          "S.H.E"
+        ],
+        "album": "Forever 新歌+精选",
+        "durationMs": 225466,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2700190293,
+        "name": "不想长大",
+        "artists": [
+          "S.H.E"
+        ],
+        "album": "第六届全球华语歌曲排行榜颁奖典礼",
+        "durationMs": 225466,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 3436468608,
+        "name": "不想长大",
+        "artists": [
+          "蓮 Elian"
+        ],
+        "album": "不想长大",
+        "durationMs": 176712,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2109677054,
+        "name": "不想长大",
+        "artists": [
+          "肖杰"
+        ],
+        "album": "不想长大",
+        "durationMs": 196153,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2138913853,
+        "name": "不想长大",
+        "artists": [
+          "LZ轮子",
+          "王翰鹏YAC"
+        ],
+        "album": "别说你没事",
+        "durationMs": 210414,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2135144878,
+        "name": "不想长大",
+        "artists": [
+          "小叮当X-DoubleD"
+        ],
+        "album": "不想长大",
+        "durationMs": 168720,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 30814086,
+        "name": "不想长大",
+        "artists": [
+          "脏理儿DirtyTruth"
+        ],
+        "album": "天生顽皮",
+        "durationMs": 257000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 482,
+      "song_name": "不想长大",
+      "show_as_song_name": "",
+      "display_song_name": "不想长大",
+      "artist": "S.H.E",
+      "artist_search": "S.H.E",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-18 歌切合集 P14（13 不想长大）",
+      "tone": "",
+      "language": "中文",
+      "type": "流行、华语经典",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1vRUvzAEEh/?p=14",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-18",
+      "row_key": "不想长大",
+      "key": "song-482",
+      "audio": "assets/audio/song_482.m4a?v=c1b731d192dd"
+    },
+    "sourceId": 375381,
+    "sourcePath": "sources/375381.json",
+    "sourceUrl": "https://music.163.com/#/song?id=375381",
+    "selected": {
+      "id": 375381,
+      "name": "不想长大",
+      "artists": [
+        "S.H.E"
+      ],
+      "album": "不想长大",
+      "durationMs": 225973,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 64
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 223.186,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-482",
+      "rowKey": "不想长大",
+      "audioSha256": "c1b731d192dd5bae34c7f8049cb0ca0789ee34c9d1bb23593216d00f0a4c7e4d",
+      "sourceId": 375381,
+      "sourceSha256": "160bbd6fbb7c046e15ed07de7042944e95e640a01533902b212d1612cc56dede",
+      "durationSeconds": 223.185854,
+      "humanVerified": false,
+      "evidenceSha256": "45b26ec89144ff0e2c04e341d47bb0a63a756f49ab9cdab8d2b2651b2eb566b6",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 20.67,
+          "sourceText": "为什么就是找不到",
+          "audioStart": 21.16,
+          "audioEnd": 22.94,
+          "similarity": 0.7692307692307693,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 23.08,
+          "sourceText": "不谢的玫瑰花",
+          "audioStart": 22.94,
+          "audioEnd": 25.18,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 25.56,
+          "sourceText": "为什么遇见的王子",
+          "audioStart": 25.18,
+          "audioEnd": 28.12,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 27.96,
+          "sourceText": "都不够王子啊",
+          "audioStart": 28.12,
+          "audioEnd": 30.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 30.72,
+          "sourceText": "我并不期盼他会有",
+          "audioStart": 30.62,
+          "audioEnd": 33.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 33.07,
+          "sourceText": "玻璃鞋和白马",
+          "audioStart": 33.32,
+          "audioEnd": 35.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 35.92,
+          "sourceText": "我惊讶的是 情话竟然",
+          "audioStart": 35.74,
+          "audioEnd": 38.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 38.53,
+          "sourceText": "会变成谎话",
+          "audioStart": 38.7,
+          "audioEnd": 40.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 41.3,
+          "sourceText": "为什么幸福的青鸟",
+          "audioStart": 40.94,
+          "audioEnd": 43.02,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 43.69,
+          "sourceText": "要飞得那么高",
+          "audioStart": 43.55,
+          "audioEnd": 46.02,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 46.06,
+          "sourceText": "为什么苹果和拥抱",
+          "audioStart": 46.02,
+          "audioEnd": 48.72,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 48.83,
+          "sourceText": "都可能是毒药",
+          "audioStart": 48.72,
+          "audioEnd": 51.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 51.31,
+          "sourceText": "我从没想过有了他",
+          "audioStart": 51.2,
+          "audioEnd": 53.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 53.96,
+          "sourceText": "还孤单得可怕",
+          "audioStart": 53.9,
+          "audioEnd": 56.1,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 56.5,
+          "sourceText": "我突然想起从前陪我那个洋娃娃",
+          "audioStart": 56.1,
+          "audioEnd": 60.08,
+          "similarity": 0.88,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 61.62,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 61.68,
+          "audioEnd": 64.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 64.24,
+          "sourceText": "长大后 世界就 没童话",
+          "audioStart": 64.14,
+          "audioEnd": 65.7,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 66.86,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 66.44,
+          "audioEnd": 69.38,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 69.42,
+          "sourceText": "我宁愿 永远都 笨又傻",
+          "audioStart": 69.38,
+          "audioEnd": 70.42,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 71.21,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 72.28,
+          "audioEnd": 74.52,
+          "similarity": 0.8235294117647058,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 74.52,
+          "sourceText": "长大后 我就会 失去他",
+          "audioStart": 74.52,
+          "audioEnd": 77.02,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 77.02,
+          "sourceText": "我深爱的他 深爱我的他",
+          "audioStart": 77.02,
+          "audioEnd": 79.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 79.71,
+          "sourceText": "已经变得不像他",
+          "audioStart": 79.68,
+          "audioEnd": 82.06,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 82.25,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 82.06,
+          "audioEnd": 84.74,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 84.8,
+          "sourceText": "长大后 世界就 没童话",
+          "audioStart": 84.74,
+          "audioEnd": 87.28,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 87.32,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 87.28,
+          "audioEnd": 89.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 90.02,
+          "sourceText": "我宁愿 永远都 笨又傻",
+          "audioStart": 89.94,
+          "audioEnd": 92.09333333333333,
+          "similarity": 0.6705882352941177,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 92.49,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 92.24,
+          "audioEnd": 95.16,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 95.02,
+          "sourceText": "长大后 我就会 失去他",
+          "audioStart": 95.16,
+          "audioEnd": 97.68,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 97.73,
+          "sourceText": "我深爱的他 深爱我的他",
+          "audioStart": 97.68,
+          "audioEnd": 100.32,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 100.29,
+          "sourceText": "怎么会 爱上别个她",
+          "audioStart": 100.32,
+          "audioEnd": 103.04,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 123.36,
+          "sourceText": "为什么水晶球里面",
+          "audioStart": 123.88,
+          "audioEnd": 126.14,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 126.63,
+          "sourceText": "看不出他在变",
+          "audioStart": 126.14,
+          "audioEnd": 128.64,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 128.74,
+          "sourceText": "为什么结局没欢笑",
+          "audioStart": 128.64,
+          "audioEnd": 131.34,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 130.91,
+          "sourceText": "而是泪流满面",
+          "audioStart": 131.34,
+          "audioEnd": 133.84,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 133.88,
+          "sourceText": "我愿意在他回来前",
+          "audioStart": 133.84,
+          "audioEnd": 136.46,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 136.34,
+          "sourceText": "继续安静沉睡",
+          "audioStart": 136.46,
+          "audioEnd": 138.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 139.01,
+          "sourceText": "但他已去到别座城堡",
+          "audioStart": 138.94,
+          "audioEnd": 141.96,
+          "similarity": 0.7875000000000001,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 141.88,
+          "sourceText": "吻另一双嘴",
+          "audioStart": 142.42,
+          "audioEnd": 144,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 144.33,
+          "sourceText": "为什么对流星许愿",
+          "audioStart": 144,
+          "audioEnd": 146.72,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 43,
+          "sourceTime": 146.63,
+          "sourceText": "却从来没实现",
+          "audioStart": 147.06,
+          "audioEnd": 149.26,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 44,
+          "sourceTime": 149.36,
+          "sourceText": "为什么英勇的骑士",
+          "audioStart": 149.26,
+          "audioEnd": 151.42,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 45,
+          "sourceTime": 151.77,
+          "sourceText": "会比龙还危险",
+          "audioStart": 151.9,
+          "audioEnd": 154.44,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 46,
+          "sourceTime": 154.48,
+          "sourceText": "我当然知道这世界",
+          "audioStart": 154.44,
+          "audioEnd": 157.08,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 47,
+          "sourceTime": 156.95,
+          "sourceText": "不会完美无暇",
+          "audioStart": 157.08,
+          "audioEnd": 158.88,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 48,
+          "sourceTime": 159.66,
+          "sourceText": "我只求爱情能够不要那么样复杂",
+          "audioStart": 159.64,
+          "audioEnd": 164.86,
+          "similarity": 0.9285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 49,
+          "sourceTime": 165.01,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 164.86,
+          "audioEnd": 167.42,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 50,
+          "sourceTime": 167.3,
+          "sourceText": "长大后 世界就 没童话",
+          "audioStart": 167.42,
+          "audioEnd": 168.96,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 51,
+          "sourceTime": 169.88,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 169.7,
+          "audioEnd": 172.56,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 52,
+          "sourceTime": 172.55,
+          "sourceText": "我宁愿 永远都 笨又傻",
+          "audioStart": 172.56,
+          "audioEnd": 175.1,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 53,
+          "sourceTime": 174.99,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 175.1,
+          "audioEnd": 177.64,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 54,
+          "sourceTime": 177.59,
+          "sourceText": "长大后 我就会 失去他",
+          "audioStart": 177.64,
+          "audioEnd": 180.24,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 55,
+          "sourceTime": 180.22,
+          "sourceText": "我深爱的他 深爱我的他",
+          "audioStart": 180.24,
+          "audioEnd": 182.94,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 56,
+          "sourceTime": 182.72,
+          "sourceText": "怎么会爱上别个她",
+          "audioStart": 182.94,
+          "audioEnd": 186.2,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 57,
+          "sourceTime": 187.24,
+          "sourceText": "让我们回去从前好不好",
+          "audioStart": 188.32,
+          "audioEnd": 190.96,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 58,
+          "sourceTime": 191.32,
+          "sourceText": "天真愚蠢快乐美好",
+          "audioStart": 190.96,
+          "audioEnd": 196.8,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 59,
+          "sourceTime": 197.85,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 198.08,
+          "audioEnd": 200.9,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 60,
+          "sourceTime": 201.08,
+          "sourceText": "长大后 世界就 没童话",
+          "audioStart": 200.9,
+          "audioEnd": 203.48,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 61,
+          "sourceTime": 203.53,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 203.48,
+          "audioEnd": 206.1,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 62,
+          "sourceTime": 206.11,
+          "sourceText": "我宁愿 永远都 笨又傻",
+          "audioStart": 206.1,
+          "audioEnd": 208.56,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 63,
+          "sourceTime": 208.55,
+          "sourceText": "我不想 我不想 不想长大",
+          "audioStart": 208.56,
+          "audioEnd": 211.2,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 64,
+          "sourceTime": 211.12,
+          "sourceText": "长大后 我就会 失去他",
+          "audioStart": 211.2,
+          "audioEnd": 213.82,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 65,
+          "sourceTime": 213.63,
+          "sourceText": "我深爱的他 深爱我的他",
+          "audioStart": 213.82,
+          "audioEnd": 216.46,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 66,
+          "sourceTime": 216.49,
+          "sourceText": "怎么会 爱上别个她",
+          "audioStart": 216.46,
+          "audioEnd": 219.8,
+          "similarity": 0.9333333333333333,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

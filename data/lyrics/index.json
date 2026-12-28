@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T04:17:51.664Z",
-  "expected": 488,
-  "processed": 488,
+  "generatedAt": "2026-12-28T03:00:22.852Z",
+  "expected": 509,
+  "processed": 509,
   "matchCounts": {
-    "candidate_review_required": 71,
-    "matched": 394,
-    "no_timed_lyrics": 5,
+    "candidate_review_required": 74,
+    "matched": 410,
+    "no_timed_lyrics": 6,
     "not_found": 1,
-    "version_review_required": 17
+    "version_review_required": 18
   },
   "alignmentCounts": {
     "anchor_not_found": 55,
     "asr_consistent_draft": 1,
-    "asr_local_section_candidate": 355,
-    "pending_asr": 51,
+    "asr_local_section_candidate": 373,
+    "pending_asr": 52,
     "spotcheck_review_required": 2,
-    "unavailable": 7,
-    "version_review_required": 17
+    "unavailable": 8,
+    "version_review_required": 18
   },
-  "withAudio": 487,
-  "withTimedSource": 482,
+  "withAudio": 508,
+  "withTimedSource": 502,
   "humanVerified": 0,
   "syncReady": 0,
   "notes": [
@@ -29,11 +29,11 @@
     "Pending, wrong-language and ambiguous versions must never be rendered as verified synchronized lyrics",
     "withTimedSource includes unresolved candidates and version-review sources; use workMatched for accepted work-level matches"
   ],
-  "workMatched": 394,
-  "unresolvedTimedSources": 88,
+  "workMatched": 410,
+  "unresolvedTimedSources": 92,
   "asrConsistentDrafts": 1,
   "scope": "current catalog + built-in derivatives; excludes browser-local imports",
-  "count": 488,
+  "count": 509,
   "tracks": [
     {
       "key": "derivative-1101",
@@ -4346,6 +4346,66 @@
       "audioSha256": "01bc182d2a3d13d80c4e854962b0769e992fee9519db7ab0e0b7d13f11fd13b6"
     },
     {
+      "key": "song-474",
+      "songId": 474,
+      "songName": "几分造作",
+      "path": "tracks/song-474.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 2664420449,
+      "audioSha256": "3ce01e1fe73271839676d435a3caee924d7f0323901e580f70cf3611bb494abb"
+    },
+    {
+      "key": "song-475",
+      "songId": 475,
+      "songName": "恋爱语音导航",
+      "path": "tracks/song-475.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1804552399,
+      "audioSha256": "7e6659b1177aee226ffae3b9dd78154727bca740e576deed3f208910e7597742"
+    },
+    {
+      "key": "song-476",
+      "songId": 476,
+      "songName": "光年之外",
+      "path": "tracks/song-476.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 449818741,
+      "audioSha256": "490ac674475388c84300ceb48ba004a4700e5a2e46dae122df11479e23cb0bb4"
+    },
+    {
+      "key": "song-477",
+      "songId": 477,
+      "songName": "一等情事",
+      "path": "tracks/song-477.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1846565957,
+      "audioSha256": "ca165e2f1762b277b25973130f29c092df03356dea6842955430568bc96e66fe"
+    },
+    {
+      "key": "song-478",
+      "songId": 478,
+      "songName": "日不落",
+      "path": "tracks/song-478.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 209643,
+      "audioSha256": "55404af1f8650b20f3b22ed93a93f27cb26e60512b4081c2f344e1ffb9258396"
+    },
+    {
+      "key": "song-479",
+      "songId": 479,
+      "songName": "听海",
+      "path": "tracks/song-479.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 3320620949,
+      "audioSha256": "41aefca1af2b86007d86d84ae273fecdcdb46c9a0629816d10fa43372ed67481"
+    },
+    {
       "key": "song-48",
       "songId": 48,
       "songName": "雨爱",
@@ -4356,6 +4416,106 @@
       "audioSha256": "fd58b944227a1cc50a146ba3107c6bde2152532f97f0908df4da3252d5d1bc29"
     },
     {
+      "key": "song-480",
+      "songId": 480,
+      "songName": "这世界那么多人",
+      "path": "tracks/song-480.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1842025914,
+      "audioSha256": "1ceafc07e6b601671107748e923bb440923c10f615db3c797f76d12dac8ddfdb"
+    },
+    {
+      "key": "song-481",
+      "songId": 481,
+      "songName": "宠爱",
+      "path": "tracks/song-481.json",
+      "matchStatus": "candidate_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 1410381512,
+      "audioSha256": "0d216299a49d99b3fd901930704e62869c10e6d4aea21468a94248c2a251517d"
+    },
+    {
+      "key": "song-482",
+      "songId": 482,
+      "songName": "不想长大",
+      "path": "tracks/song-482.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 375381,
+      "audioSha256": "c1b731d192dd5bae34c7f8049cb0ca0789ee34c9d1bb23593216d00f0a4c7e4d"
+    },
+    {
+      "key": "song-483",
+      "songId": 483,
+      "songName": "春暖花开",
+      "path": "tracks/song-483.json",
+      "matchStatus": "candidate_review_required",
+      "alignmentStatus": "pending_asr",
+      "sourceId": 337112,
+      "audioSha256": "4ce8f06f07cd687e43fa8a0e0e63e8ada942821335740a6d5da9cf9780485e35"
+    },
+    {
+      "key": "song-484",
+      "songId": 484,
+      "songName": "默",
+      "path": "tracks/song-484.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 31473269,
+      "audioSha256": "d96c779a0cf352e6c0497a0ce89c01b92b2b19e08d54f18d52e950f4b47edce6"
+    },
+    {
+      "key": "song-485",
+      "songId": 485,
+      "songName": "尘降",
+      "path": "tracks/song-485.json",
+      "matchStatus": "no_timed_lyrics",
+      "alignmentStatus": "unavailable",
+      "sourceId": 2661334798,
+      "audioSha256": "9beffbcd1e96185524103a8cdff43d0ee0cefb97f97a3585956a2ce30d5205ce"
+    },
+    {
+      "key": "song-486",
+      "songId": 486,
+      "songName": "淋雨一直走",
+      "path": "tracks/song-486.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 25640392,
+      "audioSha256": "d79bcb3756c0c111d5b4b373d477a3cb25e9414df9173dcd83436effa59d928b"
+    },
+    {
+      "key": "song-487",
+      "songId": 487,
+      "songName": "月 feat. ヰ世界情緒",
+      "path": "tracks/song-487.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 2048604695,
+      "audioSha256": "2b258b0779494f132936279485a95f710309cc3297014ae7dd28ba0d1186ed6b"
+    },
+    {
+      "key": "song-488",
+      "songId": 488,
+      "songName": "炉心融解",
+      "path": "tracks/song-488.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 526473118,
+      "audioSha256": "fd8f9b1d9046e1325d7c334a4fe7ed132cae68e7405b8df5b208e8dc957dbc85"
+    },
+    {
+      "key": "song-489",
+      "songId": 489,
+      "songName": "青花瓷",
+      "path": "tracks/song-489.json",
+      "matchStatus": "candidate_review_required",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 259138,
+      "audioSha256": "ed6430cc304434817c300da323ea7e2bdb7c036c652e0f2c10ee8fda90a14281"
+    },
+    {
       "key": "song-49",
       "songId": 49,
       "songName": "世界は恋に落ちている",
@@ -4364,6 +4524,56 @@
       "alignmentStatus": "asr_local_section_candidate",
       "sourceId": 28891491,
       "audioSha256": "5969631361c206e3cb3809900b0d9c4259516e5eb5f6e40a0c1d2bb9a5b7b8c7"
+    },
+    {
+      "key": "song-490",
+      "songId": 490,
+      "songName": "最炫民族风",
+      "path": "tracks/song-490.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 354738,
+      "audioSha256": "0fd5e0702566421cb596696aae3d35e47666fedcda2fa36272e15c5ca1b6e0c1"
+    },
+    {
+      "key": "song-491",
+      "songId": 491,
+      "songName": "愛♡スクリ～ム！",
+      "path": "tracks/song-491.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 2657083161,
+      "audioSha256": "2206b845204705926947c6900d1b3f4df80415802edba5e0dbc4a2c6283cb9f8"
+    },
+    {
+      "key": "song-492",
+      "songId": 492,
+      "songName": "5201314",
+      "path": "tracks/song-492.json",
+      "matchStatus": "version_review_required",
+      "alignmentStatus": "version_review_required",
+      "sourceId": 2091662800,
+      "audioSha256": "5030aa35ba1bf672a6d159668cf151c3021b9e6a6a3b0d72f8c91106ae7c18f3"
+    },
+    {
+      "key": "song-493",
+      "songId": 493,
+      "songName": "YELL",
+      "path": "tracks/song-493.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 718563,
+      "audioSha256": "cff3f34e239edae189091db33d8f49744598767454a187632069519803c17222"
+    },
+    {
+      "key": "song-494",
+      "songId": 494,
+      "songName": "summertime",
+      "path": "tracks/song-494.json",
+      "matchStatus": "matched",
+      "alignmentStatus": "asr_local_section_candidate",
+      "sourceId": 531786301,
+      "audioSha256": "b9be3a4a1d86f1aac9984fad22810d3494a952096aabed0784eedb181bea3888"
     },
     {
       "key": "song-5",

@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "key": "song-477",
+  "songId": 477,
+  "songName": "一等情事",
+  "rowKey": "一等情事",
+  "displaySongName": "一等情事",
+  "artist": "许一鸣",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-18 歌切合集 P8（8 一等情事）",
+  "audio": {
+    "url": "assets/audio/song_477.m4a?v=ca165e2f1762",
+    "sha256": "ca165e2f1762b277b25973130f29c092df03356dea6842955430568bc96e66fe"
+  },
+  "retrievedAt": "2026-12-28T02:27:19.800Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E4%B8%80%E7%AD%89%E6%83%85%E4%BA%8B&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E4%B8%80%E7%AD%89%E6%83%85%E4%BA%8B%20%E8%AE%B8%E4%B8%80%E9%B8%A3&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 1846565957,
+        "name": "一等情事",
+        "artists": [
+          "许一鸣"
+        ],
+        "album": "一等情事",
+        "durationMs": 215552,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2612591079,
+        "name": "一等情事",
+        "artists": [
+          "svcai東雪莲"
+        ],
+        "album": "ai雪莲",
+        "durationMs": 255828,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1908592119,
+        "name": "一等情事",
+        "artists": [
+          "许嘉浩"
+        ],
+        "album": "翻唱合辑",
+        "durationMs": 216113,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3346144867,
+        "name": "一等情事",
+        "artists": [
+          "七水Lena"
+        ],
+        "album": "翻唱合集",
+        "durationMs": 215551,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2611278320,
+        "name": "一等情事",
+        "artists": [
+          "南烛_sy"
+        ],
+        "album": "流行翻唱集",
+        "durationMs": 214181,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3376390681,
+        "name": "一等情事",
+        "artists": [
+          "白晏迟"
+        ],
+        "album": "中翻合辑",
+        "durationMs": 216000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1897778916,
+        "name": "一等情事",
+        "artists": [
+          "宝贝黛妮"
+        ],
+        "album": "一等情事",
+        "durationMs": 215640,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3458277652,
+        "name": "一等情事",
+        "artists": [
+          "我王小桃要上一档"
+        ],
+        "album": "",
+        "durationMs": 240725,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 477,
+      "song_name": "一等情事",
+      "show_as_song_name": "",
+      "display_song_name": "一等情事",
+      "artist": "许一鸣",
+      "artist_search": "许一鸣",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-18 歌切合集 P8（8 一等情事）",
+      "tone": "",
+      "language": "中文",
+      "type": "流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1vRUvzAEEh/?p=8",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-18",
+      "row_key": "一等情事",
+      "key": "song-477",
+      "audio": "assets/audio/song_477.m4a?v=ca165e2f1762"
+    },
+    "sourceId": 1846565957,
+    "sourcePath": "sources/1846565957.json",
+    "sourceUrl": "https://music.163.com/#/song?id=1846565957",
+    "selected": {
+      "id": 1846565957,
+      "name": "一等情事",
+      "artists": [
+        "许一鸣"
+      ],
+      "album": "一等情事",
+      "durationMs": 215552,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 51
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 207.741,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-477",
+      "rowKey": "一等情事",
+      "audioSha256": "ca165e2f1762b277b25973130f29c092df03356dea6842955430568bc96e66fe",
+      "sourceId": 1846565957,
+      "sourceSha256": "5619aea96a5d9f856b6ebbd57b7431a116fd5f058d532fd4ecaf32bf082208ee",
+      "durationSeconds": 207.74075,
+      "humanVerified": false,
+      "evidenceSha256": "f2338213a4a3e1daffc8430f7b277d46a4a965ffc416169d0d42df585e2fcd07",
+      "sections": [
+        {
+          "sourceIndices": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 3,
+          "sourceTime": 18.476,
+          "sourceText": "在哪个车站 会吻别",
+          "audioStart": 15.739999999999998,
+          "audioEnd": 19.18,
+          "similarity": 0.7285714285714286,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 4,
+          "sourceTime": 21.833,
+          "sourceText": "风和玫瑰要分别 才喋喋不休",
+          "audioStart": 19.318045538461536,
+          "audioEnd": 19.368045538461537,
+          "similarity": null,
+          "kind": "interpolated"
+        },
+        {
+          "sourceIndex": 5,
+          "sourceTime": 26.601,
+          "sourceText": "你和我抬眼 看着雪",
+          "audioStart": 24.4,
+          "audioEnd": 27.62,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 6,
+          "sourceTime": 29.669,
+          "sourceText": "等神把谎言 一片片拆碎",
+          "audioStart": 28.32,
+          "audioEnd": 32.02,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 7,
+          "sourceTime": 34.439,
+          "sourceText": "在哪段年岁 会妥协",
+          "audioStart": 32.02,
+          "audioEnd": 35.6,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 37.737,
+          "sourceText": "你慢慢抽离指尖 是一种美学",
+          "audioStart": 35.6,
+          "audioEnd": 40.3,
+          "similarity": 0.9166666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 42.265,
+          "sourceText": "曾将爱扇起 又抛却",
+          "audioStart": 40.3,
+          "audioEnd": 43.72,
+          "similarity": 0.7714285714285715,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 45.707,
+          "sourceText": "留下我 看来路漆黑",
+          "audioStart": 43.72,
+          "audioEnd": 47.38,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 49.523,
+          "sourceText": "在雪山饮雪  听过路风宣泄",
+          "audioStart": 47.38,
+          "audioEnd": 50.52,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 53.34,
+          "sourceText": "听它说起你 收过一束玫瑰",
+          "audioStart": 51.46,
+          "audioEnd": 55.44,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 57.334,
+          "sourceText": "用大雪纷飞 代替我的眼泪",
+          "audioStart": 55.44,
+          "audioEnd": 59.7,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 61.345,
+          "sourceText": "送你春光明媚",
+          "audioStart": 59.7,
+          "audioEnd": 63.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 65.521,
+          "sourceText": "我无坚不摧 将情藏得隐晦",
+          "audioStart": 63.32,
+          "audioEnd": 67.46,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 69.352,
+          "sourceText": "只有那明月 知道过程壮烈",
+          "audioStart": 67.46,
+          "audioEnd": 71.44,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 73.155,
+          "sourceText": "多凄美伤悲 也就自己体会",
+          "audioStart": 72.34,
+          "audioEnd": 75.7,
+          "similarity": 0.8421052631578947,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 77.602,
+          "sourceText": "就像冬天下雪 不算多特别",
+          "audioStart": 76.44,
+          "audioEnd": 80.8,
+          "similarity": 0.8,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 98.622,
+          "sourceText": "在哪个车站 会吻别",
+          "audioStart": 96.18,
+          "audioEnd": 99.5,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 101.81,
+          "sourceText": "风和玫瑰要分别 才喋喋不休",
+          "audioStart": 99.5,
+          "audioEnd": 103.4,
+          "similarity": 0.6363636363636364,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 21,
+          "sourceTime": 106.408,
+          "sourceText": "你和我抬眼 看着雪",
+          "audioStart": 103.94,
+          "audioEnd": 107.54,
+          "similarity": 0.75,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 109.593,
+          "sourceText": "等神把谎言 一片片拆碎",
+          "audioStart": 108.26,
+          "audioEnd": 111.66,
+          "similarity": 0.8888888888888888,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 114.423,
+          "sourceText": "在哪段年岁 会妥协",
+          "audioStart": 111.66,
+          "audioEnd": 115.54,
+          "similarity": 0.625,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 117.676,
+          "sourceText": "你慢慢抽离指尖 是一种美学",
+          "audioStart": 115.54,
+          "audioEnd": 120.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 122.358,
+          "sourceText": "曾将爱扇起 又抛却",
+          "audioStart": 120.3,
+          "audioEnd": 123.24,
+          "similarity": 0.8042553191489362,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 26,
+          "sourceTime": 125.438,
+          "sourceText": "留下我 看来路漆黑",
+          "audioStart": 123.66,
+          "audioEnd": 127.38,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 129.661,
+          "sourceText": "在雪山饮雪  听过路风宣泄",
+          "audioStart": 127.38,
+          "audioEnd": 130.5,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 133.477,
+          "sourceText": "听它说起你 收过一束玫瑰",
+          "audioStart": 131.46,
+          "audioEnd": 135.44,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 137.443,
+          "sourceText": "用大雪纷飞 代替我的眼泪",
+          "audioStart": 135.44,
+          "audioEnd": 139.66,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 141.521,
+          "sourceText": "送你春光明媚",
+          "audioStart": 139.66,
+          "audioEnd": 143.34,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 145.619,
+          "sourceText": "我无坚不摧 将情藏得隐晦",
+          "audioStart": 143.34,
+          "audioEnd": 147.42,
+          "similarity": 0.8419354838709678,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 149.467,
+          "sourceText": "只有那明月 知道过程壮烈",
+          "audioStart": 147.42,
+          "audioEnd": 150.5,
+          "similarity": 0.7,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 153.411,
+          "sourceText": "多凄美伤悲 也就自己体会",
+          "audioStart": 151.44,
+          "audioEnd": 155.72,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 157.678,
+          "sourceText": "就像冬天下雪 不算多特别",
+          "audioStart": 155.72,
+          "audioEnd": 160.78,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 165.363,
+          "sourceText": "听它说起你 收过一束玫瑰",
+          "audioStart": 163.38,
+          "audioEnd": 167.48,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 169.348,
+          "sourceText": "用大雪纷飞 代替我的眼泪",
+          "audioStart": 167.48,
+          "audioEnd": 171.66,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 173.635,
+          "sourceText": "送你春光明媚",
+          "audioStart": 171.66,
+          "audioEnd": 175.4,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 177.431,
+          "sourceText": "我无坚不摧 将情藏得隐晦",
+          "audioStart": 175.4,
+          "audioEnd": 179.48,
+          "similarity": 0.78,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 40,
+          "sourceTime": 181.417,
+          "sourceText": "只有那明月 知道过程壮烈",
+          "audioStart": 179.48,
+          "audioEnd": 182.52,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 41,
+          "sourceTime": 185.431,
+          "sourceText": "多凄美伤悲 也就自己体会",
+          "audioStart": 185.06,
+          "audioEnd": 187.7,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 42,
+          "sourceTime": 189.569,
+          "sourceText": "就像冬天下雪 不算多特别",
+          "audioStart": 187.7,
+          "audioEnd": 192.94,
+          "similarity": 0.8181818181818182,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}

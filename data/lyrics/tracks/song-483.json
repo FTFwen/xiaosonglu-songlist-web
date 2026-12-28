@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "key": "song-483",
+  "songId": 483,
+  "songName": "春暖花开",
+  "rowKey": "春暖花开",
+  "displaySongName": "春暖花开",
+  "artist": "那英",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-18 歌切合集 P15（14 春暖花开）",
+  "audio": {
+    "url": "assets/audio/song_483.m4a?v=4ce8f06f07cd",
+    "sha256": "4ce8f06f07cd687e43fa8a0e0e63e8ada942821335740a6d5da9cf9780485e35"
+  },
+  "retrievedAt": "2026-12-28T02:27:08.596Z",
+  "match": {
+    "status": "candidate_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E6%98%A5%E6%9A%96%E8%8A%B1%E5%BC%80&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E6%98%A5%E6%9A%96%E8%8A%B1%E5%BC%80%20%E9%82%A3%E8%8B%B1&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 337112,
+        "name": "春暖花开",
+        "artists": [
+          "周艳泓"
+        ],
+        "album": "春暖花开",
+        "durationMs": 298293,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 27562354,
+        "name": "春暖花开",
+        "artists": [
+          "李玲玉"
+        ],
+        "album": "闻见李玲玉",
+        "durationMs": 293345,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3425553469,
+        "name": "春暖花开",
+        "artists": [
+          "提米FM"
+        ],
+        "album": "春暖花开",
+        "durationMs": 224679,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1443616876,
+        "name": "春暖花开",
+        "artists": [
+          "新学校合唱团"
+        ],
+        "album": "春暖花开",
+        "durationMs": 171881,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 238954,
+        "name": "春暖花开",
+        "artists": [
+          "黄韵玲"
+        ],
+        "album": "春暖花开",
+        "durationMs": 257586,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1326212787,
+        "name": "春暖花开（活死人版凛冬将至）",
+        "artists": [
+          "活死人",
+          "小精灵",
+          "隆历奇",
+          "喉结蜥蜴",
+          "哀四杏",
+          "法老",
+          "FOX胡天渝"
+        ],
+        "album": "Mixatape vol.1",
+        "durationMs": 272000,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 3362514373,
+        "name": "春暖花开  (Cover 那英)",
+        "artists": [
+          "歌手"
+        ],
+        "album": "",
+        "durationMs": 214935,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      },
+      {
+        "id": 1818820553,
+        "name": "春暖花开去见你",
+        "artists": [
+          "福禄寿FloruitShow"
+        ],
+        "album": "我用什么把你留住",
+        "durationMs": 273187,
+        "titleScore": 0.7,
+        "artistMatch": false,
+        "score": 0.5599999999999999
+      }
+    ],
+    "workQuery": {
+      "song_id": 483,
+      "song_name": "春暖花开",
+      "show_as_song_name": "",
+      "display_song_name": "春暖花开",
+      "artist": "那英",
+      "artist_search": "那英",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-18 歌切合集 P15（14 春暖花开）",
+      "tone": "",
+      "language": "中文",
+      "type": "流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1vRUvzAEEh/?p=15",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-18",
+      "row_key": "春暖花开",
+      "key": "song-483",
+      "audio": "assets/audio/song_483.m4a?v=4ce8f06f07cd"
+    },
+    "sourceId": 337112,
+    "sourcePath": "sources/337112.json",
+    "sourceUrl": "https://music.163.com/#/song?id=337112",
+    "selected": {
+      "id": 337112,
+      "name": "春暖花开",
+      "artists": [
+        "周艳泓"
+      ],
+      "album": "春暖花开",
+      "durationMs": 298293,
+      "titleScore": 1,
+      "artistMatch": false,
+      "score": 0.8
+    },
+    "timedLineCount": 48
+  },
+  "alignment": {
+    "status": "pending_asr",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

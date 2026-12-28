@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "key": "song-492",
+  "songId": 492,
+  "songName": "5201314",
+  "rowKey": "5201314",
+  "displaySongName": "5201314",
+  "artist": "鐘嵐珠（法元明菜）",
+  "language": "日文/中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-20 歌切合集 P1（1 5201314）；分P 另有 P4（5201314（原创版）），合并记在本条。",
+  "audio": {
+    "url": "assets/audio/song_492.m4a?v=5030aa35ba1b",
+    "sha256": "5030aa35ba1bf672a6d159668cf151c3021b9e6a6a3b0d72f8c91106ae7c18f3"
+  },
+  "retrievedAt": "2026-12-28T02:27:24.169Z",
+  "match": {
+    "status": "version_review_required",
+    "queries": [
+      "https://music.163.com/api/search/get?s=5201314&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=5201314%20%E9%90%98%E5%B5%90%E7%8F%A0&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2091662800,
+        "name": "5201314",
+        "artists": [
+          "法元明菜"
+        ],
+        "album": "Fly with You!!",
+        "durationMs": 237813,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 3676772235,
+        "name": "5201314",
+        "artists": [
+          "Y7ii"
+        ],
+        "album": "5201314",
+        "durationMs": 228048,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3677642499,
+        "name": "5201314",
+        "artists": [
+          "Y7ii"
+        ],
+        "album": "5201314",
+        "durationMs": 226560,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 1307789657,
+        "name": "5201314",
+        "artists": [
+          "李艾伦"
+        ],
+        "album": "5201314",
+        "durationMs": 237205,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2162613793,
+        "name": "5201314",
+        "artists": [
+          "浅羽ヒトミ"
+        ],
+        "album": "自分すら愛せるよ",
+        "durationMs": 237923,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2081760147,
+        "name": "5201314",
+        "artists": [
+          "南昌摇滚乐队“哲乐团”"
+        ],
+        "album": "放下容下（新版）",
+        "durationMs": 142027,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2147618992,
+        "name": "5201314",
+        "artists": [
+          "眠铃Neruno"
+        ],
+        "album": "眠声",
+        "durationMs": 239382,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2025314043,
+        "name": "5201314",
+        "artists": [
+          "拖拉机（LJ）"
+        ],
+        "album": "5201314",
+        "durationMs": 198841,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 492,
+      "song_name": "5201314",
+      "show_as_song_name": "",
+      "display_song_name": "5201314",
+      "artist": "鐘嵐珠（法元明菜）",
+      "artist_search": "鐘嵐珠（法元明菜）",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-20 歌切合集 P1（1 5201314）；分P 另有 P4（5201314（原创版）），合并记在本条。",
+      "tone": "",
+      "language": "日文/中文",
+      "type": "LoveLive虹咲、偶像、J-Pop",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV17bUszgEsH/?p=1",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-20",
+      "row_key": "5201314",
+      "key": "song-492",
+      "audio": "assets/audio/song_492.m4a?v=5030aa35ba1b"
+    },
+    "sourceId": 2091662800,
+    "sourcePath": "sources/2091662800.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2091662800",
+    "selected": {
+      "id": 2091662800,
+      "name": "5201314",
+      "artists": [
+        "法元明菜"
+      ],
+      "album": "Fly with You!!",
+      "durationMs": 237813,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 70,
+    "review": {
+      "reason": "Catalog language conflicts with source lyrics; either catalog language or selected lyric edition needs confirmation.",
+      "evidenceUrl": "https://music.163.com/#/song?id=2091662800"
+    }
+  },
+  "alignment": {
+    "status": "version_review_required",
+    "offsetSeconds": null,
+    "humanVerified": false
+  }
+}

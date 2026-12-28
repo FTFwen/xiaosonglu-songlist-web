@@ -2,28 +2,28 @@
 
 此目录是网页歌词功能的数据准备。没有修改网页，没有部署。
 
-共 488/488 条；取得带时间戳来源 482 条；有本地音频 487 条；人工确认 0 条。
+共 509/509 条；取得带时间戳来源 502 条；有本地音频 508 条；人工确认 0 条。
 
-其中作品层面对应 394 条；待核验的时间歌词来源 88 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
+其中作品层面对应 410 条；待核验的时间歌词来源 92 条。上述来源数包含歧义及版本待核验，不能视为同步覆盖率。
 首句及中尾机器检查一致的草稿 1 条；人工听审与可确认上线的同步歌词仍为 0 条。
 
 ## 来源匹配统计
 
-- candidate_review_required: 71
-- matched: 394
-- no_timed_lyrics: 5
+- candidate_review_required: 74
+- matched: 410
+- no_timed_lyrics: 6
 - not_found: 1
-- version_review_required: 17
+- version_review_required: 18
 
 ## 音频校准统计
 
 - anchor_not_found: 55
 - asr_consistent_draft: 1
-- asr_local_section_candidate: 355
-- pending_asr: 51
+- asr_local_section_candidate: 373
+- pending_asr: 52
 - spotcheck_review_required: 2
-- unavailable: 7
-- version_review_required: 17
+- unavailable: 8
+- version_review_required: 18
 
 ## 使用约定
 
@@ -473,8 +473,29 @@
 |song-471|山花寻海树|[网易云 2021166639](https://music.163.com/#/song?id=2021166639)|matched|asr_local_section_candidate|—|
 |song-472|鱼仔|[网易云 479422898](https://music.163.com/#/song?id=479422898)|matched|asr_local_section_candidate|—|
 |song-473|梦与星光的海上|[网易云 524149279](https://music.163.com/#/song?id=524149279)|matched|asr_local_section_candidate|—|
+|song-474|几分造作|[网易云 2664420449](https://music.163.com/#/song?id=2664420449)|matched|asr_local_section_candidate|—|
+|song-475|恋爱语音导航|[网易云 1804552399](https://music.163.com/#/song?id=1804552399)|matched|asr_local_section_candidate|—|
+|song-476|光年之外|[网易云 449818741](https://music.163.com/#/song?id=449818741)|matched|asr_local_section_candidate|—|
+|song-477|一等情事|[网易云 1846565957](https://music.163.com/#/song?id=1846565957)|matched|asr_local_section_candidate|—|
+|song-478|日不落|[网易云 209643](https://music.163.com/#/song?id=209643)|matched|asr_local_section_candidate|—|
+|song-479|听海|[网易云 3320620949](https://music.163.com/#/song?id=3320620949)|matched|asr_local_section_candidate|—|
 |song-48|雨爱|[网易云 316100](https://music.163.com/#/song?id=316100)|matched|pending_asr|—|
+|song-480|这世界那么多人|[网易云 1842025914](https://music.163.com/#/song?id=1842025914)|matched|asr_local_section_candidate|—|
+|song-481|宠爱|[网易云 1410381512](https://music.163.com/#/song?id=1410381512)|candidate_review_required|asr_local_section_candidate|—|
+|song-482|不想长大|[网易云 375381](https://music.163.com/#/song?id=375381)|matched|asr_local_section_candidate|—|
+|song-483|春暖花开|[网易云 337112](https://music.163.com/#/song?id=337112)|candidate_review_required|pending_asr|—|
+|song-484|默|[网易云 31473269](https://music.163.com/#/song?id=31473269)|matched|asr_local_section_candidate|—|
+|song-485|尘降|[网易云 2661334798](https://music.163.com/#/song?id=2661334798)|no_timed_lyrics|unavailable|—|
+|song-486|淋雨一直走|[网易云 25640392](https://music.163.com/#/song?id=25640392)|matched|asr_local_section_candidate|—|
+|song-487|月 feat. ヰ世界情緒|[网易云 2048604695](https://music.163.com/#/song?id=2048604695)|matched|asr_local_section_candidate|—|
+|song-488|炉心融解|[网易云 526473118](https://music.163.com/#/song?id=526473118)|matched|asr_local_section_candidate|—|
+|song-489|青花瓷|[网易云 259138](https://music.163.com/#/song?id=259138)|candidate_review_required|asr_local_section_candidate|—|
 |song-49|世界は恋に落ちている|[网易云 28891491](https://music.163.com/#/song?id=28891491)|matched|asr_local_section_candidate|—|
+|song-490|最炫民族风|[网易云 354738](https://music.163.com/#/song?id=354738)|matched|asr_local_section_candidate|—|
+|song-491|愛♡スクリ～ム！|[网易云 2657083161](https://music.163.com/#/song?id=2657083161)|matched|asr_local_section_candidate|—|
+|song-492|5201314|[网易云 2091662800](https://music.163.com/#/song?id=2091662800)|version_review_required|version_review_required|—|
+|song-493|YELL|[网易云 718563](https://music.163.com/#/song?id=718563)|matched|asr_local_section_candidate|—|
+|song-494|summertime|[网易云 531786301](https://music.163.com/#/song?id=531786301)|matched|asr_local_section_candidate|—|
 |song-5|后来|[网易云 254574](https://music.163.com/#/song?id=254574)|matched|asr_local_section_candidate|—|
 |song-50|蜜月アン・ドゥ・トロワ|[网易云 29133426](https://music.163.com/#/song?id=29133426)|matched|asr_local_section_candidate|0.2|
 |song-51|君色に染まる|[网易云 39443782](https://music.163.com/#/song?id=39443782)|matched|asr_local_section_candidate|—|

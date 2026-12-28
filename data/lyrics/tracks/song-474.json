@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "key": "song-474",
+  "songId": 474,
+  "songName": "几分造作",
+  "rowKey": "几分造作",
+  "displaySongName": "几分造作",
+  "artist": "泠鸢yousa",
+  "language": "中文",
+  "derivative": false,
+  "edition": "",
+  "remark": "Mintolu 2026-12-18 歌切合集 P2（2 几分造作）",
+  "audio": {
+    "url": "assets/audio/song_474.m4a?v=3ce01e1fe732",
+    "sha256": "3ce01e1fe73271839676d435a3caee924d7f0323901e580f70cf3611bb494abb"
+  },
+  "retrievedAt": "2026-12-28T02:27:10.786Z",
+  "match": {
+    "status": "matched",
+    "queries": [
+      "https://music.163.com/api/search/get?s=%E5%87%A0%E5%88%86%E9%80%A0%E4%BD%9C&type=1&limit=20&offset=0",
+      "https://music.163.com/api/search/get?s=%E5%87%A0%E5%88%86%E9%80%A0%E4%BD%9C%20%E6%B3%A0%E9%B8%A2yousa&type=1&limit=20&offset=0"
+    ],
+    "candidates": [
+      {
+        "id": 2664420449,
+        "name": "几分造作",
+        "artists": [
+          "泠鸢yousa"
+        ],
+        "album": "自下而向上生",
+        "durationMs": 238348,
+        "titleScore": 1,
+        "artistMatch": true,
+        "score": 1
+      },
+      {
+        "id": 2665584236,
+        "name": "几分造作",
+        "artists": [
+          "月上逸影"
+        ],
+        "album": "与鸟有关",
+        "durationMs": 239000,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 3324244569,
+        "name": "几分造作",
+        "artists": [
+          "羲和_Xhe"
+        ],
+        "album": "羲和的翻唱小曲库",
+        "durationMs": 241408,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2666027330,
+        "name": "几分造作",
+        "artists": [
+          "Tanble衍生"
+        ],
+        "album": "2025翻唱合集",
+        "durationMs": 238990,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2666526212,
+        "name": "几分造作",
+        "artists": [
+          "L.丽人坊"
+        ],
+        "album": "抖音网红歌曲131",
+        "durationMs": 168731,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2666203719,
+        "name": "几分造作",
+        "artists": [
+          "Ssstar"
+        ],
+        "album": "抖音最为推荐的歌曲128",
+        "durationMs": 135232,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2666522095,
+        "name": "几分造作",
+        "artists": [
+          "MC小小志"
+        ],
+        "album": "2024超好听的爆火歌曲【74】",
+        "durationMs": 161906,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      },
+      {
+        "id": 2666203016,
+        "name": "几分造作",
+        "artists": [
+          "一条美人余"
+        ],
+        "album": "抖音推荐热门歌曲115",
+        "durationMs": 135232,
+        "titleScore": 1,
+        "artistMatch": false,
+        "score": 0.8
+      }
+    ],
+    "workQuery": {
+      "song_id": 474,
+      "song_name": "几分造作",
+      "show_as_song_name": "",
+      "display_song_name": "几分造作",
+      "artist": "泠鸢yousa",
+      "artist_search": "泠鸢yousa",
+      "feat_artist": "",
+      "remark": "Mintolu 2026-12-18 歌切合集 P2（2 几分造作）",
+      "tone": "",
+      "language": "中文",
+      "type": "V圈、流行",
+      "identification": "",
+      "display_version": "",
+      "search_name": "",
+      "cut_link": "https://www.bilibili.com/video/BV1vRUvzAEEh/?p=2",
+      "sing_count": 1,
+      "status_labels": "歌回",
+      "last_sing_at": "2026-12-18",
+      "row_key": "几分造作",
+      "key": "song-474",
+      "audio": "assets/audio/song_474.m4a?v=3ce01e1fe732"
+    },
+    "sourceId": 2664420449,
+    "sourcePath": "sources/2664420449.json",
+    "sourceUrl": "https://music.163.com/#/song?id=2664420449",
+    "selected": {
+      "id": 2664420449,
+      "name": "几分造作",
+      "artists": [
+        "泠鸢yousa"
+      ],
+      "album": "自下而向上生",
+      "durationMs": 238348,
+      "titleScore": 1,
+      "artistMatch": true,
+      "score": 1
+    },
+    "timedLineCount": 40
+  },
+  "alignment": {
+    "status": "asr_local_section_candidate",
+    "offsetSeconds": null,
+    "humanVerified": false,
+    "audioDurationSeconds": 228.967,
+    "liveSectionAlignment": {
+      "schemaVersion": 1,
+      "method": "whole-live-asr+fuzzy-ordered-sections",
+      "model": "whisper-medium",
+      "alignmentAlgorithmVersion": 3,
+      "alignmentGeneratorSha256": "98ba3b64ecd9daf42068638451a8981946309ac2f0279a1887b62658b3bd0585",
+      "key": "song-474",
+      "rowKey": "几分造作",
+      "audioSha256": "3ce01e1fe73271839676d435a3caee924d7f0323901e580f70cf3611bb494abb",
+      "sourceId": 2664420449,
+      "sourceSha256": "d0ae372f67c08d28af375ab06f9211519b36e58ccabd98687f35c3efe01dc4fd",
+      "durationSeconds": 228.967083,
+      "humanVerified": false,
+      "evidenceSha256": "1660b671c24476c37ab9397cbcdb2923bd6676bfcdeb1312ce2cd62b87b9178e",
+      "sections": [
+        {
+          "sourceIndices": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            22,
+            23,
+            24,
+            25,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "sourceIndex": 7,
+          "sourceTime": 31.97,
+          "sourceText": "相伴他的人昨夜梦中来到",
+          "audioStart": 32.14,
+          "audioEnd": 37.78,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 8,
+          "sourceTime": 38.41,
+          "sourceText": "晨起时眉眼带笑",
+          "audioStart": 39.36,
+          "audioEnd": 42,
+          "similarity": 0.7272727272727273,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 9,
+          "sourceTime": 44.76,
+          "sourceText": "念一个人 蘸墨挥毫",
+          "audioStart": 43.96,
+          "audioEnd": 47.56,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 10,
+          "sourceTime": 50.7,
+          "sourceText": "那涟漪 纸上觉察得到",
+          "audioStart": 50.16,
+          "audioEnd": 55,
+          "similarity": 0.8217391304347827,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 11,
+          "sourceTime": 57.54,
+          "sourceText": "花信年岁 枝繁叶茂",
+          "audioStart": 56.76,
+          "audioEnd": 62.38,
+          "similarity": 0.9,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 12,
+          "sourceTime": 63.55,
+          "sourceText": "那腻人的歌 她也爱唱",
+          "audioStart": 62.9,
+          "audioEnd": 69.02,
+          "similarity": 0.7777777777777778,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 13,
+          "sourceTime": 70.42,
+          "sourceText": "明月儿昭昭水中摇",
+          "audioStart": 69.87,
+          "audioEnd": 75.3,
+          "similarity": 0.8608695652173913,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 14,
+          "sourceTime": 76,
+          "sourceText": "捧一汪月色揉碎 化几分烦扰",
+          "audioStart": 75.86,
+          "audioEnd": 82.4,
+          "similarity": 0.6956521739130435,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 15,
+          "sourceTime": 83.19,
+          "sourceText": "豆蔻时描眉 对镜嗔笑",
+          "audioStart": 82.62666666666667,
+          "audioEnd": 87.68,
+          "similarity": 0.850909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 16,
+          "sourceTime": 88.34,
+          "sourceText": "可逢人倚门回首羞怯藏不了",
+          "audioStart": 89.52,
+          "audioEnd": 93.96,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 17,
+          "sourceTime": 96,
+          "sourceText": "啜一杯融雪恼春晓",
+          "audioStart": 96.26,
+          "audioEnd": 100.24,
+          "similarity": 0.7142857142857143,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 18,
+          "sourceTime": 101.52,
+          "sourceText": "提灯看谜面字迹 一遍遍对照",
+          "audioStart": 100.88,
+          "audioEnd": 107.98,
+          "similarity": 0.5833333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 19,
+          "sourceTime": 108.77,
+          "sourceText": "可惜他那时 尚年少",
+          "audioStart": 107.98,
+          "audioEnd": 113.32,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 20,
+          "sourceTime": 113.86,
+          "sourceText": "说不清女儿心事有几分造作",
+          "audioStart": 113.32,
+          "audioEnd": 117.4,
+          "similarity": 0.9090909090909091,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 22,
+          "sourceTime": 134.4,
+          "sourceText": "那原是少年翩翩",
+          "audioStart": 135.06,
+          "audioEnd": 137.26,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 23,
+          "sourceTime": 137.95,
+          "sourceText": "如今迟暮雪鬓霜毛",
+          "audioStart": 137.26,
+          "audioEnd": 140.22,
+          "similarity": 0.8099999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 24,
+          "sourceTime": 141.3,
+          "sourceText": "伴他的人在梦中 枝繁叶茂",
+          "audioStart": 140.42,
+          "audioEnd": 145.98666666666668,
+          "similarity": 0.8542372881355932,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 25,
+          "sourceTime": 147.61,
+          "sourceText": "念一人 蘸墨挥毫",
+          "audioStart": 146.36,
+          "audioEnd": 149.96,
+          "similarity": 0.8099999999999999,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 27,
+          "sourceTime": 153.92,
+          "sourceText": "那腻人的歌 她也唱",
+          "audioStart": 153.4,
+          "audioEnd": 156.78,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 28,
+          "sourceTime": 159.98,
+          "sourceText": "明月儿昭昭水中摇",
+          "audioStart": 160.34,
+          "audioEnd": 164.84,
+          "similarity": 0.6666666666666666,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 29,
+          "sourceTime": 165.56,
+          "sourceText": "捧一汪月色揉碎 化几分烦扰",
+          "audioStart": 165.44,
+          "audioEnd": 171.46,
+          "similarity": 0.782608695652174,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 30,
+          "sourceTime": 172.8,
+          "sourceText": "豆蔻时描眉 对镜嗔笑",
+          "audioStart": 172.04,
+          "audioEnd": 177.23333333333335,
+          "similarity": 0.675,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 31,
+          "sourceTime": 178.01,
+          "sourceText": "可逢人倚门回首羞怯藏不了",
+          "audioStart": 179.08,
+          "audioEnd": 182.88,
+          "similarity": 0.6,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 32,
+          "sourceTime": 185.55,
+          "sourceText": "啜一杯融雪恼春晓",
+          "audioStart": 185.56,
+          "audioEnd": 189.86,
+          "similarity": 0.5714285714285714,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 33,
+          "sourceTime": 191.2,
+          "sourceText": "提灯看谜面字迹 一遍遍对照",
+          "audioStart": 190.4,
+          "audioEnd": 197.46,
+          "similarity": 0.8735294117647059,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 34,
+          "sourceTime": 198.4,
+          "sourceText": "可惜他那时 尚年少",
+          "audioStart": 197.46,
+          "audioEnd": 202.84,
+          "similarity": 0.875,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 35,
+          "sourceTime": 203.6,
+          "sourceText": "说不清女儿心事有几分造作",
+          "audioStart": 203.42,
+          "audioEnd": 208.78,
+          "similarity": 0.9565217391304348,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 36,
+          "sourceTime": 209.86,
+          "sourceText": "何时了",
+          "audioStart": 208.78,
+          "audioEnd": 211,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 37,
+          "sourceTime": 211.86,
+          "sourceText": "描眉是为盼一人",
+          "audioStart": 211.98,
+          "audioEnd": 214.12,
+          "similarity": 0.8333333333333334,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 38,
+          "sourceTime": 214.58,
+          "sourceText": "提灯是为等一人",
+          "audioStart": 214.12,
+          "audioEnd": 217.3,
+          "similarity": 1,
+          "kind": "observed"
+        },
+        {
+          "sourceIndex": 39,
+          "sourceTime": 217.98,
+          "sourceText": "烦扰是为念一人",
+          "audioStart": 217.3,
+          "audioEnd": 220.54,
+          "similarity": 0.8571428571428571,
+          "kind": "observed"
+        }
+      ],
+      "caveat": "Automatic local candidate with observed and bounded interpolated lines. A valid shared offset takes precedence."
+    }
+  }
+}
