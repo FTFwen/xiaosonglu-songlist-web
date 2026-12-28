@@ -16,6 +16,9 @@ SYNC = TOOLS_DIR / "sync_song_audio_assets.py"
 sys.path.insert(0, str(TOOLS_DIR))
 import download_song_cut_audio as download_tool  # noqa: E402
 import ingest_song_cut_audio as ingest_tool  # noqa: E402
+import sync_latest_performance_audio as sync_latest_tool  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+from unittest.mock import patch  # noqa: E402
 
 
 def m4a(payload: bytes) -> bytes:
@@ -232,6 +235,84 @@ class SongAudioPipelineTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("collides with existing asset", result.stderr)
         self.assertFalse((root / "assets" / "audio" / "song_2.m4a").exists())
+
+    def test_fetch_cut_handles_non_utf8_subprocess_output(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            yt_dlp = root / "fake_yt_dlp.py"
+            yt_dlp.write_text(
+                "import sys\n"
+                "from pathlib import Path\n"
+                "sys.stdout.buffer.write(b'prefix \\xb0\\xa1 suffix\\n')\n"
+                "sys.stderr.buffer.write(b'warn \\x80\\xff\\n')\n"
+                "dest = Path(sys.argv[-2])\n"
+                "dest.write_bytes(b'\\x00\\x00\\x00\\x18ftypM4A ok')\n",
+                encoding="utf-8",
+            )
+            dest = root / "out.m4a"
+            args = SimpleNamespace(
+                root=str(root),
+                yt_dlp="fake_yt_dlp.py",
+                ffmpeg_dir="tools/ffmpeg",
+                cookies_file="",
+                timeout_seconds=30,
+            )
+            real_run = subprocess.run
+
+            def run_via_python(command, *pargs, **kwargs):
+                return real_run([sys.executable, *command], *pargs, **kwargs)
+
+            with patch.object(sync_latest_tool.subprocess, "run", side_effect=run_via_python):
+                ok = sync_latest_tool.fetch_cut(args, "https://www.bilibili.com/video/BV1test/?p=1", dest)
+            self.assertTrue(ok)
+            self.assertTrue(dest.is_file())
+
+    def test_replace_group_skips_cut_much_shorter_than_existing(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            existing = root / "assets" / "audio" / "song_51.m4a"
+            existing.parent.mkdir(parents=True)
+            existing.write_bytes(m4a(b"existing-full"))
+            args = SimpleNamespace(
+                root=str(root),
+                yt_dlp="tools/yt-dlp/yt-dlp.exe",
+                ffmpeg_dir="tools/ffmpeg",
+                cookies_file="",
+                timeout_seconds=30,
+                duration_tolerance=0.05,
+            )
+            group = {
+                "date": "2026-12-20",
+                "liveId": "BV17bUszgEsH",
+                "title": "test",
+                "songs": [{
+                    "key": "我的歌",
+                    "song": "我的歌",
+                    "segmentIndex": 3,
+                    "cutUrl": "https://www.bilibili.com/video/BV17bUszgEsH/?p=3",
+                    "cutBvid": "BV17bUszgEsH",
+                    "audioTarget": "assets/audio/song_51.m4a",
+                    "expectedSeconds": None,
+                    "previousDate": "2026-10-01",
+                }],
+            }
+
+            def fake_fetch(_args, _url, dest):
+                dest.write_bytes(m4a(b"short-cut"))
+                return True
+
+            def fake_probe(_ffmpeg_dir, path):
+                return 94.0 if ".scratch_" in path.name else 234.6
+
+            with patch.object(sync_latest_tool, "fetch_cut", side_effect=fake_fetch), \
+                 patch.object(sync_latest_tool, "probe_duration", side_effect=fake_probe):
+                prepared, skipped = sync_latest_tool.replace_group(args, group)
+
+            self.assertEqual(prepared, [])
+            self.assertEqual(len(skipped), 1)
+            self.assertIn("much shorter than existing", skipped[0]["reason"])
+            live_dir = root / sync_latest_tool.SOURCE_REL / "BV17bUszgEsH"
+            self.assertEqual(list(live_dir.glob(".scratch_*.m4a")), [])
 
 
 if __name__ == "__main__":

@@ -150,7 +150,7 @@ def probe_duration(ffmpeg_dir, path):
         result = subprocess.run(
             [str(tool), "-v", "error", "-show_entries", "format=duration",
              "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
-            capture_output=True, text=True, timeout=120, check=False,
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, check=False,
         )
     except (OSError, subprocess.SubprocessError):
         return None
@@ -175,8 +175,10 @@ def fetch_cut(args, cut_url, destination):
     ]
     if args.cookies_file:
         command[1:1] = ["--cookies", args.cookies_file]
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
     try:
         result = subprocess.run(command, capture_output=True, text=True,
+                                encoding="utf-8", errors="replace", env=env,
                                 timeout=args.timeout_seconds, check=False)
     except (OSError, subprocess.SubprocessError):
         return False
@@ -255,6 +257,16 @@ def replace_group(args, group):
             })
             scratch.unlink(missing_ok=True)
             continue
+        elif measured:
+            existing_target = Path(args.root) / song["audioTarget"]
+            existing_measured = probe_duration(Path(args.root) / args.ffmpeg_dir, existing_target)
+            if existing_measured and measured < existing_measured * 0.6:
+                skipped.append({
+                    "song": song["song"],
+                    "reason": f"cut {measured:.0f}s is much shorter than existing {existing_measured:.0f}s",
+                })
+                scratch.unlink(missing_ok=True)
+                continue
         final = live_dir / f"{part:02d}_{safe_stem(song['song'])}.m4a"
         scratch.replace(final)
         song.update({
@@ -322,7 +334,7 @@ def run_ingest(args, group, prepared):
     ]
     for spec in specs:
         command.extend(["--reviewed-source-spec", spec])
-    result = subprocess.run(command, capture_output=True, text=True, check=False)
+    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
     if result.returncode != 0:
         tail = (result.stderr or result.stdout or "").strip().splitlines()[-3:]
         return None, " | ".join(tail)
@@ -347,7 +359,7 @@ def adopt_baseline(args, replaced):
     ]
     for spec in specs:
         command.extend(["--adopt-spec", spec])
-    return subprocess.run(command, capture_output=True, text=True, check=False).returncode
+    return subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False).returncode
 
 
 def main(argv=None):

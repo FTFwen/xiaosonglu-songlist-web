@@ -74,7 +74,11 @@ try {
     if (Test-Path -LiteralPath $audioSyncScript) {
         $syncStdout = Join-Path $env:TEMP "xsl-audio-sync-$PID.out"
         $syncStderr = Join-Path $env:TEMP "xsl-audio-sync-$PID.err"
+        $savedSyncPythonIoEncoding = $env:PYTHONIOENCODING
+        $savedSyncPythonUtf8 = $env:PYTHONUTF8
         try {
+            $env:PYTHONIOENCODING = 'utf-8'
+            $env:PYTHONUTF8 = '1'
             $syncArgs = @($audioSyncScript, '--root', $rootPath)
             # Cookie file only feeds the audio download; keeping it out of the
             # child pipeline arguments avoids tripping the "song-cut paths
@@ -93,6 +97,8 @@ try {
         } catch {
             $output.Add("[audio-sync] WARNING: could not run audio replacement: $($_.Exception.Message)")
         } finally {
+            if ($null -eq $savedSyncPythonIoEncoding) { Remove-Item Env:PYTHONIOENCODING -ErrorAction SilentlyContinue } else { $env:PYTHONIOENCODING = $savedSyncPythonIoEncoding }
+            if ($null -eq $savedSyncPythonUtf8) { Remove-Item Env:PYTHONUTF8 -ErrorAction SilentlyContinue } else { $env:PYTHONUTF8 = $savedSyncPythonUtf8 }
             foreach ($path in @($syncStdout, $syncStderr)) { if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force -ErrorAction SilentlyContinue } }
         }
     } else {

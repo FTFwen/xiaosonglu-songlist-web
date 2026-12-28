@@ -20,19 +20,17 @@
 # 只发现，不写文件
 node scripts/scan_unrecorded_lives.mjs
 
-# 抓取所有未处理的完整合并场次，生成候选并更新状态
+# 抓取所有未收录的 B 站歌切合集，生成候选并更新状态
 node scripts/scan_unrecorded_lives.mjs --write
 ```
 
-扫描时频道列表每轮只请求一次；基线当天仍会纳入候选，再按 liveId 判断是否已经完成，避免漏掉同日多场。写入模式持有本地锁，同一时刻只有一个扫描器；分页状态先写 evidence artifact、再写 ingestion state。扫描规则：只取 `payloadKind === 1` 的 `payload.rawText`；歌词证据为 `【】［］「」『』` 包围、去标点后长度至少 4 的弹幕；相邻歌词弹幕间隔超过 150 秒时开启新候选段。ASCII `[表情]` 不会被误判为歌词。
+扫描来源说明（2026-12-24 起）：第三方弹幕归档站 `danmakus.com` / `api.ukamnads.icu` 已于 2026-12 永久停服（API 长期返回 HTTP 521/530）。现行 `scan_unrecorded_lives.mjs` 改为轮询 B 站公开歌切合集接口（默认 `Mintolu` / `mid=361336437` 的「合集·小松绿完整歌切合集」`season_id=9727175`），并辅以小松绿官方回放列表（`mid=1891335475` / `series_id=5157111`）做场次对照与弱提示（仅输出于 `recentOfficialReplaysWithoutCut`，不影响退出码）。
 
-弹幕来源说明（2026-11-23 起）：danmakus.com 已经取代旧的 `ukamnads.icu` 分页接口，旧地址 `https://ukamnads.icu/api/v3/lives/<liveId>/danmakus` 现在恒定返回 503。现行取数走单次快照 `https://api.ukamnads.icu/api/v3/lives/<liveId>/full?include=extra&includeEnter=false`，响应是 MessagePack 编码的 `[channel, live, extra]`，其中 `extra = [baseTimestamp, actors, emoticons, records]`，每条 record 为 `[deltaMs, type, actorIndex, uploadAccountId, subtype, payload]`，时间戳按 `deltaMs` 累加得到。只有 `subtype === 1` 是文本弹幕（礼物、舰长、录制开始等都不计入），`scripts/lib/msgpack.mjs` 负责解码（零依赖）。因此一次请求就能拿到整场去重后的完整弹幕，`checkpoint` 恒为 `complete: true`，中断后重跑即可。频道列表接口同步改为 `https://api.ukamnads.icu/api/v2/channel?uId=1891335475`（参数名是 `uId`，不要加 `maxLives`，否则 `hasMoreLives` 会变 true 只返回一页）。
+扫描时按 `ingestion_state.json`、`replay_song_segments.json`（`replay_id` / `cut_link`）及 `song_cut_index.json`（`clip_bvid` / `clip_url`）中的 BVID 与 `baselineDate` 去重；未收录合集通过 `/x/web-interface/view` 拉取分 P 清单，原子写入 `data/xiaosonglu/_candidate_YYYY-MM-DD_BV....json`（`source: "bilibili-song-cut-collection"`），并在 `ingestion_state.json` 中记为 `review-needed`（退出码 `3`，无分 P 时记为 `no-songs`）。写入模式持有本地锁，同一时刻只有一个扫描器；B 站接口非 `code === 0`（如风控 `-352` / `-412`）或请求异常时会以退出码 `1` 显式失败，不会被误判为当天无新歌。
 
-此外还有第二条证据通道「唱歌反应窗口」（2026-09-17 直播实际唱歌但观众未刷括号歌词后引入）：在 420 秒滑动窗口内，若出现至少 1 个唱歌动作关键词（唱歌了/开口/跟唱/安可/点歌等）且去重后动作+好评关键词合计至少 3 种（好听/天籁/原唱/声线等），则生成 `kind: "reaction"` 的候选段供人工复核。单纯的好评刷屏没有动作词不会触发。两个通道都可以用参数收紧或关闭：`--minimum-length`（恢复旧严格长度）、`--reaction-min-patterns`、`--reaction-window-seconds`、`--no-reaction`。
+历史离线弹幕脚本（`fetch_live_danmaku.mjs` 与 `cluster_lyrics.mjs`）仍保留用于复核既有 `_danmaku_*.json` 缓存和单元测试：若对已有的完整历史弹幕 artifact 复跑聚类，可使用 `scripts/cluster_lyrics.mjs --input data/xiaosonglu/_danmaku_*.json`（仅读取本地缓存，不会请求外部弹幕接口），再用 `record_live_review.mjs` 更新复核记录。
 
-对已扫描但仍在 `review-needed` 的场次，可在其弹幕 artifact 完整时用 `scripts/cluster_lyrics.mjs --input data/xiaosonglu/_danmaku_*.json` 以当前规则重新生成候选文件（artifact 会被直接复用，不会请求弹幕接口），再用 `record_live_review.mjs` 更新复核记录。
-
-零候选场次会自动记为 `no-songs`。有候选的场次记为 `review-needed`，必须结合上下文、可信歌切标题和必要的歌词检索复核；不要仅凭单条歌词臆测歌名。
+零候选场次会自动记为 `no-songs`。有候选的场次记为 `review-needed`，必须结合上下文、可信歌切标题和必要的歌词检索复核；不要仅凭单条歌词或未经核对的分 P 标题臆测歌名。
 
 复核后记录决定：
 

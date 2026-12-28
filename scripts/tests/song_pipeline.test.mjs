@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { clusterLyrics, lyricBody } from '../cluster_lyrics.mjs';
 import { fetchLiveDanmaku } from '../fetch_live_danmaku.mjs';
 import { encodeMsgpack } from '../lib/msgpack.mjs';
-import { discoverFromLives } from '../scan_unrecorded_lives.mjs';
+import { buildCutCollectionCandidate, discoverFromCutCollections, discoverFromLives, extractLiveTitle, parseLiveDateFromTitle, suggestSongNameFromPart } from '../scan_unrecorded_lives.mjs';
 import { upsertLiveState } from '../lib/ingestion-state.mjs';
 import { collectSameNameReviews, mergeLiveImportEvidence } from '../import_curated_songs.mjs';
 import { buildDerivedData, canonicalizeBilibiliCutUrl, getNonCanonicalTypeTags, importCuratedBatch, normalizeLanguageTag, normalizeTypeTags, performanceKey, validateCuts, validateSegments, validateTypeTagRegistry } from '../lib/song-data.mjs';
@@ -670,4 +670,109 @@ test('danmaku fetch decodes the full MessagePack archive, dedupes text records a
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test('parseLiveDateFromTitle parses standard, compact 3-digit and fallback pubdate dates', () => {
+  assert.equal(parseLiveDateFromTitle('【小松绿Viridis】20261223歌切合集 绿神归来！', 1798040407), '2026-12-23');
+  assert.equal(parseLiveDateFromTitle('【小松绿Viridis】2026-12-20 歌切', 1797784399), '2026-12-20');
+  assert.equal(parseLiveDateFromTitle('2026年12月4日 唱点忘川风华录', 1796385600), '2026-12-04');
+  assert.equal(parseLiveDateFromTitle('【小松绿Viridis】2026 124 歌切合集 唱点忘川风华录', Date.parse('2026-12-04T16:00:00Z') / 1000), '2026-12-04');
+  assert.equal(parseLiveDateFromTitle('没有日期的标题', Date.parse('2026-12-23T15:40:07Z') / 1000), '2026-12-23');
+});
+
+test('discoverFromCutCollections filters recorded BVIDs, retries fetch-error and surfaces pendingReview', () => {
+  const pub = Math.floor(Date.parse('2026-12-20T12:00:00Z') / 1000);
+  const archives = [
+    { bvid: 'BV1old0000001', title: '【小松绿Viridis】20260901歌切合集', pubdate: Math.floor(Date.parse('2026-09-01T12:00:00Z') / 1000) },
+    { bvid: 'BV1state00001', title: '【小松绿Viridis】20261204歌切合集', pubdate: pub },
+    { bvid: 'BV1replay0001', title: '【小松绿Viridis】20261205歌切合集', pubdate: pub },
+    { bvid: 'BV1cutlink001', title: '【小松绿Viridis】20261206歌切合集', pubdate: pub },
+    { bvid: 'BV1cutidx0001', title: '【小松绿Viridis】20261207歌切合集', pubdate: pub },
+    { bvid: 'BV1review0001', title: '【小松绿Viridis】20261218歌切合集', pubdate: pub },
+    { bvid: 'BV1retry00001', title: '【小松绿Viridis】20261220歌切合集', pubdate: pub },
+    { bvid: 'BV1brandnew01', title: '【小松绿Viridis】20261223歌切合集', pubdate: pub + 86_400 },
+  ];
+  const state = {
+    baselineDate: '2026-09-03',
+    processedLives: [
+      { liveId: 'cut-2026-12-04-BV1state00001', decision: 'imported' },
+      { liveId: 'cut-2026-12-18-BV1review0001', decision: 'review-needed' },
+      { liveId: 'cut-2026-12-20-BV1retry00001', decision: 'fetch-error' },
+    ],
+  };
+  const segmentsDocument = {
+    segments: [
+      segment('2026-12-05', '歌甲', { replay_id: 'BV1replay0001' }),
+      segment('2026-12-06', '歌乙', { replay_id: 'live:abc', cut_link: 'https://www.bilibili.com/video/BV1cutlink001/?p=2' }),
+    ],
+  };
+  const cutsDocument = {
+    items: [
+      { clip_bvid: 'BV1cutidx0001', clip_url: 'https://www.bilibili.com/video/BV1cutidx0001/?p=1' },
+    ],
+  };
+  const found = discoverFromCutCollections({ archives, state, segmentsDocument, cutsDocument });
+  assert.deepEqual(found.unrecorded.map(item => item.bvid), ['BV1retry00001', 'BV1brandnew01']);
+  assert.deepEqual(found.pendingReview.map(item => item.liveId), ['cut-2026-12-18-BV1review0001']);
+});
+
+test('buildCutCollectionCandidate extracts stream title, preserves numeric song names and builds page URLs', () => {
+  assert.equal(suggestSongNameFromPart('1 迂回步／南北'), '迂回步／南北');
+  assert.equal(suggestSongNameFromPart('1 5201314'), '5201314');
+  assert.equal(suggestSongNameFromPart('5201314（原创版）'), '5201314（原创版）');
+  assert.equal(suggestSongNameFromPart('18岁'), '18岁');
+
+  assert.equal(
+    extractLiveTitle({
+      collectionTitle: '【小松绿Viridis】20261223歌切合集 绿神归来！',
+      desc: '20261223 平静的夜晚\n小松绿Viridis',
+      officialReplays: [{ title: '【直播回放】别的标题 2026年12月23日20点场' }],
+    }),
+    '平静的夜晚',
+  );
+  assert.equal(
+    extractLiveTitle({
+      collectionTitle: '【小松绿Viridis】20261223歌切合集 绿神归来！',
+      desc: '无日期描述',
+      officialReplays: [{ title: '【直播回放】平静的夜晚 2026年12月23日20点场' }],
+    }),
+    '平静的夜晚',
+  );
+  assert.equal(
+    extractLiveTitle({
+      collectionTitle: '【小松绿Viridis】20261223歌切合集 绿神归来！',
+      desc: '',
+      officialReplays: [],
+    }),
+    '【小松绿Viridis】20261223歌切合集 绿神归来！',
+  );
+
+  const pubdate = Date.parse('2026-12-23T15:40:07Z') / 1000;
+  const candidate = buildCutCollectionCandidate({
+    archive: { bvid: 'BV1puUXzoEc1', title: '【小松绿Viridis】20261223歌切合集 绿神归来！', pubdate },
+    detail: {
+      bvid: 'BV1puUXzoEc1',
+      title: '【小松绿Viridis】20261223歌切合集 绿神归来！',
+      desc: '20261223 平静的夜晚\n小松绿Viridis',
+      pubdate,
+      owner: { mid: 361336437, name: 'Mintolu' },
+      pages: [
+        { page: 1, cid: 111, part: '1 5201314', duration: 234 },
+        { page: 2, cid: 222, part: '5201314（原创版）', duration: 231 },
+      ],
+    },
+    officialReplays: [
+      { bvid: 'BV1A2SszQE8r', title: '【直播回放】平静的夜晚 2026年12月23日20点场', pubdate, date: '2026-12-23' },
+    ],
+  });
+  assert.equal(candidate.schemaVersion, 2);
+  assert.equal(candidate.source, 'bilibili-song-cut-collection');
+  assert.equal(candidate.live.liveId, 'cut-2026-12-23-BV1puUXzoEc1');
+  assert.equal(candidate.live.title, '平静的夜晚');
+  assert.equal(candidate.stats.candidateClusters, 2);
+  assert.equal(candidate.stats.pageCount, 2);
+  assert.equal(candidate.pages[0].suggestedSongName, '5201314');
+  assert.equal(candidate.pages[0].cutUrl, 'https://www.bilibili.com/video/BV1puUXzoEc1/?p=1');
+  assert.equal(candidate.pages[1].suggestedSongName, '5201314（原创版）');
+  assert.equal(candidate.pages[1].cutUrl, 'https://www.bilibili.com/video/BV1puUXzoEc1/?p=2');
 });
