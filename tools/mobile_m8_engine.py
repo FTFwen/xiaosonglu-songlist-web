@@ -353,6 +353,59 @@ class _M8Timeline:
         self.notes.append(note)
         return True
 
+    def load_existing_notes(self, items: List[dict]) -> None:
+        """将已通过防撞的既有音符装回时间线，以便安全执行全曲补漏与锚点兜底。"""
+        ordered = sorted(items, key=lambda n: (int(n["timeMs"]), 0 if n.get("type") == "catch" else 1, int(n["lane"])))
+        arc_last: Dict[int, Tuple[int, int, int]] = {}
+        for n in ordered:
+            t = int(n["timeMs"])
+            ln = int(n["lane"])
+            sp = int(n.get("span") or 1)
+            nt = str(n.get("type") or "tap")
+            e = int(n.get("endMs", t)) if nt == "hold" else t
+            cp = dict(n)
+            self.notes.append(cp)
+            if nt == "hold":
+                self.hold_intervals.append((t, e))
+                self.non_catch_notes.append((t, e, ln, ln + sp))
+                self.point_counts[t] = self.point_counts.get(t, 0) + 1
+            elif nt == "catch":
+                l0, l1 = ln, ln + sp
+                arc_id = cp.get("_arc_id")
+                if arc_id is not None and arc_id in arc_last:
+                    pt, pl0, pl1 = arc_last[arc_id]
+                    self.catch_corridors.append((min(t, pt), max(t, pt), min(l0, pl0), max(l1, pl1)))
+                else:
+                    for pt, pl0, pl1 in self.catch_notes:
+                        dt_c = abs(t - pt)
+                        if 0 < dt_c <= 240 and abs(l0 - pl0) <= 2:
+                            self.catch_corridors.append((min(t, pt), max(t, pt), min(l0, pl0), max(l1, pl1)))
+                self.catch_notes.append((t, l0, l1))
+                if arc_id is not None:
+                    arc_last[arc_id] = (t, l0, l1)
+                # 按与 check_m8_max_hands 完全一致的连续链规则合并 [start, end]，防止链中段漏计占指
+                joined_idx = None
+                for ci in range(len(self.catch_chains) - 1, -1, -1):
+                    cs, ce, cl = self.catch_chains[ci]
+                    dt_ch = t - ce
+                    if dt_ch > 240:
+                        continue
+                    if dt_ch >= 0 and abs(ln - cl) <= 2:
+                        joined_idx = ci
+                        break
+                if joined_idx is not None:
+                    cs, _, _ = self.catch_chains[joined_idx]
+                    self.catch_chains[joined_idx] = (cs, t, ln)
+                else:
+                    self.catch_chains.append((t, t, ln))
+            else:
+                self.non_catch_notes.append((t, e, ln, ln + sp))
+                self.point_counts[t] = self.point_counts.get(t, 0) + 1
+            for sub_ln in range(ln, ln + sp):
+                if 0 <= sub_ln < 8:
+                    self.lane_intervals[sub_ln].append((t, e))
+        self._seq = len(self.notes) + 1
+
     def add_catch_arc(
         self,
         start_t: float,
@@ -380,6 +433,7 @@ class _M8Timeline:
         chain_idx = len(self.catch_chains)
         if not self.add_note(l0, t0, "catch", span=span, joins_chain_idx=None, min_gap=36):
             return 0
+        self.notes[-1]["_arc_id"] = chain_idx
         added = 1
         prev_t = t0
         prev_l = l0
@@ -394,6 +448,7 @@ class _M8Timeline:
             if not self.can_add_note(li, ti, "catch", span=span, joins_chain_idx=chain_idx, min_gap=36):
                 break
             if self.add_note(li, ti, "catch", span=span, joins_chain_idx=chain_idx, min_gap=36):
+                self.notes[-1]["_arc_id"] = chain_idx
                 self.catch_corridors.append((prev_t, ti, cmin, cmax))
                 added += 1
                 prev_t, prev_l = ti, li
@@ -590,6 +645,276 @@ def _calibrate_m8_level(
     return lv, round(lv + frac, 1)
 
 
+def _compute_effective_music_bounds(rms: np.ndarray, hop_ms: float, duration_ms: int) -> Tuple[float, float, np.ndarray]:
+    """统一用 500ms 滑动均值 RMS > 0.06 计算有效音乐结尾与平滑包络。"""
+    win = max(1, int(round(500.0 / max(1.0, hop_ms))))
+    if rms.size >= win:
+        kernel = np.ones(win, dtype=np.float32) / float(win)
+        smooth = np.convolve(rms, kernel, mode="same")
+    else:
+        smooth = rms
+    idx60 = np.where(smooth > 0.06)[0]
+    if idx60.size:
+        music_end_ms = float(idx60[-1] * hop_ms)
+    else:
+        nz = np.where(rms > 0.04)[0]
+        music_end_ms = float(nz[-1] * hop_ms) if nz.size else float(max(800, duration_ms - 600))
+    music_end_ms = min(float(duration_ms), max(1000.0, music_end_ms))
+    active_play_end = min(float(duration_ms) - 450.0, max(1200.0, music_end_ms - 120.0))
+    return music_end_ms, active_play_end, smooth
+
+
+def _thin_m8_notes_uniformly(
+    notes: List[dict],
+    target_budget: int,
+    *,
+    diff: str,
+    max_hold_ratio: float,
+    offset_ms: float,
+    beat_ms: float,
+    bar_ms: float,
+    step_ms: float,
+    play_start: float,
+    sections: List[dict],
+    voc_on: np.ndarray,
+    drm_on: np.ndarray,
+    oth_on: np.ndarray,
+    hop_ms: float,
+) -> List[dict]:
+    """手游 M8 全曲按活跃窗口比例均匀抽稀（原子 Catch 弧不可拆碎、锁死尾锚点、守住 Hold 上限）。"""
+    if not notes:
+        return notes
+
+    def _cap_holds(items: List[dict]) -> List[dict]:
+        total = len(items)
+        if total < 12:
+            return items
+        max_holds = int(math.floor(total * max_hold_ratio))
+        hold_indices = [i for i, n in enumerate(items) if n.get("type") == "hold"]
+        if len(hold_indices) <= max_holds:
+            return items
+        hold_indices.sort(
+            key=lambda i: (
+                int(items[i].get("endMs", items[i]["timeMs"])) - int(items[i]["timeMs"]),
+                -int(items[i]["timeMs"]),
+            )
+        )
+        for i in hold_indices[: len(hold_indices) - max_holds]:
+            items[i]["type"] = "tap"
+            items[i].pop("endMs", None)
+        return items
+
+    if len(notes) <= target_budget:
+        return _cap_holds(notes)
+
+    # 将 Catch 弧聚合为不可拆分的原子单元，避免抽稀产生碎点滑键
+    units_by_arc: Dict[int, List[dict]] = {}
+    all_units: List[List[dict]] = []
+    for n in notes:
+        arc_id = n.get("_arc_id")
+        if arc_id is not None and n.get("type") == "catch":
+            units_by_arc.setdefault(int(arc_id), []).append(n)
+        else:
+            all_units.append([n])
+    for grp in units_by_arc.values():
+        grp.sort(key=lambda x: int(x["timeMs"]))
+        all_units.append(grp)
+
+    win_ms = max(6000.0, bar_ms * 4.0)
+    buckets: Dict[int, List[List[dict]]] = {}
+    bucket_note_counts: Dict[int, int] = {}
+    for u in all_units:
+        t0 = float(u[0]["timeMs"])
+        wk = max(0, int((t0 - play_start) / win_ms))
+        buckets.setdefault(wk, []).append(u)
+        bucket_note_counts[wk] = bucket_note_counts.get(wk, 0) + len(u)
+
+    w_keys = sorted(buckets.keys())
+    total_cands = len(notes)
+    min_keep_base = 2 if diff == "NORMAL" else (3 if diff == "MIDDLE" else 4)
+    quotas: Dict[int, int] = {}
+    raw_floats: Dict[int, float] = {}
+    used = 0
+    for wk in w_keys:
+        cnt = bucket_note_counts[wk]
+        floor_k = min(cnt, min_keep_base)
+        raw_k = target_budget * (cnt / total_cands)
+        raw_floats[wk] = raw_k
+        q_k = max(floor_k, min(cnt, int(math.floor(raw_k))))
+        quotas[wk] = q_k
+        used += q_k
+
+    if used < target_budget:
+        rem = target_budget - used
+        order = sorted(w_keys, key=lambda wk: raw_floats[wk] - math.floor(raw_floats[wk]), reverse=True)
+        for _ in range(len(w_keys) * 8):
+            if rem <= 0:
+                break
+            changed = False
+            for wk in order:
+                if rem <= 0:
+                    break
+                if quotas[wk] < bucket_note_counts[wk]:
+                    quotas[wk] += 1
+                    rem -= 1
+                    changed = True
+            if not changed:
+                break
+    elif used > target_budget:
+        rem = used - target_budget
+        order = sorted(w_keys, key=lambda wk: (raw_floats[wk] - math.floor(raw_floats[wk]), -bucket_note_counts[wk]))
+        for _ in range(len(w_keys) * 8):
+            if rem <= 0:
+                break
+            changed = False
+            for wk in order:
+                if rem <= 0:
+                    break
+                floor_k = min(bucket_note_counts[wk], min_keep_base)
+                if quotas[wk] > floor_k:
+                    quotas[wk] -= 1
+                    rem -= 1
+                    changed = True
+            if not changed:
+                break
+
+    def score_unit(u: List[dict]) -> float:
+        n0 = u[0]
+        t = float(n0["timeMs"])
+        rel = (t - offset_ms) % max(1.0, bar_ms)
+        beat_rel = (t - offset_ms) % max(1.0, beat_ms)
+        is_down = rel < step_ms * 0.65 or (bar_ms - rel) < step_ms * 0.65
+        is_beat = beat_rel < step_ms * 0.65 or (beat_ms - beat_rel) < step_ms * 0.65
+        sec_l = _section_at(sections, t)
+        sc = (
+            _wmax(voc_on, hop_ms, t - 24, t + 24) * 0.55
+            + _wmax(drm_on, hop_ms, t - 24, t + 24) * 0.60
+            + _wmax(oth_on, hop_ms, t - 24, t + 24) * 0.35
+        )
+        if len(u) >= 2:
+            sc += 1.45  # 完整 Catch 滑键弧作为特色手型优先保留
+        if is_down:
+            sc += 2.1
+        elif is_beat:
+            sc += 1.1
+        if sec_l == "chorus":
+            sc += 0.55
+        if n0.get("type") == "critical":
+            sc += 0.9
+        elif n0.get("type") == "hold":
+            sc += 0.25
+        return sc
+
+    last_wk = w_keys[-1]
+    selected: List[dict] = []
+    for wk in w_keys:
+        u_list = buckets[wk]
+        qk = max(1, min(bucket_note_counts[wk], quotas[wk]))
+        if qk >= bucket_note_counts[wk]:
+            for u in u_list:
+                selected.extend(u)
+            continue
+        cur_picked: List[dict] = []
+        pool = list(u_list)
+        if wk == last_wk:
+            # 锁死最后一个活跃窗口最靠尾端的原子单元
+            tail_u = max(pool, key=lambda u: max(int(x.get("endMs", x["timeMs"])) for x in u))
+            pool.remove(tail_u)
+            cur_picked.extend(tail_u)
+        pool.sort(key=lambda u: (score_unit(u), -int(u[0]["timeMs"])), reverse=True)
+        for u in pool:
+            if len(cur_picked) >= qk:
+                break
+            if len(cur_picked) + len(u) <= qk or (len(cur_picked) == 0):
+                cur_picked.extend(u)
+        selected.extend(cur_picked)
+
+    selected.sort(key=lambda n: (int(n["timeMs"]), int(n["lane"]), str(n["type"])))
+    selected = _cap_holds(selected)
+    for idx, n in enumerate(selected, 1):
+        n["id"] = f"n{idx}"
+    return selected
+
+
+def _ensure_m8_coverage_anchors(
+    tl: _M8Timeline,
+    *,
+    diff: str,
+    offset_ms: float,
+    beat_ms: float,
+    duration_ms: int,
+    play_start: float,
+    music_end_ms: float,
+    smooth_rms: np.ndarray,
+    hop_ms: float,
+) -> None:
+    """确保 M8 谱面尾段与中段有效音乐区间零断谱（通过 _M8Timeline 严守 maxHands / 0 overlap / 0 vibro）。"""
+    step_gap = beat_ms * (2.0 if diff in ("NORMAL", "MIDDLE") else 1.0)
+    safe_end = min(float(duration_ms) - 450.0, music_end_ms - 150.0)
+    side_half = 0
+
+    def try_place(t_i: int) -> bool:
+        nonlocal side_half
+        span = 2 if diff == "NORMAL" else 1
+        candidates = (
+            [0, 2, 1, 3, 4, 6, 5, 7]
+            if side_half == 0
+            else [4, 6, 5, 7, 0, 2, 1, 3]
+        )
+        for ln in candidates:
+            cl = max(0, min(8 - span, ln))
+            if tl.add_note(cl, t_i, "tap", span=span):
+                side_half = 0 if cl >= 4 else 1
+                return True
+        if span > 1:
+            for ln in candidates:
+                if tl.add_note(ln, t_i, "tap", span=1):
+                    side_half = 0 if ln >= 4 else 1
+                    return True
+        return False
+
+    def fill_range(t_from: float, t_to: float, rms_th: float, force_last: bool = False) -> None:
+        t = t_from
+        placed = False
+        while t <= t_to:
+            e_val = _wavg(smooth_rms, hop_ms, t - 200.0, t + 200.0)
+            if e_val >= rms_th or (force_last and not placed and t + step_gap > t_to):
+                if try_place(int(round(t))):
+                    placed = True
+            t += step_gap
+        if force_last and safe_end > t_from:
+            cur_last = max((int(n.get("endMs", n["timeMs"])) for n in tl.notes), default=0)
+            if music_end_ms - cur_last > 4500.0:
+                try_place(int(round(safe_end)))
+
+    # 1) 中段断档检查（> 14s 且区间内存在有效音乐）
+    ordered = sorted(tl.notes, key=lambda n: (int(n["timeMs"]), int(n["lane"])))
+    if len(ordered) >= 2:
+        gaps: List[Tuple[float, float]] = []
+        prev_end = max(int(ordered[0].get("endMs", ordered[0]["timeMs"])), int(ordered[0]["timeMs"]))
+        for n in ordered[1:]:
+            t0 = int(n["timeMs"])
+            t1 = int(n.get("endMs", t0))
+            if t0 - prev_end > 14000:
+                gaps.append((float(prev_end), float(t0)))
+            if t1 > prev_end:
+                prev_end = t1
+        for g0, g1 in gaps:
+            seg_t0 = max(play_start, g0 + step_gap)
+            seg_t1 = g1 - step_gap
+            if seg_t1 > seg_t0 and _wmax(smooth_rms, hop_ms, g0 + 500.0, g1 - 500.0) >= 0.045:
+                fill_range(seg_t0, seg_t1, rms_th=0.042, force_last=False)
+
+    # 2) 尾段断谱检查（music_end_ms - last_end > 5s）
+    last_end = max((int(n.get("endMs", n["timeMs"])) for n in tl.notes), default=0)
+    if music_end_ms - last_end > 5000.0 and safe_end > last_end + 400.0:
+        base_n = math.ceil(((last_end + step_gap) - offset_ms) / step_gap)
+        t_start = max(float(last_end) + max(400.0, beat_ms * 0.5), offset_ms + base_n * step_gap)
+        if t_start > safe_end:
+            t_start = safe_end
+        fill_range(t_start, safe_end, rms_th=0.038, force_last=True)
+
+
 def generate_mobile_m8_chart(
     features: dict,
     hop_ms: float,
@@ -631,11 +956,11 @@ def generate_mobile_m8_chart(
     oth_pitch = _get_stem(features, "other_pitch", "np_pitch")
     novelty = _get_stem(features, "np_novelty", "novelty")
 
+    music_end_ms, active_play_end, smooth_rms = _compute_effective_music_bounds(rms, hop_ms, duration_ms)
     active_idx = np.where(rms > 0.065)[0]
     first_ms = float(active_idx[0] * hop_ms) if active_idx.size else 600.0
-    last_ms = float(active_idx[-1] * hop_ms) if active_idx.size else float(duration_ms - 800)
     play_start = max(600.0, first_ms + 80.0)
-    play_end = min(float(duration_ms) - 450.0, last_ms - 120.0)
+    play_end = active_play_end
 
     total_slots = max(1, int((play_end - offset_ms) / step_ms))
     grid_times = np.array([offset_ms + s * step_ms for s in range(total_slots)], dtype=np.float32)
@@ -667,10 +992,13 @@ def generate_mobile_m8_chart(
     middle_cap_nps = rng.uniform(2.42, 3.92) if target_level is None else (
         2.48 if target_level <= 5 else (2.98 if target_level == 6 else (3.48 if target_level == 7 else 3.98))
     )
-    normal_budget = int(round(normal_cap_nps * max(1.0, duration_ms / 1000.0)))
-    middle_budget = int(round(middle_cap_nps * max(1.0, duration_ms / 1000.0)))
+    active_dur_sec = max(1.0, (play_end - play_start) / 1000.0)
+    normal_budget = int(round(normal_cap_nps * active_dur_sec))
+    middle_budget = int(round(middle_cap_nps * active_dur_sec))
     hard_cap_nps = 6.9
     max_cap_nps = 11.8
+    hard_budget = int(round(hard_cap_nps * active_dur_sec))
+    max_budget = int(round(max_cap_nps * active_dur_sec))
 
     tl = _M8Timeline(
         duration_ms,
@@ -719,9 +1047,9 @@ def generate_mobile_m8_chart(
         # 滑键 Catch 弧（人声转音/滑音/扫弦/Synth Sweep）
         want_catch_bar = False
         if diff == "NORMAL":
-            want_catch_bar = is_chorus and abs(sweep_delta) >= 0.12 and (bar_start - last_catch_end) >= bar_ms * 3.0 and tl.count_notes() + 4 < normal_budget
+            want_catch_bar = is_chorus and abs(sweep_delta) >= 0.12 and (bar_start - last_catch_end) >= bar_ms * 3.0
         elif diff == "MIDDLE":
-            want_catch_bar = (abs(sweep_delta) >= 0.10 or is_chorus) and (bar_start - last_catch_end) >= bar_ms * 2.1 and tl.count_notes() + 5 < middle_budget and rng.random() < 0.36
+            want_catch_bar = (abs(sweep_delta) >= 0.10 or is_chorus) and (bar_start - last_catch_end) >= bar_ms * 2.1 and rng.random() < 0.36
         elif diff == "HARD":
             want_catch_bar = (abs(sweep_delta) >= 0.08 or is_chorus) and (bar_start - last_catch_end) >= bar_ms * 1.4 and rng.random() < 0.42
         elif diff == "MAXIMUM":
@@ -866,10 +1194,6 @@ def generate_mobile_m8_chart(
                 continue
             if diff == "MIDDLE" and slot % 2 == 1:
                 continue
-            if diff == "NORMAL" and tl.count_notes() >= normal_budget:
-                continue
-            if diff == "MIDDLE" and tl.count_notes() >= middle_budget:
-                continue
 
             sub = slot % 4
             is_downbeat = slot == 0
@@ -907,8 +1231,6 @@ def generate_mobile_m8_chart(
                 elif is_8th and (primary >= p_th * (0.94 if is_chorus else 1.12) or (is_chorus and k_e >= q_drm * 0.90)):
                     place = True
             elif diff == "HARD":
-                if tl.count_notes() / max(1.0, duration_ms / 1000.0) >= hard_cap_nps:
-                    continue
                 if is_downbeat or (is_backbeat and (s_e >= q_drm * 0.78 or primary >= p_th * 0.84)):
                     place = True
                 elif is_8th and (primary >= p_th * (0.86 if is_chorus else 1.04) or d_e >= q_drm * 0.96):
@@ -916,8 +1238,6 @@ def generate_mobile_m8_chart(
                 elif is_16th and is_chorus and (v_e >= q_voc * 1.32 or o_e >= q_oth * 1.35):
                     place = True
             elif diff == "MAXIMUM":
-                if tl.count_notes() / max(1.0, duration_ms / 1000.0) >= max_cap_nps:
-                    continue
                 if is_8th and (is_downbeat or is_backbeat or primary >= p_th * (0.64 if is_chorus else 0.84) or d_e >= q_drm * 0.82):
                     place = True
                 elif is_16th and ((is_chorus and primary >= p_th * 0.82) or (is_pre and primary >= p_th * 1.00)):
@@ -1021,7 +1341,39 @@ def generate_mobile_m8_chart(
                     last_t_ms = t_ms
                     last_lane = alt
 
-    # v0.7 多指密度补强（HARD>=4.6 / MAXIMUM>=8.6 / SC>=12.8~15.6，严格遵守本难度 max_hands 与零重叠）
+    # 先按活跃窗口均匀抽稀超预算音符（保护原子 Catch 弧与尾锚点），再执行全曲均衡补强与断档兜底
+    exported_pre = tl.export()
+    if diff in ("NORMAL", "MIDDLE", "HARD", "MAXIMUM"):
+        target_budget = {
+            "NORMAL": normal_budget,
+            "MIDDLE": middle_budget,
+            "HARD": hard_budget,
+            "MAXIMUM": max_budget,
+        }[diff]
+        exported_pre = _thin_m8_notes_uniformly(
+            exported_pre,
+            target_budget,
+            diff=diff,
+            max_hold_ratio=float(spec["max_hold_ratio"]),
+            offset_ms=offset_ms,
+            beat_ms=beat_ms,
+            bar_ms=bar_ms,
+            step_ms=step_ms,
+            play_start=play_start,
+            sections=sections,
+            voc_on=voc_on,
+            drm_on=drm_on,
+            oth_on=oth_on,
+            hop_ms=hop_ms,
+        )
+    tl = _M8Timeline(
+        duration_ms,
+        max_hands=spec["max_hands"],
+        min_same_lane_dt=spec["min_same_lane_dt"],
+    )
+    tl.load_existing_notes(exported_pre)
+
+    # v0.7 多指密度补强（按活跃窗口轮询均摊，杜绝扎堆后半段造成中段空白断档）
     target_min = 0.0
     if diff == "SC":
         target_min = 12.6 if sc_intensity < 0.72 else (14.2 if sc_intensity < 0.90 else 15.6)
@@ -1032,10 +1384,11 @@ def generate_mobile_m8_chart(
     elif diff == "MIDDLE":
         target_min = 2.48
 
-    dur_s = max(1.0, duration_ms / 1000.0)
+    dur_s = max(1.0, active_dur_sec)
     if target_min > 0 and (tl.count_notes() / dur_s) < target_min:
         need = int(round((target_min - tl.count_notes() / dur_s) * dur_s))
-        cands: List[Tuple[float, int]] = []
+        win_ms_b = max(6000.0, bar_ms * 4.0)
+        by_win: Dict[int, List[Tuple[float, int]]] = {}
         for s in range(total_slots):
             t_ms = offset_ms + s * step_ms
             if t_ms < play_start or t_ms > play_end:
@@ -1049,10 +1402,24 @@ def generate_mobile_m8_chart(
             sec_l = _section_at(sections, t_ms)
             e = _wmax(drm_on, hop_ms, t_ms - 25, t_ms + 25) * 0.45 + _wmax(voc_on, hop_ms, t_ms - 25, t_ms + 25) * 0.35 + _wmax(oth_on, hop_ms, t_ms - 25, t_ms + 25) * 0.20
             boost = 0.45 if sec_l == "chorus" else (0.22 if sec_l == "pre-chorus" else 0.0)
-            cands.append((e + boost, int(round(t_ms))))
-        cands.sort(key=lambda x: x[0], reverse=True)
+            wk = max(0, int((t_ms - play_start) / win_ms_b))
+            by_win.setdefault(wk, []).append((e + boost, int(round(t_ms))))
+        for wk in by_win:
+            by_win[wk].sort(key=lambda x: x[0], reverse=True)
+        w_order = sorted(by_win.keys())
+        cands: List[Tuple[float, int]] = []
+        depth = 0
+        while True:
+            got = False
+            for wk in w_order:
+                lst = by_win[wk]
+                if depth < len(lst):
+                    cands.append(lst[depth])
+                    got = True
+            if not got:
+                break
+            depth += 1
         added = 0
-        # 允许多轮补足多押（先单点 -> 后双/三/四押）
         for _pass in range(2 if diff == "HARD" else 3):
             if added >= need:
                 break
@@ -1066,7 +1433,22 @@ def generate_mobile_m8_chart(
                         added += 1
                         break
 
+    # 尾段与中段有效音乐锚点兜底（严守 maxHands / catchTapOverlaps==0 / vibros==0）
+    _ensure_m8_coverage_anchors(
+        tl,
+        diff=diff,
+        offset_ms=offset_ms,
+        beat_ms=beat_ms,
+        duration_ms=duration_ms,
+        play_start=play_start,
+        music_end_ms=music_end_ms,
+        smooth_rms=smooth_rms,
+        hop_ms=hop_ms,
+    )
+
     notes = tl.export()
+    for n in notes:
+        n.pop("_arc_id", None)
     stats = _compute_m8_stats(notes, duration_ms, catch_gap=tl.catch_same_lane_gap)
     assert stats["maxHands"] <= spec["max_hands"], f"M8 {diff} maxHands={stats['maxHands']} > {spec['max_hands']}!"
     assert stats["catchTapOverlaps"] == 0, f"M8 {diff} catchTapOverlaps={stats['catchTapOverlaps']} != 0!"

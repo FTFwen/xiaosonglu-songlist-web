@@ -143,6 +143,12 @@ const {
   updatePcFeverBgState,
   renderPcFeverBackground,
 } = await import('#engine/pc-fever-bg-renderer');
+const {
+  SILENT_OUTRO_MIN_REMAINING_MS,
+  detectSilentOutroStartMs,
+  computeEffectiveSongEndMs,
+  computeOutroFadeGain,
+} = await import('#engine/outro-fade');
 
 async function readAllDjxslCss() {
   const cssDir = path.join(djxslRootPath, 'css');
@@ -1305,10 +1311,11 @@ test('v0.4 mobile portrait hard gate, zero platform toggle, asset versions, npsS
 
   // Import Map 统一版本契约（v0.14：集中管理全部模块版本号，彻底消除双实例撕裂）
   assert.match(djHtml, /src="js\/main\.js\?v=50"/);
-  assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=36');
+  assert.equal(DJXSL_IMPORT_MAP['#engine/game-engine'], './js/game-engine.js?v=37');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-view'], './js/trainer-view.js?v=11');
   assert.equal(DJXSL_IMPORT_MAP['#trainer/trainer-engine'], './js/trainer-engine.js?v=8');
-  assert.equal(DJXSL_IMPORT_MAP['#core/chart-schema'], './js/chart-schema.js?v=14');
+  assert.equal(DJXSL_IMPORT_MAP['#core/chart-schema'], './js/chart-schema.js?v=15');
+  assert.equal(DJXSL_IMPORT_MAP['#engine/outro-fade'], './js/engine/outro-fade.js?v=1');
   assert.equal(DJXSL_IMPORT_MAP['#editor/chart-editor'], './js/chart-editor.js?v=12');
   assert.equal(DJXSL_IMPORT_MAP['#core/play-themes'], './js/play-themes.js?v=13');
   assert.equal(DJXSL_IMPORT_MAP['#core/lyrics-sync'], './js/lyrics-sync.js?v=3');
@@ -3452,4 +3459,161 @@ test('v0.16 PC-only adaptive Fever (2-3 triggers per song) & theme-matched Fever
       eng.destroy();
     })
   );
+});
+
+test('v0.17 full-song coverage anti-truncation, long-song scaling, and silent outro fade-out', async () => {
+  // 1) 全库 3,273 张谱面尾段覆盖与中段最大断档硬断言
+  const packDir = new URL('djxsl/charts/packs/', root);
+  const packFiles = (await readdir(packDir)).filter((f) => f.endsWith('.json')).sort();
+  const scFiles = (await readdir(new URL('djxsl/charts/', root))).filter((f) => /^(sc|mob-sc)-.+\.json$/.test(f)).sort();
+
+  const pcMidLong = [];
+  const pcMidShort = [];
+  const mobMidLong = [];
+  const mobMidShort = [];
+  let silentMarkedCount = 0;
+
+  const auditOne = (raw, label) => {
+    const ch = normalizeChart(raw);
+    const notes = ch.notes || [];
+    assert.ok(notes.length > 0, `${label} must not be empty`);
+    const spans = notes
+      .map((n) => [Number(n.timeMs) || 0, Math.max(Number(n.timeMs) || 0, Number(n.endMs ?? n.timeMs) || 0)])
+      .sort((a, b) => a[0] - b[0]);
+    let lastEnd = spans[0][1];
+    let prevEnd = spans[0][1];
+    let maxGap = 0;
+    for (let i = 1; i < spans.length; i += 1) {
+      if (spans[i][1] > lastEnd) lastEnd = spans[i][1];
+      const gap = spans[i][0] - prevEnd;
+      if (gap > maxGap) maxGap = gap;
+      if (spans[i][1] > prevEnd) prevEnd = spans[i][1];
+    }
+    const refEnd = Number.isFinite(Number(ch.effectiveEndMs)) ? Number(ch.effectiveEndMs) : Number(ch.durationMs);
+    if (Number.isFinite(Number(ch.effectiveEndMs))) silentMarkedCount += 1;
+    const tailGap = refEnd - lastEnd;
+    const maxTailAllowed = Number.isFinite(Number(ch.effectiveEndMs)) ? 15000 : 12000;
+    assert.ok(
+      tailGap <= maxTailAllowed,
+      `${label} tail gap ${Math.round(tailGap)}ms exceeds ${maxTailAllowed}ms (lastEnd=${lastEnd}, refEnd=${refEnd}, dur=${ch.durationMs})`
+    );
+    assert.ok(
+      maxGap <= 20000,
+      `${label} internal gap ${Math.round(maxGap)}ms exceeds 20000ms`
+    );
+
+    if (ch.difficulty === 'MIDDLE') {
+      const avgNps = notes.length / Math.max(1, ch.durationMs / 1000);
+      if (ch.platform === 'pc' && ch.mode === '4B') {
+        if (ch.durationMs >= 320000) pcMidLong.push({ count: notes.length, nps: avgNps });
+        else if (ch.durationMs <= 215000) pcMidShort.push({ count: notes.length, nps: avgNps });
+      } else if (ch.platform === 'mobile' && ch.mode === 'M8') {
+        if (ch.durationMs >= 320000) mobMidLong.push({ count: notes.length, nps: avgNps });
+        else if (ch.durationMs <= 215000) mobMidShort.push({ count: notes.length, nps: avgNps });
+      }
+    }
+  };
+
+  for (const pf of packFiles) {
+    const pack = JSON.parse(await readFile(new URL(`djxsl/charts/packs/${pf}`, root), 'utf8'));
+    for (const [cid, ch] of Object.entries(pack.charts || {})) {
+      auditOne(ch, `${pf}:${cid}`);
+    }
+  }
+  for (const sf of scFiles) {
+    const ch = JSON.parse(await readFile(new URL(`djxsl/charts/${sf}`, root), 'utf8'));
+    auditOne(ch, sf);
+  }
+  assert.ok(silentMarkedCount > 0, 'silent outro songs should carry effectiveEndMs');
+
+  const mean = (arr, fn) => arr.reduce((s, x) => s + fn(x), 0) / Math.max(1, arr.length);
+  assert.ok(pcMidLong.length > 0 && pcMidShort.length > 0, 'need both long and short PC MIDDLE songs');
+  assert.ok(mobMidLong.length > 0 && mobMidShort.length > 0, 'need both long and short M8 MIDDLE songs');
+  assert.ok(
+    mean(pcMidLong, (x) => x.count) > mean(pcMidShort, (x) => x.count) * 1.4,
+    `long PC MIDDLE songs should have significantly more notes than short ones (${mean(pcMidLong, (x) => x.count).toFixed(1)} vs ${mean(pcMidShort, (x) => x.count).toFixed(1)})`
+  );
+  assert.ok(
+    mean(mobMidLong, (x) => x.count) > mean(mobMidShort, (x) => x.count) * 1.4,
+    `long M8 MIDDLE songs should have significantly more notes than short ones (${mean(mobMidLong, (x) => x.count).toFixed(1)} vs ${mean(mobMidShort, (x) => x.count).toFixed(1)})`
+  );
+  assert.ok(
+    Math.abs(mean(pcMidLong, (x) => x.nps) - mean(pcMidShort, (x) => x.nps)) <= 1.2,
+    'PC MIDDLE NPS should remain consistent across song lengths'
+  );
+
+  // 2) outro-fade.js 纯逻辑单测
+  const normalPlan = computeEffectiveSongEndMs({
+    chart: { durationMs: 200000 },
+    lastNoteEndMs: 200000 - (SILENT_OUTRO_MIN_REMAINING_MS - 1000),
+  });
+  assert.equal(normalPlan.isEarlySilentOutro, false);
+  assert.equal(normalPlan.endMs, 201200);
+
+  const effPlan = computeEffectiveSongEndMs({
+    chart: { durationMs: 240000, effectiveEndMs: 222000 },
+    lastNoteEndMs: 218000,
+  });
+  assert.equal(effPlan.isEarlySilentOutro, true);
+  assert.equal(effPlan.endMs, 222000);
+  assert.ok(effPlan.fadeStartMs < effPlan.endMs && effPlan.fadeStartMs > 218000);
+
+  const makeMockBuffer = (durSec, segments) => {
+    const sr = 1000;
+    const len = durSec * sr;
+    const data = new Float32Array(len);
+    for (const [sSec, eSec, amp] of segments) {
+      for (let i = Math.round(sSec * sr); i < Math.min(len, Math.round(eSec * sr)); i += 1) {
+        data[i] = amp;
+      }
+    }
+    return {
+      sampleRate: sr,
+      length: len,
+      numberOfChannels: 1,
+      getChannelData: () => data,
+    };
+  };
+  const silentBuf = makeMockBuffer(40, [[0, 22, 0.3], [22, 40, 0.01]]);
+  const detected = detectSilentOutroStartMs(silentBuf, 20000, 40000);
+  assert.ok(detected !== null && detected >= 21500 && detected <= 23000, `expected silent start near 22s, got ${detected}`);
+
+  const reboundBuf = makeMockBuffer(40, [[0, 22, 0.3], [22, 32, 0.01], [32, 39, 0.25]]);
+  assert.equal(detectSilentOutroStartMs(reboundBuf, 20000, 40000), null, 'must never cut a song that becomes loud again near the end');
+
+  const g0 = computeOutroFadeGain(10000, 10000, 12000);
+  const gMid = computeOutroFadeGain(11000, 10000, 12000);
+  const gEnd = computeOutroFadeGain(12000, 10000, 12000);
+  assert.equal(g0, 1);
+  assert.ok(gMid > gEnd && gMid < g0 && gMid > 0.3 && gMid < 0.7);
+  assert.ok(gEnd <= 0.001);
+
+  // 3) DJMaxGameEngine 静音尾声提前淡出与结算集成测试
+  await createEngineHarness(async () => {
+    let finishCalled = 0;
+    const mockFallback = { volume: 1, paused: false, pause() { this.paused = true; }, load() {}, removeAttribute() {} };
+    const eng = new DJMaxGameEngine({
+      canvas: createMockCanvas(),
+      audioElement: mockFallback,
+      onFinish: () => { finishCalled += 1; },
+    });
+    eng.setChart(normalizeChart({
+      id: 'v017-silent-outro-test',
+      songId: 441,
+      mode: '4B',
+      durationMs: 240000,
+      effectiveEndMs: 222000,
+      notes: [{ id: 'n1', timeMs: 217000, lane: 0, type: 'tap' }],
+    }));
+    eng.running = true;
+    eng.currentSongMs = 221300;
+    eng.updateGameplay(0.016);
+    assert.ok(mockFallback.volume < 0.95 && mockFallback.volume > 0, `expected fade gain < 0.95, got ${mockFallback.volume}`);
+    assert.equal(finishCalled, 0);
+    eng.currentSongMs = 222050;
+    eng.updateGameplay(0.016);
+    assert.equal(finishCalled, 1, 'should finish early at effectiveEndMs');
+    assert.equal(mockFallback.volume, 1, 'stopAudioPlayback must restore volume to 1');
+    eng.destroy();
+  });
 });

@@ -205,6 +205,10 @@ export function normalizeChart(raw) {
   if (raw?.audioSha256 !== undefined && String(raw.audioSha256).trim()) {
     result.audioSha256 = String(raw.audioSha256).trim();
   }
+  const rawEffEnd = Number(raw?.effectiveEndMs);
+  if (Number.isFinite(rawEffEnd) && rawEffEnd >= 1000 && rawEffEnd <= durationMs) {
+    result.effectiveEndMs = Math.round(rawEffEnd);
+  }
   if (Array.isArray(raw?.scrollChanges) && raw.scrollChanges.length > 0) {
     const byTime = new Map();
     for (const sc of raw.scrollChanges) {

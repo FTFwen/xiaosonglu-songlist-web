@@ -897,6 +897,310 @@ def place_restrained_pc_sides(
     return out
 
 
+def _compute_effective_music_bounds(rms: np.ndarray, hop_ms: float, duration_ms: int) -> Tuple[float, float, np.ndarray]:
+    """统一用 500ms 滑动均值 RMS > 0.06 计算有效音乐结尾与平滑包络。"""
+    win = max(1, int(round(500.0 / max(1.0, hop_ms))))
+    if rms.size >= win:
+        kernel = np.ones(win, dtype=np.float32) / float(win)
+        smooth = np.convolve(rms, kernel, mode="same")
+    else:
+        smooth = rms
+    idx60 = np.where(smooth > 0.06)[0]
+    if idx60.size:
+        music_end_ms = float(idx60[-1] * hop_ms)
+    else:
+        nz = np.where(rms > 0.04)[0]
+        music_end_ms = float(nz[-1] * hop_ms) if nz.size else float(max(800, duration_ms - 600))
+    music_end_ms = min(float(duration_ms), max(1000.0, music_end_ms))
+    active_play_end = min(float(duration_ms) - 450.0, max(1200.0, music_end_ms - 120.0))
+    return music_end_ms, active_play_end, smooth
+
+
+def _thin_pc_notes_uniformly(
+    notes: List[dict],
+    target_budget: int,
+    *,
+    diff: str,
+    max_hold_ratio: float,
+    offset_ms: float,
+    beat_ms: float,
+    bar_ms: float,
+    step_ms: float,
+    play_start: float,
+    active_play_end: float,
+    sections: List[dict],
+    voc_on: np.ndarray,
+    drm_on: np.ndarray,
+    oth_on: np.ndarray,
+    hop_ms: float,
+) -> List[dict]:
+    """全曲按活跃窗口比例均匀抽稀（杜绝前段耗尽预算截断后半段），并锁死尾段锚点与 Hold 占比上限。"""
+    if not notes:
+        return notes
+
+    def _cap_holds(items: List[dict]) -> List[dict]:
+        total = len(items)
+        if total < 12:
+            return items
+        max_holds = int(math.floor(total * max_hold_ratio))
+        hold_indices = [i for i, n in enumerate(items) if n.get("type") in ("hold", "side_hold")]
+        if len(hold_indices) <= max_holds:
+            return items
+        # 优先保留成对双押 Hold，先将最短的非成对 Hold 降级为 Tap
+        hold_by_t: Dict[int, int] = {}
+        for i in hold_indices:
+            t_i = int(items[i]["timeMs"])
+            hold_by_t[t_i] = hold_by_t.get(t_i, 0) + 1
+        hold_indices.sort(
+            key=lambda i: (
+                1 if hold_by_t.get(int(items[i]["timeMs"]), 0) >= 2 else 0,
+                int(items[i].get("endMs", items[i]["timeMs"])) - int(items[i]["timeMs"]),
+                -int(items[i]["timeMs"]),
+            )
+        )
+        excess = len(hold_indices) - max_holds
+        for i in hold_indices[:excess]:
+            n = items[i]
+            n["type"] = "side" if n.get("type") == "side_hold" else "tap"
+            n.pop("endMs", None)
+        return items
+
+    if len(notes) <= target_budget:
+        return _cap_holds(notes)
+
+    win_ms = max(6000.0, bar_ms * 4.0)
+    buckets: Dict[int, List[dict]] = {}
+    for n in notes:
+        t = float(n["timeMs"])
+        w_idx = max(0, int((t - play_start) / win_ms))
+        buckets.setdefault(w_idx, []).append(n)
+
+    w_keys = sorted(buckets.keys())
+    total_cands = len(notes)
+    # 预计算每窗最低保底（保证任何活跃窗口都不被抽空）
+    min_keep_base = 2 if diff == "NORMAL" else (3 if diff == "MIDDLE" else 4)
+    quotas: Dict[int, int] = {}
+    raw_floats: Dict[int, float] = {}
+    used = 0
+    for wk in w_keys:
+        cnt = len(buckets[wk])
+        floor_k = min(cnt, min_keep_base)
+        raw_k = target_budget * (cnt / total_cands)
+        raw_floats[wk] = raw_k
+        q_k = max(floor_k, min(cnt, int(math.floor(raw_k))))
+        quotas[wk] = q_k
+        used += q_k
+
+    # 调整配额使 sum(quotas) == target_budget（优先按小数余数增减）
+    if used < target_budget:
+        rem = target_budget - used
+        order = sorted(w_keys, key=lambda wk: raw_floats[wk] - math.floor(raw_floats[wk]), reverse=True)
+        guard = 0
+        while rem > 0 and guard < len(w_keys) * 8:
+            changed = False
+            for wk in order:
+                if rem <= 0:
+                    break
+                if quotas[wk] < len(buckets[wk]):
+                    quotas[wk] += 1
+                    rem -= 1
+                    changed = True
+            if not changed:
+                break
+            guard += 1
+    elif used > target_budget:
+        rem = used - target_budget
+        order = sorted(
+            w_keys,
+            key=lambda wk: (raw_floats[wk] - math.floor(raw_floats[wk]), -len(buckets[wk])),
+        )
+        guard = 0
+        while rem > 0 and guard < len(w_keys) * 8:
+            changed = False
+            for wk in order:
+                if rem <= 0:
+                    break
+                floor_k = min(len(buckets[wk]), min_keep_base)
+                if quotas[wk] > floor_k:
+                    quotas[wk] -= 1
+                    rem -= 1
+                    changed = True
+            if not changed:
+                break
+            guard += 1
+
+    # 统计双押 Hold 时间戳（成对保护）
+    hold_t_counts: Dict[int, int] = {}
+    for n in notes:
+        if n.get("type") == "hold":
+            ti = int(n["timeMs"])
+            hold_t_counts[ti] = hold_t_counts.get(ti, 0) + 1
+
+    def score_note(n: dict) -> float:
+        t = float(n["timeMs"])
+        ti = int(n["timeMs"])
+        rel = (t - offset_ms) % max(1.0, bar_ms)
+        beat_rel = (t - offset_ms) % max(1.0, beat_ms)
+        is_down = rel < step_ms * 0.65 or (bar_ms - rel) < step_ms * 0.65
+        is_beat = beat_rel < step_ms * 0.65 or (beat_ms - beat_rel) < step_ms * 0.65
+        is_8th = (t - offset_ms) % max(1.0, beat_ms * 0.5) < step_ms * 0.65
+        sec_l = _section_at(sections, t)
+        v_e = _wmax(voc_on, hop_ms, t - 24, t + 24)
+        d_e = _wmax(drm_on, hop_ms, t - 24, t + 24)
+        o_e = _wmax(oth_on, hop_ms, t - 24, t + 24)
+        sc = (v_e * 0.55 + d_e * 0.60 + o_e * 0.35)
+        if is_down:
+            sc += 2.2
+        elif is_beat:
+            sc += 1.15
+        elif is_8th:
+            sc += 0.45
+        if sec_l == "chorus":
+            sc += 0.55
+        if n.get("type") == "critical":
+            sc += 1.0
+        elif n.get("type") == "hold":
+            sc += 0.55 if hold_t_counts.get(ti, 0) >= 2 else 0.20
+        return sc
+
+    last_wk = w_keys[-1]
+    selected: List[dict] = []
+    for wk in w_keys:
+        items = buckets[wk]
+        qk = max(1, min(len(items), quotas[wk]))
+        if qk >= len(items):
+            selected.extend(items)
+            continue
+        # 按时间分桶（同时间戳按组评分），锁死尾窗末颗音符，确保不丢尾锚点
+        if wk == last_wk:
+            tail_anchor = max(items, key=lambda n: (int(n.get("endMs", n["timeMs"])), int(n["timeMs"])))
+            rest = [n for n in items if n is not tail_anchor]
+            rest_ranked = sorted(rest, key=lambda n: (score_note(n), -int(n["timeMs"])), reverse=True)
+            picked = [tail_anchor] + rest_ranked[: max(0, qk - 1)]
+            # 若选入了成对 Hold 中的一半，尽量把另一半替换进来
+            selected.extend(picked)
+        else:
+            # 轻微防扎堆：同时间戳第 1 颗全分，第 2+ 颗微降（双押 Hold 保留原分）
+            by_t: Dict[int, List[dict]] = {}
+            for n in items:
+                by_t.setdefault(int(n["timeMs"]), []).append(n)
+            scored: List[Tuple[float, dict]] = []
+            for ti, grp in by_t.items():
+                grp_sorted = sorted(grp, key=score_note, reverse=True)
+                is_pair_hold = sum(1 for x in grp if x.get("type") == "hold") >= 2
+                for gi, n in enumerate(grp_sorted):
+                    base_s = score_note(n)
+                    if gi > 0 and not (is_pair_hold and n.get("type") == "hold"):
+                        base_s -= 0.45 * gi
+                    scored.append((base_s, n))
+            scored.sort(key=lambda x: x[0], reverse=True)
+            selected.extend(n for _, n in scored[:qk])
+
+    selected.sort(key=lambda n: (int(n["timeMs"]), 0 if isinstance(n["lane"], int) else 1, str(n["lane"])))
+    # 重新编号
+    selected = _cap_holds(selected)
+    for idx, n in enumerate(selected, 1):
+        n["id"] = f"n{idx}"
+    return selected
+
+
+def _ensure_pc_coverage_anchors(
+    notes: List[dict],
+    *,
+    lc: int,
+    diff: str,
+    lane_min_dt: int,
+    offset_ms: float,
+    beat_ms: float,
+    duration_ms: int,
+    play_start: float,
+    music_end_ms: float,
+    smooth_rms: np.ndarray,
+    hop_ms: float,
+) -> List[dict]:
+    """确保 PC 谱面尾段与中段有效音乐区间均无大段空白断谱（严守 lane_min_dt 与零重叠）。"""
+    out = list(notes)
+    out.sort(key=lambda n: (int(n["timeMs"]), 0 if isinstance(n["lane"], int) else 1, str(n["lane"])))
+    step_gap = beat_ms * (2.0 if diff in ("NORMAL", "MIDDLE") else 1.0)
+    safe_end = min(float(duration_ms) - 450.0, music_end_ms - 150.0)
+    # 构建现有轨道占用区间
+    lane_busy: Dict[int, List[Tuple[int, int]]] = {ln: [] for ln in range(lc)}
+    for n in out:
+        if isinstance(n.get("lane"), int):
+            t0 = int(n["timeMs"])
+            t1 = int(n.get("endMs", t0))
+            lane_busy[int(n["lane"])].append((t0, t1))
+
+    def can_put(ln: int, t_i: int) -> bool:
+        for s, e in lane_busy[ln]:
+            if t_i >= s - lane_min_dt and t_i <= e + lane_min_dt:
+                return False
+        return True
+
+    def add_anchor_span(t_from: float, t_to: float, rms_th: float, force_last: bool = False) -> None:
+        nonlocal next_lane
+        t = t_from
+        placed_any = False
+        while t <= t_to:
+            t_i = int(round(t))
+            e_val = _wavg(smooth_rms, hop_ms, t - 200.0, t + 200.0)
+            if e_val >= rms_th or (force_last and not placed_any and t + step_gap > t_to):
+                for off in range(lc):
+                    cand = (next_lane + off) % lc
+                    if can_put(cand, t_i):
+                        out.append({"id": "tmp", "timeMs": t_i, "lane": cand, "type": "tap"})
+                        lane_busy[cand].append((t_i, t_i))
+                        next_lane = (cand + 1) % lc
+                        placed_any = True
+                        break
+            t += step_gap
+        # 若末尾仍距 safe_end 较远且 safe_end 有音，补一颗收尾音符
+        if force_last and safe_end > t_from:
+            cur_last = max((int(n.get("endMs", n["timeMs"])) for n in out), default=0)
+            if music_end_ms - cur_last > 4500.0:
+                t_i = int(round(safe_end))
+                for off in range(lc):
+                    cand = (next_lane + off) % lc
+                    if can_put(cand, t_i):
+                        out.append({"id": "tmp", "timeMs": t_i, "lane": cand, "type": "tap"})
+                        lane_busy[cand].append((t_i, t_i))
+                        next_lane = (cand + 1) % lc
+                        break
+
+    next_lane = 0
+    # 1) 中段断档检查（> 14s 且区间内存在有效音乐）
+    if len(out) >= 2:
+        gaps: List[Tuple[float, float]] = []
+        prev_end = max(int(out[0].get("endMs", out[0]["timeMs"])), int(out[0]["timeMs"]))
+        for n in out[1:]:
+            t0 = int(n["timeMs"])
+            t1 = int(n.get("endMs", t0))
+            if t0 - prev_end > 14000:
+                gaps.append((float(prev_end), float(t0)))
+            if t1 > prev_end:
+                prev_end = t1
+        for g0, g1 in gaps:
+            seg_t0 = max(play_start, g0 + step_gap)
+            seg_t1 = g1 - step_gap
+            if seg_t1 > seg_t0 and _wmax(smooth_rms, hop_ms, g0 + 500.0, g1 - 500.0) >= 0.045:
+                add_anchor_span(seg_t0, seg_t1, rms_th=0.042, force_last=False)
+
+    # 2) 尾段断谱检查（music_end_ms - last_end > 5s）
+    last_end = max((int(n.get("endMs", n["timeMs"])) for n in out), default=0)
+    if music_end_ms - last_end > 5000.0 and safe_end > last_end + 400.0:
+        # 对齐到最近的拍网格起点，确保踩拍自然
+        base_n = math.ceil(((last_end + step_gap) - offset_ms) / step_gap)
+        t_start = max(float(last_end) + max(400.0, beat_ms * 0.5), offset_ms + base_n * step_gap)
+        if t_start > safe_end:
+            t_start = safe_end
+        add_anchor_span(t_start, safe_end, rms_th=0.038, force_last=True)
+
+    out.sort(key=lambda n: (int(n["timeMs"]), 0 if isinstance(n["lane"], int) else 1, str(n["lane"])))
+    for idx, n in enumerate(out, 1):
+        n["id"] = f"n{idx}"
+    return out
+
+
 def generate_pc_chart(
     features: dict,
     hop_ms: float,
@@ -949,12 +1253,12 @@ def generate_pc_chart(
     novelty = _get_stem(features, "np_novelty", "novelty")
     pitch = _get_stem(features, "np_pitch", "pitch")
 
-    # 有效音频边界（严禁无声凑密）
+    # 有效音频边界（严禁无声凑密；统一 500ms 滑动均值 RMS > 0.06 定位有效音乐结尾）
+    music_end_ms, active_play_end, smooth_rms = _compute_effective_music_bounds(rms, hop_ms, duration_ms)
     active_idx = np.where(rms > 0.065)[0]
     first_ms = float(active_idx[0] * hop_ms) if active_idx.size else 600.0
-    last_ms = float(active_idx[-1] * hop_ms) if active_idx.size else float(duration_ms - 800)
     play_start = max(600.0, first_ms + 80.0)
-    play_end = min(float(duration_ms) - 450.0, last_ms - 120.0)
+    play_end = active_play_end
 
     # 歌词句首/句尾窗口索引
     def in_vocal_phrase(t_ms: float) -> bool:
@@ -1085,11 +1389,13 @@ def generate_pc_chart(
     middle_cap_nps = rng.uniform(2.38, 3.88) if target_level is None else (
         2.44 if target_level <= 5 else (2.94 if target_level == 6 else (3.42 if target_level == 7 else 3.90))
     )
-    dur_sec = max(1.0, duration_ms / 1000.0)
+    dur_sec = max(1.0, (play_end - play_start) / 1000.0)
     normal_budget = int(round(normal_cap_nps * dur_sec))
     middle_budget = int(round(middle_cap_nps * dur_sec))
     hard_cap_nps = 5.65
     max_cap_nps = 8.45
+    hard_budget = int(round(hard_cap_nps * dur_sec))
+    max_budget = int(round(max_cap_nps * dur_sec))
 
     # 逐小节采样（每小节 16 格）
     active_stair_pattern: List[int] = []
@@ -1255,9 +1561,7 @@ def generate_pc_chart(
 
             place = False
             if diff == "NORMAL":
-                # 严格预算控制，仅保留主旋律强拍/8分骨架 + 大留白
-                if tl.count_notes() >= normal_budget:
-                    continue
+                # 全曲完整采样，结束后按活跃窗口均匀抽稀至 normal_budget（严禁前段耗尽截断尾段）
                 if is_downbeat and (primary >= p_th * 0.68 or local_rms >= rms_floor * 1.4):
                     place = True
                 elif slot == 8 and (primary >= p_th * 0.85 or k_e >= q_drm * 0.82):
@@ -1267,10 +1571,7 @@ def generate_pc_chart(
                 elif sub == 2 and is_chorus and (t_ms - last_t_ms >= beat_ms * 0.48) and primary >= p_th * 1.28:
                     place = True
             elif diff == "MIDDLE":
-                # 8 分主干 + 副歌少量顺手 16 分切分点缀，严禁超预算
-                if tl.count_notes() >= middle_budget:
-                    prev_slot_placed = False
-                    continue
+                # 8 分主干 + 副歌少量顺手 16 分切分点缀，全曲采样后均匀抽稀至 middle_budget
                 if is_downbeat or (is_backbeat and (s_e >= q_drm * 0.84 or primary >= p_th * 0.86)):
                     place = True
                 elif is_8th and (primary >= p_th * (0.94 if is_chorus else 1.12) or (is_chorus and k_e >= q_drm * 0.90)):
@@ -1278,8 +1579,6 @@ def generate_pc_chart(
                 elif is_16th and is_chorus and is_synco_slot and not prev_slot_placed and primary >= p_th * 1.32:
                     place = True
             elif diff == "HARD":
-                if tl.count_notes() / dur_sec >= hard_cap_nps:
-                    continue
                 if is_downbeat or (is_backbeat and (s_e >= q_drm * 0.80 or primary >= p_th * 0.85)):
                     place = True
                 elif is_8th and (primary >= p_th * (0.88 if is_chorus else 1.05) or n_e >= q_nov * 1.02):
@@ -1290,8 +1589,6 @@ def generate_pc_chart(
                     ):
                         place = True
             elif diff == "MAXIMUM":
-                if tl.count_notes() / dur_sec >= max_cap_nps:
-                    continue
                 if is_8th:
                     if is_downbeat or is_backbeat or primary >= p_th * (0.64 if is_chorus else 0.84) or d_e >= q_drm * 0.82:
                         place = True
@@ -1540,6 +1837,43 @@ def generate_pc_chart(
                     added += 1
 
     notes = tl.export()
+    if diff in ("NORMAL", "MIDDLE", "HARD", "MAXIMUM"):
+        target_budget = {
+            "NORMAL": normal_budget,
+            "MIDDLE": middle_budget,
+            "HARD": hard_budget,
+            "MAXIMUM": max_budget,
+        }[diff]
+        notes = _thin_pc_notes_uniformly(
+            notes,
+            target_budget,
+            diff=diff,
+            max_hold_ratio=float(spec["max_hold_ratio"]),
+            offset_ms=offset_ms,
+            beat_ms=beat_ms,
+            bar_ms=bar_ms,
+            step_ms=step_ms,
+            play_start=play_start,
+            active_play_end=play_end,
+            sections=sections,
+            voc_on=voc_on,
+            drm_on=drm_on,
+            oth_on=oth_on,
+            hop_ms=hop_ms,
+        )
+    notes = _ensure_pc_coverage_anchors(
+        notes,
+        lc=lc,
+        diff=diff,
+        lane_min_dt=lane_min_dt,
+        offset_ms=offset_ms,
+        beat_ms=beat_ms,
+        duration_ms=duration_ms,
+        play_start=play_start,
+        music_end_ms=music_end_ms,
+        smooth_rms=smooth_rms,
+        hop_ms=hop_ms,
+    )
     notes = _break_dead_dna_loops(notes, lc, min_lane_dt=lane_min_dt)
     notes = _cap_rapid_lane_runs(
         notes,

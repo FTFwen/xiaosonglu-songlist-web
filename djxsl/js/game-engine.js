@@ -67,6 +67,10 @@ import {
   renderPcFeverBackground,
   triggerPcFeverBgBurst,
 } from '#engine/pc-fever-bg-renderer';
+import {
+  computeEffectiveSongEndMs,
+  computeOutroFadeGain,
+} from '#engine/outro-fade';
 
 function formatKeyCodeLabel(code) {
   return formatKeyCodeShort(code, 3);
@@ -117,8 +121,11 @@ export class DJMaxGameEngine {
     this.loadedAudioUrl = '';
     this.loadedBlobUrl = '';
     this.bufferSource = null;
+    this.musicGain = null;
     this._noiseBuffer = null;
     this._loadAbort = null;
+    this._lastNoteEndMs = 0;
+    this._outroPlan = null;
 
     this.running = false;
     this.paused = false;
@@ -632,6 +639,7 @@ export class DJMaxGameEngine {
       } else {
         throw new Error('未能生成本地内存音频缓存');
       }
+      this._refreshOutroPlan();
       return { ok: true, entry };
     } catch (err) {
       if (err?.name === 'AbortError') {
@@ -750,8 +758,24 @@ export class DJMaxGameEngine {
 
     this._buildScrollMap(chart?.scrollChanges);
     this.prepareNoteStates(0);
+    this._refreshOutroPlan();
     this.renderFrame();
     this.emitHud(true);
+  }
+
+  _refreshOutroPlan() {
+    let lastEnd = 0;
+    const rawNotes = this.chart?.notes || [];
+    for (const n of rawNotes) {
+      const e = Number(n?.type === 'hold' || n?.type === 'side_hold' ? n?.endMs ?? n?.timeMs : n?.timeMs) || 0;
+      if (e > lastEnd) lastEnd = e;
+    }
+    this._lastNoteEndMs = lastEnd;
+    this._outroPlan = computeEffectiveSongEndMs({
+      chart: this.chart,
+      lastNoteEndMs: lastEnd,
+      audioBuffer: this.audioBuffer,
+    });
   }
 
   prepareNoteStates(fromMs = 0) {
@@ -865,7 +889,16 @@ export class DJMaxGameEngine {
       try {
         const src = this.audioCtx.createBufferSource();
         src.buffer = this.audioBuffer;
-        src.connect(this.audioCtx.destination);
+        const gainNode = typeof this.audioCtx.createGain === 'function' ? this.audioCtx.createGain() : null;
+        if (gainNode) {
+          gainNode.gain.value = 1;
+          src.connect(gainNode);
+          gainNode.connect(this.audioCtx.destination);
+          this.musicGain = gainNode;
+        } else {
+          src.connect(this.audioCtx.destination);
+          this.musicGain = null;
+        }
         src.start(0, Math.min(offsetSec, Math.max(0, this.audioBuffer.duration - 0.05)));
         this.bufferSource = src;
         this.startCtxTime = this.audioCtx.currentTime;
@@ -876,6 +909,7 @@ export class DJMaxGameEngine {
     } else if (this.fallbackAudio && this.loadedBlobUrl) {
       this._mountFallbackBlob(this.loadedBlobUrl);
       try {
+        this.fallbackAudio.volume = 1;
         this.fallbackAudio.currentTime = offsetSec;
       } catch {}
       this._fallbackBaseSongMs = offsetSec * 1000;
@@ -892,9 +926,16 @@ export class DJMaxGameEngine {
       } catch {}
       this.bufferSource = null;
     }
+    if (this.musicGain) {
+      try {
+        this.musicGain.disconnect();
+      } catch {}
+      this.musicGain = null;
+    }
     if (this.fallbackAudio) {
       try {
         this.fallbackAudio.pause();
+        this.fallbackAudio.volume = 1;
       } catch {}
     }
     this.audioStarted = false;
@@ -1990,8 +2031,19 @@ export class DJMaxGameEngine {
       this.errorHistory.shift();
     }
 
-    // 检测曲目结束
-    const endMs = (this.chart?.durationMs || 180000) + 1200;
+    // 检测曲目结束（支持末尾真实静音尾声柔和淡出并提前收尾）
+    const outroPlan = this._outroPlan;
+    const endMs = outroPlan?.endMs ?? (this.chart?.durationMs || 180000) + 1200;
+    if (outroPlan?.isEarlySilentOutro && outroPlan.fadeStartMs !== null && this.currentSongMs >= outroPlan.fadeStartMs) {
+      const gain = computeOutroFadeGain(this.currentSongMs, outroPlan.fadeStartMs, endMs);
+      if (this.musicGain?.gain) {
+        this.musicGain.gain.value = gain;
+      } else if (this.fallbackAudio) {
+        try {
+          this.fallbackAudio.volume = Math.max(0, Math.min(1, gain));
+        } catch {}
+      }
+    }
     if (this.currentSongMs >= endMs) {
       this.finishSong();
     }

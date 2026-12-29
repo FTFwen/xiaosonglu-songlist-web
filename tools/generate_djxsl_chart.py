@@ -32,6 +32,8 @@ import tempfile
 import wave
 from pathlib import Path
 
+import numpy as np
+
 try:
     from djxsl_chart_generators import (
         DIFFICULTY_PROFILES,
@@ -722,7 +724,38 @@ def v_ok(val: float) -> bool:
     return val > 0.08
 
 
-def validate_chart(chart: dict) -> dict:
+def compute_song_music_end_ms(features: dict, hop_ms: float, duration_ms: int) -> tuple[float, int | None]:
+    """统一用 500ms 滑动均值 RMS > 0.06 计算有效音乐结尾；若尾部真实静音 > 6s 返回 effectiveEndMs。"""
+    raw_rms = features.get("np_rms")
+    if raw_rms is None:
+        raw_rms = features.get("rms") or [0.0]
+    arr = np.asarray(raw_rms, dtype=np.float32)
+    win = max(1, int(round(500.0 / max(1.0, float(hop_ms)))))
+    if arr.size >= win:
+        kernel = np.ones(win, dtype=np.float32) / float(win)
+        smooth = np.convolve(arr, kernel, mode="same")
+    else:
+        smooth = arr
+    idx60 = np.where(smooth > 0.06)[0]
+    if idx60.size:
+        last_music_ms = float(idx60[-1] * float(hop_ms))
+    else:
+        nz = np.where(arr > 0.04)[0]
+        last_music_ms = float(nz[-1] * float(hop_ms)) if nz.size else float(max(800, duration_ms - 600))
+    last_music_ms = min(float(duration_ms), max(1000.0, last_music_ms))
+    effective_end_ms = None
+    if float(duration_ms) - last_music_ms > 6000.0:
+        effective_end_ms = int(round(min(float(duration_ms), last_music_ms + 2000.0)))
+    return last_music_ms, effective_end_ms
+
+
+def validate_chart(
+    chart: dict,
+    *,
+    music_end_ms: float | None = None,
+    rms: object = None,
+    hop_ms: float = 0.0,
+) -> dict:
     mode = chart["mode"]
     is_m8 = mode == "M8"
     main_lanes = set(range(8 if is_m8 else (4 if mode == "4B" else 6)))
@@ -799,6 +832,48 @@ def validate_chart(chart: dict) -> dict:
             raise ValueError(f"M8 {diff_u} 谱面超过 {max_allowed} 指同时在线上限: maxHands={max_hands} (id={chart.get('id')})")
 
     total = len(notes)
+    last_note_end_ms = 0
+    max_internal_gap_ms = 0
+    if notes:
+        spans = sorted(
+            (int(n["timeMs"]), max(int(n["timeMs"]), int(n.get("endMs", n["timeMs"]) or n["timeMs"])))
+            for n in notes
+        )
+        prev_end = spans[0][1]
+        last_note_end_ms = spans[0][1]
+        worst_gap: tuple[int, int, int] = (0, 0, 0)
+        for t0, t1 in spans[1:]:
+            if t1 > last_note_end_ms:
+                last_note_end_ms = t1
+            gap = t0 - prev_end
+            if gap > worst_gap[0]:
+                worst_gap = (gap, prev_end, t0)
+            if t1 > prev_end:
+                prev_end = t1
+        max_internal_gap_ms = worst_gap[0]
+
+        if music_end_ms is not None:
+            tail_gap_music = float(music_end_ms) - float(last_note_end_ms)
+            if tail_gap_music > 8000.0:
+                raise ValueError(
+                    f"检测到尾段提前断谱: lastNote={last_note_end_ms}ms, musicEnd={int(round(music_end_ms))}ms, "
+                    f"gap={tail_gap_music/1000:.1f}s (id={chart.get('id')})"
+                )
+        if max_internal_gap_ms > 20000:
+            is_real_music_gap = True
+            if rms is not None and hop_ms > 0:
+                arr = np.asarray(rms, dtype=np.float32)
+                i0 = max(0, int((worst_gap[1] + 500) / hop_ms))
+                i1 = min(arr.size, int((worst_gap[2] - 500) / hop_ms))
+                if i1 > i0 and float(np.max(arr[i0:i1])) < 0.055:
+                    is_real_music_gap = False
+            if is_real_music_gap:
+                raise ValueError(
+                    f"检测到中段异常空白断档: {worst_gap[1]}ms -> {worst_gap[2]}ms ({max_internal_gap_ms/1000:.1f}s) "
+                    f"(id={chart.get('id')})"
+                )
+
+    ref_end_ms = float(music_end_ms) if music_end_ms is not None else float(duration)
     return {
         "totalNotes": total,
         "taps": taps,
@@ -809,6 +884,9 @@ def validate_chart(chart: dict) -> dict:
         "criticals": criticals,
         "overlaps": overlaps,
         "maxHands": max_hands,
+        "lastNoteEndMs": last_note_end_ms,
+        "tailGapMs": int(round(max(0.0, ref_end_ms - last_note_end_ms))),
+        "maxInternalGapMs": max_internal_gap_ms,
     }
 
 
@@ -2017,6 +2095,187 @@ def run_rebalance_pc_side_v08(root: Path, workers: int | None = None) -> dict:
     return {"ok": True, "songs": len(tasks), "maxPackBytes": max_pack_bytes, "stats": summary, "index": idx_info}
 
 
+def _fix_coverage_song_v017(args_tuple: tuple) -> dict:
+    """v0.17 单曲全难度原位防截断重生成（保留全部 chartId 与元信息，绝不修改 SC 谱面）。"""
+    root_str, song, pc_items, mob_items = args_tuple
+    root = Path(root_str)
+    sid = int(song["song_id"])
+    features, hop_ms, duration_ms = _load_song_features_cached(root, song)
+    bpm_hint = KNOWN_BPM_HINTS.get(sid)
+    bpm_calc, offset_calc = detect_bpm_and_offset_fast(features, hop_ms, duration_ms, bpm_hint=bpm_hint)
+    sections_calc = build_sections(features["rms"], hop_ms, bpm_calc, offset_calc, duration_ms)
+    phrases = load_lyric_phrases(root, sid)
+    last_music_ms, effective_end_ms = compute_song_music_end_ms(features, hop_ms, duration_ms)
+    diff_seed = {"NORMAL": 11, "MIDDLE": 41, "HARD": 23, "MAXIMUM": 37}
+    rms_arr = features.get("np_rms") if features.get("np_rms") is not None else features.get("rms")
+
+    pc_out: dict = {}
+    mob_out: dict = {}
+    tail_fixed_count = 0
+
+    for cid, existing in pc_items:
+        mode = str(existing["mode"])
+        diff = str(existing["difficulty"]).upper()
+        c_bpm = float(existing.get("bpm") or bpm_calc)
+        c_off = float(existing.get("offsetMs") if existing.get("offsetMs") is not None else offset_calc)
+        c_dur = int(existing.get("durationMs") or duration_ms)
+        c_secs = existing.get("sections") or sections_calc
+        seed = (sid * 193 + 41) if diff == "MIDDLE" else (sid * 197 + (4 if mode == "4B" else 6) * 31 + diff_seed.get(diff, 17))
+        notes, lv, const, comment, st = generate_pc_chart(
+            features, hop_ms, c_bpm, c_off, c_dur,
+            mode, diff, c_secs, phrases, str(existing.get("displaySongName") or song["display_song_name"]),
+            song_id=sid, seed=seed,
+        )
+        full = dict(existing)
+        full.pop("notesCompact", None)
+        full["notes"] = notes
+        full["level"] = int(lv)
+        full["constant"] = float(const)
+        full["chartComment"] = comment
+        sv = st.get("scrollChanges") or []
+        if sv:
+            full["scrollChanges"] = sv
+        else:
+            full.pop("scrollChanges", None)
+        if effective_end_ms is not None and effective_end_ms < c_dur - 2000:
+            full["effectiveEndMs"] = int(effective_end_ms)
+        else:
+            full.pop("effectiveEndMs", None)
+        validate_chart(full, music_end_ms=last_music_ms, rms=rms_arr, hop_ms=hop_ms)
+        compact = dict(full)
+        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+        pc_out[cid] = compact
+        tail_fixed_count += 1
+
+    for cid, existing in mob_items:
+        diff = str(existing["difficulty"]).upper()
+        c_bpm = float(existing.get("bpm") or bpm_calc)
+        c_off = float(existing.get("offsetMs") if existing.get("offsetMs") is not None else offset_calc)
+        c_dur = int(existing.get("durationMs") or duration_ms)
+        c_secs = existing.get("sections") or sections_calc
+        seed = (sid * 193 + 83) if diff == "MIDDLE" else (sid * 197 + 8 * 31 + diff_seed.get(diff, 17))
+        notes, lv, const, comment, st = generate_mobile_m8_chart(
+            features, hop_ms, c_bpm, c_off, c_dur,
+            diff, c_secs, phrases, str(existing.get("displaySongName") or song["display_song_name"]),
+            song_id=sid, seed=seed,
+        )
+        full = dict(existing)
+        full.pop("notesCompact", None)
+        full["notes"] = notes
+        full["level"] = int(lv)
+        full["constant"] = float(const)
+        full["chartComment"] = comment
+        sv = st.get("scrollChanges") or []
+        if sv:
+            full["scrollChanges"] = sv
+        else:
+            full.pop("scrollChanges", None)
+        if effective_end_ms is not None and effective_end_ms < c_dur - 2000:
+            full["effectiveEndMs"] = int(effective_end_ms)
+        else:
+            full.pop("effectiveEndMs", None)
+        validate_chart(full, music_end_ms=last_music_ms, rms=rms_arr, hop_ms=hop_ms)
+        compact = dict(full)
+        compact["notesCompact"] = pack_notes_compact(compact.pop("notes"))
+        mob_out[cid] = compact
+        tail_fixed_count += 1
+
+    return {
+        "songId": sid,
+        "songName": song["display_song_name"],
+        "effectiveEndMs": effective_end_ms,
+        "lastMusicMs": int(round(last_music_ms)),
+        "durationMs": duration_ms,
+        "pc": pc_out,
+        "mobile": mob_out,
+        "updated": tail_fixed_count,
+    }
+
+
+def run_fix_coverage_v017(root: Path, workers: int | None = None) -> dict:
+    """v0.17 全盘原位重生成 355 首非 SC 谱面（绝不修改任何 SC 谱面与 chartId），并写入静音尾声 effectiveEndMs。"""
+    snap = json.loads((root / "djxsl" / "data" / "song-snapshot.json").read_text(encoding="utf-8"))
+    songs = snap["songs"]
+    packs_dir = root / "djxsl" / "charts" / "packs"
+    pc_packs = {i: json.loads((packs_dir / f"pc-{i:02d}.json").read_text(encoding="utf-8")) for i in range(PACK_COUNT)}
+    mob_packs = {i: json.loads((packs_dir / f"mob-{i:02d}.json").read_text(encoding="utf-8")) for i in range(PACK_COUNT)}
+
+    tasks = []
+    for song in songs:
+        sid = int(song["song_id"])
+        shard = sid % PACK_COUNT
+        pc_items = [
+            (cid, ch)
+            for cid, ch in sorted((pc_packs[shard].get("charts") or {}).items())
+            if int(ch.get("songId") or 0) == sid and str(ch.get("difficulty") or "").upper() in ("NORMAL", "MIDDLE", "HARD", "MAXIMUM")
+        ]
+        mob_items = [
+            (cid, ch)
+            for cid, ch in sorted((mob_packs[shard].get("charts") or {}).items())
+            if int(ch.get("songId") or 0) == sid and str(ch.get("difficulty") or "").upper() in ("NORMAL", "MIDDLE", "HARD", "MAXIMUM")
+        ]
+        if pc_items or mob_items:
+            tasks.append((str(root), song, pc_items, mob_items))
+
+    max_workers = max(1, workers or min(12, max(4, (os.cpu_count() or 6) - 2)))
+    updated_pc = 0
+    updated_mob = 0
+    silent_outro_songs = []
+    errors = []
+
+    with concurrent.futures.ProcessPoolExecutor(max_workers=max_workers) as pool:
+        for done_idx, fut in enumerate(concurrent.futures.as_completed([pool.submit(_fix_coverage_song_v017, t) for t in tasks]), 1):
+            try:
+                res = fut.result()
+                shard = int(res["songId"]) % PACK_COUNT
+                for cid, compact in res["pc"].items():
+                    pc_packs[shard]["charts"][cid] = compact
+                    updated_pc += 1
+                for cid, compact in res["mobile"].items():
+                    mob_packs[shard]["charts"][cid] = compact
+                    updated_mob += 1
+                if res["effectiveEndMs"] is not None:
+                    silent_outro_songs.append({
+                        "songId": res["songId"],
+                        "songName": res["songName"],
+                        "durationMs": res["durationMs"],
+                        "lastMusicMs": res["lastMusicMs"],
+                        "effectiveEndMs": res["effectiveEndMs"],
+                    })
+                if done_idx % 50 == 0 or done_idx == len(tasks):
+                    print(f"[fix-coverage-v017] {done_idx}/{len(tasks)} songs (pc={updated_pc}, mob={updated_mob})", flush=True)
+            except Exception as exc:
+                errors.append(str(exc))
+
+    if errors:
+        raise RuntimeError(f"fix-coverage-v017 失败 {len(errors)} 首: {errors[:8]}")
+
+    max_pc_bytes = 0
+    max_mob_bytes = 0
+    for i in range(PACK_COUNT):
+        pp = packs_dir / f"pc-{i:02d}.json"
+        mp = packs_dir / f"mob-{i:02d}.json"
+        pc_packs[i]["charts"] = dict(sorted(pc_packs[i]["charts"].items()))
+        mob_packs[i]["charts"] = dict(sorted(mob_packs[i]["charts"].items()))
+        _write_json_lf(pp, pc_packs[i], compact=True)
+        _write_json_lf(mp, mob_packs[i], compact=True)
+        max_pc_bytes = max(max_pc_bytes, pp.stat().st_size)
+        max_mob_bytes = max(max_mob_bytes, mp.stat().st_size)
+
+    idx_info = rebuild_index(root)
+    silent_outro_songs.sort(key=lambda x: x["durationMs"] - x["lastMusicMs"], reverse=True)
+    return {
+        "ok": True,
+        "songsProcessed": len(tasks),
+        "updatedPcCharts": updated_pc,
+        "updatedMobCharts": updated_mob,
+        "silentOutroSongs": silent_outro_songs,
+        "maxPcPackBytes": max_pc_bytes,
+        "maxMobPackBytes": max_mob_bytes,
+        "index": idx_info,
+    }
+
+
 def _add_middle_song_v013(args_tuple: tuple) -> dict:
     """v0.13 增量生成单曲双端 MIDDLE (Lv.5-8) 谱面，仅读取缓存 .npz，绝不触碰既有谱面。"""
     root_str, song, need_pc, need_mob = args_tuple
@@ -2600,6 +2859,7 @@ def main() -> None:
     parser.add_argument("--fill-sparse-v06", action="store_true", help="v0.6 增量补齐：保留全部既有谱面与手写 SC，补齐少谱曲目的 4B/6B/M8 MAXIMUM 与精选 SC（含段落动态变速）")
     parser.add_argument("--upgrade-mobile-boss-v07", action="store_true", help="v0.7 仅升级手机端 M8 HARD(3指)/MAXIMUM(4指)/SC(全面放开) 多指魔王谱面")
     parser.add_argument("--rebalance-pc-side", action="store_true", help="v0.8 纯 PC 侧键极致克制全量重跑（仅更新 PC MAXIMUM/SC 与 26 张独立 PC SC，不动 NM/HD 与 M8）")
+    parser.add_argument("--fix-coverage-v017", action="store_true", help="v0.17 全盘原位重生成双端非 SC 谱面，消除提前断谱与中段断档并标记静音尾声 effectiveEndMs")
     parser.add_argument("--add-middle-v013", action="store_true", help="v0.13 增量追加双端 MIDDLE (Lv.5-8) 谱面，不改动任何既有 NM/HD/MX/SC")
     parser.add_argument("--overwrite-middle", action="store_true", help="搭配 --add-middle-v013 仅重算覆盖 MIDDLE 档位")
     parser.add_argument("--sc-only", action="store_true", help="搭配 --batch-v05 仅重制 22 张精选 SC 谱面并重建索引")
@@ -2642,6 +2902,10 @@ def main() -> None:
 
     if args.rebalance_pc_side:
         print(json.dumps(run_rebalance_pc_side_v08(root, workers=args.workers), ensure_ascii=False, indent=2))
+        return
+
+    if args.fix_coverage_v017:
+        print(json.dumps(run_fix_coverage_v017(root, workers=args.workers), ensure_ascii=False, indent=2))
         return
 
     if args.add_middle_v013:
